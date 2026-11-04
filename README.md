@@ -41,7 +41,7 @@ Open Logic Project — Complete Mainland Simplified-Chinese Edition (`zh-Hans-CN
 - `README_Standalone722.md`：本说明。
 - `Standalone722_SHA256SUMS.txt`：各发行资产的 SHA-256 与字节数。
 
-重建步骤见 [`BUILD.md`](BUILD.md)，检查结果见 [`evidence/qa.md`](evidence/qa.md)。较早的版本及其翻译生产证据保存在较早的 GitHub 发行版和 [Zenodo 记录](https://doi.org/10.5281/zenodo.21987817)（收录至 2026 年 9 月 5 日的版本）中。
+重建步骤见 [`BUILD.md`](BUILD.md)，检查结果见 [`evidence/qa.md`](evidence/qa.md)。较早的版本及其翻译生产证据保存在较早的 GitHub 发行版中。
 
 ## 已知限制
 

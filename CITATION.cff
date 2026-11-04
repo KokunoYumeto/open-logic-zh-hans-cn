@@ -8,10 +8,6 @@ authors:
   - name: "Open Logic Project"
 translators:
   - name: "AI typesetting & translation"
-identifiers:
-  - type: doi
-    value: 10.5281/zenodo.21987817
-    description: "Zenodo concept DOI; versions up to 2026-09-05"
 repository-code: "https://github.com/KokunoYumeto/open-logic-zh-hans-cn"
 url: "https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/tag/ZH-OLP-PUB-0006"
 license: CC-BY-4.0
