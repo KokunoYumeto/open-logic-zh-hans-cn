@@ -1,0 +1,59 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: representing-relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{req}{rel}
+
+\olsection{关系的表示}
+
+下面说明一个\emph{关系}可表示是什么意思。
+
+\begin{defn}
+\ollabel{defn:representing-relations} 自然数上的关系~$R(x_0,\dots,x_k)$
+称为\emph{在~$\Th{Q}$ 中可表示}，如果存在公式~$!A_R(x_0,\dots,x_k)$，
+使得：每当~$R(n_0,\dots,n_k)$ 为真时，$\Th{Q}$ 证明
+$!A_R(\num{n_0},\dots,\num{n_k})$；每当~$R(n_0,\dots,n_k)$ 为假时，
+$\Th{Q}$ 证明~$\lnot !A_R(\num{n_0},\dots,\num{n_k})$。
+\end{defn}
+
+\begin{thm}
+\ollabel{thm:representing-rels} 一个关系在~$\Th{Q}$ 中可表示，当且仅当
+它可计算。
+\end{thm}
+
+\begin{proof}
+先证正向。设公式~$!A_R(x_0,\dots,x_k)$ 表示~$R(x_0,\dots,x_k)$。
+下面的算法计算~$R$：输入~$n_0,\dots,n_k$ 后，同时搜索
+$!A_R(\num{n_0},\dots,\num{n_k})$ 的证明与
+$\lnot !A_R(\num{n_0},\dots,\num{n_k})$ 的证明。由假设，搜索必定找到
+二者之一；若先找到前者，就回答“是”，否则回答“否”。
+
+再证反向。设~$R(x_0,\dots,x_k)$ 可计算。根据定义，这意味着函数
+$\Char{R}(x_0,\dots,x_k)$ 可计算。由
+\olref[int]{thm:representable-iff-comp}，$\Char{R}$ 由某个公式表示，记为
+$!A_{\Char{R}}(x_0,\dots,x_k,y)$。把~$!A_R(x_0,\dots,x_k)$ 定义为公式
+$!A_{\Char{R}}(x_0,\dots,x_k,\num 1)$。任取~$n_0,\dots,n_k$。若
+$R(n_0,\dots,n_k)$ 为真，则~$\Char{R}(n_0,\dots,n_k)=1$。在这种情形下，
+$\Th{Q}$ 证明
+$!A_{\Char{R}}(\num{n_0},\dots,\num{n_k},\num 1)$，因而证明
+$!A_R(\num{n_0},\dots,\num{n_k})$。另一方面，若~$R(n_0,\dots,n_k)$
+为假，则~$\Char{R}(n_0,\dots,n_k)=0$。这意味着~$\Th{Q}$ 证明
+\[
+\lforall[y][(!A_{\Char{R}}(\num{n_0},\dots,\num{n_k},y)\lif
+  \eq[y][\num 0])].
+\]
+由于~$\Th{Q}$ 证明~$\eq/[\num 0][\num 1]$，它也证明
+$\lnot !A_{\Char{R}}(\num{n_0},\dots,\num{n_k},\num 1)$，从而证明
+$\lnot !A_R(\num{n_0},\dots,\num{n_k})$。
+\end{proof}
+
+\begin{prob}
+证明：若~$R$ 在~$\Th{Q}$ 中可表示，则~$\Char{R}$ 也在~$\Th{Q}$
+中可表示。
+\end{prob}
+
+\end{document}

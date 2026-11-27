@@ -1,0 +1,83 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: simple-S5
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{tab}{s5}
+
+\olsection{\Log{S5} 的简化\usetoken{P}{tableau}}
+
+\Log{S5} 对全关系模型类可靠且完备；在这种模型中，每个世界都可由每个世界
+到达。在全关系模型中，可达关系不再造成区别：“存在世界~$w$ 使
+$\mSat{M}{!A}[w]$”成立，当且仅当存在一个可由~$u$ 到达且满足该条件的~$w$。
+因此，对~\Log{S5}，可以把模型简化为一个世界集和一个赋值~$V$。这表明
+!!{tableau}规则也应能简化。一般情形下，我们用正整数序列作前缀，以记录哪些
+前缀所命名的世界可由另一些世界到达：$\sigma.n$ 命名一个可由~$\sigma$
+到达的世界。但在~\Log{S5} 中，任一世界都可由任一世界到达，所以无需记录
+这种信息；只须用正整数作前缀。简化规则见 \olref{tab:rules-S5}。
+
+\begin{table}
+  \begin{center}
+    \def\arraystretch{3}\def\fCenter{}
+    \begin{tabular}{|c|c|}
+    \hline
+    \iftag{prvBox}{
+      \AxiomC{\sFmla{\True}{\Box !A}[n]}
+      \RightLabel{\TRule{\True}{\Box}}
+      \UnaryInfC{\sFmla{\True}{!A}[m]}
+      \DisplayProof
+      &
+      \AxiomC{\sFmla{\False}{\Box !A}[n]}
+      \RightLabel{\TRule{\False}{\Box}}
+      \UnaryInfC{\sFmla{\False}{!A}[m]}
+      \DisplayProof\\
+      $m$ 已用 & $m$ 是新的
+      \\[1ex]
+      \hline}{}
+    \iftag{prvDiamond}{
+      \AxiomC{\sFmla{\True}{\Diamond !A}[n]}
+      \RightLabel{\TRule{\True}{\Diamond}}
+      \UnaryInfC{\sFmla{\True}{!A}[m]}
+      \DisplayProof
+      &
+      \AxiomC{\sFmla{\False}{\Diamond !A}[n]}
+      \RightLabel{\TRule{\False}{\Diamond}}
+      \UnaryInfC{\sFmla{\False}{!A}[m]}
+      \DisplayProof\\
+      $m$ 是新的 & $m$ 已用
+      \\[1ex]
+      \hline}{}
+    \end{tabular}
+  \end{center}
+  \caption{\Log{S5} 的简化规则。}
+  \ollabel{tab:rules-S5}
+\end{table}
+
+\begin{ex}
+  下面给出一棵简化的闭合语义树，表明
+  $\Log{S5}\Proves\Ax{5}$，即
+  $\Diamond!A\lif\Box\Diamond!A$。
+  \begin{oltableau}
+    [\pFmla{\False}{\Diamond\formula{A} \lif \Box\Diamond \formula{A}}{1},
+      just = \TAss
+      [\pFmla{\True}{\Diamond \formula{A}}{1}, just = {\TRule{\False}{\lif}[1]}
+        [\pFmla{\False}{\Box\Diamond \formula{A}}{1},
+          just = {\TRule{\False}{\lif}[1]}
+          [\pFmla{\False}{\Diamond \formula{A}}{2},
+            just = {\TRule{\False}{\Box}[3]}
+            [\pFmla{\True}{\formula{A}}{3},
+              just = {\TRule{\True}{\Diamond}[2]}
+                [\pFmla{\False}{\formula{A}}{3},
+                  just = {\TRule{\False}{\Diamond}[4]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+\end{ex}
+
+\end{document}

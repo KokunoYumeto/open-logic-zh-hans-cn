@@ -1,0 +1,228 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: lukasiewicz
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mvl}{thr}{luk}
+
+\olsection{\L ukasiewicz 逻辑}
+
+最早发表并得到充分展开的多值逻辑方案之一，是波兰哲学家
+Jan \L ukasiewicz 于~1921 年提出的。\L ukasiewicz 的动机来自
+亚里士多德的海战问题：\emph{今天}看来，“明天将发生一场海战”这句话既不为真，
+也不为假，因为它的真值尚未确定。\L ukasiewicz 主张为这类“未来偶然”句
+引入第三个真值（third truth value）。
+\begin{quote}
+我可以无矛盾地假定：我在明年某个时刻——例如~12 月~21 日正午——是否身处
+华沙，目前既没有得到肯定的确定，也没有得到否定的确定。因此，我可能在该时刻
+身处华沙，但并非必然如此。在这个假定下，“明年~12 月~21 日正午我将在华沙”
+这一命题目前既不能为真，也不能为假。因为，若它现在为真，我将来身处华沙就
+必须是必然的，这与假定矛盾；另一方面，若它现在为假，我将来身处华沙就必须是
+不可能的，这也与假定矛盾。因此，所考虑的命题此刻既不真也不假，必须具有不同于
+“$0$”或假以及“$1$”或真的第三个值。我们可以用“$\frac{1}{2}$”表示这个值。
+它表示“可能者”，并作为第三个值与“真者”和“假者”并列。
+\end{quote}
+\L ukasiewicz 的第三个真值在下文记作~$\Undef$。\footnote{\L ukasiewicz
+在这里以今天不常见的方式使用“可能”一词，即指可能但不必然。}
+
+按这种解释，联结词~$\lnot$、$\land$ 和~$\lor$ 的真值函数很容易确定：
+未来偶然句的否定仍是未来偶然句，所以
+$\tf{\lnot}(\Undef)=\Undef$。若一个合取支尚未确定而另一个为真，则整个合取式
+也尚未确定；毕竟，随着那个未来偶然的合取支最终如何确定，整个合取式既可能
+成为真，也可能成为假。因此
+\[
+    \tf{\land}(\True, \Undef) =
+\tf{\land}(\Undef, \True) =
+\Undef.
+\]
+不过，若另一个合取支为假，整个合取式便不可能最终成为真，因此
+\[
+  \tf{\land}(\False,\Undef)
+  =\tf{\land}(\Undef,\False)=\False.
+\]
+当参数都是已经确定的真值~$\True$ 或~$\False$ 时，其余取值与经典逻辑相同。
+
+条件联结词的情形稍微棘手一些。设~$q$ 是一个未来偶然命题（future contingent）。若~$p$ 为假，则
+无论~$q$ 最终如何，$p\lif q$ 都为真，所以应令
+$\tf{\lif}(\False,\Undef)=\True$。若~$p$ 为真，则无论~$q$ 最终如何，
+$q\lif p$ 都为真，所以~$\tf{\lif}(\Undef,\True)=\True$。若~$p$ 为真，
+$p\lif q$ 可能最终为真，也可能最终为假，所以
+$\tf{\lif}(\True,\Undef)=\Undef$。类似地，若~$p$ 为假，则~$q\lif p$
+可能最终为真，也可能最终为假，所以
+$\tf{\lif}(\Undef,\False)=\Undef$。剩下的情形是~$p,q$ 都是未来偶然命题。
+按照上述动机，这一情形其实应赋值~$\Undef$。但这样一来，$!A\lif !A$ 就
+\emph{不是}重言式。\L ukasiewicz 可以毫无困难地放弃
+$!A\lor\lnot !A$ 和~$\lnot(!A\land\lnot !A)$，却不愿放弃
+$!A\lif !A$。因此，他规定~$\tf{\lif}(\Undef,\Undef)=\True$。
+
+\begin{defn}\ollabel{def:lukasiewicz}
+三值~\L ukasiewicz 逻辑（Łukasiewicz logic）由下列矩阵定义：
+\begin{enumerate}
+  \item 含有 $\lfalse$、$\lnot$、$\land$、$\lor$ 和~$\lif$ 的标准命题语言
+  $\Lang L_0$。
+  \item 真值集合~$V=\{\True,\Undef,\False\}$。
+  \item $\True$ 是唯一的指定真值，即~$V^+=\{\True\}$。
+  \item 对~$\lfalse$，有~$\tf{\lfalse}=\False$。其余真值函数由下表给出：
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogLuk[3]]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\False$\\ 
+      $\False$ & $\False$ & $\False$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogLuk[3]]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\True$ & $\True$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogLuk[3]]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\True$ & $\True$ & $\Undef$  \\ 
+      $\False$ & $\True$ & $\True$ & $\True$ 
+    \end{tabular}
+  \end{center} 
+\end{enumerate}
+\end{defn}
+
+不难看出，若一个!!{formula}~$!A$ 只含~$\lnot$、$\land$ 和~$\lor$，
+并把其中所有!!{propositional variable}都赋值为~$\Undef$，则~$!A$ 的
+真值也是~$\Undef$。因此，例如经典重言式~$p\lor\lnot p$ 和
+$\lnot(p\land\lnot p)$ 在~$\LogLuk[3]$ 中并非重言式：只要
+$\pAssign{v}(p)=\Undef$，相应公式的值就是
+$\pValue{v}(!A)[\LogLuk[3]]=\Undef$。
+
+若一个!!{valuation}在~$!A$ 中出现的每个命题变元上都取~$\True$ 或
+$\False$，则~$!A$ 的真值与其经典真值一致。
+
+\begin{prop}
+  若对~$!A$ 中的每个命题变元~$p$ 都有
+  $\pAssign{v}(p)\in\{\True,\False\}$，则
+  $\pValue{v}(!A)[\LogLuk[3]]=\pValue{v}(!A)[\LogCL]$。
+\end{prop}
+
+\begin{prob}\ollabel{prob:luk-iff}
+  设在~$\LogLuk[3]$ 中把~$!A\liff !B$ 定义为
+  $(!A\lif !B)\land(!B\lif !A)$，即
+  \[
+    \pValue{v}(!A\liff !B)[\LogLuk[3]]
+    =\pValue{v}((!A\lif !B)\land(!B\lif !A))[\LogLuk[3]].
+  \]
+  $\liff$ 的真值表是什么？
+\end{prob}
+
+许多经典重言式\emph{也确实}是~\LogLuk[3] 中的重言式，例如
+$\lnot p\lif(p\lif q)$。与经典逻辑中一样，可以用真值表验证这一点：
+\begin{center}
+\begin{tabular}{cc|cccccc}
+  $p$ & $q$ & $\lnot$ & $p$ & $\lif$ & $\smash{(}p$ & $\lif$ & $q\smash{)}$ \\ \hline
+  \True & \True & \False & \True & \True & \True & \True & \True \\
+  \True & \Undef & \False & \True & \True & \True & \Undef & \Undef \\
+  \True & \False & \False & \True & \True & \True & \False & \False \\
+  \Undef & \True & \Undef & \Undef & \True & \Undef & \True & \True \\
+  \Undef & \Undef & \Undef & \Undef & \True & \Undef & \True & \Undef \\
+  \Undef & \False & \Undef & \Undef & \True & \Undef & \Undef & \False \\
+  \False & \True & \True & \False & \True & \False & \True & \True \\
+  \False & \Undef & \True & \False & \True & \False & \True & \Undef \\
+  \False & \False & \True & \False & \True & \False & \True & \False \\  
+\end{tabular}
+\end{center}
+
+\begin{prob}
+  证明下列公式是~\LogLuk[3] 中的重言式：
+  \begin{enumerate}
+    \item $p \lif (q \lif p)$
+    \item\ollabel{prob:luk-taut-2} $\lnot(p \land q) \liff (\lnot p \lor \lnot q)$
+    \item\ollabel{prob:luk-taut-3} $\lnot(p \lor q) \liff (\lnot p \land \lnot q)$
+  \end{enumerate}
+  （在\olref[mvl][thr][luk]{prob:luk-taut-2}和
+  \olref[mvl][thr][luk]{prob:luk-taut-3}中，把~$!A\liff !B$ 看作
+  $(!A\lif !B)\land(!B\lif !A)$ 的缩写，或使用你对
+  \olref[mvl][thr][luk]{prob:luk-iff}的解答。）
+\end{prob}
+
+\begin{prob}
+  证明下列经典重言式不是~\LogLuk[3] 中的重言式：
+  \begin{enumerate}
+    \item $(\lnot p \land p) \lif q$
+    \item $((p \lif q) \lif p) \lif p$
+    \item $(p \lif (p \lif q)) \lif (p \lif q)$
+  \end{enumerate}
+\end{prob}
+
+因此也许有人会想：虽然并非每个经典重言式都是~$\LogLuk[3]$ 的重言式，
+但它们在每个!!{valuation}下至少应取~$\True$ 或~$\Undef$。事实并非如此。
+反例如下：
+\[
+  \lnot(p \lif \lnot p) \lor \lnot(\lnot p \lif p)
+\]
+当~$p$ 取值~$\Undef$ 时，这个公式取值~$\False$。
+
+\begin{prob}
+  下列哪些关系在~\L ukasiewicz 逻辑中成立？分别给出真值表。
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $\lnot\lnot p \Entails p$
+    \item $p \land q \Entails p$
+    \item $p \Entails p \land p$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+\L ukasiewicz 希望在自己的三值系统上构造一种可能性逻辑。为此，他引入一元
+联结词~$\Diamond !A$（表示“$!A$ 是可能的”）以及相应的~$\Box !A$
+（表示“$!A$ 是必然的”）：
+\begin{center}
+  \begin{tabular}{c|c} 
+    $\tf{\Diamond}$ & \\ 
+    \hline  
+    $\True$ & $\True$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\False$ 
+  \end{tabular}
+  \quad
+  \begin{tabular}{c|c} 
+    $\tf{\Box}$ & \\ 
+    \hline  
+    $\True$ & $\True$ \\ 
+    $\Undef$ & $\False$ \\
+    $\False$ & $\False$ 
+  \end{tabular}
+\end{center}
+换言之，$p$ 是可能的，当且仅当它尚未被确定为假；$p$ 是必然的，当且仅当
+它已经被确定为真。
+
+\begin{prob}
+  证明：在用~$\Box$ 与~$\Diamond$ 的上述真值表扩充后的~\LogLuk[3] 中，
+  $\Box p\liff\lnot\Diamond\lnot p$ 和
+  $\Diamond p\liff\lnot\Box\lnot p$ 都是重言式。
+\end{prob}
+
+不过，这一拟议模态逻辑的缺陷很快显现出来：无论事情最终如何，
+$p\land\lnot p$ 都不可能成为真。因此，即使它目前尚未确定（从而取未定值），
+也应当算作不可能；换言之，$\lnot\Diamond(p\land\lnot p)$ 应当是重言式。
+然而，若~$\pAssign{v}(p)=\Undef$，则
+\[
+  \pValue{v}(\lnot\Diamond(p\land\lnot p))[\LogLuk[3]]=\Undef.
+\]
+\L ukasiewicz 正确地看到，仅有两个真值不足以容纳可能性与必然性等模态区别；
+但只增加第三个真值同样不够。
+
+\end{document}

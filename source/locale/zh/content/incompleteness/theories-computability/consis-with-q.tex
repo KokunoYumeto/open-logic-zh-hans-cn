@@ -1,0 +1,57 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: consis-with-q
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{tcp}{con}
+
+\olsection{与~$\Th{Q}$ 相容的理论不可判定}
+
+下面的定理不仅断言~$\Th{Q}$ 不可判定，而且断言任何不与~$\Th{Q}$
+冲突的理论都不可判定。
+
+\begin{thm}
+设~$\Th{T}$ 是算术语言中的任意理论，并且与~$\Th{Q}$ 相容，也就是说
+$\Th{T}\cup\Th{Q}$ 一致。则~$\Th{T}$ 不可判定。
+\end{thm}
+
+\begin{proof}
+回忆~$\Th{Q}$ 有有限公理集~$!Q_1,\dots,!Q_8$。甚至可以用一条公理
+$!E=!Q_1\land\dots\land !Q_8$ 取代它们。
+
+反设~$\Th{T}$ 是与~$\Th{Q}$ 相容的可判定理论（decidable theory）。令
+\[
+C=\Setabs{!A}{\Th{T}\Proves !E\lif !A}.
+\]
+由~$\Th{T}$ 可判定，$C$ 可计算。下面说明~$C$ 会把~$\Th{Q}$ 与
+$\Th{\bar Q}$ 可计算地分离，从而产生矛盾。首先，若~$!A\in\Th{Q}$，
+则~$!A$ 可由~$\Th{Q}$ 的公理推出；由演绎定理，一阶逻辑中存在
+$!E\lif !A$ 的!!a{derivation}。所以~$!A\in C$。
+
+另一方面，若~$!A\in\Th{\bar Q}$，则一阶逻辑中有~$!E\lif\lnot !A$
+的证明。若~$\Th{T}$ 还证明~$!E\lif !A$，则~$\Th{T}$ 证明
+$\lnot !E$，于是~$\Th{T}\cup\Th{Q}$ 不一致。但我们假设
+$\Th{T}\cup\Th{Q}$ 一致，所以~$\Th{T}$ 不证明~$!E\lif !A$，
+因而~$!A\notin C$。
+
+我们已经说明：若~$!A\in\Th{Q}$，则~$!A\in C$；若
+$!A\in\Th{\bar Q}$，则~$!A\in\Complement{C}$。因此~$C$ 是一个
+可计算分离集（separator），得到了所需矛盾。
+\end{proof}
+
+这个定理很强。例如，它推出：
+
+\begin{cor}
+算术语言的一阶逻辑，即集合
+$\Setabs{!A}{\text{$!A$ 在一阶逻辑中可证}}$，不可判定。
+\end{cor}
+
+\begin{proof}
+一阶逻辑是空集~$\emptyset$ 的所有推论所成的集合，而~$\emptyset$ 与
+$\Th{Q}$ 相容。
+\end{proof}
+
+\end{document}

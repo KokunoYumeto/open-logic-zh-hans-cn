@@ -1,0 +1,318 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: ce-largest
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{cut}{inv}
+
+\olsection{消去最大秩切割}
+
+\olref[seq][inv]{lem:G3c-invert} 的证明表明：如果 \Log{G3c}
+能够!!{prove}某条逻辑规则（\RightR{\lexists} 和
+\LeftR{\lforall} 除外）的结论，那么它也能够!!{prove}该规则的每个前提，且其
+!!{height}不增加。还可以进一步证明，这一结论对
+$\Log{G3c} + \CutCS$ 也成立。
+
+与前文一样，把一次 \CutCS{} 推理的\emph{切割秩}定义为其切割
+!!{formula}的深度。
+
+\begin{lem}\ollabel{lem:inv-G3c-cut}
+设 $R$ 是 \RightR{\lexists} 和 \LeftR{\lforall} 以外的一条逻辑规则。如果
+$\Log{G3c} + \CutCS$ !!{prove}了 $R$ 的结论，所用!!a{proof}为~$\pi$，那么它也
+!!{prove}了该规则的每个前提，并使用!!{proof}~$\pi'$（若规则有两个前提，则分别用
+!!{proof}~$\pi'$、$\pi''$）。此外，
+(a)~$\pheight{\pi'}\le\pheight{\pi}$（且
+$\pheight{\pi''}\le\pheight{\pi}$）；(b)~$\pi'$（以及 $\pi''$）中的每一次
+\CutCS{} 推理，都对应于~$\pi$ 中同秩的一次 \CutCS{} 推理；特别地，不会新增
+\CutCS{} 推理或切割秩。
+\end{lem}
+
+\begin{proof}
+考察
+\cref{pt:seq:inv:lem:G3c-invert,pt:seq:inv:lem:invert-quant} 的证明。该证明对
+~$\pheight{\pi}$ 作归纳。在基础情形中，我们只把一个公理换成另一个公理，所以
+条件 (a) 和~(b) 显然成立。如果~$\pi$ 的最后一条规则就是~$R$，那么它的直接
+子!!{proof}正是所需的!!{proof}~$\pi_i$，且 (a) 和~(b) 都成立。在其余情形中，
+我们对~$\pi$ 的各直接子!!{proof}，也就是通向最后一次推理各前提的那些对象，
+应用归纳假设，再对所得结果应用同一条末规则。条件 (a) 和~(b)
+对新推导的直接子!!{proof}成立，因而也对整个新推导成立。还需验证最后
+一次推理为~\CutCS{} 的情形。仍只说明一个例子：设 $\pi$ 是
+\LeftR{\land} 的结论 $!B \land !C, \Gamma \Sequent
+\Delta$ 的!!a{proof}，并以~\CutCS{} 结束：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B \land !C, \Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, !B \land !C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B \land !C, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+归纳假设可用于 $\pi_1$ 和~$\pi_2$（它们也都是 $\LeftR{\land}$ 结论实例的
+!!{proof}），由此分别得到 $!B, !C, \Gamma \fCenter
+\Delta, !A$ 和 $!A, !B, !C, \Gamma \fCenter \Delta$ 的
+!!{proof}~$\pi_1'$ 与~$\pi_2'$。用 \CutCS{} 把二者组合起来，得到~$\pi'$：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, !C, \Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!A, !B, !C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, !C, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+显然，(a) 和~(b) 成立。
+\end{proof}
+
+注意，若使用 \Cut{} 而不是 \CutCS{}，上述做法就不可行，因为最后一个
+!!{proof}的结论会在前件中含有两份 $!B, !C, \Gamma$，并在后件中含有两份
+$\Delta$。我们不得不诉诸收缩的可容许性，但
+\olref[seq][inv]{prop:G3c-cont-adm} 的证明又使用可逆性引理，这就形成了循环
+论证。
+
+可以用 \cref{pt:cut:inv:lem:inv-G3c-cut} 给出切割消去的另一种证明。在这个
+证明中，我们不逐次消去最上端出现的 \CutCS{} 推理，而是消去秩最大的
+\CutCS{} 推理。也就是说，从 $\Log{G3c} + \CutCS$ 中的!!a{proof}~$\pi$
+出发，在其中任意位置消去一次切割（可能把它换成秩更小的切割），然后不断重复，
+直到没有切割为止。唯一的条件是：所处理的切割上方，不得出现秩相同或更高的
+切割。
+
+\begin{lem}\ollabel{lem:max-cut-red-G3c} 设 $\pi$ 是
+$\Log{G3c}+\CutCS$ 中以一次秩为~$n$ 的 \CutCS{} 推理结束的!!a{proof}，且除此
+以外只使用~$\Log{G3c}$ 的规则和秩 $<n$ 的 \CutCS{} 推理。那么，同一终相继式
+存在一个 $\Log{G3c} + \CutCS$ 中的推导~$\pi'$，其中每次 \CutCS{} 推理
+的秩都~$<n$。
+\end{lem}
+
+\begin{proof}
+!!{proof}~$\pi$ 的末尾是：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+下面按~$!A$ 的形式分类讨论。
+
+先设 $!A$ 是原子公式。根据条件，$\pi_1$ 和 $\pi_2$ 中的所有
+\CutCS{} 推理都必须具有秩 $< \depth{!A} = 0$，所以 $\pi_1$ 和~$\pi_2$
+中不可能有 \CutCS{} 推理。对 $\pheight{\pi_2}$ 作归纳，证明
+$\Gamma \Sequent \Delta$ 有一个无切推导（cut-free proof）。若 $\pheight{\pi_2} = 0$，
+则 $!A, \Gamma \Sequent \Delta$ 是一个公理。若 $!A$ 不是主公式，那么某个
+原子公式~$!C$ 同时是~$\Gamma$ 和 $\Delta$ 的!!a{element}，因而
+$\Gamma \Sequent \Delta$ 本身就是公理。若 $!A$ 是主公式，则
+$\Delta = \Delta', !A$。此时，$\pi_1$ 以
+$\Gamma \Sequent \Delta', !A, !A$ 结束。应用
+\olref[seq][inv]{prop:G3c-cont-adm}（收缩的可容许性），即可得到
+$\Gamma \Sequent \Delta', !A$ 的无切推导。若
+$\pheight{\pi_2} > 0$，则它以某条规则~$R$ 结束。取该规则的一个前提；它形如
+$!A, \Gamma', \Pi \Sequent \Delta', \Lambda$，其中 $\Pi$ 和 $\Lambda$
+是~$R$ 的作用!!{formula}。对~$\pi_1$ 以及以这个前提结束的 $\pi_2$ 的直接子推导
+应用 \olref[seq][adm]{prop:weak-G3c-adm}，分别得到
+$\Gamma, \Gamma', \Pi \Sequent \Delta, \Delta', \Lambda, !A$ 和
+$!A, \Gamma, \Gamma', \Pi \Sequent \Delta, \Delta', \Lambda$ 的
+两个!!{proof}，归纳假设可用于它们。因此，对~$R$ 的每个前提，都得到
+$\Gamma, \Gamma', \Pi \Sequent \Delta, \Delta', \Lambda$ 的
+!!a{proof}。应用~$R$ 得到 $\Gamma, \Gamma \Sequent \Delta, \Delta$，再由
+\olref[seq][inv]{prop:G3c-cont-adm} 得到
+$\Gamma \Sequent \Delta$ 的无切推导。
+
+若 $!A$ 不是原子公式，则按~$!A$ 的!!{main
+operator}分类讨论。在每种
+情形中，都应用 \olref{lem:inv-G3c-cut}，得到以~$!A$ 为主公式的左规则和右规则
+之各前提的!!{proof}，然后依照 \olref[top]{lem:cut-adm-G3c} 证明中情形 E 的
+做法继续。
+\begin{enumerate}
+  \item $!A \ident \lnot !B$。!!{proof}~$\pi_1$ 和 $\pi_2$ 分别以
+  $\Gamma \Sequent \Delta, \lnot !B$ 和
+  $\lnot !B, \Gamma \Sequent \Delta$ 结束。由
+  \olref{lem:inv-G3c-cut}，分别存在 $!B, \Gamma \Sequent
+  \Delta$ 和 $\Gamma \Sequent \Delta, !B$ 的!!{proof}~$\pi_1'$ 与
+  ~$\pi_2'$。!!{proof}~$\pi'$ 为：
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta, !B$
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$!B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  \item $!A \ident (!B \lor !C)$。!!{proof}~$\pi_1$ 和 $\pi_2$ 分别以
+  $\Gamma \Sequent \Delta, !B \lor !C$ 和
+  $!B \lor !C, \Gamma \Sequent \Delta$ 结束。由
+  \olref{lem:inv-G3c-cut}（对~$\pi_1$ 应用 \RightR{\lor} 的可逆性（invertibility）），存在
+  $\Gamma \Sequent \Delta, !B, !C$ 的!!a{proof}~$\pi_1'$。由
+  \olref{lem:inv-G3c-cut}（对~$\pi_2$ 应用 \LeftR{\lor} 的可逆性），存在
+  $!B, \Gamma \Sequent \Delta$ 的!!a{proof}~$\pi_2'$，以及
+  $!C, \Gamma \Sequent \Delta$ 的!!a{proof}~$\pi_2''$。再对
+  ~$\pi_2''$ 应用 \olref[seq][adm]{prop:weak-G3c-adm}，还可得到
+  $!C, \Gamma \Sequent \Delta, !B$ 的!!a{proof}~$\pi_2'''$。
+  !!{proof}~$\pi'$ 为：
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$\Gamma \fCenter \Delta, !B, !C$
+  \AxiomC{}
+  \RightLabel{$\pi_2'''$}
+  \Deduce$!C, \Gamma \fCenter \Delta, !B$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta, !B$
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$!B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  \item $!A \ident (!B \land !C)$。留作习题。
+  \item $!A \ident (!B \lif !C)$。!!{proof}~$\pi_1$ 和 $\pi_2$ 分别以
+  $\Gamma \Sequent \Delta, !B \lif !C$ 和
+  $!B \lif !C, \Gamma \Sequent \Delta$ 结束。由
+  \olref{lem:inv-G3c-cut}（对~$\pi_1$ 应用 \RightR{\lif} 的可逆性），存在
+  $!B, \Gamma \Sequent \Delta, !C$ 的!!a{proof}~$\pi_1'$。由
+  \olref{lem:inv-G3c-cut}（对~$\pi_2$ 应用 \LeftR{\lif} 的可逆性），存在
+  $\Gamma \Sequent \Delta, !B$ 的!!a{proof}~$\pi_2'$，以及
+  $!C, \Gamma \Sequent \Delta$ 的!!a{proof}~$\pi_2''$。再对
+  ~$\pi_2''$ 应用 \olref[seq][adm]{prop:weak-G3c-adm}，还可得到
+  $!C, !B, \Gamma \Sequent \Delta$ 的!!a{proof}~$\pi_2'''$。
+  !!{proof}~$\pi'$ 为：
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta, !B$
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$!B, \Gamma \fCenter \Delta, !C$
+  \AxiomC{}
+  \RightLabel{$\pi_2'''$}
+  \Deduce$!C, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$!B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  \item $!A \ident \lforall[x][!B(x)]$。!!{proof}~$\pi_1$ 和
+  $\pi_2$ 分别以 $\Gamma \Sequent \Delta, \lforall[x][!B(x)]$ 和
+  $\lforall[x][!B(x)], \Gamma \Sequent \Delta$ 结束。由
+  \olref{lem:inv-G3c-cut}，存在 $\Gamma
+  \Sequent \Delta, !B(c)$ 的!!a{proof}~$\pi_1'$。
+
+  现在考察!!{proof}~$\pi_2$。它以
+  $\lforall[x][!B(x)], \Gamma \Sequent \Delta$ 结束。从~$\pi_2$ 的
+  终相继式向上移动，标记相继式左侧每个“通向”~$\pi_2$ 终相继式中
+  $\lforall[x][!B(x)]$ 那次出现的 $\lforall[x][!B(x)]$，具体如下：
+  (a)~标记~$\pi_2$ 终相继式中的 $\lforall[x][!B(x)]$。(b)~如果
+  $\lforall[x][!B(x)]$ 出现在某条规则结论的语境中且已被标记，就标记该规则
+  前提中相应的一次出现。(c)~如果 $\lforall[x][!B(x)]$ 是
+  \LeftR{\lforall} 规则结论中的主公式且已被标记，就标记前提中相应的作用
+  公式~$\lforall[x][!B(x)]$ 和~$!B(t)$。
+  
+  考察所有这些已标记的 $\lforall[x][!B(x)]$。它们都不会在
+  \LeftR{\lforall} 以外的规则中充当作用公式（只有
+  \LeftR{\lforall} 的作用!!{formula}会被标记）。删去~$\pi_2$ 中所有已标记
+  的 $\lforall[x][!B(x)]$。如果所得对象仍是正确的!!a{proof}，那么已标记的
+  $\lforall[x][!B(x)]$ 从未充当作用公式；它们全都直接来自公理。这个
+  !!{proof}以~$\Gamma \Sequent \Delta$ 结束，因而可用它替换~$\pi$。这样就
+  消去了一次最大秩切割。
+
+  否则，所得对象不是正确的推导，因为我们删去的某些
+  $\lforall[x][!B(x)]$ 曾在 \LeftR{\lforall} 推理中充当作用!!{formula}。
+  这些推理因而变成了如下形式的“推理”：
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_t$}
+  \Deduce$!B(t), \Pi \fCenter \Lambda$
+  \RightLabel{\LeftR{\lforall}}
+  \UnaryInf$\Pi \fCenter \Lambda$
+  \DisplayProof
+  \]
+  把每个最上端的这种“推理”替换为
+  \[
+  \AxiomC{}
+  \RightLabel{$\Subst{\pi_1'}{t}{c}[\Pi \Sequent \Lambda]$}
+  \Deduce$\Gamma, \Pi \fCenter \Delta, \Lambda, !B(t)$
+  \AxiomC{}
+  \RightLabel{$\pi_t[\Gamma \Sequent \Delta]$}
+  \Deduce$!B(t), \Gamma, \Pi \fCenter \Delta, \Lambda$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+  \DisplayProof
+  \]
+  并在它下方的每个相继式左侧添加~$\Gamma$、右侧添加~$\Delta$。重复这一过程，
+  直到所有前提中带有已标记 $!B(t)$ 的 \LeftR{\lforall}“推理”都被以某个
+  ~$!B(t)$ 为切割公式的 \CutCS{} 推理取代。所得!!{proof}的终相继式
+  （此时它确已是正确的!!a{proof}）形如
+  $\Gamma, \dots, \Gamma \Sequent \Delta, \dots, \Delta$。应用收缩的
+  可容许性，把它变成 $\Gamma \Sequent \Delta$ 的!!a{proof}，并用它替换
+  ~$\pi$。这样，我们把一次以 $\lforall[x][!B(x)]$ 为切割公式的切割，
+  换成了（可能有许多次）以 $!B(t)$ 为切割公式的切割，而后者的秩都更
+  小。$\pi_1$ 或 $\pi_2$ 中原有的切割仍然保留，但它们的秩也都更小。
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+验证 \olref{lem:max-cut-red-G3c} 证明中 $!A \ident (!B \land !C)$ 的情形。
+也就是说，证明：若存在以
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!B \land !C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+结束的!!a{proof}~$\pi$，并且 $\pi_1$ 和 $\pi_2$ 只含秩
+$<\depth{!B \land !C}$ 的切割，那么就存在 $\Gamma \Sequent \Delta$ 的
+!!a{proof}~$\pi'$，其中也只含秩 $<\depth{!B \land !C}$ 的切割。
+\end{prob}
+
+% \begin{prob}
+% Verify the case where $!A \ident \lexists[x][!B(x)]$ in the proof of
+% \olref{lem:inv-G3c-cut}.
+% \end{prob}
+
+
+\olref{lem:max-cut-red-G3c} 表明，可以把!!a{proof}中一次最大秩的 \CutCS{}
+推理替换为秩更低的 \CutCS{} 推理。再次使用该引理，逐次将它用于以最大秩
+\CutCS{} 结束的最上端子!!{proof}，就能从!!a{proof}中消去任意多次 \CutCS{}
+推理。
+
+\begin{thm}\ollabel{thm:cut-elim-G3c-largest}
+$\Log{G3c} + \CutCS$ 中的任意!!{proof}~$\pi$ 都可以变换为~\Log{G3c} 中的
+推导。
+\end{thm}
+
+\begin{proof}
+  首先证明，可以消去~$\pi$ 中所有最大秩切割。设~$d$ 是~$\pi$ 中切割的最大
+  秩，$n$ 是秩为~$d$ 的切割数目。对~$n$ 作归纳。若 $n=0$，则无事可证。若
+  $n>0$，选取一次最上端的秩~$d$ 切割，并令 $\pi_1$ 为以它结束的子!!{proof}。
+  由 \olref{lem:max-cut-red-G3c}，同一终相继式存在一个!!{proof}~$\pi_1'$，
+  其中所有切割的秩都~$<d$。在~$\pi$ 中用 $\pi_1'$ 替换 $\pi_1$，所得
+  !!{proof}只含 $n-1$ 次秩~$d$ 切割，故可应用归纳假设。
+
+  现在对~$d$ 作归纳即可得到结论。若 $d=0$，所有切割都是原子切割，由上面的
+  结果可以全部消去。若 $d>0$，上面的结果给出一个推导，其中所有秩~$d$
+  的切割都已换成秩~$<d$ 的切割。由于~$d$ 是原推导~$\pi$ 中切割的最大
+  秩，新推导中切割的最大秩便~$<d$，故可应用归纳假设。
+\end{proof}
+
+\end{document}

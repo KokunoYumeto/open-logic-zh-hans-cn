@@ -1,0 +1,95 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{ordinals}{opps}
+\olsection{后继序数与极限序数}
+
+接下来几章会大量使用序数，因此先引入几个简单概念会很有帮助。
+
+\begin{defn}
+对任意序数 $\alpha$，它的\emph{后继}是
+$\ordsucc{\alpha}=\alpha\cup\{\alpha\}$。若对某个序数~$\beta$ 有
+$\ordsucc{\beta}=\alpha$，就称 $\alpha$ 为\emph{后继}序数（successor ordinal）。若 $\alpha$
+既非空又不是后继序数，就称 $\alpha$ 为\emph{极限}序数（limit ordinal）。
+\end{defn}
+\noindent
+下面的结果说明，这正是恰当的\emph{后继}概念：
+
+\begin{prop}
+对任意序数 $\alpha$：
+\begin{enumerate}
+	\item $\alpha\in\ordsucc{\alpha}$；
+	\item $\ordsucc{\alpha}$ 是序数；
+	\item 不存在序数 $\beta$ 使得
+	$\alpha\in\beta\in\ordsucc{\alpha}$。
+	\end{enumerate}
+\end{prop}
+
+\begin{proof}
+显然，$\alpha\in\alpha\cup\{\alpha\}=\ordsucc{\alpha}$。同样，
+$\ordsucc{\alpha}$ 是由序数组成的传递集，所以由
+\olref[basic]{corordtransitiveord}，它是序数。不可能有
+$\alpha\in\beta\in\ordsucc{\alpha}$，因为那样便有 $\beta\in\alpha$ 或
+$\beta=\alpha$，与 \olref[basic]{ordordered} 矛盾。
+\end{proof}
+\noindent
+这还给出超限归纳（transfinite induction）证明的一种变体：
+
+\begin{thm}[简单超限归纳]\ollabel{simpletransrecursion}
+设公式 $\phi(x)$ 满足：
+\begin{enumerate}
+	\item $\phi(\emptyset)$；
+	\item 对任意序数 $\alpha$，若 $\phi(\alpha)$，则
+	$\phi(\ordsucc{\alpha})$；
+	\item 若 $\alpha$ 是极限序数且 $(\forall\beta\in\alpha)\phi(\beta)$，
+	则 $\phi(\alpha)$。
+\end{enumerate}
+那么 $\forall\alpha\phi(\alpha)$。
+\end{thm}
+
+\begin{proof}
+证明逆否命题。假设有某个序数使 $\lnot\phi$ 成立，令 $\gamma$ 为其中最小者。那么，
+或者 $\gamma=\emptyset$；或者对某个满足 $\phi(\alpha)$ 的 $\alpha$，有
+$\gamma=\ordsucc{\alpha}$；或者 $\gamma$ 是极限序数且
+$(\forall\beta\in\gamma)\phi(\beta)$。这三种情形分别与上述第一、第二、
+第三项矛盾，故不存在这样的 $\gamma$。
+\end{proof}
+\noindent
+最后再引入一个稍后会有用的记号：
+
+\begin{defn}\ollabel{defsupstrict}
+若 $X$ 是由序数组成的集合，则
+$\supstrict(X)=\bigcup_{\alpha\in X}\ordsucc{\alpha}$。
+\end{defn}
+\noindent
+这里的“lsub”取自“least strict upper bound（最小严格上界）”。\footnote{有些
+书用“$\text{sup}(X)$”表示它；另一些书则用“$\text{sup}(X)$”表示最小
+\emph{非严格}上界（least non-strict upper bound），也就是 $\bigcup X$。若 $X$ 有最大元 $\alpha$，这两个
+概念便不相同：最小\emph{严格}上界是 $\ordsucc{\alpha}$，最小\emph{非严格}
+上界则只是 $\alpha$。}下面的结果解释了这一点：
+
+\begin{prop}
+若 $X$ 是由序数组成的集合，则 $\supstrict(X)$ 是严格大于 $X$ 中每个序数的
+最小序数。
+\end{prop}
+
+\begin{proof}
+令 $Y=\Setabs{\ordsucc{\alpha}}{\alpha\in X}$，于是
+$\supstrict(X)=\bigcup Y$。由于序数是传递的，而且序数的每个元素都是序数，
+$\supstrict(X)$ 是由序数组成的传递集；所以由
+\olref[basic]{corordtransitiveord}，它是序数。
+
+若 $\alpha\in X$，则 $\ordsucc{\alpha}\in Y$，所以
+$\ordsucc{\alpha}\subseteq\bigcup Y=\supstrict(X)$，进而
+$\alpha\in\supstrict(X)$。因此 $\supstrict(X)$ 严格大于 $X$ 中每个序数。
+
+反过来，设 $\delta$ 是严格大于 $X$ 中每个序数的任意序数。若
+$\alpha\in\supstrict(X)$，则对某个 $\beta\in X$，有
+$\alpha\in\ordsucc{\beta}\in Y$，故 $\alpha\leq\beta<\delta$，从而
+$\alpha\in\delta$。所以 $\supstrict(X)\subseteq\delta$，即
+$\supstrict(X)\leq\delta$。因此 $\supstrict(X)$ 是 $X$ 的\emph{最小}严格
+上界。
+\end{proof}
+
+\end{document}

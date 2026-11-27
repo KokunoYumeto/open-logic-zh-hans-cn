@@ -1,0 +1,100 @@
+% Part: lambda-calculus
+% Chapter: church-rosser
+% Section: parallel-beta-eta-reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{cr}{pbe}
+
+\olsection{并行 $\beta\eta$-归约}
+
+本节证明并行~$\beta\eta$-归约具有 Church--Rosser 性质；它是与
+$\beta\eta$-归约相对应的并行归约概念。
+
+\begin{defn}[并行 $\beta\eta$-归约，$\beredpar$] \ollabel{defn:beredpar}
+  项上的\emph{并行 $\beta\eta$-归约}（$\beredpar$）归纳定义如下：
+  \begin{enumerate}
+    \item \ollabel{defn:beredpar1} $x \beredpar x$.
+    \item \ollabel{defn:beredpar2} 若~$N \beredpar N'$，则~$\lambd[x][N] \beredpar
+      \lambd[x][N']$.
+    \item \ollabel{defn:beredpar3} 若~$P \beredpar P'$ 且~$Q \beredpar Q'$，则~$PQ \beredpar
+      P'Q'$.
+    \item \ollabel{defn:beredpar4} 若~$N \beredpar N'$ 且~$Q \beredpar Q'$，则
+      $(\lambd[x][N])Q \beredpar \Subst{N'}{Q'}{x}$.
+    \item \ollabel{defn:beredpar5} 若~$N \beredpar N'$，则~$\lambd[x][Nx]
+      \beredpar N'$，条件是~$x \notin \FV{N}$。
+  \end{enumerate}
+\end{defn}
+
+\begin{thm}\ollabel{thm:refl}
+  $M \beredpar M$.
+\end{thm}
+
+\begin{proof}
+  留作练习。
+\end{proof}
+
+\begin{prob}
+  证明\olref[lam][cr][pbe]{thm:refl}。
+\end{prob}
+
+\begin{defn}[$\beta\eta$-完全展开]\ollabel{defn:becd}
+  $M$ 的\emph{$\beta\eta$-完全展开}~$\becd{M}$ 定义如下；当最后一条的
+  $\eta$-可约式情形适用时，该条优先于一般的抽象式条款：
+  \begin{align}
+    \becd{x} &= x \ollabel{defn:becd1} \\
+    \becd{(\lambd[x][N])} &= \lambd[x][\becd{N}] \ollabel{defn:becd2}\\
+    \becd{(PQ)} &= \becd{P}\becd{Q} && \text{若 $P$ 不是 $\lambd$-抽象式} 
+    \ollabel{defn:becd3} \\
+    \becd{((\lambd[x][N])Q)} &= \Subst{\becd{N}}{\becd{Q}}{x}
+                             \ollabel{defn:becd4} \\
+    \becd{(\lambd[x][Nx])} &= \becd{N} \ollabel{defn:becd5} && \text{若 $x
+                                                      \notin \FV{N}$}
+  \end{align}
+\end{defn}
+
+\begin{lem}\ollabel{lem:comp}
+  若~$M \beredpar M'$ 且~$R \beredpar R'$，则~$\Subst{M}{R}{y}
+  \beredpar \Subst{M'}{R'}{y}$.
+\end{lem}
+
+\begin{proof}
+  对~$M \beredpar M'$ 的!!{derivation}进行归纳。
+
+  前四种情形与\olref[pb]{lem:comp}完全相同。若最后一条规则是
+  \olref{defn:beredpar5}，则对某些~$x,N,N'$，$M$ 是
+  $\lambd[x][Nx]$，$M'$ 是~$N'$，其中~$x\notin\FV{N}$ 且
+  $N \beredpar N'$。要证明
+  $\Subst{(\lambd[x][Nx])}{R}{y} \beredpar \Subst{N'}{R'}{y}$，即
+  $\lambd[x][\Subst{N}{R}{y}x] \beredpar \Subst{N'}{R'}{y}$。
+  选取使所列代入有定义的代表元；于是~$x\neq y$ 且~$x\notin\FV{R}$。
+  再结合~$x\notin\FV{N}$，自由变元公式给出
+  $x\notin\FV{\Subst{N}{R}{y}}$。因此，由归纳假设及
+  \olref{defn:beredpar}\olref{defn:beredpar5}可得结论。
+\end{proof}
+
+\begin{lem}\ollabel{lem:cont}
+  若~$M \beredpar M'$，则~$M' \beredpar \becd{M}$。
+\end{lem}
+
+\begin{proof}
+  对~$M \beredpar M'$ 的!!{derivation}进行归纳。
+
+  前四种情形与\olref[pb]{lem:cont}中的相应情形相同。若最后一条规则是
+  \olref{defn:beredpar5}，则对某些~$x,N,N'$，$M$ 是
+  $\lambd[x][Nx]$，$M'$ 是~$N'$，其中~$x\notin\FV{N}$ 且
+  $N \beredpar N'$。要证明~$N' \beredpar \becd{(\lambd[x][Nx])}$，
+  即~$N' \beredpar \becd{N}$；这由归纳假设立即可得。
+\end{proof}
+
+\begin{thm}\ollabel{thm:cr}
+  $\beredpar$ 具有 Church--Rosser 性质。
+\end{thm}
+
+\begin{proof}
+  由\olref{lem:cont}立即可得。
+\end{proof}
+
+\end{document}

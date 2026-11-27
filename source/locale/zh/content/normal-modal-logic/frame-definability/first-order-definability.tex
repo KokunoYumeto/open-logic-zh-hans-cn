@@ -1,0 +1,70 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: first-order-definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{frd}{fol}
+
+\olsection{一阶可定义性}
+
+我们已经看到，框架可达关系的若干性质可由模态!!{formula}定义。例如，框架的
+对称性可由!!{formula}~\Ax{B}，即~$p\lif\Box\Diamond p$ 定义。迄今遇到的
+条件都能用一阶!!{formula}表达；所用!!a{language}只含一个二元
+!!{predicate}。例如，对称性由
+$\lforall[x][\lforall[y][(\Atom{Q}{x,y}\lif\Atom{Q}{y,x})]]$ 定义，意思是：
+若一阶!!{structure}~$\Struct{M}$ 满足~$\Domain{M}=W$ 且
+$\Assign{Q}{M}=R$，那么它满足上述公式当且仅当~$R$ 对称。这提示如下定义：
+
+\begin{defn}
+  若在一阶语言中存在!!a{sentence}~$!A$，并且该语言只含一个二元
+  !!{predicate}~$Q$，
+  使得~$\mModel{F}=\tuple{W,R}\in\mClass{F}$ 当且仅当满足
+  $\Domain{M}=W$ 与~$\Assign{Q}{M}=R$ 的一阶!!{structure}
+  $\Struct{M}$ 有~$\Sat{M}{!A}$，就称框架类~$\mClass{F}$
+  \emph{一阶可定义}（first-order definable）。
+\end{defn}
+
+事实表明，迄今所讨论的性质及定义它们的模态!!{formula}是特殊情形。并非每个
+!!{formula}都定义一个一阶可定义的框架类，也并非每个一阶可定义的框架类都能
+由模态公式定义。
+
+前一说法的反例由 Löb 公式给出：
+\begin{equation}
+\Box(\Box p \lif p) \lif \Box p. \tag{\Ax{W}}
+\end{equation}
+\Ax{W} 定义传递且逆良基（converse well-founded）的框架类。若不存在满足~$Rw_2w_1$、$Rw_3w_2$、
+……的无限序列~$w_1,w_2,\dots$，就称一个关系良基。例如，$\Nat$ 上的关系
+$<$ 是良基的，而~$\Int$ 上的关系~$<$ 不是。一个关系逆良基，当且仅当其
+逆关系良基。因此，逆良基关系（well-founded relation）中不存在满足~$Rw_1w_2$、$Rw_2w_3$、……的
+无限序列~$w_1,w_2,\dots$。
+
+不过，不存在定义传递逆良基关系的一阶!!{formula}。反设存在~$!F$，使
+$\Sat{M}{!F}$ 当且仅当~$R=\Assign{Q}{M}$ 传递且逆良基。令~$!A_n$ 为
+!!{formula}
+\[
+(\Atom{Q}{a_1,a_2} \land \dots \land
+    \Atom{Q}{a_{n-1},a_{n}})
+\]
+考察!!{formula}集
+\[
+\Gamma = \{!F, !A_1, !A_2, \dots\}.
+\]
+$\Gamma$ 的每个有限子集都可满足。令该子集中下标最大的公式为~$!A_k$，并令
+$\Domain{M_k}=\{1,\dots,k\}$、$\Assign{a_i}{M_k}=i$、
+$\Assign{Q}{M_k}=<$。由于~$\{1,\dots,k\}$ 上的~$<$ 传递且逆良基，
+$\Sat{M_k}{!F}$；按构造，对每个~$i\le k$ 还有~$\Sat{M_k}{!A_i}$。
+由一阶逻辑紧致性定理，$\Gamma$ 在某个!!{structure}~$\Struct{M}$ 中可满足。
+由假设和~$\Sat{M}{!F}$，关系~$\Assign{Q}{M}$ 逆良基。但显然，
+$\Assign{a_1}{M},\Assign{a_2}{M},\dots$ 会构成一个逆良基性所排除的无限序列。
+
+后一说法的反例由全关系性质给出：对每个~$u$ 与~$v$ 都有~$Ruv$。全关系框架
+由一阶公式~$\lforall[x][\lforall[y][\Atom{Q}{x,y}]]$ 定义。然而，没有任何
+模态公式恰好在所有全关系框架中有效。这是下面这个本身也很有意义的结果的
+推论：在全关系框架中有效的公式，恰好与在自反、对称且传递的框架中有效的
+公式相同。存在并非全关系框架的自反、对称且传递框架；所以每个在所有全关系
+框架中有效的!!{formula}，也会在某些非全关系框架中有效。
+
+\end{document}

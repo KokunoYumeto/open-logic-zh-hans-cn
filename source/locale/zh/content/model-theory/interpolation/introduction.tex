@@ -1,0 +1,23 @@
+% Part: model-theory
+% Chapter: interpolation
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mod}{int}{int}
+
+\olsection{引言}
+
+插值定理（interpolation theorem）陈述如下：设 $\Entails !A \lif !B$。则存在!!a{sentence}
+$!C$，使得 $\Entails !A \lif !C$ 且 $\Entails !C \lif !B$。此外，
+$!C$ 中的每个!!{constant}、!!{function}与!!{predicate}（$\eq$ 除外）
+都同时出现在 $!A$ 与~$!B$ 中。!!{sentence}~$!C$ 称为 $!A$ 与~$!B$
+的\emph{插值式}（interpolant）。
+
+插值定理本身就很有意义，但其主要重要性在于：可以用它证明理论中的
+可定义性结果，以及两个一致理论在什么条件下合并后仍是一致理论。前一个
+结果称为 Beth 可定义性定理（Beth definability theorem），后一个称为 Robinson 联合一致性定理（joint consistency theorem）。
+
+\end{document}

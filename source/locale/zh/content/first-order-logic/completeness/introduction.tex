@@ -1,0 +1,53 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{com}{int}}
+      {\olfileid[zh]{pl}{com}{int}}
+
+\olsection{引言}
+
+完备性定理是逻辑学最基本的结果之一。它有两种表述；我们将证明二者等价。第一种
+表述揭示了语义后承与!!{derivation}系统之间的根本关系：若!!^a{sentence}~$!A$
+是某些!!{sentence}~$\Gamma$ 的后承，则也存在一项!!{derivation}，确立
+$\Gamma \Proves !A$。因此，只要不证明那些实际上并非后承的结论，这个
+!!{derivation}系统就已经尽可能强。
+
+第二种表述是一个模型\iftag{notFOL}{（model）}{}存在性结果：每个一致的!!{sentence}集都可满足。一致性是证明论
+概念：它断言我们的!!{derivation}系统无法生成某些!!{derivation}。然而，仅仅因为
+从~$\Gamma$ 出发不存在某种!!{derivation}，为何就能保证存在
+\iftag{FOL}{!!a{structure}~$\Struct{M}$}{满足
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ 的!!{valuation}~$\pAssign{v}$}？早在完备性
+定理首次得到证明之前——事实上，在我们拥有今天的!!{derivation}系统之前——德国
+数学家大卫·希尔伯特就主张：数学理论的一致性保证其所谈论对象的存在。他在致
+戈特洛布·弗雷格的一封信中写道：
+\begin{quote}
+  如果任意给定的公理连同其一切后果彼此不矛盾，那么这些公理就是真的，而由公理
+  定义的事物也存在。对我而言，这就是真与存在的判准。
+\end{quote}
+弗雷格对此强烈反对。完备性定理的第二种表述表明，希尔伯特至少在如下意义上是对的：
+若这些公理一致，就存在\emph{某个}\iftag{FOL}{!!{structure}}{!!{valuation}}使它们
+全部为真。
+
+完备性定理——更确切地说，它的证明——之所以重要，并不只因为这些理由。它还有许多
+重要后果，其中一些将另行讨论。例如，确立 $\Gamma \Proves !A$ 的任何
+!!{derivation}都是有限的，因而只能使用~$\Gamma$ 中有限多个!!{sentence}。所以由
+完备性定理可知：若 $!A$ 是~$\Gamma$ 的后承，它已经是~$\Gamma$ 某个有限子集的
+后承。这称为\emph{紧致性}\iftag{notFOL}{（compactness）}{}。等价地，若 $\Gamma$ 的每个有限子集都一致，则
+$\Gamma$ 本身也必一致。
+
+紧致性定理虽可从完备性定理经由!!{derivation}间接推出，却也可以直接利用完备性定理
+的\emph{证明}来确立。这个证明从具有某种性质——一致性——的!!{sentence}集出发，
+由它构造一个具有相应性质的!!a{structure}（这里是满足该集合）。几乎相同的构造，
+若不从一致集而从“有限可满足”\iftag{notFOL}{（finitely satisfiable）}{}的!!{sentence}集出发，就能直接确立紧致性。
+\iftag{FOL}{这个构造还给出其他后果。例如，任何可满足的!!{sentence}集都有有限模型（finite model）
+  或!!a{denumerable}模型。（这一结果称为勒文海姆--斯科伦定理。）一般来说，从
+  !!{sentence}集构造!!{structure}的方法在逻辑学中经常使用，有时甚至也用于
+  哲学。}{}
+
+\end{document}

@@ -1,0 +1,105 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: kinds
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{fun}{kin}
+\olsection{函数的种类}
+
+\begin{explain}
+为最常遇到的几类函数建立一个分类体系会很有用。
+
+首先考察具有如下性质的函数：陪域中的每个元素都是函数的一个值。这样的函数称为
+!!{surjective}（surjective），可用\olref{fig:surjective} 表示。
+
+\begin{figure}[htbp]
+  \olasset{assets/diagrams/surjective.tikz}
+  \caption{!!{surjective}函数把陪域中的每个 !!{element} 都作为一个值。}
+  \ollabel{fig:surjective}
+\end{figure}
+\end{explain}
+
+\begin{defn}[!!{surjective}函数]
+函数 $f \colon A \rightarrow B$ 是\emph{!!{surjective}}，当且仅当 $B$
+也是~$f$ 的值域，即对每个 $y \in B$，至少有一个 $x \in A$ 使
+~$f(x) = y$。用符号表示为：
+\[
+  (\forall y \in B)(\exists x \in A)f(x) = y.
+\]
+称这样的函数为从 $A$ 到 $B$ 的 !!{surjection}。
+\end{defn}
+
+\begin{explain}
+要证明 $f$ 是 !!{surjection}，就需要证明~$f$ 的陪域中的每个对象都等于某个
+$f(x)$，其中 $x$ 是输入。
+
+注意，任意函数都会\emph{诱导}一个 !!{surjection}。事实上，给定函数
+$f \colon A \to B$，令 $f' \colon A \to \ran{f}$ 由
+$f'(x) = f(x)$ 定义。由于 $\ran{f}$ 的\emph{定义}就是
+$\Setabs{f(x) \in B}{x \in A}$，所以函数 $f'$ 必定是 !!{surjection}。
+\end{explain}
+
+\begin{explain}
+任意函数都会把每个可能的输入映射到唯一的输出。不过，还有一些函数从不把不同
+输入映射到同一输出。这样的函数称为 !!{injective}（injective），可用
+\olref{fig:injective} 表示。
+\begin{figure}[htbp]
+  \olasset{assets/diagrams/injective.tikz}
+  \caption{!!{injective}函数从不把两个不同的自变量映射到同一个值。}
+  \ollabel{fig:injective}
+\end{figure}
+\end{explain}
+
+\begin{defn}[!!{injective}函数]
+函数 $f \colon A \rightarrow B$ 是\emph{!!{injective}}，当且仅当对每个
+$y \in B$，至多有一个 $x \in A$ 使~$f(x) = y$。称这样的函数为从
+$A$ 到~$B$ 的 !!{injection}。
+\end{defn}
+
+\begin{explain}
+要证明 $f$ 是 !!{injection}，就需要证明：对任意 !!{element} $x$ 和 $y$，
+若它们属于~$f$ 的定义域且 $f(x)=f(y)$，则 $x=y$。
+\end{explain}
+
+\begin{ex}
+常值函数（constant function） $f\colon \Nat \to \Nat$ 由 $f(x) = 1$ 给出，它既不是
+!!{injective}，也不是 !!{surjective}。
+
+恒等函数（identity function） $f\colon \Nat \to \Nat$ 由 $f(x) = x$ 给出，它既是
+!!{injective}，也是 !!{surjective}。
+
+后继函数（successor function） $f \colon \Nat \to \Nat$ 由 $f(x) = x+1$ 给出，它是
+!!{injective}，但不是 !!{surjective}。
+  
+如下定义的函数 $f \colon \Nat \to \Nat$：
+\[
+  f(x) =
+  \begin{cases}
+    \frac{x}{2} & \text{若 $x$ 为偶数} \\
+    \frac{x+1}{2} & \text{若 $x$ 为奇数。}
+  \end{cases}
+\]
+是 !!{surjective}，但不是 !!{injective}。
+\end{ex}
+
+\begin{explain}
+我们经常需要考察同时为 !!{injective} 和 !!{surjective} 的函数。这样的函数
+称为 !!{bijective}（bijective），如\olref{fig:bijective} 所示。!!{bijection} 有时也称为
+\emph{一一对应}（one-to-one correspondence），因为它把陪域中的元素与定义域中的元素唯一地配对。
+\begin{figure}[htbp]
+  \olasset{assets/diagrams/bijective.tikz}
+  \caption{!!{bijective}函数把陪域中的元素与定义域中的元素唯一地配对。}
+  \ollabel{fig:bijective}
+\end{figure}
+\end{explain}
+
+\begin{defn}[!!{bijection}]
+函数 $f \colon A \to B$ 是\emph{!!{bijective}}，当且仅当它同时为
+!!{surjective} 和 !!{injective}。称这样的函数为从 $A$ 到~$B$ 的
+!!{bijection}（也可说 $A$ 与~$B$ 之间的双射）。
+\end{defn}
+
+\end{document}

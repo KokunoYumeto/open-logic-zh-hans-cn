@@ -1,0 +1,136 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{card-arithmetic}{ch}
+
+\olsection{连续统假设}
+
+前面的结果正确地暗示：如果能够保证无限基数与 $2$ 的幂“直截了当地配合”，
+也就是由 \olref[opps]{lem:SizePowerset2Exp}，与取幂集运算直截了当地配合，
+那么基数幂会相当\emph{容易}。但我们不能假定无限基数对幂集运算确实如此
+配合。
+
+为逐步说明这一点，先引入一些方便的记号。
+
+\begin{defn}
+令 $\cardsucc{\cardfont{a}}$ 表示严格大于 $\cardfont{a}$ 的最小基数，并定义
+两个无限序列：
+\begin{align*}
+	\aleph_{0} &\defis \omega & 		
+	\beth_{0} &\defis \omega\\
+	\aleph_{\alpha \ordplus 1} &\defis \cardsucc{(\aleph_{\alpha})} &
+	\beth_{\alpha+1} &\defis \cardexpo{2}{\beth_{\alpha}}\\
+	\aleph_{\alpha} &\defis \bigcup_{\beta< \alpha} \aleph_{\beta} &
+	\beth_{\alpha} &\defis \bigcup_{\beta < \alpha}\beth_{\beta} & \text{当 $\alpha$ 是极限序数时。}
+	\end{align*}
+\end{defn}
+
+对 $\cardsucc{\cardfont{a}}$ 的定义是正当的，因为
+\olref[cardinals][classing]{lem:NoLargestCardinal} 告诉我们：对每个基数
+$\cardfont{a}$，都存在一个更大的基数；而超限归纳保证其中有一个\emph{最小}
+基数。$\aleph$ 与 $\beth$ 两个序列的其余部分由超限递归给出。
+
+“$\aleph$”记号由康托尔引入；这是希伯来字母 \emph{aleph}（阿列夫），既是
+希伯来字母表的第一个字母，也是希伯来语“无限”一词的首字母。“$\beth$”
+记号由皮尔士（Peirce）引入；\emph{beth}（贝特）是希伯来字母表的第二个字母。
+\footnote{皮尔士在 1900 年 12 月写给康托尔的一封信中使用了这一记号。
+遗憾的是，他还在信中给出了一个错误论证，声称当
+$\alpha\geq\omega$ 时 $\beth_\alpha$ 不存在。}这些记号给出了无限基数。
+
+\begin{prop}
+对每个序数 $\alpha$，$\aleph_\alpha$ 和 $\beth_\alpha$ 都是基数。
+\end{prop}
+
+\begin{proof}
+两条结论都可由简单的超限归纳得到。由
+\olref[cardinals][classing]{omegaisacardinal}，
+$\aleph_0=\beth_0=\omega$ 是基数。若 $\aleph_\alpha$ 和
+$\beth_\alpha$ 都是基数，则 $\aleph_{\alpha+1}$ 和
+$\beth_{\alpha+1}$ 按定义就是基数。在极限步骤，由
+\olref[cardinals][classing]{unioncardinalscardinal}，一组基数的并集仍是
+基数。
+\end{proof}
+\noindent
+此外，每个无限基数都是某个 $\aleph$：
+
+\begin{prop}
+若 $\cardfont{a}$ 是无限基数，则存在唯一的 $\gamma$ 使
+$\cardfont{a}=\aleph_\gamma$。
+\end{prop}
+
+\begin{proof}
+按无限基数作超限归纳。基础情形由
+$\omega=\aleph_0$ 给出。作为归纳假设，设每个满足
+$\omega\leq\cardfont{b}<\cardfont{a}$ 的基数 $\cardfont{b}$ 都可唯一写成
+$\aleph_{\gamma_\cardfont{b}}$。若对某个无限基数 $\cardfont{b}$ 有
+$\cardfont{a}=\cardsucc{\cardfont{b}}$，则
+$\cardfont{a}=\cardsucc{(\aleph_{\gamma_\cardfont{b}})}=
+\aleph_{\gamma_\cardfont{b}+1}$。若 $\cardfont{a}>\omega$ 且不是任何基数的
+后继基数（successor cardinal），则所有较小的无限基数在 $\cardfont{a}$ 中共尾；由于基数是序数，
+有
+\[
+\cardfont{a}=\bigcup_{\substack{\omega\leq\cardfont{b}<\cardfont{a}\\
+\cardfont{b}\text{ 是基数}}}\cardfont{b}
+=\bigcup_{\substack{\omega\leq\cardfont{b}<\cardfont{a}\\
+\cardfont{b}\text{ 是基数}}}\aleph_{\gamma_\cardfont{b}}
+=\aleph_\gamma,
+\]
+其中
+$\gamma=\bigcup_{\substack{\omega\leq\cardfont{b}<\cardfont{a}\\
+\cardfont{b}\text{ 是基数}}}\gamma_\cardfont{b}$。最后，$\aleph$ 序列严格
+递增，所以这样的 $\gamma$ 唯一。
+\end{proof}
+
+既然每个无限基数都是某个 $\aleph$，自然会问：每个无限基数也都是某个
+$\beth$ 吗？如果确实如此，那么无限基数便会与取幂集运算“直截了当地配合”。
+这正是下面的假设：
+
+\begin{defish}
+\emph{广义连续统假设}（GCH）：对所有 $\alpha$，
+$\aleph_\alpha=\beth_\alpha$。
+\end{defish}
+
+此外，若 GCH 成立，就能大幅化简基数幂。特别地，对这里所讨论的无限基数
+$\cardfont{b}<\cardfont{a}$，可以证明
+$\cardfont{a}\leq\cardexpo{\cardfont{a}}{\cardfont{b}}\leq
+\cardsucc{\cardfont{a}}$。继而还能给出精确条件，判定两种可能性中哪一种成立
+（即 $\cardfont{a}=\cardexpo{\cardfont{a}}{\cardfont{b}}$，还是
+$\cardexpo{\cardfont{a}}{\cardfont{b}}=\cardsucc{\cardfont{a}}$）。
+\footnote{该条件由\emph{共尾性}（cofinality）决定。}
+
+但是，GCH 是一个\emph{假设}，而不是\emph{定理}。事实上，
+\citet{Godel1938} 证明：若 $\ZFC$ 相容，则
+$\ZFC+\text{GCH}$ 也相容。后来人们又发现，同样可以向 $\ZFC$ 加入
+$\lnot$GCH。考察 GCH 最简单的非平凡\emph{实例}：
+
+\begin{defish}
+\emph{连续统假设}（CH）：$\aleph_1=\beth_1$。
+\end{defish}
+
+\citet{Cohen1963} 证明：若 $\ZFC$ 相容，则
+$\ZFC+\lnot\text{CH}$ 也相容。因此，连续统假设独立于 $\ZFC$。
+
+之所以称为连续统假设，是因为“连续统”是实数直线 $\Real$ 的另一个名称。
+\olref[opps]{continuumis2aleph0} 告诉我们
+$\card{\Real}=\beth_1$。所以，连续统假设断言：自然数的基数
+$\aleph_0=\beth_0$ 与连续统的基数 $\beth_1$ 之间不存在任何基数。
+
+既然（G）CH 独立于 $\ZFC$，应当如何看待它们的\emph{真值}？这里有\emph{很多}
+话可说；事实上，近来的许多富有成果的集合论研究都在考察这些问题。不过，
+至少有两点值得简要强调。
+
+第一，从这些形式独立性结果并不能\emph{立即}推出 GCH 或 CH 的真值是
+\emph{不确定的}。也许只需再加入一些我们认为自然的公理，就能以某种方式
+解决这个问题。哥德尔本人就主张应作如此回应。
+
+第二，CH 独立于 $\ZFC$ 固然\emph{令人惊讶}，却绝非字面意义上的
+\emph{难以置信}。关键不过是：就 $\ZFC$ 所告诉我们的而言，从一个基数走向
+它的后继基数，可能需要比简单取幂集更精细的工具。
+ %取幂集运算把我们从层级的一个阶段带到它的后继阶段（从 $V_{\alpha}$ 到
+ %$V_{\alpha+1}$）。
+
+说明这两点之后，若想进一步了解，就需要转向对这场争论各有立场的哲学家和
+数学家。\footnote{不过，可以先读 \citet[\S15.6]{Potter2004}。}
+
+\end{document}

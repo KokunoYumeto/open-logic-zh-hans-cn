@@ -1,0 +1,108 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: representable-comp
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{req}{rpc}
+\olsection{$\Th{Q}$ 中可表示的函数都是可计算的}
+
+我们将证明，每个在~$\Th{Q}$ 中可表示的函数都是可计算的。首先须证明一个
+关于~$\Th{Q}$ 中可表示函数的引理。
+
+\begin{lem}\ollabel{lem:rep-q}
+  若~$f(x_0,\dots,x_k)$ 在~$\Th{Q}$ 中可表示，则存在
+  !!a{formula}~$!A_f(x_0,\dots,x_k,y)$，使得
+  \[
+  \Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{m})
+  \quad\text{当且仅当}\quad m = f(n_0, \dots, n_k).
+  \]
+\end{lem}
+
+\begin{proof}
+  “如果”方向就是
+\olref[int]{defn:representable-fn}\olref[int]{defn:rep:a}。“只有当”方向
+如下。假设
+$\Th{Q}\Proves !A_f(\num{n_0},\dots,\num{n_k},\num{m})$，但
+$m\neq f(n_0,\dots,n_k)$。令~$l=f(n_0,\dots,n_k)$。由
+\olref[int]{defn:representable-fn}\olref[int]{defn:rep:a}，
+$\Th{Q}\Proves !A_f(\num{n_0},\dots,\num{n_k},\num{l})$。由
+\olref[int]{defn:representable-fn}\olref[int]{defn:rep:b}，
+$\Th{Q}\Proves
+\lforall[y][(!A_f(\num{n_0},\dots,\num{n_k},y)\lif \num{l}=y)]$。
+利用逻辑以及假设
+$\Th{Q}\Proves !A_f(\num{n_0},\dots,\num{n_k},\num{m})$，可得
+$\Th{Q}\Proves\eq[\num{l}][\num{m}]$。另一方面，由
+\olref[bre]{lem:q-proves-neq}，
+$\Th{Q}\Proves\eq/[\num{l}][\num{m}]$。于是~$\Th{Q}$ 不一致。
+但这是不可能的，因为标准模型满足~$\Th{Q}$（见
+  \olref[mod][mar][stm]{prop:thq-standard}），即~$\Sat{N}{\Th{Q}}$；
+而由可靠性定理，可满足理论总是一致的
+（\tagrefs{prfAX/{fol:axd:sou:cor:consistency-soundness},
+prfSC/{fol:seq:sou:cor:consistency-soundness},
+prfND/{fol:ntd:sou:cor:consistency-soundness},
+prfTab/{fol:tab:sou:cor:consistency-soundness}}）。
+\end{proof}
+
+\begin{lem}
+每个在~$\Th{Q}$ 中可表示的函数都是可计算的。
+\end{lem}
+
+\begin{proof}
+先说明这一结论为何成立的直观思路。为计算~$f$，可以这样做：列出算术语言中
+所有可能的!!{derivation}~$\delta$；这可以机械地完成。逐一检验它是否为由
+$\Th{Q}$ 出发得到形如
+$!A_f(\num{n_0},\dots,\num{n_k},\num{m})$ 的!!a{formula}之
+!!a{derivation}，其中~$!A_f$ 是\olref{lem:rep-q}中在~$\Th{Q}$ 内表示
+$f$ 的!!{formula}。若是，则由\olref{lem:rep-q}，
+$m=f(n_0,\dots,n_k)$，因而找到了~$f$ 的值。搜索必定终止，因为
+$\Th{Q}\Proves
+!A_f(\num{n_0},\dots,\num{n_k},\num{f(n_0,\dots,n_k)})$，所以最终会找到
+适当的~$\delta$。
+
+这还不够精确，因为该过程操作的是!!{derivation}与!!{formula}，而不只是数；
+我们也尚未准确说明为何可以机械地“列出所有可能的!!{derivation}”。不过，前面
+已经看到，可以用哥德尔数编码项、!!{formula}和!!{derivation}；我们还引入了
+精确的计算模型，即一般递归函数。关系~$\Prf[\Th{Q}](d,y)$ 在且仅在~$d$ 是
+从~$\Th{Q}$ 的公理出发得到哥德尔数为~$y$ 的!!{formula}之
+!!a{derivation}的哥德尔数时成立；前面已经证明它是（原始）递归的。还会用到
+原始递归函数~$\fn{num}$（\olref[art][trm]{prop:num-primrec}）和
+$\fn{Subst}$（\olref[art][sub]{prop:subst-primrec}）。利用这些函数，可以
+通过极小化定义~$f$；因此~$f$ 是递归的。
+
+首先定义
+\begin{multline*}
+  A(n_0, \dots, n_k, m) = \\
+  \fn{Subst}(\fn{Subst}(\dots\fn{Subst}(\Gn{!A_f}, \fn{num}(n_0), \Gn{x_0}),\\ \dots),
+  \fn{num}(n_k),  \Gn{x_k}), \fn{num}(m), \Gn{y})
+\end{multline*}
+这个式子看似复杂，其实无非是函数
+$A(n_0,\dots,n_k,m)=
+\Gn{!A_f(\num{n_0},\dots,\num{n_k},\num{m})}$。
+
+现在考虑关系~$R(n_0,\dots,n_k,s)$：当~$(s)_0$ 是由~$\Th{Q}$ 出发得到
+$!A_f(\num{n_0},\dots,\num{n_k},\num{(s)_1})$ 的
+!!a{derivation}之哥德尔数时，该关系成立：
+\[
+R(n_0, \dots, n_k, s) \quad\text{当且仅当}\quad \Prf[\Th{Q}]((s)_0, A(n_0,
+\dots, n_k, (s)_1))
+\]
+如果能找到使~$R(n_0,\dots,n_k,s)$ 成立的~$s$，就找到了数对
+$(s)_0$ 与~$(s)_1$，其中~$(s)_0$ 是由~$\Th{Q}$ 出发得到
+$!A_f(\num{n_0},\dots,\num{n_k},\num{(s)_1})$ 的
+!!a{derivation}之哥德尔数。因此，寻找~$s$ 就相当于在直观证明中寻找
+数对~$d,m$；而“寻找”这种~$s$ 的可计算函数可以用正规极小化定义。请注意，
+$R$ 是正规的：对每个~$n_0,\dots,n_k$，都存在!!a{derivation}~$\delta$
+见证
+$\Th{Q}\Proves
+!A_f(\num{n_0},\dots,\num{n_k},\num{f(n_0,\dots,n_k)})$，所以取
+$s=\tuple{\Gn{\delta},f(n_0,\dots,n_k)}$ 时，
+$R(n_0,\dots,n_k,s)$ 成立。因此可将~$f$ 写成
+\[
+f(n_0,\dots,n_{k}) = (\umin{s}{R(n_0, \dots, n_k, s)})_1.
+\]
+\end{proof}
+
+\end{document}

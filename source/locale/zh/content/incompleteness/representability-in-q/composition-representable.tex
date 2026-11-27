@@ -1,0 +1,99 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: composition-representable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{req}{cmp}
+\olsection{复合在~$\Th{Q}$ 中可表示}
+
+设~$h$ 由下式定义：
+\[
+h(x_0,\dots,x_{l-1}) = f(g_0(x_0,\dots,x_{l-1}), \dots,
+g_{k-1}(x_0,\dots,x_{l-1})).
+\]
+并且已经找到了分别表示函数~$f,g_0,\dots,g_{k-1}$ 的!!{formula}
+$!A_f,!A_{g_0},\dots,!A_{g_{k-1}}$。需要找到一个表示~$h$ 的
+!!a{formula}~$!A_h$。
+
+先从所有函数均为一元函数的简单情形入手，即考虑~$h(x)=f(g(x))$。若
+$!A_f(y,z)$ 表示~$f$，而~$!A_g(x,y)$ 表示~$g$，则需要一个表示~$h$
+的!!a{formula}~$!A_h(x,z)$。注意，$h(x)=z$ 当且仅当存在~$y$，使
+$z=f(y)$ 且~$y=g(x)$。（若~$h(x)=z$，则~$g(x)$ 就是这样的~$y$；
+反之，若存在这样的~$y$，则由~$y=g(x)$ 和~$z=f(y)$ 可得
+$z=f(g(x))$。）这表明
+$\lexists[y][(!A_g(x,y)\land !A_f(y,z))]$ 是~$!A_h(x,z)$ 的合适候选。
+只须验证~$\Th{Q}$ 能证明相应的!!{formula}。
+
+\begin{prop}
+\ollabel{prop:rep1}
+若~$h(n)=m$，则~$\Th{Q}\Proves !A_h(\num n,\num m)$。
+\end{prop}
+
+\begin{proof}
+设~$h(n)=m$，即~$f(g(n))=m$。令~$k=g(n)$。于是
+\begin{align*}
+  \Th{Q} & \Proves !A_g(\num{n}, \num{k})
+  \intertext{因为~$!A_g$ 表示~$g$；并且}
+  \Th{Q} & \Proves !A_f(\num{k}, \num{m})
+  \intertext{因为~$!A_f$ 表示~$f$。所以}
+  \Th{Q} & \Proves !A_g(\num{n}, \num{k}) \land !A_f(\num{k}, \num{m})
+  \intertext{从而还有}
+  \Th{Q} & \Proves \lexists[y][(!A_g(\num{n}, y) \land !A_f(y, \num{m}))],
+\end{align*}
+也就是~$\Th{Q}\Proves !A_h(\num n,\num m)$。
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:rep2}
+若~$h(n)=m$，则
+$\Th{Q}\Proves\lforall[z][(!A_h(\num n,z)\lif\eq[z][\num m])]$。
+\end{prop}
+
+\begin{proof}
+设~$h(n)=m$，即~$f(g(n))=m$。令~$k=g(n)$。于是
+\begin{align*}
+  \Th{Q} & \Proves \lforall[y][(!A_g(\num{n}, y) \lif \eq[y][\num{k}])]
+  \intertext{因为~$!A_g$ 表示~$g$；并且}
+  \Th{Q} & \Proves \lforall[z][(!A_f(\num{k}, z) \lif \eq[z][\num{m}])]
+  \intertext{因为~$!A_f$ 表示~$f$。只需运用少量逻辑，便可进一步证明}
+  \Th{Q} & \Proves \lforall[z][(\lexists[y][(!A_g(\num{n}, y) \land
+      !A_f(y, z))] \lif \eq[z][\num{m}])].
+\end{align*}
+也就是
+$\Th{Q}\Proves\lforall[z][(!A_h(\num n,z)\lif\eq[z][\num m])]$。
+\end{proof}
+
+同一思路也适用于~$f$ 和~$g_i$ 的元数大于~$1$ 的一般情形。
+
+\begin{prop}
+\ollabel{prop:rep-composition}
+若~$!A_f(y_0,\dots,y_{k-1},z)$ 在~$\Th{Q}$ 中表示
+$f(y_0,\dots,y_{k-1})$，而对每个~$i<k$，
+$!A_{g_i}(x_0,\dots,x_{l-1},y)$ 在~$\Th{Q}$ 中表示
+$g_i(x_0,\dots,x_{l-1})$，则
+\begin{multline*}
+  \lexists[y_0\dots][\lexists[y_{k-1}][(!A_{g_0}(x_0,\dots,x_{l-1},y_0) \land
+      \dots \land {}]]\\
+  !A_{g_{k-1}}(x_0,\dots,x_{l-1},y_{k-1}) \land !A_f(y_0,\dots,y_{k-1},z))
+\end{multline*}
+表示
+\[
+h(x_0, \dots, x_{l-1}) = f(g_0(x_0, \dots, x_{l-1}), \dots, g_{k-1}(x_0,
+\dots, x_{l-1})).
+\]
+\end{prop}
+
+\begin{proof}
+留作练习。
+\end{proof}
+
+\begin{prob}
+以\olref[inc][req][cmp]{prop:rep1}和
+\olref[inc][req][cmp]{prop:rep2}的证明为指引，详细完成
+\olref[inc][req][cmp]{prop:rep-composition}的证明。
+\end{prob}
+
+\end{document}

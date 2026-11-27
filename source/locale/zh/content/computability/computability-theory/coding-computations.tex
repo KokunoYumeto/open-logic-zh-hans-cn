@@ -1,0 +1,34 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: coding-computations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{cod}
+\olsection{计算的编码}
+
+在每一种计算模型中，都可以完成以下工作：
+\begin{enumerate}
+\item 系统地描述可计算函数的\emph{定义}。例如，可以把图灵机的描述、
+  递归定义或某种程序设计语言中的程序看成这样的定义。
+\item 对于由某个定义给出的函数以及一个给定输入，描述该函数计算过程的
+  完整记录。例如，一次图灵机计算可以由各计算步骤的配置（configuration，机器状态和纸带（tape）
+  内容）所成的序列描述。
+\item 检验某个候选计算记录（computation record），是否确实记录了具有给定定义的可计算函数在
+  给定输入上的计算过程（该函数在此输入上有定义，也就是计算会停机）。
+\item 从这样一份完整计算记录的描述中，提取函数在给定输入上的值。例如，
+  停机的图灵机计算在最后一步的纸带内容就是所得值。
+\end{enumerate}
+
+利用编码，可以为可计算函数的每个描述指派一个数值\emph{指标}，并且能够
+以可计算方式从指标恢复相应指令。同样，一次计算的完整记录也能编码为单个
+数。这样得到的算术关系“$s$ 编码了指标为~$e$ 的函数在输入~$x$ 上的计算
+记录”，以及函数“编码为~$s$ 的计算序列之输出”，都是可计算的；事实上，
+它们都是原始递归的。
+
+这个基本事实非常有力，使我们能够独立于所选计算模型，证明一系列有关
+可计算性的深刻而重要的结果。
+
+\end{document}

@@ -1,0 +1,64 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: transitivity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cnt}{min}{tra}
+
+\olsection{传递性}
+
+对实质蕴涵，链式规则成立：$!A\lif !B,!B\lif !C\Entails !A\lif !C$。
+换言之，实质蕴涵具有传递性。反事实条件句也如此吗？考察 Stalnaker 提出的
+下面这个例子。
+\begin{quote}
+  如果 J.~埃德加·胡佛生来是俄国人，他就会成为共产主义者。
+
+  如果 J.~埃德加·胡佛是共产主义者，他就会成为叛国者。
+
+  所以，如果 J.~埃德加·胡佛生来是俄国人，他就会成为叛国者。
+\end{quote}
+假设胡佛并非出生在美国，而是在他实际出生的同一时间出生于俄国；那么他会
+在苏联长大并成为共产主义者。因此，第一个前提为真。类似地，单独考察时，
+第二个前提也为真。然而，结论为假：如果胡佛出生在苏联，他很可能会成为
+坚定的共产主义者，而不是（对本国的）叛国者。Stalnaker--Lewis 分析支持
+这一直观的真值指派。与我们的世界最接近、而唯一变化是胡佛出生地的可能世界，
+是胡佛成长为苏联良好公民的世界。第一前提和结论的前件在这个最近世界中为真；
+胡佛在其中是忠诚的共产党成员，因而不是叛国者。不过，要评价第二个前提，
+必须考察另一个世界：胡佛身为共产主义者的最近世界。在那个世界中，他出生于
+美国，后来改变立场，因而成了叛国者。\footnote{当然，要体会这个例子的力量，
+  我们必须接受若干形而上学和政治假设，例如胡佛有可能由俄国父母所生，
+  或者二十世纪五十年代美国的共产主义者是其本国的叛国者。}
+
+\begin{prob}
+  为反事实条件句传递性的失效找一个有说服力的直观例子。
+\end{prob}
+
+\begin{ex}\ollabel{ex:trans-counterex}
+  球面语义使这一推理无效；也就是说，$p\cif q,q\cif r\Entails/
+  p\cif r$。考察模型 $\mModel{M}=\tuple{W,O,V}$，其中
+  $W=\{w,w_1,w_2\}$，$O_w=\{\{w\},\{w,w_1\},\{w,w_1,w_2\}\}$，
+  $V(p)=\{w_2\}$，$V(q)=\{w_1,w_2\}$，且 $V(r)=\{w_1\}$。
+  存在容纳~$p$ 的球面 $S=\{w,w_1,w_2\}$，而 $p\lif q$ 在其中所有
+  世界处都为真，所以 $\mSat{M}{p\cif q}[w]$。另有容纳~$q$ 的球面
+  $S'=\{w,w_1\}$，并且对每个 $u\in S'$ 都有
+  $\mSat{M}{q\lif r}[u]$，所以 $\mSat{M}{q\cif r}[w]$。然而，容纳~$p$
+  的球面 $\{w,w_1,w_2\}$ 包含世界~$w_2$，而
+  $\mSat/{M}{p\lif r}[w_2]$。
+\end{ex}
+
+\begin{prob}
+  画出与 \olref[cnt][min][tra]{ex:trans-counterex} 中反例对应的球面图。
+\end{prob}
+
+\begin{prob}
+  在 \olref[cnt][min][tra]{ex:trans-counterex} 中，$w_2$ 是胡佛出生于
+  俄国、是共产主义者而不是叛国者的世界；$w_1$ 是胡佛出生于美国、
+  是共产主义者且是叛国者的世界。在这个模型中，$w_1$ 比 $w_2$ 更接近
+  $w$。这一点是必需的吗？你能否给出一个反例，而不假设“胡佛出生于俄国”
+  比“胡佛是共产主义者”离实际情况更远？
+\end{prob}
+
+\end{document}

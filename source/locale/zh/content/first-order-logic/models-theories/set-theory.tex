@@ -1,0 +1,154 @@
+% Part: first-order-logic
+% Chapter: models-theories
+% Section: set-theory
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{mat}{set}
+
+\olsection{集合论}
+
+几乎全部数学都可以在集合论中展开。用集合论发展数学涉及若干事项。首先，
+需要为关系~$\in$ 给出一组公理。人们已经提出多种不同的公理系统，其中对
+$\in$ 的性质所作规定有时彼此冲突。称为~$\Log{ZFC}$ 的公理系统，即带选择
+公理的策梅洛--弗兰克尔集合论，格外突出：它是迄今使用和研究最广泛的系统，
+因为事实证明，它的公理足以证明数学家期望能够证明的几乎所有结论。但在确立
+这一点之前，首先必须弄清楚我们究竟如何\emph{表达}数学家想要表达的一切。
+作为起点，这种语言不含!!{constant}或!!{function}；所以乍看之下，我们能否
+谈论特定集合（如~$\emptyset$ 或~$\Nat$）、能否谈论集合上的运算（如
+$X \cup Y$ 和~$\Pow{X}$），似乎都不清楚，更不用说关系与函数这类还涉及
+集合以外对象的其他构造了。
+
+首先，“是……的元素”并不是我们关心的唯一关系；“是……的子集”似乎几乎
+同样重要。不过，我们可以用“是……的元素”来\emph{定义}“是……的子集”。
+为此，必须在集合论的语言中找到!!a{formula}~$!A(x, y)$，使一对集合
+~$\tuple{X, Y}$ 满足它，当且仅当 $X \subseteq Y$。而~$X$ 是~$Y$ 的
+子集，恰好发生在~$X$ 的所有!!{element}也都是~$Y$ 的!!{element}时。
+因此，可以用下列公式定义~$\subseteq$：
+\[
+\lforall[z][(z \in x \lif z \in y)]
+\]
+此后，每当想在公式中使用关系~$\subseteq$ 时，都可以改用这个公式（适当替换
+$x$ 和~$y$，并在必要时重命名约束变量~$z$）。例如，集合的外延性是指：
+如果任意集合~$x$ 和~$y$ 互相包含，那么~$x$ 和~$y$ 必须是同一个集合。
+这可以表达为
+$\lforall[x][\lforall[y][((x \subseteq y \land y \subseteq x) \lif x = y)]]$；
+若用上面的定义替换~$\subseteq$，则可以表达为
+\[
+\lforall[x][\lforall[y][((\lforall[z][(z \in x \lif z \in y)] \land
+    \lforall[z][(z \in y \lif z \in x)]) \lif x = y)]].
+\]
+这实际上就是~$\Log{ZFC}$ 的一条公理，即“外延公理”（axiom of extensionality）。
+
+语言中没有表示~$\emptyset$ 的!!{constant}，但可以用
+$\lnot \lexists[y][y \in x]$ 表达“$x$ 是空的”。于是，“$\emptyset$ 存在”
+便成为!!{sentence}~$\lexists[x][\lnot \lexists[y][y \in x]]$。
+这是~$\Log{ZFC}$ 的另一条公理。（注意，外延公理蕴涵空集只有一个。）
+每当想在集合论的语言中谈论~$\emptyset$ 时，都要把它写成“存在一个空集合，
+并且……”。例如，为表达~$\emptyset$ 是每个集合的子集这一事实，可以写成
+\[
+\lexists[x][(\lnot\lexists[y][y \in x] \land \lforall[z][x \subseteq
+    z])]
+\]
+其中，$x \subseteq z$ 当然还须再用它的定义替换。
+
+要谈论~$X \cup Y$ 和~$\Pow{X}$ 这样的集合运算，也必须使用类似技巧。
+集合论的语言中没有函数符号，但可以分别用下列公式表达函数关系
+$X \cup Y = Z$ 与~$\Pow{X} = Y$：
+\begin{align*}
+& \lforall[u][((u \in x \lor u \in y) \liff u \in z)]\\
+& \lforall[u][(u \subseteq x \liff u \in y )]
+\end{align*}
+因为~$X \cup Y$ 的!!{element}恰好是~$X$ 的!!{element}或~$Y$ 的
+!!{element}，而~$\Pow{X}$ 的!!{element}恰好是~$X$ 的子集。不过，这并不
+允许我们把~$x \cup y$ 或~$\Pow{x}$ 当作项来使用；我们只能使用定义关系
+$X \cup Y = Z$ 和~$\Pow{X} = Y$ 的完整!!{formula}。事实上，我们还不知道
+这些关系是否会得到满足，也就是说，还不知道并集和幂集是否总是存在。例如，
+!!{sentence}~$\lforall[x][\lexists[y][\Pow{x} = y]]$ 是~$\Log{ZFC}$
+的另一条公理（幂集公理（axiom of power set））。
+
+那么怎样谈论有序对或函数呢？这里必须说明如何把有序对和函数看作特殊种类的
+集合。一种定义有序对~$\tuple{x, y}$ 的方法，是令它等于集合
+$\{\{x\}, \{x, y\}\}$。但与前面一样，我们不能引入一个为该集合命名的
+!!a{function}；只能定义关系~$\tuple{x, y} = z$，也就是
+$\{\{x\}, \{x, y\}\} = z$：
+\[
+\lforall[u][(u \in z \liff (\lforall[v][(v \in u \liff v = x)] \lor
+  \lforall[v][(v \in u \liff (v = x \lor v = y))]))]
+\]
+这说明，$z$ 的!!{element}~$u$ 恰好是以~$x$ 为唯一!!{element}的集合，
+或者以~$x$ 和~$y$ 为仅有的!!{element}的集合（换言之，恰好是等于
+$\{x\}$ 或等于~$\{x, y\}$ 的集合）。有了这个定义，还可以表达进一步的
+内容，例如~$X \times Y = Z$：
+\[
+\lforall[z][(z \in Z \liff \lexists[x][\lexists[y][(x \in
+        X \land y \in Y \land \tuple{x, y} = z)]])]
+\]
+
+函数~$f \colon X \to Y$ 可以看作关系~$f(x) = y$，也就是有序对集
+$\Setabs{\tuple{x,y}}{f(x) = y}$。于是，可以说集合~$f$ 是从~$X$ 到~$Y$
+的函数，如果：（a）它是一个关系~$\subseteq X \times Y$；（b）它是完全的，
+即对所有~$x \in X$，都存在某个~$y \in Y$ 使~$\tuple{x, y} \in f$；
+并且（c）它是单值的，即每当
+$\tuple{x, y}, \tuple{x, y'} \in f$ 时都有~$y = y'$（因为函数值必须唯一）。
+所以，“$f$ 是从~$X$ 到~$Y$ 的函数”可以写成：
+\begin{align*}
+ \lforall[u][(u \in f \lif {}] & \lexists[x][\lexists[y][(x \in X \land y \in
+      Y \land \tuple{x, y} = u)]]) \land {}\\
+ \lforall[x][(x \in X \lif {}] &
+      (\lexists[y][(y \in Y \land \mathrm{maps}(f, x, y))] \land {}\\
+& (\lforall[y][\lforall[y'][((\mathrm{maps}(f, x, y) \land
+    \mathrm{maps}(f, x, y')) \lif y = y')]]))
+\end{align*}
+其中，$\mathrm{maps}(f, x, y)$ 是
+$\lexists[v][(v \in f \land \tuple{x, y} = v)]$ 的缩写（这个!!{formula}
+表达“$f(x) = y$”）。
+
+现在，表达~$f\colon X \to Y$ 是!!{injective}也并不困难。例如：
+\begin{multline*}
+ f \colon X \to Y \land \lforall[x][\lforall[x'][((x \in X \land x' \in
+     X \land {}]] \\
+ \lexists[y][(\mathrm{maps}(f, x, y) \land \mathrm{maps}(f,
+        x', y))]) \lif x = x')
+\end{multline*}
+函数~$f\colon X \to Y$ 是!!{injective}，当且仅当每当~$f$ 把
+$x, x' \in X$ 映射到同一个~$y$ 时，都有~$x = x'$。若把这个公式缩写为
+$\mathrm{inj}(f, X, Y)$，我们就已经能够在集合论的语言中陈述康托尔定理这样
+并非平凡的结论：不存在从~$\Pow{X}$ 到~$X$ 的!!{injective}函数：
+\[
+\lforall[X][\lforall[Y][(\Pow{X} = Y \lif
+    \lnot\lexists[f][\mathrm{inj}(f, Y, X)])]]
+\]
+
+人们或许会认为，集合论还需要另一条公理，以保证每个定义性质都对应一个集合。
+如果~$!A(x)$ 是集合论的一个公式，其中变量~$x$ 自由出现，可以考虑
+!!{sentence}
+\[
+\lexists[y][\lforall[x][(x \in y \liff !A(x))]].
+\]
+这个!!{sentence}断言存在集合~$y$，其!!{element}恰好是所有满足~$!A(x)$
+的~$x$。这个模式称为“概括原则”（comprehension principle）。它看起来十分有用，但不幸的是，它并不相容。
+令~$!A(x) \ident \lnot x \in x$，概括原则便断言
+\[
+\lexists[y][\lforall[x][(x \in y \liff x \notin x)]],
+\]
+即断言存在由所有不以自身为!!{element}的集合组成的集合。这样的集合不可能
+存在——这就是罗素悖论。事实上，$\Log{ZFC}$ 包含这个原则的一个受限而且
+相容的版本，即分离原则（separation principle）：
+\[
+\lforall[z][\lexists[y][\lforall[x][(x \in y \liff (x \in z \land
+      !A(x))]]].
+\]
+
+\begin{prob}
+给出一个证明下列关系的!!a{derivation}，从而说明概括原则不相容：
+\[
+\lexists[y][\lforall[x][(x \in y \liff x \notin x)]] \Proves \lfalse.
+\]
+先证明
+$(A \lif \lnot A) \land (\lnot A \lif A) \Proves \lfalse$
+可能会有所帮助。
+\end{prob}
+\end{document}

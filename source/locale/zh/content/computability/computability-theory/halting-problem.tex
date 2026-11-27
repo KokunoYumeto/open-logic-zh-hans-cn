@@ -1,0 +1,87 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: halting-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{hlt}
+\olsection{停机问题}
+
+根据构造，通用部分可计算函数~$\fn{Un}(e,x)$ 有定义，当且仅当编码为
+~$e$ 的函数在输入~$x$ 上的计算产生一个值。自然会问：能否判定这种情形
+是否发生？答案是否定的。对于图灵机计算模型，这意味着，给定一台图灵机和
+一个输入，判定该机器是否在此输入上停机是计算上不可判定的。因此，下面的
+定理称为“停机问题的不可判定性”。这里给出两个证明：第一个延续前文的
+思路，第二个则更直接。
+
+\begin{thm}
+\ollabel{thm:halting-problem}
+令
+\[
+h(e, x)  =
+\begin{cases}
+1 & \text{若\/ $\fn{Un}(e,x)$ 有定义} \\
+0 & \text{否则。}
+\end{cases}
+\]
+则 $h$ 不可计算。
+\end{thm}
+
+\begin{proof}
+假设 $h$ 可计算。下面说明，这将使我们能够定义一个通用可计算函数。令
+\[
+\fn{Un'}(e,x) =
+\begin{cases}
+\fn{Un}(e,x) & \text{若 $h(e,x)=1$} \\
+0 & \text{否则。}
+\end{cases}
+\]
+此时 $\fn{Un'}(e,x)$ 是全函数，并且在~$h$ 可计算时也可计算。例如，
+可以通过原始递归定义 $g$：
+\begin{align*}
+g(0, e, x) & \simeq 0 \\
+g(y+1, e, x) & \simeq \fn{Un}(e,x);
+\end{align*}
+then
+\[
+\fn{Un'}(e,x) \simeq g(h(e,x),e,x).
+\]
+由于凡是 $\fn{Un}(e,x)$ 有定义之处，$\fn{Un'}(e,x)$ 都与它相等，
+$\fn{Un'}$ 对那些恰好为全函数的部分可计算函数是通用的。这与
+\olref[nou]{thm:no-univ}矛盾。
+\end{proof}
+
+\begin{proof}
+假设 $h(e,x)$ 可计算。定义函数 $g$：
+\[
+g(x) =
+\begin{cases}
+  0                & \text{若 $h(x,x)=0$} \\
+  \fundefined & \text{否则。}
+\end{cases}
+\]
+函数 $g$ 是部分可计算的。例如，可把它定义为
+$\umin{y}{h(x,x)=0}$。所以存在某个~$e$，使每个~$x$ 都满足
+$g(x)\simeq\fn{Un}(e,x)$。$g$ 在 $e$ 处是否有定义？若有，则根据~$g$
+的定义，$h(e,e)=0$；根据~$h$ 的定义，这说明 $\fn{Un}(e,e)$ 没有定义。
+但由 $g(x)\simeq\fn{Un}(e,x)$，$g(e)$ 也应没有定义，矛盾。另一方面，
+若 $g(e)$ 没有定义，则 $h(e,e)\neq0$，因而 $h(e,e)=1$。于是
+$\fn{Un}(e,e)$ 有定义；再由 $g(x)\simeq\fn{Un}(e,x)$，$g(e)$ 也应
+有定义，又得矛盾。
+\end{proof}
+
+\begin{tagblock}{TMs}
+\begin{explain}
+也可以用图灵机描述这个论证。假设存在图灵机~$H$，它以图灵机~$E$ 的描述
+和输入~$x$ 为输入，并判定 $E$ 在~$x$ 上是否停机。于是可以构造另一台
+图灵机~$G$：它接受单个输入~$x$，运行 $H$ 来判定指标为~$x$ 的机器
+$M_x$ 是否在输入~$x$ 上停机，然后采取相反行动。也就是说，若 $H$ 报告
+$M_x$ 在~$x$ 上停机，$G$ 就进入无限循环；若 $H$ 报告 $M_x$ 不停机，
+$G$ 就停机。那么，$G$ 以自身指标为输入时是否停机？上面的论证表明，它
+停机当且仅当它不停机，矛盾。因此，不可能存在这样的图灵机~$H$。
+\end{explain}
+\end{tagblock}
+
+\end{document}

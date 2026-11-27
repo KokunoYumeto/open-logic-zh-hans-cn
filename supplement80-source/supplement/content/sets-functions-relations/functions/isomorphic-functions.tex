@@ -1,0 +1,38 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: isomorphisms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+
+\begin{document}
+\typeout{OLSUP-UNIT OLP-ZH-0717}
+
+\olfileid[zh]{sfr}{fun}{iso}
+\olsection{同构}
+
+\begin{explain}
+\emph{同构}是保持所联系集合之结构的双射；这里的结构由集合的!!{element}
+之间成立的关系决定。考察两个集合 $X=\{1,2,3\}$ 与 $Y=\{4,5,6\}$。
+这两个集合都带有后继、小于和大于关系。两集合之间的同构，就是保持这些
+结构的!!a{bijection}。因此，!!a{bijective}函数 $f\colon X\to Y$ 是同构，
+如果 $i<j$ 当且仅当 $f(i)<f(j)$，$i>j$ 当且仅当 $f(i)>f(j)$，并且
+$j$ 是 $i$ 的后继当且仅当 $f(j)$ 是 $f(i)$ 的后继。
+\end{explain}
+
+\begin{defn}[同构]
+设 $U$ 是有序对 $\langle X,R\rangle$，$V$ 是有序对
+$\langle Y,S\rangle$，其中 $X$ 与 $Y$ 是集合，$R$ 与 $S$ 分别是
+$X$ 与 $Y$ 上的关系。从 $X$ 到 $Y$ 的!!{bijection}~$f$ 称为从 $U$
+到 $V$ 的\emph{同构}，当且仅当它保持关系结构；也就是说，对任意
+$x_1,x_2\in X$，$\tuple{x_1,x_2}\in R$ 当且仅当
+$\tuple{f(x_1),f(x_2)}\in S$。
+\end{defn}
+
+\begin{ex}
+考察集合 $X=\{1,2,3\}$、$Y=\{4,5,6\}$，以及小于关系和大于关系。
+函数 $f\colon X\to Y$（其中 $f(x)=7-x$）是 $\tuple{X,<}$ 与
+$\tuple{Y,>}$ 之间的同构。
+\end{ex}
+
+\end{document}

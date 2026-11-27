@@ -1,0 +1,57 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{story}{blv}
+
+\olsection{附录：Frege 的基本规律 V}
+
+我们在 \olref[rus]{sec} 中说明，Russell 把他的悖论表述为 Frege 在
+\emph{Grundgesetze} 中勾勒的体系所面临的一个问题。Frege 的体系并未直接
+表述朴素概括原则。因此，本附录将非常简要地说明 Frege 的体系\emph{确实}
+包含什么，以及它与朴素概括原则和 Russell 悖论有何关系。
+
+Frege 的体系是\emph{二阶}的，旨在表述\emph{概念的外延}（extension of a concept）这一概念。
+\footnote{严格地说，Frege 试图形式化一个更一般的概念，即函数的“值域”。
+  概念的外延是这一更一般概念的特例。详情见
+  \citet[pp.\ 8--9]{Heck2012}。}我们采用受 Frege 启发的记号，用
+$\fregeext{x}{F(x)}$ 表示\emph{概念~$F$ 的外延}。这个装置把一个
+\emph{谓词}“$F$”转化为一个（一阶）\emph{项}“$\fregeext{x}{F(x)}$”。
+Frege 利用这一装置给出了如下成员关系\emph{定义}：
+\[
+	a \in b =_\text{df} \exists G(b = \fregeext{x}{G(x)} \land Ga)
+\]
+粗略地说，$a\in b$ 当且仅当 $a$ 落在某个以~$b$ 为外延的概念之下。
+（注意，量词“$\exists G$”是二阶的。）Frege 还主张如下原则，即
+\emph{基本规律 V}（Basic Law V）：
+$$\fregeext{x}{F(x)} = \fregeext{x}{G(x)} \liff \forall x (Fx \liff Gx)$$
+粗略地说，两个概念具有相同外延，当且仅当恰好相同的对象落在二者之下。
+（同样，“$F$”与“$G$”都处在谓词位置。）现在，一个简单原则把成员关系与
+性质满足联系起来：
+
+\begin{lem}[在 \emph{Grundgesetze} 中]\ollabel{lem:Fregeextensions}
+$\forall F \forall a(a \in \fregeext{x}{F(x)} \liff Fa)$
+\end{lem}
+
+\begin{proof} 
+固定 $F$ 与 $a$。由成员关系的定义，$a\in\fregeext{x}{F(x)}$ 当且仅当
+$\exists G(\fregeext{x}{F(x)}=\fregeext{x}{G(x)}\land Ga)$；由基本规律 V，
+这又当且仅当 $\exists G(\forall x(Fx\liff Gx)\land Ga)$；由初等二阶逻辑，
+最后这又当且仅当 $Fa$。
+\end{proof}
+
+由此几乎立即得到朴素概括原则：
+
+\begin{lem}[在 \emph{Grundgesetze} 中]
+$\forall F \exists s \forall a (a \in s \liff Fa)$
+\end{lem}
+
+\begin{proof}
+固定 $F$。由 \olref{lem:Fregeextensions} 得
+$\forall a(a\in\fregeext{x}{F(x)}\liff Fa)$；再由存在概括，得到
+$\exists s\forall a(a\in s\liff Fa)$。由于 $F$ 是任意的，结论成立。
+\end{proof}
+
+令 $F$ 由 $\forall x(Fx\liff x\notin x)$ 给出，便得到 Russell 悖论。
+
+\end{document}

@@ -1,0 +1,43 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: terms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{syn}{trm}
+\olsection{项}
+
+lambda 演算的项由无穷多个变元~$\Obj{v_0},\Obj{v_1},\dots$、符号
+“$\lambd$”以及括号归纳构成。我们用~$x,y,z,\dots{}$ 表示变元，用
+$M,N,P,\dots{}$ 表示项。
+
+\begin{defn}[项] \ollabel{defn:term}
+lambda 演算的\emph{项}集归纳定义如下：
+\begin{enumerate}
+  \item \ollabel{defn:term-var} 若~$x$ 是变元，则~$x$ 是项。
+  \item \ollabel{defn:term-abs} 若~$x$ 是变元且~$M$ 是项，则
+    $(\lambd[x][M])$ 是项。
+  \item \ollabel{defn:term-app} 若~$M,N$ 都是项，则~$(MN)$ 是项。
+\end{enumerate}
+\end{defn}
+
+若项~$(\lambd[x][M])$ 按照\olref{defn:term-abs}构成，就称它是一次
+\emph{抽象}的结果，并称~$\lambd[x]$ 中的~$x$ 为\emph{!!{parameter}}。
+按照\olref{defn:term-app}构成的项~$(MN)$ 是一次\emph{应用}的结果。
+
+上述定义中的项都是全括号化的。这种写法可能相当累赘；项
+$(\lambd[x][((\lambd[x][x])(\lambd[x][(xx)]))])$ 就说明了这一点。我们将引入
+省略括号的约定。不过，这个正式定义使我们很容易按照\olref{defn:term}判断一个
+项是怎样构成的。例如，构成项
+$(\lambd[x][((\lambd[x][x])(\lambd[x][(xx)]))])$ 的最后一步必定是以~$x$
+为!!{parameter}的抽象。它是对项~$((\lambd[x][x])(\lambd[x][(xx)]))$ 进行抽象
+而得；后者则是两个项的应用。这两个项又各自是抽象的结果，如此等等。
+
+\begin{prob}
+说明~$(\lambd[g][(\lambd[x][(g (x x))])
+  (\lambd[x][(g (x x))])])$ 的构成过程。
+\end{prob}
+
+\end{document}

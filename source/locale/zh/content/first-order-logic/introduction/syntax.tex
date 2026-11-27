@@ -1,0 +1,42 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: syntax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{int}{syn}
+
+\olsection{句法}
+
+首先必须精确说明，哪些符号串算作一阶逻辑的!!{sentence}。稍后我们会正式
+完成这项工作；眼下先通过例子来考察。一阶逻辑的基本构件——它的词汇——
+分为两部分。第一部分是用来陈述特定事情或指称特定对象的符号。我们用
+!!{constant}（constant symbol）指称对象，再用!!{predicate}（predicate symbol）陈述关于所指对象的事情。例如，
+可以用!!a{constant}~$\Obj a$ 指称某个对象，再用!!{sentence}~
+$\Atom{\Obj P}{\Obj a}$ 陈述关于它的事情。如果你心中已为“$\Obj a$”和
+“$\Obj P$”赋予意义，就可以把 $\Atom{\Obj P}{\Obj a}$ 读作一个自然语言
+句子（初学形式逻辑时，你很可能已经这样做过）。有了这类简单的一阶逻辑
+!!{sentence}，就可以利用词汇的第二部分——逻辑符号（联结词和量词）——
+构造更复杂的句子。例如，可以形成
+$(\Atom{\Obj P}{\Obj a} \land \Atom{\Obj Q}{\Obj b})$ 或
+$\lexists[\Obj x][\Atom{\Obj P}{\Obj x}]$ 这样的表达式。
+
+为了给出严格元逻辑研究所需的精确语义定义和!!{derivation}系统规则，我们
+首先必须精确定义什么算作一阶逻辑的!!a{sentence}。基本思路不难理解：仅用
+!!{predicate}和!!{constant}就能形成一些简单的!!{sentence}，例如
+$\Atom{\Obj P}{\Obj a}$；再用联结词和量词从它们形成更复杂的句子。但我们
+究竟可以依照哪些规则形成更复杂的!!{sentence}？这些规则必须明确，否则
+“一阶逻辑的!!{sentence}”就没有得到足够精确的定义。这里有几个问题。第一，
+必须让恰当的符号串且仅让这些符号串算作!!{sentence}。第二，定义方式必须
+使我们能够对\emph{所有}!!{sentence}作数学证明。最后，还必须精确定义一些
+对!!{sentence}的基本运算，例如“把每个 $\Obj x$ 在~$!A$ 中换成~$\Obj b$”。
+困难在于，一阶逻辑中的量词和!!{variable}使这种操作的正确做法并不完全
+显然。例如，$\lexists[\Obj x][\Atom{\Obj P}{\Obj a}]$ 应否算作
+!!a{sentence}？$\lexists[\Obj x][\lexists[\Obj x][\Atom{\Obj P}{\Obj x}]]$
+又如何？“把 $\Obj x$ 换成~$\Obj b$，这一操作施于
+$(\Atom{\Obj P}{\Obj x} \land \lexists[\Obj x][\Atom{\Obj P}{\Obj x}])$”
+的结果应当是什么？
+
+\end{document}

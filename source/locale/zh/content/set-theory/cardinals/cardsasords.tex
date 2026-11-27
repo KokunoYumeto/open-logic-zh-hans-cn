@@ -1,0 +1,117 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{cardinals}{cardsasords}
+\olsection{作为序数的基数}
+
+事实上，我们的基数理论将（毫不遮掩地）直接借用序数理论。也就是说，我们
+会把基数定义为某些特定的序数。具体定义如下：
+
+\begin{defn}\ollabel{defcardinalasordinal}
+若 $A$ 可以被良序化，则 $\card{A}$ 是满足 $\cardeq{A}{\gamma}$ 的最小
+序数 $\gamma$。对任意序数 $\gamma$，若且唯若
+$\gamma=\card{\gamma}$，称 $\gamma$ 为一个\emph{基数}。
+\end{defn}
+
+刚才我们用了“$A$ 可以被良序化”这一说法。数学中的情形几乎总是如此：这里
+的模态措辞只是对一个存在性断言的非正式说法；“$A$ 可以被良序化”无非是说
+“存在一个使 $A$ 成为良序集的关系”。
+
+不过，\olref{defcardinalasordinal} 有一个难处。我们希望\emph{每个}集合都
+有大小，也就是说，对每个 $A$ 都存在 $\card{A}$。然而，刚才的定义以条件句
+开头：“\emph{若} $A$ 可以被良序化……”。如果某个集合 $A$ 不能被良序化，
+那么这个定义根本无法给出对象 $\card{A}$。
+
+因此，要使用 \olref{defcardinalasordinal}，就必须保证每个集合都能被良序
+化。遗憾的是，$\ZF$ 并不提供这一保证。所以，若要采用
+\olref{defcardinalasordinal}，我们只能加入一条新公理，例如：
+\begin{axiom}[良序公理]
+每个集合都可以被良序化。
+\end{axiom}
+我们将在 \olref[choice][]{chap} 中讨论良序公理（well-ordering axiom）是否可接受。但从现在开始，
+我们将直接使用它。借助这条公理，很容易证明
+\olref{defcardinalasordinal} 所定义的基数确实存在，并具有良好的性质：
+
+\begin{lem}\ollabel{lem:CardinalsExist}
+对每个集合 $A$：
+\begin{enumerate}
+	\item\ollabel{cardaexists} $\card{A}$ 存在且唯一；
+	\item\ollabel{cardaapprox}  $\cardeq{\card{A}}{A}$;
+	\item\ollabel{cardaidem}  $\card{A}$ 是基数，即
+	$\card{A} = \card{\card{A}}$;
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+固定 $A$。由良序公理，存在良序 $\tuple{A,R}$。由
+\olref[ordinals][ordtype]{thmOrdinalRepresentation}，$\tuple{A,R}$
+与唯一的序数 $\beta$ 同构。因此 $\cardeq{A}{\beta}$。由超限归纳，存在唯一
+的最小序数 $\gamma$ 使 $\cardeq{A}{\gamma}$。所以
+$\card{A}=\gamma$，这就证明了 \olref{cardaexists} 和
+\olref{cardaapprox}。为证明 \olref{cardaidem}，注意若
+$\delta\in\gamma$，则由 $\gamma$ 的选取可知
+$\cardless{\delta}{A}$；又因等势性是等价关系
+（\olref[sfr][siz][equ]{equinumerosityisequi}），也有
+$\cardless{\delta}{\gamma}$。故 $\gamma=\card{\gamma}$。
+%也可反证：假设存在序数 $\delta\in\gamma$ 且
+%$\cardeq{\gamma}{\delta}$。由于 $\cardeq{A}{\gamma}$，由等势性的传递性
+%（\olref[sfr][siz][equ]{equinumerosityisequi}）得到
+%$\cardeq{A}{\delta}$，这与 $\gamma$ 是满足
+%$\cardeq{A}{\gamma}$ 的最小序数相矛盾。
+\end{proof}
+
+下面的结果不仅保证康托尔原理，还给出更多结论。（注意，基数继承序数的次序，
+即 $\cardfont{a}<\cardfont{b}$ 当且仅当
+$\cardfont{a}\in\cardfont{b}$。在陈述中，对于已知是基数的对象，我们会使用
+哥特体字母（Fraktur letter）。这是相当标准的做法。另一种常见写法是使用希腊字母——
+因为基数也是序数——但从字母表中部选取，例如 $\kappa,\lambda$。）
+\begin{lem}\ollabel{lem:CardinalsBehaveRight}
+对任意集合 $A$ 和 $B$：
+\begin{align*}
+	\cardeq{A}{B} &\text{ 当且仅当 } \card{A} = \card{B}\\
+	\cardle{A}{B} &\text{ 当且仅当 } \card{A} \leq \card{B}\\
+	\cardless{A}{B}&\text{ 当且仅当 } \card{A} < \card{B}
+\end{align*}
+\end{lem}
+
+\begin{proof}
+我们证明第二条的从左向右方向（其余情形类似，留作练习）。考察下图：
+\begin{center}
+	\begin{tikzpicture}
+	\node (nodea) {$A$};
+	\node[right = 6em of nodea] (nodeb) {$B$};
+	\node[below = 2em of nodea] (nodecarda) {$\card{A}$};
+	\node[below = 2em of nodeb] (nodecardb) {$\card{B}$};
+	\draw[->] (nodea)--(nodeb);
+	\draw[<->] (nodea)--(nodecarda);
+	\draw[<->] (nodeb)--(nodecardb);
+	\draw[->, dashed] (nodecarda)--(nodecardb);
+\end{tikzpicture}
+\end{center}
+双向箭头表示!!{bijection}；\olref{lem:CardinalsExist} 保证它们存在。假设
+$\cardle{A}{B}$，便存在!!a{injection} $A\to B$。沿箭头依次从
+$\card{A}$ 到 $A$、到 $B$、再到 $\card{B}$，就得到!!a{injection}
+$\card{A}\to\card{B}$（图中的虚线箭头）。
+\end{proof}\noindent
+还可以利用 \olref{lem:CardinalsBehaveRight} 重新证明施罗德-伯恩斯坦定理。
+该定理断言：若 $\cardle{A}{B}$ 且 $\cardle{B}{A}$，则
+$\cardeq{A}{B}$。我们曾将其陈述为
+\olref[sfr][siz][sb]{thm:schroder-bernstein}，并更早在
+\olref[sfr][infinite][card-sb]{sec} 中费了一番功夫才给出证明。现在来看：
+
+\begin{proof}[施罗德-伯恩斯坦定理的再证明]
+若 $\cardle{A}{B}$ 且 $\cardle{B}{A}$，则由
+\olref{lem:CardinalsBehaveRight}，$\card{A}\leq\card{B}$ 且
+$\card{B}\leq\card{A}$。因此由三歧律及
+\olref{lem:CardinalsBehaveRight}，$\card{A}=\card{B}$ 且
+$\cardeq{A}{B}$。
+\end{proof}
+\noindent
+这个证明虽然非常简单，却隐含地依赖替换原则（用于得到
+\olref[ordinals][ordtype]{thmOrdinalRepresentation}）和良序公理（用于保证
+\olref{lem:CardinalsBehaveRight}）。相比之下，
+\olref[sfr][infinite][card-sb]{sec} 中的证明要独立得多（事实上，在
+$\Zminus$ 中就可以完成）。
+
+\end{document}

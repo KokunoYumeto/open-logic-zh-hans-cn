@@ -1,0 +1,259 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: proofs-in-lk
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{art}{plk}
+\olsection{$\Log{LK}$ 中的\usetoken{P}{derivation}}
+
+\begin{explain}
+要把!!{derivation}算术化，必须用数表示!!{derivation}。!!{derivation}是相继式
+组成的树，其中每个推理还带有标签，因此最自然的做法是采用递归表示：把一个
+!!{derivation}表示为一个元组，其分量依次是终相继式、标签，以及通向最后一步
+推理各前提的子!!{derivation}之表示。
+\end{explain}
+
+\begin{defn}
+若~$\Gamma$ 是!!{sentence}的有限序列，
+$\Gamma = \tuple{!A_1, \dots, !A_n}$，则
+$\Gn{\Gamma} = \tuple{\Gn{!A_1}, \dots, \Gn{!A_n}}$。
+
+若~$\Gamma \Sequent \Delta$ 是相继式，则它的哥德尔数为
+\[
+\Gn{\Gamma \Sequent \Delta} = \tuple{\Gn{\Gamma}, \Gn{\Delta}}.
+\]
+
+若~$\pi$ 是~$\Log{LK}$ 中的!!a{derivation}，则~$\Gn{\pi}$ 定义如下：
+\begin{enumerate}
+\item 若~$\pi$ 仅由初始相继式~$\Gamma \Sequent \Delta$ 组成，则
+  \[
+    \Gn{\pi}=\tuple{0, \Gn{\Gamma \Sequent \Delta}}.
+  \]
+\item 若~$\pi$ 的最后一步推理有一个或两个前提，结论为
+  $\Gamma \Sequent \Delta$，而~$\pi_1$ 和~$\pi_2$ 是分别以最后一步推理的
+  各前提结尾的直接子证明（immediate subproof），则在一前提和两前提情形下，$\Gn{\pi}$ 分别为
+  \begin{align*}
+    & \tuple{1, \Gn{\pi_1}, \Gn{\Gamma \Sequent \Delta}, k} \text{，或}\\
+    & \tuple{2, \Gn{\pi_1}, \Gn{\pi_2}, \Gn{\Gamma \Sequent \Delta}, k}.
+  \end{align*}
+  其中，$k$ 根据最后一步推理所用的规则由下表给出：
+
+  \begin{tabular}{lccccccc}
+    \text{规则：} & \LeftR{\Weakening} & \RightR{\Weakening} &
+    \LeftR{\Contraction} & \RightR{\Contraction} &
+    \LeftR{\Exchange} & \RightR{\Exchange} \\
+    $k$：& 1 & 2 & 3 & 4 & 5 & 6 \\[2ex]
+    \text{规则：} & \LeftR{\lnot} & \RightR{\lnot} &
+    \LeftR{\land} & \RightR{\land} &
+    \LeftR{\lor} & \RightR{\lor} \\
+    $k$：& 7 & 8 & 9 & 10 & 11 & 12 \\[2ex]
+    \text{规则：} & \LeftR{\lif} & \RightR{\lif} &
+    \LeftR{\lforall} & \RightR{\lforall} &
+    \LeftR{\lexists} & \RightR{\lexists} \\
+    $k$：& 13 & 14 & 15 & 16 & 17 & 18 \\[2ex]
+    \text{规则：} & \Cut & = \\
+    $k$：& 19 & 20
+  \end{tabular}
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+  考虑如下非常简单的!!{derivation}：
+  \begin{prooftree}
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B \fCenter !A$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\fCenter (!A \land !B) \lif !A$
+  \end{prooftree}
+  初始相继式的哥德尔数为
+  $p_0 = \tuple{0,\Gn{!A \Sequent !A}}$。以~$\LeftR{\land}$ 的结论结尾的
+  !!{derivation}之哥德尔数为
+  $p_1 = \tuple{1, p_0, \Gn{!A \land !B \Sequent !A}, 9}$（第一个分量是
+  $1$，因为~$\LeftR{\land}$ 有一个前提；随后是结论
+  $!A \land !B \Sequent !A$ 的哥德尔数；$9$ 是~$\LeftR{\land}$ 的编码）。
+  因此，整个!!{derivation}的哥德尔数是
+  $\tuple{1, p_1, \Gn{\Sequent (!A \land !B) \lif !A)}, 14}$，即
+  \[
+  \tuple{1, \tuple{1, \tuple{0, \Gn{!A \Sequent !A}}, \Gn{!A \land !B \Sequent !A}, 9},
+    \Gn{\Sequent (!A \land !B) \lif !A}, 14}.
+  \]
+\end{ex}
+
+\begin{explain}
+选定!!{derivation}的表示后，还必须证明能够以原始递归方式操作这些
+!!{derivation}，并同样表达其基本性质和关系。有些运算很简单：例如，给定
+!!a{derivation}的哥德尔数~$p$，
+$\fn{EndSequent}(p) = (p)_{(p)_0+1}$ 给出其终相继式的哥德尔数，而
+$\fn{LastRule}(p) = (p)_{(p)_0+2}$ 给出其最后一条规则的编码。性质
+$\fn{Sequent}(s)$ 定义为
+\[
+  \len{s} = 2 \land \bforall{i<\len{(s)_0} + \len{(s)_1}}{\fn{Sent}(((s)_0 \concat (s)_1)_i)}.
+\]
+它在且仅在~$s$ 是一个由!!{sentence}组成的相继式之哥德尔数时成立。另一些
+任务困难得多；下面至少概述如何完成。目标是证明，“$\pi$ 是由~$\Gamma$ 出发
+得到~$!A$ 的!!a{derivation}”是关于~$\pi$ 与~$!A$ 的哥德尔数的原始递归关系。
+\end{explain}
+
+\begin{prop}\ollabel{prop:followsby}
+  性质~$\fn{Correct}(p)$ 在且仅在哥德尔数为~$p$ 的!!{derivation}~$\pi$
+  的最后一步推理正确时成立；该性质是原始递归的。
+\end{prop}
+
+\begin{proof}
+  $\Gamma \Sequent \Delta$ 是初始相继式，如果存在!!a{sentence}~$!A$，
+  使~$\Gamma \Sequent \Delta$ 就是~$!A \Sequent !A$；或者存在项~$t$，
+  使~$\Gamma \Sequent \Delta$ 就是
+  $\emptyset \Sequent \eq[t][t]$。用哥德尔数表示，
+  $\fn{InitSeq}(s)$ 成立，当且仅当
+  \begin{align*}
+  &\bexists{x < s}{} (\fn{Sent}(x) \land
+  s = \tuple{\tuple{x},\tuple{x}})
+  \lor {}\\
+  &\bexists{t<s}{} (\fn{Term}(t) \land
+  s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}}).
+  \end{align*}
+
+  还须对每条推理规则~$R$ 证明关系~$\fn{FollowsBy}_R(p)$ 是原始递归的。
+  $\fn{FollowsBy}_R(p)$ 在且仅在下述情形成立：$p$ 是!!{derivation}~$\pi$
+  的哥德尔数，并且~$\pi$ 的终相继式可由~$\pi$ 的各直接子!!{derivation}（immediate subderivation），
+  通过正确应用~$R$ 得到。
+
+  一个简单情形是规则~$\RightR{\land}$。如果~$\pi$ 以正确的
+  $\RightR{\land}$ 推理结尾，其形式如下：
+  \begin{prooftree}
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\Gamma \fCenter \Delta, !B$
+
+    \RightLabel{\RightR\land}
+    \BinaryInf$\Gamma \fCenter \Delta, !A \land !B$
+  \end{prooftree}
+  因此，!!{derivation}~$\pi$ 的最后一步推理是~$\RightR{\land}$ 的正确应用，
+  当且仅当存在!!{sentence}序列~$\Gamma$ 和~$\Delta$，以及两个
+  !!{sentence}~$!A$、$!B$，使~$\pi_1$ 的终相继式为
+  $\Gamma \Sequent \Delta, !A$，$\pi_2$ 的终相继式为
+  $\Gamma \Sequent \Delta, !B$，而~$\pi$ 的终相继式为
+  $\Gamma \Sequent \Delta, !A \land !B$。只须把这些条件转换成哥德尔数。
+  若~$s = \Gn{\Gamma \Sequent \Delta}$，则
+  $(s)_0 = \Gn{\Gamma}$ 且~$(s)_1 = \Gn{\Delta}$。所以，
+  $\fn{FollowsBy}_{\RightR{\land}}(p)$ 成立，当且仅当
+\begin{align*}
+& \bexists{g < p}{\bexists{d < p}{\bexists{a < p}{\bexists{b < p}{\quad}}}} \\
+& \qquad \fn{EndSequent}(p) =
+  \tuple{g, d \concat
+    \tuple{\Gn{(} \concat a \concat \Gn{\land} \concat b \concat \Gn{)}}} \land {} \\
+& \qquad \fn{EndSequent}((p)_1) = \tuple{g, d \concat \tuple{a}} \land {}\\
+& \qquad \fn{EndSequent}((p)_2) = \tuple{g, d \concat \tuple{b}} \land {}\\
+& \qquad (p)_0 = 2 \land \fn{LastRule}(p) = 10.
+\end{align*}
+这些行依次表达：存在哥德尔数为~$g$ 的序列~$\Gamma$、哥德尔数为~$d$ 的
+序列~$\Delta$、哥德尔数为~$a$ 的!!a{formula}~$!A$，以及哥德尔数为~$b$ 的
+!!a{formula}~$!B$；而且“$\pi$ 的终相继式是
+$\Gamma \Sequent \Delta, !A \land !B$”“$\pi_1$ 的终相继式是
+$\Gamma \Sequent \Delta, !A$”“$\pi_2$ 的终相继式是
+$\Gamma \Sequent \Delta, !B$”，以及“$\pi$ 有两个直接子推导，最后使用的
+推理规则是编号为~$10$ 的~$\RightR\land$”。
+
+若存在序列~$\Gamma$、$\Delta$，!!a{formula}~$!A$、变量~$x$ 和项~$t$，
+使~$\pi$ 的终相继式为
+$\Gamma \Sequent \Delta, \lexists[x][!A]$，而~$\pi_1$ 的终相继式为
+$\Gamma \Sequent \Delta, \Subst{!A}{t}{x}$，并且~$t$ 对~$x$ 在~$!A$
+中可自由代入，则~$\pi$ 的最后一步推理是~$\RightR\lexists$ 的正确应用。
+所以，用哥德尔数表示，$\fn{FollowsBy}_{\RightR\lexists}(p)$ 成立，当且仅当
+\begin{align*}
+  & \bexists{g<p}{\bexists{d<p}{\bexists{a<p}{\bexists{x<p}{\bexists{t<p}{\quad}}}}}\\
+  & \qquad \fn{EndSequent}(p) =
+  \tuple{
+    g,
+    d \concat \tuple{\Gn{\lexists} \concat x \concat a}
+  } \land {}\\
+  & \qquad \fn{EndSequent}((p)_1) =
+  \tuple{
+    g,
+    d \concat \tuple{\fn{Subst}(a, t, x)}
+  } \land {}\\
+  & \qquad \fn{FreeFor}(a,t,x) \land {}\\
+  & \qquad (p)_0 = 1 \land \fn{LastRule}(p) = 18.
+\end{align*}
+于是可把~$\fn{Correct}(p)$ 定义为
+\begin{multline*}
+  \fn{Sequent}(\fn{EndSequent}(p)) \land {}\\
+  [(\fn{LastRule}(p) = 1 \land
+  \fn{FollowsBy}_{\LeftR\Weakening}(p)) \lor \dots \lor {}\\
+  (\fn{LastRule}(p) = 20 \land \fn{FollowsBy}_{\eq}(p)) \lor {}\\
+  (p)_0 = 0 \land \fn{InitSeq}(\fn{EndSequent}(p))].
+\end{multline*}
+第一行保证~$p$ 的终相继式确实是由!!{sentence}组成的相继式；最后一行涵盖
+$p$ 仅为一个初始相继式的情形。
+\end{proof}
+
+\begin{prob}
+  仿照\olref[inc][art][plk]{prop:followsby}定义下列性质：
+  \begin{enumerate}
+  \item $\fn{FollowsBy}_{\Cut}(p)$；
+  \item $\fn{FollowsBy}_{\LeftR\lif}(p)$；
+  \item $\fn{FollowsBy}_{\eq}(p)$；
+  \item $\fn{FollowsBy}_{\RightR{\lforall}}(p)$。
+  \end{enumerate}
+  对最后一项，还须证明可以原始递归地检验：哥德尔数为~$p$ 的
+  !!{derivation}之最后一步推理是否满足特征变元条件，即
+  $\RightR{\lforall}$ 的特征变元~$a$ 不出现在终相继式中。
+\end{prob}
+
+\begin{prop}
+  \ollabel{prop:deriv}
+  关系~$\fn{Deriv}(p)$ 在~$p$ 是一个正确!!{derivation}~$\pi$ 的哥德尔数时
+  成立；该关系是原始递归的。
+\end{prop}
+
+\begin{proof}
+  !!^a{derivation}~$\pi$ 是正确的，如果它的每一步推理都是规则的正确应用；
+  也就是说，它的每个子!!{derivation}都以正确推理结尾。因此，
+  $\fn{Deriv}(p)$ 成立，当且仅当
+  \[
+  \bforall{i<\len{\fn{SubtreeSeq}(p)}}{
+    \fn{Correct}((\fn{SubtreeSeq}(p))_i)}.
+  \]
+\end{proof}
+
+\begin{prop}
+设~$\Gamma$ 是一个由!!{sentence}组成的原始递归集合。那么，关系
+$\Prf[\Gamma](x, y)$ 是原始递归的；它表达：“$x$ 是某个
+$\Gamma_0 \Sequent !A$ 的!!a{derivation}~$\pi$ 之编码，其中
+$\Gamma_0 \subseteq \Gamma$ 有限，而~$y$ 是~$!A$ 的哥德尔数。”
+\end{prop}
+
+\begin{proof}
+假设“哥德尔数为~$y$ 的句子属于~$\Gamma$”由原始递归谓词
+$R_\Gamma(y)$ 给出。我们须证明~$\Prf[\Gamma](x, y)$ 是原始递归的；它在且仅在
+下述情形成立：$y$ 是句子~$!A$ 的哥德尔数，而~$x$ 是终相继式为
+$\Gamma_0 \Sequent !A$ 的~$\Log{LK}$-!!{derivation}之编码。
+
+由前一命题，性质~$\fn{Deriv}(x)$ 是原始递归的；它在且仅在~$x$ 是
+$\Log{LK}$ 中正确!!{derivation}~$\pi$ 的编码时成立。如果~$x$ 是这样的编码，
+则~$\fn{EndSequent}(x)$ 是~$\pi$ 的终相继式之编码。因此，
+$(\fn{EndSequent}(x))_0$ 是终相继式左侧的编码，
+$(\fn{EndSequent}(x))_1$ 是右侧的编码。所以，“$\pi$ 的终相继式右侧为
+$!A$”可表示为
+$\len{(\fn{EndSequent}(x))_1} = 1 \land
+((\fn{EndSequent}(x))_1)_0 = y$。$\pi$ 的终相继式左侧当然自动为有限；
+只须表达其中每个句子都属于~$\Gamma$。因此，可以如下定义
+$\Prf[\Gamma](x, y)$：
+\begin{align*}
+\Prf[\Gamma](x, y) \defiff {}&
+\fn{Deriv}(x) \land {} \\
+& \bforall{i <
+  \len{(\fn{EndSequent}(x))_0}}{R_\Gamma(((\fn{EndSequent}(x))_0)_i)} \land {}\\
+& \len{(\fn{EndSequent}(x))_1} = 1 \land ((\fn{EndSequent}(x))_1)_0 = y.
+\end{align*}
+\end{proof}
+
+\end{document}

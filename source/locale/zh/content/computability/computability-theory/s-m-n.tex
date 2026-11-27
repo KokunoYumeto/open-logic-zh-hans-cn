@@ -1,0 +1,40 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: s-m-n
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{smn}
+\olsection{$s$-$m$-$n$ 定理}
+
+\begin{explain}
+下一个定理称为“$s$-$m$-$n$ 定理”，原因很快就会清楚。难点在于准确理解
+定理的陈述；一旦理解了它，结论就会显得相当明显。
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:s-m-n}
+  对每一对自然数 $n,m$，都存在原始递归函数~$s^m_n$，使得对任意
+  $e,a_0,\dots,a_{m-1},y_0,\dots,y_{n-1}$，都有
+  \[
+  \cfind{s^m_n(e, a_0, \dots, a_{m-1})}[n](y_0, \dots, y_{n-1}) \simeq
+  \cfind{e}[m+n](a_0, \dots, a_{m-1}, y_0, \dots, y_{n-1}).
+\]
+\end{thm}
+
+\begin{explain}
+把 $s^m_n$ 看成作用于\emph{程序}会很有帮助。具体地，$s^m_n$ 接受一个
+计算 $(m+n)$ 元函数的程序~$e$，以及固定输入
+$a_0,\dots,a_{m-1}$；它返回程序
+$s^m_n(e,a_0,\dots,a_{m-1})$，该程序计算其余参数的 $n$ 元函数。
+\iftag{TMs}{若把 $e$ 看成一台图灵机的描述，则
+$s^m_n(e,a_0,\dots,a_{m-1})$ 所描述的图灵机在收到输入
+$y_0,\dots,~y_{n-1}$ 时，先把 $a_0,\dots,~a_{m-1}$ 置于输入串之前，
+再运行~$e$ 所描述的机器。因此，每个 $s^m_n$ 都只是一个原始递归函数，
+用来求出相应图灵机的编码。}{}
+\end{explain}
+
+\end{document}
+

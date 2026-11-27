@@ -1,0 +1,184 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: unique-readability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{syn}{unq}
+
+\olsection{唯一可读性}
+
+\begin{explain}
+我们定义!!{formula}的方式保证每个!!{formula}都有\emph{唯一解读}：实质上，
+它只能按!!{formula}形成规则以一种方式构成，也只能以一种方式得到“解释”。
+若非如此，就会出现有歧义的!!{formula}，即具有不止一种解读或解释的
+!!{formula}；这显然是我们要避免的。更重要的是，没有这一性质，后面将给出
+的大多数定义和证明都无法成立。
+
+要说明这一点，最清楚的办法也许是考察：如果采用不能保证唯一可读性的糟糕
+!!{formula}形成规则，会发生什么。例如，我们可能忘了在联结词形成规则中
+加入括号，从而允许下述规则：
+\begin{quote}
+若 $!A$ 和 $!B$ 是!!{formula}，则 $!A \lif !B$ 也是!!{formula}。
+\end{quote}
+从原子公式 $!D$ 出发，这条规则允许构成 $!D \lif !D$。再把它与 $!D$
+结合，就会得到 $!D \lif !D \lif !D$。但这个结果可以用两种方式构成：
+\begin{enumerate}
+\item 令 $!D$ 充当 $!A$，令 $!D \lif !D$ 充当 $!B$。
+\item 令 $!A$ 充当 $!D \lif !D$，而 $!B$ 充当~$!D$。
+\end{enumerate}
+相应地，!!{formula}~$!D \lif !D \lif !D$ 也有两种“解读”。它可以具有
+$!B \lif !C$ 的形式，其中 $!B$ 是 $!D$，$!C$ 是 $!D \lif !D$；但它
+\emph{也可以}具有 $!B \lif !C$ 的形式，其中 $!B$ 是 $!D \lif !D$，
+$!C$ 是~$!D$。
+
+一旦发生这种情况，我们的定义就不一定有效。例如，定义公式的!!{main
+operator}时，我们说：在形式为 $!B \lif !C$ 的公式中，!!{main operator}
+是所标出的那一次~$\lif$ 出现。但若公式 $!D \lif !D \lif !D$ 能以上述两种
+不同方式与 $!B \lif !C$ 匹配，那么一种匹配把第一次出现的 $\lif$ 当作
+!!{main operator}，另一种匹配则把第二次出现者当作!!{main
+operator}。可是，我们希望!!{main operator}是!!{formula}的一个
+\emph{函数}；也就是说，每个!!{formula}必须恰有一次!!{main operator}
+出现。
+\end{explain}
+
+\begin{lem}
+!!a{formula}~$!A$ 中左括号与右括号的数目相等。
+\end{lem}
+
+\begin{proof}
+对 $!A$ 的构成方式作归纳证明。这需要完成两步：（a）先证明所有原子公式都
+具有所述性质（归纳基础）；（b）再证明由给定公式构造新公式时，只要原公式
+具有该性质，新公式也具有该性质。
+
+令 $l(!A)$ 表示左括号的数目，$r(!A)$ 表示~$!A$ 中右括号的数目；类似地，
+令 $l(t)$ 和 $r(t)$ 分别表示项~$t$ 中左括号与右括号的数目。
+
+\begin{prob}
+    证明：对任意项~$t$，都有 $l(t) = r(t)$。
+\end{prob}
+
+\begin{enumerate}
+\tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\indfrm$ 有 $0$ 个左括号和 $0$
+    个右括号。}}{}
+
+\tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\indfrm$ 有 $0$ 个左括号和 $0$
+    个右括号。}}{}
+
+\item \indcase{!A}{\Atom{R}{t_1,\dots,t_n}}{$l(\indfrm) = 1 + l(t_1) +
+  \dots + l(t_n) = 1 + r(t_1) + \dots + r(t_n) = r(\indfrm)$。这里用到
+  留作习题的事实：$l(t) = r(t)$ 对任意项~$t$ 成立。}
+
+\item \indcase{!A}{\eq[t_1][t_2]}{$l(\indfrm) = l(t_1) + l(t_2) =
+  r(t_1) + r(t_2) = r(\indfrm)$.}
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{由归纳假设，
+    $l(!B) = r(!B)$。因此 $l(\indfrm) = l(!B) = r(!B) =
+    r(\indfrm)$。}}{}
+
+\item \indcase{!A}{(!B \ast !C)}{由归纳假设，$l(!B) =
+  r(!B)$ 且 $l(!C) = r(!C)$。因此 $l(\indfrm) = 1 + l(!B) + l(!C) =
+  1 + r(!B) + r(!C) = r(\indfrm)$。}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{由归纳假设，
+    $l(!B) = r(!B)$。因此，$l(\indfrm) = l(!B) = r(!B) =
+    r(\indfrm)$。}}{}
+
+% Print case for \lexists if prvEx and not prvAll
+\tagitem{prvAll,notprvEx}{}{\indcase{!A}{\lexists[x][!B]}{由归纳假设，
+    $l(!B) = r(!B)$。因此，$l(\indfrm) = l(!B) = r(!B) =
+    r(\indfrm)$。}}
+
+% Just say similarly if prvEx and prvAll
+\tagitem{notprvAll,notprvEx}{}{\indcase{!A}{\lexists[x][!B]}{同理。}}
+\end{enumerate}
+\end{proof}
+
+\begin{defn}[真前缀]
+若把符号串 $!B$ 与一个非空符号串连接起来可得符号串~$!A$，则称 $!B$
+是~$!A$ 的\emph{真前缀}。
+\end{defn}
+
+\begin{lem}\ollabel{lem:no-prefix}
+若 $!A$ 是!!a{formula}，而 $!B$ 是 $!A$ 的真前缀，则 $!B$ 不是
+!!a{formula}。
+\end{lem}
+
+\begin{proof}
+留作习题。
+\end{proof}
+
+\begin{prob}
+证明\olref[fol][syn][unq]{lem:no-prefix}。
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:unique-atomic}
+若 $!A$ 是原子!!{formula}，则下列条件中恰有一个成立。
+\begin{enumerate}
+\tagitem{prvFalse}{$!A \ident \lfalse$.}{}
+\tagitem{prvTrue}{$!A \ident \ltrue$.}{}
+\item $!A \ident \Atom{R}{t_1,\dots,t_n}$，其中 $R$ 是 $n$ 元
+  !!{predicate}，$t_1$、\dots、$t_n$ 是项，而且 $R$、$t_1$、\dots、
+  $t_n$ 各自都唯一确定。
+\item $!A \ident \eq[t_1][t_2]$，其中 $t_1$ 和 $t_2$ 是唯一确定的项。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+留作习题。
+\end{proof}
+
+\begin{prob}
+证明\olref[fol][syn][unq]{prop:unique-atomic}。（提示：为项表述并证明
+\olref[fol][syn][unq]{lem:no-prefix}的一个相应版本。）
+\end{prob}
+
+\begin{prop}[唯一可读性]
+每个!!{formula}都使下列条件中恰有一个成立。
+\begin{enumerate}
+\item $!A$ 是原子公式。
+
+\tagitem{prvNot}{$!A$ 具有 $\lnot !B$ 的形式。}{}
+
+\tagitem{prvAnd}{$!A$ 具有 $(!B \land !C)$ 的形式。}{}
+
+\tagitem{prvOr}{$!A$ 具有 $(!B \lor !C)$ 的形式。}{}
+
+\tagitem{prvIf}{$!A$ 具有 $(!B \lif !C)$ 的形式。}{}
+
+\tagitem{prvIff}{$!A$ 具有 $(!B \liff !C)$ 的形式。}{}
+
+\tagitem{prvAll}{$!A$ 具有 $\lforall[x][!B]$ 的形式。}{}
+
+\tagitem{prvEx}{$!A$ 具有 $\lexists[x][!B]$ 的形式。}{}
+\end{enumerate}
+而且，在每一种情形中，$!B$，或 $!B$ 与 $!C$，都唯一确定。例如，不存在
+两对不同的公式 $!B$、$!C$ 和 $!B'$、$!C'$，使 $!A$ 同时具有
+\iftag{prvIf}{$(!B \lif !C)$ 和 $(!B' \lif !C')$ 的形式。}{
+    \iftag{prvOr}{$(!B \lor !C)$ 和 $(!B' \lor !C')$ 的形式。}{
+      \iftag{prvAnd}{$(!B \land !C)$ 和 $(!B' \land !C')$ 的形式。}{}}}
+\end{prop}
+
+\begin{proof}
+形成规则要求：若!!a{formula}不是原子公式，它就必须以左括号~(、
+\iftag{prvNot}{$\lnot$、}{}或某个量词开头。另一方面，以如下任一符号开头的
+!!{formula}必为原子公式：!!a{predicate}、!!a{function}、
+!!a{constant}\iftag{prvFalse}{、$\lfalse$}{}\iftag{prvTrue}{、$\ltrue$}{}。
+
+所以，真正需要证明的只有：若 $!A$ 具有 $(!B \ast !C)$ 的形式，同时又具有
+$(!B' \mathbin{\ast'} !C')$ 的形式，则 $!B \ident !B'$、
+$!C \ident !C'$ 且 $\ast = {\ast'}$。
+
+假设 $!A \ident (!B \ast !C)$ 与 $!A \ident (!B'
+\mathbin{\ast'} !C')$ 都成立。于是 $!B \ident !B'$ 成立或不成立。若成立，
+则显然 $\ast = {\ast'}$ 且 $!C \ident !C'$，因为此时它们都是~$!A$ 中从
+同一位置开始且长度相同的子串。另一种情形是 $!B \not\ident !B'$。由于
+$!B$ 与 $!B'$ 都是~$!A$ 中从同一位置开始的子串，其中一个必为另一个的
+真前缀。但由\olref{lem:no-prefix}，这是不可能的。
+\end{proof}
+
+
+\end{document}

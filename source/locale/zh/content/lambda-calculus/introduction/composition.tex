@@ -1,0 +1,27 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: composition
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{int}{com}
+\olsection{\usetoken{S}{lambda definable}函数类对复合封闭}
+
+\begin{lem}
+!!{lambda definable}函数类对复合封闭。
+\end{lem}
+
+\begin{proof}
+设~$f$ 由~$h,g_0,\dots,g_{k-1}$ 通过复合定义，并设~$h,g_0,\dots,g_{k-1}$
+分别由~$H,G_0,\dots,G_{k-1}$ !!{lambda defined}。我们需要找出一个
+!!{lambda define}~$f$ 的项~$F$。只须定义
+\[
+F(x_0, \dots, x_{l-1}) = H(G_0(x_0, \dots, x_{l-1}),
+\dots, G_{k-1}(x_0, \dots, x_{l-1})).
+\]
+换言之，lambda 演算的语言非常适合表示复合。
+\end{proof}
+
+\end{document}

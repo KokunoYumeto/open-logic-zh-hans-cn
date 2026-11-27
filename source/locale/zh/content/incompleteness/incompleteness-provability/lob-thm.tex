@@ -1,0 +1,152 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: lob-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{inp}{lob}
+
+\olsection{L\"ob 定理}
+
+理论~$\Th{T}$ 的哥德尔句是~$\lnot\OProv[\Th{T}](y)$ 的不动点，也就是
+!!a{sentence}~$!G$，满足
+\[
+\Th{T}\Proves\lnot\OProv[\Th{T}](\gn{!G})\liff !G.
+\]
+它不是!!{derivable}的。因为若~$\Th{T}\Proves !G$，则
+（a）由!!{derivability}条件~(1)，
+$\Th{T}\Proves\OProv[\Th{T}](\gn{!G})$；（b）
+$\Th{T}\Proves !G$ 连同
+$\Th{T}\Proves\lnot\OProv[\Th{T}](\gn{!G})\liff !G$ 给出
+$\Th{T}\Proves\lnot\OProv[\Th{T}](\gn{!G})$，于是~$\Th{T}$ 会不一致。
+现在自然会问：$\OProv[\Th{T}](y)$ 的不动点处于什么地位？也就是考虑
+!!a{sentence}~$!H$，满足
+\[
+\Th{T}\Proves\OProv[\Th{T}](\gn{!H})\liff !H.
+\]
+若它是!!{derivable}的，则由条件~(1)，
+$\Th{T}\Proves\OProv[\Th{T}](\gn{!H})$；但对上面的等价式应用分离规则，
+也得到同一结论。所以，至少不能像哥德尔句的情形那样推出~$\Th{T}$ 不一致。
+当然，这并没有说明~$\Th{T}$ \emph{确实}!!{derive}~$!H$。
+
+稍作推广，就能推进这个问题。不动点等价式从左到右的方向
+\[
+\OProv[\Th{T}](\gn{!H})\lif !H
+\]
+是一个称为\emph{反射原理}（reflection principle）的一般模式
+$\OProv[\Th{T}](\gn{!A})\lif !A$ 的实例。这个名称的缘由是，它在某种
+意义上表达~$\Th{T}$ 能够“反思”自身可!!{derive}的内容；基本意思是：
+对任意~$!A$，“如果~$\Th{T}$ 能!!{derive}~$!A$，那么~$!A$ 为真”。
+当然，这只对可靠理论成立，因此一般的理论不会!!{derive}它的每个实例。
+那么，一个足够强且满足!!{derivability}条件的理论能!!{derive}哪些实例？
+显然，凡~$!A$ 本身!!{derivable}的实例都可以。下面的结果说明，除此之外
+再没有别的实例。
+
+\begin{thm}\ollabel{thm:lob}
+设~$\Th{T}$ 是扩张~$\Th{Q}$ 的!!a{axiomatizable}理论，并设
+$\OProv[\Th{T}](y)$ 是满足\olref[2in]{sec}中条件~P1--P3 的公式。
+若~$\Th{T}$ !!{derive}~$\OProv[\Th{T}](\gn{!A})\lif !A$，则实际上
+$\Th{T}$ !!{derive}~$!A$。
+\end{thm}
+
+换一种说法，若~$\Th{T}\Proves/ !A$，则
+$\Th{T}\Proves/\OProv[\Th{T}](\gn{!A})\lif !A$。这个结果称为
+L\"ob 定理（Löb's theorem）。
+
+\begin{explain}
+L\"ob 定理证明的启发式版本，是一个证明圣诞老人存在的巧妙论证；如果不喜欢
+这个结论，可以换成任何想要的结论。论证如下：
+\begin{enumerate}
+\item 令~$X$ 为句子：“如果~$X$ 为真，那么圣诞老人存在。”
+\item 假设~$X$ 为真。
+\item 那么它所说的内容成立，即：如果~$X$ 为真，那么圣诞老人存在。
+\item 既然假设~$X$ 为真，由~(2) 与~(3) 及分离规则可得圣诞老人存在。
+\item 我们已经从假设~(2)“$X$ 为真”推出了~(4)“圣诞老人存在”。由条件证明，
+得到：“如果~$X$ 为真，那么圣诞老人存在。”
+\item 但这正是句子~$X$，所以已经证明~$X$ 为真。
+\item 于是由上面的~(2)--(4)，圣诞老人存在。
+\end{enumerate}
+把其中“为真”替换为“!!{derivable}”，把“圣诞老人存在”替换为~$!A$，
+就得到 L\"ob 定理证明的形式化版本。技巧在于把不动点引理应用于
+!!{formula}~$\OProv[\Th{T}](y)\lif !A$；它的不动点对应于上述论证中的
+句子~$X$。
+\end{explain}
+
+\begin{proof}[证明\olref{thm:lob}]
+设~$!A$ 是!!a{sentence}，并且~$\Th{T}$ !!{derive}
+$\OProv[\Th{T}](\gn{!A})\lif !A$。令~$!B(y)$ 为!!{formula}
+$\OProv[\Th{T}](y)\lif !A$，并用不动点引理取得!!a{sentence}~$!D$，
+使~$\Th{T}$ !!{derive}~$!D\liff !B(\gn{!D})$。于是下列各式都在
+$\Th{T}$ 中!!{derivable}：
+\begin{align}
+  & !D \liff (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-1}\\
+  & \qquad \text{$!D$ 是~$!B(y)$ 的不动点}\notag \\
+  & !D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-2}\\
+  & \qquad\text{由\olref{L-1}}\notag\\
+  & \OProv[\Th{T}](\gn{!D \lif
+    (\OProv[\Th{T}](\gn{!D}) \lif !A)}) \ollabel{L-3}\\
+  & \qquad \text{由\olref{L-2}及条件~P1}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \lif
+    \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D}) \lif !A})
+  \ollabel{L-4}\\
+  &\qquad \text{由\olref{L-3}及条件~P2}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \lif
+    (\OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \lif
+    \OProv[\Th{T}](\gn{!A})) \ollabel{L-5}\\
+  &\qquad \text{由\olref{L-4}再次使用~P2}\notag\\
+  & \OProv[\Th{T}](\gn{!D}) \lif
+    \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \ollabel{L-6}\\
+  & \qquad\text{由!!{derivability}条件~P3}\notag\\
+  & \OProv[\Th{T}](\gn{!D}) \lif
+    \OProv[\Th{T}](\gn{!A}) \ollabel{L-7} \\
+  &\qquad\text{由\olref{L-5}和\olref{L-6}}\notag\\
+  & \OProv[\Th{T}](\gn{!A}) \lif !A \ollabel{L-8}\\
+  &\qquad\text{由定理假设}\notag\\
+  & \OProv[\Th{T}](\gn{!D}) \lif !A \ollabel{L-9}\\
+  &\qquad\text{由\olref{L-7}和\olref{L-8}}\notag\\
+  & (\OProv[\Th{T}](\gn{!D}) \lif !A) \lif !D \ollabel{L-10}\\
+  & \qquad \text{由\olref{L-1}}\notag\\
+  & !D \ollabel{L-11}\\
+  & \qquad\text{由\olref{L-9}和\olref{L-10}}\notag\\
+  & \OProv[\Th{T}](\gn{!D}) \ollabel{L-12}\\
+  & \qquad\text{由\olref{L-11}及条件~P1}\notag\\
+  & !A \qquad\qquad\text{由\olref{L-8}和\olref{L-12}}\notag
+\end{align}
+\end{proof}
+
+有了 L\"ob 定理，就能简短地证明第二不完备性定理；这里考虑具有满足条件
+P1--P3 的!!a{derivability}谓词的理论。若
+$\Th{T}\Proves\OProv[\Th{T}](\gn{\lfalse})\lif\lfalse$，则由 L\"ob
+定理，$\Th{T}\Proves\lfalse$。若~$\Th{T}$ 一致，则
+$\Th{T}\Proves/\lfalse$。因此
+$\Th{T}\Proves/\OProv[\Th{T}](\gn{\lfalse})\lif\lfalse$，也就是
+$\Th{T}\Proves/\OCon[\Th{T}]$。还可以用它说明~$!H$，即
+$\OProv[\Th{T}](x)$ 的不动点，是!!{derivable}的。因为
+\begin{align*}
+  \Th{T} & \Proves \OProv[\Th{T}](\gn{!H}) \liff !H\\
+  \intertext{特别地}
+  \Th{T} & \Proves \OProv[\Th{T}](\gn{!H}) \lif !H,
+\end{align*}
+所以由 L\"ob 定理，$\Th{T}\Proves !H$。
+
+% Going in the other direction, for homework I
+% may ask you to work through a short proof of L\"ob's theorem, using
+% the second incompleteness theorem instead of the fixed-point lemma.
+
+\begin{prob}
+设~$\Th{T}$ 是可计算公理化理论，$\OProv[\Th{T}]$ 是~$\Th{T}$ 的
+!!a{derivability}谓词。考虑以下四个陈述：
+\begin{enumerate}
+\item 若~$\Th{T}\Proves !A$，则
+  $\Th{T}\Proves\OProv[\Th{T}](\gn{!A})$。
+\item $\Th{T}\Proves !A\lif\OProv[\Th{T}](\gn{!A})$。
+\item 若~$\Th{T}\Proves\OProv[\Th{T}](\gn{!A})$，则
+  $\Th{T}\Proves !A$。
+\item $\Th{T}\Proves\OProv[\Th{T}](\gn{!A})\lif !A$。
+\end{enumerate}
+分别在什么条件下，这四个陈述成立？
+\end{prob}
+
+\end{document}

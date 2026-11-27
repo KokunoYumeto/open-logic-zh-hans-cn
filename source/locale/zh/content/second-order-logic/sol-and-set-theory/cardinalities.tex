@@ -1,0 +1,74 @@
+% Part: second-order-logic
+% Chapter: sol-and-sets
+% Section: cardinalities
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sol}{set}{crd}
+
+\olsection{集合的基数}
+
+\begin{explain}
+正如可以表达论域有限或无限、!!{enumerable}或!!{nonenumerable}一样，也可以
+定义~$\Domain{M}$ 的子集有限或无限、!!{enumerable}或
+!!{nonenumerable}这一性质。
+\end{explain}
+
+\begin{prop}
+公式
+\begin{multline*}
+\fn{Inf}(X)\ident
+\lexists[u][(
+  \lforall[x][(X(x)\lif X(u(x)))]\land{}\\
+  \lforall[x][\lforall[y][(
+    (X(x)\land X(y)\land\eq[u(x)][u(y)])
+    \lif\eq[x][y])]]
+  \land{}\\
+  \lexists[y][(X(y)\land
+    \lforall[x][(X(x)\lif\eq/[y][u(x)])])])]
+\end{multline*}
+相对于变元赋值~$s$ 得到满足，当且仅当~$s(X)$ 无限。
+\end{prop}
+
+\begin{prop}
+公式
+\begin{multline*}
+\fn{Count}(X)\ident
+\lnot\lexists[x][X(x)]\lor{}\\
+\lexists[z][\lexists[u][(
+  X(z)\land
+  \lforall[x][(X(x)\lif X(u(x)))]\land{}\\
+  \lforall[Y][((
+    Y\subseteq X\land Y(z)\land
+    \lforall[x][(Y(x)\lif Y(u(x)))])
+    \lif X=Y)])]]
+\end{multline*}
+相对于变元赋值~$s$ 得到满足，当且仅当~$s(X)$ !!{enumerable}。
+\end{prop}
+
+由康托尔定理可知，存在!!{nonenumerable}集合；事实上，无限大小有无穷多个
+不同层级。集合论发展出一整套集合大小的算术，并给集合指派无限基数（infinite cardinal）。自然数
+充当衡量有限集合大小的基数。!!{denumerable}集合的基数是第一个无限基数，
+记作~$\aleph_0$，读作“aleph-nought”或“aleph-zero”。下一个无限大小是
+$\aleph_1$，即集合能够具有的最小不可数大小。可以定义
+\[
+\fn{Aleph}_0(X)\ident\fn{Inf}(X)\land\fn{Count}(X).
+\]
+而~$X$ 的大小为~$\aleph_1$，当且仅当~$X$ 不可列举，并且~$X$ 的每个
+不可列举子集都与~$X$ 等势。因此可表达为
+\[
+\fn{Aleph}_1(X)\ident
+\lnot\fn{Count}(X)\land
+\lforall[Y][((
+  Y\subseteq X\land\lnot\fn{Count}(Y))
+  \lif\cardeq{Y}{X})].
+\]
+大小为~$\aleph_2$ 以及后续基数的性质可以用相应的后继层级条件定义。
+
+还有一个大小特别重要，称为\emph{连续统的基数}（cardinality of the continuum）。它是~$\Pow{\Nat}$ 的大小，
+等价地，也是~$\Real$ 的大小。“一个集合具有连续统大小（continuum-sized）”也可以用二阶逻辑
+表达，不过需要多做一些工作。
+
+\end{document}

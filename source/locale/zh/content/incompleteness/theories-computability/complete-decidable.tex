@@ -1,0 +1,35 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: complete-decidable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{tcp}{cdc}
+
+\olsection{\printtoken{S}{axiomatizable}的完备理论可判定}
+
+如果对每个句子~$!A$，$!A$ 与~$\lnot !A$ 中至少有一个可证，就称理论是
+\emph{完备的}。
+
+\begin{lem}
+设理论~$\Th{T}$ 完备且!!{axiomatizable}。则~$\Th{T}$ 可判定。
+\end{lem}
+
+\begin{proof}
+设~$\Th{T}$ 完备，并且~$A$ 是它的可计算公理集。若~$\Th{T}$ 不一致，
+它显然可计算，算法只需一律回答“是”。所以可以再假设~$\Th{T}$ 一致。
+
+为了判定句子~$!A$ 是否属于~$\Th{T}$，同时搜索从~$\Th{T}$ 推出~$!A$
+的!!a{derivation}和从~$\Th{T}$ 推出~$\lnot !A$ 的
+!!a{derivation}。由完备性，必定找到二者之一；又由一致性，如果找到
+$\lnot !A$ 的!!a{derivation}，就不可能存在~$!A$ 的!!{derivation}。
+
+换一种说法，我们已经知道~$\Th{T}$ 是!!{c.e.}的；由先前证明的定理，
+只需再说明~$\Th{T}$ 的补集也是!!{c.e.}的。但!!a{formula}~$!A$
+属于~$\Th{\bar T}$ 当且仅当~$\lnot !A$ 属于~$\Th{T}$，所以
+$\Th{\bar T}\leq_m\Th{T}$。
+\end{proof}
+
+\end{document}

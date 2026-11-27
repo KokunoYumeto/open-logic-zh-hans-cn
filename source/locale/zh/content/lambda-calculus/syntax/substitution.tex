@@ -1,0 +1,174 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{syn}{sub}
+\olsection{代入}
+
+\begin{explain}
+自由变元是对环境变元的引用，因此用一个特定值实际取代自由变元是自然的。例如，
+我们可能想用某个特定的项（如恒等函数~$\lambd[y][y]$）替换
+$\lambd[x][f x]$ 中的~$f$，所得结果是~$\lambd[x][(\lambd[y][y]) x]$。
+以 lambda 项替换自由变元的过程称为代入。
+\end{explain}
+
+\begin{defn}[代入] \ollabel{defn:substitution}
+  在项~$M$ 中以项~$N$ 代入变元~$x$ 所得的\emph{代入}
+  $\Subst{M}{N}{x}$ 归纳定义如下：
+  \begin{enumerate}
+    \item $\Subst{x}{N}{x} = N$. \ollabel{defn:substitution-1} 
+    \item 若~$x\neq y$，则~$\Subst{y}{N}{x}=y$。
+      \ollabel{defn:substitution-2}
+    \item $\Subst{PQ}{N}{x}  = (\Subst{P}{N}{x}) (\Subst{Q}{N}{x})$.
+      \ollabel{def:substitution-3}
+    \item $\Subst{(\lambd[y][P])}{N}{x} = \lambd[y][\Subst{P}{N}{x}]$,
+      若~$x\neq y$ 且~$y\notin\FV{N}$；否则无定义。
+      \ollabel{defn:substitution-4}
+  \end{enumerate}
+\end{defn}
+
+\begin{explain}
+在\olref{defn:substitution}\olref{defn:substitution-4}中要求~$x\neq y$，
+是因为我们不想用~$N$ 替换~$M$ 中变元~$x$ 的\emph{受约束}出现。例如，从代入
+$\Subst{\lambd[x][x]}{y}{x}$ 的意图来看，结果不应是~$\lambd[x][y]$，而应仍是
+$\lambd[x][x]$。
+
+在~$\lambd[y][P]$ 中以~$N$ 代入~$x$ 时，还要求~$y\notin\FV{N}$。例如，
+不能在~$\lambd[y][x]$ 中以~$y$ 代入~$x$，即不能作
+$\Subst{\lambd[y][x]}{y}{x}$，因为那会得到~$\lambd[y][y]$；这个项表示接受一个
+自变量并原样返回它的函数。但项~$\lambd[y][x]$ 表示一个总是返回项~$x$
+（或~$x$ 所引用之物）的函数。因此，真正想要的结果应当是一个接受自变量、将其
+丢弃并返回环境变元~$y$ 的函数。要正确做到这一点，必须先“重命名”受约束变元
+$y$。
+\end{explain}
+
+\begin{prob}
+  下列代入的结果是什么？
+  \begin{enumerate}
+  \item $\Subst{\lambd[y][x(\lambd[w][vwx])]}{(uv)}{x}$
+  \item $\Subst{\lambd[y][x(\lambd[x][x])]}{(\lambd[y][xy])}{x}$
+  \item $\Subst{y(\lambd[v][xv])}{(\lambd[y][vy])}{x}$
+  \end{enumerate}
+\end{prob}
+
+\begin{thm} \ollabel{thm:notinfv}
+  若~$x\notin\FV{M}$，则在左端有定义时，
+  $\FV{\Subst{M}{N}{x}}=\FV{M}$。
+\end{thm}
+
+\begin{proof}
+  对~$M$ 的构成进行归纳。
+  \begin{enumerate}
+  \item $M$ 是变元：留作练习。
+  \item $M$ 具有~$(PQ)$ 的形式：留作练习。
+  \item $M$ 具有~$\lambd[y][P]$ 的形式。由于
+    $\Subst{\lambd[y][P]}{N}{x}$ 有定义，它必定是
+    $\lambd[y][\Subst{P}{N}{x}]$。因此~$\Subst{P}{N}{x}$ 有定义，
+    $x\neq y$ 且~$y\notin\FV{N}$；又由~$x\notin\FV{M}$ 可得
+    $x\notin\FV{P}$。于是：
+    \begin{multline*}
+      \FV{\Subst{\lambd[y][P]}{N}{x}} \\
+    \begin{aligned}
+      & = \FV{\lambd[y][\Subst{P}{N}{x}]} &&
+      \text{由\olref{defn:substitution-4}}\\
+      & = \FV{\Subst{P}{N}{x}} \setminus \{y\} &&
+      \text{由\olref[fv]{def:fv}\olref[fv]{def:fv2}}\\
+      & = \FV{P} \setminus \{y\} && \text{由归纳假设} \\
+      & = \FV{\lambd[y][P]} && \text{由\olref[fv]{def:fv}\olref[fv]{def:fv2}}
+    \end{aligned}
+    \end{multline*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  完成\olref[lam][syn][sub]{thm:notinfv}的证明。
+\end{prob}
+
+\begin{thm} \ollabel{thm:infv}
+  若~$x\in\FV{M}$，则在左端有定义时，
+  $\FV{\Subst{M}{N}{x}}=(\FV{M}\setminus\{x\})\cup\FV{N}$。
+\end{thm}
+
+\begin{proof}
+  对~$M$ 的构成进行归纳。
+  \begin{enumerate}
+  \item $M$ 是变元：留作练习。
+  \item $M$ 具有~$PQ$ 的形式。由于~$\Subst{(PQ)}{N}{x}$ 有定义，它必定是
+    $(\Subst{P}{N}{x})(\Subst{Q}{N}{x})$，其中两个代入都有定义。又由于
+    $x\in\FV{PQ}$，故~$x\in\FV{P}$ 或~$x\in\FV{Q}$，或二者同时成立。
+    余下部分留作练习。
+  \item $M$ 具有~$\lambd[y][P]$ 的形式。由于
+    $\Subst{\lambd[y][P]}{N}{x}$ 有定义，它必定是
+    $\lambd[y][\Subst{P}{N}{x}]$，其中~$\Subst{P}{N}{x}$ 有定义，
+    $x\neq y$ 且~$y\notin\FV{N}$。又由于~$x\in\FV{\lambd[y][P]}$，
+    故~$x\in\FV{P}$。于是：
+    \begin{multline*}
+      \FV{\Subst{(\lambd[y][P])}{N}{x}} \\
+      \begin{aligned}
+      & = \FV{\lambd[y][\Subst{P}{N}{x}]} \\
+      & = \FV{\Subst{P}{N}{x}} \setminus \{y\} \\
+      & = ((\FV{P} \setminus \{x\}) \cup \FV{N}) \setminus \{y\}
+       && \text{由归纳假设} \\
+      & = (\FV{P} \setminus \{x, y\}) \cup \FV{N}
+       && y \notin \FV{N} \\
+      & = (\FV{\lambd[y][P]} \setminus \{x\}) \cup \FV{N}
+      \end{aligned}
+      \end{multline*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  完成\olref[lam][syn][sub]{thm:infv}的证明。
+\end{prob}
+
+\begin{thm}\ollabel{thm:clr}
+  若右端有定义且~$x\notin\FV{N}$，则
+  $x\notin\FV{\Subst{M}{N}{x}}$。
+\end{thm}
+
+\begin{proof}
+  留作练习。
+\end{proof}
+
+\begin{prob}
+  证明\olref[lam][syn][sub]{thm:clr}。
+\end{prob}
+
+
+\begin{thm}\ollabel{thm:inv}
+  若~$\Subst{M}{y}{x}$ 有定义且~$y\notin\FV{M}$，则
+  $\Subst{\Subst{M}{y}{x}}{x}{y}=M$。
+\end{thm}
+
+\begin{proof}
+  对~$M$ 的构成进行归纳。
+  \begin{enumerate}
+  \item $M$ 是变元~$z$：留作练习。
+  \item $M$ 具有~$(PQ)$ 的形式。于是：
+    \begin{align*}
+      \Subst{\Subst{(PQ)}{y}{x}}{x}{y}
+      &=\Subst{((\Subst{P}{y}{x})(\Subst{Q}{y}{x}))}{x}{y} \\
+      &= (\Subst{\Subst{P}{y}{x}}{x}{y})(\Subst{\Subst{Q}{y}{x}}{x}{y}) \\
+      &= (PQ) \text{，由归纳假设}
+    \end{align*}
+  \item $M$ 具有~$\lambd[z][N]$ 的形式。由于
+    $\Subst{\lambd[z][N]}{y}{x}$ 有定义，可知~$z\neq x$ 且~$z\neq y$。
+    因此：
+    \begin{align*}
+      \Subst{\Subst{(\lambd[z][N])}{y}{x}}{x}{y}\\
+      & = \Subst{(\lambd[z][\Subst{N}{y}{x}])}{x}{y} \\
+      & = \lambd[z][\Subst{\Subst{N}{y}{x}}{x}{y}] \\
+      &= \lambd[z][N] \text{，由归纳假设}
+    \end{align*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  完成\olref[lam][syn][sub]{thm:inv}的证明。
+\end{prob}
+
+\end{document}

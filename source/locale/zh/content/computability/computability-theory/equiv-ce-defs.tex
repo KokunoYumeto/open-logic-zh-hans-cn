@@ -1,0 +1,144 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: equiv-ce-defs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{eqc}
+
+\olsection[可计算枚举集合的定义]{可计算枚举集合的等价定义}
+
+
+下面给出可计算枚举这一概念的若干重要等价表述。
+
+\begin{thm}
+\ollabel{thm:ce-equiv}
+设 $S$ 是自然数集合。则以下条件等价：
+\begin{enumerate}
+\item\ollabel{case:ce} $S$ 可计算枚举。
+\item\ollabel{case:ran-pc} $S$ 是某个\emph{部分}可计算函数的值域。
+\item\ollabel{case:ran-prim} $S$ 为空集，或是某个原始递归函数的值域。
+\item\ollabel{case:ce-domain} $S$ 是某个部分可计算函数的\emph{定义域}。
+\end{enumerate}
+\end{thm}
+
+\begin{explain}
+前三个条件表明，对任意非空可计算枚举集合，既可以用可计算函数枚举，也可以
+用部分可计算函数或原始递归函数枚举。第四个条件告诉我们：若 $S$ 可计算
+枚举，则存在某个指标~$e$，使得
+\[
+S=\Setabs{x}{\cfind{e}(x)\fdefined}.
+\]
+换言之，$S$ 是所有使 $\cfind{e}$ 的计算停机的输入所成的集合。因此，
+可计算枚举集合有时也称为\emph{半可判定}集合（semidecidable set）：若一个数属于该集合，最终
+会得到“是”的回答；但若它不属于该集合，就永远得不到“否”的回答！{}
+\end{explain}
+
+\begin{proof}
+每个原始递归函数都是可计算函数，而每个可计算函数都是部分可计算函数，
+所以 \olref{case:ran-prim} 蕴涵 \olref{case:ce}，且
+\olref{case:ce} 蕴涵~\olref{case:ran-pc}。（注意，若 $S$ 为空集，
+$S$ 就是处处无定义（undefined）的部分可计算函数的值域。）只要再证明
+\olref{case:ran-pc} 蕴涵 \olref{case:ran-prim}，前三个条件的等价性
+便得证。
+
+设 $S$ 是部分可计算函数 $\cfind{e}$ 的值域。若 $S$ 为空集，结论已经成立。
+否则任取 $a\in S$。由 Kleene 范式定理，可写成
+\[
+\cfind{e}(x)=U(\umin{s}{T(e,x,s)}).
+\]
+特别地，$\cfind{e}(x)$ 有定义且等于 $y$，当且仅当存在 $s$，使得
+$T(e,x,s)$ 且 $U(s)=y$。定义
+\[
+f(z) = \begin{cases}
+  U((z)_1) & \text{若 $T(e,(z)_0,(z)_1)$} \\
+  a        & \text{否则。}
+\end{cases}
+\]
+因为 $T$ 和 $U$ 都是原始递归的，$f$ 也是原始递归的。
+\iftag{TMs}{用 Turing 机来表述：若 $z$ 编码一对
+  $\tuple{(z)_0,(z)_1}$，其中 $(z)_1$ 是机器~$M_e$ 在输入 $(z)_0$
+  上的一次停机计算，则 $f$ 返回该计算的输出；否则返回~$a$。}
+
+还需证明 $S$ 是~$f$ 的值域，即对任意自然数~$y$，$y\in S$ 当且仅当
+$y$ 属于~$f$ 的值域。先设 $y\in S$。于是 $y$ 属于 $\cfind{e}$ 的值域，
+故存在 $x,s$，使得 $T(e,x,s)$ 且 $U(s)=y$。从而
+$y=f(\tuple{x,s})$。反过来，设 $y$ 属于~$f$ 的值域。那么或者 $y=a$，
+或者存在~$z$，使得 $T(e,(z)_0,(z)_1)$ 且 $U((z)_1)=y$。在后一种情形，
+$\cfind{e}((z)_0)\fdefined=y$；而在前一种情形 $a\in S$。因此无论哪种
+情形，都有 $y\in S$。
+
+（记号 $\cfind{e}(x)\fdefined=y$ 表示“$\cfind{e}(x)$ 有定义且等于
+$y$”。也可以只写 $\cfind{e}(x)=y$；额外的箭头有时有助于提醒我们，
+这里处理的是部分函数。）
+
+为完成 \olref{thm:ce-equiv} 的证明，只需证明 \olref{case:ce} 与
+\olref{case:ce-domain} 等价。先证明 \olref{case:ce} 蕴涵
+\olref{case:ce-domain}。设 $S$ 是某个可计算函数~$f$ 的值域，即
+\[
+S=\Setabs{y}{\text{存在 $x$，使得 }f(x)=y}.
+\]
+令
+\[
+g(y)=\umin{x}{(f(x)=y)}.
+\]
+则 $g$ 是部分可计算函数，而且 $g(y)$ 有定义，当且仅当存在~$x$ 使
+$f(x)=y$。换言之，$g$ 的定义域就是~$f$ 的值域。
+\iftag{TMs}{用 Turing 机来表述：给定枚举 $S$ 中元素的 Turing 机~$F$，
+令 Turing 机~$G$ 通过逐一搜索~$F$ 的输出，判断给定元素是否出现，从而
+半判定~$S$；若该元素出现，$G$ 就停机，否则永远搜索下去。}{}
+
+最后证明 \olref{case:ce-domain} 蕴涵~\olref{case:ce}。设 $S$ 是部分
+可计算函数~$\cfind{e}$ 的定义域，即
+\[
+S=\Setabs{x}{\cfind{e}(x)\fdefined}.
+\]
+若 $S$ 为空集，结论已经成立；否则任取 $a\in S$，并定义
+\[
+f(z) = \begin{cases}
+(z)_0 & \text{若 $T(e,(z)_0,(z)_1)$} \\
+a & \text{否则。}
+\end{cases}
+\]
+同上可知，数 $x$ 属于~$f$ 的值域，当且仅当
+$\cfind{e}(x)\fdefined$，也就是当且仅当 $x\in S$。
+\iftag{TMs}{用 Turing 机来表述：给定半判定 $S$ 的机器 $M_e$，逐一考察
+所有可能的 Turing 机计算，并输出与停机计算相对应的输入，就枚举出了
+$S$ 的元素。}{}
+\end{proof}
+
+条件~\olref{case:ce-domain}（见 \olref{thm:ce-equiv}）给出了一种方便的
+方式来枚举所有可计算枚举集合：对每个~$e$，令 $W_e$ 表示
+$\cfind{e}$ 的定义域，即
+\[
+W_e=\Setabs{x}{\cfind{e}(x)\fdefined}.
+\] 
+于是，对任意可计算枚举集合 $A$，都存在~$e$ 使 $A=W_e$。
+
+下面再给出可计算枚举集合的另一种刻画。
+
+\begin{thm}
+\ollabel{thm:exists-char}
+集合 $S$ 可计算枚举，当且仅当存在可计算关系 $R(x,y)$，使得
+\[
+S=\Setabs{x}{\lexists[y][R(x,y)]}.
+\]
+\end{thm}
+
+\begin{proof}
+先设 $S$ 可计算枚举。则存在 $e$ 使 $S=W_e$。对这个~$e$，可将 $S$
+写成
+\[
+S=\Setabs{x}{\lexists[y][T(e,x,y)]}.
+\]
+反过来，设 $S=\Setabs{x}{\lexists[y][R(x,y)]}$。定义
+\[
+f(x)\simeq\umin{y}{R(x,y)}.
+\]
+则 $f$ 是部分可计算函数，而 $S$ 正是~$f$ 的定义域。
+\end{proof}
+
+
+\end{document}

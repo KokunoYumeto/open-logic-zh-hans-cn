@@ -1,0 +1,127 @@
+% Part: model-theory
+% Chapter: interpolation
+% Section: definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mod}{int}{def}
+
+\olsection{可定义性定理}
+
+插值定理的一个重要应用是 Beth 可定义性定理。要定义一个 $n$ 元关系~$R$，
+可以给出一个不含~$R$、带有 $n$ 个自由!!{variable}的!!a{formula}~$!C$。
+这就是用~$!C$ 对~$R$ 作出的\emph{显式}定义。于是还可以说，若含有
+$n$ 元!!{predicate}~$P$ 的某个!!{language}中的理论~$\Sigma(P)$
+包含一个形式化的显式定义（或至少后承它），则该理论显式定义~$P$，即
+\[
+\Sigma(P) \Entails \lforall[x_1][\dots
+  \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1, \dots,
+    x_n))]].
+\]
+不过，显式定义只是定义一个关系的一种方式；这里所谓定义，是指完全确定该
+关系。一个理论还可能具有如下性质：在其任何模型中，$P$ 的解释都由该
+!!{language}其余部分的解释唯一确定。可定义性定理指出，只要一个理论以这种
+方式固定~$P$ 的解释，也就是\emph{隐式定义}（implicit definition）~$P$，它就也显式定义~$P$。
+
+\begin{defn}
+设 $\Lang{L}$ 是不含!!{predicate}~$P$ 的!!a{language}。
+$\Lang{L} \cup \{P\}$ 的!!{sentence}集 $\Sigma(P)$
+\emph{显式定义}~$P$，当且仅当存在 $\Lang{L}$ 的!!a{formula}
+$!C(x_1, \dots, x_n)$，使得
+\[
+\Sigma(P) \Entails \lforall[x_1][\dots
+  \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1, \dots,
+    x_n))]].
+\]
+\end{defn}
+
+\begin{defn}
+设 $\Lang{L}$ 是不含!!{predicate} $P$ 与~$P'$ 的!!a{language}。
+$\Lang{L} \cup \{P\}$ 的!!{sentence}集 $\Sigma(P)$
+\emph{隐式定义}~$P$，当且仅当
+\[
+\Sigma(P) \cup \Sigma(P') \Entails \lforall[x_1][\dots
+  \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff
+  \Atom{P'}{x_1,\dots,x_n})]],
+\]
+其中 $\Sigma(P')$ 是把 $\Sigma(P)$ 中所有~$P$ 一致替换为~$P'$ 所得的
+结果。
+\end{defn}
+
+换言之，对任意模型~$\Struct{M}$ 以及
+$R,R' \subseteq \Domain{M}^n$，若
+$\Expan{M}{R} \Entails \Sigma(P)$ 且
+$\Expan{M}{R'} \Entails \Sigma(P')$，则 $R=R'$。这里
+$\Expan{M}{R}$ 是把 $\Lang{L}$ 扩张为
+$\Lang{L} \cup \{P\}$ 后所得的!!{structure}~$\Struct{M'}$，满足
+$\Assign{P}{M'} = R$；$\Expan{M}{R'}$ 类似。
+
+\begin{thm}[Beth 可定义性定理]
+$\Lang{L} \cup \{P\}$ 的!!{formula}集 $\Sigma(P)$ 隐式定义~$P$
+当且仅当 $\Sigma(P)$ 显式定义~$P$。
+\end{thm}
+
+\begin{proof}
+若 $\Sigma(P)$ 显式定义~$P$，则
+\begin{align*}
+  \Sigma(P) & \Entails & \lforall[x_1][\dots \lforall[x_n]
+    [(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1,\dots,x_n))]]\\
+  \Sigma(P') & \Entails & \lforall[x_1][\dots \lforall[x_n]
+    [(\Atom{P'}{x_1,\dots, x_n} \liff !C(x_1,\dots,x_n))]]
+\end{align*}
+同时成立，结论随即得到。反过来，设 $\Sigma(P)$ 隐式定义~$P$。先向
+$\Lang{L}$ 中加入!!{constant} $c_1$、\dots、$c_n$。于是
+\[
+\Sigma(P) \cup \Sigma(P') \Entails
+\Atom{P}{c_1, \dots, c_n} \to \Atom{P'}{c_1, \dots, c_n}.
+\]
+由紧致性，存在有限集 $\Delta_0 \subseteq \Sigma(P)$ 与
+$\Delta_1 \subseteq \Sigma(P')$，使得
+\[
+\Delta_0 \cup \Delta_1 \Entails
+\Atom{P}{c_1, \dots, c_n} \to \Atom{P'}{c_1, \dots, c_n}.
+\]
+令 $!D(P)$ 为所有满足下列条件的!!{sentence}~$!A(P)$ 的合取：
+$!A(P) \in \Delta_0$，或 $!A(P') \in \Delta_1$；相应地，令
+$!D(P')$ 为所有满足 $!A(P) \in \Delta_0$ 或
+$!A(P') \in \Delta_1$ 的!!{sentence}~$!A(P')$ 的合取。则
+$!D(P) \land !D(P') \Entails
+\Atom{P}{c_1, \dots, c_n} \to \Atom{P'}{c_1,\dots,c_n}$。
+可以重新排列，使每个!!{predicate}只出现在 $\Entails$ 的一侧：
+\[
+!D(P) \land \Atom{P}{c_1, \dots, c_n} \Entails
+!D(P') \to \Atom{P'}{c_1, \dots, c_n}.
+\]
+由 Craig 插值定理，存在一个不含 $P$ 或 $P'$ 的!!a{sentence}
+$!C(c_1,\dots,c_n)$，使得
+\begin{align*}
+  {!D}(P) \land \Atom{P}{c_1, \dots, c_n}
+  & \Entails !C(c_1,\dots, c_n); \\
+  {!C}(c_1,\dots, c_n)
+  & \Entails !D(P') \to \Atom{P'}{c_1, \dots, c_n}.
+\end{align*}
+由前一个后承关系，
+$!D(P) \Entails \Atom{P}{c_1,\dots,c_n} \lif
+!C(c_1,\dots,c_n)$。对后一个后承关系，注意一个
+$\Lang{L} \cup \{P\}$-模型 $\Expan{M}{R}$ 满足~$!A(P)$，当且仅当
+相应的 $\Lang{L} \cup \{P'\}$-模型 $\Expan{M}{R}$ 满足~$!A(P')$；
+于是
+$!C(c_1,\dots,c_n) \Entails
+!D(P) \lif \Atom{P}{c_1,\dots,c_n}$，由此得到
+\[
+!D(P) \Entails !C(c_1,\dots,c_n) \to
+\Atom{P}{c_1,\dots,c_n}.
+\]
+合并两者，得到
+$!D(P) \Entails \Atom{P}{c_1,\dots,c_n} \liff
+!C(c_1,\dots,c_n)$。再由单调性和全称概括，得到
+\[
+\Sigma(P) \Entails
+\lforall[x_1][\dots\lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff
+    !C(x_1,\dots, x_n))]].
+\]
+\end{proof}
+
+\end{document}

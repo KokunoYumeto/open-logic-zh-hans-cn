@@ -1,0 +1,77 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{cardinals}{hp}
+\olsection{附录：休谟原理}
+
+在 \olref[cp]{sec} 中，我们介绍了康托尔原理：
+\begin{align*}
+	\card{A} = \card{B} & \text{ 当且仅当 } A \approx B.
+\intertext{它与今天所谓的\emph{休谟原理}十分相似；后者断言：}
+	\fregenum{x} {F(x)} = \fregenum{x}{G(x)} & \text{ 当且仅当 } F \sim G
+\end{align*}
+其中，“$F\sim G$”是“满足 $F$ 的对象与满足 $G$ 的对象恰好一样多”的缩写，
+也就是说，两者之间可以建立双射，即：
+\begin{align*}
+	\exists R(&\forall v\forall y(Rvy \lif (Fv \land Gy)) \land {}\\
+		&\forall v(Fv \lif \lexists![y][Rvy]) \land {}\\
+		&\forall y(Gy \lif \lexists![v][Rvy]))
+\end{align*}
+不过，休谟原理与康托尔原理之间存在类型差异。在康托尔原理中，变量“$A$”和
+“$B$”是代表\emph{集合}的一阶项。在休谟原理中，“$F$”“$G$”和“$R$”
+\emph{不是}一阶项；它们处在\emph{谓词位置}。（也许它们代表\emph{性质}。）
+因此，可以把休谟原理非正式地说成：满足 $F$ 的对象数等于满足 $G$ 的对象
+数，当且仅当两类对象之间存在双射。之所以称为\emph{休谟原理}，是因为休谟
+曾写道：
+\begin{quote}
+  当两个数以如下方式结合，即一个数的每一个单位总有另一个数的一个单位与之
+  对应时，我们便称这两个数相等。
+  \citep[Pt.III Bk.1 \S1]{Hume1740}
+\end{quote}
+\citet[\S63]{Frege1884} 引用休谟的这段话，随后实际上勾勒出我们所谓的
+休谟原理；由此，休谟原理在现代数理逻辑中受到重视。
+
+应当注意休谟原理与基本规律~V 在结构上的相似性。我们在
+\olref[story][blv]{sec} 中把后者表述为：
+\[
+	\fregeext{x}{F(x)} = \fregeext{x}{G(x)} \text{ 当且仅当 } \lforall[x][(F(x) \liff G(x))].
+\]
+此处作一些说明和比较会有帮助。
+
+休谟原理或基本规律~V 这样的原则可以有两种理解方式：\emph{直谓地}理解，
+或\emph{非直谓地}理解（回顾 \olref[story][predicative]{sec}）。在基本规律~V
+的非直谓解读（impredicative reading）下，对每个 $F$，对象 $\fregeext{x}{F(x)}$ 都落在表述基本
+规律~V 本身时所用的量化论域内。类似地，在休谟原理的非直谓解读下，对每个
+$F$，对象 $\fregenum{x}{F(x)}$ 也落在表述休谟原理时所用的量化论域内。
+相比之下，在\emph{直谓}解读（predicative reading）下，对象 $\fregeext{x}{F(x)}$ 和
+$\fregenum{x}{F(x)}$ 会属于某个\emph{不同的}论域。
+
+若以非直谓方式解读基本规律~V，它会通过朴素概括导致不一致（细节见
+\olref[story][blv]{sec}）。与朴素概括类似，把它\emph{直谓地}解读可以使其
+保持一致；但这样一来，它很可能无法完成我们原本希望它完成的一切。
+
+然而，休谟原理\emph{可以}得到一致的非直谓解读；在这种解读下，它相当
+强有力。
+
+举例而言，考虑谓词“$x\neq x$”；显然没有任何对象满足它。休谟原理于是给出
+一个对象 $\#x(x\neq x)$，我们可以把它看作数 $0$。在\emph{非直谓}解读下
+——并且\emph{只}在非直谓解读下——这个对象 $0$ 落在原来的量化论域中。
+因此，可以有意义地把休谟原理应用于谓词“$x=0$”，得到对象
+$\#x(x=0)$，并把它看作数 $1$。此外，休谟原理蕴涵 $0\neq1$，因为不可能
+在不自同一的对象与同一于 $0$ 的对象之间建立双射（前者一个也没有，后者
+恰有一个）。继续按非直谓方式工作，$1$ 也落在原来的量化论域中。因此，
+可以把休谟原理应用于谓词“$(x=0\lor x=1)$”，得到对象
+$\#x(x=0\lor x=1)$。可以把它看作数 $2$，并证明 $0\neq2$、$1\neq2$，
+依此类推。
+
+简言之，按非直谓方式理解时，休谟原理蕴涵存在\emph{无限多个对象}。这促使
+\emph{新弗雷格主义的逻辑主义者}（neo-Fregean logicist）把休谟原理作为算术的基础。
+
+不过，弗雷格\emph{本人}并未把休谟原理当作其算术基础。相反，他从一个显式
+定义证明休谟原理：把 $\fregenum{x}{F(x)}$ 定义为概念 $F\sim\Phi$ 的外延。
+用现代术语，可以尝试把它写成
+$\fregenum{x}{F(x)}=\Setabs{G}{F\sim G}$；但这会把我们重新带回朴素概括的
+问题。
+
+\end{document}

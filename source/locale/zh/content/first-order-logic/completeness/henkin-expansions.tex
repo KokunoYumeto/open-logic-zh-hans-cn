@@ -1,0 +1,195 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: henkin-expansion
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{com}{hen}
+
+\olsection{亨金扩张}
+
+\begin{explain}
+证明完备性定理的困难之一在于：从完备一致集~$\Gamma$ 构造出的模型必须使
+$\Gamma$ 中所有带量词的!!{formula}为真。为保证这一点，我们采用莱昂·亨金提出的
+一种方法。其要点是加入无穷多个!!{constant}来扩张语言，并对每个恰有一个自由
+!!{variable}的!!{formula}~$!A(x)$ 加入如下形式的公式：
+\iftag{prvEx}
+      {$\lexists[x][!A(x)] \lif !A(c)$}
+      {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$},
+其中 $c$ 是新!!{constant}之一。这样，在构造满足~$\Gamma$ 的!!{structure}时，便可
+保证每个
+\iftag{prvEx}
+{为真的存在量化句都有见证}
+{为假的全称量化句都有反例}
+，且该见证或反例就在新常元之中。
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:lang-exp}
+若 $\Gamma$ 在 $\Lang L$ 中一致，而 $\Lang L'$ 是由 $\Lang L$ 加入
+由新!!{constant}~$\Obj d_0$、$\Obj d_1$、\dots 构成的可数无限（denumerable）集而得到的，
+则 $\Gamma$ 在~$\Lang L'$ 中仍然一致。
+\end{prop}
+
+\begin{defn}[饱和集]
+语言 $\Lang {L}$ 的!!{formula}集~$\Gamma$ 称为\emph{饱和的}，当且仅当对每个
+恰有一个自由!!{variable}~$x$ 的!!{formula}~$!A(x) \in \Frm[L]$，都存在
+!!a{constant}~$c \in \Lang{L}$，使得
+\iftag{prvEx}
+      {$\lexists[x][!A(x)] \lif !A(c) \in \Gamma$}
+      {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c) \in \Gamma$}.
+\end{defn}
+
+下面的定义将用于下一定理的证明。
+
+\begin{defn}
+\ollabel{defn:henkin-exp}
+设 $\Lang L'$ 如 \olref{prop:lang-exp} 所述。将~$\Lang L'$ 中恰有一个
+自由变元（$x_i$）的所有!!{formula}~$!A_i(x_i)$ 固定枚举为
+$!A_0(x_0)$、$!A_1(x_1)$、\dots。下面关于~$n$ 归纳定义
+!!{sentence}~$!D_n$。
+
+令 $c_0$ 为加入~$\Lang{L}$ 的 $\Obj d_i$ 中首个不在~$!A_0(x_0)$ 中出现的
+!!{constant}。假设 $!D_0$、\dots、$!D_{n-1}$ 已经定义，令 $c_n$ 为新
+!!{constant}~$\Obj d_i$ 中首个既不在 $!D_0$、\dots、$!D_{n-1}$ 中出现，
+也不在~$!A_n(x_n)$ 中出现的常元。
+
+现将 $!D_{n}$ 定义为如下!!{formula}：\iftag{prvEx}
+{$\lexists[x_{n}][!A_{n}(x_{n})] \lif
+  !A_{n}(c_{n})$}{$\lnot\lforall[x_{n}][!A_{n}(x_{n})] \lif \lnot
+  !A_{n}(c_{n})$}.
+\end{defn}
+
+\begin{lem}
+\ollabel{lem:henkin}
+每个一致集~$\Gamma$ 都可扩张为一个饱和一致集~$\Gamma'$。
+\end{lem}
+
+\begin{proof}
+给定语言~$\Lang{L}$ 中的!!{sentence}一致集~$\Gamma$，加入由新
+!!{constant}构成的一个可数无限集来扩张该语言，得到~$\Lang{L'}$。由
+\olref{prop:lang-exp}，$\Gamma$ 在这个更丰富的语言中仍然一致。再令
+$!D_i$ 如 \olref{defn:henkin-exp} 所定义，并令
+\begin{align*}
+\Gamma_0 & = \Gamma \\
+\Gamma_{n+1} & = \Gamma_n \cup \{!D_n \}
+\end{align*}
+即 $\Gamma_{n+1} = \Gamma \cup \{ !D_0, \dots, !D_n \}$；再令
+$\Gamma' = \bigcup_{n} \Gamma_n$。显然，$\Gamma'$ 是饱和的。
+
+若 $\Gamma'$ 不一致，则必有某个~$n$ 使 $\Gamma_n$ 不一致（习题：说明理由）。
+因此，要证明 $\Gamma'$ 一致，只需关于~$n$ 归纳证明每个集合~$\Gamma_n$
+都一致。
+
+归纳基础是 $\Gamma_0 = \Gamma$ 一致，这正是定理的假设。对归纳步骤，
+设 $\Gamma_{n}$ 一致，但 $\Gamma_{n+1} = \Gamma_n \cup \{!D_n\}$
+不一致。回忆 $!D_n$ 是
+\iftag{prvEx}
+{$\lexists[x_{n}][!A_{n}(x_n)] \lif !A_{n}(c_{n})$}
+{$\lnot\lforall[x_{n}][!A_{n}(x_n)] \lif \lnot !A_{n}(c_{n})$},
+其中 $!A_n(x_n)$ 是 $\Lang{L'}$ 中仅有变元~$x_n$ 自由的一个!!{formula}。
+按 $c_n$ 的选取方式（见 \olref{defn:henkin-exp}），$c_n$ 既不在
+$!A_n(x_n)$ 中出现，也不在~$\Gamma_n$ 中出现。
+
+若 $\Gamma_n \cup \{!D_n\}$ 不一致，则 $\Gamma_n
+\Proves \lnot !D_n$，因而以下二式同时成立：
+\iftag{prvEx}{
+\[
+\Gamma_n \Proves \lexists[x_n][!A_n(x_n)]
+\qquad
+\Gamma_n \Proves \lnot !A_n(c_n)
+\]}{
+\[
+\Gamma_n \Proves \lnot\lforall[x_n][!A_n(x_n)]
+\qquad
+\Gamma_n \Proves !A_n(c_n)
+\]}
+由于 $c_n$ 不在 $\Gamma_n$ 或~$!A_n(x_n)$ 中出现，故可应用
+\tagrefs{prfAX/{fol:axd:qpr:thm:strong-generalization},prfSC/{fol:seq:qpr:thm:strong-generalization},prfND/{fol:ntd:qpr:thm:strong-generalization},prfTab/{fol:tab:qpr:thm:strong-generalization}}。
+由 \iftag{prvEx}
+{$\Gamma_n \Proves \lnot !A_n(c_n)$}
+{$\Gamma_n \Proves !A_n(c_n)$},
+可得
+\iftag{prvEx}
+{$\Gamma_n \Proves \lforall[x_n][\lnot !A_n(x_n)]$}
+{$\Gamma_n \Proves \lforall[x_n][!A_n(x_n)]$}.
+于是以下二式同时成立：
+\iftag{prvEx}
+{$\Gamma_n \Proves \lexists[x_n][!A_n(x_n)]$ 且
+$\Gamma_n \Proves \lforall[x_n][\lnot !A_n(x_n)]$}
+{$\Gamma_n \Proves \lnot\lforall[x_n][!A_n(x_n)]$ 且
+$\Gamma_n \Proves \lforall[x_n][!A_n(x_n)]$},
+故 $\Gamma_n$ 本身不一致。
+\iftag{prvEx}
+{（注意，
+\iftag{prvAll}
+{$\lforall[x_n][\lnot !A_n(x_n)] \Proves
+  \lnot\lexists[x_n][!A_n(x_n)]$}
+{$\lforall[x_n][\lnot !A_n]$ 被定义为
+  $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)]$，且
+  $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)] \Proves
+  \lnot\lexists[x_n][!A_n(x_n)]$}。）}{}
+这与 $\Gamma_n$ 一致的假设矛盾。因此
+$\Gamma_n \cup \{ !D_n\}$ 一致。
+\end{proof}
+
+\begin{explain}
+下面证明，饱和的\emph{完备}一致集具有如下性质：\iftag{prvAll}{它包含某个
+全称量化!!{sentence}，当且仅当它包含该句的所有实例}{}
+\iftag{defAll,defEx}{}{；并且}\iftag{prvAll}{它包含某个存在量化
+!!{sentence}，当且仅当它至少包含该句的一个实例}{}。我们将用此性质证明，
+由完备、一致、饱和集生成的!!{structure}使该集合中所有量化句为真。
+\end{explain}
+
+\begin{prop}\ollabel{prop:saturated-instances}
+设 $\Gamma$ 完备、一致且饱和。
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$\lexists[x][!A(x)] \in \Gamma$ 当且仅当至少存在一个闭项~$t$，
+  使 $!A(t) \in \Gamma$。}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \in \Gamma$ 当且仅当对所有闭项~$t$，
+  都有 $!A(t) \in \Gamma$。}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{tagenumerate}{prvEx,prvAll}
+  \tagitem{prvEx}{%
+    \iftag{probEx}{留作习题。}{先设 $\lexists[x][!A(x)]
+      \in \Gamma$。由于 $\Gamma$ 饱和，存在某个!!{constant}~$c$，使
+      $(\lexists[x][!A(x)] \lif !A(c)) \in \Gamma$。由
+      \tagrefs{prfAX/{fol:axd:ppr:prop:provability-lif},prfSC/{fol:seq:ppr:prop:provability-lif},prfND/{fol:ntd:ppr:prop:provability-lif},prfTab/{fol:tab:ppr:prop:provability-lif}} 第~(1) 项以及
+      \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in}，$!A(c)
+      \in \Gamma$。
+
+    另一方向不需要饱和性：设 $!A(t) \in \Gamma$。由
+      \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}} 第~(1) 项，
+    $\Gamma \Proves \lexists[x][!A(x)]$。再由
+      \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in}，
+      $\lexists[x][!A(x)] \in \Gamma$。}}{}
+  \tagitem{prvAll}{%
+    \iftag{probAll}{留作习题。}{设对所有闭项~$t$ 都有
+      $!A(t) \in \Gamma$。反设 $\lforall[x][!A(x)] \notin \Gamma$。
+      由于 $\Gamma$ 完备，$\lnot\lforall[x][!A(x)] \in \Gamma$。
+      由饱和性，存在某个!!{constant}~$c$，使
+      \iftag{prvEx}{$(\lexists[x][\lnot !A(x)] \lif \lnot !A(c)) \in
+        \Gamma$}{$(\lnot\lforall[x][!A(x)] \lif \lnot !A(c)) \in
+        \Gamma$}。由假设，$c$ 是闭项，故 $!A(c) \in \Gamma$。
+      但这会使 $\Gamma$ 不一致。（习题：给出!!{derivation}，证明
+      \[
+      \lnot \lforall[x][!A(x)],
+      \iftag{prvEx}{\lexists[x][\lnot !A(x)] \lif \lnot
+        !A(c)}{\lnot\lforall[x][!A(x)] \lif \lnot
+        !A(c)}, !A(c)
+      \]
+      不一致。）
+
+      反向也不需要饱和性：设 $\lforall[x][!A(x)] \in \Gamma$。由
+      \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}}
+      第~(2) 项，$\Gamma \Proves !A(t)$。由
+      \olref[ccs]{prop:ccs}，得 $!A(t) \in \Gamma$。}}{}
+  \end{tagenumerate}
+\end{proof}
+
+\end{document}

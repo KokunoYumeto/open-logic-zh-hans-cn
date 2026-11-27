@@ -1,0 +1,84 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+\typeout{OLSUP-UNIT OLP-ZH-0659}
+
+\olfileid[zh]{pt}{cut}{int}
+
+\olsection{引言}
+
+\Cut{} 规则为
+\[
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$!A, \Pi \fCenter \Lambda$
+\RightLabel{\Cut}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+（!!{formula}~$!A$ 称为\emph{切割公式}。）
+
+Gentzen 最初的相继式演算~\Log{LK} 包含~\Cut{}。Gentzen 的
+\emph{Hauptsatz}（“主定理”）断言：\Log{LK} 中每个!!{provable}相继式在
+不使用 \Cut{} 规则时仍然!!{provable}；也就是说，可以从 \Log{LK} 推导中
+“消去”~\Cut{}。我们的系统 \Log{G1c} 与~\Log{G3c} 本身不含~\Cut{}，
+但同样可以提出这个问题：在 \Log{G1c}（或~\Log{G3c}）的其他规则之外还
+使用~\Cut{} 的!!{proof}，能否消去其中的~\Cut{}？用已经确立的术语说，
+这等价于问：\Cut{} 是否为 \Log{G1c}（或~\Log{G3c}）的可容许规则（admissible rule）？
+
+切割消去定理也许是证明论中最重要、最著名的结果。首先，它表明
+\Log{G1c} 与~\Log{G3c} 并不需要一条乍看之下显然必不可少的规则。把实际
+证明形式化时，很快就会发现必须处理引理的使用。数学家往往先证明一个结果，
+再在其他结果的证明中援引它。例如，可以先把结果~$L$（引理）的证明形式化为
+相继式~$\Sequent L$ 的!!{proof}；再把使用~$L$ 的第二个结果~$R$ 的证明
+形式化为相继式 $L \Sequent R$ 的!!{proof}。怎样才能知道~$R$ 有证明，
+也就是怎样得到仅含 $\Sequent R$ 的!!a{proof}？必须有办法组合前两个
+!!{proof}，而 \Cut{} 规则恰好允许这样做。
+
+前文已经提到，\Log{G1c} 和~\Log{G3c} 是完备的，因此它们能证明所有按理
+应当可证的相继式，也就是所有有效相继式。这一点可以直接证明。但 Gentzen
+写作时，只有公理化推导系统已知具有完备性。为了证明 \Log{LK} 完备，
+Gentzen 给出了从公理化系统中的!!{derivation}到 \Log{LK} 中!!{proof}的
+翻译，而这项翻译本质上使用了~\Cut{}。切割消去（cut elimination）不仅对经典逻辑重要：许多
+其他逻辑也有相继式演算。对某些逻辑而言，直接证明其相继式演算的完备性很难，
+甚至不可能；于是，只能借助使用~\Cut{} 的其他系统翻译来证明完备性。这时，
+必须用证明论方法证明切割消去，才能确认~\Cut{} 是多余的，并确认不含
+\Cut{} 的系统仍然完备。
+
+切割消去也很重要，因为它还能用于得到其他本身就很有意义的结果。本章将考察
+两个例子：Craig 插值定理和 Herbrand 定理。
+
+切割消去的典型证明思路，是说明如何把使用~\Cut{} 的!!a{proof}变换为不使用
+它的推导。这些变换通常是“局部的”：从一个!!{proof}中取出一部分
+（通常是以一次 \Cut{} 推理结束的子!!{proof}），用同一相继式的另一个子
+!!{proof}替换它，而在后者中，那次 \Cut{} 推理已经被删除或由
+其他推理取代。这样的论证给出了逐步算法，可把含~\Cut{} 的!!{proof}变换为
+不含该规则的推导。切割消去程序用于实际应用时，这一点提供了更多
+信息。例如，插值定理有如下形式的模型论证明：“若 $!A \lif !B$ 有效，则
+存在插值式”（暂且不必追问插值式是什么）。而使用切割消去的证明论论证会给出
+一个算法：输入 $!A \lif !B$ 的!!a{proof}，输出一个插值式。与模型论论证
+相比，证明论论证是\emph{构造性的}。
+
+切割消去定理有两种常用证明方法。第一种可追溯到 Gentzen：先说明能够消去
+证明中最上端的切割，再逐一消去最上端切割（topmost cut），直到一个也不剩。第二种最初
+由 Sch\"utte 和 Tait 提出，着眼于!!a{proof}中最复杂的切割，并依次消去
+最大秩切割（maximal-rank cut）；这里“最大”是指，没有其他切割的切割!!{formula}具有更大的深度。
+两种方法各有优缺点。对某些系统，一种方法可行，另一种却难以实施，甚至根本
+不可行。因此，我们将介绍两种方法，并为~\Log{G3c} 证明切割消去。严格说来，
+我们要消去的不是一般的~\Cut{}，而是\emph{共享语境切割}（context-sharing cut）~\CutCS：
+\[
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$!A, \Gamma \fCenter \Delta$
+\RightLabel{\Cut}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+若一个相继式演算允许弱化和收缩（像~\Log{G1c} 那样把它们作为实际规则，
+或像~\Log{G3c} 那样把它们作为可容许规则），则 \Cut{} 可以模拟
+\CutCS，反之亦然。我们选择 \CutCS{} 而不是~\Cut{}，是因为用~\CutCS{}
+更容易描述第一种切割消去策略，而第二种策略只对~\CutCS{} 有效。
+
+\end{document}

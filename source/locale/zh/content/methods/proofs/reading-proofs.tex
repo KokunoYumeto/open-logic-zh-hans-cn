@@ -1,0 +1,97 @@
+% Part: methods
+% Chapter: proofs
+% Section: reading-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mth}{prf}{rea}
+\olsection{阅读证明}
+
+教科书和论文中的证明很少把我们在例子中写出的全部细节都列出来。作者往往
+不会特意指出自己何时分情况讨论、何时作间接证明，也不会说明自己使用了某个
+定义。因此，阅读教科书中的证明时，为了理解它，你常常必须亲自补出这些细节。
+这样做也是很好的练习，有助于熟悉证明中需要采取的各种步骤。来看一个例子。
+
+\begin{prop}[吸收律]
+对所有集合 $A$、$B$，
+\[
+A \cap (A \cup B) = A
+\]
+\end{prop}
+
+\begin{proof}
+若 $z \in A \cap (A \cup B)$，则 $z \in A$，所以
+$A \cap (A \cup B) \subseteq A$。现在假设 $z \in A$。那么也有
+$z \in A \cup B$，因而 $z \in A \cap (A \cup B)$。
+\end{proof}
+
+上面的吸收律（absorption law）证明非常简练。它没有提到所用的任何定义，也没有在真正证明之前
+说“我们必须证明……”，等等。下面把它展开。命题是关于任意集合 $A$ 和 $B$
+的一般主张；证明提到 $A$ 或 $B$ 时，它们都是表示任意集合的变量。证明建立
+的一般主张正是证明集合相等所需的内容：等式左边的每个!!{element}也是右边
+的!!a{element}，反之亦然。
+
+\begin{quote}
+“若 $z \in A \cap (A \cup B)$，则 $z \in A$，所以
+  $A \cap (A \cup B) \subseteq A$。”
+\end{quote}
+
+这是等式证明的前半部分：它说明，若任意 $z$ 是左边的!!a{element}，则它也
+是右边的!!a{element}；也就是 $A \cap (A \cup B) \subseteq A$。假设
+$z \in A \cap (A \cup B)$。$z$ 是两个集合之交的!!{element}，当且仅当
+它是这两个集合的!!{element}，所以可以推出 $z \in A$，也可以推出
+$z \in A \cup B$。特别地，
+$z \in A$，这正是目标。第一部分需要做的只有这些，因此可知余下证明必定是
+第二部分，即证明 $A \subseteq A \cap (A \cup B)$。
+
+\begin{quote}
+“现在假设 $z \in A$。那么也有 $z \in A \cup B$，因而
+$z \in A \cap (A \cup B)$。”
+\end{quote}
+
+从假设 $z \in A$ 开始，是因为我们要说明对任意 $z$，若 $z \in A$，则
+$z \in A \cap (A \cup B)$。要证明 $z \in A \cap (A \cup B)$，按
+“$\cap$”的定义，必须证明（i）$z \in A$，并且（ii）
+$z \in A \cup B$。这里（i）就是假设，所以无须再证明；这也解释了原证明
+为什么没有再次提到它。对于（ii），回想一下，$z$ 是若干集合之并的
+!!a{element}，当且仅当它是其中至少一个集合的!!{element}。由于
+$z \in A$，而 $A \cup B$ 是 $A$ 与 $B$ 的并，这里确实如此。所以
+$z \in A \cup B$。现在（i）与（ii）都已证明，
+于是按“$\cap$”的定义，$z \in A \cap (A \cup B)$。
+
+原证明没有提这些定义，而是假定读者已经把它们内化了。若你还没有，就必须
+回头复习；还必须看出为什么由 $z \in A$ 可得 $z \in A \cup B$，以及为什么
+由 $z \in A$ 与 $z \in A \cup B$ 可得
+$z \in A \cap (A \cup B)$。
+
+下面是把所有内容都明确写出的另一个版本：
+\begin{proof}{}
+[按集合相等的定义，要证明 $A \cap (A \cup B) = A$，必须证明
+  （a）$A \cap (A \cup B) \subseteq A$，并且
+  （b）$A \subseteq A \cap (A \cup B)$。（a）：按 $\subseteq$ 的定义，
+  必须证明若 $z \in A \cap (A \cup B)$，则 $z \in A$。]
+若 $z \in A \cap (A \cup B)$，则 $z \in A$ [因为按 $\cap$ 的定义，
+  $z \in A \cap (A \cup B)$ 当且仅当 $z \in A$ 且
+  $z \in A \cup B$]，所以 $A \cap (A \cup B) \subseteq A$。
+[(b)：按 $\subseteq$ 的定义，必须证明若 $z \in A$，则
+  $z \in A \cap (A \cup B)$。] 现在假设 [(1)] $z \in A$。那么也有
+[(2)] $z \in A \cup B$ [因为由（1），$z \in A$ 或 $z \in B$；按
+  $\cup$ 的定义，这意味着 $z \in A \cup B$]，因而
+$z \in A \cap (A \cup B)$ [因为 $\cap$ 的定义要求
+  $z \in A$，即（1），并且 $z \in A \cup B$，即（2）]。
+\end{proof}
+
+\begin{prob}
+展开下面这个关于 $A \cup (A \cap B)=A$ 的证明：指出使用的所有推理模式，
+说明每一步为什么能由假设或此前建立的主张推出，并说明哪些地方诉诸了哪些
+定义。
+\begin{proof}
+  若 $z \in A \cup (A \cap B)$，则 $z \in A$ 或
+  $z \in A \cap B$。若 $z \in A \cap B$，则 $z \in A$。任何
+  $z \in A$ 也都属于 $A \cup (A \cap B)$。
+\end{proof}
+\end{prob}
+
+\end{document}

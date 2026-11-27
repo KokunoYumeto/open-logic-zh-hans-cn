@@ -1,0 +1,157 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pl}{syn}{fml}
+
+\olsection{命题\usetoken{P}{formula}}
+
+命题逻辑的!!{formula}由\emph{!!{propositional variable}}
+\iftag{prvFalse}{\iftag{prvTrue}{、}{和}命题常项（propositional constant）~$\lfalse$}{}
+\iftag{prvTrue}{\iftag{prvFalse}{以及}{}命题常项~$\ltrue$}{}通过
+\emph{逻辑联结词}构成。
+
+\begin{enumerate}
+\item !!{denumerable}（denumerable）集合~$\PVar$，由!!{propositional variable}
+  $\Obj p_0$、$\Obj p_1$、\dots 组成。
+\tagitem{prvFalse}{表示!!{falsity}的命题常项~$\lfalse$。}{}
+\tagitem{prvTrue}{表示!!{truth}的命题常项~$\ltrue$。}{}
+\item 逻辑联结词：
+  \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$（否定）}{}%
+  \iftag{prvAnd}{\ycomma $\land$（合取）}{}%
+  \iftag{prvOr}{\ycomma $\lor$（析取）}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional}（conditional）)}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}%
+\item 标点符号：左括号、右括号和逗号。
+\end{enumerate}
+
+我们把这一命题逻辑语言（language）记作 $\Lang L_0$。
+
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{%
+除上面引入的原始联结词（primitive connective）外，我们还使用下列\emph{定义的}符号：
+\startycommalist
+  \iftag{defNot}{\ycomma $\lnot$（否定）}{}%
+  \iftag{defAnd}{\ycomma $\land$（合取）}{}%
+  \iftag{defOr}{\ycomma $\lor$（析取）}{}%
+  \iftag{defIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional}（biconditional）)}{}%
+  \iftag{defFalse}{\ycomma $\lfalse$ (!!{falsity})}{}%
+  \iftag{defTrue}{\ycomma $\ltrue$ (!!{truth})}{}。}{}
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+\begin{explain}
+定义符号（defined symbol）并非语言的正式组成部分，而是作为非正式缩写引入的：如果只用原始
+符号，某些公式会变得很长，定义符号使我们能够缩写它们。这显然是一项优点；
+不过，更大的优点是证明会因此缩短。若一个符号是原始符号，证明中就必须单独
+处理它。因此，原始符号越多，证明也就越长。
+\end{explain}
+\end{tagblock}
+
+% Alternate symbols
+
+\begin{intro}
+你所熟悉的术语和符号可能与上面采用的不同。逻辑教材（以及教师）通常还会
+用 $\sim$、$\neg$ 和~!\ 表示“否定”，用 $\wedge$、$\cdot$ 和 $\&$ 表示
+“合取”。“条件联结词”或“蕴涵”常用 $\rightarrow$、$\Rightarrow$ 和
+$\supset$ 表示。
+\iftag{prvIff,defIff}{“双条件联结词”“双蕴涵”或“（实质）等值”常用
+  $\leftrightarrow$、$\Leftrightarrow$ 和 $\equiv$ 表示。}{}
+\iftag{prvFalse,defFalse}{$\lfalse$ 符号也称作“假”“谬误”“矛盾”或“底”。}{}
+\iftag{prvTrue,defTrue}{$\ltrue$ 符号也称作“真”“真理”或“顶”。}{}
+\end{intro}
+
+\begin{defn}[公式]
+\ollabel{defn:formulas}
+命题逻辑\emph{!!{formula}}的集合~$\Frm[L_0]$ 归纳定义如下：
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ 是原子!!{formula}（atomic formula）。}{}
+
+\tagitem{prvTrue}{$\ltrue$ 是原子!!{formula}。}{}
+
+\item 每个!!{propositional variable}~$\Obj p_i$ 都是原子!!{formula}。
+
+\tagitem{prvNot}{若 $!A$ 是!!{formula}，则 $\lnot !A$ 是!!{formula}。}{}
+
+\tagitem{prvAnd}{若 $!A$ 和 $!B$ 是!!{formula}，则 $(!A \land
+  !B)$ 是!!{formula}。}{}
+
+\tagitem{prvOr}{若 $!A$ 和 $!B$ 是!!{formula}，则 $(!A \lor !B)$
+  是!!{formula}。}{}
+
+\tagitem{prvIf}{若 $!A$ 和 $!B$ 是!!{formula}，则 $(!A \lif !B)$
+  是!!{formula}。}{}
+
+\tagitem{prvIff}{若 $!A$ 和 $!B$ 是!!{formula}，则 $(!A \liff !B)$
+  是!!{formula}。}{}
+
+\tagitem{limitClause}{除此以外，没有任何表达式是!!{formula}。}{}
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+!!{formula}的定义是一个\emph{归纳定义}。实质上，我们分无穷多个阶段（stage）构造
+!!{formula}的集合。在初始阶段，我们规定所有原子公式都是公式；这对应于
+定义最前面的几种情形，即
+\iftag{prvTrue}{$\ltrue$, }{}%
+\iftag{prvFalse}{$\lfalse$, }{}%
+$\Obj p_i$ 的情形。因此，“原子!!{formula}”指任何具有这些形式的!!{formula}。
+
+定义中的其他情形给出从已经构造出的!!{formula}构造新!!{formula}的规则。
+在第二阶段，我们可以利用这些规则从原子!!{formula}构造!!{formula}。在第三
+阶段，我们从原子公式以及第二阶段得到的公式构造新公式，依此类推。凡是最终
+在某个这种阶段构造出来的表达式都是!!{formula}，除此以外都不是。
+\end{explain}
+
+书写公式 $(!B \ast !C)$——它由 $!B$、$!C$ 通过二元联结词~$\ast$ 构成——时，
+我们常常省略最外层的一对括号，简写为~$!B \ast !C$。
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+\begin{defn}
+用定义算子构造的公式按如下方式理解：
+
+\begin{tagenumerate}{defTrue,defFalse,defNot,defOr,defAnd,defIf,defIff,defEx,defAll}
+
+\tagitem{defTrue}{$\ltrue$ 是下式的缩写：
+  \iftag{prvFalse}{$\lnot\lfalse$}{$(!A \lor \lnot !A)$，其中
+    ~$!A$ 是某个固定的原子!!{formula}}。}{}
+
+\tagitem{defFalse}{$\lfalse$ 是下式的缩写：
+  \iftag{prvTrue}{$\lnot\ltrue$}{$(!A \land \lnot !A)$，其中
+    ~$!A$ 是某个固定的原子!!{formula}}。}{}
+
+\tagitem{defNot}{$\lnot !A$ 是 $!A \lif \lfalse$ 的缩写。}{}
+
+\tagitem{defOr}{$!A \lor !B$ 是下式的缩写：
+  \iftag{prvAnd}{$\lnot(\lnot !A \land \lnot !B)$}{$\lnot !A \lif
+    !B$}.}{}
+
+\tagitem{defAnd}{$!A \land !B$ 是下式的缩写：
+  \iftag{prvOr}{$\lnot(\lnot !A \lor \lnot !B)$}{$\lnot (!A \lif
+    \lnot !B)$}.}{}
+
+\tagitem{defIf}{$!A \lif !B$ 是下式的缩写：
+  \iftag{prvOr}{$\lnot !A \lor !B)$}{$\lnot (!A \land \lnot !B)$}.}{}
+
+\tagitem{defIff}{$!A \liff !B$ 是 $(!A \lif !B) \land (!B
+  \lif !A)$ 的缩写。}{}
+\end{tagenumerate}
+\end{defn}
+\end{tagblock}
+
+\begin{defn}[句法同一]
+符号 $\ident$ 表示符号串之间的句法同一（syntactic identity）；即 $!A \ident !B$ 当且仅当 $!A$
+和 $!B$ 是长度相同、且每个位置上的符号都相同的符号串。
+\end{defn}
+
+$\ident$ 符号两侧可以放置由连接（concatenation）操作得到的符号串。例如，
+$!A \ident (!B \lor !C)$ 的意思是：符号串~$!A$ 与按顺序连接左括号、符号串
+$!B$、符号 $\lor$、符号串~$!C$ 和右括号所得的符号串相同。若此式成立，
+我们就知道 $!A$ 的第一个符号是左括号，$!A$ 含有 $!B$ 作为子串（substring，从第二个
+符号开始），该子串后面是 $\lor$，等等。
+
+\end{document}

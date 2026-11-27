@@ -1,0 +1,74 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{int}{fml}
+
+\section{\usetoken{P}{formula}}
+
+下面说明我们将如何严格刻画一阶逻辑的!!{sentence}，并处理使用!!{variable}
+所带来的问题。我们先定义一类\emph{不同的}表达式：!!{formula}。完成后，
+便可以考察!!{variable}在其中所起的作用，并借助“自由”!!{variable}与“约束”
+!!{variable}等概念定义什么是!!a{sentence}（即不含自由!!{variable}的
+!!a{formula}）。这样做不仅使“!!{sentence}”的定义更易处理，而且对我们
+定义满足这一语义概念的方式至关重要。
+
+先为一种简单的一阶语言（first-order language）定义“!!{formula}”：它只含一个!!{predicate}~
+$\Obj P$、一个!!{constant}~$\Obj a$，逻辑符号也只有 $\lnot$、$\land$
+和~$\lexists$。完整定义将一般得多：我们会允许无限多个!!{predicate}和
+!!{constant}。事实上，还会考虑能够与!!{constant}和!!{variable}结合形成
+“项”的!!{function}（function symbol）。眼下只有 $\Obj a$ 和各变元是项。我们确实需要无限多个
+!!{variable}，并正式采用符号 $\Obj v_0$、$\Obj v_1$、\dots 作为变元。
+
+\begin{defn}
+\emph{!!{formula}}集~$\Frm$ 定义如下：
+\begin{enumerate}
+\item\ollabel{fmls-atom} $\Atom{\Obj P}{\Obj a}$ 和 $\Atom{\Obj
+  P}{\Obj v_i}$ 是!!{formula}（$i \in \Nat$）。
+
+\tagitem{prvNot}{\ollabel{fmls-not}若 $!A$ 是!!a{formula}，则 $\lnot !A$
+  是!!{formula}。}{}
+
+\tagitem{prvAnd}{若 $!A$ 和 $!B$ 是!!{formula}，则 $(!A \land
+  !B)$ 是!!a{formula}。}{}
+
+\tagitem{prvEx}{\ollabel{fmls-ex}若 $!A$ 是!!a{formula}且 $x$ 是!!a{variable}，
+  则 $\lexists[x][!A]$ 是!!a{formula}。}{}
+
+\tagitem{limitClause}{\ollabel{fmls-limit}除此以外没有别的!!{formula}。}{}
+\end{enumerate}
+\end{defn}
+
+\olref{fmls-atom} 告诉我们，$\Atom{\Obj P}{\Obj a}$ 与
+$\Atom{\Obj P}{\Obj v_i}$ 都是!!{formula}，其中任意 $i \in \Nat$。
+它们就是所谓的\emph{原子}!!{formula}，为构造提供起点。
+其余各款则说明如何从已经形成的!!{formula}构造新的!!{formula}。例如，由
+\olref{fmls-not}，$\lnot \Atom{\Obj P}{\Obj v_2}$ 是!!a{formula}，
+因为 $\Atom{\Obj P}{\Obj v_2}$ 已由 \olref{fmls-atom} 知为
+!!a{formula}。再由 \olref{fmls-ex}，
+$\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$ 又是一个
+!!{formula}，依此类推。\olref{fmls-limit} 告诉我们，\emph{只有}以这种方式
+形成的字符串才算!!{formula}。特别地，
+$\lexists[\Obj v_0][\Atom{\Obj P}{\Obj a}]$ 和
+$\lexists[\Obj v_0][\lexists[\Obj v_0][\Atom{\Obj P}{\Obj a}]]$
+\emph{确实}算作!!{formula}；而 $(\lnot \Atom{\Obj P}{\Obj a})$ 不算，
+因为最外层括号是多余的。
+
+这种定义!!{formula}的方式称为\emph{归纳定义}；它允许我们用一种称为
+\emph{结构归纳法}（structural induction）的归纳证明来证明关于!!{formula}的结论。
+\olref[mth][ind][idf]{sec} 和 \olref[mth][ind][sti]{sec} 对此作了一般讨论，
+开始研究后面的证明前应先复习。基本思想是：若要证明某个性质对所有
+!!{formula}都成立，先证明它对原子!!{formula}成立；再证明\emph{如果}它对
+任意!!{formula}~$!A$（以及~$!B$）成立，那么它对 $\lnot !A$、
+$(!A \land !B)$ 和 $\lexists[x][!A]$ \emph{也}成立。例如，这就能证明该
+性质对 $\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$ 成立：第一步
+告诉我们它对原子!!{formula}~$\Atom{\Obj P}{\Obj v_2}$ 成立；第二步先推出
+它对 $\lnot \Atom{\Obj P}{\Obj v_2}$ 成立，再推出它对
+$\lexists[\Obj v_2][\lnot \Atom{\Obj P}{\Obj v_2}]$ 本身成立。由于所有
+!!{formula}都由原子!!{formula}归纳生成，这一方法适用于任意!!{formula}。
+
+\end{document}

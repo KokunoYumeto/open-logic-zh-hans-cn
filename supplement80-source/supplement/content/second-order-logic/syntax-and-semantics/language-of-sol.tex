@@ -1,0 +1,34 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: language-of-sol
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+\typeout{OLSUP-UNIT OLP-ZH-0716}
+
+\olfileid[zh]{sol}{syn}{lan}
+
+\olsection{二阶逻辑的语言}
+
+与一阶逻辑一样，二阶逻辑的表达式由一套基本词汇构成，其中包括
+\emph{!!{variable}}、\emph{!!{constant}}、\emph{!!{predicate}}，有时还
+包括\emph{!!{function}}。这些符号连同逻辑联结词、量词以及括号、逗号等
+标点符号，构成\emph{项}和\emph{!!{formula}}。差别在于：除了对象变元，
+二阶逻辑还含有关系变元与函数变元，并允许对它们量化。因此，二阶逻辑的
+逻辑符号包括一阶逻辑的全部逻辑符号，此外还有：
+
+\begin{enumerate}
+\item 对每个元数~$n$，一个!!{denumerable}的二阶关系!!{variable}集：
+  $\Obj V_0^n$、$\Obj V_1^n$、$\Obj V_2^n$、\dots
+\item 对每个元数~$n$，一个!!{denumerable}的二阶函数!!{variable}集：
+  $\Obj u_0^n$、$\Obj u_1^n$、$\Obj u_2^n$、\dots
+\end{enumerate}
+
+一阶逻辑通常包含!!{identity}~$\eq$。在一阶逻辑中，语言~$\Lang{L}$ 的
+非逻辑符号对于表达有意义的内容至关重要。当然也有不使用任何非逻辑符号的
+!!{sentence}，但仅靠~$\eq$ 很难说出多少有意义的内容。在二阶逻辑中，
+由于有取之不尽的关系变元与函数变元，即使不另备一套非逻辑符号，也能表达
+一阶语言所能表达的任何内容。
+
+\end{document}

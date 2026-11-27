@@ -1,0 +1,1332 @@
+[
+  {
+    "path": "LICENSE.md",
+    "bytes": 17226,
+    "sha256": "642FD124813B65191B2C9A1D5E6EC13899831EB2CF4024CDB74755C8EF779AEF"
+  },
+  {
+    "path": "README.md",
+    "bytes": 3744,
+    "sha256": "B108D972D6A61359CFD14F8DF4EE5F7F1F0C811D4EF7BC79B7806A1BA3D3663A"
+  },
+  {
+    "path": "UNITS.jsonl",
+    "bytes": 312352,
+    "sha256": "AFA8A9B3EAE32948DA94B2032D300F6C93EC097F02BE0D447B61D33F26CE7534"
+  },
+  {
+    "path": "supplement/body.tex",
+    "bytes": 4082,
+    "sha256": "9AEB1B0AC6190E45E2071D426A9F9CF91C14505C41B3CB333FF5963D3380E821"
+  },
+  {
+    "path": "supplement/build.ps1",
+    "bytes": 3403,
+    "sha256": "A15CCAE64F7A4F9D288F9F34B0FA57D410C7FE4F82804FC43720C77BD7901D47"
+  },
+  {
+    "path": "supplement/check.py",
+    "bytes": 5098,
+    "sha256": "D054BEF56FAF940E2316E55277E5E4B0F5583CF93019CE358AF023736D59EC8B"
+  },
+  {
+    "path": "supplement/content/first-order-logic/axiomatic-deduction/provability.tex",
+    "bytes": 12158,
+    "sha256": "FE688C9F8A64E77825A8153ADCD74200EA08D1358346BB81FFBE566EEDDCB2F3"
+  },
+  {
+    "path": "supplement/content/first-order-logic/completeness/maximally-consistent-sets.tex",
+    "bytes": 6282,
+    "sha256": "D326E8F51F5B6F1B5611670C2C9CE9F92A7D12BE87D5B47893C18125CF0BB221"
+  },
+  {
+    "path": "supplement/content/first-order-logic/syntax-and-semantics/introduction.tex",
+    "bytes": 3272,
+    "sha256": "C7B3AC619AD3FF6E1381E79BFD36761CE82B656FD78E8F7CB28ECDA2597568F8"
+  },
+  {
+    "path": "supplement/content/first-order-logic/syntax-and-semantics/syntax-and-semantics.tex",
+    "bytes": 1698,
+    "sha256": "2B6C5C94061DBB5FEEF87AF889A2B79AA3775A37FFB12A9C1C19DF883A5CEEBC"
+  },
+  {
+    "path": "supplement/content/incompleteness/representability-in-q/c-representable.tex",
+    "bytes": 7399,
+    "sha256": "7D7160A941F2C60ADD9AA3985720DDD3C37598864997BDBCDC85DE797DC69652"
+  },
+  {
+    "path": "supplement/content/incompleteness/representability-in-q/c.tex",
+    "bytes": 1094,
+    "sha256": "10DD52977B0BAC31C2AD21075D2BEA357B22ED9991F8E108514FBDA5B0827C12"
+  },
+  {
+    "path": "supplement/content/intuitionistic-logic/semantics/propositions.tex",
+    "bytes": 1491,
+    "sha256": "FC9258DB17ED40CC910A3FEEFDBB534084B0B29B38DF2A45B2026D5CDC982401"
+  },
+  {
+    "path": "supplement/content/lambda-calculus/lambda-definability/lists.tex",
+    "bytes": 1605,
+    "sha256": "C2668D24385D14118C74F81DBED65771B090828DCA5889DDA7DFA54A286922EC"
+  },
+  {
+    "path": "supplement/content/lambda-calculus/syntax/conversion.tex",
+    "bytes": 601,
+    "sha256": "381E39F950EC1C0753EF58FDD4153B4FC5553A321BD185CA60FDBD3BDF7C010A"
+  },
+  {
+    "path": "supplement/content/many-valued-logic/sequent-calculus/proof-theoretic-notions.tex",
+    "bytes": 5772,
+    "sha256": "0C1128D187071AED3ADEDBCA917C2D26C3D87FE00FBFA2EDFAFFF49DFB10DC9F"
+  },
+  {
+    "path": "supplement/content/model-theory/basics/nonstandard-arithmetic.tex",
+    "bytes": 11019,
+    "sha256": "6D7574A878460DFFB6499E7D483C0A535E7F76EEA2F3FA19EF009563993D6FA9"
+  },
+  {
+    "path": "supplement/content/normal-modal-logic/syntax-and-semantics/normal-modal-logics.tex",
+    "bytes": 2432,
+    "sha256": "F481F6CBE1337F7E1E30BEBB981D2243152C6F70B429839C99C5DFB649D85F80"
+  },
+  {
+    "path": "supplement/content/proof-theory/cut-elimination/ce-largest.tex",
+    "bytes": 14725,
+    "sha256": "D876483DCA02BF0C7AD04A2919C8DD96157DC9763AFEA44DE34DAAFF2B146614"
+  },
+  {
+    "path": "supplement/content/proof-theory/cut-elimination/ce-topmost.tex",
+    "bytes": 23472,
+    "sha256": "CBC89881D2C4C7826A574AAB285CE9C0F96609B655EAED178FEFB398CE1F8497"
+  },
+  {
+    "path": "supplement/content/proof-theory/cut-elimination/cut-elimination.tex",
+    "bytes": 367,
+    "sha256": "49EC4CC48268D704A3EF9820339AA36FC765FCD43CCD0B49CFF471D22D24386A"
+  },
+  {
+    "path": "supplement/content/proof-theory/cut-elimination/interpolation.tex",
+    "bytes": 25854,
+    "sha256": "0C0B76D0F90682E897B140FC2093BF984210207670118CCE4DA2A255F158C7CC"
+  },
+  {
+    "path": "supplement/content/proof-theory/cut-elimination/introduction.tex",
+    "bytes": 5101,
+    "sha256": "726C32D4EEDB90A04934E11E306FB4BA7D27BE6D5372CAED9140039CF1FFFAA5"
+  },
+  {
+    "path": "supplement/content/proof-theory/cut-elimination/intuitionistic.tex",
+    "bytes": 2266,
+    "sha256": "F532209887AFD50947CDD1366D5F0BF18E70C1D70E5D245FB7BF95C3A01A62D0"
+  },
+  {
+    "path": "supplement/content/proof-theory/cut-elimination/midsequent.tex",
+    "bytes": 11931,
+    "sha256": "32E84D1F8C03134751F9E7767D9540BF2682D43DD6140AB1EEBDBCF04BEE3CC4"
+  },
+  {
+    "path": "supplement/content/proof-theory/natural-deduction/grafting.tex",
+    "bytes": 3260,
+    "sha256": "EB7E89AF4B5D37743E6E5072F4533E3C136332CFD35905C14B0D5B3650E97476"
+  },
+  {
+    "path": "supplement/content/proof-theory/natural-deduction/introduction.tex",
+    "bytes": 5066,
+    "sha256": "1BA6AD1D3DF0B5B0D295A58817AF845F674AE5DE512C8E47D71D92A55D8276E8"
+  },
+  {
+    "path": "supplement/content/proof-theory/natural-deduction/natural-deduction.tex",
+    "bytes": 421,
+    "sha256": "88F8B9151AE223FDB74E11E40F75D4D44D4CDF1446EA9482E08C8D23ECE4CA0F"
+  },
+  {
+    "path": "supplement/content/proof-theory/natural-deduction/quantifiers.tex",
+    "bytes": 7391,
+    "sha256": "97C5990ABD86209572C0FEBBB40E44A0B970BA949A82D0687D6B161066467F58"
+  },
+  {
+    "path": "supplement/content/proof-theory/natural-deduction/rules-N1.tex",
+    "bytes": 2875,
+    "sha256": "EC864565235F72DFAD821062EBDB40226EB03F1383D95F0F029A0BF661ABB8DC"
+  },
+  {
+    "path": "supplement/content/proof-theory/natural-deduction/rules-N2.tex",
+    "bytes": 3017,
+    "sha256": "78C8ED371BAC7F5A5331B8BF42C9BBF13415AE28EAECAD063D20E2197C2783EE"
+  },
+  {
+    "path": "supplement/content/proof-theory/natural-deduction/rules-proofs.tex",
+    "bytes": 10649,
+    "sha256": "B1BA9C1470B5F329F83548E39F49E983A6AEF725EC9B54C4419581A2E35126C2"
+  },
+  {
+    "path": "supplement/content/proof-theory/natural-deduction/sequents.tex",
+    "bytes": 5714,
+    "sha256": "49E1DB9A649581DC622981321450C7240713497376B847287A8A1826CAB07C50"
+  },
+  {
+    "path": "supplement/content/proof-theory/natural-deduction/translation-G2i.tex",
+    "bytes": 9014,
+    "sha256": "BD4990CB73BE53648097DF11F41D70FC7E5C52B76A11DBB584C788AFC0AB635A"
+  },
+  {
+    "path": "supplement/content/proof-theory/natural-deduction/translation-N2i.tex",
+    "bytes": 4873,
+    "sha256": "B664D7B6825CBA39131391A5C7053B441A339ACC607DC7BC90B05F6C994438BA"
+  },
+  {
+    "path": "supplement/content/proof-theory/normalization/introduction.tex",
+    "bytes": 2392,
+    "sha256": "D0AC14DAF2986F353AABC9546F4DFE94F1586DA6105CA04798E09EDE1CC52519"
+  },
+  {
+    "path": "supplement/content/proof-theory/normalization/normalization-thm.tex",
+    "bytes": 2221,
+    "sha256": "565CE0E0E327B9BA9D0FC86DF9F6AF4DB39B956BC642E173561D81FA9A7DB105"
+  },
+  {
+    "path": "supplement/content/proof-theory/normalization/normalization.tex",
+    "bytes": 391,
+    "sha256": "1930534A62B9602E02FDDDC7E5F5A8A4DBECFEFB88D5D72144E79D8FFAAFED55"
+  },
+  {
+    "path": "supplement/content/proof-theory/normalization/permutations.tex",
+    "bytes": 12634,
+    "sha256": "14DA86CCBCEA9CD313A97EAE3EAFAF341969E3338571ABA44E320B8D96E4BE69"
+  },
+  {
+    "path": "supplement/content/proof-theory/normalization/reductions.tex",
+    "bytes": 10197,
+    "sha256": "FB5F8EC1CE77F07B29BDC5B472C0B6813EF577398E73F57D684E83B5206D6307"
+  },
+  {
+    "path": "supplement/content/proof-theory/normalization/segments.tex",
+    "bytes": 3728,
+    "sha256": "4FB2775989A5D6445C860B7023DECD7F201F6CC081328B5F442835FEB10EB24C"
+  },
+  {
+    "path": "supplement/content/proof-theory/normalization/translations.tex",
+    "bytes": 13716,
+    "sha256": "9BEB70ACD2D87FA8177F7AED0CD78B62E1A0CD524EDB7148FD109C9FE6346419"
+  },
+  {
+    "path": "supplement/content/proof-theory/proof-search/completeness.tex",
+    "bytes": 9105,
+    "sha256": "9C92FE8FDB030A84262AF101E0AFD28B4133DF9FB22680328CCB5E0C60D99B45"
+  },
+  {
+    "path": "supplement/content/proof-theory/proof-search/introduction.tex",
+    "bytes": 5860,
+    "sha256": "4136C05DE5BD59E14848E4CAAA2F71C056F57D65F165CBF78D2465487EF13F9B"
+  },
+  {
+    "path": "supplement/content/proof-theory/proof-search/proof-search.tex",
+    "bytes": 343,
+    "sha256": "68F5EF0B992EC65740DD0C1D1E0748FEB4B8A5B906617CF5B7CB5A9C8FBF8522"
+  },
+  {
+    "path": "supplement/content/proof-theory/proof-search/rules-Tc.tex",
+    "bytes": 2301,
+    "sha256": "FF3DDA997B9528DDA3643A4FDC940E3609C36D22B45F5B841BDFC7C3C9F780C5"
+  },
+  {
+    "path": "supplement/content/proof-theory/proof-search/search-algorithm.tex",
+    "bytes": 6369,
+    "sha256": "815DB5495EF74E7BD3F5FE28027F7C1167EEEB412C820976397637B7FFF1DC4F"
+  },
+  {
+    "path": "supplement/content/proof-theory/proof-search/tableaux.tex",
+    "bytes": 8687,
+    "sha256": "8A726D687A40C3353055B93A1601EB65145558E56E01061C77CAFFC01DB3C230"
+  },
+  {
+    "path": "supplement/content/proof-theory/proof-theory.tex",
+    "bytes": 578,
+    "sha256": "503502FC9C3360E11F3B991D58C33F0E1E1D4D40C2369F8102C1744A05AA1572"
+  },
+  {
+    "path": "supplement/content/proof-theory/propositions-as-types/introduction.tex",
+    "bytes": 5598,
+    "sha256": "F7620E111878D0AF9957E18961136012FCCEBFDDF020B86EAA2351DF8E809CF1"
+  },
+  {
+    "path": "supplement/content/proof-theory/propositions-as-types/normalization.tex",
+    "bytes": 10823,
+    "sha256": "742A65C027FC3125F2202A8EA83B915AB97B59DE9D0143CB59AFC88397BA5453"
+  },
+  {
+    "path": "supplement/content/proof-theory/propositions-as-types/proof-terms.tex",
+    "bytes": 5579,
+    "sha256": "21D3676D25DB3EF983E7B66CDCAE3843BA1BCD07F9CE7CE91F8636323BCF38C2"
+  },
+  {
+    "path": "supplement/content/proof-theory/propositions-as-types/proofs-to-terms.tex",
+    "bytes": 3471,
+    "sha256": "00DEA2F1592B0C0E59EB0CF59B4A4DFCFE9A72E641B6C9A45DA1F6EB7D94F0D9"
+  },
+  {
+    "path": "supplement/content/proof-theory/propositions-as-types/propositions-as-types.tex",
+    "bytes": 1002,
+    "sha256": "7091FF2CD95BE656EB07764A4D99E24D706C22FE7315A9C7E7BF19F3A8D25C47"
+  },
+  {
+    "path": "supplement/content/proof-theory/propositions-as-types/reduction.tex",
+    "bytes": 6068,
+    "sha256": "E4B9E8148EA865EE99707013E4684D386097A9124BDFA740098480EE5DBC9FBD"
+  },
+  {
+    "path": "supplement/content/proof-theory/propositions-as-types/rules-tN2.tex",
+    "bytes": 2145,
+    "sha256": "5F3EB2A4764EF64AFC6F20AFDB47BBF8E8EE98EE93D870A443A4ACFEA1A77B20"
+  },
+  {
+    "path": "supplement/content/proof-theory/propositions-as-types/rules-tN3.tex",
+    "bytes": 2147,
+    "sha256": "3D6B8432A56A941795944DA948EDC5D0982D76E5C0285D974A585F818E0A2E49"
+  },
+  {
+    "path": "supplement/content/proof-theory/propositions-as-types/sequent-natural-deduction.tex",
+    "bytes": 4257,
+    "sha256": "1EDC6901EA9277E2066D20DE3CD95C69C83F39D89B1588554D6B5800CCD6EC85"
+  },
+  {
+    "path": "supplement/content/proof-theory/propositions-as-types/terms-to-proofs.tex",
+    "bytes": 3799,
+    "sha256": "39DEF4A1351FF3AF92EBA9105A7D89FA6FD42BAB0BAC2E5D42FF2598B90B925E"
+  },
+  {
+    "path": "supplement/content/proof-theory/propositions-as-types/type-preservation.tex",
+    "bytes": 4423,
+    "sha256": "1641106C9D63527DDD5D19F56502272038F713BF9DCED8E5A4296450F1B4C109"
+  },
+  {
+    "path": "supplement/content/proof-theory/propositions-as-types/types.tex",
+    "bytes": 5101,
+    "sha256": "5480557722B78ABD00A41135070CC5A100C79EF9F2CB0AA55D47DC08E4251E7D"
+  },
+  {
+    "path": "supplement/content/proof-theory/sequent-calculus/admissible-derivable.tex",
+    "bytes": 9840,
+    "sha256": "A5AA5015FD0B0CF15BE88CD4CA3805570F434270D44C0C9E80AE7C81B0BD8AF6"
+  },
+  {
+    "path": "supplement/content/proof-theory/sequent-calculus/interpretation-rules.tex",
+    "bytes": 6472,
+    "sha256": "DA9719739C007169697337B5C9D69695E7C7EE652E8F5F15BA4ACAB6F6652DFC"
+  },
+  {
+    "path": "supplement/content/proof-theory/sequent-calculus/introduction.tex",
+    "bytes": 5977,
+    "sha256": "B734728EB1D90CEED85F23BD63862F5A51BDDF785656B0ECBBC31E96F9F0C7D6"
+  },
+  {
+    "path": "supplement/content/proof-theory/sequent-calculus/invertibility.tex",
+    "bytes": 15220,
+    "sha256": "CB014421572080E345DE87CCA220B0900A2B4E74EF550167BD5AC8412C107303"
+  },
+  {
+    "path": "supplement/content/proof-theory/sequent-calculus/proof-examples.tex",
+    "bytes": 13009,
+    "sha256": "C557B36F253717DD38A8E9346EDD84B56227E79E5CEE6EF087088DC138C30D27"
+  },
+  {
+    "path": "supplement/content/proof-theory/sequent-calculus/quantifiers.tex",
+    "bytes": 6619,
+    "sha256": "71267FDE96CD1C29332D04CF5E5FED162915BC191FAF14ADB21BFFED161C76E8"
+  },
+  {
+    "path": "supplement/content/proof-theory/sequent-calculus/rules-G1c.tex",
+    "bytes": 3363,
+    "sha256": "FB0B891E6A68AB9F04C99DDA47C229EC03637D94C721675CC80CA8D2D66D483C"
+  },
+  {
+    "path": "supplement/content/proof-theory/sequent-calculus/rules-G1i.tex",
+    "bytes": 3319,
+    "sha256": "E55EC83725BDE38B9C8C8CECAAF91D18C8B82F123E0A46B68B2B2FE82A7398A7"
+  },
+  {
+    "path": "supplement/content/proof-theory/sequent-calculus/rules-G2c.tex",
+    "bytes": 3469,
+    "sha256": "F19B41988817ABA4A57EEF88F31F210A9D15C99A684BF3B895624BD336E53403"
+  },
+  {
+    "path": "supplement/content/proof-theory/sequent-calculus/rules-G3c.tex",
+    "bytes": 2539,
+    "sha256": "D0F3045CDA0EE89C8C1042E8D5B319D42AEB3CACE97B94560D443A7AB574B1AB"
+  },
+  {
+    "path": "supplement/content/proof-theory/sequent-calculus/rules-G3i.tex",
+    "bytes": 2741,
+    "sha256": "69877047F27AA76E54BFCC276FB84CB65734CA92229CF2F11B7621B4D56EDAE0"
+  },
+  {
+    "path": "supplement/content/proof-theory/sequent-calculus/rules-LK.tex",
+    "bytes": 3682,
+    "sha256": "B133788DE7C7680C8AF6C2933C2D5291D88C7B220DFB8DA102D5C2FAEB3DAD11"
+  },
+  {
+    "path": "supplement/content/proof-theory/sequent-calculus/rules-mG3i.tex",
+    "bytes": 2661,
+    "sha256": "493F81AAB5842F454D8AFD4F68B5C3037A7197FD69D068295B610D411F6A56B3"
+  },
+  {
+    "path": "supplement/content/proof-theory/sequent-calculus/rules-proofs.tex",
+    "bytes": 7584,
+    "sha256": "5B8DA68766458810C4CEA7BA1502802D0666DF6859576BDDE9F76CB3C5A4A932"
+  },
+  {
+    "path": "supplement/content/proof-theory/sequent-calculus/sequent-calculus.tex",
+    "bytes": 469,
+    "sha256": "A5766EEC0C9C79F6AFD7F6F930F827645F6D65B8F3E73DB500C8D7DFA104F9C7"
+  },
+  {
+    "path": "supplement/content/proof-theory/sequent-calculus/translations.tex",
+    "bytes": 3778,
+    "sha256": "406F7ECA048A689F1A6D00BC5E3D1BCF3DFA39681EF52BAE570BFC44710BBF0A"
+  },
+  {
+    "path": "supplement/content/propositional-logic/syntax-and-semantics/completeness.tex",
+    "bytes": 4029,
+    "sha256": "E1DE537F67FC4881C8EC55F1ED4D71FEED3CBE1901C2B95EF7CFF4E32EAC92E8"
+  },
+  {
+    "path": "supplement/content/propositional-logic/syntax-and-semantics/soundness.tex",
+    "bytes": 914,
+    "sha256": "42695ED0A99876CC127B0588DB3E61BAFD972FD120C682BA59BFC97878A2EA5E"
+  },
+  {
+    "path": "supplement/content/second-order-logic/syntax-and-semantics/language-of-sol.tex",
+    "bytes": 1587,
+    "sha256": "46F574C7060B74D7ED2F182EC9E8C7A8C86A75DAE35A3A3F0C6F5E6E55C10709"
+  },
+  {
+    "path": "supplement/content/sets-functions-relations/functions/isomorphic-functions.tex",
+    "bytes": 1467,
+    "sha256": "8CA145B6416F3594902CD25BDAF4ADFDD8C8073192E2919D26802D1A91B75695"
+  },
+  {
+    "path": "supplement/content/sets-functions-relations/inductive-defs-proofs/introduction.tex",
+    "bytes": 4800,
+    "sha256": "4F4FF240001D11F460B056AFF20EA9DE6A991BFBB40854B96D28F570520EFD15"
+  },
+  {
+    "path": "supplement/content/sets-functions-relations/relations/relations.tex",
+    "bytes": 903,
+    "sha256": "D375D432E87D73C049091BF77685844944F6E9878C727CA1AB1472CE594632D8"
+  },
+  {
+    "path": "supplement/content/sets-functions-relations/sets-functions-relations.tex",
+    "bytes": 1017,
+    "sha256": "ECA7D450C4FF7DA82C82346DFACF1EA2D0FDBF93B732DA91E0776D774195CB6C"
+  },
+  {
+    "path": "supplement/content/sets-functions-relations/sets/proofs-about-sets.tex",
+    "bytes": 4362,
+    "sha256": "951CF02103B1C8D9EF76055DEC449E242823C851ECA2AEF2D6BD4E85B2040C4B"
+  },
+  {
+    "path": "supplement/content/sets-functions-relations/size-of-sets/size-of-sets.tex",
+    "bytes": 1550,
+    "sha256": "3AD1200AE30708492B3D4F569EBCF9D3E7FA6A2810FA71165F8140324C422F28"
+  },
+  {
+    "path": "supplement/overlay.json",
+    "bytes": 59751,
+    "sha256": "CC140762CD16AAF53756B1389895BBF6A826B42AD62F5292774132AC4993AC53"
+  },
+  {
+    "path": "supplement/prepare.py",
+    "bytes": 4961,
+    "sha256": "1F7FDD456BD9689C37D95889031391FEAE9A5D64458BE5DF9173AAB785BD5C3A"
+  },
+  {
+    "path": "supplement/reader.tex",
+    "bytes": 3397,
+    "sha256": "32206E91C3E83AB534E0E00D03B8335D2F6A6C90EFBEB28A04D01C5CE5E08AE7"
+  },
+  {
+    "path": "supplement/repairs.json",
+    "bytes": 16074,
+    "sha256": "874F0FF0F4E2E18EAF7A692E724C06DA0964FEE4272B9B9E7D302D7E8D464D59"
+  },
+  {
+    "path": "supplement/units.json",
+    "bytes": 75361,
+    "sha256": "DFE9CCEDF610A8083178DC202452284E0A47864D4E6C24227ABAD79FDFB581B4"
+  },
+  {
+    "path": "work/assets/logos/by.pdf",
+    "bytes": 1406,
+    "sha256": "E006252E6556509483E13CE851F59C43569DFB77518B01E49BF9892E1F6076EA"
+  },
+  {
+    "path": "work/assets/logos/cc.pdf",
+    "bytes": 1943,
+    "sha256": "3675E2AB61CC94DE674AB418DCD0E3D6511F306ABF50F90C0C6771414186885A"
+  },
+  {
+    "path": "work/assets/logos/openlogic-logo-bw.pdf",
+    "bytes": 1084,
+    "sha256": "1C5933C487DBE3F804474EE439E1E189C8547E608ED4EEF0EDEB21F6981DB8D0"
+  },
+  {
+    "path": "work/content/first-order-logic/axiomatic-deduction/provability.tex",
+    "bytes": 12102,
+    "sha256": "CE39569C807BDBE83A1D43638F94AF123C5551E2C01487E7B38EF4C373D89022"
+  },
+  {
+    "path": "work/content/first-order-logic/completeness/maximally-consistent-sets.tex",
+    "bytes": 7179,
+    "sha256": "C369885C6575D5106D042C4DA0ECA79B3BECE0E49DCAF1E165D27691343CA82C"
+  },
+  {
+    "path": "work/content/first-order-logic/syntax-and-semantics/introduction.tex",
+    "bytes": 3648,
+    "sha256": "88E9446773C05E0441662EDAC722B4BAC4D10FC1793E0E924ABC3488266B3C22"
+  },
+  {
+    "path": "work/content/first-order-logic/syntax-and-semantics/syntax-and-semantics.tex",
+    "bytes": 675,
+    "sha256": "1880C6998C14E22CAB80C82E365930F3D21A109BED8CBFF73F0AF1F493CFAA09"
+  },
+  {
+    "path": "work/content/incompleteness/representability-in-q/c-representable.tex",
+    "bytes": 7773,
+    "sha256": "0703DAFC87BB4CCD5C6EEB697D51C70F9BAAC3CACCA4D464F007210D9E873216"
+  },
+  {
+    "path": "work/content/incompleteness/representability-in-q/c.tex",
+    "bytes": 1118,
+    "sha256": "6A6A1F8AAA86664555249C132E8FFC3B4D6CC1B3CCCD1A71C3259410202B0752"
+  },
+  {
+    "path": "work/content/intuitionistic-logic/semantics/propositions.tex",
+    "bytes": 1407,
+    "sha256": "2B6F494870916B37912A5208ED6E9203B0631F9538169A7E9A5A825E51802061"
+  },
+  {
+    "path": "work/content/lambda-calculus/lambda-definability/lists.tex",
+    "bytes": 1703,
+    "sha256": "C7121718F9C43522034B81ADEC1250C53177131538FFCFC8ACECA2762A17B1BD"
+  },
+  {
+    "path": "work/content/lambda-calculus/syntax/conversion.tex",
+    "bytes": 659,
+    "sha256": "FA3C320D448B1B0AE122AF52BCD4DB08771CB04568874D2E77E58F73345248D9"
+  },
+  {
+    "path": "work/content/many-valued-logic/sequent-calculus/proof-theoretic-notions.tex",
+    "bytes": 5882,
+    "sha256": "932F852E0AA0FBCFEB0398DE561BDCFAB8BE88A8865FDAD6D54B68FDBE0D9EC0"
+  },
+  {
+    "path": "work/content/model-theory/basics/nonstandard-arithmetic.tex",
+    "bytes": 11319,
+    "sha256": "DD7B887E3D6DE8666302D81E5049E5DE34C22701B3FBCC2AD33CB2F29A0B8948"
+  },
+  {
+    "path": "work/content/normal-modal-logic/syntax-and-semantics/normal-modal-logics.tex",
+    "bytes": 2444,
+    "sha256": "FEF4CA446BCE14D7A56030AED9E59C929A7A3C262850B88077498BEBA1A856EF"
+  },
+  {
+    "path": "work/content/proof-theory/cut-elimination/ce-largest.tex",
+    "bytes": 14795,
+    "sha256": "64EC0682EC49BB67F7E7078F615BF988DEA82FF6061A577F8B8D2321480E340F"
+  },
+  {
+    "path": "work/content/proof-theory/cut-elimination/ce-topmost.tex",
+    "bytes": 23540,
+    "sha256": "23F7C0AB26F8AB7C5DB86C56F83287DF46FC8DD6473632632B77EA59BFEA7A80"
+  },
+  {
+    "path": "work/content/proof-theory/cut-elimination/cut-elimination.tex",
+    "bytes": 336,
+    "sha256": "E99FF46F34AE092BC70018D621F18BFC6B5B08957F62EB5A81EC2615C2FD8953"
+  },
+  {
+    "path": "work/content/proof-theory/cut-elimination/interpolation.tex",
+    "bytes": 26938,
+    "sha256": "BBC03497792453598681584F4AA58B8A9BBCAC9C3FB288FD71C794E1CFED6A0C"
+  },
+  {
+    "path": "work/content/proof-theory/cut-elimination/introduction.tex",
+    "bytes": 5370,
+    "sha256": "29F5D3373C0EAD285B26A31C1349D79EADB0D871FDB8B9B2C8E4E7FCAA8F012C"
+  },
+  {
+    "path": "work/content/proof-theory/cut-elimination/intuitionistic.tex",
+    "bytes": 2202,
+    "sha256": "860312DEA2EABC1F0DAD2257EDF368B5A6F2202A4760401495485BF8D5299C25"
+  },
+  {
+    "path": "work/content/proof-theory/cut-elimination/midsequent.tex",
+    "bytes": 11995,
+    "sha256": "43256252E3EDD0D03B8E10D16DC26BB972C63982700E939E92341E2CD4FB1714"
+  },
+  {
+    "path": "work/content/proof-theory/natural-deduction/grafting.tex",
+    "bytes": 3259,
+    "sha256": "36F20C49CF1442555849D58B691558280ACACF07ED706376CA96B41FEC5CE367"
+  },
+  {
+    "path": "work/content/proof-theory/natural-deduction/introduction.tex",
+    "bytes": 5405,
+    "sha256": "4A7AFE4FD8C0F248D291AD17853B266B4150A6FD53A0635013C488AABBC7018B"
+  },
+  {
+    "path": "work/content/proof-theory/natural-deduction/natural-deduction.tex",
+    "bytes": 392,
+    "sha256": "3D1B130E65A4988520A1A0E0BFB1B72C140D5279B23CEBD995F01D69755083F6"
+  },
+  {
+    "path": "work/content/proof-theory/natural-deduction/quantifiers.tex",
+    "bytes": 7437,
+    "sha256": "F659FA8C840E145231972CE409FBBDE75EEB7E42EC4CEFC4F4317B244C83A528"
+  },
+  {
+    "path": "work/content/proof-theory/natural-deduction/rules-N1.tex",
+    "bytes": 2784,
+    "sha256": "235D43CC5CF2FB2C3730D1FDD08CEBFFA5A5C618EA4CF6E49DAFEC7A1782EE0C"
+  },
+  {
+    "path": "work/content/proof-theory/natural-deduction/rules-N2.tex",
+    "bytes": 2991,
+    "sha256": "DE8762E959E0AF5BBE4408C47E504971DD708B417AE05B4D4D68A09A0F9491DD"
+  },
+  {
+    "path": "work/content/proof-theory/natural-deduction/rules-proofs.tex",
+    "bytes": 11080,
+    "sha256": "401980E35BC8666A063FA4C30C545AFD56CB0E5A95993C1C710E8E0CB15509E1"
+  },
+  {
+    "path": "work/content/proof-theory/natural-deduction/sequents.tex",
+    "bytes": 5778,
+    "sha256": "7BBCD1E76EEA4D6E21E06A63CE38207F393E0E326D4A1C089F2BA2289CB2C865"
+  },
+  {
+    "path": "work/content/proof-theory/natural-deduction/translation-G2i.tex",
+    "bytes": 8642,
+    "sha256": "77CA62C0FBD87B5453D2E3684F3BC8FC4552267948DD31C62CD9093C77472393"
+  },
+  {
+    "path": "work/content/proof-theory/natural-deduction/translation-N2i.tex",
+    "bytes": 4372,
+    "sha256": "D86DF7CF8214E1BE21B79EDB8B2403189D9E5AEA9655C9D0A289F15A06F70085"
+  },
+  {
+    "path": "work/content/proof-theory/normalization/introduction.tex",
+    "bytes": 2448,
+    "sha256": "E7D822CB037C302EAB15903E0B9111F4143CF9FEAB4DBB2E22E8C3411BC88F89"
+  },
+  {
+    "path": "work/content/proof-theory/normalization/normalization-thm.tex",
+    "bytes": 2318,
+    "sha256": "9D53604AB4E2466F9F7494374DD967A9F267EA1CB1843860C088444AF7B56862"
+  },
+  {
+    "path": "work/content/proof-theory/normalization/normalization.tex",
+    "bytes": 361,
+    "sha256": "BE1BE227FF38872ED4194551DAF55BE05C765CF66E83498CC08D0D6C8844CD57"
+  },
+  {
+    "path": "work/content/proof-theory/normalization/permutations.tex",
+    "bytes": 12368,
+    "sha256": "594005D50C359946D7FF673F0B6EB86DCF0C56E8CD9BD001A66981BDF6602310"
+  },
+  {
+    "path": "work/content/proof-theory/normalization/reductions.tex",
+    "bytes": 10426,
+    "sha256": "97D1A7E894CA1ACACEAFE77023CDA83C19B85717DC5E97F5B5BD0EF751D0D419"
+  },
+  {
+    "path": "work/content/proof-theory/normalization/segments.tex",
+    "bytes": 3790,
+    "sha256": "D010C5A559ECB648995F44D8A7DA6150A6979E61F5ADA1A10990FC149DDDE243"
+  },
+  {
+    "path": "work/content/proof-theory/normalization/translations.tex",
+    "bytes": 13305,
+    "sha256": "A4C49477D57CD7F79E43992953978E3C672DB43FF1D0010EDB42603665BA34F4"
+  },
+  {
+    "path": "work/content/proof-theory/proof-search/completeness.tex",
+    "bytes": 9192,
+    "sha256": "E5BB86C0415C28D010D433610349F0B1DEFA84EB33D80A5F8242DCB1C6308840"
+  },
+  {
+    "path": "work/content/proof-theory/proof-search/introduction.tex",
+    "bytes": 6621,
+    "sha256": "8F6B2E6C0EC8A7E1A00EF22D7F840643B6FA02AA8B7B9E2E09B40E6EFD60933B"
+  },
+  {
+    "path": "work/content/proof-theory/proof-search/proof-search.tex",
+    "bytes": 309,
+    "sha256": "034E18D6CEBBF15DC804EB5BB383E4A989F2BBA60613D5EC59668BB03C5075E8"
+  },
+  {
+    "path": "work/content/proof-theory/proof-search/rules-Tc.tex",
+    "bytes": 2240,
+    "sha256": "C0938BB04A66E01C9ABBE93289BE6FCE6C185CB032B1415B4A8A03D6FA542A38"
+  },
+  {
+    "path": "work/content/proof-theory/proof-search/search-algorithm.tex",
+    "bytes": 6758,
+    "sha256": "CB91E07077EC7C1ECCF4ABEF3FF86AF7C4DD21838986ADFF2FAC5037439BE095"
+  },
+  {
+    "path": "work/content/proof-theory/proof-search/tableaux.tex",
+    "bytes": 8777,
+    "sha256": "21BE4B2A208C359F5FD90B18911E1363FBB03292D09A8D8A756707ABAE255884"
+  },
+  {
+    "path": "work/content/proof-theory/proof-theory.tex",
+    "bytes": 552,
+    "sha256": "8F25F4D43C10BB3EF51D57EE0E08D3D2FF2DB67F55F94A0381FA2CE922B7F843"
+  },
+  {
+    "path": "work/content/proof-theory/propositions-as-types/introduction.tex",
+    "bytes": 5941,
+    "sha256": "340DB7B4220E6C9596DEAEAA90C7091AC94CB43630D014E14012AB92BB26A15D"
+  },
+  {
+    "path": "work/content/proof-theory/propositions-as-types/normalization.tex",
+    "bytes": 11252,
+    "sha256": "ABB9F9BC4D5A50031E5DB507CF7A164D07625CCCEFC98A9C2C90AE0EB03223CC"
+  },
+  {
+    "path": "work/content/proof-theory/propositions-as-types/proof-terms.tex",
+    "bytes": 5960,
+    "sha256": "902BE4BADF2F41AC113C0CCC78F7E784149E151DA319F7F9E5A95207471FA716"
+  },
+  {
+    "path": "work/content/proof-theory/propositions-as-types/proofs-to-terms.tex",
+    "bytes": 3633,
+    "sha256": "EF162D32FCFEBA5DC884BBA4BFB795D7E758D409741D6CC671EB189E3C6F4E63"
+  },
+  {
+    "path": "work/content/proof-theory/propositions-as-types/propositions-as-types.tex",
+    "bytes": 1034,
+    "sha256": "8E9E7241AC6A83D5FC5F21742CF2B9E59451C7CBF3E8DA324B3C1C3443501BC0"
+  },
+  {
+    "path": "work/content/proof-theory/propositions-as-types/reduction.tex",
+    "bytes": 6446,
+    "sha256": "2611124BD3D4C4A0028B4786FF23A9E773DA2C59950678E08E4E4099C4DEE705"
+  },
+  {
+    "path": "work/content/proof-theory/propositions-as-types/rules-tN2.tex",
+    "bytes": 2127,
+    "sha256": "F454A80CA9E593A7E2FF12DB317E9830A63C603B4094D6CF9F8177A927BED044"
+  },
+  {
+    "path": "work/content/proof-theory/propositions-as-types/rules-tN3.tex",
+    "bytes": 2127,
+    "sha256": "920460915C6FB200B4AB1A785AA84AFFCE15E404B04512F11319B5976A2A66C0"
+  },
+  {
+    "path": "work/content/proof-theory/propositions-as-types/sequent-natural-deduction.tex",
+    "bytes": 4351,
+    "sha256": "6FBAB7C45C11E351116316CFCFD77F71931428C35C32303DBD93413235EB679A"
+  },
+  {
+    "path": "work/content/proof-theory/propositions-as-types/terms-to-proofs.tex",
+    "bytes": 3929,
+    "sha256": "CDE54C448A688241F931D3D516A3CF7286A78FED2A11609B81471B1AB641CDF8"
+  },
+  {
+    "path": "work/content/proof-theory/propositions-as-types/type-preservation.tex",
+    "bytes": 4751,
+    "sha256": "75BA84FA67BEFC0AEA744FD4094B0936DBD38C273DCB5E60919B123486A2CDF7"
+  },
+  {
+    "path": "work/content/proof-theory/propositions-as-types/types.tex",
+    "bytes": 5132,
+    "sha256": "0129408D5454176B6A10E8BD7CF503D66373D3D2FA13C9F3C2FB517DE665B7C6"
+  },
+  {
+    "path": "work/content/proof-theory/sequent-calculus/admissible-derivable.tex",
+    "bytes": 10251,
+    "sha256": "42BD3C0E07C6BE9B6C82E85ADEE3933C295C10411C3D60A4778221DB0B864862"
+  },
+  {
+    "path": "work/content/proof-theory/sequent-calculus/interpretation-rules.tex",
+    "bytes": 6759,
+    "sha256": "54866E2D7C5736D5719A516E6193F8E805FB78504089EC01844D0B7CC5BD79DB"
+  },
+  {
+    "path": "work/content/proof-theory/sequent-calculus/introduction.tex",
+    "bytes": 6403,
+    "sha256": "2D6DB9E0BB62467E90E007AE01CDD74D16E48F0110FC332CCBE67B1B3C47AE0F"
+  },
+  {
+    "path": "work/content/proof-theory/sequent-calculus/invertibility.tex",
+    "bytes": 15789,
+    "sha256": "6D33BF9AB5325569E7B97EB00221DE556688AB8D64BEDF39637BAC5B57EBCD8C"
+  },
+  {
+    "path": "work/content/proof-theory/sequent-calculus/proof-examples.tex",
+    "bytes": 13362,
+    "sha256": "C519583876B9C2DD3F92F13417818E1254FC3DE080535F3E2D5C35DDB759F605"
+  },
+  {
+    "path": "work/content/proof-theory/sequent-calculus/quantifiers.tex",
+    "bytes": 6808,
+    "sha256": "15C8FE5EBAEAC187948C9C217934511E70735AFDB4DE68191355FB590B25287C"
+  },
+  {
+    "path": "work/content/proof-theory/sequent-calculus/rules-G1c.tex",
+    "bytes": 3333,
+    "sha256": "895B9680300186BEB0A6DF68E9556A1E8A1B00F8C63A866632C567E01FF3D93F"
+  },
+  {
+    "path": "work/content/proof-theory/sequent-calculus/rules-G1i.tex",
+    "bytes": 3267,
+    "sha256": "0D23C141EE1F2CD75DD6ECED909F5952AC2103FF49991CAE288BD4DA57BE840B"
+  },
+  {
+    "path": "work/content/proof-theory/sequent-calculus/rules-G2c.tex",
+    "bytes": 3439,
+    "sha256": "0258576664B34FC6C3F04233389E57CCAA5AFC791DFCDF62D77C1F3DC9A967D1"
+  },
+  {
+    "path": "work/content/proof-theory/sequent-calculus/rules-G3c.tex",
+    "bytes": 2496,
+    "sha256": "9B1DCCED34FABC81925121E2696D8E1E027ADE6CAF3707ED2FB61155EF2FAF79"
+  },
+  {
+    "path": "work/content/proof-theory/sequent-calculus/rules-G3i.tex",
+    "bytes": 2513,
+    "sha256": "322DA67057A42C3EBE53C965B06A4DF8AE914B873779E9D7125546312F84FA6F"
+  },
+  {
+    "path": "work/content/proof-theory/sequent-calculus/rules-LK.tex",
+    "bytes": 3644,
+    "sha256": "C4E853E27FBFCF7386DD22A73D10EAC3C507C35016C4368BAE72C5CD9EDFA55D"
+  },
+  {
+    "path": "work/content/proof-theory/sequent-calculus/rules-mG3i.tex",
+    "bytes": 2604,
+    "sha256": "A7B114259DE1D1770B989FF4E9AD2D94F6CEA2EBC8BD570EE25F35739B349A3C"
+  },
+  {
+    "path": "work/content/proof-theory/sequent-calculus/rules-proofs.tex",
+    "bytes": 8046,
+    "sha256": "8EED76AE91F4518E1CDC5F7CDD36890E1C8004A7F2F94B263E7CAA8F405E5C8A"
+  },
+  {
+    "path": "work/content/proof-theory/sequent-calculus/sequent-calculus.tex",
+    "bytes": 440,
+    "sha256": "18040CB58699DE518BD453B32FAAC3807C3FC62B9D2940DC344564C995DD7317"
+  },
+  {
+    "path": "work/content/proof-theory/sequent-calculus/translations.tex",
+    "bytes": 3844,
+    "sha256": "FE035CE79AAE2C23F8756A69FC344736FF35E02F1CE9A40FE957EA55FAB5B7D0"
+  },
+  {
+    "path": "work/content/propositional-logic/syntax-and-semantics/completeness.tex",
+    "bytes": 4133,
+    "sha256": "15C4D35CCD3A79AE4E165CA8C5195D8190A81E7FFF32CF12FDD8279A35D2336C"
+  },
+  {
+    "path": "work/content/propositional-logic/syntax-and-semantics/soundness.tex",
+    "bytes": 963,
+    "sha256": "E76BCB10A0A5AE28FFD1905CB127834D29995B886ED7FAA87468449E41D84F12"
+  },
+  {
+    "path": "work/content/second-order-logic/syntax-and-semantics/language-of-sol.tex",
+    "bytes": 1747,
+    "sha256": "B334D1A0DECDC9DED917DC1B9B5E49DFAFC14C67949233C912F7B19B432121D8"
+  },
+  {
+    "path": "work/content/sets-functions-relations/functions/isomorphic-functions.tex",
+    "bytes": 1590,
+    "sha256": "2B84AB8574D4EDAB2FF4CB52AB2AF2CDD474060649326AD6D797B56B78419790"
+  },
+  {
+    "path": "work/content/sets-functions-relations/inductive-defs-proofs/introduction.tex",
+    "bytes": 5144,
+    "sha256": "0A3327920DB03385BCAE0062435654FD82227D5E622E87F4194628DE4FDBDDDA"
+  },
+  {
+    "path": "work/content/sets-functions-relations/relations/relations.tex",
+    "bytes": 403,
+    "sha256": "69E7B017E60673C488D1EC98C186ED0986BC1489B8554F848C95C189AF5C9E54"
+  },
+  {
+    "path": "work/content/sets-functions-relations/sets-functions-relations.tex",
+    "bytes": 999,
+    "sha256": "62C683BA88DF4742CBEF61369A755FBAE8DD53E2173D5F3D1B8A9FC675F27538"
+  },
+  {
+    "path": "work/content/sets-functions-relations/sets/proofs-about-sets.tex",
+    "bytes": 4325,
+    "sha256": "394714C03CEA3D400CA79ED47F0C4B47C496CB714A3FD8E5C03DEBEC1AB55161"
+  },
+  {
+    "path": "work/content/sets-functions-relations/size-of-sets/size-of-sets.tex",
+    "bytes": 890,
+    "sha256": "877C8E21A7381DF4092D6D61CBA7384197674EC0E182BF1AEEE56DFF00109793"
+  },
+  {
+    "path": "work/locale/zh/content/first-order-logic/axiomatic-deduction/provability.tex",
+    "bytes": 11789,
+    "sha256": "32F005B8A2621A8B5447213C509CE0F36F23D200F2BC1D398B3A4702EE7334FE"
+  },
+  {
+    "path": "work/locale/zh/content/first-order-logic/completeness/maximally-consistent-sets.tex",
+    "bytes": 6577,
+    "sha256": "8DE5814C58C371524DDCCC306751307E95557E49866BAB3FCDCADAD44B2F1480"
+  },
+  {
+    "path": "work/locale/zh/content/first-order-logic/syntax-and-semantics/introduction.tex",
+    "bytes": 3199,
+    "sha256": "9EDFFAA86A14BD8B164BB57474EB16AF3D6914B04FB8C560BA0C653D8ECBF999"
+  },
+  {
+    "path": "work/locale/zh/content/first-order-logic/syntax-and-semantics/syntax-and-semantics.tex",
+    "bytes": 669,
+    "sha256": "94B1762B128049E1E8AE9165C1831025D1405F1532DBE08D3A65253947B7C137"
+  },
+  {
+    "path": "work/locale/zh/content/incompleteness/representability-in-q/c-representable.tex",
+    "bytes": 7229,
+    "sha256": "CFC17D7A582F6A2999718D24DBDBE86F5724EF1FD0EF42AB089A2A4E8631A513"
+  },
+  {
+    "path": "work/locale/zh/content/incompleteness/representability-in-q/c.tex",
+    "bytes": 1037,
+    "sha256": "85322A8A9DE3EE588EF36828E6BF1AB6C911D24E18F8F610B089CE480B73ECF4"
+  },
+  {
+    "path": "work/locale/zh/content/intuitionistic-logic/semantics/propositions.tex",
+    "bytes": 1431,
+    "sha256": "B3FE3F59CC6D4778616430B0B2203A4B26C6D6F2FD10BB4A1646C4F509108BAF"
+  },
+  {
+    "path": "work/locale/zh/content/lambda-calculus/lambda-definability/lists.tex",
+    "bytes": 1556,
+    "sha256": "72F78F1ADEB36536FC0034C70FE34213B8D6EB22A2D265404C1FD0BDDCDD64E8"
+  },
+  {
+    "path": "work/locale/zh/content/lambda-calculus/syntax/conversion.tex",
+    "bytes": 559,
+    "sha256": "14D4BA9BD69EA2739A42263F8551897B19F837D6D5CA3F10A3A6861719CAF131"
+  },
+  {
+    "path": "work/locale/zh/content/many-valued-logic/sequent-calculus/proof-theoretic-notions.tex",
+    "bytes": 5590,
+    "sha256": "D29832C70944E08974FE845B23E4DD65A5F2E364DBAF6919E7A4F8BDC3B390D8"
+  },
+  {
+    "path": "work/locale/zh/content/model-theory/basics/nonstandard-arithmetic.tex",
+    "bytes": 10807,
+    "sha256": "92F520C110864D6BEBA05CA6C01C023E0418466ACF5E4CB2F1C551C6E6735229"
+  },
+  {
+    "path": "work/locale/zh/content/normal-modal-logic/syntax-and-semantics/normal-modal-logics.tex",
+    "bytes": 2366,
+    "sha256": "3CF9910A57DBB5C0FE8B9F39420F0B2579E9A9B4B4759AEAAF8D2D0B925BE646"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/cut-elimination/ce-largest.tex",
+    "bytes": 14373,
+    "sha256": "6F998435DC16749CCB5BA6C4AFCCC77D1BB3AFB2DD12F95900E338172519DC10"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/cut-elimination/ce-topmost.tex",
+    "bytes": 22816,
+    "sha256": "F47C85516CA29F11A41695490125A5DEA155DEB367610A0D61050DDFB5440594"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/cut-elimination/cut-elimination.tex",
+    "bytes": 332,
+    "sha256": "7A7CDA2CB2C05CEFAB7AE1C03C4B08398D956C1DEB39C68A8C213570401A2B2C"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/cut-elimination/interpolation.tex",
+    "bytes": 25497,
+    "sha256": "9EFA6F827A23D035E15059827ED80DEB0463EF3C6BA30C28FB9E8E8D7C9AC87F"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/cut-elimination/introduction.tex",
+    "bytes": 4997,
+    "sha256": "4B7EF2D82F26DEE30910194CE9AED178887B214A3AE0E5C77F4CCE9D870EEB7B"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/cut-elimination/intuitionistic.tex",
+    "bytes": 2211,
+    "sha256": "3FD0E4F045BAE2EB4F7401D3D04FA4A8E2F47ACE8F04E53CB3D6AE1193691ADC"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/cut-elimination/midsequent.tex",
+    "bytes": 11752,
+    "sha256": "0806323A13132993A765B12DB7C52A75F1040D1319EF7F1556B73FA4AAC251EE"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/natural-deduction/grafting.tex",
+    "bytes": 3158,
+    "sha256": "506F734BCFF5E0B7686A8B0163198CBDBD6D8AD3F3DA2DC8E4184B1600A61C62"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/natural-deduction/introduction.tex",
+    "bytes": 4972,
+    "sha256": "767E72DB84660E9BCD7F91ED9C35E546A396115922589AEB08F06F77F2073DE6"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/natural-deduction/natural-deduction.tex",
+    "bytes": 386,
+    "sha256": "816EAB02D3F90296BDBDEA14F4E6697F3E01EAFDB5EF57CCBA921463B0FCAB75"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/natural-deduction/quantifiers.tex",
+    "bytes": 7247,
+    "sha256": "729F6745D9E0DA414804897CF6710E3058EDDED88DB85DF245F404EAFEFF855B"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/natural-deduction/rules-N1.tex",
+    "bytes": 2835,
+    "sha256": "679C44FBC6E93F2C6CBE1F1BAEAEC6DE2F8A2D22FF4C3504AA696397115EA6B0"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/natural-deduction/rules-N2.tex",
+    "bytes": 2977,
+    "sha256": "E1AD5BDC488C3AE7210A44714ADC0CFEF26434BFEE8C8A89585C0C27EA0DE817"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/natural-deduction/rules-proofs.tex",
+    "bytes": 10487,
+    "sha256": "44F1FF1293F2D19D3C5DA12233673A00039571635D90BEE3F61BDF416993FAFD"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/natural-deduction/sequents.tex",
+    "bytes": 5604,
+    "sha256": "1AA5DF0F249BEC010BD0FD9FA9C74833276A966CD3029879AC26586CDD5F0440"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/natural-deduction/translation-G2i.tex",
+    "bytes": 8798,
+    "sha256": "D6EDAFF6FBCEC536F0B1011A5CD1F626B6430029BC388C91E5BDA3C50D604F3C"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/natural-deduction/translation-N2i.tex",
+    "bytes": 4725,
+    "sha256": "B8198675D824E049B715E9CDEB352A1B4ADD1FDDC8FC5DF9E1B277060E4EE074"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/normalization/introduction.tex",
+    "bytes": 2326,
+    "sha256": "AF83DB41968AAE309E036299AA71097B3867B5AA583F92CC2B097355456D67BC"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/normalization/normalization-thm.tex",
+    "bytes": 2149,
+    "sha256": "8D02338E4EAA19B331CB78DF3AB6AB88658768DAC23DE37486482C6F6388052A"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/normalization/normalization.tex",
+    "bytes": 356,
+    "sha256": "D3A1178BD39E23372A886BDF9C0CCBAAE14D7C6DA30795313E32B2F90FC3D5A8"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/normalization/permutations.tex",
+    "bytes": 12511,
+    "sha256": "6DE37F9CDD0A978A295245539282B908F253354902F14CA73029E31DFA1DB680"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/normalization/reductions.tex",
+    "bytes": 10053,
+    "sha256": "E1D5890895A316C65A04659697931AE7E639D8C77A056B256D024839FE4F71FC"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/normalization/segments.tex",
+    "bytes": 3644,
+    "sha256": "54E3963A7E38CB10BFFD975D02B807254637AA5BA2C0C8C3C7FB8A6CDCF3A430"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/normalization/translations.tex",
+    "bytes": 13370,
+    "sha256": "6141FFF122573A9ED164ECE20BA4E1FE1000917C7B5C0F006FB9C82F6A9F9426"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/proof-search/completeness.tex",
+    "bytes": 8884,
+    "sha256": "391B329E662871068BF2E01A1D5ABEE9FD55A2B729BCFF2603AB4CCF0D30F545"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/proof-search/introduction.tex",
+    "bytes": 5733,
+    "sha256": "68CC1A6DCA4127D0C573B461196F6C8A2445E99FB79D9B3A0E9A31CB13F9C5EA"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/proof-search/proof-search.tex",
+    "bytes": 308,
+    "sha256": "97C6D27AEC08D2D0CF75726252CFB1D8D19BA0403DCA94F5E96C3D23E83CC0E7"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/proof-search/rules-Tc.tex",
+    "bytes": 2262,
+    "sha256": "2D822E4C6983BD64D3B2B2E25B1EE2B688CF1F043E6976E5866E7002AD1E3CA5"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/proof-search/search-algorithm.tex",
+    "bytes": 6202,
+    "sha256": "D6F3D9EC1224C0B557C8D27604B8044400919E09CFBD14B35DFC72728DA0B6E2"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/proof-search/tableaux.tex",
+    "bytes": 8579,
+    "sha256": "AB2B46AF2ACFA05E3796E247B19F6D4C6FC3231C4F52E5B3527FEA53FDBB1ECF"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/proof-theory.tex",
+    "bytes": 541,
+    "sha256": "235178510DE1BC92AF588CE12FBB10868AA4251395BA44AE89891573715B6EB6"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/propositions-as-types/introduction.tex",
+    "bytes": 5495,
+    "sha256": "98B61C870E199AD9BB279B689514204BA18AF3394822B14534459A5305635602"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/propositions-as-types/normalization.tex",
+    "bytes": 10591,
+    "sha256": "BDEA7B2586AE40F08D15A5BB8E029C9DDB28FB533495598651D227D0809A391A"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/propositions-as-types/proof-terms.tex",
+    "bytes": 5476,
+    "sha256": "4181B940592D5CBB8012DFA5877B5ECF456975E1EBEA5F96DAC0EF2EC5B517C2"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/propositions-as-types/proofs-to-terms.tex",
+    "bytes": 3407,
+    "sha256": "19344B1DC2FB38AB48AD1CB590770FF680220A69072DE71D4AB3CA120E9BAC9C"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/propositions-as-types/propositions-as-types.tex",
+    "bytes": 960,
+    "sha256": "97ACAC9A4A46B4C5A486C58BF25C171F928878DF97C23F2F9E6566D9FEE49916"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/propositions-as-types/reduction.tex",
+    "bytes": 5988,
+    "sha256": "CC6924190CFF4A0C3E05AA27139616E33E101308F51DFB3BCF008549AAF84CD1"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/propositions-as-types/rules-tN2.tex",
+    "bytes": 2105,
+    "sha256": "FC16BF5EB2A6D025491EA1667E8CBE2AAEBEC83F49950FC2439EAE24010CF43C"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/propositions-as-types/rules-tN3.tex",
+    "bytes": 2104,
+    "sha256": "A19B055F0DB93A64FCD61B451347DB318EA25E0BAA193F34F69E3FB33AB97260"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/propositions-as-types/sequent-natural-deduction.tex",
+    "bytes": 4185,
+    "sha256": "E18A5154D1F46A61DEAEF2D44A3A9D690DFA173669FCD777ACCF5DB4D2647745"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/propositions-as-types/terms-to-proofs.tex",
+    "bytes": 3741,
+    "sha256": "1BDEEC42D22F5C743B761285F5CCF36F2E4CB6680C4740464FB00CDAED51780B"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/propositions-as-types/type-preservation.tex",
+    "bytes": 4346,
+    "sha256": "C97765AED124009DB9258939F1CF08587C62A1E8B2924C856ED80BCA56568BCC"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/propositions-as-types/types.tex",
+    "bytes": 4998,
+    "sha256": "8E11BC7385EEB4EDC9ED6E65A0167ECDCCA7C3FF68DE3F88FF36D0E1332198E0"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/sequent-calculus/admissible-derivable.tex",
+    "bytes": 9694,
+    "sha256": "8660B1A084207B08C41AE37BEED12E7C6A4CD0610F638838C0D3539FAAB4B363"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/sequent-calculus/interpretation-rules.tex",
+    "bytes": 6357,
+    "sha256": "5FF8A0A187552A0279DEF03843158ED603259A980F0D066F840963CF484A50CC"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/sequent-calculus/introduction.tex",
+    "bytes": 5865,
+    "sha256": "B5FBBFD7DF714DC7BA3F4F1EF64712AA9E766865C13C2B645216B12E70F3A002"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/sequent-calculus/invertibility.tex",
+    "bytes": 14992,
+    "sha256": "91D4CE395DC58CE40EE0DBE366CE8AABEC0E4AE70A8BE47B346277BBA77B899B"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/sequent-calculus/proof-examples.tex",
+    "bytes": 12783,
+    "sha256": "A855FFB7C388B2291AC032C4BA334788497856C176541D64D2E07285F3D05A9B"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/sequent-calculus/quantifiers.tex",
+    "bytes": 6458,
+    "sha256": "07CEF15F15B08B70F435A8A85D3FA66A7546D3E0B7DF89439DE1F4766D192ADF"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/sequent-calculus/rules-G1c.tex",
+    "bytes": 3322,
+    "sha256": "88A2CC4F1FAB6DDF60B2ED9DFF3DB25141AEED673F7F4476B2CF9EC97FE85DDD"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/sequent-calculus/rules-G1i.tex",
+    "bytes": 3273,
+    "sha256": "FE4B58F1D71CE7DE853BF316BEFA87D71B8E1AED5194189B4D6BB6BF833DCA8D"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/sequent-calculus/rules-G2c.tex",
+    "bytes": 3427,
+    "sha256": "0D1373FE6FC9C6B7323D11112A3E469E375B37A2D14D837037067ADD823CEC85"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/sequent-calculus/rules-G3c.tex",
+    "bytes": 2497,
+    "sha256": "D5E7405D4FA510EE5E6332DA6EF8DAF246A2C541172DC4A777DBA77CA173ED6B"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/sequent-calculus/rules-G3i.tex",
+    "bytes": 2683,
+    "sha256": "BAE5B5896635FDC937E9DE1C5F06FD87D1339D90D01144D62D374B387CE55857"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/sequent-calculus/rules-LK.tex",
+    "bytes": 3640,
+    "sha256": "0DEBCF028D9880A97031C54FC9BDE3839D3F12CE86373CA3307987B4F8D16C9F"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/sequent-calculus/rules-mG3i.tex",
+    "bytes": 2616,
+    "sha256": "70E373056A2A403CAB9E4CC027DC4142B7B45E76F59C62365E0FBF56425B7ED8"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/sequent-calculus/rules-proofs.tex",
+    "bytes": 7437,
+    "sha256": "73EF00A084BE14F92E99BF604BD9C46E688CF0E3C3300B9E5ACDFF460742E1BA"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/sequent-calculus/sequent-calculus.tex",
+    "bytes": 434,
+    "sha256": "77A0112F6C2133836CEBD162F90117FFD799D7578E17CB2B27773F447C409445"
+  },
+  {
+    "path": "work/locale/zh/content/proof-theory/sequent-calculus/translations.tex",
+    "bytes": 3689,
+    "sha256": "8089A794EAD76504458407196D6726E103538EC3F38C2469497FA3BFD25A6097"
+  },
+  {
+    "path": "work/locale/zh/content/propositional-logic/syntax-and-semantics/completeness.tex",
+    "bytes": 3765,
+    "sha256": "FCD32215C1F6EB60006A8FC22E39F804F327EACD043EDD3C61005C42ED3CD4A5"
+  },
+  {
+    "path": "work/locale/zh/content/propositional-logic/syntax-and-semantics/soundness.tex",
+    "bytes": 877,
+    "sha256": "018CD99344A16DA60E875602E9395130A58C9AB2222F6D3AD4947B5F2E5F6DE2"
+  },
+  {
+    "path": "work/locale/zh/content/second-order-logic/syntax-and-semantics/language-of-sol.tex",
+    "bytes": 1533,
+    "sha256": "BA65C0D91A6EAAB1CB5ADFA989F6754526AE3593B29196C4B7386D49E9AFCAE4"
+  },
+  {
+    "path": "work/locale/zh/content/sets-functions-relations/functions/isomorphic-functions.tex",
+    "bytes": 1407,
+    "sha256": "F6885F8D499AFD571FC342BDBFA52B8D60D72A1B6781F621A068B12313D28EB3"
+  },
+  {
+    "path": "work/locale/zh/content/sets-functions-relations/inductive-defs-proofs/introduction.tex",
+    "bytes": 4689,
+    "sha256": "CBB499E60CAF558875759314A261B529FCD2B58E7C6DF75AB90F1009B16DDD3D"
+  },
+  {
+    "path": "work/locale/zh/content/sets-functions-relations/relations/relations.tex",
+    "bytes": 399,
+    "sha256": "0A075C1C25ADF906F8FF4A114C06536F26C59A8B50D2C27BB5EB34338ACB8461"
+  },
+  {
+    "path": "work/locale/zh/content/sets-functions-relations/sets-functions-relations.tex",
+    "bytes": 862,
+    "sha256": "B9AB276EF6F6A2E12AC0BC9386F2067C70BCAF2A2BBEB21FF493398522AC54F1"
+  },
+  {
+    "path": "work/locale/zh/content/sets-functions-relations/sets/proofs-about-sets.tex",
+    "bytes": 4255,
+    "sha256": "5D49490741EC9311CD3CDC60F90C2EF91ED1953031849BFBB31C4A3310816D86"
+  },
+  {
+    "path": "work/locale/zh/content/sets-functions-relations/size-of-sets/size-of-sets.tex",
+    "bytes": 809,
+    "sha256": "9F3E9DA64C52806617FDC99C315BA572F138BA51F7A082C9A22DFD8683D3F379"
+  },
+  {
+    "path": "work/locale/zh/open-logic-config.sty",
+    "bytes": 6539,
+    "sha256": "C03093840B5C7DE2B45AFD2B74BFD06D5B661C0C7AC9C044E42034944DB0DE72"
+  },
+  {
+    "path": "work/locale/zh/open-logic-envs.sty",
+    "bytes": 4692,
+    "sha256": "031B1D324BDFA2F8434F5FE40F6B7193D35E6A617E149D7AD6E588EFDE29FCB6"
+  },
+  {
+    "path": "work/locale/zh/open-logic-locale.sty",
+    "bytes": 4809,
+    "sha256": "EBA844E2397108A218CACA2DA9CCE51C1898706B9984C20974A09967179AA3D6"
+  },
+  {
+    "path": "work/open-logic-config.sty",
+    "bytes": 52113,
+    "sha256": "AB19BE71B50B415738603290317B504D9FA6B82850FE640D585C62DB1540CED3"
+  },
+  {
+    "path": "work/open-logic-locale.sty",
+    "bytes": 5254,
+    "sha256": "626420F1378BAA6E1947F7E523A9CA3C20BEE9FBFEE651A0174FED32563F81C0"
+  },
+  {
+    "path": "work/sty/bussproofs-extra.sty",
+    "bytes": 9645,
+    "sha256": "7DCBC725F91BABECB177F2A7DCF9C2BD83800BD9ED30B1F8B25F4EAA9FA60FCF"
+  },
+  {
+    "path": "work/sty/open-logic-formulas.sty",
+    "bytes": 1629,
+    "sha256": "6C1FE7695CAB63CDF9E6ACE0327AEEDFCAB824688CD762FC35281A3B25679369"
+  },
+  {
+    "path": "work/sty/open-logic-referencing.sty",
+    "bytes": 3350,
+    "sha256": "6B8DF594D50B522A261D7E8FB36C4BF02B8E5D5433B6F096259FF9A3F076EED4"
+  },
+  {
+    "path": "work/sty/open-logic-selective.sty",
+    "bytes": 4225,
+    "sha256": "5021F57118408331DF98ADA83DA89E882079EA95A72101D8D66D6018AFC176F2"
+  },
+  {
+    "path": "work/sty/open-logic-tokenize.sty",
+    "bytes": 4283,
+    "sha256": "8C2A048A6E14E8295D5E5DC08DDDA22149007B03786F7D441343E48DC711E731"
+  },
+  {
+    "path": "work/sty/open-logic.sty",
+    "bytes": 11173,
+    "sha256": "B861C7116352F136B35034DBE5E0C6BFD47C53A95CD8805240C25FF8FAD979CE"
+  },
+  {
+    "path": "work/sty/ptolemaicastronomy.sty",
+    "bytes": 3019,
+    "sha256": "7A2F80AE1BAB40570502FB17516B2AD02610201F4DA203C2304FC5B6343A924E"
+  }
+]

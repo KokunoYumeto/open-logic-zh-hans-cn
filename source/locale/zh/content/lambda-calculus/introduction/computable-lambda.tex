@@ -1,0 +1,33 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: computable-lambda
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{int}{lrp}
+\olsection{可计算函数是\usetoken{S}{lambda definable}的}
+
+\begin{thm}
+\ollabel{thm:computable-lambda}
+每个可计算部分函数都是!!{lambda definable}的。
+\end{thm}
+
+\begin{proof}
+需要证明，每个部分可计算函数~$f$ 都由某个 lambda 项~$F$
+!!{lambda defined}。根据 Kleene 范式定理，只须证明每个原始递归函数都由
+某个 lambda 项!!{lambda defined}，再证明!!{lambda definable}函数类对适当的
+复合与无界搜索封闭。要证明每个原始递归函数都由某个 lambda 项
+!!{lambda defined}，只须证明初始函数（initial function）都是!!{lambda definable}的，并且
+!!{lambda definable}部分函数类对复合、原始递归和无界搜索封闭。
+\end{proof}
+
+为了使余下的证明更易读，将采用一种更传统的记号。例如，用~$M(x,y,z)$ 代替
+$Mxyz$。这种写法虽很有暗示性，但应当记住：无类型 lambda 演算的项并没有
+附带的元数。因此，对同一个项~$M$，写~$M(x,y)$ 与写~$M(x,y,z,w)$ 都同样
+有意义。不过，这种记号表示我们把~$M$ 当作三元函数，有助于明确各定义的意图。
+类似地，我们将说“以~$M(x,y,z)=\dots$ 定义~$M$”，而不说“以
+$M=\lambd[x][\lambd[y][\lambd[z][\dots]]]$ 定义~$M$”。
+
+\end{document}

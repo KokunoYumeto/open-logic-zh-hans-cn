@@ -1,0 +1,61 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: important-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{set}{imp}
+\olsection{一些重要的集合}
+
+\begin{ex}
+我们主要讨论以数学对象为 !!{element} 的集合。下面四个集合非常重要，
+因而都有专门的名称：
+\begin{multline*}
+    \Nat=\{0,1,2,3,\ldots\} \\
+    \shoveright{\text{自然数集}}\\
+    \shoveleft{\Int=\{\ldots,-2,-1,0,1,2,\ldots\}} \\
+    \shoveright{\text{整数集}}\\
+    \shoveleft{\Rat=\Setabs{\nicefrac{m}{n}}{m,n\in\Int\text{ 且 }n\neq0}}\\
+    \shoveright{\text{有理数集}}\\
+    \shoveleft{\Real=(-\infty,\infty)}\\
+    \text{实数集（连续统）}
+\end{multline*}
+这些都是\emph{无限集}，也就是说，每个集合都含有无穷多个 !!{element}。
+
+沿着这些集合依次考察，我们所容纳的数会\emph{越来越多}。显然，
+$\Nat\subseteq\Int\subseteq\Rat\subseteq\Real$：每个自然数都是整数，
+每个整数都是有理数，每个有理数也都是实数。同样，显然有
+$\Nat\subsetneq\Int\subsetneq\Rat$，因为 $-1$ 是整数却不是自然数，而
+$\nicefrac{1}{2}$ 是有理数却不是整数。较不显然的是
+$\Rat\subsetneq\Real$；也就是说，确实存在并非有理数的实数
+\oliflabeldef{sfr:arith:real:realline}{；我们将在
+\olref[arith][real]{realline}再讨论这一点}{}。
+
+有时还会用到正整数集 $\PosInt=\{1,2,3,\dots\}$，以及只含头两个自然数的
+集合 $\Bin=\{0,1\}$。
+\end{ex}
+
+\begin{tagblock}{compsci}
+\begin{ex}[串]
+另一个有趣的例子是字母表（alphabet） $A$ 上所有\emph{有限串}（finite string）组成的集合 $A^{*}$：
+$A$ 中元素的任一有限序列（finite sequence）都是 $A$ 上的一个串。对于每个字母表~$A$，
+$A$ 上的串还包括\emph{空串（empty string） $\Lambda$}。例如，
+\begin{multline*}
+\Bin^*
+=\{\Lambda,0,1,00,01,10,11,\\
+000,001,010,011,100,101,110,111,0000,\ldots\}.
+\end{multline*}
+若 $x=x_{1}\ldots x_{n}\in A^{*}$ 是由 $A$ 中 $n$ 个“字母”组成的串，
+就称该串的\emph{长度}（length）为~$n$，并记作 $\len{x}=n$。
+\end{ex}
+\end{tagblock}
+
+\begin{ex}[无穷序列]
+对于任意集合 $A$，还可以考察由 $A$ 的 !!{element} 组成的所有无穷序列（infinite sequence）所成的
+集合~$A^\omega$。无穷序列 $a_1a_2a_3a_4\dots$ 是向一端无限延伸的对象列，
+其中每个对象都是 $A$ 的 !!{element}。
+\end{ex}
+
+\end{document}

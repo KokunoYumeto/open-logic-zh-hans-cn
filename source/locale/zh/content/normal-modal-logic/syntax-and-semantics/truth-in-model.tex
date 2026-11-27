@@ -1,0 +1,85 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: truth-in-model
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{syn}{tru}
+
+\olsection{模型中的真}
+
+有时我们关心哪些!!{formula}在给定模型的每个世界处都为真。为此引入一个记号。
+
+\begin{defn}
+  若对每个~$w\in W$ 都有~$\mSat{M}{!A}[w]$，就称!!^a{formula}~$!A$
+  \emph{在模型}~$M=\tuple{W,R,V}$\emph{中为真}，记作
+  $\mSat{M}{!A}$。
+\end{defn}
+
+\begin{prop}\ollabel{prop:truthfacts}
+  \begin{enumerate}
+  \item 若~$\mSat{M}{!A}$，则~$\mSat/{M}{\lnot !A}$，但反之
+    \emph{不}成立。
+  \item 若~$\mSat{M}{!A\lif !B}$，则只有在~$\mSat{M}{!B}$ 时才有
+    $\mSat{M}{!A}$，但反之\emph{不}成立。
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item 若~$\mSat{M}{!A}$，则~$!A$ 在~$W$ 的所有世界处都为真。由于
+    $W\ne\emptyset$，不可能有~$\mSat{M}{\lnot !A}$；否则~$!A$
+    就会在某个世界处同时为真又为假。
+
+    另一方面，若~$\mSat/{M}{\lnot !A}$，则~$!A$ 在某个世界
+    $w\in W$ 处为真，但不能由此推出~$\mSat{M}{!A}$，即不能推出它在
+    \emph{每个}~$w\in W$ 处都为真。例如，在
+    \olref[rel]{fig:simple} 的模型中，
+    $\mSat/{M}{\lnot p}$，同时也有~$\mSat/{M}{p}$。
+  \item 假设~$\mSat{M}{!A\lif !B}$ 且~$\mSat{M}{!A}$。为证明
+    $\mSat{M}{!B}$，任取世界~$w\in W$。于是
+    $\mSat{M}{!A\lif !B}[w]$ 且~$\mSat{M}{!A}[w]$，从而
+    $\mSat{M}{!B}[w]$。由于~$w$ 任意，故~$\mSat{M}{!B}$。
+
+    为说明反命题不成立，需要找到一个模型~$\mModel{M}$，使得只有在
+    $\mSat{M}{!B}$ 时才有~$\mSat{M}{!A}$，但
+    $\mSat/{M}{!A\lif !B}$。仍考察~\olref[rel]{fig:simple} 的模型：
+    $\mSat/{M}{p}$，所以“只有在~$\mSat{M}{q}$ 时才有
+    $\mSat{M}{p}$”空泛地成立。然而，$\mSat/{M}{p\lif q}$，因为在
+    $w_1$ 处~$p$ 为真而~$q$ 为假。
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  考察下列模型~$\mModel{M}$；其语言只含
+  $p_1$, $p_2$, $p_3$ 这三个!!{propositional variable}：
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]left:\mTrue{p_1}\\\mFalse{p_2}\\\mFalse{p_3}}]
+            {$w_1$} ; 
+      \node[world] (w2) [label={[align=right]right:\mTrue{p_1}\\\mTrue{p_2}\\\mFalse{p_3}},
+        below right=of w1]  {$w_2$}; 
+      \node[world] (w3) [label={[align=right]right:\mTrue{p_1}\\\mTrue{p_2}\\\mTrue{p_3}},
+        above right=of w2] {$w_3$};
+      \draw[reflexive above] (w3) to (w3); 
+      \draw[->] (w1) to (w2);
+      \draw[->] (w2) to (w3);
+      \draw[->] (w1) to (w3); 
+    \end{tikzpicture}
+  \end{center}
+  下列!!{formula}与模式是否在模型~$\mModel{M}$ 中为真，即是否在
+  $\mModel{M}$ 的每个世界处都为真？请说明理由。以下各项中的原子变元~$p$
+  取~$p_1$, $p_2$, $p_3$ 之一。
+  \begin{enumerate}
+  \item $p\lif\Diamond p$（$p$ 为原子变元）；
+  \item $!A\lif\Diamond !A$（$!A$ 任意）；
+  \item $\Box p\lif p$（$p$ 为原子变元）；
+  \item $\lnot p\lif\Diamond\Box p$（$p$ 为原子变元）；
+  \item $\Diamond\Box !A$（$!A$ 任意）；
+  \item $\Box\Diamond p$（$p$ 为原子变元）。
+  \end{enumerate}
+\end{prob}
+
+\end{document}

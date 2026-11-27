@@ -1,0 +1,119 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{z}{infinity-again}	
+\olsection{无穷}
+
+现有公理已经足以保证存在无限多个集合（只要至少有一个集合存在）。假设某个
+集合存在，于是 $\emptyset$ 存在（由
+\olref[sth][z][sep]{prop:emptyexists}）。对任意集合~$x$，由
+\olref[sth][z][pairs]{prop:pairsconsequences}，集合 $x\cup\{x\}$ 存在。
+反复运用几次，就得到如下集合：
+\begin{enumerate}
+	\item[0.] $\emptyset$ %& $0$ & stage $0$\\
+	\item[1.] $ \{\emptyset\}$ %& $1$ & stage $1$\\
+	\item[2.] $\{\emptyset, \{\emptyset\}\}$ %& $2$ & stage $2$\\
+	\item[3.] $\{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}\}$ %&$3$ & stage $3$\\
+	\item[4.] $\{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}, \{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}\}\}$% & $4$ & stage $4$ 
+\end{enumerate}
+而且可以检验，这些集合两两不同。
+
+从 $0$ 开始编号有几个理由。其中一个是：不难检验，我们标作“$n$”的集合
+恰有 $n$ 个元素，并且（直观上）在第 $n$ 个阶段形成。
+
+然而，这只给出了\emph{无限多个}集合，并不保证有一个\emph{无限集}，即有
+无限多个元素的集合。这一点非常要紧：除非能找到一个（戴德金）无限集，否则
+就无法构造戴德金代数；而我们需要一个戴德金代数，以便把它当作自然数集。
+（参见 \olref[sfr][infinite][dedekindsproof]{sec}。）
+
+关键是，迄今提出的公理\emph{不能}保证任何无限集存在。因此必须再提出一条
+公理：
+
+\begin{axiom}[无穷]
+存在集合 $I$，使得 $\emptyset\in I$，且每当 $x\in I$ 时，
+$x\cup\{x\}\in I$。
+\begin{align*}
+	\exists I( & (\exists o \in I)\forall x\ x \notin o \land {}\\
+	& (\forall x \in I)(\exists s \in I)\forall z(z \in s \liff (z \in x \lor z = x)))
+\end{align*}
+\end{axiom}
+
+无穷公理给出的集合 $I$ 是戴德金无限的，不过在不预设基础公理（foundation）时，需要稍加
+留意。令 $s(x)=x\cup\{x\}$，并令 $C$ 为从 $\emptyset$ 出发反复运用 $s$
+所生成的闭包。则 $C\subseteq I$；$s$ 在 $C$ 上是单射，而且其像不含
+$\emptyset$。在 $C$ 上使用 $s$、在 $I\setminus C$ 上使用恒等映射，
+便得到从 $I$ 到其真子集 $I\setminus\{\emptyset\}$ 的单射。因此 $I$ 是
+戴德金无限的。现在，
+\olref[sfr][infinite][dedekind]{thm:DedekindInfiniteAlgebra} 已说明如何从
+戴德金无限集中抽取戴德金代数；我们将把这个代数当作自然数集。更准确地说：
+\begin{defn}\ollabel{defnomega}
+令 $I$ 为无穷公理给出的任意集合，并令 $s$ 为函数
+$s(x)=x\cup\{x\}$。置
+$\omega=\closureofunder{s}{\emptyset}$。我们把 $\omega$ 的元素称为
+\emph{自然数}，并说 $n$ 是从 $\emptyset$ 出发运用 $s$ 共 $n$ 次所得的结果。
+\end{defn}
+
+现在回头检验就会发现，前几段标作“$n$”的集合将被\emph{当作}数 $n$。
+
+我们将在 \olref[sth][z][nat]{sec} 中讨论这一约定的意义。眼下，它使我们
+能够证明一个直观的结果：
+
+\begin{prop}\ollabel{naturalnumbersarentinfinite}
+没有自然数是戴德金无限的。
+\end{prop}
+
+\begin{proof}
+用归纳法证明，即运用
+\olref[sfr][infinite][induction]{thm:dedinfiniteinduction}。显然
+$0=\emptyset$ 不是戴德金无限的。在归纳步骤中证明逆否命题：若（荒谬地）
+$s(n)$ 是戴德金无限的，则 $n$ 也是戴德金无限的。
+
+因此假设 $s(n)$ 是戴德金无限的；也就是说，存在某个!!{injection} $f$，满足
+$\ran{f}\subsetneq\dom{f}=s(n)=n\cup\{n\}$。分两种情形讨论。
+
+\emph{情形 1：$n\notin\ran{f}$。}于是 $\ran{f}\subseteq n$，且
+$f(n)\in n$。令 $g=\funrestrictionto{f}{n}$；则
+$\ran{g}=\ran{f}\setminus\{f(n)\}\subsetneq n=\dom{g}$。所以 $n$ 是
+戴德金无限的。
+
+\emph{情形 2：$n\in\ran{f}$。}固定一个
+$m\in\dom{f}\setminus\ran{f}$，并在定义域 $s(n)=n\cup\{n\}$ 上定义函数
+$h$：
+\[
+h(x) = 
+	\begin{cases}
+		f(x) & \text{若 }f(x) \neq n\\
+		m & \text{若 }f(x)=n
+	\end{cases}
+\]
+除 $h(f^{-1}(n))=m\neq n=f(f^{-1}(n))$ 外，$h$ 与 $f$ 处处相同。
+由于 $f$ 是!!a{injection}，$n\notin\ran{h}$；且
+$\ran{h}\subsetneq\dom{h}=s(n)$。现在对 $h$ 运用情形 1 的论证，即得
+$n$ 是戴德金无限的。
+\end{proof}
+
+不过，仍有一个问题：怎样\emph{证成}无穷公理？简短的答案是，必须给一直以来
+的叙述再添一条原则：
+\begin{enumerate}
+	\item[] \stagesinf. 存在一个无限阶段（infinite stage）。也就是说，存在一个阶段，它（a）
+	不是第一阶段，（b）之前有一些阶段，但（c）没有直接前驱（immediate predecessor）。
+\end{enumerate}
+无穷公理直接由这条原则推出。我们知道自然数 $n$ 在阶段 $n$ 形成。因此集合
+$\omega$ 在第一个无限阶段形成，而 $\omega$ 本身就是无穷公理的见证。
+
+然而，这只是把问题推回到如何证成 \stagesinf。它与 \stagessucc 一样，并非
+我们关于累积迭代层级（cumulative-iterative hierarchy）的叙述中明说的部分。不仅如此：逐阶段形成集合这一迭代
+层级观念本身，并不迫使我们认为该过程含有\emph{无限}阶段。认为各阶段像
+自然数那样排列，似乎完全融贯。
+
+这又引出一个明显的问题。在 \olref[sfr][infinite][dedekindsproof]{sec}
+中，我们考察了 Dedekind 关于存在一个（思想的）戴德金无限集的“证明”。你
+或许不觉得这个证明很令人满意。但如果集合的迭代观（iterative conception of set，或“思维规律”）并不
+“迫使我们”接受 \stagesinf{}，那么关于戴德金无限集存在这一主张，我们仍然
+没有内在的证成。
+
+当然，这里还有很多话可说。不过，希望你现在已经可以开始思考：证成一条公理
+（或原则）究竟\emph{需要什么}。下文将直接把 \stagesinf{} 当作给定。
+
+\end{document}

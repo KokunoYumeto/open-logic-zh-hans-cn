@@ -1,0 +1,127 @@
+% Part: many-valued-logic
+% Chapter: infinite-valued-logics
+% Section: goedel
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mvl}{inf}{god}
+
+\olsection{哥德尔逻辑}
+
+\begin{editorial}
+  这只是无限值哥德尔逻辑（infinite-valued Gödel logic）一节的简短“占位稿”。
+\end{editorial}
+
+\begin{defn}\ollabel{def:goedel}
+无限值哥德尔逻辑~$\LogGod[\infty]$ 由下列矩阵定义：
+\begin{enumerate}
+  \item 含~$\lfalse$、$\lnot$、$\land$、$\lor$ 和~$\lif$ 的标准命题语言
+  $\Lang L_0$。
+  \item 真值集合~$V_\infty$。
+  \item $1$ 是唯一的指定真值，即~$V^+=\{1\}$。
+  \item 真值函数由下列函数给出：
+  \begin{align*}
+    \tf{\lfalse} & = 0\\
+    \tf{\lnot}[\LogGod](x)
+      & = \begin{cases}
+        1 & \text{若 }x=0,\\
+        0 & \text{否则。}
+      \end{cases}\\
+    \tf{\land}[\LogGod](x,y) & = \min(x,y)\\
+    \tf{\lor}[\LogGod](x,y) & = \max(x,y)\\
+    \tf{\lif}[\LogGod](x,y)
+      & = \begin{cases}
+        1 & \text{若 }x\le y,\\
+        y & \text{否则。}
+      \end{cases}
+  \end{align*}
+\end{enumerate}
+$m$ 值哥德尔逻辑的定义相同，只须把真值集改为~$V=V_m$。
+\end{defn}
+
+\begin{prop}
+  三值逻辑一节的~\olref[thr][god]{defn:goedel} 所定义的
+  $\LogGod[3]$，与本节~\olref{def:goedel} 在~$m=3$ 时定义的
+  $\LogGod[3]$ 相同。
+\end{prop}
+
+\begin{proof}
+  比较~\olref[thr][god]{defn:goedel} 给出的各联结词真值表与
+  \olref{def:goedel} 中方程所确定的下列真值表即可看出：
+  \begin{center}
+    \begin{tabular}{c|c}
+      $\tf{\lnot}[\LogGod[3]]$ & \\
+      \hline
+      $1$ & $0$ \\
+      $1/2$ & $0$ \\
+      $0$ & $1$
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc}
+      $\tf{\land}[\LogGod]$ & $1$ & $1/2$ & $0$ \\
+      \hline
+      $1$ & $1$ & $1/2$ & $0$ \\
+      $1/2$ & $1/2$ & $1/2$ & $0$\\
+      $0$ & $0$ & $0$ & $0$
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc}
+      $\tf{\lor}[\LogGod]$ & $1$ & $1/2$ & $0$ \\
+      \hline
+      $1$ & $1$ & $1$ & $1$ \\
+      $1/2$ & $1$ & $1/2$ & $1/2$ \\
+      $0$ & $1$ & $1/2$ & $0$
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc}
+      $\tf{\lif}[\LogGod]$ & $1$ & $1/2$ & $0$ \\
+      \hline
+      $1$ & $1$ & $1/2$ & $0$ \\
+      $1/2$ & $1$ & $1$ & $0$  \\
+      $0$ & $1$ & $1$ & $1$
+    \end{tabular}
+  \end{center}
+\end{proof}
+
+\begin{prop}\ollabel{prop:god-infty-m}
+  若~$\Gamma\Entails[\LogGod[\infty]] !B$，则对每个~$m\ge2$ 都有
+  $\Gamma\Entails[\LogGod[m]] !B$。
+\end{prop}
+
+\begin{proof}
+  练习。
+\end{proof}
+
+\begin{prob}
+  证明~\olref[mvl][inf][god]{prop:god-infty-m}。
+\end{prob}
+
+事实上，逆命题也成立。
+
+与~$\LogGod[3]$ 一样，$\LogGod[\infty]$ 把所有在直觉主义逻辑中有效的
+!!{formula}都作为重言式；上节列出的非重言式也都不是
+$\LogGod[\infty]$ 的重言式：
+\begin{align*}
+  & p \lor \lnot p && (p \lif q) \lif (\lnot p \lor q) \\
+  & \lnot\lnot p \lif p && \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+  & ((p \lif q) \lif p) \lif p && \lnot(p \lif q) \lif (p \land \lnot q)
+\end{align*}
+!!{formula}~$(p\lif q)\lor(q\lif p)$ 在直觉主义逻辑中无效，却是
+$\LogGod[3]$ 的重言式；它在~$\LogGod[\infty]$ 中同样是重言式。事实上，
+$\LogGod[\infty]$ 可以刻画为在直觉主义逻辑上加入模式
+$(!A\lif !B)\lor(!B\lif !A)$ 所得的逻辑。Michael Dummett 证明了这一点，
+因此~$\LogGod[\infty]$ 常称为\emph{哥德尔--Dummett 逻辑}（Gödel--Dummett logic）
+$\Log{LC}$。
+
+\begin{prob}
+  证明~$(p\lif q)\lor(q\lif p)$ 是~$\LogGod[\infty]$ 的重言式。
+\end{prob}
+
+\begin{prob}
+  证明~$(p\lif q)\lor(q\lif r)\lor(r\lif s)$ 虽是~$\LogGod[3]$
+  的重言式，却不是~$\LogGod[\infty]$ 的重言式。
+\end{prob}
+
+\end{document}

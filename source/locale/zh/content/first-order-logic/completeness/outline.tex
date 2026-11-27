@@ -1,0 +1,120 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: outline
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{com}{out}}
+      {\olfileid[zh]{pl}{com}{out}}
+
+\olsection{证明提纲}
+
+完备性定理的证明颇为复杂，初读时很容易迷失方向。因此先给出证明提纲。第一步是转换
+视角，由此看出一条证明路线。若把完备性理解为“只要 $\Gamma \Entails !A$，就有
+$\Gamma \Proves !A$”，甚至很难想到从何下手：要证明 $\Gamma \Proves !A$，必须
+找出!!a{derivation}；而假设 $\Gamma \Entails !A$ 看来对此毫无帮助。某些证明系统
+可以直接构造!!a{derivation}，但这里采用稍有不同的方法。所需的视角转换是：完备性
+也可表述为“若 $\Gamma$ 一致，则它可满足”。也许可以利用~$\Gamma$ 中的信息及其
+一致性，构造一个满足~$\Gamma$ 中每个
+\iftag{FOL}{!!{sentence}}{!!{formula}}的
+\iftag{FOL}{!!a{structure}}{!!a{valuation}}。毕竟，我们知道要找什么样的
+\iftag{FOL}{!!{structure}}{!!{valuation}}：就是~$\Gamma$ 所描述的那一种！{}
+
+若 $\Gamma$ 只含\iftag{FOL}{原子!!{sentence}}{!!{propositional variable}}，为它构造
+模型很容易。\iftag{FOL}{设这些原子!!{sentence}都形如
+  $\Atom{P}{a_1,\dots,a_n}$，其中 $a_i$ 是!!{constant}。}{}只需给出
+\iftag{FOL}{%
+  !!a{domain}~$\Domain{M}$ 以及~$P$ 的指派，使
+  $\Sat{M}{\Atom{P}{a_1,\ldots,a_n}}$。这并不困难：令
+  $\Domain{M} = \Nat$、$\Assign{\Obj c_i}{M} = i$；对每个
+  $\Atom{P}{a_1,\ldots,a_n} \in \Gamma$，把元组 $\tuple{k_1,
+    \dots, k_n}$ 放入 $\Assign{P}{M}$，其中 $k_i$ 是常元符号~$a_i$ 的索引（即
+  $a_i \ident \Obj c_{k_i}$）。}{%
+  !!a{valuation}~$\pAssign{v}$，使对每个 $p \in \Gamma$ 都有
+  $\pSat{v}{p}$。只需令 $\pAssign{v}(p) = \True$ 当且仅当 $p \in \Gamma$。}
+
+再设 $\Gamma$ 含有某个!!{formula}~$\lnot !B$，其中 $!B$ 是原子的。也许会担心，
+$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ 的上述构造会妨碍 $\lnot !B$ 为真。这时正要
+用到~$\Gamma$ 的一致性：若 $\lnot !B \in \Gamma$，则 $!B \notin \Gamma$，否则
+$\Gamma$ 就不一致。若 $!B \notin \Gamma$，按我们的
+$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ 构造，
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$，故
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !B}$。到这里一切顺利。
+
+若 $\Gamma$ 含有复杂的非原子公式呢？例如它含有 $!A \land !B$。要使其为真，应当
+像 $!A$ 与 $!B$ 都属于~$\Gamma$ 那样处理。若 $!A \lor !B \in \Gamma$，就必须
+使二者至少一个为真；也就是说，像其中一个属于~$\Gamma$ 那样处理。
+
+这提示如下想法：向~$\Gamma$ 添加更多!!{formula}，使得 (a)~所得集合仍一致；
+(b)~对每个可能的原子!!{sentence}~$!A$，所得集合含有 $!A$ 或 $\lnot !A$；
+(c)~每当集合含有 $!A \land !B$ 时，它也同时含有 $!A$ 和 $!B$；若含有
+$!A \lor !B$，也至少含有 $!A$、$!B$ 之一；等等。不断进行这一过程（可能永远
+进行下去），把所有如此添加的!!{formula}之集记为~$\Gamma^*$。于是，上述构造将给出
+\iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}；可以归纳
+证明它满足~$\Gamma^*$ 中的所有句子。由于 $\Gamma \subseteq \Gamma^*$，它也满足
+~$\Gamma$ 中的所有句子。事实上，只保证 (a) 与~(b) 就已足够。满足 (b) 的句子集
+称为\emph{完备的}。因此，我们的任务是把一致集~$\Gamma$ 扩张为既一致又完备的集合
+~$\Gamma^*$。
+
+\iftag{FOL}{%
+这个计划还有一个麻烦：若 $\lexists[x][!A(x)] \in \Gamma$，我们希望能在过程中
+选取某个!!{constant}~$c$ 并加入 $!A(c)$。但如何保证总能这样做？语言中也许只有
+少数几个!!{constant}，而且对每一个都有 $\lnot !A(c) \in \Gamma$。不能再加入
+$!A(c)$，否则集合会不一致；同时也无法判断 $\Struct{M}$ 究竟应使 $!A(c)$ 还是
+$\lnot !A(c)$ 为真。此外，$\Gamma$ 甚至可能只含某种完全没有常元符号的语言中的
+句子（例如集合论语言）。
+
+解决办法是在一开始直接添加无穷多个常元，再添加以恰当方式把它们与量词联系起来的
+句子。（当然，必须验证这不会引入不一致。）
+
+若原子句中只含!!{constant}，原来的构造很有效。但语言还可能含有!!{function}。
+此时，要在~$\Nat$ 上找到恰当的函数来指派给这些!!{function}，从而使一切成立，可能
+很棘手。还有一个技巧：不再用 $i$ 解释 $\Obj c_i$，而把!!{constant}集本身作为
+论域。这样，$\Struct M$ 就可把每个!!{constant}指派给它自身：
+$\Assign{\Obj c_i}{M} = \Obj c_i$。不妨再进一步，令 $\Domain{M}$ 为该语言的所有
+\emph{项}！{}这样就有一种显然的函数指派（这些函数以项为自变量、以项为值）：把
+!!{function}~$\Obj f^n_i$ 指派为如下函数——给定 $n$ 个输入项 $t_1$, \dots,~$t_n$，
+其值为项 $\Obj f^n_i(t_1, \dots, t_n)$。
+
+谜题的最后一块是如何处理~$\eq$。!!{predicate}~$\eq$ 的解释固定为：
+$\Sat{M}{\eq[t][t']}$ 当且仅当 $\Value{t}{M} = \Value{t'}{M}$。若把构造安排为项
+~$t$ 的!!{value}就是 $t$ 自身，则除非 $t$ 与 $t'$ 是同一个项，这个!!{structure}
+不会使\emph{任何}形如 $\eq[t][t']$ 的句子为真。这当然成了问题，因为在含有
+!!{function}的语言中，几乎每个有趣的理论都会把某些 $t$ 与 $t'$ 并非同一项的句子
+$\eq[t][t']$ 作为定理（例如算术理论中的
+$\eq[(\Obj 0+ \Obj 0)][\Obj 0]$）。为解决这个问题，改变~$\Struct M$ 的论域：
+不把项本身作为~$\Domain{M}$ 中的对象，而使用项的集合；每个集合恰好包含
+~$\Gamma$ 中的句子要求彼此相等的那些项。例如，若 $\Gamma$ 是一个算术理论，
+其中一个集合将包含 $\Obj 0$、$(\Obj 0 + \Obj 0)$、
+$(\Obj 0 \times \Obj 0)$ 等。把这个集合指派给 $\Obj 0$，而且可以证明，它也是其中
+所有项的值，例如也是 $(\Obj 0 + \Obj 0)$ 的值。因此，在修改后的!!{structure}中，
+句子 $\eq[(\Obj 0+ \Obj 0)][\Obj 0]$ 将为真。}{}
+
+具体步骤如下。首先研究!!{complete}一致集\iftag{notFOL}{（complete consistent set）}{}的性质；尤其证明：一个!!a{complete}一致集
+含有 $!A \land !B$，当且仅当它同时含有 $!A$ 与~$!B$；含有 $!A \lor !B$，当且
+仅当它至少含有其中一个；等等（\olref[ccs]{prop:ccs}）。\iftag{FOL}{接着定义并研究
+“饱和”的句子集。饱和集（saturated set）含有把每个量化!!{sentence}同它的实例联系起来的条件式
+（\olref[hen]{defn:henkin-exp}）。证明任意一致集~$\Gamma$ 总能扩张为饱和集
+~$\Gamma'$（\olref[hen]{lem:henkin}）。若一个集合一致、饱和且!!{complete}，它还
+具有如下性质：它含有
+\iftag{prvEx}{$\lexists[x][!A(x)]$，当且仅当对某个闭项~$t$，它含有 $!A(t)$}{}
+\iftag{defEx,defAll}{}{ 与 }\iftag{prvAll}{$\lforall[x][!A(x)]$，当且仅当对所有闭项
+~$t$，它都含有 $!A(t)$}{}（\olref[hen]{prop:saturated-instances}）。}{}
+然后取\iftag{FOL}{饱和的}{}一致集~$\iftag{FOL}{\Gamma'}{\Gamma}$，证明它可以扩张
+为一个\iftag{FOL}{饱和、一致且}{一致且}!!{complete}的集合~$\Gamma^*$
+（\olref[lin]{lem:lindenbaum}）。用这个集合~$\Gamma^*$ 定义
+\iftag{FOL}{项模型（term model）~$\Struct M(\Gamma^*)$}{!!{valuation}~$\pAssign v(\Gamma^*)$}。
+\iftag{FOL}{项模型以闭项集为论域，而!!{predicate}的解释由~$\Gamma^*$ 中的原子
+  !!{sentence}决定}{!!{valuation}由~$\Gamma^*$ 中的!!{propositional variable}决定}
+（\olref[mod]{defn:termmodel}）。利用\iftag{FOL}{饱和、}{}完备一致集的性质证明
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ 当且仅当
+$!A \in \Gamma^*$（\olref[mod]{lem:truth}）；特别地，
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\Gamma}$。
+\iftag{FOL}{最后，考察在~$\Gamma$ 还含有~$\eq$ 时如何定义项模型
+（\olref[ide]{defn:term-model-factor}），并证明它满足~$\Gamma^*$
+（\olref[ide]{lem:truth}）。}{}
+
+\end{document}

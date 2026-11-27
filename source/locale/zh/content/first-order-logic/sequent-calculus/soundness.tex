@@ -1,0 +1,350 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: soundness.tex
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{seq}{sou}}
+      {\olfileid[zh]{pl}{seq}{sou}}
+
+\olsection{可靠性}
+
+\begin{explain}
+相继式演算这样的!!{derivation}系统，如果不能!!{derive}实际上不成立的结论，就称
+为\emph{可靠的}。因此，可靠性是!!{derivation}系统的一种安全保证。针对不同的
+证明论性质，我们例如希望知道：
+\begin{enumerate}
+\item 每个可推导的~$!A$ 都是\iftag{FOL}{有效式}{重言式}；
+\item 如果一个!!{sentence}可由另一些!!{sentence}推导出来，那么它也是后者的
+  语义后承\iftag{notFOL}{（semantic entailment）}{}；
+\item 如果一个!!{sentence}集不一致，那么它不可满足。
+\end{enumerate}
+这些都是!!{derivation}系统的重要性质。只要其中一条不成立，该!!{derivation}系统
+就有缺陷——它会!!{derive}过多结论。因此，确立!!{derivation}系统的可靠性至关
+重要。
+
+由于这些证明论性质都是通过某些相继式在相继式演算中的!!{derivability}来定义的，
+要证明上述 (1)--(3)，就必须证明关于可推导相继式之语义性质的结论。我们先定义
+相继式\emph{有效}的含义，再证明每个可推导相继式都有效。于是 (1)--(3) 都作为
+该结果的推论得到。
+\end{explain}
+
+\begin{defn}
+\iftag{FOL}{!!{structure}~$\Struct M$}{!!{valuation}~$\pAssign{v}$}
+\emph{满足}相继式 $\Gamma \Sequent \Delta$，当且仅当或者
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ 对某个 $!A \in \Gamma$ 成立，或者
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ 对某个 $!A \in \Delta$ 成立；也就是说，
+前件中至少有一个!!{sentence}不成立，或者后件中至少有一个!!{sentence}成立。
+
+一个相继式\emph{有效}，当且仅当每个\iftag{FOL}{!!{structure}~$\Struct M$}
+{!!{valuation}~$\pAssign{v}$}都满足它。
+\end{defn}
+
+\begin{thm}[可靠性]
+\ollabel{thm:sequent-soundness} 若 $\Log{LK}$ !!{derive}
+$\Theta \Sequent \Xi$，则 $\Theta \Sequent \Xi$ 有效。
+\end{thm}
+
+\begin{proof}
+令 $\pi$ 为 $\Theta \Sequent \Xi$ 的一项!!{derivation}。对~$\pi$ 中推理的次数
+~$n$ 作归纳。
+
+若推理次数为~$0$，则 $\pi$ 只含一个初始相继式。每个初始相继式
+$!A \Sequent !A$ 显然有效，因为对每个\iftag{FOL}{$\Struct M$}
+{$\pAssign{v}$}，或者
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ 成立，或者
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ 成立。
+
+若推理次数大于~0，就按最下端推理的类型分类讨论。任一前提的!!{derivation}中，
+推理次数都小于~$n$，所以由归纳假设，可以假定该次推理的各前提均有效。
+
+先考察只有一个前提的各种推理。
+\begin{enumerate}
+\item 最后一次推理是弱化。此时 $\Theta \Sequent \Xi$ 或者是
+  $!A, \Gamma \Sequent \Delta$（若最后一步为 \LeftR{\Weakening}），或者是
+  $\Gamma \Sequent \Delta, !A$（若最后一步为 \RightR{\Weakening}），且
+  !!{derivation}以下列两种形式之一结束：
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\Weakening}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof\qquad\bottomAlignProof
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A$
+  \end{prooftree}
+  由归纳假设，$\Gamma \Sequent \Delta$ 有效。也就是说，对每个
+  \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}，
+  或者存在某个 $!C \in \Gamma$ 使得
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$，或者存在某个
+  $!C \in \Delta$ 使得 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$。
+  
+  若对某个 $!C \in \Gamma$ 有 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$，
+  则因 $\Theta = !A, \Gamma$，也有 $!C \in \Theta$，所以对某个
+  $!C \in \Theta$ 有 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$。类似地，若对
+  某个 $!C \in \Delta$ 有 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$，则因
+  $!C \in \Xi$，对某个 $!C \in \Xi$ 有
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$。因此，$\Theta \Sequent \Xi$ 有效。
+\item 最后一次推理是 \LeftR{\lnot}。此时最后一步的前提是
+  $\Gamma \Sequent \Delta, !A$，结论是
+  $\lnot !A, \Gamma \Sequent \Delta$；也就是说，!!{derivation}结束于
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, \Gamma \fCenter \Delta$
+  \end{prooftree}
+  并且 $\Theta = \lnot !A, \Gamma$，而 $\Xi = \Delta$。
+
+  归纳假设告诉我们，$\Gamma \Sequent \Delta, !A$ 有效。也就是说，对每个
+  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}，或者 (a) 对某个
+  $!C \in \Gamma$，有
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$，或者 (b) 对某个 $!C \in
+  \Delta$，有 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$，或者 (c)
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$。要证明 $\Theta \Sequent \Xi$
+  也有效。任取\iftag{FOL}{!!{structure}~$\Struct{M}$}
+  {!!{valuation}~$\pAssign{v}$}。若 (a) 成立，则存在 $!C \in \Gamma$ 使
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$，而且 $!C \in \Theta$。若 (b)
+  成立，则存在 $!C \in \Delta$ 使
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$，而且 $!C \in \Xi$。最后，若
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$，则
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$。由于
+  $\lnot !A \in \Theta$，存在 $!C \in \Theta$ 使
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$。因此，$\Theta \Sequent \Xi$
+  有效。
+\item 最后一次推理是 \RightR{\lnot}：留作习题。
+\item 最后一次推理是 \LeftR{\land}。这里有两个变体：左侧的 $!A \land !B$
+  可以从前提左侧的 $!A$ 推出，也可以从 $!B$ 推出。在第一种情况下，$\pi$ 结束于
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+  \end{prooftree}
+  并且 $\Theta = !A \land !B, \Gamma$，而 $\Xi = \Delta$。任取
+  \iftag{FOL}{!!{structure}~$\Struct M$}{!!{valuation}~$\pAssign{v}$}。
+  由归纳假设，$!A, \Gamma \Sequent \Delta$ 有效，所以或者 (a)
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$，或者 (b) 对某个
+  $!C \in \Gamma$，有 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$，或者
+  (c) 对某个 $!C \in \Delta$，有 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$。
+  在 (a) 中，$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \land !B}$，所以存在
+  $!C \in \Theta$（即 $!A \land !B$），使得
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$。在 (b) 中，存在
+  $!C \in \Gamma$ 使 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$，而且
+  $!C \in \Theta$。在 (c) 中，存在 $!C \in \Delta$ 使
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$；又因 $\Xi = \Delta$，也有
+  $!C \in \Xi$。所以每种情况下，\iftag{FOL}{$\Struct M$}{$\pAssign{v}$}
+  都满足 $!A \land !B, \Gamma \Sequent \Delta$。由于
+  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}是任取的，
+  $\Gamma \Sequent \Delta$ 有效。从 $!B$ 推出
+  $!A \land !B$ 的情形处理相同，只须把 $!A$ 换成 $!B$。
+\item 最后一次推理是 \RightR{\lor}。这里有两个变体：右侧的 $!A \lor !B$
+  可以从前提右侧的 $!A$ 推出，也可以从 $!B$ 推出。在第一种情况下，$\pi$ 结束于
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B$
+  \end{prooftree}
+  此时 $\Theta = \Gamma$，而 $\Xi = \Delta, !A \lor !B$。任取
+  \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}。
+  由于 $\Gamma \Sequent \Delta, !A$ 有效，或者 (a)
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$，或者 (b) 对某个
+  $!C \in \Gamma$，有 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$，或者
+  (c) 对某个 $!C \in \Delta$，有 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$。
+  在 (a) 中，$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$；在 (b) 中，
+  存在 $!C \in \Gamma$ 使 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$；在 (c)
+  中，存在 $!C \in \Delta$ 使 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$。所以每种
+  情况下，\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}都满足
+  $\Gamma \Sequent \Delta, !A \lor !B$，也就是 $\Theta \Sequent \Xi$。由于
+  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}是任取的，$\Theta \Sequent \Xi$
+  有效。从 $!B$ 推出 $!A \lor !B$ 的情形处理相同，只须把 $!A$ 换成 $!B$。
+\item 最后一次推理是 \RightR{\lif}。此时 $\pi$ 结束于
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A, \Gamma \fCenter \Delta, !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A \lif !B$
+  \end{prooftree}
+  归纳假设仍说明前提有效；要证明结论也有效。任取
+  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}。由于
+  $!A, \Gamma \Sequent \Delta, !B$ 有效，下列情况至少有一种成立：(a)
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$；(b)
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$；(c) 对某个 $!C \in \Gamma$，有
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$；(d) 对某个 $!C \in \Delta$，有
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$。在 (a) 和 (b) 中，
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$，所以存在
+  $!C \in \Delta, !A \lif !B$ 使 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$。
+  在 (c) 中，对某个 $!C \in \Gamma$ 有
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$；在 (d) 中，对某个
+  $!C \in \Delta$ 有 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$。每种情况下，
+  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}都满足
+  $\Gamma \Sequent \Delta, !A \lif !B$。由于
+  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}是任取的，
+  $\Gamma \Sequent \Delta, !A \lif !B$ 有效。
+  \iftag{FOL}{%
+\item 最后一次推理是 \LeftR{\lforall}。此时存在!!{formula}~$!A(x)$ 和闭项
+  ~ $t$，使 $\pi$ 结束于
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A(t), \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x)], \Gamma \fCenter \Delta$
+  \end{prooftree}
+  要证明结论 $\lforall[x][!A(x)], \Gamma \Sequent \Delta$ 有效。任取
+  !!{structure}~$\Struct M$。由于前提 $!A(t), \Gamma \Sequent \Delta$ 有效，
+  或者 (a) $\Sat/{M}{!A(t)}$，或者 (b) 对某个 $!C \in \Gamma$ 有
+  $\Sat/{M}{!C}$，或者 (c) 对某个 $!C \in \Delta$ 有 $\Sat{M}{!C}$。在 (a)
+  中，由
+  \olref[syn][sem]{prop:quant-terms}，若
+  $\Sat{M}{\lforall[x][!A(x)]}$，则 $\Sat{M}{!A(t)}$。由于
+  $\Sat/{M}{!A(t)}$，有 $\Sat/{M}{\lforall[x][!A(x)]}$。在 (b) 和 (c) 中，
+  $\Struct{M}$ 也满足 $\lforall[x][!A(x)], \Gamma \Sequent \Delta$。由于
+  $\Struct M$ 是任取的，$\lforall[x][!A(x)], \Gamma \Sequent \Delta$ 有效。
+\item 最后一次推理是 \RightR{\lexists}：留作习题。
+\item 最后一次推理是 \RightR{\lforall}。此时存在!!{formula}~$!A(x)$ 和
+  !!{constant}~$a$，使 $\pi$ 结束于
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A(a)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+  \end{prooftree}
+  其中特征变元条件得到满足，也就是说，$a$ 不出现在 $!A(x)$、$\Gamma$ 或
+  $\Delta$ 中。由归纳假设，最后一次推理的前提有效。还须证明结论也有效，也就是
+  对任意!!{structure}~$\Struct M$，或者 (a)
+  $\Sat{M}{\lforall[x][!A(x)]}$，或者 (b) 对某个 $!C \in \Gamma$ 有
+  $\Sat/{M}{!C}$，或者 (c) 对某个 $!C \in \Delta$ 有 $\Sat{M}{!C}$。
+
+  任取!!{structure}~$\Struct{M}$。若 (b) 或 (c) 成立，证明已经完成；所以假设
+  两者都不成立：对所有 $!C \in \Gamma$，有 $\Sat{M}{!C}$，而对所有
+  $!C \in \Delta$，有 $\Sat/{M}{!C}$。要证明 (a)，即
+  $\Sat{M}{\lforall[x][!A(x)]}$。由 \olref[syn][ass]{prop:sat-quant}，只需
+  证明对所有变元指派~$s$ 都有 $\Sat{M}{!A(x)}[s]$。任取变元指派~$s$。考察
+  !!{structure}~$\Struct{M'}$：它与~$\Struct{M}$ 完全相同，惟有
+  $\Assign{a}{M'} = s(x)$。由 \olref[syn][ext]{cor:extensionality-sent}，因为
+  $a$ 不出现在~$\Gamma$ 中，对任意 $!C \in \Gamma$ 都有 $\Sat{M'}{!C}$；对
+  任意 $!C \in \Delta$ 都有 $\Sat/{M'}{!C}$。但前提有效，所以
+  $\Sat{M'}{!A(a)}$。由 \olref[syn][ass]{prop:sentence-sat-true}，因 $!A(a)$ 是
+  !!{sentence}，有 $\Sat{M'}{!A(a)}[s]$。又因为对 $\Struct{M'}$ 正是如此定义，
+  所以 $\varAssign{s}{s}{x}$，并且 $s(x) = \Value{a}{M'}[s]$。于是可以应用
+  \olref[syn][ext]{prop:ext-formulas}，得到 $\Sat{M'}{!A(x)}[s]$。由于 $a$ 不
+  出现在~$!A(x)$ 中，再由 \olref[syn][ext]{prop:extensionality}，得到
+  $\Sat{M}{!A(x)}[s]$。$s$ 是任取的，故已证明对所有变元指派都有
+  $\Sat{M}{!A(x)}[s]$。
+\item 最后一次推理是 \LeftR{\lexists}：留作习题。
+}{}
+\end{enumerate}
+现在考察有两个前提的各种推理。
+\begin{enumerate}
+\item 最后一次推理是切割。此时 $\pi$ 结束于
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$!A, \Pi \fCenter \Lambda$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+  \end{prooftree}
+  任取\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}。
+  由归纳假设，两个前提都有效，所以
+  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}满足两个前提。分两种情况：(a)
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$；(b)
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$。在 (a) 中，为了满足左前提，
+  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}必须满足
+  $\Gamma \Sequent \Delta$，因而也满足结论。在 (b) 中，为了满足右前提，它必须
+  满足 $\Pi \Sequent \Lambda$，因而同样满足结论。
+\item 最后一次推理是 \RightR{\land}。此时 $\pi$ 结束于
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !B$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma \fCenter \Delta, !A \land !B$
+  \end{prooftree}
+  任取\iftag{FOL}{!!{structure}~$\Struct M$}{!!{valuation}~$\pAssign{v}$}。
+  若 \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}满足
+  $\Gamma \Sequent \Delta$，证明完成。否则，由归纳假设，
+  $\Gamma \fCenter \Delta, !A$ 有效，故
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$。类似地，
+  $\Gamma \Sequent \Delta, !B$ 有效，故
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$。于是
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$。
+\item 最后一次推理是 \LeftR{\lor}：留作习题。
+\item 最后一次推理是 \LeftR{\lif}。此时 $\pi$ 结束于
+  \begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$!B, \Pi \fCenter \Lambda$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+  \end{prooftree}
+  再任取\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}，
+  并假设它不满足 $\Gamma, \Pi \Sequent \Delta, \Lambda$。要证明
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$。既然它不满足
+  $\Gamma, \Pi \Sequent \Delta, \Lambda$，它既不满足
+  $\Gamma \Sequent \Delta$，也不满足 $\Pi \Sequent \Lambda$。由于
+  $\Gamma \Sequent \Delta, !A$ 有效，有
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$。由于
+  $!B, \Pi \Sequent \Lambda$ 有效，有
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$。于是
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$，正是所要证明的。
+\end{enumerate}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+补全 \olref[fol][seq][sou]{thm:sequent-soundness} 的证明。
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+补全 \olref[pl][seq][sou]{thm:sequent-soundness} 的证明。
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+若 $\Proves !A$，则 $!A$ 是\iftag{FOL}{有效式}{重言式}。
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:entailment-soundness}
+若 $\Gamma \Proves !A$，则 $\Gamma \Entails !A$。
+\end{cor}
+
+\begin{proof}
+若 $\Gamma \Proves !A$，则对某个有限子集 $\Gamma_0 \subseteq \Gamma$，存在
+$\Gamma_0 \Sequent !A$ 的一项!!{derivation}。由
+\olref{thm:sequent-soundness}，每个
+\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}或者使
+$\Gamma_0$ 中某个 $!B$ 为假，或者使 $!A$ 为真。因此，若
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$，则也有
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$。
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+若 $\Gamma$ 可满足，则它一致。
+\end{cor}
+
+\begin{proof}
+证明其逆否命题。假设 $\Gamma$ 不一致。则存在有限集
+$\Gamma_0 \subseteq \Gamma$，以及 $\Gamma_0 \Sequent \quad$ 的一项
+!!{derivation}。由 \olref{thm:sequent-soundness}，
+$\Gamma_0 \Sequent \quad$ 有效。换言之，对每个
+\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}，都存在
+$!C \in \Gamma_0$ 使 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$；又因
+$\Gamma_0 \subseteq \Gamma$，该 $!C$ 也属于~$\Gamma$。所以没有任何
+\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}满足~$\Gamma$，即 $\Gamma$ 不可满足。
+\end{proof}
+
+\end{document}

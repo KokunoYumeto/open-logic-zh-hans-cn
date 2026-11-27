@@ -1,0 +1,51 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: downward-ls
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{com}{dls}
+\olsection{勒文海姆--斯科伦定理}
+
+勒文海姆--斯科伦定理断言：若一个理论有无限模型，则它也有一个至多
+!!{denumerable}的模型。其直接推论是，一阶逻辑无法表达!!a{structure}的
+基数（cardinality）为!!{nonenumerable}：任何在所有!!{nonenumerable}!!{structure}中均被
+满足的!!{sentence}或!!{sentence}集，也会在某个!!{enumerable}结构中被满足。
+
+\begin{thm} 
+\ollabel{thm:downward-ls} 若 $\Gamma$ 一致，则它有!!a{enumerable}模型；
+即存在一个!!{domain}有限或!!{denumerable}的!!a{structure}满足它。
+\end{thm}
+
+\begin{proof}
+若 $\Gamma$ 一致，则完备性定理的证明所给出的!!{structure}~$\Struct M$
+具有论域 $\Domain{M}$，其基数不大于语言~$\Lang L$ 的项集。因此
+$\Struct M$ 至多!!{denumerable}。
+\end{proof}
+
+\begin{thm}
+\ollabel{noidentity-ls} 若 $\Gamma$ 是无等同的一阶逻辑语言中的一致
+!!{sentence}集，则它有!!a{denumerable}模型；即存在一个!!{domain}无限且
+!!{enumerable}的!!a{structure}满足它。
+\end{thm}
+
+\begin{proof}
+若 $\Gamma$ 一致且不含出现等同的句子，则完备性定理的证明所给出的
+!!{structure}~$\Struct M$ 具有论域 $\Domain{M}$，它恰为语言~$\Lang L'$
+的项集。由于 $\Trm[L']$ 可数无限，$\Struct{M}$ 也!!{denumerable}。
+\end{proof}
+
+\begin{ex}[斯科伦悖论]
+策梅洛--弗兰克尔集合论~$\Log{ZFC}$ 是一个非常强大的框架，几乎所有数学
+陈述都可在其中表达，包括关于集合大小的事实。例如，$\Log{ZFC}$ 可以证明
+实数集~$\Real$ !!{nonenumerable}，也可证明康托尔定理，即任一集合的幂集都
+大于该集合本身，等等。若 $\Log{ZFC}$ 一致，则它的模型全都无限；而且这些
+模型都含有理论所称的!!{nonenumerable}!!{element}，例如使“自然数集的幂集
+存在”这一~$\Log{ZFC}$ 定理为真的元素。由勒文海姆--斯科伦定理，
+$\Log{ZFC}$ 也有!!{enumerable}模型——这些模型包含“!!{nonenumerable}”
+集合，但模型本身却!!{enumerable}。
+\end{ex}
+
+\end{document}

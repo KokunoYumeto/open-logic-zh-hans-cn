@@ -1,0 +1,59 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: non-comp-set
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{ncp}
+\olsection{不可计算集合的存在性}
+
+
+前面已经看到，每个可计算集合都是可计算枚举的。反过来是否也成立？下面
+的结果表明，一般而言并不成立。
+
+\begin{thm}\ollabel{thm:K-0}
+令 $K_0=\Setabs{\tuple{e,x}}{\cfind{e}(x)\fdefined}$。则 $K_0$ 可计算
+枚举，但不可计算。
+\end{thm}
+
+\begin{proof}
+为说明 $K_0$ 可计算枚举，注意它是下列函数~$f$ 的定义域：
+\[
+f(z)=\umin{y}{(\len{z}=2\land T((z)_0,(z)_1,y))}.
+\]
+事实上，若 $\cfind{e}(x)$ 有定义，则 $f(\tuple{e,x})$ 会找到一列停机
+计算记录；若 $\cfind{e}(x)$ 无定义，则 $f(\tuple{e,x})$ 也无定义；若
+$z$ 甚至不编码一个有序对，则 $f(z)$ 同样无定义。
+
+$K_0$ 不可计算这一事实，正是停机问题的不可判定性
+\olref[hlt]{thm:halting-problem}。
+\end{proof}
+
+集合 $K_0$ 由所有满足 $\cfind{e}(x)\fdefined$ 的有序对
+$\tuple{e,x}$ 构成；也就是说，$\tuple{e,x}\in K_0$ 当且仅当
+$\cfind{e}$ 在输入~$x$ 上有定义（即停机）。因此，$K_0$ 也称为
+“停机集”（halting set）。集合 $K=\Setabs{e}{\cfind{e}(e)\fdefined}$ 称为
+“自停机集”（self-halting set），经常用作典范的不可判定集合。
+
+\begin{thm}\ollabel{thm:K}
+自停机集 $K=\Setabs{e}{\cfind{e}(e)\fdefined}$ 是 !!{c.e.}（computably enumerable） 的，但
+不可判定。
+\end{thm}
+
+\begin{proof}
+  假设 $K$ 可判定，即它的特征函数 $\Char{K}$ 可计算。令
+  \[d(e) = \begin{cases}
+  1 & \text{若\/ $\Char{K}(e)=0$}\\
+  \fundefined & \text{否则。}
+  \end{cases}
+  \] 
+  令 $k$ 为~$d$ 的指标，即 $d\simeq\cfind{k}$。于是
+  $d(k)\simeq\cfind{k}(k)$。但由~$d$ 的定义，$d(k)\fdefined$ 当且仅当
+  $\cfind{k}(k)\fundefined$，这就产生了矛盾。
+
+  $K$ 是函数 $f(x)=\umin{y}{T(x,x,y)}$ 的定义域，因而是 !!{c.e.} 的。
+\end{proof}
+
+\end{document}

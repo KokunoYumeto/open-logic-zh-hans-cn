@@ -1,0 +1,114 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: proving-things
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{axd}{pro}}
+      {\olfileid[zh]{pl}{axd}{pro}}
+
+\olsection{\usetoken{P}{derivation}示例}
+
+
+\begin{ex}
+设要证明 $(\lnot !D \lor !E) \lif (!D \lif !E)$。显然，它不是任何一条公理的
+实例，所以必须使用 \MP{} 规则来!!{derive}它。唯一的规则是~MP：给定 $!A$ 和
+$!A \lif !B$，便可据此写出~$!B$。一种策略是使用 \olref[prp]{ax:lor3}，其中
+$!A$ 取 $\lnot !D$，$!B$ 取 $!E$，$!C$ 取 $!D \lif !E$，也就是取其实例
+\[
+(\lnot !D \lif (!D \lif !E)) \lif ((!E \lif (!D \lif !E)) \lif ((\lnot
+!D \lor !E) \lif (!D \lif !E))).
+\]
+为什么？应用两次 MP 就得到最后一部分，而这正是所求。又容易看出，
+$\lnot !D \lif (!D \lif !E)$ 是 \olref[prp]{ax:lnot2} 的实例，
+$!E \lif (!D \lif !E)$ 是 \olref[prp]{ax:lif1} 的实例。因此!!{derivation}如下：
+\begin{derivation}
+  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\
+  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\
+  &\qquad $((!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E)))$ & \olref[prp]{ax:lor3}\\
+  3. & $(!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E))$ & 1, 2, \MP\\
+  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\
+  5. & $(\lnot !D \lor !E) \lif (!D \lif !E)$ & 3, 4, \MP
+\end{derivation}
+\end{ex}
+
+\begin{ex}\ollabel{ex:identity}
+尝试找出 $!D \lif !D$ 的!!a{derivation}。它不是一条公理的实例，所以必须使用
+\MP{} 来!!{derive}它。\olref[prp]{ax:lif1} 是形如~$!A \lif !B$ 的公理，可以
+对它应用~\MP。当然，要使这种做法有用，此时 \MP{} 据以写出的正确步骤 $!B$ 必须
+是~$!D \lif !D$，因为这正是所要!!{derive}的。这意味着 $!A$ 也必须是 $!D$；
+也就是说，可以考察 \olref[prp]{ax:lif1} 的下列实例：
+\[
+!D \lif (!D \lif !D)
+\]
+要应用 \MP，还必须能写出相应的第二个前提，即~$!A$。但在这里它就是~$!D$，而
+无法单独!!{derive}~$!D$。所以需要另一种策略。
+
+另一条只涉及~$\lif$ 的公理是 \olref[prp]{ax:lif2}，即
+\[
+(!A \lif (!B \lif !C)) \lif ((!A \lif !B) \lif (!A \lif !C))
+\]
+应用两次 \MP{} 就可到达最后那个嵌套条件式。这又意味着，要取
+\olref[prp]{ax:lif2} 的一个实例，使其中的 $!A \lif !C$ 成为目标!!{formula}
+$!D \lif !D$。于是 $!A$ 和 $!C$ 当然都取~$!D$。应如何选择~$!B$，才能使
+$!A \lif (!B \lif !C)$ 和 $!A \lif !B$，即这里的 $!D \lif (!B \lif !D)$ 与
+$!D \lif !B$，也都可!!{derive}？无论怎样选择 $!B$，前者已经是
+\olref[prp]{ax:lif1} 的实例；若令 $!B$ 为 $(!D \lif !D)$，后者也会成为
+\olref[prp]{ax:lif1} 的实例。因此!!{derivation}如下：
+\begin{derivation}
+  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\
+  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\
+  & \qquad $((!D \lif (!D \lif !D)) \lif (!D \lif !D))$ & \olref[prp]{ax:lif2}\\
+  3. & $(!D \lif (!D \lif !D)) \lif (!D \lif !D)$ & 1, 2, \MP\\
+  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\
+  5. & $!D \lif !D$ & 3, 4, \MP
+\end{derivation}
+\end{ex}
+
+\begin{ex}\ollabel{ex:chain}
+有时要证明某个!!{formula}可以从另一些!!{formula}~$\Gamma$ 推导出来。例如，证明
+$!A \lif !C$ 可从 $\Gamma = \{!A \lif !B, !B \lif !C\}$ !!{derive}：
+\begin{derivation}
+  1. & $!A \lif !B$ & \Hyp\\
+  2. & $!B \lif !C$ & \Hyp\\
+  3. & $(!B \lif !C) \lif (!A \lif (!B \lif !C))$ & \olref[prp]{ax:lif1} \\
+  4. & $!A \lif (!B \lif !C)$ & 2, 3, \MP\\
+  5. & $(!A \lif (!B \lif !C)) \lif {}$\\
+  & \qquad $((!A \lif !B) \lif (!A \lif !C))$ & \olref[prp]{ax:lif2}\\
+  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\
+  7. & $!A \lif !C$ & 1, 6, \MP
+\end{derivation}
+标有“\Hyp”（表示“假设”）的行说明该行!!{formula}是~$\Gamma$ 的!!a{element}。
+\end{ex}
+
+\begin{prop}
+  \ollabel{prop:chain} 若 $\Gamma \Proves !A \lif !B$ 且 $\Gamma
+  \Proves !B \lif !C$，则 $\Gamma \Proves !A \lif !C$。
+\end{prop}
+
+\begin{proof}
+  设 $\Gamma \Proves !A \lif !B$ 且 $\Gamma \Proves !B \lif !C$。于是存在从
+  ~$\Gamma$ 出发的 $!A \lif !B$ 的!!a{derivation}，也存在从~$\Gamma$ 出发的
+  ~$!B \lif !C$ 的!!a{derivation}。把二者首尾相接，合并为一项!!{derivation}；
+  再添加上一例!!{derivation}的第 3--7 行。所得序列是从~$\Gamma$ 出发、以
+  $!A \lif !C$ 为最后一行的!!a{derivation}。注意，只要把第~4 行论据中对第~1 行
+  的引用替换为对 $!A \lif !B$ 的!!{derivation}最后一行的引用，并把第~7 行论据中
+  对第~2 行的引用替换为对 $!B \lif !C$ 的!!{derivation}最后一行的引用，这两行的
+  论据仍然有效。
+\end{proof}
+
+\begin{prob} 
+分别给出从公理出发的!!{derivation}，证明下列各式：
+\begin{enumerate} 
+\item $(!A \land !B) \lif (!B \land !A)$
+\item $((!A \land !B) \lif !C) \lif (!A \lif (!B \lif !C))$
+\item $\lnot(!A \lor !B) \lif \lnot !A$
+\end{enumerate} 
+\end{prob}
+
+
+
+\end{document}

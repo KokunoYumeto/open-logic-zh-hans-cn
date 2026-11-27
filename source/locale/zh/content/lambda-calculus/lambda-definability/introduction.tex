@@ -1,0 +1,67 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{ldf}{int}
+\olsection{引言}
+
+乍看之下，lambda 演算只是一种非常抽象的表达式演算；这些表达式表示函数以及
+把函数应用于其他对象。lambda 演算的语法并未表明这些函数以某一特定种类的
+对象为作用对象；特别地，该语法根本没有提到自然数。它的基本操作——应用与
+lambda 抽象——适用于任意函数，而不只适用于自然数上的函数。
+
+尽管如此，只要作一些巧妙的构造，就能在 lambda 演算中定义算术函数，也就是
+自然数上的函数。为此，对每个自然数~$n\in\Nat$，我们定义一个特殊的
+$\lambd$-项~$\num n$，称为~$n$ 的\emph{Church 数码}。（Church 数码以
+Alonzo Church 命名。）
+
+\begin{defn}
+  若~$n\in\Nat$，则相应的\emph{Church 数码}~$\num{n}$ 表示~$n$：
+  \[
+    \num{n} \ident \lambd[fx][f^n(x)]
+  \]
+  这里，$f^n(x)$ 表示把~$f$ 对~$x$ 应用~$n$ 次所得的结果。例如，
+  $\num{0}$ 是~$\lambd[fx][x]$，而~$\num{3}$ 是
+  $\lambd[fx][f(f(f\,x))]$。
+\end{defn}
+  
+Church 数码~$\num n$ 被编码成一个 lambda 项；它表示一个接受两个参数~$f$
+与~$x$、并返回~$f^n(x)$ 的函数。显然，每个 Church 数码都是范式。
+
+当然，只有当我们能够用自然数的这种表示进行计算时，它才有用。在 lambda 演算
+中用 Church 数码计算，就是把一个~$\lambd$-项~$F$ 应用于这样的数码，并将
+合成项~$F\,\num n$ 归约到范式。若它总能归约到范式，而且该范式总是某个
+Church 数码~$\num m$，就可以把计算的输出看作自然数~$m$。于是可把~$F$
+看作定义了函数~$f\colon\Nat\to\Nat$，即满足如下条件的函数：
+$f(n)=m$ 当且仅当~$F\,\num n\red\num m$。由 Church--Rosser 性质，范式
+一旦存在就是唯一的。因此，若~$F\,\num n\red\num m$，那么~$F\,\num n$
+不可能还归约到另一个范式，尤其不可能归约到另一个 Church 数码。
+
+反过来，给定函数~$f\colon\Nat\to\Nat$，可以问是否存在一个项~$F$ 以这种
+方式定义~$f$。若存在，就称~$F$ \emph{!!{lambda define}}~$f$，并称~$f$
+是~!!{lambda definable}。这个概念可以推广到多元函数和部分函数。
+
+\begin{defn}
+设~$f$ 是从~$\Nat^k$ 到~$\Nat$ 的~$k$ 元部分函数。称 lambda 项~$F$
+\emph{!!{lambda define}}~$f$，若对所有~$n_0,\dots,n_{k-1}$，
+\[
+F \, \num{n_0} \, \num{n_1} \dots \num{n_{k-1}} \red \num{f(n_0, n_1, \dots,
+  n_{k-1})}
+\]
+在~$f(n_0,\dots,n_{k-1})$ 有定义时上式成立，而在~$f(n_0,\dots,n_{k-1})$
+无定义时，$F\,\num{n_0}\,\num{n_1}\dots\num{n_{k-1}}$ 没有范式。
+\end{defn}
+
+常值函数是一个非常简单的例子。项~$C_k\ident\lambd[x][\num{k}]$
+!!{lambda define} 满足~$c_k(n)=k$ 的函数~$c_k\colon\Nat\to\Nat$。
+这是因为，对任意~$n$，
+$C_k\,\num n\ident(\lambd[x][\num{k}])\num n\redone\num{k}$。
+恒等函数由~$\lambd[x][x]$ !!{lambda defined}。更复杂的函数当然更难定义，
+往往需要许多巧思。因此，每个可计算函数竟然都是~!!{lambda definable}，或许
+令人意外。反过来同样成立：若一个函数是~!!{lambda definable}，那么它可计算。
+
+\end{document}

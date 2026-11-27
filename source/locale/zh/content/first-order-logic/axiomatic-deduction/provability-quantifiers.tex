@@ -1,0 +1,50 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: provability-quantifiers
+
+% verification of properties of provability needed for maximally
+% consistent sets in the completeness chapter.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{axd}{qpr}
+
+\olsection{\usetoken{S}{derivability}与量词}
+
+\begin{explain}
+  完备性定理还要求公理化演绎能够给出本节所证明的关于~$\Proves$ 的事实。
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:strong-generalization} 若!!a{constant}~$c$ 不出现在 $\Gamma$ 或
+$!A(x)$ 中，且 $\Gamma \Proves !A(c)$，则
+$\Gamma \Proves \lforall[x][!A(x)]$。
+\end{thm}
+
+\begin{proof}
+由演绎定理，$\Gamma \Proves \ltrue \lif !A(c)$。由于 $c$ 不出现在 $\Gamma$ 或
+~$\ltrue$ 中，应用 \QR{} 得
+$\Gamma \Proves \ltrue \lif \lforall[x][!A(x)]$。又由
+\olref[prp]{ax:ltrue} 有 $\Gamma \Proves \ltrue$，再应用
+\olref[ded]{prop:mp}，得到 $\Gamma \Proves \lforall[x][!A(x)]$。
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
+
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$.}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{由 \olref[qua]{ax:q2} 和演绎定理。}{}
+\tagitem{prvAll}{由 \olref[qua]{ax:q1} 和演绎定理。}{}
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

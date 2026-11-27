@@ -1,0 +1,53 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: prim-rec
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{req}{pri}
+\olsection{模拟原始递归}
+
+现在可以证明，借助 Beta 函数（beta function），可以用正规极小化“模拟”原始递归定义。设有
+函数~$f(\vec x)$ 与~$g(\vec x,y,z)$。由~$f$ 和~$g$ 通过原始递归定义的
+函数~$h(\vec x,y)$ 满足
+\begin{align*}
+h(\vec x, 0) & =  f(\vec x) \\
+h(\vec x, y+1) & =  g(\vec x, y, h(\vec x, y)).
+\end{align*}
+需要证明，只用复合与正规极小化，就能由~$f$、$g$、基本函数以及已经由这些
+资源通过复合与正规极小化定义出的函数（例如~$\beta$）定义~$h$。
+
+\begin{lem}
+\ollabel{lem:prim-rec}
+若~$h$ 可由~$f$ 与~$g$ 通过原始递归定义，则也可由~$f$、$g$ 以及函数
+$\Zero$、$\Succ$、$\Proj{n}{i}$、$\Add$、$\Mult$、$\Char{=}$，
+通过复合与正规极小化定义。
+\end{lem}
+
+\begin{proof}
+先定义辅助函数~$\hat h(\vec x,y)$：它返回满足下列条件的最小数~$d$，
+其中~$d$ 编码一个序列：
+\begin{enumerate}
+\item $(d)_0=f(\vec x)$；
+\item 对每个~$i<y$，都有~$(d)_{i+1}=g(\vec x,i,(d)_i)$。
+\end{enumerate}
+这里，$(d)_i$ 是~$\beta(d,i)$ 的简写。换言之，$\hat h$ 返回序列
+$\tuple{h(\vec x,0),h(\vec x,1),\dots,h(\vec x,y)}$ 的编码。可以将
+$\hat h$ 写成
+\[
+\hat h(\vec x, y) = \umin{d}{(\beta(d,0) = f(\vec x) \land \bforall{i <
+  y}{\beta(d,i+1) = g(\vec x, i,\beta(d,i)})}.
+\]
+请注意，这里不需要原始递归，只需要极小化。由 Beta 函数引理
+\olref[bet]{lem:beta}，此处被极小化的函数是正规函数。
+
+而现在有
+\[
+h(\vec x, y) = \beta(\hat h(\vec x, y), y),
+\]
+因此，只用复合与正规极小化，就能由基本函数定义出~$h$。
+\end{proof}
+
+\end{document}

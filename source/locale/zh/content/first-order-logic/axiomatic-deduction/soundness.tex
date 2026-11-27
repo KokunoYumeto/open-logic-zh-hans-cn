@@ -1,0 +1,126 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{axd}{sou}}
+      {\olfileid[zh]{pl}{axd}{sou}}
+      
+\olsection{可靠性}
+
+\begin{explain}
+若一个!!{derivation}系统（例如公理化演绎）不能!!{derive}实际上并不成立的结论，
+就称它\emph{可靠}。因此，可靠性是!!{derivation}系统的一种安全保证。依所考察的
+证明论性质而定，我们希望知道，例如：
+\begin{enumerate}
+\item 每个可!!{derive}的~$!A$ 都有效；
+\item 若 $!A$ 可从另一些!!{formula}~$\Gamma$ !!{derive}，它也是它们的后承；
+\item 若!!{formula}集~$\Gamma$ 不一致，则它不可满足。
+\end{enumerate}
+这些是!!a{derivation}系统的重要性质。若其中任何一项不成立，该系统就有缺陷——
+它会!!{derive}过多结论。因此，建立!!a{derivation}系统的可靠性至关重要。
+\end{explain}
+
+\begin{prop}
+  若 $!A$ 是一条公理，则
+  \iftag{FOL}
+    {对每个!!{structure}~$\Struct{M}$ 和指派~$s$，都有 $\Sat{M}{!A}[s]$。}
+    {对每个!!{valuation}~$\pAssign{v}$，都有 $\pSat{v}{!A}$。}
+\end{prop}
+
+\begin{proof}
+\iftag{FOL}{必须验证所有公理都有效。以 \olref[qua]{ax:q1} 为例：设 $t$ 对
+  $!A$ 中的 $x$ !!{free for}，并设 $\Sat{M}{\lforall[x][!A]}[s]$。由满足关系的
+  定义，对每个 $\varAssign{s'}{s}{x}$ 都有 $\Sat{M}{!A}[s']$；特别地，当
+  $s'(x) = \Value{t}{M}[s]$ 时也成立。由
+  \olref[syn][ext]{prop:ext-formulas}，
+  $\Sat{M}{\Subst{!A}{t}{x}}[s]$。这说明
+  $\Sat{M}{(\lforall[x][!A] \lif \Subst{!A}{t}{x})}[s]$。}{对每条公理作真值表，
+  验证它们都是重言式。}
+\end{proof}
+
+\begin{thm}[可靠性]
+\ollabel{thm:soundness}
+若 $\Gamma \Proves !A$，则 $\Gamma \Entails !A$。
+\end{thm}
+
+\begin{proof}
+按从 $\Gamma$ 出发的 $!A$ 的!!{derivation}长度作归纳。若其中没有由推理规则得到
+论证的步骤，则该!!{derivation}中的所有!!{formula}或者是公理实例\iftag{notFOL}{（axiom instance）}{}，或者属于
+~$\Gamma$。由上一命题，所有公理都\iftag{FOL}{有效}{是重言式}；因此，若 $!A$
+是一条公理，就有 $\Gamma \Entails !A$。若 $!A \in \Gamma$，则显然
+$\Gamma \Entails !A$。
+
+若~$!A$ 的!!{derivation}最后一步由肯定前件式得到论证，则该!!{derivation}中有
+!!{formula} $!B$ 和 $!B \lif !A$。归纳假设适用于分别以这两个!!{formula}结束的
+!!{derivation}前段（其中由推理规则论证的步骤至少少一个）。因此，由归纳假设，
+$\Gamma \Entails !B$ 且 $\Gamma \Entails !B \lif !A$。再由
+\iftag{FOL}
+      {\olref[syn][sem]{thm:sem-deduction}}
+      {\olref[pl][syn][sem]{thm:sem-deduction}}，得到 $\Gamma \Entails !A$。
+
+\iftag{FOL}{再设最后一步由 \QR{} 得到论证。该步形如
+$!C \lif \lforall[x][!B(x)]$，并且前面有一步 $!C \lif !B(c)$，其中 $c$ 不出现
+在 $\Gamma$、$!C$ 或 $\lforall[x][!B(x)]$ 中。由归纳假设，
+$\Gamma \Entails !C \lif !B(c)$。由
+\olref[syn][sem]{thm:sem-deduction}，
+$\Gamma \cup \{!C\} \Entails !B(c)$。
+
+任取满足 $\Sat{M}{\Gamma \cup \{!C\}}$ 的!!{structure}~$\Struct{M}$。需要证明
+$\Sat{M}{\lforall[x][!B(x)]}$。由于 $\lforall[x][!B(x)]$ 是!!a{sentence}，这等价于
+对每个变量指派~$s$ 证明 $\Sat{M}{!B(x)}[s]$
+（\olref[syn][ass]{prop:sat-quant}）。由于 $\Gamma \cup \{!C\}$ 完全由句子组成，
+由 \olref[syn][sat]{defn:satisfaction}，对每个 $!D \in \Gamma$ 都有
+$\Sat{M}{!D}[s]$。令 $\Struct{M'}$ 除 $\Assign{c}{M'} = s(x)$ 外与
+$\Struct{M}$ 相同。由于 $c$ 不出现在~$\Gamma$ 或~$!C$ 中，由
+\olref[syn][ext]{cor:extensionality-sent}，
+$\Sat{M'}{\Gamma \cup \{!C\}}$。又因
+$\Gamma \cup \{!C\} \Entails !B(c)$，故 $\Sat{M'}{!B(c)}$。由于 $!B(c)$ 是
+!!a{sentence}，由 \olref[syn][ass]{prop:sentence-sat-true}，
+$\Sat{M'}{!B(c)}[s]$。由 \olref[syn][ext]{prop:ext-formulas}，
+$\Sat{M'}{!B(x)}[s]$ 当且仅当 $\Sat{M'}{!B(c)}[s]$（回忆 $!B(c)$ 正是
+$\Subst{!B(x)}{c}{x}$）。所以 $\Sat{M'}{!B(x)}[s]$。由于 $c$ 不出现在~$!B(x)$
+中，由 \olref[syn][ext]{prop:extensionality}，$\Sat{M}{!B(x)}[s]$。而 $s$ 是任意
+变量指派，故 $\Sat{M}{\lforall[x][!B(x)]}$。于是
+$\Gamma \cup \{!C\} \Entails \lforall[x][!B(x)]$。再由
+\olref[syn][sem]{thm:sem-deduction}，
+$\Gamma \Entails !C \lif \lforall[x][!B(x)]$。
+
+$!A$ 由 \QR{} 得到论证、但形如 $\lexists[x][!B(x)] \lif !C$ 的情形留作习题。}{}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+  补全 \olref[fol][axd][sou]{thm:soundness} 的证明。
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+若 $\Proves !A$，则 $!A$ \iftag{FOL}{有效}{是重言式}。
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+若 $\Gamma$ 可满足，则它一致。
+\end{cor}
+
+\begin{proof}
+证明其逆否命题。设 $\Gamma$ 不一致。于是 $\Gamma \Proves \lfalse$；也就是说，
+存在从~$\Gamma$ 出发的 $\lfalse$ 的!!a{derivation}。由
+\olref{thm:soundness}，任何满足 $\Gamma$ 的
+\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
+都必须满足~$\lfalse$。由于
+\iftag{FOL}{对每个!!{structure}~$\Struct{M}$ 都有
+  $\Sat/{M}{\lfalse}$}{对每个!!{valuation}~$\pAssign{v}$ 都有
+  $\pSat/{v}{\lfalse}$}，没有任何
+\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} 能满足 $\Gamma$；也就是说，
+$\Gamma$ 不可满足。
+\end{proof}
+
+
+\end{document}

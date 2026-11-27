@@ -1,0 +1,143 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: second-order-arithmetic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sol}{met}{spa}
+
+\olsection{二阶算术}
+
+回忆，皮亚诺算术理论~$\Th{PA}$ 包含~$\Th{Q}$ 的八条公理：
+\begin{align*}
+& \lforall[x][\eq/[x'][\Obj 0]]\\
+& \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]]\\
+& \lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[x][y']])]\\
+& \lforall[x][\eq[(x + \Obj 0)][x]]\\
+& \lforall[x][\lforall[y][\eq[(x + y')][(x + y)']]]\\
+& \lforall[x][\eq[(x \times \Obj 0)][\Obj 0]]\\
+& \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]]\\
+& \lforall[x][\lforall[y][(x < y \liff
+  \lexists[z][\eq[(z' + x)][y]])]]\\
+\intertext{再加上所有形如下式的句子：}
+& (!A(\Obj 0)\land\lforall[x][(!A(x)\lif !A(x'))])
+  \lif\lforall[x][!A(x)].
+\end{align*}
+后者是一个“模式”，也就是生成算术语言中的无穷多个!!{sentence}，分别对应
+每个!!{formula}~$!A(x)$。我们称它为（一阶）
+\emph{归纳公理模式}。
+
+在\emph{二阶}皮亚诺算术（second-order Peano arithmetic）~$\Th{PA^2}$ 中，归纳可以由一个句子表达。
+$\Th{PA^2}$ 由上面的前八条公理与下列（二阶）\emph{归纳公理}组成：
+\[
+\lforall[X][((X(\Obj 0)\land
+  \lforall[x][(X(x)\lif X(x'))])
+  \lif\lforall[x][X(x)])].
+\]
+它断言：若!!{domain}的一个子集~$X$ 包含~$\Assign{\Obj{0}}{M}$，
+而且每当它包含某个~$x\in\Domain{M}$ 时，也包含
+$\Assign{\prime}{M}(x)$，也就是它“对后继封闭”，那么它包含
+!!{domain}中的一切，也就是~$X=\Domain{M}$。
+
+归纳公理保证：任何满足它的!!{structure}只含有那些由公理要求存在的
+$\Domain{M}$ 的!!{element}，也就是当~$n\in\Nat$ 时
+$\num n$ 的值。$\Th{PA^2}$ 的模型不含非标准数。
+
+\begin{thm}
+\ollabel{thm:sol-pa-standard}
+若~$\Sat{M}{\Th{PA^2}}$，则
+\[
+\Domain{M}=\Setabs{\Value{\num n}{M}}{n\in\Nat}.
+\]
+\end{thm}
+
+\begin{proof}
+令~$N=\Setabs{\Value{\num n}{M}}{n\in\Nat}$，并设
+$\Sat{M}{\Th{PA^2}}$。当然，对任意~$n\in\Nat$，
+$\Value{\num n}{M}\in\Domain{M}$，所以~$N\subseteq\Domain{M}$。
+
+下面证明反向包含。考虑满足~$s(X)=N$ 的变元赋值~$s$。由假设，
+\begin{align*}
+\Sat{M}{\lforall[X][((X(\Obj 0)\land
+  \lforall[x][(X(x)\lif X(x'))])
+  \lif\lforall[x][X(x)])]},&\quad\text{因而}\\
+\Sat{M}{(X(\Obj 0)\land
+  \lforall[x][(X(x)\lif X(x'))])
+  \lif\lforall[x][X(x)]}[s].&
+\end{align*}
+考虑这个条件式的前件。$\Value{\Obj{0}}{M}\in N$，所以
+$\Sat{M}{X(\Obj{0})}[s]$。第二个合取项
+$\lforall[x][(X(x)\lif X(x'))]$ 也得到满足。事实上，设~$x\in N$；
+按~$N$ 的定义，对某个~$n$ 有~$x=\Value{\num n}{M}$。于是
+\[
+\Assign{\prime}{M}(x)=\Value{\num{n+1}}{M}\in N.
+\]
+所以~$\Assign{\prime}{M}(x)\in N$。
+
+现在有
+\[
+\Sat{M}{X(\Obj 0)\land
+  \lforall[x][(X(x)\lif X(x'))]}[s].
+\]
+因此~$\Sat{M}{\lforall[x][X(x)]}[s]$。这意味着对每个
+$x\in\Domain{M}$ 都有~$x\in s(X)=N$，故
+$\Domain{M}\subseteq N$。
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:sol-pa-categorical}
+$\Th{PA^2}$ 的任意两个模型都同构。
+\end{cor}
+
+\begin{proof}
+由\olref{thm:sol-pa-standard}，$\Th{PA^2}$ 的任意模型之论域都由
+$\Value{\num n}{M}$ 穷尽。这样的模型也是~$\Th{Q}$ 的模型。由
+\olref[mod][mar][stm]{prop:thq-standard}，每个这样的模型都是标准模型，
+也就是与~$\Struct{N}$ 同构。
+\end{proof}
+
+上面把~$\Th{PA^2}$ 定义为包含前八条算术公理与二阶归纳公理（second-order induction axiom）的理论。事实上，
+借助二阶逻辑的表达能力，二阶皮亚诺算术只需要算术公理中的\emph{前两条}
+再加归纳。
+
+\begin{prop}\ollabel{prop:sol-pa-definable}
+令~$\Th{PA^{2\dagger}}$ 为包含前两条算术公理，也就是后继公理，以及二阶
+归纳公理的二阶理论。则~$\le,+,\times$ 都可在
+$\Th{PA^{2\dagger}}$ 中定义。
+\end{prop}
+
+\begin{proof}
+为了说明~$\le$ 可定义，需要找出公式~$!A_\le(x,y)$，使
+$\Sat{N}{!A_\le(\num n,\num m)}$ 当且仅当~$n\le m$。考虑公式
+\[
+!B(x,Y)\ident Y(x)\land\lforall[y][(Y(y)\lif Y(y'))].
+\]
+显然，集合~$Y\subseteq\Nat$ 满足~$!B(\num n,Y)$，当且仅当
+$\Setabs{m}{n\le m}\subseteq Y$。因此，可以取
+\[
+!A_\le(x,y)\ident
+\lforall[Y][(!B(x,Y)\lif Y(y))].
+\]
+
+为了说明加法可定义，注意~$k+l=m$ 当且仅当存在函数~$u$，使
+$u(0)=k$，对所有~$n$ 都有~$u(n')=u(n)'$，并且~$m=u(l)$。
+利用这一等价关系，可以用下列公式在~$\Th{PA^{2\dagger}}$ 中定义加法：
+\[
+!A_+(x,y,z)\ident
+\lexists[u][(
+  \eq[u(\Obj 0)][x]\land
+  \lforall[w][\eq[u(w')][u(w)']]\land
+  \eq[u(y)][z])].
+\]
+显然，
+$\Sat{N}{!A_+(\num k,\num l,\num m)}$
+当且仅当~$k+l=m$。
+\end{proof}
+
+\begin{prob}
+完成\olref[sol][met][spa]{prop:sol-pa-definable}的证明。
+\end{prob}
+
+\end{document}

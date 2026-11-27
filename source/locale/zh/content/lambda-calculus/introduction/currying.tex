@@ -1,0 +1,55 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: currying
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{int}{cur}
+\olsection{柯里化}
+
+$\lambd$-抽象~$\lambd[x][M]$ 表示一元函数；当我们想定义接受多个自变量的函数时，
+这无疑是很大的限制。一种办法是扩充~$\lambd$-演算，允许构成有序对、三元组等；
+这样一来，例如三元函数~$\lambd[x][M]$ 就会要求它的自变量是一个三元组。不过，
+用\emph{柯里化}（currying）来处理更为方便。
+
+来看一个例子。暂且假装~$\lambd$-演算中有~$+$ 运算。加法函数是二元的，也就是
+接受两个自变量；但~$\lambd$-抽象只能给出一元函数，语法不允许
+$\lambd[(x,y)][(x+y)]$ 这样的表达式。不过，可以考虑由
+$\lambd[y][(x+y)]$ 给出的一元函数~$f_x(y)$，它把~$x$ 加到唯一的自变量~$y$
+上。严格说来，这并非一个函数，而是“加~$x$”这样一族不同的函数，每个数~$x$
+对应一个。现在再把另一个一元函数~$g$ 定义为~$\lambd[x][f_x]$。把~$g$
+应用于自变量~$x$ 时，$g(x)$ 返回函数~$f_x$，所以~$g$ 的值本身也是函数。
+于是，先把~$g$ 应用于~$x$，再把所得结果应用于~$y$，便有
+$(g(x))y=f_x(y)=x+y$。这样，一元函数~$g$ 就能完成二元加法函数的工作。
+所谓“柯里化”，就是把二元函数变成以一元函数为值的一元函数的这种技巧。
+
+下面给出一个完全符合~$\lambd$-演算语法的例子。怎样表示函数~$f(x,y)=x$？
+若要定义一个接受两个自变量并返回第一个自变量的函数，可以写
+$\lambd[x][\lambd[y][x]]$；按字面看，它是一个接受自变量~$x$ 并返回函数
+$\lambd[y][x]$ 的函数。函数~$\lambd[y][x]$ 再接受一个自变量~$y$，但将它
+丢弃并始终返回~$x$。把~$\lambd[x][\lambd[y][x]]$ 应用于两个自变量，会得到：
+\begin{align*}
+  (\lambd[x][\lambd[y][x]])MN
+  \bredone & (\lambd[y][M])N \\
+  \bredone & M
+\end{align*}
+
+一般地，要写出由某个项~$N$ 定义、参数为~$x_1,\dots,x_n$ 的函数，可以写成
+$\lambd[x_1][\lambd[x_2][\ldots\lambd[x_n][N]]]$。把~$n$ 个自变量应用于它，
+就得到：
+\begin{multline*}
+  (\lambd[x_1][\lambd[x_2][\ldots\lambd[x_n][N]]]) M_1 \dots M_n \bredone\\
+  \begin{aligned}
+  {} & (\Subst{(\lambd[x_2][\ldots\lambd[x_n][N]])}{M_1}{x_1}) M_2
+  \dots M_n\\
+   \eqs {} & (\lambd[x_2][\ldots\lambd[x_n][\Subst{N}{M_1}{x_1}]]) M_2
+            \dots M_n \\
+  \vdots & \\
+  \bredone {} &\Subst{\Subst{N}{M_1}{x_1}\ldots}{M_n}{x_n}.
+  \end{aligned}
+\end{multline*}
+最后一行的字面意义，就是在函数定义的主体中以~$M_i$ 代入~$x_i$；这正是把
+多个自变量应用于函数时所需要的操作。
+\end{document}

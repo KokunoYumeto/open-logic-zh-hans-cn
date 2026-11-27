@@ -1,0 +1,69 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: partial-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+
+\begin{document}
+
+\olfileid[zh]{sfr}{fun}{par}
+
+\olsection{偏函数}
+
+\begin{explain}
+有时，适当放宽函数的定义会很有用，使得不再要求函数的输出对所有可能的输入
+都有定义。这类映射称为\emph{偏函数}（partial function）。
+\end{explain}
+
+\begin{defn}
+\emph{偏函数} $f \colon A \pto B$ 是一种映射，它为~$A$ 的每个
+!!{element} 至多指定~$B$ 的一个 !!{element}。若 $f$ 把~$B$ 中的某个
+元素指定给 $x \in A$，则称 $f(x)$ \emph{有定义}；否则称其
+\emph{未定义}（undefined）。若 $f(x)$ 有定义，就记作 $f(x) \fdefined$；否则记作
+$f(x) \fundefined$。偏函数~$f$ 的\emph{定义域}是~$A$ 中使它有定义的
+那些元素构成的子集，即 $\dom{f} = \Setabs{x \in A}{f(x) \fdefined}$。
+\end{defn}
+
+\begin{ex}
+每个函数 $f\colon A \to B$ 也都是偏函数。在~$A$ 上处处有定义的偏函数
+（即我们此前简称为函数的对象）也称为\emph{全函数}（total function）。
+\end{ex}
+
+\begin{ex}
+偏函数 $f \colon \Real \pto \Real$ 由 $f(x) = 1/x$ 给出。它在 $x = 0$
+处未定义，而在其他各处都有定义。
+\end{ex}
+
+\begin{prob}
+给定 $f\colon A \pto B$，如下定义偏函数 $g\colon B \pto A$：对任意
+$y \in B$，若存在唯一的 $x \in A$ 使得 $f(x) = y$，则令
+$g(y) = x$；否则 $g(y) \fundefined$。证明：若 $f$ 是单射的，则
+$g(f(x)) = x$ 对所有 $x \in \dom{f}$ 都成立，并且 $f(g(y)) = y$ 对所有
+$y \in \ran{f}$ 都成立。
+\end{prob}
+
+\begin{defn}[偏函数的图]
+设 $f\colon A \pto B$ 是偏函数。$f$ 的\emph{图}是如下定义的关系
+$R_f \subseteq A \times B$：
+\[
+R_f = \Setabs{\tuple{x,y}}{f(x) = y}.
+\]
+\end{defn}
+
+\begin{prop}
+设 $R \subseteq A \times B$ 具有如下性质：只要 $Rxy$ 且 $Rxy'$，就有
+$y = y'$。那么 $R$ 是如下偏函数 $f\colon A \pto B$ 的图：若存在 $y$
+使得 $Rxy$，则令 $f(x) = y$；否则 $f(x) \fundefined$。若 $R$ 还是
+\emph{串行的}（serial），即对每个 $x \in A$，都存在 $y \in B$ 使得 $Rxy$，
+则 $f$ 是全函数。
+\end{prop}
+
+\begin{proof}
+设存在 $y$ 使得 $Rxy$。若还存在另一个 $y' \neq y$ 使得 $Rxy'$，就会
+违反 $R$ 所满足的条件。因此，只要存在 $y$ 使得 $Rxy$，这个 $y$ 就是
+唯一的，所以 $f$ 是良定义的。显然，$R_f = R$；并且 $f$ 是全函数，
+只要~$R$ 是串行的。
+\end{proof}
+
+\end{document}

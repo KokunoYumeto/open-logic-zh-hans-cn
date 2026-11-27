@@ -1,0 +1,39 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: abbreviated-syntax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{syn}{abb}
+\olsection{缩写语法}
+
+按照\olref[trm]{defn:term}定义的项有时写起来很累赘，因此值得引入一种更简洁的
+语法。当然，必须谨慎保证简洁记号中的项仍具有唯一可读性。下面是一种广泛使用的
+记法，称为\emph{缩写项}（abbreviated term）。
+
+\begin{enumerate}
+\item 省略括号时，应用从左向右结合。例如，若~$M,N,P,Q$ 都是项，则
+  $MNPQ$ 是~$(((MN)P)Q)$ 的缩写。
+\item 同样在省略括号时，lambda 抽象具有尽可能宽的辖域。例如，
+  $\lambd[x][MNP]$ 读作~$(\lambd[x][MNP])$。
+\item 一个 lambda 可以同时抽象多个变元。例如，$\lambd[xyz][M]$ 是
+  $\lambd[x][\lambd[y][\lambd[z][M]]]$ 的缩写。
+\end{enumerate}
+
+例如，
+\[
+\lambd[xy][xxyx \lambd[z][xz]]
+\]
+是下式的缩写：
+\[
+(\lambd[x][(\lambd[y][((((xx)y)x)(\lambd[z][(xz)]))])]).
+\]
+
+\begin{prob}
+展开缩写项~$\lambd[g][(\lambd[x][g (x x)])
+  \lambd[x][g (x x)]]$。
+\end{prob}
+
+\end{document}

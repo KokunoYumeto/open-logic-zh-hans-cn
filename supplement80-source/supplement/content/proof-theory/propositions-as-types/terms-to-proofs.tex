@@ -1,0 +1,89 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: terms-to-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+\typeout{OLSUP-UNIT OLP-ZH-0695}
+
+\olfileid[zh]{int}{pty}{tp}
+
+\olsection{从证明项恢复\usetoken{P}{derivation}}
+
+现在考虑反方向：把证明项~$N$ 转换回 \Log{N2ip} 中的!!a{proof}。一般而言，
+只有相对于一个为给定证明项中每个自由出现的变量~$x$ 都含有一对 $x:!A$ 的
+语境，才能完成这种转换。不过先从一个没有自由变量的例子开始，即证明项
+\[
+\lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}]
+\]
+它具有 $\lambd[\typeof{x}{!A \land !B}][N_1]$ 的形式。由于
+\Log{tN2ip} 中产生这种形式之项的唯一规则是~\Intro{\lif}，可知~$N$ 所编码的
+!!{proof}必以~\Intro{\lif} 结束，也就是以如下部分结束：
+  \[
+  \Axiom$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif !C$
+  \DisplayProof
+  \]
+此时尚不知道 $!C$ 是什么，但已知前件是 $!A \land !B$，且前提的语境必须
+包含 $x:!A \land !B$。
+
+现在，与该前提关联的证明项已经确定为
+$\pair{\proj{2}{x}}{\proj{1}{x}}$。由\emph{它}编码的!!{proof}必以
+\Intro{\land} 结束。虽然仍不知道 $!C$ 是什么，但由于它是~\Intro{\land}
+的结论，可知它必为合取式，即 $!C \ident (!C_1 \land !C_2)$。继续重构：
+  \[
+  \Axiom$x : !A\land !B \fCenter \proj{2}{x} : !C_1$
+  \Axiom$x : !A\land !B \fCenter \proj{1}{x} : !C_2$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C_1 \land !C_2$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!C_1 \land !C_2)$
+  \DisplayProof
+  \]
+证明项 $\pi_2(x)$ 表明左上方的相继式由 \Elim{\land}[2] 得到，即其前提
+具有 $!D \land !C_1$ 的形式。右侧同理：可以断定，导出 $!C_2$ 的推理必为
+\Elim{\land}[1]，且其前提具有 $!C_2 \land !E$ 的形式。
+  \[
+  \Axiom$x : !A\land !B \fCenter x: !D\land !C_1$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !C_1$
+  \Axiom$x : !A\land !B \fCenter x: !C_2\land !E$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !C_2$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C_1 \land !C_2$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!C_1 \land !C_2)$
+  \DisplayProof
+  \]
+由于最上方相继式的证明项现在都是变量，可知它们必为公理。这就确定了
+$!C_1$、$!C_2$、$!D$ 与 $!E$：必须有 $!D \ident !A$ 且
+$!C_1 \ident !B$，否则左侧相继式不是公理；也必须有 $!C_2 \ident !A$
+且 $!E \ident !B$，否则右侧相继式不是公理。至此已完整恢复该证明：
+  \[
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !B$
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+
+
+\end{document}

@@ -1,0 +1,116 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: basics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{fun}{bas}
+\olsection{基础}
+
+\begin{explain}
+\emph{函数}（function）是一种映射（mapping），它把一个给定集合中的每个 !!{element} 送到某个（另一）
+给定集合中的一个特定 !!{element}。例如，加~$1$ 这一运算定义了一个函数：
+每个数~$n$ 都被映射到唯一的数~$n+1$。
+  
+更一般地，函数可以把有序对、三元组等作为输入，并返回某种输出。基础算术中
+就有许多我们熟悉的函数。例如，加法和乘法都是函数：它们输入两个数并返回
+第三个数。
+
+在这种抽象的数学意义下，函数是一个\emph{黑箱}（black box）：重要的只是哪个输出与哪个输入
+配对，而不是计算输出所用的方法。
+\end{explain}
+
+\begin{defn}[函数]
+\emph{函数} $f \colon A \to B$ 是把~$A$ 的每个 !!{element}
+映射到~$B$ 的一个 !!{element} 的映射。
+
+称 $A$ 为~$f$ 的\emph{定义域}（domain），称 $B$ 为~$f$ 的\emph{陪域}（codomain）。
+$A$ 的 !!{element} 称为~$f$ 的输入或\emph{自变量}（argument）；$B$ 中与自变量~$x$
+配对的 !!{element}，若这一配对由~$f$ 给出，就称为\emph{$f$ 在自变量~$x$ 处的值}，
+记作~$f(x)$。
+
+\emph{值域}（range） $\ran{f}$ 是~$f$ 的陪域的一个子集，由~$f$ 在某些自变量处的值组成；
+$\ran{f} = \Setabs{f(x)}{x \in A}$。
+\end{defn}
+
+\olref{fig:function} 中的图有助于理解函数。左边的椭圆表示函数的\emph{定义域}，
+右边的椭圆表示函数的\emph{陪域}；箭头从定义域中的一个\emph{自变量}指向陪域中
+对应的\emph{值}。
+
+\begin{figure}[htbp]
+  \olasset{assets/diagrams/function.tikz}
+  \caption{函数把一个集合中的每个 !!{element} 映射到另一个集合中的
+    !!{element}。箭头从定义域中的自变量指向陪域中对应的值。}
+  \ollabel{fig:function}
+\end{figure}
+
+\begin{ex}
+乘法把自然数对作为输入，并把它们映射到作为输出的自然数，因此它从
+$\Nat \times \Nat$（定义域）映射到 $\Nat$（陪域）。它的值域也恰好是
+$\Nat$，因为每个 $n \in \Nat$ 都等于 $n \times 1$。
+\end{ex}
+
+\begin{ex}
+乘法是函数，因为它把每个输入，即每一对自然数，与唯一的输出配对：
+$\times \colon \Nat^2 \to \Nat$。相反，把自然数~$n$ 映射到实数~$x$，并要求
+$x^2 = n$，并不能构成函数，因为每个正整数~$n$ 有两个平方根：
+$\sqrt{n}$ 和~$-\sqrt{n}$。只返回正平方根就能使它构成函数：
+$\sqrt{\phantom{X}} \colon \Nat \to \Real$。
+\end{ex}
+
+\begin{ex}
+把一个班级中的每名学生与其期末成绩配对的关系是函数，因为同一名学生不可能
+在同一门课中得到两个不同的期末成绩。把班级中的每名学生与其父母配对的关系
+不是函数：一名学生可能没有父母，也可能有两名或更多父母。
+\end{ex}
+
+\begin{explain}
+可以用某种精确方式规定函数对每个可能自变量的值，从而定义函数。具体方式包括
+给出公式、描述计算函数值的方法，或列出每个自变量对应的值。不论采用哪种方式
+定义函数，都必须保证为每个自变量规定一个且仅一个值。
+\end{explain}
+
+
+\begin{ex}
+定义 $f \colon \Nat \to \Nat$，使 $f(x) = x+1$。这个定义规定了一个以
+自然数为输入、以自然数为输出的函数~$f$。它告诉我们：给定自然数~$x$，
+$f$ 将输出其后继~$x+1$。在此情形下，陪域 $\Nat$ 不是~$f$ 的值域，因为
+自然数~$0$ 不是任何自然数的后继。$f$ 的值域是所有正整数的集合
+$\Int^{+}$。
+\end{ex}
+
+\begin{ex}\ollabel{examplefunext}
+定义 $g \colon \Nat \to \Nat$，使 $g(x) = x+2-1$。这告诉我们，$g$ 是
+以自然数为输入、以自然数为输出的函数。给定自然数~$n$，$g$ 将输出~$x$
+的后继的后继的前驱，即 $x+1$。
+\end{ex}
+
+\begin{explain}
+刚才考察的两个函数 $f$ 与 $g$ 有不同的\emph{定义}，但它们是\emph{同一个函数}。
+事实上，对任意自然数~$n$，都有 $f(n) = n+1 = n+2-1 = g(n)$。换言之，
+我们对 $f$ 和~$g$ 的定义通过不同方程规定了同一个映射。因此，我们隐含地
+依赖如下函数外延性（extensionality for functions）原理：
+\[
+  \text{若 }\forall x\, f(x) = g(x)\text{，则 }f = g
+\]
+前提是 $f$ 与~$g$ 具有相同的定义域和陪域。
+\end{explain}
+
+\begin{ex}
+也可以按情形定义（definition by cases）函数。例如，可以如下定义
+$h \colon \Nat \to \Nat$：
+\[
+h(x) =
+\begin{cases}
+  \frac{x}{2} & \text{若 $x$ 为偶数} \\
+  \frac{x+1}{2} & \text{若 $x$ 为奇数。}
+\end{cases}
+\]
+因为每个自然数非偶即奇，这个函数的输出总是自然数。要记住，按情形定义函数时，
+每个可能的输入都必须恰好落入一个情形。有时还需要证明这些情形既穷尽所有可能，
+又彼此互斥。
+\end{ex}
+
+\end{document}

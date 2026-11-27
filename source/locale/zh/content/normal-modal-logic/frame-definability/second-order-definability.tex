@@ -1,0 +1,139 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: second-order-definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{frd}{st}
+
+\olsection{二阶可定义性}
+
+并非每个可由模态公式定义的框架性质都一阶可定义。不过，若允许对一元谓词量化
+（即一元二阶量化（monadic second-order quantification）），就能定义所有模态可定义的框架性质。关键在于利用一种系统
+方法，把模态!!{formula}在某世界处为真的条件与一阶!!{formula}联系起来。
+这就是把模态公式翻译为一阶公式的所谓标准翻译（standard translation）。所用语言不仅含有表示可达关系
+的二元!!{predicate}~$Q$，还含有一元!!{predicate}~$P_i$，分别对应~$!A$
+中出现的!!{propositional variable}~$\Obj p_i$。
+
+\begin{defn}
+  \emph{标准翻译}~$\ST_x(!A)$ 归纳定义如下：
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \lfalse$.}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\ST_x(\indfrm) = \ltrue$.}}{}
+  \item \indcase{!A}{\Obj p_i}{$\ST_x(\indfrm) = \Atom{P_i}{x}$.}
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\ST_x(\indfrm) = \lnot \ST_x(!B)$.}}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \land \ST_x(!C))$.}}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \lor \ST_x(!C))$.}}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \lif \ST_x(!C))$.}}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
+      \liff \ST_x(!C))}$.}{}
+  \tagitem{prvBox}{\indcase{!A}{\Box !B}{$\ST_x(\indfrm) =
+      \lforall[y][(\Atom{Q}{x,y} \lif \ST_y(!B))]$.}}{}
+  \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{$\ST_x(\indfrm) =
+      \lexists[y][(\Atom{Q}{x,y} \land \ST_y(!B))]$.}}{}
+  \end{enumerate}
+\end{defn}
+
+例如，$\ST_x(\Box p\lif p)$ 是
+$\lforall[y][(\Atom{Q}{x,y}\lif\Atom{P}{y})]\lif\Atom{P}{x}$。
+$\ST_x(!A)$ 所在语言的任何!!{structure}都需要一个论域、赋给~$Q$ 的二元
+关系，以及赋给一元!!{predicate}~$P_i$ 的论域子集。换言之，这种
+!!a{structure}的组成部分恰好就是~$!A$ 的模型之组成部分：论域是世界集，
+赋给~$Q$ 的二元关系是可达关系，赋给~$P_i$ 的子集正是
+$V(\Obj p_i)$。因此，$!A$ 在模态模型中的满足与~$\ST_x(!A)$ 在相应
+!!{structure}中的满足一致，并不令人意外：
+
+\begin{prop}\ollabel{prop:st}
+  设~$\mModel{M}=\tuple{W,R,V}$，$\Struct{M'}$ 是满足
+  $\Domain{M'}=W$、$\Assign{Q}{M'}=R$ 且
+  $\Assign{P_i}{M'}=V(\Obj p_i)$ 的一阶!!{structure}，并且~$s(x)=w$。
+  那么
+  \[
+  \mSat{M}{!A}[w] \text{ 当且仅当 } \Sat{M'}{\ST_x(!A)}[s]
+  \]
+\end{prop}
+
+\begin{proof}
+  对~$!A$ 作归纳。
+\end{proof}
+
+\begin{prop}
+  设~$!A$ 是模态!!{formula}，$\mModel{F}=\tuple{W,R}$ 是一个框架。
+  令~$\Struct{F'}$ 为满足~$\Domain{F'}=W$ 与~$\Assign{Q}{F'}=R$ 的一阶
+  !!{structure}，并令~$!A'$ 为二阶公式
+  \[
+  \lforall[X_1][\dots\lforall[X_n][\lforall[x][
+        \SSubst{\ST_x(!A)}{\subst{X_1}{P_1}, \dots,
+          \subst{X_n}{P_n}}]]],
+  \]
+  其中~$P_1$, \dots, $P_n$ 是~$\ST_x(!A)$ 中的所有一元!!{predicate}。
+  那么
+  \[
+  \mModel{F} \Entails !A \text{ 当且仅当 } \Sat{F'}{!A'}
+  \]
+\end{prop}
+
+\begin{proof}
+  $\Sat{F'}{!A'}$ 当且仅当：对每个满足
+  $\Assign{P_i}{M'}\subseteq W$（$i=1$, \dots, $n$）的!!{structure}
+  $\mModel{M'}$，以及每个满足~$s(x)\in W$ 的~$s$，都有
+  $\Sat{M'}{\ST_x(!A)}[s]$。由~\olref{prop:st}，这又当且仅当对每个模型
+  $\mModel{M}$，只要它基于~$\mModel{F}$，并对每个世界~$w\in W$，都有
+  $\mSat{M}{!A}[w]$，即~$\mModel{F}\Entails !A$。
+\end{proof}
+
+\begin{defn}
+  若在只对一元集合变量量化的二阶语言中存在!!a{sentence}~$!A$，且该语言
+  只含一个二元!!{predicate}~$P$，使~$\mModel{F}=\tuple{W,R}\in\mClass{F}$
+  当且仅当满足~$\Domain{M}=W$ 与~$\Assign{P}{M}=R$ 的!!{structure}
+  $\Struct{M}$ 有~$\Sat{M}{!A}$，就称框架类~$\mClass{F}$
+  \emph{二阶可定义}。
+\end{defn}
+
+\begin{cor}
+  若一个框架类可由!!a{formula}~$!A$ 定义，则相应的可达关系类可由一个一元
+  二阶句子定义。
+\end{cor}
+
+\begin{proof}
+  前一证明中的一元二阶句子~$!A'$ 具有所需性质。
+\end{proof}
+
+仍以!!{formula}~$\Box p\lif p$ 为例。它定义自反性。自反性当然可由一阶
+!!{sentence}~$\lforall[x][\Atom{Q}{x,x}]$ 定义，但也可由一元二阶
+!!{sentence}
+\[
+\lforall[X][\lforall[x][(\lforall[y][(\Atom{Q}{x,y} \lif \Atom{X}{y})]
+    \lif \Atom{X}{x})]].
+\]
+定义。这当然意味着两个句子等价。可以如下直接验证。先设该二阶句子在
+!!a{structure}~$\Struct{M}$ 中为真。由于~$x$ 与~$X$ 都受全称量化，余下
+部分必须对任意~$x\in W$ 和集合~$X\subseteq W$ 成立；例如可取
+$X=\Setabs{z}{Rxz}$，其中~$R=\Assign{Q}{M}$。因此，对任意满足
+$s(x)\in W$ 与~$s(X)=\Setabs{z}{Rxz}$ 的~$s$，都有
+$\Sat{M}{\lforall[y][(\Atom{Q}{x,y}\lif\Atom{X}{y})]
+  \lif\Atom{X}{x}}[s]$。按~$s(X)$ 的选取方式，这意味着
+$\Sat{M}{\lforall[y][(\Atom{Q}{x,y}\lif\Atom{Q}{x,y})]
+  \lif\Atom{Q}{x,x}}[s]$；由于前件有效，该式等价于~$\Atom{Q}{x,x}$。
+又因~$s(x)$ 任意，故~$\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$。
+
+再设~$\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$，并来证明
+$\Sat{M}{\lforall[X][\lforall[x][(\lforall[y][(\Atom{Q}{x,y}\lif
+        \Atom{X}{y})]\lif\Atom{X}{x})]]}$。任取赋值~$s$，并假设
+$\Sat{M}{\lforall[y][(\Atom{Q}{x,y}\lif\Atom{X}{y})]}[s]$。令~$s'$
+为~$s$ 的~$y$-变体，且~$s'(y)=s(x)$。于是
+$\Sat{M}{\Atom{Q}{x,y}\lif\Atom{X}{y}}[s']$，也就是
+$\Sat{M}{\Atom{Q}{x,x}\lif\Atom{X}{x}}[s]$。由于
+$\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$，其前件为真，故有
+$\Sat{M}{\Atom{X}{x}}[s]$，这正是所需结论。
+
+由于某些可定义框架类并非一阶可定义，并非每个形如~$!A'$ 的一元二阶
+!!{sentence}都等价于一个一阶!!{sentence}。不存在判定哪些句子具有这种
+等价性的有效方法。
+
+\end{document}

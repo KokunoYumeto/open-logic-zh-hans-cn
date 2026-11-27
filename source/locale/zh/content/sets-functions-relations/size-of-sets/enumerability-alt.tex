@@ -1,0 +1,120 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: enumerations-alt
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{siz}{enm-alt}
+
+\olsection{枚举与\usetoken{S}{enumerable}集合}
+
+\begin{editorial}
+  本节依照集合论中的做法，把枚举定义为与 $\Nat$（或其初始段）之间的
+  双射。因此，这里的定义与 \olref[enm]{sec} 中的定义略有冲突，并重复了
+  该节的全部例子；叙述也比该节稍简略。
+\end{editorial}
+
+只要逐一列出有限集的 !!{element}，就能给出这个集合。例如，可以这样
+定义集合：
+\[
+  A = \{a_1, a_2, \ldots, a_n\}.
+\]
+假定 !!{element} $a_1$、\dots、$a_n$ 两两不同，就得到 $A$ 与前 $n$ 个
+自然数 $0$、\dots、$n-1$ 之间的 !!{bijection}。反过来，由于每个有限集
+只有有限多个 !!{element}，每个有限集都能建立这种对应。换言之，若 $A$
+是有限集，则 $A$ 与 $\{0, \dots, n-1\}$ 之间存在 !!{bijection}，其中
+$n$ 是~$A$ 的 !!{element} 个数。
+
+若把某些无穷集也纳入考虑，就也允许枚举某些无穷集。可以精确地说：一个
+无穷集的枚举是该集合与整个~$\Nat$ 之间的 !!{bijection}。
+
+\begin{defn}[枚举（集合论定义）] 
+集合 $A$ 的一个\emph{枚举}是一个 !!{bijection}，其值域为~$A$，定义域
+或者是自然数的某个初始段 $\{0, 1, \ldots, n\}$，或者是整个自然数
+集~$\Nat$。
+\end{defn}
+
+\begin{explain}
+这里使用“枚举”一词有直观依据。说我们已经枚举了集合~$A$，就是在说存在
+一个 !!{bijection} $f$，使我们能够依次数出集合~$A$ 的元素：
+第 $0$ 个是 $f(0)$，第 1 个是 $f(1)$，\ldots，第 $n$ 个是
+$f(n)$，\ldots。\footnote{是的，我们从 $0$ 开始计数。当然也可以从~$1$
+开始；这不会造成实质差异，只须把~$\Nat$ 换成~$\PosInt$。}加上下面的
+定义，就更能看清其中的理由：
+\end{explain}
+
+\begin{defn}
+  \ollabel{defn:enumerable}
+  集合~$A$ 是 !!{enumerable}，当且仅当 $A = \emptyset$，或者~$A$ 有
+  一个枚举。称~$A$ 是 !!{nonenumerable}，当且仅当~$A$ 不是
+  !!{enumerable}。
+\end{defn}
+
+\begin{explain}
+因此，集合是 !!{enumerable}，当且仅当它为空，或者可以用一个枚举依次
+数出它的 !!{element}。
+\end{explain}
+
+\begin{ex}
+枚举自然数的函数就是恒等函数 $\Id{\Nat} \colon \Nat \to \Nat$，其中
+$\Id{\Nat}(n) = n$。枚举\emph{正}自然数
+$\Nat^+ = \Nat \setminus \{0\}$ 的函数是 $g(n) = n + 1$，即后继函数。
+\end{ex}
+
+\begin{prob}
+证明：集合 $A$ 是 !!{enumerable}，当且仅当 $A = \emptyset$，或者存在
+!!{surjection} $f\colon \Nat \to A$。再证明：$A$ 是 !!{enumerable}，
+当且仅当存在 !!{injection} $g\colon A \to \Nat$。
+\end{prob}
+
+\begin{ex}
+由下式给出的函数 $f\colon \Nat \to \Nat$ 与
+$g \colon \Nat \to \Nat$
+\begin{align*}
+  f(n) & = 2n \text{，且}\\
+  g(n) & = 2n+1
+\end{align*}
+分别枚举偶自然数与奇自然数。但两者都不是 !!{surjective}，所以都不是
+$\Nat$ 的枚举。
+\end{ex}
+
+\begin{prob}
+给出平方数 $1$、$4$、$9$、$16$、\dots 的一个枚举。
+\end{prob}
+
+\begin{ex}
+令 $\lceil x \rceil$ 表示\emph{上取整}函数，它把 $x$ 向上取到最近的
+整数。则由下式给出的函数 $f \colon \Nat \to \Int$：
+\[
+  f(n) = (-1)^{n} \left\lceil\tfrac{n}{2}\right\rceil
+\]
+按如下方式枚举整数集~$\Int$：
+\[
+\begin{array}{c c c c c c c c}
+f(0) & f(1) & f(2) & f(3) & f(4) & f(5) & f(6) & \dots \\ \\
+\big\lceil \tfrac{0}{2} \big\rceil & -\big\lceil \tfrac{1}{2}\big\rceil &  \big\lceil \tfrac{2}{2} \big\rceil & -\big\lceil \tfrac{3}{2} \big\rceil & \big\lceil \tfrac{4}{2} \big\rceil  & -\big\lceil \tfrac{5}{2}\big\rceil & \big\lceil \tfrac{6}{2} \big\rceil & \dots \\ \\
+0 & -1 & 1 & -2 & 2 & -3 & 3& \dots
+\end{array}
+\]
+注意 $f$ 如何在正整数与负整数之间来回“跳跃”，生成~$\Int$ 中的值。
+也可以把 $f$ 按如下方式分段定义：
+\[
+f(n) = \begin{cases}
+  \frac{n}{2} & \text{若 $n$ 为偶数}\\
+  -\frac{n+1}{2} & \text{若 $n$ 为奇数}
+  \end{cases}
+\]
+\end{ex}
+
+\begin{prob}
+证明：若 $A$ 与 $B$ 都是 !!{enumerable}，则 $A \cup B$ 也可枚举。
+\end{prob}
+
+\begin{prob}
+对 $n$ 使用归纳法证明：若 $A_1$、$A_2$、\dots、$A_n$ 都是
+!!{enumerable}，则 $A_1 \cup \dots \cup A_n$ 也可枚举。
+\end{prob}
+
+\end{document}

@@ -1,0 +1,47 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: sentences
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{int}{snt}
+
+\olsection{\usetoken{P}{sentence}}
+
+现在，我们已经有了关于!!{structure}和!!{formula}的满足（“在其中为真”）
+定义的梗概。但它需要一个额外成分——!!a{variable}赋值——而我们想要的是
+!!{sentence}的定义。怎样才能摆脱赋值？什么是!!{sentence}？
+
+你可能还记得，初学形式逻辑时曾讨论!!{variable}与量词的关系。量词后面总是
+跟着!!a{variable}；在该量词所作用的!!{sentence}部分（即它的“辖域”）内，
+我们把这个!!{variable}理解为被该量词“约束”。!!{formula}并不要求每个
+!!{variable}都有与之匹配的量词；没有匹配量词的!!{variable}称为“自由的”
+或“未约束的”。我们把!!{sentence}定义为不含自由!!{variable}的那些
+!!{formula}。
+
+关于!!a{variable}在!!a{formula}~$!A$ 中的某次出现何时受约束、受哪个
+量词约束、何时自由，其直观概念并不难掌握。你可能学过一种检验方法，例如通过
+数括号来判断。但我们必须坚持给出精确定义。由于!!{formula}本身是归纳定义
+的，也可以归纳定义!!a{variable}~$x$ 在!!a{formula}~$!A$ 中的自由出现（free occurrence）与
+约束出现（bound occurrence）。对我们的简化语言，定义可以如下：
+\begin{enumerate}
+  \item 若 $!A$ 是原子的，则 $x$ 在其中的每次出现都是自由的（即
+  $x$ 在~$\Atom{\Obj P}{x}$ 中的出现是自由的）。
+  \item 若 $!A$ 的形式为 $\lnot !B$，则 $x$ 在~$\lnot !B$ 中的一次出现
+  是自由的，当且仅当 $x$ 的相应出现于~$!B$ 中是自由的（也就是说，
+  $ !B$ 中变元的自由出现恰好对应于~$\lnot !B$ 中的相应出现）。
+  \item 若 $!A$ 的形式为 $(!B \land !C)$，则 $x$ 的一次出现于
+  ~ $(!B \land !C)$ 中是自由的，当且仅当 $x$ 的相应出现于~$!B$ 或~$!C$
+  中是自由的。
+  \item 若 $!A$ 的形式为 $\lexists[x][!B]$，则 $x$ 在~$!A$ 中没有任何
+  自由出现；若其形式为 $\lexists[y][!B]$，其中 $y$ 是不同于~$x$ 的
+  !!{variable}，则 $x$ 在 $\lexists[y][!B]$ 中的一次出现是自由的，当且仅当
+  $x$ 的相应出现于~$!B$ 中是自由的。
+\end{enumerate}
+
+精确定义变元的自由出现与约束出现后，就可以简单地说：!!a{sentence}就是
+任何不含!!{variable}自由出现的!!{formula}。
+
+\end{document}

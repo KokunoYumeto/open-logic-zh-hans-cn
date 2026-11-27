@@ -1,0 +1,147 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: sequents
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+\typeout{OLSUP-UNIT OLP-ZH-0669}
+
+\olfileid[zh]{pt}{nat}{seq}
+
+\olsection{相继式形式的自然演绎：\Log{N2c} 与~\Log{N2i}}
+
+\Log{N1c} 或 \Log{N1i} 中的!!a{proof}~$\delta$ 表明，其终!!{formula}
+$!A$ 可由未解除假设得出。若 $\Gamma$ 是所有这样的!!{formula}~$!B$ 所成的
+集合：$!B^x$ 在~$\delta$ 中作为未解除假设出现，则可记作
+$\delta \Proves \Gamma \Sequent !A$。这提示我们也可以为相继式表述一个
+自然演绎系统。在这种系统中，每个相继式都携带如下信息：右侧!!{formula}
+依赖哪些未解除假设，也就是在以该相继式结尾的子!!{proof}中哪些假设尚未
+解除。这称为相继式形式的自然演绎，所得系统记为 \Log{N2c} 与~\Log{N2i}。
+
+为使 \Log{N1} 与 \Log{N2} 的对应更紧密，规定左侧集合~$\Gamma$ 由带标签的
+!!{formula}~$x:!B$ 构成。\Log{N1} 的规则只作用于各前提中的!!{formula}，
+即各直接子!!{proof}的终!!{formula}；相应地，\Log{N2} 的规则只作用于
+相继式的后件。因此，我们把相继式左侧带标签的公式统称为\emph{语境}。
+
+\Log{N2} 的推导不以假设而以如下形式的公理作为最上端相继式：
+\[x:!A \Sequent !A.\]
+这些规则与 \Log{N1} 的规则一一对应，见\olref{tab:N2}。
+
+\subfile{rules-N2}
+
+与 \Log{N1c} 和 \Log{N1i} 一样，我们必须允许 \Intro{\lif}、
+\Intro{\lnot}、\Elim{\lor} 与 \Elim{\lexists} 可以解除假设，但不一定
+实际解除任何假设。因此，即使相应的语境!!{formula}~$!A$、$!B$ 或~$!A(a)$
+未出现在有关前提的语境中，我们仍允许在 \Log{N2c} 与~\Log{N2i} 中正确地
+应用对应规则。
+
+\begin{prop}
+若 $\delta$ 是 \Log{N1c}（或 \Log{N1i}）中~$!A$ 的一个!!a{proof}，
+则在 \Log{N2c}（相应地，\Log{N2i}）中存在 $\Gamma \Sequent !A$ 的
+!!a{proof}~$\delta'$，其中 $\Gamma$ 是所有满足下述条件的~$x:!B$ 所成的
+集合：$!B^x$ 是~$\delta$ 的未解除假设。
+\end{prop}
+
+\begin{proof}
+  对 $n=\pheight{\delta}$ 作归纳。若 $n=0$，则 $\delta$ 只含一个未解除
+  假设~$!A^x$。此时 $\Gamma=\{x:!A\}$，且 $\Gamma \Sequent !A$ 是
+  \Log{N2c} 或~\Log{N2i} 的公理。
+
+  若 $n>0$，则按照~$\delta$ 的最后一次推理分类讨论。这里只讨论一种情形，
+  其余情形留作练习。
+
+  设最后一次推理为 $\Intro{\lif}$，于是~$\delta$ 结尾如下：
+  \[
+  \AxiomC{$\Discharge{!B}{x}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \DischargeRule{\Intro{\lif}}{x}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \]
+  由归纳假设，在 \Log{N2c}（相应地，\Log{N2i}）中存在
+  $\Gamma' \Sequent !C$ 的!!a{proof}~$\delta_1'$，其中 $\Gamma'$ 是
+  $\delta_1$ 中所有带标签的未解除假设所成的集合。若 $!B^x$ 是
+  $\delta_1$ 的未解除假设，则它在 \Intro{\lif} 推理处被解除，而~$\delta$
+  的未解除假设集合为 $\Gamma=\Gamma'\setminus\{x:!B\}$。换言之，
+  $\delta_1'$ 是 $x:!B,\Gamma \Sequent !C$ 的!!a{proof}，此时可取
+  $\delta'$ 为
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1'$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  若 $!B^x$ 不是~$\delta_1$ 的未解除假设，则 \Intro{\lif} 没有解除假设，
+  因而 $\delta$ 与 $\delta_1$ 的未解除假设相同。由于在 \Log{N2c} 与
+  \Log{N2i} 中应用 \Intro{\lif} 时，并不要求其前提的语境包含
+  $x:!B$，此时可取 $\delta'$ 为
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1'$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+
+  $\delta$ 以其他规则结尾的情形与此类似。
+\end{proof}
+
+\begin{prop}
+若 $\delta$ 是 \Log{N2c}（或 \Log{N2i}）中 $\Gamma \Sequent !A$ 的
+一个!!a{proof}，则在 \Log{N1c}（相应地，\Log{N1i}）中存在一个
+!!a{proof}~$\delta'$，其终!!{formula}为~$!A$，并且对每个
+$x:!B\in\Gamma$，都有未解除假设~$!B^x$。
+\end{prop}
+
+\begin{proof}
+  再对~$\delta$ 的!!{height}~$n$ 作归纳。若 $n=0$，则 $\delta$ 是公理
+  $x:!A \Sequent !A$，而!!{proof}~$\delta'$ 就是假设~$!A^x$。
+
+  若 $n>0$，则按照~$\delta$ 的最后一次推理分类讨论。例如，若该推理为
+  \Intro{\lif}，则~$\delta$ 结尾如下：
+  \[
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \quad\text{ or }\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  由归纳假设，在 \Log{N1c}（相应地，\Log{N1i}）中存在~$!C$ 的
+  !!a{proof}~$\delta_1'$。在第一种情形中，$!B^x$ 是~$\delta_1'$ 的
+  未解除假设；在第二种情形中则不是。于是可相应地取!!{proof}~$\delta'$ 为
+  \[
+  \bottomAlignProof
+  \AxiomC{$\Discharge{!B}{x}$}
+  \RightLabel{$\delta_1'$}
+  \DeduceC{$!C$}
+  \DischargeRule{\Intro{\lif}}{x}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \quad\text{ or }\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1'$}
+  \DeduceC{$!C$}
+  \RightLabel{\Intro{\lif}}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \]
+  以上两者之一。
+\end{proof}
+
+\end{document}

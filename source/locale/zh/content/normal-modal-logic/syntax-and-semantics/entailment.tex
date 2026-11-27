@@ -1,0 +1,83 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: entailment
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{syn}{ent}
+
+\olsection{语义蕴涵}
+
+\begin{explain}
+  利用世界处之真的定义，可以定义!!{formula}之间的语义蕴涵关系。
+  !!^a{formula}~$!B$ 蕴涵~$!A$，当且仅当只要~$!B$ 为真，$!A$
+  也为真。这里的“只要”同时意味着“无论考察哪个模型”，也意味着“无论考察
+  该模型中的哪个世界”。
+\end{explain}
+
+\begin{defn}
+  设~$\Gamma$ 是一个!!{formula}集，$!A$ 是!!a{formula}。若对每个模型
+  $\mModel{M}=\tuple{W,R,V}$ 和每个世界~$w\in W$，只要对所有
+  $!B\in\Gamma$ 都有~$\mSat{M}{!B}[w]$，就有
+  $\mSat{M}{!A}[w]$，则称~$\Gamma$\emph{蕴涵}~$!A$，记为
+  $\Gamma\Entails !A$。若~$\Gamma$ 只含一个!!{formula}~$!B$，则写作
+  $!B\Entails !A$。
+\end{defn}
+
+\begin{ex}
+  为证明一个!!a{formula}蕴涵另一个公式，必须利用~$\mSat{M}{}[w]$ 的定义
+  对所有模型进行论证。例如，为证明
+  $p\lif\Diamond p\Entails\Box\lnot p\lif\lnot p$，可以这样论证：
+  任取模型~$\mModel{M}=\tuple{W,R,V}$ 与~$w\in W$，并假设
+  $\mSat{M}{p\lif\Diamond p}[w]$。须证明
+  $\mSat{M}{\Box\lnot p\lif\lnot p}[w]$。反设不然。于是
+  $\mSat{M}{\Box\lnot p}[w]$ 且~$\mSat/{M}{\lnot p}[w]$。由
+  $\mSat/{M}{\lnot p}[w]$ 有~$\mSat{M}{p}[w]$。再由假设
+  $\mSat{M}{p\lif\Diamond p}[w]$，得到~$\mSat{M}{\Diamond p}[w]$。
+  按~$\mSat{M}{\Diamond p}[w]$ 的定义，存在满足~$Rww'$ 的~$w'$，使
+  $\mSat{M}{p}[w']$。但由~$\mSat{M}{\Box\lnot p}[w]$ 又有
+  $\mSat{M}{\lnot p}[w']$，矛盾。
+
+  为说明!!a{formula}~$!B$ 不蕴涵另一个公式~$!A$，必须给出反例，即给出模型
+  $\mModel{M}=\tuple{W,R,V}$ 与某个世界~$w\in W$，使
+  $\mSat{M}{!B}[w]$ 而~$\mSat/{M}{!A}[w]$。下面证明
+  $p\lif\Diamond p\Entails/\Box p\lif p$。考察
+  \olref{fig:counterex} 中的模型。这里
+  $\mSat{M}{\Diamond p}[w_1]$，因而
+  $\mSat{M}{p\lif\Diamond p}[w_1]$。然而，
+  $\mSat{M}{\Box p}[w_1]$ 而~$\mSat/{M}{p}[w_1]$，所以
+  $\mSat/{M}{\Box p\lif p}[w_1]$。
+  \begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label=right:\mFalse{p}]{$w_1$}; 
+      \node[world] (w2) [label=right:\mTrue{p}, above left=of w1]{$w_2$}; 
+      \node[world] (w3) [label=right:\mTrue{p}, above right=of w1] {$w_3$};
+      \draw[->] (w1) to (w2);
+      \draw[->] (w1) to (w3);
+    \end{tikzpicture}
+  \end{center}
+  \caption{$p\lif\Diamond p\Entails\Box p\lif p$ 的反例。}
+  \ollabel{fig:counterex}
+  \end{figure}
+  
+  很简单的反例通常就已足够。模型
+  $\mModel{M'}=\tuple{W',R',V'}$，其中~$W'=\{w\}$、
+  $R'=\emptyset$ 且~$V'(p)=\emptyset$，也是一个反例：由于
+  $\mSat/{M'}{p}[w]$，有~$\mSat{M'}{p\lif\Diamond p}[w]$。
+  又因为没有世界可从~$w$ 到达，所以~$\mSat{M'}{\Box p}[w]$，从而
+  $\mSat/{M'}{\Box p\lif p}[w]$。
+\end{ex}
+
+\begin{prob}
+  证明~$\Box(!A\land !B)\Entails\Box !A$。
+\end{prob}
+
+\begin{prob}
+  证明~$\Box(p\lif q)\Entails/ p\lif\Box q$ 且
+  $p\lif\Box q\Entails/\Box(p\lif q)$。
+\end{prob}
+
+\end{document}

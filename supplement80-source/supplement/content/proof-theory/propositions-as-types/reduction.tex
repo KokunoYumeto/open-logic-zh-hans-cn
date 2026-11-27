@@ -1,0 +1,182 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+\typeout{OLSUP-UNIT OLP-ZH-0691}
+
+\olfileid[zh]{int}{pty}{red}
+
+\olsection{归约}
+
+在自然演绎!!{derivation}中，一条!!a{introduction}规则后紧接一条
+!!a{elimination}规则，就构成可以“归约”的绕行。例如，\Intro{\land} 后接
+\Elim{\land} 时，二者会“相消”：\Elim{\land} 的结论总是
+\Intro{\land} 所产生合取的一个合取项，而 \Intro{\land} 的两个前提恰是这两个
+合取项。因此，若需要任一合取项的!!a{derivation}，可以直接使用相应
+!!{derivation}，不必先引入合取再消去它。即有
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \RightLabel{$\Intro{\land}$}
+  \BinaryInfC{$!A_1 \land !A_2$}
+  \RightLabel{$\Elim{\land}_i$}
+  \UnaryInfC{$!A_i$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta_i$}
+  \DeduceC{$!A_i$}
+  \DisplayProof
+\end{gather*}
+
+这一化简提示我们在相应证明项上定义类似的归约关系。若~$N_1$ 是~$\delta_1$
+的证明项，$N_2$ 是~$\delta_2$ 的证明项，则左侧证明的证明项一步归约到右侧
+证明的证明项：
+\[
+  \proj{i}{\pair{N_1}{N_2}} \redone N_i
+\]
+在有类型 lambda 演算中，这就是积类型的~$\beta$-归约规则。
+
+在自然演绎中，像 \Intro{\land} 后接 \Elim{\land} 这样可被归约的一对推理
+称为一个\emph{切割}。在有类型 lambda 演算中，$\redone$ 左侧的项称为
+\emph{可约式}，右侧的项称为\emph{收缩式}。无类型 lambda 演算只把
+$(\lambd[x][N])Q$ 看作可约式；有类型 lambda 演算则把语法扩展到含有
+$\pair{N}{M}$、$\proj{i}{N}$、$\inj[!A]{i}{N}$、
+$\dcase{N}{x_1}{M_1}{x_2}{M_2}$ 与 $\abort{!A}{N}$ 的项，并有相应可约式。
+
+对析取也有类似归约：
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\delta_i$}
+  \DeduceC{$!C$}
+  \DisplayProof
+\end{gather*}
+它对应于证明项上的归约：
+\begin{gather*}
+  \dcase{\inj[!A_i]{i}{M}}{x_1}{N_1}{x_2}{N_2} \redone \Subst{N_i}{M}{x_i}
+\end{gather*}
+其中~$M$ 是~$\delta$ 的证明项，$N_i$ 是~$\delta_i$ 的证明项。这是和类型的
+$\beta$-归约规则。这里，$\Subst{N_i}{M}{x_i}$ 表示把~$N_i$ 中变量~$x_i$
+的所有自由出现都替换为~$M$。
+
+函数类型的归约对应于消去一段由 $\Intro\lif$ 后接 $\Elim\lif$ 构成的绕行。
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{$\Discharge{!A}{x}$}
+  \RightLabel{$\delta$}
+  \DeduceC{$!B$}
+  \DischargeRule{$\Intro{\lif}$}{x}
+  \UnaryInfC{$!A \lif !B$}
+  \AxiomC{}
+  \RightLabel{$\delta'$}
+  \DeduceC{$!A$}
+  \RightLabel{$\Elim{\lif}$}
+  \BinaryInfC{$!B$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta'$}
+  \DeduceC{$!A$}
+  \RightLabel{$\delta$}
+  \DeduceC{$!B$}
+  \DisplayProof
+\end{gather*}
+对证明项而言，这就是通常的 $\beta$-归约：
+\begin{gather*}
+  (\lambd[\typeof{x}{!A}][N]M)
+  \redone \Subst{N}{M}{x}
+\end{gather*}
+
+除了!!{proof}上的归约转换，还可考虑置换转换。它们适用于以 \Elim{\lor}
+结束、随后又接一条!!{elimination}规则的（子）!!{proof}，例如：
+\begin{multline*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \\
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C_i$}
+  \DisplayProof
+\end{multline*}
+若 $\delta$、$\delta_1$ 与 $\delta_2$ 的证明项分别为 $M$、$N_1$ 与 $N_2$，
+则证明项（即 lambda 项）上相应的归约规则为：
+\[
+  \proj{i}{\dcase{M}{x_1}{N_1}{x_2}{N_2}} \redone 
+\dcase{M}{x_1}{\proj{i}{N_1}}{x_2}{\proj{i}{N_2}}
+\]
+
+当然，不仅可以消去!!{proof}末端的绕行，也可对以绕行为末尾的子!!{proof}
+应用归约转换，从而消去!!{proof}内部的绕行。类似地，$\beta$-归约也作用于
+lambda 项的子项。若 $N$ 是 $M$ 的子项且 $N \redone N'$，便可把~$M$ 中的
+子项 $N$ 替换为 $N'$，得到 $M'$；此时也记作 $M \redone M'$。如果存在序列
+$M = M_1 \redone M_2 \redone M_3 \redone \dots \redone M_k = M'$（包括
+$k=1$，即 $M=M'$ 的情形），则记作 $M \red M'$。
+
+一个!!{proof}如果对其任何子!!{proof}都不能再应用转换，就称为
+\emph{正规}的。类似地，一个 lambda 项如果对其任何子项都不能再应用转换，
+就称为\emph{正规}的。正规 lambda 项也称为\emph{范式}。
+
+\end{document}

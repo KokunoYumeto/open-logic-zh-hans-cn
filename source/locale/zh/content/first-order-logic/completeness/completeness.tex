@@ -1,0 +1,45 @@
+% Part: first-order-logic
+% Chapter: completeness
+
+\def\OLFocusedCompletenessBuild{1}
+\documentclass[../../../include/open-logic-chapter]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olchapterid[zh]{fol}{com}
+       \olchapter{fol}{com}{完备性定理}}
+      {\olchapterid[zh]{pl}{com}
+       \olchapter{pl}{com}{完备性定理}}
+
+\olimport{introduction}
+
+\olimport{outline}
+
+\olimport{complete-consistent-sets}
+
+\iftag{FOL}{%
+  \olimport{henkin-expansions}
+}{}
+
+\olimport{lindenbaums-lemma}
+
+\olimport{construction-of-model}
+
+\iftag{FOL}{%
+  \olimport{identity}
+}{}
+
+\olimport{completeness-thm}
+
+\olimport{compactness}
+
+\olimport{compactness-direct}
+
+\iftag{FOL}{%
+  \olimport{downward-ls}
+}{}
+
+\OLEndChapterHook
+
+\end{document}

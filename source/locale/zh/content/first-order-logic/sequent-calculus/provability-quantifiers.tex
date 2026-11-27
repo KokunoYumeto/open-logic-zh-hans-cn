@@ -1,0 +1,55 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: provability-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{seq}{qpr}
+\olsection{\usetoken{S}{derivability}与量词}
+
+\begin{explain}
+  完全性定理还要求，相继式演算规则能够推出本节所确立的关于~$\Proves$ 的事实。
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:strong-generalization} 若 $c$ 是既不出现在 $\Gamma$ 中也不出现在
+$!A(x)$ 中的!!{constant}，并且 $\Gamma \Proves !A(c)$，则
+$\Gamma \Proves \lforall[x][!A(x)]$。
+\end{thm}
+
+\begin{proof}
+对某个有限集 $\Gamma_0 \subseteq \Gamma$，令 $\pi_0$ 为
+$\Gamma_0 \Sequent !A(c)$ 的一项 $\Log{LK}$-!!{derivation}。添加一次
+$\RightR{\lforall}$ 推理，就得到 $\Gamma_0 \Sequent \lforall[x][!A(x)]$ 的一项
+!!{derivation}；因为 $c$ 不出现在 $\Gamma$ 或 $!A(x)$ 中，所以特征变元条件得到
+满足。
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$.}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{相继式 $!A(t) \Sequent \lexists[x][!A(x)]$ 可推导：
+  \begin{prooftree}
+    \Axiom$!A(t) \fCenter !A(t)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$!A(t) \fCenter \lexists[x][!A(x)]$
+    \end{prooftree}}{}
+\tagitem{prvAll}{相继式 $\lforall[x][!A(x)] \Sequent !A(t)$ 可推导：
+  \begin{prooftree}
+    \Axiom$!A(t) \fCenter !A(t)$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x)] \fCenter !A(t)$
+    \end{prooftree}}{}
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

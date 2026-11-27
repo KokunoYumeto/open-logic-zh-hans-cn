@@ -1,0 +1,89 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: coding-formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{art}{frm}
+\olsection{\printtoken{P}{formula}的编码}
+
+以原始递归方式定义关系~$\fn{Term}(x)$ 后，就能用它以原始递归方式定义
+!!{formula}对应的关系~$\fn{Frm}(x)$。
+
+\begin{prop}
+关系~$\fn{Atom}(x)$ 在且仅在~$x$ 是某个原子!!{formula}的哥德尔数时成立；
+该关系是原始递归的。
+\end{prop}
+
+\begin{proof}
+数~$x$ 是某个原子!!{formula}的哥德尔数，当且仅当下列情形之一成立：
+\begin{enumerate}
+\item 存在~$n,j < x$ 和~$z < x$，使~$\len{z}=n$，对每个~$i < n$
+  都有~$\fn{Term}((z)_i)$，并且
+\[
+x = \Gn{\Obj P^n_j(} \concat \fn{flatten}(z) \concat \Gn{)}.
+\]
+\item 存在~$z_1, z_2 < x$，使~$\fn{Term}(z_1)$、
+  $\fn{Term}(z_2)$ 成立，并且
+\[
+x = \Gn{{\eq}(} \concat z_1 \concat \Gn{,} \concat z_2 \concat{\Gn{)}}.
+\]
+  \tagitem{prvFalse}{$x = \Gn{\lfalse}$。}{}
+  \tagitem{prvTrue}{$x = \Gn{\ltrue}$。}{}
+\end{enumerate}
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:frm-primrec}
+关系~$\fn{Frm}(x)$ 在且仅在~$x$ 是某个!!a{formula}的哥德尔数时成立；
+该关系是原始递归的。
+\end{prop}
+
+\begin{proof}
+符号序列~$s$ 是!!a{formula}，当且仅当存在!!{formula}的形成序列
+$s_0$, \dots, $s_{k-1} = s$，记录~$s$ 如何按照形成规则由原子
+!!{formula}构成。可以选择只含~$s$ 的各个子公式并以~$s$ 结尾的形成序列；
+于是每个~$s_i$ 的编码都不超过~$x$，且~$k\leq\len{x}$。因此，该形成序列
+的编码具有原始递归上界~$p_{k-1}^{k(x+1)}$。依照
+\olref[inc][art][trm]{prop:term-primrec}中的方法，对这个有界范围作搜索，
+即可把~$\fn{Frm}(x)$ 表成原始递归关系。
+\end{proof}
+
+\begin{prob}
+参照\olref[inc][art][trm]{prop:term-primrec}的第一个证明，详细证明
+\olref[inc][art][frm]{prop:frm-primrec}。
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:freeocc-primrec}
+关系~$\fn{FreeOcc}(x, z, i)$ 在且仅在下述情形成立：哥德尔数为~$x$ 的公式
+的第~$i$ 个符号，是哥德尔数为~$z$ 的变量的一次自由出现。该关系是原始递归的。
+\end{prop}
+
+\begin{proof}
+练习。
+\end{proof}
+
+\begin{prob}
+证明\olref[inc][art][frm]{prop:freeocc-primrec}。可以使用如下事实：
+!!a{formula}的任何本身也是!!a{formula}的子串，都是它的子!!{formula}。
+\end{prob}
+
+\begin{prop}
+性质~$\fn{Sent}(x)$ 在且仅在~$x$ 是某个!!a{sentence}的哥德尔数时成立；
+该性质是原始递归的。
+\end{prop}
+
+\begin{proof}
+!!{sentence}就是没有!!{variable}自由出现的!!a{formula}。因此，
+$\fn{Sent}(x)$ 成立，当且仅当~$\fn{Frm}(x)$ 成立，并且
+\begin{multline*}
+\fn{Frm}(x) \land \bforall{i<\len{x}}{\bforall{z<x}{
+(\bexists{j<z}{z=\Gn{\Obj v_j}} \lif \lnot\fn{FreeOcc}(x,z,i))}}.
+\end{multline*}
+\end{proof}
+
+
+\end{document}

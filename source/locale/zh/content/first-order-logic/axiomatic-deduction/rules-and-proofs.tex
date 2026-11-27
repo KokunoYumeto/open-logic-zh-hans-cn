@@ -1,0 +1,82 @@
+% Part: first-order-logic 
+% Chapter: axiomatic-deduction 
+% Section: rules-and-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{axd}{rul}}
+      {\olfileid[zh]{pl}{axd}{rul}}
+
+\olsection{规则与\usetoken{P}{derivation}}
+
+\begin{explain}
+  公理化!!{derivation}\iftag{notFOL}{（axiomatic derivation）}{}或许是逻辑中最简单的!!{derivation}系统。一项
+  !!{derivation}就是一个!!{formula}序列。要成为!!{derivation}，序列中的每个
+  !!{formula}都必须或者是某条公理的实例，或者能由一条推理规则从序列中先于它
+  出现的一个或多个!!{formula}推出。一项!!{derivation}!!{derive}其最后一个
+  !!{formula}。
+\end{explain}
+
+\begin{defn}[!!^{derivability}]
+若 $\Gamma$ 是 $\Lang L$ 的!!{formula}集，则从~$\Gamma$ 出发的
+\emph{!!{derivation}}是!!{formula}的有限序列 $!A_1$, \dots,~$!A_n$，其中对每个
+$i \le n$，下列情形之一成立：
+\begin{enumerate}
+\item $!A_i \in \Gamma$；或
+\item $!A_i$ 是一条公理；或
+\item $!A_i$ 由一条推理规则从某些满足 $j < i$（以及 $k < i$）的 $!A_j$（以及
+  $!A_k$）推出。
+\end{enumerate}
+\end{defn}
+
+何种序列算作正确的!!{derivation}，取决于允许哪些推理规则（当然也取决于把什么当作
+公理）。推理规则是一条“若—则”陈述，它说明在某些条件下，!!a{derivation}中的一步
+~$A_i$ 是正确的推理步骤。
+
+\begin{defn}[推理规则]
+\emph{推理规则}给出一个充分条件，用以判定从~$\Gamma$ 出发的!!a{derivation}中
+什么算作正确的推理步骤。
+\end{defn}
+
+例如，只要 $!A \in \Gamma$，单元素序列 $!A$ 显然就是!!a{derivation}，因此可以有
+如下非常简单的推理规则：
+\begin{quote}
+  若 $!A \in \Gamma$，则在任何从~$\Gamma$ 出发的!!{derivation}中，$!A$ 都是正确
+  的推理步骤。
+\end{quote}
+同样，若 $!A$ 是一条公理，则 $!A$ 本身就是!!a{derivation}，所以这也是一条推理规则：
+\begin{quote}
+  若 $!A$ 是一条公理，则 $!A$ 是正确的推理步骤。
+\end{quote}
+若推理规则援引所考察步骤之前出现的!!{formula}，情形就更有意思。下列规则称为
+\emph{肯定前件式}：
+\begin{quote}
+  若 $!B \lif !A$ 和 $!B$ 已在!!{derivation}的前面出现，则~$!A$ 是正确的推理步骤。
+\end{quote}
+若这是唯一的推理规则，则上面对!!{derivation}的定义等价于：$!A_1$, \dots,~$!A_n$
+是!!a{derivation}，当且仅当对每个 $i \le n$，下列情形之一成立：
+\begin{enumerate}
+\item $!A_i \in \Gamma$；或
+\item $!A_i$ 是一条公理；或
+\item 对某个 $j < i$，$!A_j$ 是 $!B \lif !A_i$，且对某个 $k < i$，$!A_k$ 是~$!B$。
+\end{enumerate}
+最后一项说的是，$!A_i$ 由肯定前件式从~$!A_j$（$!B \lif !A_i$）和 $!A_k$（$!B$）
+推出。若能从 $1$ 逐步走到~$n$，并且每次遇到的!!a{formula}~$!A_i$ 或者属于
+~$\Gamma$，或者是一条公理，或者由某条推理规则判定为正确的推理步骤，那么整个序列
+就是正确的!!{derivation}。
+
+\begin{defn}[!!^{derivability}]
+若存在从 $\Gamma$ 出发、以 $!A$ 结束的!!a{derivation}，就称!!{formula}~$!A$
+可从 $\Gamma$ \emph{!!{derive}}，记作 $\Gamma \Proves !A$。
+\end{defn}
+
+\begin{defn}[定理]
+若存在从空集出发的~$!A$ 的!!a{derivation}，就称!!^a{formula}~$!A$ 为
+\emph{定理}。若 $!A$ 是定理，记作 $\Proves !A$；否则记作 $\Proves/ !A$。
+\end{defn}
+
+
+\end{document}

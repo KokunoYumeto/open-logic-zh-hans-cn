@@ -1,0 +1,66 @@
+% Part: first-order-logic
+% Chapter: proof-systems
+% Section: natural-deduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{prf}{ntd}}
+      {\olfileid[zh]{pl}{prf}{ntd}}
+
+\olsection{自然演绎}
+
+自然演绎是一种旨在模拟实际推理（尤其是数学家所采用的严格推理）的
+!!{derivation}系统。实际推理依照若干“自然的”模式进行。例如，分类证明从析取
+前提出发，通过分别确立结论可由每个析取支得出，来确立该结论。间接证明通过
+表明结论的否定会导致矛盾来确立结论。条件证明\iftag{notFOL}{（conditional proof）}{}通过表明后件可由前件\iftag{notFOL}{（antecedent）}{}得出，来确立
+“如果 \dots 那么 \dots”这样的条件命题。自然演绎把其中一些自然推理形式化。
+每个逻辑联结词和量词都配有两条规则，即引入规则\iftag{notFOL}{（introduction rule）}{}和消去规则\iftag{notFOL}{（elimination rule）}{}；每条规则分别对应
+一种这样的自然推理模式\iftag{notFOL}{（inference pattern）}{}。例如，$\Intro{\lif}$ 对应条件证明，$\Elim{\lor}$
+对应分类证明。$\Elim{\land}$ 是一条特别简单的规则，它允许从
+$!A \land !B$ 推出~$!A$（或 $!B$）。
+
+自然演绎区别于其他!!{derivation}系统的一个特征，是它使用假设。自然演绎中的
+!!{derivation}是一棵!!{formula}树。一个!!{formula}位于树根，树的“叶子”
+则是推出结论所依据的!!{formula}。在自然演绎中，有些叶节点\iftag{notFOL}{（leaf node）}{}!!{formula}在
+!!{derivation}内部起作用，但当!!{derivation}到达结论时已被“用完”。这对应于
+实际推理中引入仅在短时间内有效的假设。例如，在分类证明中，我们分别假定每个
+析取支为真；在条件证明中，我们假定前件为真；在间接证明中，我们假定结论的
+否定为真。为确立某个中间步骤而引入假设，随后再将其撤销，是自然演绎的标志。
+自然演绎!!{derivation}叶节点上的公式称为假设，有些推理规则可以“!!{discharge}”\iftag{notFOL}{（discharge）}{}
+这些假设。例如，若我们从包含~$!A$ 的若干假设得到~$!B$ 的!!{derivation}，
+则 $\Intro{\lif}$ 规则允许我们推出~$!A \lif !B$，并解除任何形如~$!A$ 的假设。
+（为追踪哪些假设在哪次推理中被解除，我们给该次推理以及它解除的假设标上同一个
+数字。）!!{derivation}结束时仍!!{undischarged}\iftag{notFOL}{（undischarged）}{}的假设合在一起，足以保证结论
+为真；因此，!!{derivation}确立了其!!{undischarged}假设\iftag{notFOL}{（undischarged assumption）}{}蕴涵其结论。
+
+基于自然演绎的关系 $\Gamma \Proves !A$ 成立，当且仅当存在一个
+!!{derivation}，其中 $!A$ 是树中最后一个!!{sentence}，并且每个
+!!{undischarged}叶节点都属于~$\Gamma$。在自然演绎中，$!A$ 是定理，当且仅当
+存在一个以 $!A$ 为最后一个!!{sentence}、且所有假设均已!!{discharged}\iftag{notFOL}{（discharged）}{}的
+!!{derivation}。例如，下面的!!{derivation}表明
+$\Proves (!A \land !B) \lif !A$：
+\begin{prooftree}
+  \AxiomC{$\Discharge{!A \land !B}{1}$}
+  \RightLabel{\Elim{\land}}
+  \UnaryInfC{$!A$}
+  \DischargeRule{\Intro{\lif}}{1}
+  \UnaryInfC{$(!A \land !B) \lif !A$}
+\end{prooftree}
+标号~$1$ 表明，假设 $!A \land !B$ 在应用 \Intro{\lif} 的推理处被
+!!{discharged}。
+  
+在自然演绎中，集合~$\Gamma$ 不一致，当且仅当
+$\Gamma \Proves \lfalse$。规则 \FalseInt{} 使我们可以从不一致的集合推导出
+任意!!{sentence}。
+
+自然演绎系统由格哈德·根岑（Gerhard Gentzen）和斯坦尼斯瓦夫·亚希科夫斯基
+（Stanis\l{}aw Ja\'skowski）于 20 世纪 30 年代创立，后来又由达格·普拉维茨
+（Dag Prawitz）和弗雷德里克·菲奇（Frederic Fitch）加以发展。由于其中的
+推理模拟自然的证明方法，哲学家尤其偏爱自然演绎。菲奇所发展的版本常用于逻辑
+入门教材。在逻辑哲学中，自然演绎规则有时被视为给出了逻辑算子的意义
+（“证明论语义学”）。
+
+\end{document}

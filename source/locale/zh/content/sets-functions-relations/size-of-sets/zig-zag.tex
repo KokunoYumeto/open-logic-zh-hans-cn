@@ -1,0 +1,122 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: zig-zag
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{siz}{zigzag}
+
+\olsection{康托尔之字形法}
+
+\begin{explain}
+我们已经考察过一些“容易的”枚举。现在来看一个稍难的例子。考察自然数有序对
+所组成的集合\oliflabeldef{sfr:set:pai:sec}{，我们在
+\olref[set][pai]{sec} 中把它定义为：}{，其定义为：}
+\[
+\Nat \times \Nat = \Setabs{\tuple{n,m}}{n,m \in \Nat}
+\]
+可以把这些有序对排成如下\emph{阵列}（array）：
+\[
+\begin{array}{ c | c | c | c | c | c}
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \dots \\
+\hline
+\mathbf 0 & \tuple{0,0} & \tuple{0,1} & \tuple{0,2} & \tuple{0,3} & \dots \\
+\hline
+\mathbf 1 & \tuple{1,0} & \tuple{1,1} & \tuple{1,2} & \tuple{1,3} & \dots \\
+\hline
+\mathbf 2 & \tuple{2,0} & \tuple{2,1} & \tuple{2,2} & \tuple{2,3} & \dots \\
+\hline
+\mathbf 3 & \tuple{3,0} & \tuple{3,1} & \tuple{3,2} & \tuple{3,3} & \dots \\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots & \ddots\\
+\end{array}
+\]
+显然，$\Nat \times \Nat$ 中的每个有序对都会在阵列中恰好出现一次。特别地，
+$\tuple{n,m}$ 会出现在第 $n$ 行、第 $m$ 列。但是，怎样才能把这种阵列的
+元素组织成一个“一维”列表呢？下面阵列中的模式展示了一种做法（当然还有
+许多其他选择）：
+\[
+\begin{array}{ c | c | c | c | c | c | c}
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 &\dots \\
+\hline
+\mathbf 0 & 0  & 1& 3 & 6& 10 &\ldots \\
+\hline
+\mathbf 1 &2 & 4& 7 & 11 & \dots &\ldots \\
+\hline
+\mathbf 2 & 5 & 8 & 12 & \ldots & \dots&\ldots \\
+\hline
+\mathbf 3 & 9 & 13 & \ldots & \ldots & \dots & \ldots \\
+\hline
+\mathbf 4 & 14 & \ldots & \ldots & \ldots & \dots & \ldots \\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots&\ldots & \ddots\\
+\end{array}
+\]\noindent
+这种模式称为\emph{康托尔之字形法}（Cantor's zig-zag method）。它如下枚举 $\Nat \times \Nat$：
+\[
+\tuple{0,0}, \tuple{0,1}, \tuple{1,0}, \tuple{0,2}, \tuple{1,1},
+\tuple{2,0}, \tuple{0,3}, \tuple{1,2}, \tuple{2,1}, \tuple{3,0}, \dots
+\]
+由此得到如下结论：
+\end{explain}
+
+\begin{prop}\ollabel{natsquaredenumerable}
+$\Nat \times \Nat$ 是 !!{enumerable}。
+\end{prop}
+
+\begin{proof}
+令 $f \colon \Nat \to \Nat\times\Nat$ 把每个 $k \in \Nat$ 映到有序对
+$\tuple{n,m} \in \Nat \times \Nat$，其中 $k$ 是康托尔之字形阵列中
+第 $n$ 行、第 $m$ 列的值。
+\end{proof}
+
+\begin{explain}
+这种技巧还能很好地推广。例如，可以用它枚举自然数有序三元组所组成的集合，
+即：
+\[
+\Nat \times \Nat \times \Nat = \Setabs{\tuple{n,m,k}}{n,m,k \in \Nat}
+\]
+把 $\Nat \times \Nat \times \Nat$ 看作 $\Nat \times \Nat$ 与 $\Nat$
+的笛卡尔积，即
+\[
+\Nat^3 = (\Nat \times \Nat) \times \Nat =
+\Setabs{\tuple{\tuple{n,m},k}}{n, m, k
+  \in \Nat }
+\]
+于是，可以用一个阵列枚举 $\Nat^3$：一个轴按照 $\Nat$ 的枚举标记，
+另一个轴按照 $\Nat^2$ 的枚举标记：
+\[
+\begin{array}{ c | c | c | c | c | c}
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \dots \\
+\hline
+\mathbf{\tuple{0,0}} & \tuple{0,0,0} & \tuple{0,0,1} & \tuple{0,0,2} & \tuple{0,0,3} & \dots \\
+\hline
+\mathbf{\tuple{0,1}} & \tuple{0,1,0} & \tuple{0,1,1} & \tuple{0,1,2} & \tuple{0,1,3} & \dots \\
+\hline
+\mathbf{\tuple{1,0}} & \tuple{1,0,0} & \tuple{1,0,1} & \tuple{1,0,2} & \tuple{1,0,3} & \dots \\
+\hline
+\mathbf{\tuple{0,2}} & \tuple{0,2,0} & \tuple{0,2,1} & \tuple{0,2,2} & \tuple{0,2,3} & \dots\\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots & \ddots \\
+\end{array}
+\]
+因此，使用康托尔之字形法一类的方法，同样可以得到~$\Nat^3$ 的一个枚举。
+还可以继续下去，得到 $\Nat^n$ 的枚举，对任意自然数 $n$ 都如此。于是有：
+\end{explain}
+
+\begin{prop}
+$\Nat^n$ 对每个 $n \in \Nat$ 都是 !!{enumerable}。
+\end{prop}
+
+\begin{prob}\label{sfr:siz:zigzag:prob:posint-n}
+证明：$(\PosInt)^n$ 对每个 $n \in \Nat$ 都是 !!{enumerable}。
+\end{prob}
+
+\begin{prob}\label{sfr:siz:zigzag:prob:posint-star}
+  证明 $(\PosInt)^*$ 是 !!{enumerable}。可以使用
+  \cref{sfr:siz:zigzag:prob:posint-n}。
+\end{prob}
+
+\end{document}

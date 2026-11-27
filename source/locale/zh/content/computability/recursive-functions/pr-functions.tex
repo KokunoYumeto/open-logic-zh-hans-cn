@@ -1,0 +1,141 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: pr-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{rec}{prf}
+\olsection{原始递归函数}
+
+下面再次准确说明如何通过原始递归与复合，从已有函数定义新函数。
+
+\begin{defn}
+  \ollabel{defn:primitive-recursion} 设 $f$ 是 $k$ 元函数（$k\ge 1$），
+  $g$ 是 $(k+2)$ 元函数。\emph{由 $f$ 与 $g$ 通过原始递归定义}的函数，
+  是由以下方程定义的 $(k+1)$ 元函数~$h$：
+  \begin{align*}
+    h(x_0,\dots,x_{k-1},0) & =  f(x_0,\dots,x_{k-1}) \\
+    h(x_0,\dots,x_{k-1},y+1) & = g(x_0,\dots,x_{k-1}, y, h(x_0,\dots,x_{k-1}, y))
+  \end{align*}
+\end{defn}
+
+\begin{defn}
+  \ollabel{defn:composition} 设 $f$ 是 $k$ 元函数，$g_0$、\dots、
+  $g_{k-1}$ 是 $k$ 个 $n$ 元函数。\emph{由 $f$ 与 $g_0$、\dots、
+  $g_{k-1}$ 通过复合定义}的函数，是由下式定义的 $n$ 元函数~$h$：
+  \[
+  h(x_0, \dots, x_{n-1}) =
+  f(g_0(x_0, \dots, x_{n-1}), \dots, g_{k-1}(x_0, \dots, x_{n-1})).
+  \]
+\end{defn}
+
+除 $\Succ$ 与投影函数
+\[
+\Proj{n}{i}(x_0,\dots,x_{n-1}) = x_i,
+\]
+外，其中 $n$ 为任意自然数且 $i<n$，我们还把函数 $\Zero(x)=0$ 列入
+原始递归函数。
+
+\begin{defn}
+  原始递归函数集是由以下条款归纳定义的一组从 $\Nat^n$ 到 $\Nat$ 的函数：
+  \begin{enumerate}
+  \item $\Zero$ 是原始递归的。
+  \item $\Succ$ 是原始递归的。
+  \item 每个投影函数 $\Proj{n}{i}$ 都是原始递归的。
+  \item 若 $f$ 是 $k$ 元原始递归函数，而 $g_0$、\dots、$g_{k-1}$ 是
+    $n$ 元原始递归函数，则 $f$ 与 $g_0$、\dots、$g_{k-1}$ 的复合是
+    原始递归的。
+  \item 若 $f$ 是 $k$ 元原始递归函数，而 $g$ 是 $(k+2)$ 元原始递归函数，
+    则由 $f$ 与 $g$ 通过原始递归定义的函数是原始递归的。
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+更简洁地说，原始递归函数集是包含 $\Zero$、$\Succ$ 与投影函数
+$\Proj{n}{j}$，并且对复合与原始递归封闭的最小集合。
+
+描述原始递归函数集的另一种方式，是按“阶段”定义它。令 $S_0$ 表示起始
+函数集，即 $\Zero$、$\Succ$ 与各投影函数；这些是第~$0$ 阶段的原始递归
+函数。定义了阶段 $S_i$ 后，令 $S_{i+1}$ 为如下所有函数之集：对 $S_i$
+中已有函数应用一次复合或原始递归所得的函数。于是
+\[
+S = \bigcup_{i \in \Nat} S_i
+\]
+就是全部原始递归函数之集。
+\end{explain}
+
+下面验证 $\Add$ 是原始递归函数。
+
+\begin{prop}
+  加法函数 $\Add(x,y)=x+y$ 是原始递归的。
+\end{prop}
+
+\begin{proof}
+我们已经用两个函数 $f$ 与~$g$ 给出了 $\Add$ 的原始递归定义，它符合
+\olref{defn:primitive-recursion} 的形式：
+\begin{align*}
+  \Add(x_0, 0) & = f(x_0) = x_0\\
+  \Add(x_0, y+1) & = g(x_0, y, \Add(x_0, y)) =
+  \Succ(\Add(x_0, y))
+\end{align*}
+因此，只要 $f$ 与 $g$ 是原始递归的，$\Add$ 就是原始递归的。由于
+$f(x_0)=x_0=\Proj{1}{0}(x_0)$，而投影函数按定义是原始递归的，所以 $f$
+是原始递归的。函数 $g$ 是由下式定义的三元函数 $g(x_0,y,z)$：
+\[
+g(x_0, y, z) = \Succ(z).
+\]
+这还不能直接说明 $g$ 原始递归，因为 $g$ 与 $\Succ$ 并非完全相同的函数：
+$\Succ$ 是一元的，而 $g$ 必须是三元的。不过，可通过复合“正式”定义 $g$：
+\[
+g(x_0, y, z) = \Succ(\Proj{3}{2}(x_0, y, z))
+\]
+由于 $\Succ$ 与 $\Proj{3}{2}$ 都是原始递归函数，而 $g$ 可由它们通过
+复合定义，所以 $g$ 也是原始递归函数。
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:mult-pr}
+  乘法函数 $\Mult(x,y)=x\cdot y$ 是原始递归的。
+\end{prop}
+
+\begin{proof}
+  留作习题。
+\end{proof}
+
+\begin{prob}
+  证明 \olref[cmp][rec][prf]{prop:mult-pr}：把 $\Mult$ 的原始递归定义
+  写成 \olref[cmp][rec][prf]{defn:primitive-recursion} 所要求的形式，并
+  证明相应的函数 $f$ 与~$g$ 是原始递归的。
+\end{prob}
+
+\begin{ex}
+下面是最初出现的原始递归定义例子：
+\begin{align*}
+h(0) & =  1 \\
+h(y+1) & =  2 \cdot h(y).
+\end{align*}
+这个函数不符合 \olref{defn:primitive-recursion} 所要求的形式，因为
+$k=0$；定义中还用到了常数 $1$ 与~$2$。为解决第一个问题，引入一个哑
+参数并定义函数~$h'$：
+\begin{align*}
+h'(x_0, 0) & =  f(x_0) = 1 \\
+h'(x_0, y+1) & =  g(x_0, y, h'(x_0, y)) = 2 \cdot h'(x_0, y).
+\end{align*}
+函数 $f(x_0)=1$ 可由 $\Succ$ 与 $\Zero$ 通过复合定义：
+$f(x_0)=\Succ(\Zero(x_0))$。函数 $g$ 可由 $g'(z)=2\cdot z$ 与投影函数
+通过复合定义：
+\begin{align*}
+g(x_0, y, z) & = g'(\Proj{3}{2}(x_0, y, z))
+\intertext{而 $g'$ 又可通过复合定义为}
+g'(z) & = \Mult(g''(z), \Proj{1}{0}(z))
+\intertext{其中}
+g''(z) & = \Succ(f(z)),
+\end{align*}
+而 $f$ 如上，即 $f(z)=\Succ(\Zero(z))$。有了~$h'$，可再次使用复合，令
+$h(y)=h'(\Proj{1}{0}(y),\Proj{1}{0}(y))$。这说明，从基本函数出发，经过
+一系列复合与原始递归即可定义~$h$，所以 $h$ 是原始递归的。
+\end{ex}
+
+\end{document}

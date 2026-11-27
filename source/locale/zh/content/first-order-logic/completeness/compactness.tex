@@ -1,0 +1,174 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: compactness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{com}{com}}
+      {\olfileid[zh]{pl}{com}{com}}
+
+\olsection{紧致性定理}
+
+完备性定理的一个重要推论是紧致性定理。紧致性定理断言：若一个
+!!{sentence}集的每个\emph{有限}子集都可满足，则整个集合也可满足——即使
+该集合本身无限。这一点远非显然。乍看之下，似乎完全可能存在相互矛盾的
+无限!!{sentence}集，而矛盾恰恰只由其无限性产生。紧致性定理排除了这种
+情形：不存在这样一个不可满足的无限!!{sentence}集，而它的每个有限子集
+却都可满足。与完备性定理一样，紧致性定理也有关于蕴涵的表述：若一个无限
+!!{sentence}集蕴涵某结论，则它的某个有限子集已经蕴涵该结论。
+
+\begin{defn}
+  !!{formula}集 $\Gamma$ 称为\emph{有限可满足的}，当且仅当每个有限子集
+  $\Gamma_0 \subseteq \Gamma$ 都可满足。
+\end{defn}
+
+\begin{thm}[紧致性定理]
+\ollabel{thm:compactness}
+对任意句子集 $\Gamma$ 和句子 $!A$，下列结论成立：
+\begin{enumerate}
+  \item $\Gamma \Entails !A$ 当且仅当存在有限集
+    $\Gamma_0 \subseteq \Gamma$，使 $\Gamma_0 \Entails !A$。
+  \item $\Gamma$ 可满足，当且仅当它有限可满足。
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+证明第~(2) 项。若 $\Gamma$ 可满足，则存在
+\iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
+，使得对所有 $!A \in \Gamma$ 都有
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$。当然，这个
+$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ 也满足~$\Gamma$ 的每个有限子集，
+故 $\Gamma$ 有限可满足。
+
+现设 $\Gamma$ 有限可满足。则每个有限子集~$\Gamma_0 \subseteq \Gamma$
+都可满足。由可靠性
+(\iftag{FOL}{%
+  \tagrefs{prfAX/{fol:axd:sou:cor:consistency-soundness},
+    prfSC/{fol:seq:sou:cor:consistency-soundness},
+    prfND/{fol:ntd:sou:cor:consistency-soundness},
+    prfTab/{fol:tab:sou:cor:consistency-soundness}}}{%
+  \tagrefs{prfAX/{pl:axd:sou:cor:consistency-soundness},
+    prfSC/{pl:seq:sou:cor:consistency-soundness},
+    prfND/{pl:ntd:sou:cor:consistency-soundness},
+    prfTab/{pl:tab:sou:cor:consistency-soundness}}})，
+每个有限子集都一致。再由
+\iftag{FOL}{%
+  \tagrefs{prfAX/{fol:axd:ptn:prop:proves-compact},
+    prfSC/{fol:seq:ptn:prop:proves-compact},
+    prfND/{fol:ntd:ptn:prop:proves-compact},
+    prfTab/{fol:tab:ptn:prop:proves-compact}}}{%
+  \tagrefs{prfAX/{pl:axd:ptn:prop:proves-compact},
+    prfSC/{pl:seq:ptn:prop:proves-compact},
+    prfND/{pl:ntd:ptn:prop:proves-compact},
+    prfTab/{pl:tab:ptn:prop:proves-compact}}}，$\Gamma$ 本身一致。
+由完备性（\olref[cth]{thm:completeness}），$\Gamma$ 一致，故它可满足。
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+证明 \olref[fol][com][com]{thm:compactness} 的第~(1) 项。
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+证明 \olref[pl][com][com]{thm:compactness} 的第~(1) 项。
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{%
+\begin{ex}
+在理论~$\Gamma$ 的每个模型~$\Struct{M}$ 中，每个项~$t$ 当然都指称
+$\Domain{M}$ 的某个!!a{element}。能否保证反过来也成立，即
+$\Domain{M}$ 的每个!!{element}都由某个项指称？换言之，是否存在这样的
+理论~$\Gamma$，它的所有模型均被项覆盖？紧致性定理表明，若 $\Gamma$ 有
+无限模型，答案是否定的。证明如下：设 $\Struct{M}$ 是~$\Gamma$ 的一个
+无限模型，$c$ 是~$\Gamma$ 的语言中没有的!!a{constant}。令 $\Delta$ 为
+所有形如 $\eq/[c][t]$ 的句子构成的集合，其中 $t$ 是~$\Gamma$ 的语言
+~$\Lang{L}$ 中的项；即
+  \[
+  \Delta = \Setabs{\eq/[c][t]}{t \in \Trm[L]}.
+  \]
+$\Gamma \cup \Delta$ 的任一有限子集都可写成
+$\Gamma' \cup \Delta'$，其中 $\Gamma' \subseteq \Gamma$ 且
+$\Delta' \subseteq \Delta$。因 $\Delta'$ 有限，其中只出现有限多个项。
+取 $a \in \Domain{M}$，使其不被这些项中的任何一个指称；再令
+$\Struct{M'}$ 为除 $\Assign{c}{M'}=a$ 外与 $\Struct{M}$ 完全相同的
+!!{structure}。对~$\Delta'$ 中出现的所有 $t$，都有
+$a \neq \Value{t}{M}$，故 $\Sat{M'}{\Delta'}$。又因
+$\Sat{M}{\Gamma}$、$\Gamma' \subseteq \Gamma$，且 $c$ 不在~$\Gamma$
+中出现，所以也有 $\Sat{M'}{\Gamma'}$。因此，对
+$\Gamma \cup \Delta$ 的每个有限子集 $\Gamma' \cup \Delta'$，都有
+$\Sat{M'}{\Gamma' \cup \Delta'}$。于是 $\Gamma \cup \Delta$ 的每个
+有限子集都可满足。由紧致性，$\Gamma \cup \Delta$ 本身可满足，故存在模型
+$\Sat{M}{\Gamma \cup \Delta}$。每个这样的 $\Struct{M}$ 都是~$\Gamma$
+的模型，却不被项覆盖，因为对~$\Lang{L}$ 的所有项~$t$，都有
+$\Value{c}{M} \neq \Value{t}{M}$。
+\end{ex}
+
+\begin{ex}
+考虑含!!{predicate}~$<$、!!{constant}~$\Obj{0}$、$\Obj{1}$，以及
+!!{function}~$+$、$\times$、$-$ 的!!a{language}~$\Lang{L}$。令
+$\Gamma$ 为该!!{language}中在!!{domain}为~$\Rat$ 且各符号取通常解释的
+!!{structure}~$\Struct{Q}$ 中为真的所有!!{sentence}构成的集合。换言之，
+$\Gamma$ 是~$\Lang{L}$ 中关于有理数为真的所有!!{sentence}的集合。当然，
+在~$\Rat$（甚至在~$\Real$）中，不存在这样的数~$r$：它大于~$0$，却对
+每个 $k \in \PosInt$ 都小于 $1/k$。这样的数若存在，将是一个
+\emph{无穷小量}（infinitesimal）：非零却无限小。紧致性定理可用来证明，$\Gamma$ 有一些
+模型，其中存在无穷小量。我们的语言没有表示除法的!!a{function}（除以零未
+定义，而!!{function}必须解释为全函数）。不过仍可表达 $r<1/k$，因为它当且
+仅当 $r\cdot k<1$。现令 $c$ 为新!!{constant}，并令 $\Delta$ 为
+\[
+\{\Obj{0} < c\}
+\cup \Setabs{ c \times \num k < \Obj{1} }{k \in \PosInt}
+\]
+（其中 $\num{k} = (\Obj{1} + (\Obj{1} + \dots + (\Obj{1} +
+\Obj{1})\dots))$，共含 $k$ 个~$\Obj{1}$）。对~$\Delta$ 的任一有限
+子集~$\Delta_0$，都存在~$K$，使~$\Delta_0$ 中所有句子
+$c \times \num{k} < \Obj{1}$ 的指标均满足 $k<K$。若把 $\Struct{Q}$
+扩张为满足 $\Assign{c}{Q'}=1/K$ 的~$\Struct{Q'}$，则对任意有限集
+$\Gamma_0 \subseteq \Gamma$，都有
+$\Sat{Q'}{\Gamma_0 \cup \Delta_0}$。因此 $\Gamma \cup \Delta$ 有限可满足
+（习题：详细证明）。由紧致性，$\Gamma \cup \Delta$ 可满足。它的任意模型
+~$\Struct{S}$ 都含有无穷小量，即~$\Assign{c}{S}$。
+\end{ex}
+}{}
+
+\tagprob{FOL}
+\begin{prob}
+在算术的标准模型~$\Struct{N}$ 中，不存在满足每个公式
+$\num{n}<x$ 的!!{element}~$k \in \Domain{N}$（其中 $\num{n}$ 是带有
+$n$ 个~$\prime$ 的 $\Obj{0}^{\prime\dots\prime}$）。用紧致性定理证明：
+算术语言中在标准模型（standard model）~$\Struct{N}$ 里为真的所有!!{sentence}，也在某个
+!!a{structure}~$\Struct{N'}$ 中为真，而 $\Struct{N'}$ 含有一个确实满足
+每个公式 $\num{n}<x$ 的!!a{element}。
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{
+\begin{ex}
+已知带!!{identity}的一阶逻辑可以表达!!{domain}的大小至少达到某个下界：
+句子~$!A_{\ge n}$（意为“至少存在 $n$ 个不同对象”）只在
+$\Domain{M}$ 至少含 $n$ 个对象的结构中为真。因此若令
+  \[
+  \Delta = \Setabs{!A_{\ge n}}{n \ge 1}
+  \]
+则 $\Delta$ 的任意模型都必无限。因此，向一个理论加入~$\Delta$，即可保证
+它只有无限模型：$\Gamma \cup \Delta$ 的模型恰为~$\Gamma$ 的所有无限模型。
+
+由此，一阶逻辑可以表达无限性；但紧致性定理表明，它不能表达有限性。反设
+存在句子集 $\Lambda$，恰好在所有有限!!{structure}中被满足。则
+$\Delta \cup \Lambda$ 有限可满足。理由如下：设有限集
+$\Delta' \cup \Lambda' \subseteq \Delta \cup \Lambda$，其中
+$\Delta' \subseteq \Delta$ 且 $\Lambda' \subseteq \Lambda$。令 $n$ 为满足
+$!A_{\ge n} \in \Delta'$ 的最大整数。因 $\Lambda$ 在所有有限结构中都被
+满足，可取一个有限但至少含 $n$ 个!!{element}的模型~$\Struct{M}$，于是
+$\Sat{M}{\Delta' \cup \Lambda'}$。由紧致性，$\Delta \cup \Lambda$ 有无限
+模型，这与 $\Lambda$ 只在有限!!{structure}中被满足的假设矛盾。
+\end{ex}
+}{}
+
+\end{document}

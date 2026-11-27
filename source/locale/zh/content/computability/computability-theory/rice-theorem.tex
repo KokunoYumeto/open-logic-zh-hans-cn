@@ -1,0 +1,104 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: rice-theorem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{rce}
+\olsection{Rice 定理}
+
+仔细想一想就会发现，$\fn{Tot}$ 的具体性质并未在
+\olref[tot]{prop:total} 的证明中发挥作用。我们把 $h(x,y)$ 设计成恰在
+$x\in K$ 时表现得像常值函数 $j(y)=0$；但在这种情形下，也完全可以让它
+表现得像任何其他部分可计算函数。这个观察导出一个更一般的定理。粗略地说，
+部分可计算函数的任何非平凡性质都不可判定。
+
+请记住，$\cfind{0},\cfind{1},\cfind{2},\dots$ 是我们对部分可计算函数的
+标准枚举。
+
+\begin{thm}[Rice 定理]
+  设 $C$ 为任意部分可计算函数集合，并令
+  $A=\Setabs{n}{\cfind{n}\in C}$。若 $A$ 可计算，则 $C$ 或者为空集，
+  或者是所有部分可计算函数所成的集合。
+\end{thm}
+
+若集合 $A$ 具有以下性质，就称它为{\em 指标集}（index set）：若指标 $n,m$“计算”
+同一个函数，则二者要么都属于 $A$，要么都不属于 $A$。不难看出，定理中的
+集合~$A$ 具有这一性质。反过来，若 $A$ 是指标集，而 $C$ 是这些指标所
+计算的函数集合，则 $A=\Setabs{n}{\cfind{n}\in C}$。
+
+\begin{explain}
+用这个术语，Rice 定理（Rice's theorem）等价于说：任何非平凡指标集都不可判定。要理解定理
+的含义，应当强调\emph{程序}（例如用你最喜欢的编程语言编写的程序）与程序
+所计算的函数之间的区别。程序（指标）是句法对象，当然存在关于程序的可计算
+问题：程序是否超过 150 个符号？是否超过 22 行？是否含有“while”语句？
+字符串“hello world”是否曾作为“print”语句的参数出现？Rice 定理说，
+关于程序\emph{行为}的任何非平凡问题都不可计算。这包括：程序在输入 $0$
+上是否停机？它是否会在某个输入上停机？它是否会输出某个偶数？
+\end{explain}
+
+\begin{proof}[Rice 定理的证明]
+设 $C$ 既非空集，也不是所有部分可计算函数所成的集合，并令 $A$ 为~$C$
+中函数的指标集。我们将证明：若 $A$ 可计算，就能解决停机问题；因此 $A$
+不可计算。
+
+不失一般性，可以假设处处无定义的函数 $f$ 不属于 $C$（否则，在下述论证
+中交换 $C$ 与它的补集）。任取 $g\in C$。其思路是：若能判定~$A$，就能
+区分计算~$f$ 的指标与计算~$g$ 的指标，进而利用这种能力解决停机问题。
+
+具体做法如下。利用通用部分可计算函数，可以定义
+\[
+h(x,y) \simeq
+\begin{cases}
+\fundefined & \text{若 $\cfind{x}(x)\fundefined$} \\
+g(y) & \text{否则。}
+\end{cases}
+\]
+为计算 $h$，先尝试计算 $\cfind{x}(x)$；若这项计算停机，就继续计算
+~$g(y)$；若{\em 后一项}计算也停机，就返回其输出。更形式地，可以写成
+\[
+h(x,y)\simeq\Proj{2}{0}(g(y),\fn{Un}(x,x)).
+\]
+其中 $\Proj{2}{0}(z_0,z_1)=z_0$ 是返回第 $0$ 个变元的二元投影函数，
+它是可计算的。
+
+于是 $h$ 是部分可计算函数的复合；右端有定义且等于~$g(y)$，恰好发生在
+$\fn{Un}(x,x)$ 与 $g(y)$ 都有定义时。
+
+固定~$x$。若 $\cfind{x}(x)$ 无定义，则对每个~$y$，$h(x,y)$ 都无定义；
+若 $\cfind{x}(x)$ 有定义，则 $h(x,y)\simeq g(y)$。因此，对任意固定的
+$x$，$h(x,y)$ 或者表现得与 $f$ 完全相同，或者表现得与 $g$ 完全相同；
+判定 $\cfind{x}(x)$ 是否有定义，等价于判定这两种情形中的哪一种成立。
+而这又等价于判定 $h_x(y)\simeq h(x,y)$ 是否属于~$C$。若 $A$ 可计算，
+我们就能作出这个判定。
+
+更形式地，因为 $h$ 是部分可计算的，存在指标~$e$，使它等于函数
+$\cfind{e}$。由 $s$-$m$-$n$ 定理，存在原始递归函数~$s$，使得对每个
+~$x$，$\cfind{s(e,x)}(y)\simeq h_x(y)$。现在，对每个 $x$，若
+$\cfind{x}(x)\fdefined$，则 $\cfind{s(e,x)}$ 与~$g$ 是同一个函数，
+所以 $s(e,x)\in A$。另一方面，若 $\cfind{x}(x)\fundefined$，则
+$\cfind{s(e,x)}$ 与~$f$ 是同一个函数，所以 $s(e,x)\notin A$。换言之，
+对每个~$x$，$x\in K$ 当且仅当 $s(e,x)\in A$。若 $A$ 可计算，$K$
+也会可计算，这就产生了矛盾。因此 $A$ 不可计算。
+\end{proof}
+
+Rice 定理非常强大。下面的直接推论给出一些应用实例。
+\begin{cor}
+下列集合都不可判定。
+\begin{enumerate}
+\item $\Setabs{x}{\text{$17$ 属于 $\cfind{x}$ 的值域}}$
+\item $\Setabs{x}{\text{$\cfind{x}$ 是常值函数}}$
+\item $\Setabs{x}{\text{$\cfind{x}$ 是全函数}}$
+\item $\Setabs{x}{\text{对任意 $y<y'$，$\cfind{x}(y)\fdefined$；且若
+    $\cfind{x}(y')\fdefined$，则 $\cfind{x}(y)<\cfind{x}(y')$}}$
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+  它们都是非平凡指标集。
+\end{proof}
+
+\end{document}
+

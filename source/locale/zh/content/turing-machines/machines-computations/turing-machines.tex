@@ -1,0 +1,54 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: turing-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{tur}{mac}{tur}
+\olsection{图灵机}
+
+\begin{explain}
+图灵机的形式定义看起来很抽象，其实很简单：它只是把规定一台图灵机怎样工作
+所需的全部信息汇集到一个数学结构中。这些信息包括：(1)~机器可以处于哪些状态，
+(2)~纸带上允许出现哪些符号，(3)~机器应当从哪个状态开始，以及 (4)~机器的
+指令集是什么。
+\end{explain}
+
+\begin{defn}[图灵机]
+\emph{图灵机}~$M$ 是一个四元组~$\langle Q,\Sigma,q_0,\delta\rangle$，由下列
+各项组成：
+\begin{enumerate}
+\item 有限的\emph{状态}集~$Q$；
+\item 有限的\emph{字母表}~$\Sigma$，其中包含~$\TMendtape$ 和~$\TMblank$；
+\item 一个\emph{初始状态}~$q_0\in Q$；
+\item 有限的\emph{指令集}
+  $\delta\colon Q\times\Sigma\pto
+  Q\times\Sigma\times\{\TMleft,\TMright,\TMstay\}$。
+\end{enumerate}
+部分函数~$\delta$ 也称为~$M$ 的\emph{转移函数}。
+\end{defn}
+
+\begin{explain}
+我们假设纸带只向一个方向无限延伸。因此，把特殊符号~$\TMendtape$ 指定为纸带
+左端的标记很有用；图灵机程序由此更容易判断自己何时“有可能”越出纸带。我们
+本可以规定这个符号绝不被覆盖，也就是说，只要~$\delta(q,\TMendtape)$ 有定义，
+就要求
+$\delta(q,\TMendtape)=\tuple{q',\TMendtape,x}$。有些教材采用这一规定，我们
+不采用。构造图灵机时只要格外留心，使它永不覆盖~$\TMendtape$ 即可。此外，
+在某些情形中允许覆盖这个符号还会带来方便的灵活性。
+\end{explain}
+
+\begin{ex}
+\emph{偶数机：}偶数机在形式上是四元组~$\tuple{Q,\Sigma,q_0,\delta}$，其中
+\begin{align*}
+Q & = \{ q_0, q_1 \}, \\
+\Sigma & = \{ \TMendtape, \TMblank, \TMstroke \}, \\
+\delta(q_0, \TMstroke) & = \tuple{q_1, \TMstroke, \TMright},\\
+\delta(q_1, \TMstroke) & = \tuple{q_0, \TMstroke, \TMright},\\
+\delta(q_1, \TMblank)  & = \tuple{q_1, \TMblank, \TMright}.
+\end{align*}
+\end{ex}
+
+\end{document}

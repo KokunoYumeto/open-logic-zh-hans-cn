@@ -1,0 +1,104 @@
+% Part: first-order-logic
+% Chapter: models-theories
+% Section: expressing-relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{mat}{exr}
+
+\olsection{在\printtoken{S}{structure}中表达关系}
+
+\begin{explain}
+!!{formula}的一个主要用途，是用!!a{structure}~$\Struct M$ 的语言~$\Lang L$
+中的原始概念，表达~$\Struct M$ 中的性质与关系。其含义如下：$\Struct M$
+的!!{domain}是一个对象集；各个!!{constant}、!!{function}和!!{predicate}
+在~$\Struct M$ 中分别解释为~$\Domain M$ 中的某些对象、$\Domain M$ 上的
+函数以及~$\Domain M$ 上的关系。例如，如果~$\Obj A^2_0$ 属于~$\Lang L$，
+那么~$\Struct M$ 为它指派一个关系~$R = \Assign{{\Obj A^2_0}}{M}$。
+公式~$\Atom{\Obj A^2_0}{\Obj v_1, \Obj v_2}$ 在下述意义上\emph{表达}
+的正是这个关系：若变量指派~$s$ 把~$\Obj v_1$ 映射到
+$a \in \Domain{M}$，把~$\Obj v_2$ 映射到 $b \in \Domain M$，则
+\[
+Rab \text{\quad iff\quad} \Sat{M}{\Atom{\Obj A^2_0}{\Obj v_1, \Obj v_2}}[s].
+\]
+注意，这里必须涉及变量指派：不能只说“$Rab$ 当且仅当
+$\Sat{M}{\Atom{\Obj A^2_0}{a, b}}$”，因为~$a$ 和~$b$ 不是我们语言中的
+符号，而是~$\Domain{M}$ 的!!{element}。
+
+我们不仅有原子!!{formula}，还可以用逻辑联结词和量词把它们组合起来；因此，
+更复杂的!!{formula}能够定义并未直接内置于~$\Struct M$ 的其他关系。我们关心
+如何做到这一点，尤其关心在!!a{structure}中可以定义哪些关系。
+\end{explain}
+
+\begin{defn}
+设~$!A(\Obj v_1,\dots, \Obj v_n)$ 是~$\Lang L$ 的!!a{formula}，其中只有
+$\Obj v_1$,\dots, $\Obj v_n$ 自由出现；又设~$\Struct M$ 是~$\Lang L$
+的!!a{structure}。称~$!A(\Obj v_1,\dots, \Obj v_n)$
+\emph{表达关系}~$R \subseteq \Domain M^n$，当且仅当
+\[
+Ra_1\dots a_n \text{\quad iff\quad} \Sat{M}{\Atom{!A}{\Obj
+    v_1,\dots, \Obj v_n}}[s]
+\]
+对任意满足 $s(\Obj v_i) = a_i$（$i = 1, \dots, n$）的变量指派~$s$，
+上述等价关系都成立。
+\end{defn}
+
+\begin{ex}
+在算术的标准模型~$\Struct N$ 中，!!{formula}
+$\Obj v_1 < \Obj v_2 \lor \eq[\Obj v_1][\Obj v_2]$ 表达~$\Nat$ 上的
+$\le$ 关系。!!{formula}~$\eq[\Obj v_2][\Obj v_1']$ 表达后继关系，
+即关系~$R \subseteq \Nat^2$，其中当~$m$ 是~$n$ 的后继时~$Rnm$ 成立。
+公式~$\eq[\Obj v_1][\Obj v_2']$ 表达前驱关系。两个!!{formula}
+$\lexists[\Obj v_3][(\eq/[\Obj v_3][\Obj 0] \land
+  \eq[\Obj v_2][(\Obj v_1 + \Obj v_3)])]$ 和~$\lexists[\Obj
+  v_3][\eq[(\Obj v_1 + {\Obj v_3}')][v_2]]$ 都表达~$\Obj <$ 关系。
+这说明谓词符号~$<$ 在算术语言中其实是多余的：它可以被定义。
+\end{ex}
+
+\begin{explain}
+这个思想不只对特定的!!{structure}有意义；每当我们用一种语言描述一个或多个
+预期模型时，也就是研究理论时，它一般都有意义。这些理论通常只把少数
+!!{predicate}作为基本符号，但在它们所描述的领域中，往往还有许多其他关系
+发挥重要作用。如果这些其他关系可以由解释该语言基本!!{predicate}的关系
+系统表达，我们就说它们可以在该语言中得到\emph{定义}。
+\end{explain}
+
+\begin{prob}
+找出~$\Lang L_A$ 中定义下列关系的!!{formula}：
+\begin{enumerate}
+\item $n$ 位于~$i$ 与~$j$ 之间；
+\item $n$ 整除~$m$（即~$m$ 是~$n$ 的倍数）；
+\item $n$ 是素数（即除~$1$ 和~$n$ 外，没有数整除~$n$）。
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+设公式~$!A(\Obj v_1, \Obj v_2)$ 在!!a{structure}~$\Struct M$ 中表达关系
+$R \subseteq \Domain M^2$。找出表达下列关系的公式：
+\begin{enumerate}
+\item $R$ 的逆关系~$R^{-1}$；
+\item 相对积~$R \mid R$；
+\end{enumerate}
+你能找到一种方法来表达~$R$ 的传递闭包~$R^+$ 吗？
+\end{prob}
+
+\begin{prob}
+设~$\Lang{L}$ 是只含一个二元谓词符号~$<$ 的语言（当然除~$\eq$ 外，不含
+任何其他!!{constant}、!!{function}或!!{predicate}）。又设~$\Struct{N}$
+是满足 $\Domain{N} = \Nat$ 且
+$\Assign{<}{N} = \Setabs{\tuple{n,m}}{n < m}$ 的结构。证明：
+\begin{enumerate}
+\item $\{ 0 \}$ 在~$\Struct{N}$ 中可定义；
+\item $\{ 1 \}$ 在~$\Struct{N}$ 中可定义；
+\item $\{ 2 \}$ 在~$\Struct{N}$ 中可定义；
+\item 对每个~$n \in \Nat$，集合~$\{ n \}$ 在~$\Struct{N}$ 中可定义；
+\item $\Domain{N}$ 的每个有限子集都在~$\Struct{N}$ 中可定义；
+\item $\Domain{N}$ 的每个余有限子集都在~$\Struct{N}$ 中可定义（其中，
+  $X \subseteq \Nat$ 是余有限的，当且仅当 $\Nat \setminus X$ 有限）。
+\end{enumerate}
+\end{prob}
+
+
+\end{document}

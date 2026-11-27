@@ -1,0 +1,338 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: assignments
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{syn}{ass}
+
+\olsection{变元赋值}
+
+\begin{explain}
+!!{variable}赋值~$s$ 为\emph{每个}变元提供一个值，而变元有无穷多个。
+当然，其实没有必要给所有变元都赋值；我们这样要求，只是因为它会大大简化
+处理。项~$t$ 的值只取决于~$s$ 对~$t$ 中各!!{variable}的指派；
+!!{formula}~$!A$ 在某个!!{structure}中相对于~$s$ 是否得到满足，则只取决于
+~$s$ 对~$!A$ 的自由!!{variable}的指派。下面两个命题说明这一点。为精确表达
+“取决于”，我们将证明：任何两个在~$t$ 的所有变元上相同的变元赋值，都给出
+同一个项值；而任何两个在~$!A$ 的所有自由变元上相同的变元赋值，使~$!A$
+相对于其中一个得到满足，当且仅当它相对于另一个也得到满足。
+\end{explain}
+
+\begin{prop}\ollabel{prop:valindep}
+如果项~$t$ 中的!!{variable}都在 $x_1$、\dots、$x_n$ 之中，并且对
+$i = 1$、\dots、$n$ 有 $s_1(x_i) = s_2(x_i)$，那么
+$\Value{t}{M}[s_1] = \Value{t}{M}[s_2]$。
+\end{prop}
+
+\begin{proof}
+对~$t$ 的复杂度作归纳。基始情形中，$t$ 可以是一个!!{constant}，也可以是
+变元 $x_1$、\dots、$x_n$ 之一。如果 $t = c$，那么
+$\Value{t}{M}[s_1] = \Assign{c}{M} = \Value{t}{M}[s_2]$。如果
+$t = x_i$，由命题假设 $s_1(x_i) = s_2(x_i)$，所以
+$\Value{t}{M}[s_1] = s_1(x_i) = s_2(x_i) = \Value{t}{M}[s_2]$。
+
+对于归纳步骤，假设 $t = \Atom{f}{t_1, \dots, t_k}$，且该结论对
+$t_1$、\dots、$t_k$ 成立。那么
+\begin{align*}
+  \Value{t}{M}[s_1] & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_1] \\
+  & = \Assign{f}{M}(\Value{t_1}{M}[s_1], \dots, \Value{t_k}{M}[s_1]).
+\intertext{对于 $j = 1$、\dots、$k$，$t_j$ 的!!{variable}都在
+    $x_1$、\dots、$x_n$ 之中。由归纳假设，
+    $\Value{t_j}{M}[s_1] = \Value{t_j}{M}[s_2]$。因此，}
+\Value{t}{M}[s_1] & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_1] \\
+  & = \Assign{f}{M}(\Value{t_1}{M}[s_1], \dots, \Value{t_k}{M}[s_1]) \\
+  & = \Assign{f}{M}(\Value{t_1}{M}[s_2], \dots, \Value{t_k}{M}[s_2]) \\
+  & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_2] = \Value{t}{M}[s_2].
+\end{align*}
+\end{proof}
+
+\begin{prop}\ollabel{prop:satindep}
+如果 $!A$ 的自由!!{variable}都在 $x_1$、\dots、$x_n$ 之中，并且对
+$i = 1$、\dots、$n$ 有 $s_1(x_i) = s_2(x_i)$，那么
+$\Sat{M}{!A}[s_1]$ 当且仅当 $\Sat{M}{!A}[s_2]$。
+\end{prop}
+
+\begin{proof}
+对 $!A$ 的复杂度作归纳。在 $!A$ 为原子公式的基始情形中，$!A$ 可以是：
+\iftag{prvTrue}{$\ltrue$,}{}
+\iftag{prvFalse}{$\lfalse$,}{}
+由 $k$ 元谓词 $R$ 与项 $t_1$、\dots、$t_k$ 组成的
+$\Atom{R}{t_1, \dots, t_k}$，或者由项 $t_1$ 与~$t_2$ 组成的
+$\eq[t_1][t_2]$。在后两种情形中，我们只证明!!{biconditional}的正向，
+因为反向证明与之对称。
+
+\begin{enumerate}
+\tagitem{prvTrue}{%
+  \indcase{!A}{\ltrue}{$\Sat{M}{\indfrm}[s_1]$ 与
+    $\Sat{M}{\indfrm}[s_2]$ 均成立。}}{}
+
+\tagitem{prvFalse}{%
+  \indcase{!A}{\lfalse}{$\Sat/{M}{!A}[s_1]$ 与
+    $\Sat/{M}{!A}[s_2]$ 均成立。}}{}
+
+\item
+  \indcase{!A}{\Atom{R}{t_1, \ldots, t_k}}{设
+    $\Sat{M}{\indfrm}[s_1]$。那么
+    \[
+    \langle \Value{t_1}{M}[s_1], \ldots, \Value{t_k}{M}[s_1] \rangle
+    \in \Assign{R}{M}.
+    \]
+    对 $i = 1$、\dots、$k$，由 \olref{prop:valindep} 有
+    $\Value{t_i}{M}[s_1] = \Value{t_i}{M}[s_2]$。因此还有
+    \[
+    \langle \Value{t_1}{M}[s_2], \ldots, \Value{t_k}{M}[s_2] \rangle
+    \in \Assign{R}{M}.
+    \]
+    从而 $\Sat{M}{\indfrm}[s_2]$。}
+\item
+  \indcase{!A}{\eq[t_1][t_2]}{假设 $\Sat{M}{\indfrm}[s_1]$。
+    那么 $\Value{t_1}{M}[s_1] = \Value{t_2}{M}[s_1]$。所以，
+    \begin{align*}
+      \Value{t_1}{M}[s_2] & = \Value{t_1}{M}[s_1]
+      & \text{（由 \olref{prop:valindep}）} \\
+      & = \Value{t_2}{M}[s_1] 
+      & \text{（因为 $\Sat{M}{\eq[t_1][t_2]}[s_1]$）}\\
+      &= \Value{t_2}{M}[s_2]
+      & \text{（由 \olref{prop:valindep}），}
+    \end{align*}
+    故 $\Sat{M}{\eq[t_1][t_2]}[s_2]$。}
+\end{enumerate}
+
+现在假设：对所有复杂度低于~$!A$ 的!!{formula}~$!B$，
+$\Sat{M}{!B}[s_1]$ 当且仅当 $\Sat{M}{!B}[s_2]$。归纳步骤按照~$!A$ 的
+主联结词分类进行。在每种情形中，我们仍只证明!!{biconditional}的正向；
+反向证明与之对称。除量词情形外，我们都把归纳假设应用于~$!A$ 的
+子!!{formula}~$!B$。$!B$ 的自由变元包含在~$!A$ 的自由变元中。因此，
+如果 $s_1$ 与 $s_2$ 在~$!A$ 的自由变元上相同，它们在~$!B$ 的自由变元上
+也相同，归纳假设便可应用于~$!B$。
+
+\begin{enumerate}
+\tagitem{defNot}{}{%
+  \iftag{probNot}{%
+    \indcase!{!A}{\lnot !B}{}}{%
+    \indcase{!A}{\lnot !B}{若 $\Sat{M}{\indfrm}[s_1]$，则
+      $\Sat/{M}{!B}[s_1]$；由归纳假设，$\Sat/{M}{!B}[s_2]$，故
+      $\Sat{M}{\indfrm}[s_2]$。}}}
+
+\tagitem{defAnd}{}{%
+  \iftag{probAnd}{%
+    \indcase!{!A}{!B \land !C}{}}{%
+    \indcase{!A}{!B \land !C}{若 $\Sat{M}{\indfrm}[s_1]$，则
+      $\Sat{M}{!B}[s_1]$ 且 $\Sat{M}{!C}[s_1]$；由归纳假设，
+      $\Sat{M}{!B}[s_2]$ 且 $\Sat{M}{!C}[s_2]$。因此
+      $\Sat{M}{\indfrm}[s_2]$。}}}
+
+\tagitem{defOr}{}{%
+  \iftag{probOr}{%
+    \indcase!{!A}{!B \lor !C}{}}{%
+    \indcase{!A}{!B \lor !C}{若 $\Sat{M}{\indfrm}[s_1]$，则
+      $\Sat{M}{!B}[s_1]$ 或 $\Sat{M}{!C}[s_1]$。由归纳假设，
+      $\Sat{M}{!B}[s_2]$ 或 $\Sat{M}{!C}[s_2]$，故
+      $\Sat{M}{\indfrm}[s_2]$。}}}
+
+\tagitem{defIf}{}{%
+  \iftag{probIf}{%
+    \indcase!{!A}{!B \lif !C}{}}{%
+    \indcase{!A}{!B \lif !C}{若 $\Sat{M}{\indfrm}[s_1]$，则
+    $\Sat/{M}{!B}[s_1]$ 或 $\Sat{M}{!C}[s_1]$。由归纳假设，
+    $\Sat/{M}{!B}[s_2]$ 或 $\Sat{M}{!C}[s_2]$，故
+    $\Sat{M}{\indfrm}[s_2]$。}}}
+
+\tagitem{defIff}{}{%
+  \iftag{probIff}{%
+    \indcase!{!A}{!B \liff !C}{}}{%
+    \indcase{!A}{!B \liff !C}{若 $\Sat{M}{\indfrm}[s_1]$，则或者
+      $\Sat{M}{!B}[s_1]$ 且 $\Sat{M}{!C}[s_1]$，或者
+      $\Sat/{M}{!B}[s_1]$ 且 $\Sat/{M}{!C}[s_1]$。由归纳假设，或者
+      $\Sat{M}{!B}[s_2]$ 且 $\Sat{M}{!C}[s_2]$，或者
+      $\Sat/{M}{!B}[s_2]$ 且 $\Sat/{M}{!C}[s_2]$。无论哪种情形，
+      都有 $\Sat{M}{\indfrm}[s_2]$。}}}
+
+\tagitem{defEx}{}{%
+  \iftag{probEx}{%
+    \indcase!{!A}{\lexists[x][!B]}{}}{%
+    \indcase{!A}{\lexists[x][!B]}{若 $\Sat{M}{\indfrm}[s_1]$，则存在
+      $m \in \Domain{M}$，使 $\Sat{M}{!B}[\Subst{s_1}{m}{x}]$。令
+      $s_1' = \Subst{s_1}{m}{x}$ 且
+      $s_2' = \Subst{s_2}{m}{x}$。$!B$ 的自由变元都在
+      $x_1$、\dots、$x_n$ 与 $x$ 之中。由于 $s_1'$ 与 $s_2'$ 分别是
+      $s_1$ 与~$s_2$ 的 $x$-变体，并且由假设
+      $s_1(x_i) = s_2(x_i)$，所以 $s_1'(x_i) = s_2'(x_i)$。由
+      $s_1'$ 与~$s_2'$ 的定义，$s_1'(x) = s_2'(x) = m$。于是归纳假设
+      可应用于 $!B$ 以及 $s_1'$、$s_2'$，故 $\Sat{M}{!B}[s_2']$。
+      又因 $s_2' = \Subst{s_2}{m}{x}$，存在 $m \in \Domain{M}$ 使
+      $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$，从而
+      $\Sat{M}{\indfrm}[s_2]$。}}}
+
+\tagitem{defAll}{}{%
+  \iftag{probAll}{%
+    \indcase!{!A}{\lforall[x][!B]}{}}{%
+    \indcase{!A}{\lforall[x][!B]}{若 $\Sat{M}{\indfrm}[s_1]$，则对每个
+      $m \in \Domain{M}$，都有 $\Sat{M}{!B}[\Subst{s_1}{m}{x}]$。
+      我们要证明：对每个 $m \in \Domain{M}$，也都有
+      $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$。任取 $m \in \Domain{M}$，
+      并令 $s_1' = \Subst{s_1}{m}{x}$、
+      $s_2' = \Subst{s_2}{m}{x}$。于是 $\Sat{M}{!B}[s_1']$。
+      $!B$ 的自由变元都在 $x_1$、\dots、$x_n$ 与 $x$ 之中。由于
+      $s_1'$ 与 $s_2'$ 分别是 $s_1$ 与~$s_2$ 的 $x$-变体，并且由假设
+      $s_1(x_i) = s_2(x_i)$，所以 $s_1'(x_i) = s_2'(x_i)$。由
+      $s_1'$ 与~$s_2'$ 的定义，$s_1'(x) = s_2'(x) = m$。于是归纳假设
+      可应用于~$!B$ 以及~$s_1'$、$s_2'$，故 $\Sat{M}{!B}[s_2']$。
+      这对每个 $m \in \Domain{M}$ 都成立，即对所有
+      $m \in \Domain{M}$ 都有 $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$，
+      从而 $\Sat{M}{\indfrm}[s_2]$。}}}
+\end{enumerate}
+由归纳可知：只要 $!A$ 的自由!!{variable}都在 $x_1$、\dots、$x_n$ 中，
+并且对 $i = 1$、\dots、$n$ 有 $s_1(x_i)=s_2(x_i)$，就有
+$\Sat{M}{!A}[s_1]$ 当且仅当 $\Sat{M}{!A}[s_2]$。
+\end{proof}
+
+\begin{probtag}{probNot,probOr,probAnd,probIf,probIff,probEx,probAll}
+补全 \olref[fol][syn][ass]{prop:satindep} 的证明。
+\end{probtag}
+
+\begin{explain}
+!!{sentence}没有自由变元，所以任意两个变元赋值在任一句子的全部（零个）
+自由变元上都作出相同指派。刚刚证明的命题因而表明：一个!!{sentence}在
+某个结构中相对于某个变元赋值是否得到满足，完全不依赖该赋值。我们把这个
+事实记录下来。它说明了为什么下面可以定义!!{sentence}在!!{structure}中的
+满足，而不必提及变元赋值。
+\end{explain}
+
+\begin{cor}
+\ollabel{cor:sat-sentence}
+如果 $!A$ 是!!{sentence}，$s$ 是变元赋值，那么对每个变元赋值~$s'$，
+$\Sat{M}{!A}[s]$ 当且仅当 $\Sat{M}{!A}[s']$。
+\end{cor}
+
+\begin{proof}
+  任取变元赋值~$s'$。由于 $!A$ 是!!{sentence}，它没有自由变元，所以
+  每个变元赋值~$s'$ 都显然在~$!A$ 的所有自由变元上与~$s$ 作出相同指派。
+  因此 \olref{prop:satindep} 的条件得到满足，从而
+  $\Sat{M}{!A}[s]$ 当且仅当 $\Sat{M}{!A}[s']$。
+\end{proof}
+
+\begin{defn}
+\ollabel{defn:satisfaction}
+如果 $!A$ 是!!{sentence}，并且对所有变元赋值~$s$ 都有
+$\Sat{M}{!A}[s]$，就说!!{structure}~$\Struct M$ \emph{满足}~$!A$，
+记作 $\Sat{M}{!A}$。
+\end{defn}
+
+如果 $\Sat{M}{!A}$，也可以直接说\emph{$!A$ 在~$\Struct{M}$ 中为真}。
+满足概念可以从单个!!{sentence}自然地推广到!!{sentence}集。
+
+\begin{defn}
+\ollabel{defn:sat}
+如果 $\Gamma$ 是!!{sentence}集，并且对所有 $!A \in \Gamma$ 都有
+$\Sat{M}{!A}$，就说!!{structure}~$\Struct M$ \emph{满足}~$\Gamma$，
+记作 $\Sat{M}{\Gamma}$。
+\end{defn}
+
+\begin{prop}\ollabel{prop:sentence-sat-true}
+  设 $\Struct{M}$ 是!!{structure}，$!A$ 是!!{sentence}，$s$ 是变元赋值。
+  则 $\Sat{M}{!A}$ 当且仅当 $\Sat{M}{!A}[s]$。
+\end{prop}
+
+\begin{proof}
+留作练习。
+\end{proof}
+
+\begin{prob}
+证明 \olref[fol][syn][ass]{prop:sentence-sat-true}。
+\end{prob}
+
+\begin{prop}\ollabel{prop:sat-quant}
+  假设 $!A(x)$ 只含自由变元 $x$，且 $\Struct M$ 是!!{structure}。那么：
+  \begin{tagenumerate}{prvEx,prvAll}
+    \tagitem{prvEx}{$\Sat{M}{\lexists[x][!A(x)]}$ 当且仅当至少存在一个
+      变元赋值~$s$，使 $\Sat{M}{!A(x)}[s]$。}{}
+    \tagitem{prvAll}{$\Sat{M}{\lforall[x][!A(x)]}$ 当且仅当对所有变元赋值
+      ~$s$ 都有 $\Sat{M}{!A(x)}[s]$。}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+留作练习。
+\end{proof}
+
+\begin{prob}
+证明 \olref[fol][syn][ass]{prop:sat-quant}。
+\end{prob}
+
+\begin{prob}
+\DeclareRobustCommand{\VDash}{\mathrel{||}\joinrel\Relbar}  
+假设 $\Lang L$ 是一个不含!!{function}的语言。给定!!{structure}~$\Struct M$、
+!!{constant}~$c$ 与 $a \in \Domain M$，定义 $\Struct M[a/c]$ 为除
+$\Assign{c}{M[a/c]} = a$ 外均与~$\Struct M$ 相同的!!{structure}。对于
+!!{sentence}~$!A$，如下定义 $\Struct M \VDash !A$：
+\begin{enumerate}
+\tagitem{prvFalse}{%
+  \indcase{!A}{\lfalse}{$\Struct{M} \VDash \indfrm$ 不成立。}}{}
+
+\tagitem{prvTrue}{%
+  \indcase{!A}{\ltrue}{$\Struct{M} \VDash \indfrm$.}}{}
+
+\item \indcase{!A}{\Atom{R}{d_1, \dots, d_n}}{$\Struct M \VDash \indfrm$
+  当且仅当 $\langle \Assign{d_1}{M}, \dots, \Assign{d_n}{M} \rangle \in
+  \Assign{R}{M}$.}
+
+\item \indcase{!A}{\eq[d_1][d_2]}{$\Struct M \VDash \indfrm$ 当且仅当
+  $\Assign{d_1}{M} = \Assign{d_2}{M}$.}
+
+\tagitem{prvNot}{%
+  \indcase{!A}{\lnot !B}{$\Struct{M} \VDash \indfrm$ 当且仅当
+    $\Struct{M} \VDash {!B}$ 不成立。}}{}
+
+\tagitem{prvAnd}{%
+  \indcase{!A}{(!B \land !C)}{$\Struct{M} \VDash \indfrm$ 当且仅当
+    $\Struct{M} \VDash!B$ 且 $\Struct{M} \VDash !C$。}}{}
+
+\tagitem{prvOr}{%
+  \indcase{!A}{(!B \lor !C)}{$\Struct{M} \VDash \indfrm$ 当且仅当
+    $\Struct{M} \VDash !B$ 或 $\Struct{M} \VDash !C$（或二者皆成立）。}}{}
+
+\tagitem{prvIf}{%
+  \indcase{!A}{(!B \lif !C)}{$\Struct{M} \VDash \indfrm$ 当且仅当
+    $\Struct {M} \VDash !B$ 不成立，或 $\Struct M \VDash !C$
+    （或二者皆成立）。}}{}
+
+\tagitem{prvIff}{%
+  \indcase{!A}{(!B \liff !C)}{$\Struct{M} \VDash {\indfrm}$ 当且仅当
+    $\Struct{M} \VDash {!B}$ 与 $\Struct{M} \VDash {!C}$ 二者皆成立，
+    或二者皆不成立。}}{}
+
+\tagitem{prvAll}{%
+  \indcase{!A}{\lforall[x][!B]}{若 $c$ 不在~$!B$ 中出现，则
+    $\Struct{M} \VDash {\indfrm}$ 当且仅当对所有 $a \in \Domain{M}$，
+    都有 $\Struct{M[a/c]} \VDash \Subst{!B}{c}{x}$。}}{}
+
+\tagitem{prvEx}{%
+  \indcase{!A}{\lexists[x][!B]}{若 $c$ 不在~$!B$ 中出现，则
+  $\Struct{M} \VDash {\indfrm}$ 当且仅当存在 $a \in \Domain M$，使
+  $\Struct{M[a/c]} \VDash \Subst{!B}{c}{x}$。}}{}
+\end{enumerate}
+设 $x_1$、\dots、$x_n$ 是~$!A$ 的全部自由!!{variable}，
+$c_1$、\dots、$c_n$ 是不在~$!A$ 中出现的常元符号，
+$a_1$、\dots、$a_n \in \Domain M$，并且 $s(x_i) = a_i$。
+
+证明 $\Sat{M}{!A}[s]$ 当且仅当 $\Struct M[a_1/c_1,\dots,a_n/c_n]
+\VDash \Subst{\Subst{!A}{c_1}{x_1}\dots}{c_n}{x_n}$。
+
+（本题说明，可以为一阶逻辑给出一种不使用变元赋值的语义。）
+\end{prob}
+
+\begin{prob}
+假设 $f$ 是一个不在~$!A(x,y)$ 中出现的函数符号。证明：存在
+!!{structure}~$\Struct{M}$ 使
+$\Sat{M}{\lforall[x][\lexists[y][!A(x,y)]]}$，当且仅当存在~$\Struct M'$
+使 $\Sat{M'}{\lforall[x][!A(x,f(x))]}$。
+
+（本题是所谓斯科伦定理的一个特例；$\lforall[x][!A(x,f(x))]$ 称为
+$\lforall[x][\lexists[y][!A(x,y)]]$ 的一个\emph{斯科伦标准形}（Skolem normal form）。）
+\end{prob}
+
+\end{document}

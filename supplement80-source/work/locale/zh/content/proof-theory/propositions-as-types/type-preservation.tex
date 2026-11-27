@@ -1,0 +1,99 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: type-preservation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{int}{pty}{tpr}
+
+\olsection{类型保持}
+
+前述归约转换与置换转换也可直接为系统 \Log{tN2ip} 和 \Log{tN3ip} 定义。
+在系统 \Log{tN3ip} 中，lambda 项~$N$ 相对于语境~$\Gamma$ 的类型定义为
+!!{formula}~$!A$，其中 $\Gamma \Sequent N : !A$ 在 \Log{tN3ip} 中有
+!!a{proof}。lambda 项的 $\beta$-归约规则与!!{proof}的归约转换和
+置换转换完全对应，由此得到一个重要结论：lambda 项相对于语境~$\Gamma$ 的
+类型在 $\beta$-转换后保持不变。这一性质称为\emph{类型保持}（type preservation）。
+
+\begin{prop}
+若 $N$ 相对于 $\Gamma$ 的类型为~$!A$，且 $N \redone N'$，则 $N'$ 相对于
+$\Gamma$ 的类型也为~$!A$。
+\end{prop}
+
+\begin{proof}
+  对~$N$ 以及 $\Gamma \Sequent N : !A$ 的!!{proof}~$\delta$ 的高度作归纳，
+  容易证明如下结论：若 $M$ 是~$N$ 的子项，则 $\delta$ 含有一个以
+  $\Gamma' \Sequent M : !B$ 结束的子!!{proof}~$\delta_1$。若 $M$ 是可约式，
+  则可对~$\delta_1$ 应用某个转换。对~$\delta_1$ 施行归约，得到
+  $\Gamma' \Sequent M' : !B$ 的!!a{proof}~$\delta_1'$。考察
+  \Log{tN3ip} 的各个转换可知，$M'$ 正是 $M$ 的收缩式。在~$\delta$ 中以
+  $\delta_1'$ 替换 $\delta_1$，便得到 $\Gamma \Sequent N' : !A$ 的
+  !!a{proof}~$\delta'$；其中 $N'$ 是在~$N$ 中以~$M'$ 替换子项~$M$ 所得。
+
+  例如，考虑 \Intro{\land} 后接 \Elim{\land} 的归约转换：
+  \[
+  \bottomAlignProof
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_1 : !B_1$
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_2 : !B_2$
+  \RightLabel{\Intro{\land}}
+  \BinaryInf$\Gamma \fCenter \pair{N_1}{N_2} : !B_1 \land !B_2$
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInf$\Gamma \fCenter \proj{i}{\pair{N_1}{N_2}} : !B_i$
+  \DisplayProof
+  \quad\redone\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_i : !B_i$
+  \DisplayProof
+  \]
+  右侧!!{proof}~$\delta_1'$ 的证明项为 $N_i$；它恰是对左侧!!{proof}
+  $\delta_1$ 的证明项 $\proj{i}{\pair{N_1}{N_2}}$ 应用
+  $\beta$-转换所得的结果。
+
+  再考虑 \Intro{\lif} 后接 \Elim{\lif} 的推理，以及对它施行的归约转换：
+  \begin{multline*}
+  \bottomAlignProof
+  \AxiomC{$\delta_2$}
+  \Deduce$x: !B_1, \Gamma \fCenter N : !B_2$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter \lambd[\typeof{x}{!B_1}][N] : !B_1 \lif !B_2$
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \Deduce$\Gamma \fCenter M : !B_1$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$\Gamma \fCenter (\lambd[\typeof{x}{!B_1}][N] M) : !B_2$
+  \DisplayProof
+  \quad\redone\\
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \Deduce$\Gamma \fCenter M : !B_1$
+  \RightLabel{$\Subst{\delta_2}{\delta_3}{x:!B_1}$}
+  \Deduce$\Gamma \fCenter \Subst{N}{M}{x} : !B_2$
+  \DisplayProof
+  \end{multline*}
+  右侧!!{proof}的证明项仍恰是对左侧!!{proof}的证明项施行
+  $\beta$-归约所得的结果。当然，还须对~$\delta_2$ 的高度作归纳来仔细验证：
+  在~$\delta_2$ 中，以 $\Gamma \Sequent M:!B_1$ 的!!{proof}~$\delta_3$
+  替换所有形如 $\Gamma' \Sequent x:!B_1$ 的公理，确实得到
+  $\Gamma \Sequent \Subst{N}{M}{x} : !B_2$ 的!!a{proof}
+  $\Subst{\delta_2}{\delta_3}{x:!B_1}$。
+\end{proof}
+
+!!{proof}与 lambda 项之间的紧密对应还有另一个推论。设 $N$ 是相对于
+语境~$\Gamma$ 具有类型 $!A$ 的 lambda 项，且含有可约式~$M$（即 $N$ 不是
+范式），则 $\Gamma \Sequent N : !A$ 所对应的 \Log{tN3ip}
+证明~$\delta$ 含有一个可应用转换的子!!{proof}（其末端为
+$\Gamma' \Sequent M:!B$）。若以 $M$ 的收缩式替换 $M$ 而有
+$N \redone N'$，则对~$\delta$ 施行相应归约的结果是
+$\Gamma \Sequent N' : !A$ 的!!a{proof}。因此，每个不是范式的 lambda 项
+都能 $\beta$-归约到另一个项。这一性质称为\emph{进展性}（progress）。
+
+进展性与类型保持共同保证，lambda 项的 $\beta$-归约绝不会“卡住”：若一项
+类型良好且不是范式，它就能归约到另一个类型良好的项（并且类型相同）。
+
+\end{document}

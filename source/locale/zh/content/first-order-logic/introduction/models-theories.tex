@@ -1,0 +1,53 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: models-theories
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{int}{mod}
+
+\olsection{模型与理论}
+
+定义一阶逻辑的句法和语义后，就可以研究!!{structure}和各种语义概念的性质；
+还可以定义并研究!!{derivation}系统。给定一个!!{sentence}集，我们可以问：
+哪些!!{structure}使该集合中的所有!!{sentence}为真？给定!!{sentence}集
+~$\Gamma$，满足其中所有句子的!!a{structure}~$\Struct{M}$ 称为
+\emph{~$\Gamma$ 的模型}。我们可以从~$\Gamma$ 出发寻找它的模型——这些模型
+是什么样？必须多大或多小？也可以从单个!!{structure}或一族!!{structure}
+出发，问哪些!!{sentence}在其中为真。是否存在一组!!{sentence}能够
+\emph{刻画}这些!!{structure}，也就是说，恰好只有这些结构使它们都为真？
+这类问题属于\emph{模型论}（model theory）。它们也构成\emph{公理化方法}（axiomatic method）的基础：用一个
+!!{sentence}集——即一个理论（theory）的公理——描述一类!!{structure}。这种方法之所以
+可行，是因为恰好那些由公理在一阶逻辑中语义蕴涵的!!{sentence}，会在公理的
+所有模型中为真。
+
+看一个很简单的例子：预序。预序是关系~$R$，它定义在某个集合~$A$ 上且
+既自反又传递。
+集合~$A$ 连同其上的二元关系 $R \subseteq A \times A$，恰好给出了只有一个
+二元关系符号~$\Obj P$ 的一阶语言所需的!!a{structure}：令
+$\Domain{M} = A$ 且 $\Assign{\Obj P}{M} = R$。由于 $R$ 是预序，因而自反且
+传递；我们可以找到一个表达这些性质的一阶逻辑!!{sentence}集~$\Gamma$：
+\begin{align*}
+  & \lforall[\Obj v_0][\Atom{\Obj P}{\Obj v_0,\Obj v_0}]\\
+  & \lforall[\Obj v_0][\lforall[\Obj v_1][\lforall[\Obj v_2][((\Atom{\Obj P}{\Obj v_0,\Obj v_1} \land \Atom{\Obj P}{\Obj v_1,\Obj v_2}) \lif \Atom{\Obj P}{\Obj v_0,\Obj v_2})]]]
+\end{align*}
+这两个!!{sentence}正是“对任意~$x$，$Rxx$”（$R$ 自反）和“每当 $Rxy$ 且
+$Ryz$ 时也有 $Rxz$”（$R$ 传递）的符号化。可见，!!a{structure}~
+$\Struct{M}$ 是这两个!!{sentence}组成的~$\Gamma$ 的模型，当且仅当 $R$
+（即 $\Assign{\Obj P}{M}$）是~$A$（即 $\Domain{M}$）上的预序。换言之，
+$\Gamma$ 的模型恰好是各个预序。所有预序共有的、能在只以~$\Obj P$ 为
+!!{predicate}的一阶语言中表达的任何性质（例如上面的自反性与传递性），
+都由~$\Gamma$ 中两个!!{sentence}语义蕴涵，反之亦然。因此，对~$\Gamma$
+的模型证明的任何结论，也就是对所有预序证明的结论。
+
+对任何特定理论及其模型类（例如~$\Gamma$ 与所有预序），相应一阶语言能
+表达什么、不能表达什么，都会产生有趣的问题。有些!!{structure}的性质对
+所有语言和模型类都很重要，即关于!!{domain}大小的性质。例如，总能表达
+!!{domain}恰含 $n$ 个!!{element}，其中任意~$n \in \PosInt$；也能用一个
+含无限多个!!{sentence}的集合表达!!{domain}是无限的。但不能表达论域是
+有限的，也不能表达论域是!!{nonenumerable}的。一阶语言的这些局限性是
+紧致性定理与勒文海姆--斯科伦定理的推论。
+
+\end{document}

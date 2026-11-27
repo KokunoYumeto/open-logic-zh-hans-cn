@@ -1,0 +1,44 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: ce-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{ces}
+\olsection{可计算枚举集合}
+
+\begin{defn}
+若一个集合为空集，或是某个可计算函数的值域，就称它\emph{可计算枚举}。
+\end{defn}
+
+\begin{history}
+可计算枚举集合（computably enumerable set）也称为\emph{递归可枚举}集合（recursively enumerable set）。后者是原来的术语；如今
+这两种说法都很常见，缩写“c.e.”和“r.e.”也都通用。
+\end{history}
+
+\begin{explain}
+请思考这个定义的含义，以及这一术语为什么贴切。其想法是：若 $S$ 是
+可计算函数~$f$ 的值域，则
+\[
+S=\{f(0),f(1),f(2),\dots\},
+\]
+所以可以把 $f$ 看作在“枚举”$S$ 的元素。注意，按照定义，$f$ 不必是
+递增函数，也就是说，枚举不必按递增次序进行。事实上，$f$ 甚至不必是
+单射；换言之，在对 $S$ 的枚举 $f(0),f(1),f(2),\dots{}$ 中允许出现
+重复项。例如，常值函数 $f(x)=0$ 枚举集合 $\{0\}$。
+\end{explain}
+
+每个可计算集合都是可计算枚举的。为此，设 $S$ 可计算。若 $S$ 为空集，
+那么按定义它可计算枚举。否则，任取 $a\in S$，并定义
+\[
+f(x) =
+\begin{cases}
+x & \text{若 $\Char{S}(x)=1$} \\
+a & \text{否则。}
+\end{cases}
+\]
+于是 $f$ 是可计算函数，而 $S$ 正是~$f$ 的值域。
+
+\end{document}

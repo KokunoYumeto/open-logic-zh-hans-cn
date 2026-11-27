@@ -1,0 +1,67 @@
+% Part: intuitionistic-logic
+% Chapter: soundness-completeness
+% Section: canonical-model
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{int}{sc}{mod}
+
+\olsection{典范模型}
+
+模型中的世界取作自然数的有限序列~$\sigma$，即
+$\sigma \in \Nat^*$。注意，$\Nat^*$ 按如下方式归纳定义：
+\begin{enumerate}
+\item $\emptyseq \in \Nat^*$。
+\item 如果~$\sigma \in \Nat^*$ 且~$n \in \Nat$，那么
+  $\sigma.n \in \Nat^*$（其中~$\sigma.n$ 是
+  $\sigma \concat \tuple{n}$，而~$\sigma \concat \sigma'$ 是
+  $\sigma$ 与~$\sigma'$ 的连接）。
+\item 除此以外，没有元素属于~$\Nat^*$。
+\end{enumerate}
+因此，可以用~$\Nat^*$ 给出归纳定义。
+
+把所有!!{formula}的有序对枚举为
+$\tuple{!B_1, !C_1}$、$\tuple{!B_2, !C_2}$、\dots。给定
+!!{formula}集~$\Delta$，按如下方式对~$\Delta(\sigma)$ 作归纳定义：
+\begin{enumerate}
+\item $\Delta(\emptyseq) = \Delta$；
+\item $\Delta(\sigma.n) = {}$
+  \[
+  \begin{cases}
+    (\Delta(\sigma) \cup \{!B_n\})^* &
+    \text{如果 $\Delta(\sigma) \cup \{!B_n\} \Proves/ !C_n$} \\
+    \Delta(\sigma) & \text{否则。}
+  \end{cases}
+  \]
+\end{enumerate}
+这里，$(\Delta(\sigma) \cup \{!B_n\})^*$ 表示把
+\olref[lin]{lem:lindenbaum} 应用于集合
+$\Delta(\sigma) \cup \{!B_n\}$ 与!!{formula}~$!C_n$ 后所得的素集。
+注意，按照这个定义，如果
+$\Delta(\sigma) \cup \{!B_n\} \Proves/ !C_n$，那么
+$\Delta(\sigma.n) \Proves !B_n$ 且
+$\Delta(\sigma.n) \Proves/ !C_n$。还要注意，对任意~$n$ 都有
+$\Delta(\sigma) \subseteq \Delta(\sigma.n)$。如果~$\Delta$ 是素集，
+那么对所有~$\sigma$，$\Delta(\sigma)$ 都是素集。
+
+\begin{defn}\ollabel{defn:canonical-model}
+  假设~$\Delta$ 是素集。$\Delta$ 的\emph{典范模型}
+  $\mModel{M(\Delta)}$ 定义如下：
+  \begin{enumerate}
+  \item $W = \Nat^*$，即自然数的有限序列集。
+  \item $R$ 是如下偏序：$R\sigma\sigma'$ 当且仅当~$\sigma$ 是
+    $\sigma'$ 的初始段（即对某个序列~$\sigma''$ 有
+    $\sigma' = \sigma \concat \sigma''$）。
+  \item $V(p) = \Setabs{\sigma}{p \in \Delta(\sigma)}$。
+  \end{enumerate}
+\end{defn}
+
+容易验证~$R$ 确实是偏序，而且~$V$ 满足单调性条件。由
+$\Delta(\sigma) \subseteq \Delta(\sigma.n)$，对把~$\sigma$ 延长为
+$\sigma'$ 所需的后缀长度作归纳可得：只要~$R\sigma\sigma'$，就有
+$\Delta(\sigma) \subseteq \Delta(\sigma')$。
+
+\end{document}
+

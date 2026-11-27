@@ -1,0 +1,40 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: soundness-identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{tab}{sid}
+
+\olsection{含\usetoken{S}{identity}时的可靠性}
+
+\begin{prop}
+带同一性规则的!!^{tableau}是可靠的：任何闭合!!{tableau}都不可满足。
+\end{prop}
+
+\begin{proof}
+与前面一样，只需证明：若一棵!!{tableau}有一个可满足分支，则对该分支应用任一
+~$\eq$ 规则所得的分支也可满足。令 $\Gamma$ 为该分支上的带符号!!{formula}集，
+令 $\Struct{M}$ 为满足~$\Gamma$ 的!!{structure}。
+
+设使用~$\eq$ 扩展该分支，即添加带符号!!{formula}
+~$\sFmla{\True}{\eq[t][t]}$。显然 $\Sat{M}{\eq[t][t]}$，所以 $\Struct{M}$ 也
+满足 $\Gamma \cup \{\sFmla{\True}{\eq[t][t]}\}$。
+
+若使用 $\TRule{\True}{\eq}$ 扩展分支，就添加带符号!!{formula}
+~$\sFmla{\True}{!A(t_2)}$；而 $\Gamma$ 同时含有
+~$\sFmla{\True}{\eq[t_1][t_2]}$ 和 $\sFmla{\True}{!A(t_1)}$。所以
+$\Sat{M}{\eq[t_1][t_2]}$ 且 $\Sat{M}{!A(t_1)}$。令 $s$ 为满足
+$s(x) = \Value{t_1}{M}$ 的变元指派。由
+\olref[syn][ass]{prop:sentence-sat-true}，$\Sat{M}{!A(t_1)}[s]$。由于
+$\varAssign{s}{s}{x}$，由 \olref[syn][ext]{prop:ext-formulas}，
+$\Sat{M}{!A(x)}[s]$。又因 $\Sat{M}{\eq[t_1][t_2]}$，有
+$\Value{t_1}{M} = \Value{t_2}{M}$，故 $s(x) = \Value{t_2}{M}$。再次应用
+\olref[syn][ext]{prop:ext-formulas}，得到 $\Sat{M}{!A(t_2)}[s]$。由
+\olref[syn][ass]{prop:sentence-sat-true}，$\Sat{M}{!A(t_2)}$。
+$\TRule{\False}{\eq}$ 的情形类似。
+\end{proof}
+
+\end{document}

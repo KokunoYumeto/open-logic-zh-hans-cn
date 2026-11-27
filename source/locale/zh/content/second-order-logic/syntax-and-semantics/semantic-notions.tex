@@ -1,0 +1,37 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sol}{syn}{sem}
+\olsection{语义概念}
+
+\begin{explain}
+二阶逻辑中的三个核心逻辑概念——\emph{有效性}、\emph{蕴涵}与
+\emph{可满足性}——与一阶逻辑中的定义方式相同，区别只在于底层满足关系
+现在是二阶!!{formula}的满足关系。当然，二阶!!{sentence}就是所有变元
+（包括谓词变元和函数变元）都受到约束的!!a{formula}。
+\end{explain}
+
+\begin{defn}[有效性]
+句子~$!A$ \emph{有效}，记作~$\Entails !A$，当且仅当对每个
+!!{structure}~$\Struct M$ 都有~$\Sat{M}{!A}$。
+\end{defn}
+
+\begin{defn}[蕴涵]
+句子集~$\Gamma$ \emph{蕴涵}句子~$!A$，记作
+$\Gamma\Entails !A$，当且仅当对每个满足~$\Sat{M}{\Gamma}$ 的
+!!{structure}~$\Struct M$，都有~$\Sat{M}{!A}$。
+\end{defn}
+
+\begin{defn}[可满足性]
+若对某个!!{structure}~$\Struct M$ 有~$\Sat{M}{\Gamma}$，就称句子集
+$\Gamma$ \emph{可满足}；若~$\Gamma$ 不可满足，则称它
+\emph{不可满足}。
+\end{defn}
+
+\end{document}
+

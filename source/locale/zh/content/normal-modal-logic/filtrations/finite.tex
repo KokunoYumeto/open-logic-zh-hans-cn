@@ -1,0 +1,40 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: finite
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{fil}{fin}
+
+\olsection{过滤是有限的}
+
+我们已经对任意对子!!{formula}封闭的集合~$\Gamma$ 定义了过滤。定义本身
+并不保证过滤是有限的。事实上，当~$\Gamma$ 无限时（例如它是所有
+!!{formula}组成的集合），过滤完全可能是无限的。但是，若~$\Gamma$
+有限（例如它是某个给定!!{formula}~$!A$ 的子!!{formula}集），则通过
+$\Gamma$ 的任何过滤也都有限。
+
+\begin{prop}\ollabel{prop:filt-are-finite}
+  若~$\Gamma$ 有限，则模型~$\mModel{M}$ 通过~$\Gamma$ 的任何过滤
+  $\mModel{M^*}$ 也有限。
+\end{prop}
+
+\begin{proof}
+  $W^*$ 的大小就是等价关系~$\equiv$ 的不同等价类~$[w]$ 的个数。同一
+  等价类中的任意两个世界~$u$、$v$，即任意满足 $u\equiv v$ 的
+  $u$、$v$，都在~$\Gamma$ 的所有!!{formula}~$!A$ 上取值相同：
+  每个 $!A\in\Gamma$ 要么在~$u$ 和~$v$ 处都为真，要么在二者处都
+  不为真。因此，每个等价类~$[w]$ 对应于~$\Gamma$ 的一个子集，即在
+  $[w]$ 中各世界处为真的所有 $!A\in\Gamma$ 组成的集合。不同等价类
+  $[u]$ 与~$[v]$ 不会对应同一个~$\Gamma$ 的子集。因为若在~$u$ 处
+  为真的!!{formula}集与在~$v$ 处为真的相同，则~$u$ 与~$v$ 在
+  $\Gamma$ 的所有公式上取值一致，即 $u\equiv v$；于是
+  $[u]=[v]$。所以存在从~$W^*$ 到~$\Pow{\Gamma}$ 的!!a{injective}
+  映射，从而
+  $\card{W^*}\leq\card{\Pow{\Gamma}}$。因此，若~$\Gamma$ 含有
+  $n$ 个公式，则~$W^*$ 的基数不超过~$2^n$。
+\end{proof}
+
+\end{document}

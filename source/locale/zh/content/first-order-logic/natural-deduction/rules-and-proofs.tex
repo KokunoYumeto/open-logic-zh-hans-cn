@@ -1,0 +1,42 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: rules-and-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{ntd}{rul}}
+      {\olfileid[zh]{pl}{ntd}{rul}}
+
+\olsection{规则与\usetoken{P}{derivation}}
+
+\begin{explain}
+自然演绎系统旨在紧密模拟数学证明中的非形式推理（所以它多少显得“自然”）。
+自然演绎证明从假设开始，随后应用推理规则。\Intro{\lnot}、
+\Intro{\lif}、\iftag{FOL}{\Elim{\lor} 和 \Elim{\lexists}}{\Elim{\lor}}
+推理规则会“!!{discharged}”假设；为清楚起见，已解除假设\iftag{notFOL}{（discharged assumption）}{}的标号写在相应推理旁边。
+\end{explain}
+
+\begin{defn}[假设]
+\emph{假设}是任一分支最顶端位置上的任何!!{sentence}。
+\end{defn}
+
+自然演绎中的!!^{derivation}是由!!{sentence}组成的特定树：最顶端的!!{sentence}
+是假设；若一个!!{sentence}位于另外一个、两个或三个句子下方，它就必须由一条
+推理规则正确推出。推理上方的!!{sentence}称为该推理的\emph{前提}，下方的
+!!{sentence}称为\emph{结论}。规则成对出现：每个!!{operator}各有一条引入规则和
+一条消去规则。它们或在结论中引入一个!!{operator}，或从规则的某个前提中消去\iftag{notFOL}{（elimination）}{}
+一个!!{operator}。有些规则允许\emph{!!{discharged}}某一类假设。为了标明哪次推理
+解除了哪个假设，我们同时给假设和推理加上标号，并把假设写成
+“$\Discharge{!A}{n}$”。
+
+% Only include this sentence is on of \land, lor, lif or lnot is defined.
+
+\iftag{notprvNot,notprvAnd,notprvOr,notprvIf}{}%
+	{通常会考察所有!!{operator} $\land$、$\lor$、$\lif$、$\lnot$ 和 $\lfalse$ 的规则，即使其中一些是定义出来的。}
+
+
+
+\end{document}

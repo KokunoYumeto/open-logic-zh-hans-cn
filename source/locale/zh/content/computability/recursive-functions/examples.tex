@@ -1,0 +1,182 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: examples
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{rec}{exa}
+\olsection{原始递归函数的例子}
+
+
+我们已经有一些原始递归函数的例子，即加法函数~$\Add$ 与乘法函数
+$\Mult$。恒等函数 $\fn{id}(x)=x$ 是原始递归的，因为它就是
+$\Proj{1}{0}$。常值函数 $\fn{const}_n(x)=n$ 也是原始递归的，因为它们可
+由 $\Zero$ 与 $\Succ$ 反复复合而得。当原始递归定义需要常数时，这一点
+很有用。例如，函数 $f(x)=2\cdot x$ 可由 $\fn{const}_2(x)$ 与乘法通过
+复合得到：
+$f(x)=\Mult(\fn{const}_2(x),\Proj{1}{0}(x))$。下文将反复使用这一技巧。
+
+\begin{prop}
+  乘方函数 $\fn{exp}(x,y)=x^y$ 是原始递归的。
+\end{prop}
+
+\begin{proof}
+  可如下原始递归地定义 $\fn{exp}$：
+  \begin{align*}
+    \fn{exp}(x, 0) & = 1\\
+    \fn{exp}(x, y+1) & = \Mult(x, \fn{exp}(x,y)).
+    \intertext{严格地说，这还不是由原始递归函数给出的递归定义。正式写法为}
+    \fn{exp}(x, 0) & = f(x)\\
+    \fn{exp}(x, y+1) & = g(x, y, \fn{exp}(x,y)).
+    \intertext{其中}
+    f(x) & = \Succ(\Zero(x)) = 1\\
+    g(x, y, z) & = \Mult(\Proj{3}{0}(x, y, z), \Proj{3}{2}(x, y, z)) = x \cdot z
+  \end{align*}
+  因而 $f$ 与 $g$ 都由原始递归函数通过复合定义。
+\end{proof}
+
+\begin{prop}
+  由下式定义的前驱函数 $\fn{pred}(y)$
+  \[
+  \fn{pred}(y) = \begin{cases}
+    0 & \text{若 $y=0$}\\
+    y-1 & \text{否则}
+  \end{cases}
+  \]
+  是原始递归的。
+\end{prop}
+
+\begin{proof}
+ 注意
+ \begin{align*}
+   \fn{pred}(0) & = 0 \text{，且}\\
+   \fn{pred}(y+1) & = y.
+ \end{align*}
+ 这几乎是一个原始递归定义。严格地说，它不符合原始递归定义的模式，因为
+ 该模式要求至少有一个额外参数~$x$。还有一点特别之处：定义
+ $\fn{pred}(y+1)$ 时实际上并未使用 $\fn{pred}(y)$。不过，可先定义
+ $\fn{pred}'(x,y)$：
+ \begin{align*}
+   \fn{pred}'(x, 0) & = \Zero(x) = 0,\\
+   \fn{pred}'(x, y+1) & = \Proj{3}{1}(x, y, \fn{pred'}(x, y)) = y.
+ \end{align*}
+再由它通过复合定义 $\fn{pred}$，例如令
+$\fn{pred}(x)=\fn{pred}'(\Zero(x),\Proj{1}{0}(x))$。
+\end{proof}
+
+\begin{prop}
+  阶乘函数 $\fn{fac}(x)=\fact{x}=1\cdot2\cdot3\cdot\dots\cdot x$
+  是原始递归的。
+\end{prop}
+
+\begin{proof}
+  显然的原始递归定义是
+  \begin{align*}
+    \fn{fac}(0) &= 1\\
+    \fn{fac}(y+1) & = \fn{fac}(y) \cdot (y+1).
+    \intertext{正式地，必须先定义二元函数 $h$}
+    h(x, 0) & = \fn{const}_1(x)\\
+    h(x, y+1) & = g(x, y, h(x, y))
+    \intertext{其中 $g(x,y,z)=\Mult(\Proj{3}{2}(x,y,z),
+      \Succ(\Proj{3}{1}(x,y,z)))$，然后令}
+    \fn{fac}(y) & = h(\Proj{1}{0}(y), \Proj{1}{0}(y)) = h(y,y).
+  \end{align*}
+  此后记法将稍宽松一些，不再每次都写出由复合与原始递归构成的正式定义。
+\end{proof}
+
+\begin{prop}
+  由下式定义的截断减法 $x\tsub y$
+  \[
+  x \tsub y = \begin{cases}
+    0 & \text{若 $x<y$}\\
+    x-y & \text{否则}
+  \end{cases}
+  \]
+  是原始递归的。
+\end{prop}
+
+\begin{proof}
+  有
+  \begin{align*}
+    x \tsub 0 & = x\\
+    x \tsub (y+1) & = \fn{pred}(x \tsub y) 
+  \end{align*}
+\end{proof}
+
+\begin{prop}
+ $x$ 与 $y$ 之间的距离 $\left|x-y\right|$ 是原始递归的。
+\end{prop}
+
+\begin{proof}
+  由于 $\left|x-y\right|=(x\tsub y)+(y\tsub x)$，距离可由原始递归的
+  $+$ 与 $\tsub$ 通过复合定义。
+\end{proof}
+
+\begin{prop}
+  $x$ 与 $y$ 的最大值 $\fn{max}(x,y)$ 是原始递归的。
+\end{prop}
+
+\begin{proof}
+  可由 $+$ 与 $\tsub$ 通过复合定义 $\fn{max}(x,y)$：
+  \[
+  \fn{max}(x,y) \defis x + (y \tsub x).
+  \]
+  若 $x$ 是最大值，即 $x\ge y$，则 $y\tsub x=0$，故
+  $x+(y\tsub x)=x+0=x$。若 $y$ 是最大值，则 $y\tsub x=y-x$，故
+  $x+(y\tsub x)=x+(y-x)=y$。
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:min-pr}
+  $x$ 与 $y$ 的最小值 $\fn{min}(x,y)$ 是原始递归的。
+\end{prop}
+
+\begin{proof}
+  留作习题。
+\end{proof}
+
+\begin{prob}
+  证明 \olref[cmp][rec][exa]{prop:min-pr}。
+\end{prob}
+
+\begin{prob}
+证明
+\[
+f(x, y) =
+2^{(2^{\iddots^{2^{x}}})}\raisebox{1ex}{\bigg\rbrace}
+\raisebox{1ex}{\text{共 $y$ 个 $2$}}\]
+是原始递归的。
+\end{prob}
+
+\begin{prob}
+证明整数除法 $d(x,y)=\lfloor x/y\rfloor$（即舍去小数点后全部内容的
+除法）是原始递归的。规定 $y=0$ 时 $d(x,y)=0$。使用原始递归与复合，
+给出~$d$ 的显式定义。
+\end{prob}
+
+\begin{prop}
+原始递归函数集对以下两种运算封闭：
+\begin{enumerate}
+\item 有限和：若 $f(\vec x,z)$ 是原始递归的，则下列函数也是原始递归的：
+\[
+g(\vec x, y) \defis \sum_{z = 0}^y f(\vec x, z).
+\]
+\item 有限积：若 $f(\vec x,z)$ 是原始递归的，则下列函数也是原始递归的：
+\[
+h(\vec x, y) \defis \prod_{z = 0}^y f(\vec x, z).
+\]
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+例如，有限和由以下方程递归定义：
+\begin{align*}
+  g(\vec x, 0) & = f(\vec x, 0)\\
+  g(\vec x, y+1) & = g(\vec x, y) + f(\vec x, y+1).
+\end{align*}
+\end{proof}
+
+
+\end{document}

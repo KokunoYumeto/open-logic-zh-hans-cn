@@ -1,0 +1,33 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: c
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{req}{cee}
+\olsection{函数类~$C$}
+
+令~$C$ 为包含下列函数的最小函数集：
+\begin{enumerate}
+\item 零函数~$0$；
+\item 后继函数；
+\item 加法；
+\item 乘法；
+\item 投影函数；
+\item 相等关系的特征函数~$\Char{=}$。
+\end{enumerate}
+并要求它在下列运算下封闭：
+\begin{enumerate}
+\item 复合；
+\item 施于正规函数的无界搜索。
+\end{enumerate}
+最后一个限制只是说：仅当结果是全函数时，才可以使用~$\mu$ 运算。将此定义
+与\emph{一般递归}函数的定义比较：这里加入了加法、乘法和~$\Char{=}$，
+却去掉了原始递归。
+
+$C$ 中的每个函数显然都是递归的，因为加法、乘法和~$\Char{=}$ 都是递归的。
+我们将证明反命题也成立；这等价于说，利用~$C$ 中的其他成分可以实现原始递归。
+
+\end{document}

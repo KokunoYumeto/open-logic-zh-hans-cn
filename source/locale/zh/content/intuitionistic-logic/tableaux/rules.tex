@@ -1,0 +1,138 @@
+% Part: intuitionistic-logic
+% Chapter: tableaux
+% Section: rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{int}{tab}{rul}
+
+\olsection{直觉主义逻辑的规则}
+
+联结词 $\land$ 与~$\lor$ 的规则和普通命题带符号!!{tableau}的规则相同，
+只是加上了前缀。每一种情形中，对带符号!!{formula}
+$\sFmla{S}{!A}[\sigma]$ 应用规则，所得新!!{formula}也都以~$\sigma$ 为
+前缀。这一点直观上很清楚：例如，若 $!A\land !B$ 在~$\sigma$ 所命名的
+世界处为真，则 $!A$ 与~$!B$ 都在~$\sigma$ 处为真；规则把这一事实记录在
+同一前缀处，而不会引入新前缀。$\land$ 与~$\lor$ 的规则汇列于
+\olref{tab:prop-rules}。
+
+\begin{table}
+  \[\def\arraystretch{3}\begin{array}{|c|c|}
+    \hline
+    \AxiomC{\sFmla{\True}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\land}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\True}{!B}[\sigma]}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\land}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\False}{!B}[\sigma]$}
+    \DisplayProof
+    \\[2ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lor}}
+    \UnaryInfC{$\sFmla{\True}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\True}{!B}[\sigma]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lor}}
+    \UnaryInfC{\sFmla{\False}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma]}
+    \DisplayProof
+    \\[2ex]
+    \hline
+  \end{array}\]
+  \caption{$\land$ 与~$\lor$ 的前缀!!{tableau}规则}
+  \ollabel{tab:prop-rules}
+\end{table}
+
+闭合条件与普通!!{tableau}的闭合条件相似，不过这里不仅要匹配
+!!{formula}，还要匹配前缀。事实上，条件还可以稍稍放宽：在直觉主义模型
+中，!!{formula}一旦为真便持续为真，因而不可能出现 $!A$ 在~$\sigma$ 处为
+真、却在某个可达前缀~$\sigma.{*}$ 处为假的情形。因此，若一个分支同时含有
+\[
+\sFmla{\True}{!A}[\sigma] \quad\text{且}\quad \sFmla{\False}{!A}[\sigma.{*}]
+\]
+其中 $\sigma$ 是某个前缀，$!A$ 是某个!!{formula}，则该分支闭合。注意，
+若符号反过来，即分支含有
+\[
+\sFmla{\False}{!A}[\sigma] \quad\text{且}\quad \sFmla{\True}{!A}[\sigma.{*}]
+\]
+则只有当这里的 $*$ 表示空延长、因而两个前缀相同时，该分支才闭合。
+
+此外，若分支含有~$\sFmla{\True}{\bot}[\sigma]$，它也闭合。
+
+设置假设的规则也与普通!!{tableau}相同，只是所有假设一律使用前缀~$1$。
+（使用哪个前缀并不重要，只要所有假设使用同一个前缀即可。）例如，我们规定
+\[
+!B_1, \dots, !B_n \Proves !A
+\]
+当且仅当下列假设有一棵闭合!!{tableau}：
+\[
+\sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1],
+\sFmla{\False}{!A}[1].
+\]
+
+条件词~$\lif$ 的规则不同于经典和模态情形。$\TRule{\True}{\lif}$ 规则
+扩展含有 $\sFmla{\True}{!A\lif !B}[\sigma]$ 的分支，在两个不同分支上
+分别添加 $\sFmla{\False}{!A}[\sigma.{*}]$ 与
+$\sFmla{\True}{!B}[\sigma.{*}]$。该规则只能选用在被扩展分支上
+\emph{已经}出现的前缀~$\sigma.{*}$。我们把这样的前缀称为该分支上的
+“已用”前缀。（由于 $\sigma.{*}$ 包括 $\sigma$ 自身，总可以选择原前缀，
+在两个分支上分别添加
+$\sFmla{\False}{!A}[\sigma]$ 与~$\sFmla{\True}{!B}[\sigma]$。）
+
+$\TRule{\False}{\lif}$ 规则扩展含有
+$\sFmla{\False}{!A\lif !B}[\sigma]$ 的分支，在同一分支上添加
+$\sFmla{\True}{!A}[\sigma.n]$ 与~$\sFmla{\False}{!B}[\sigma.n]$，
+其中 $\sigma.n$ 是该分支上的新前缀。
+
+$\lnot$ 的规则类似地定义（使用 $\lnot !A$ 即~$!A\lif\lfalse$ 的
+定义）。
+
+这些规则列于 \olref{tab:rules-lif-lnot}。
+
+\begin{table}
+  \[\def\arraystretch{3}\begin{array}{|c|c|}
+    \hline
+    \AxiomC{\sFmla{\True}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\True}{\lnot}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma.{*}]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\False}{\lnot}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+    \DisplayProof
+    \\[1ex]
+    \text{$\sigma.{*}$ 已使用} & \text{$\sigma.n$ 是新的}\\
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lif}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma.{*}] \quad \mid \quad
+      \sFmla{\True}{!B}[\sigma.{*}]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lif}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma.n]}
+    \DisplayProof
+    \\[1ex]
+    \text{$\sigma.{*}$ 已使用} & \text{$\sigma.n$ 是新的}\\
+    \hline
+  \end{array}\]
+  \caption{$\lnot$ 与~$\lif$ 的前缀!!{tableau}规则}
+  \ollabel{tab:rules-lif-lnot}
+\end{table}
+
+\end{document}

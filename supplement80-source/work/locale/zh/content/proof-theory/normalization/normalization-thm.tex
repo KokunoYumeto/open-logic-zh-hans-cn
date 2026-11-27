@@ -1,0 +1,48 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: normalization-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{nor}{thm}
+
+\olsection{正规化定理}
+
+若!!^a{proof}不含切割段，就称它处于\emph{正规}形式。显然，这等价于：
+既不能对它应用置换转换，也不能应用归约转换。对!!a{proof}作
+\emph{正规化}，就是不断应用置换转换和归约转换，直至不再含有切割，从而
+把它转换为正规证明（normal proof）。这个过程总能完成，正是\emph{正规化定理}的内容。
+
+\begin{thm}\ollabel{thm:normalization}
+任意 \Log{N1i}-!!{proof}~$\delta$ 都可正规化，也就是说，它可以转换为
+不含切割的一个!!a{proof}~$\delta'$。
+\end{thm}
+
+\begin{proof}
+  对~$\delta$ 的切割秩与切割长度作字典序归纳。归纳假设是：任何切割秩
+  更低，或切割秩相同但切割长度更短的!!{proof}都可正规化。
+
+  若切割长度为~$0$，则没有切割，$\delta$ 已经正规。因此，设~$\delta$
+  的切割秩与切割长度都大于~$0$。选取一个最上且最右的最大秩切割段。
+  若该切割段的长度大于~$1$，则应用一次置换转换；若其长度为~$1$，
+  则应用相应的归约转换。所得新!!{proof}或者切割秩不变而切割长度更短，
+  或者切割秩更低，因此可应用归纳假设。
+\end{proof}
+
+上述证明采用的策略（始终处理最上且最右的最大秩切割）似乎暗示：要把
+!!a{proof}变成正规!!{proof}，各种转换必须按某种特定次序应用。令人惊讶
+的是，次序其实无关紧要：任意次序应用置换转换和归约转换，最终都会得到
+正规证明。
+
+段与切割的定义很容易为 \Log{N2i} 表述，而 \Log{N1i} 的置换转换和
+归约转换也可直接转写到 \Log{N2i}。因此，正规化定理对 \Log{N2i}
+同样成立。
+
+\begin{thm}\ollabel{thm:normalization-N2i}
+任意 \Log{N2i}-!!{proof}~$\delta$ 都可正规化，也就是说，它可以转换为
+不含切割的一个!!a{proof}~$\delta'$。
+\end{thm}
+
+\end{document}

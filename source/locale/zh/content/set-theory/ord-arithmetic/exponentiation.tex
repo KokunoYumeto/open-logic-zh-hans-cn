@@ -1,0 +1,58 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{ord-arithmetic}{expo}
+\olsection{序数幂}
+
+现在转向序数幂（ordinal exponentiation）。遗憾的是，序数幂没有\emph{漂亮的}构造式定义（synthetic definition）。
+
+当然，显式的构造式定义\emph{确实存在}。下面给出一个。令
+$\text{finfun}(\alpha,\beta)$ 为所有满足下述条件的函数
+$f\colon\alpha\to\beta$ 所成的集合：
+$\Setabs{\gamma\in\alpha}{f(\gamma)\neq0}$ 与某个自然数等势。在
+$\text{finfun}(\alpha,\beta)$ 上定义良序：$f\sqsubset g$ 当且仅当
+$f\neq g$ 且 $f(\gamma_0)<g(\gamma_0)$，其中
+$\gamma_0=\text{max}\Setabs{\gamma\in\alpha}{f(\gamma)\neq g(\gamma)}$。
+于是可以把 $\ordexpo{\alpha}{\beta}$ 定义为
+$\ordtype{\text{finfun}(\beta,\alpha),\sqsubset}$。Potter 采用了这个显式
+定义，随后立即解释道：
+\begin{quote}
+	选择这种次序，纯粹是因为我们希望得到一个满足适当递归条件的序数幂
+	定义\ldots；与有序和、有序积相比，它要难以想象得多。
+	\citep[p.~199]{Potter2004}
+\end{quote}
+确实如此。我们把加法解释为“$\alpha$ 的一个副本之后接着 $\beta$ 的一个
+副本”，把乘法解释为“由 $\alpha$ 的副本组成的一个 $\beta$-序列”。但对于
+$\text{finfun}(\gamma,\alpha)$，却没有如此精炼的说法。因此，我们将直接
+\emph{通过}超限递归来定义序数幂：
+
+\begin{defn}\ollabel{ordexporecursion}
+\begin{align*}
+	\ordexpo{\alpha}{0} &= 1\\
+	\ordexpo{\alpha}{\beta\ordplus 1} &=\ordexpo{\alpha}{\beta} \ordtimes \alpha\\
+	\ordexpo{\alpha}{\beta} &=
+	\begin{cases}
+		0 & \text{若 $\alpha=0$，}\\
+		\displaystyle\bigcup_{\delta<\beta}\ordexpo{\alpha}{\delta}
+		& \text{若 $\alpha\neq0$}
+	\end{cases}
+	&& \text{当 $\beta$ 是极限序数时。}
+\end{align*}
+\end{defn}
+
+如果我们正以集合论研究者的身份工作，或许会进一步探索序数幂的性质。但这里
+没有太多内容要补充，只须指出一项意料之中的事实：序数幂不满足交换律。例如，
+$\ordexpo{2}{\omega}=\bigcup_{\delta<\omega}\ordexpo{2}{\delta}=\omega$，
+而 $\ordexpo{\omega}{2}=\omega\ordtimes\omega$。其实，本来就不应
+\emph{期待}幂运算满足交换律，因为在自然数上它也不满足：
+$\ordexpo{2}{3}=8<9=\ordexpo{3}{2}$。
+
+\begin{prob}
+使用超限归纳证明：若定义
+$\ordexpo{\alpha}{\beta}
+=\ordtype{\text{finfun}(\beta,\alpha),\sqsubset}$，就会得到
+\olref[sth][ord-arithmetic][expo]{ordexporecursion} 中的递归方程。
+\end{prob}
+
+\end{document}

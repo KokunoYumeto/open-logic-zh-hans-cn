@@ -1,0 +1,81 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: unique-readability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{syn}{unq}
+\olsection{唯一可读性}
+
+我们或许会问，每个项是否都有唯一的构成方式；答案是肯定的。每个 lambda 项都
+只有一种构造和解释方式。在下面的讨论中，\emph{构成过程}是指使用
+\olref[trm]{defn:term}中的构成规则（formation rule）一次或多次来构造一个项的过程。
+
+\begin{lem}\ollabel{lem:term-start}
+一个项要么以变元开头，要么以左括号开头。
+\end{lem}
+
+\begin{proof}
+一个表达式只有按照\olref[trm]{defn:term}构成才算作项。若它是
+\olref[trm]{defn:term-var}的结果，就必定是变元；若它是
+\olref[trm]{defn:term-abs}或\olref[trm]{defn:term-app}的结果，就以左括号开头。
+\end{proof}
+
+\begin{lem}\ollabel{lem:app-start}
+应用的结果要么以两个左括号开头，要么以一个左括号和一个变元开头。
+\end{lem}
+
+\begin{proof}
+若~$M$ 是应用的结果，它就具有~$(PQ)$ 的形式，因而以左括号开头。由于~$P$
+是项，由\olref{lem:term-start}可知，$P$ 要么以左括号开头，要么以变元开头。
+\end{proof}
+
+\begin{lem}\ollabel{lem:initial}
+项的任何真前段（proper initial segment）都不是项。
+\end{lem}
+
+\begin{prob}
+对项的长度归纳，证明\olref[lam][syn][unq]{lem:initial}。
+\end{prob}
+
+\begin{prop}[唯一可读性] \ollabel{prop:unq}
+每个项都有唯一的构成过程。换言之，若某个构成过程构成了项~$M$，那么它就是
+能够构成这个项的唯一构成过程。
+\end{prop}
+
+\begin{proof}
+  对项的构成进行归纳。
+  \begin{enumerate}
+    \item $M$ 具有~$x$ 的形式，其中~$x$ 是某个变元。抽象和应用的结果总以
+      左括号开头，所以二者都不可能用来构造~$M$。因此，$M$ 的构成过程必定
+      只有\olref[trm]{defn:term}\olref[trm]{defn:term-var}这一步。
+    \item $M$ 具有~$(\lambd[x][N])$ 的形式，其中~$x$ 是某个变元，$N$ 是项。
+      它并非单个变元，所以不可能按照
+      \olref[trm]{defn:term}\olref[trm]{defn:term-var}构成。由
+      \olref{lem:app-start}，它也不是应用的结果。因此，$M$ 只能是对~$N$
+      进行抽象的结果。由归纳假设，$N$ 的构成过程本身是唯一的。
+    \item $M$ 具有~$(PQ)$ 的形式，其中~$P,Q$ 都是项。它以左括号开头，所以
+      不可能按照\olref[trm]{defn:term}\olref[trm]{defn:term-var}构成。由
+      \olref{lem:term-start}，$P$ 不可能以~$\lambd$ 开头，故~$(PQ)$ 不可能
+      是抽象的结果。现设还有另一种以应用构造~$M$ 的方式，例如~$M$ 也具有
+      $(P'Q')$ 的形式。若~$P$ 与~$P'$ 不同，则~$P$ 是~$P'$ 的真前段，或反之；
+      由\olref{lem:initial}，这是不可能的。因此二者相同，继而~$Q$ 与~$Q'$
+      也相同，所以
+      $P,Q$ 都由~$M$ 唯一确定。再由归纳假设，$P,Q$ 的构成过程各自唯一。
+  \end{enumerate}
+\end{proof}
+
+上述命题可以更直观地改述如下：
+\begin{prop}
+  项~$M$ 只能具有以下形式之一：
+  \begin{enumerate}
+    \item $x$，其中~$x$ 是由~$M$ 唯一确定的变元。
+    \item $(\lambd[x][N])$，其中~$x$ 是变元，$N$ 是另一个项，二者都由~$M$
+      唯一确定。
+    \item $(PQ)$，其中~$P,Q$ 是由~$M$ 唯一确定的两个项。
+  \end{enumerate}
+\end{prop}
+
+\end{document}

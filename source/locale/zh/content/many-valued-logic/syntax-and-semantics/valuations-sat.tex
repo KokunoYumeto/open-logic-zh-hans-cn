@@ -1,0 +1,49 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: valuations-sat
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mvl}{syn}{val}
+
+\olsection{\usetoken{P}{valuation}与满足}
+
+\begin{defn}[!!{valuation}]
+令~$V$ 为一个真值集合。语言~$\Lang{L}$ 到~$V$ 的一个
+\emph{!!{valuation}}是函数~$\pAssign{v}$，它给该语言的每个
+!!{propositional variable}指派~$V$ 中的!!a{element}；也就是说，
+$\pAssign{v}\colon\PVar\to V$。
+\end{defn}
+
+\begin{defn}\ollabel{defn:pValue}
+  给定多值逻辑~$\Log L$ 的真值集合~$V$ 上的!!a{valuation}
+  $\pAssign{v}$，按如下方式归纳定义求值函数
+  $\pValue{v}[\Log L]\colon\Frm[L]\to V$：
+  \begin{enumerate}
+    \item $\pValue{v}(\Obj p_n)[\Log L]=\pAssign{v}(\Obj p_n)$；
+    \item 若 $\star$ 是 $0$ 元联结词，则
+      $\pValue{v}(\star)[\Log L]=\tf{\star}[\Log L]$；
+    \item 若 $\star$ 是元数~$n>0$ 的联结词，则
+    \[
+      \pValue{v}(\star(!A_1,\dots,!A_n))[\Log L]
+      =\tf{\star}[\Log L]
+      (\pValue{v}(!A_1)[\Log L],\dots,\pValue{v}(!A_n)[\Log L])
+    \]
+    。
+  \end{enumerate}
+\end{defn}
+
+\begin{defn}[满足]
+\ollabel{defn:satisfaction} !!{formula}~$!A$ 被!!a{valuation}
+  $\pAssign{v}$ \emph{满足}（记作~$\pSat{v}{!A}[\Log L]$），当且仅当
+  $\pValue{v}(!A)[\Log L]\in V^+$，其中~$V^+$ 是~$\Log L$ 的指定
+  真值集合。
+  
+  用~$\pSat/{v}{!A}[\Log L]$ 表示“$\pSat{v}{!A}[\Log L]$ 不成立”。
+  若~$\Gamma$ 是一个!!{formula}集合，则~$\pSat{v}{\Gamma}[\Log L]$
+  当且仅当对每个~$!A\in\Gamma$ 都有~$\pSat{v}{!A}[\Log L]$。
+\end{defn}
+
+\end{document}

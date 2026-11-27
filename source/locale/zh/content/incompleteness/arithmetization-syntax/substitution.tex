@@ -1,0 +1,52 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{art}{sub}
+\olsection{代入}
+
+回想一下，代入是用项~$t$ 代入!!a{variable}~$u$ 在!!a{formula}~$!A$ 中的
+所有自由出现，记作~$\Subst{!A}{t}{u}$。在!!{variable}、!!{formula}
+和项的哥德尔数上实施的这一运算是原始递归的。
+
+\begin{prop}\ollabel{prop:subst-primrec}
+存在原始递归函数~$\fn{Subst}(x, y, z)$，满足
+\[
+\fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}.
+\]
+\end{prop}
+
+\begin{proof}
+可以通过原始递归定义函数~$\fn{hSubst}$：
+\begin{multline*}
+\begin{aligned}
+\fn{hSubst}(x, y, z, 0) & = \emptyseq \\
+\fn{hSubst}(x, y, z, i+1) & =
+\end{aligned}\\
+\begin{cases}
+\fn{hSubst}(x, y, z, i) \concat y & \text{若 $\fn{FreeOcc}(x, z, i)$，} \\
+\fn{append}(\fn{hSubst}(x, y, z, i), (x)_{i}) & \text{否则。}
+\end{cases}
+\end{multline*}
+现在把~$\fn{Subst}(x, y, z)$ 定义为
+$\fn{hSubst}(x, y, z, \len{x})$ 即可。
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:free-for}
+关系~$\fn{FreeFor}(x, y, z)$ 在且仅在下述情形成立：哥德尔数为~$y$ 的项
+对哥德尔数为~$z$ 的变量，在哥德尔数为~$x$ 的公式中!!{free for}。
+该关系是原始递归的。
+\end{prop}
+
+\begin{proof} 练习。 \end{proof}
+
+\begin{prob}
+证明\olref[inc][art][sub]{prop:free-for}。
+\end{prob}
+
+\end{document}

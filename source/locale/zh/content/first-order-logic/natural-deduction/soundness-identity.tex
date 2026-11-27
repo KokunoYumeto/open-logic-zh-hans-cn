@@ -1,0 +1,44 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: soundness-identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{ntd}{sid}
+
+\olsection{含\usetoken{S}{identity}时的可靠性}
+
+\begin{prop}
+加入 $\eq$ 规则后的自然演绎仍然可靠。
+\end{prop}
+
+\begin{proof}
+任何形如 $\eq[t][t]$ 的!!{formula}都有效，因为对每个!!{structure}~$\Struct M$，
+都有 $\Sat{M}{\eq[t][t]}$。（注意，我们假设项 $t$ 是闭项，即不含变元，
+所以变元指派无关紧要。）
+
+设一个!!{derivation}的最后一次推理是 \Elim{\eq}，即该!!{derivation}具有如下形式：
+\begin{prooftree}
+  \AxiomC{$\Gamma_1$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$\eq[t_1][t_2]$}
+  \AxiomC{$\Gamma_2$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A(t_1)$}
+  \RightLabel{\Elim{\eq}}
+  \BinaryInfC{$!A(t_2)$}
+\end{prooftree}
+前提 $\eq[t_1][t_2]$ 和 $!A(t_1)$ 分别从!!{undischarged}假设~$\Gamma_1$
+和 $\Gamma_2$ !!{derive}。要证明 $!A(t_2)$ 是 $\Gamma_1 \cup \Gamma_2$
+的后承。任取满足 $\Sat{M}{\Gamma_1 \cup \Gamma_2}$ 的!!{structure}~$\Struct{M}$。
+由归纳假设，$\Sat{M}{!A(t_1)}$ 且 $\Sat{M}{\eq[t_1][t_2]}$。因此
+$\Value{t_1}{M} = \Value{t_2}{M}$。任取变元指派 $s$，并令
+$m = \Value{t_1}{M} = \Value{t_2}{M}$。由
+\olref[fol][syn][ext]{prop:ext-formulas}，$\Sat{M}{!A(t_1)}[s]$ 当且仅当
+$\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$，又当且仅当 $\Sat{M}{!A(t_2)}[s]$。
+由于 $\Sat{M}{!A(t_1)}$，故 $\Sat{M}{!A(t_2)}$。
+\end{proof}
+
+\end{document}

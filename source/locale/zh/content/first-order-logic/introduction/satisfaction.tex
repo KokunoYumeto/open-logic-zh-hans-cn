@@ -1,0 +1,96 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: satisfaction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{int}{sat}
+
+\olsection{满足}
+
+知道什么是!!{formula}后，我们已经可以先跳到一阶逻辑的语义；这里的基本
+定义是!!a{structure}。对我们的简单语言，!!a{structure}~$\Struct M$ 只有
+三个组成部分：一个称为\emph{!!{domain}}的非空集 $\Domain{M}$，$\Obj a$
+在~$\Struct M$ 中所指的对象，以及 $\Obj P$ 在~$\Struct M$ 中适用的对象。
+$\Obj a$ 所指对象记为~$\Assign{\Obj a}{M}$，$\Obj P$ 对之为真的对象集记为
+$\Assign{\Obj P}{M}$。因此!!^a{structure}~$\Struct{M}$ 恰由三者组成：
+$\Domain{M}$、$\Assign{\Obj a}{M} \in \Domain{M}$ 以及
+$\Assign{\Obj P}{M} \subseteq \Domain{M}$。一般情形会更复杂，因为会有
+许多!!{predicate}和!!{constant}，谓词可以不止一元，而且还会有
+!!{function}。
+
+这些信息足以定义不含!!{variable}的!!{formula}何时得到满足。思路是给出一个
+与!!{formula}定义方式相对应的归纳定义。先规定原子公式何时在~$\Struct{M}$
+中得到满足，再规定例如 $\lnot !A$ 何时在~$\Struct{M}$ 中得到满足，而这
+取决于 $!A$ 是否在~$\Struct{M}$ 中得到满足。可以定义为：
+\begin{enumerate}
+  \item $\Atom{\Obj P}{\Obj a}$ 在~$\Struct{M}$ 中得到满足，当且仅当
+  $\Assign{\Obj a}{M} \in \Assign{\Obj P}{M}$.
+  \item $\lnot !A$ 在~$\Struct{M}$ 中得到满足，当且仅当 $!A$ 不在
+  $\Struct{M}$ 中得到满足。
+  \item $(!A \land !B)$ 在~$\Struct{M}$ 中得到满足，当且仅当 $!A$ 在
+  $\Struct{M}$ 中得到满足且 $!B$ 也在~$\Struct{M}$ 中得到满足。
+\end{enumerate}
+设 $\Domain{M} = \{0, 1, 2\}$、$\Assign{\Obj a}{M} = 1$ 且
+$\Assign{\Obj P}{M} = \{1, 2\}$。定义告诉我们
+$\Atom{\Obj P}{\Obj a}$ 在~$\Struct{M}$ 中得到满足（因为
+$\Assign{\Obj a}{M} = 1 \in \{1,2\} = \Assign{\Obj P}{M}$）。它还告诉
+我们 $\lnot \Atom{\Obj P}{\Obj a}$ 不在~$\Struct{M}$ 中得到满足，进而
+$\lnot\lnot \Atom{\Obj P}{\Obj a}$ 得到满足，而
+$(\lnot \Atom{\Obj P}{\Obj a} \land \Atom{\Obj P}{\Obj a})$ 不得到满足，
+依此类推。
+
+困难出现在为量词给出定义时。我们想说：“
+$\lexists[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]$ 得到满足，当且仅当
+$\Atom{\Obj P}{\Obj v_0}$ 得到满足。”但!!{structure}~$\Struct{M}$ 并未
+告诉我们如何处理!!{variable}。真正想说的是：$\Atom{\Obj P}{\Obj v_0}$
+在~$\Obj v_0$ 的\emph{某个取值下}得到满足。为了精确表达这一点，需要一种
+办法，把~$\Domain{M}$ 的!!{element}不仅指派给 $\Obj a$，也指派给~$\Obj v_0$。
+为此引入!!{variable}\emph{赋值}（variable assignment）。!!^a{variable}赋值就是一个函数~$s$，
+把!!{variable}映到~$\Domain{M}$ 的!!{element}（按源文所列，映到 $1$、$2$
+或~$3$ 之一）。由于事先不知道!!a{formula}中会出现哪些!!{variable}，不能
+限制 $s$ 给哪些变元赋值。简单的解决办法是要求 $s$ 给\emph{所有}
+!!{variable}~$\Obj v_0$、$\Obj v_1$、\dots 赋值；实际只使用所需的那些。
+
+我们不再只相对于!!a{structure}定义!!{formula}的满足，而是相对于
+!!a{structure}~$\Struct{M}$ \emph{以及}!!a{variable}赋值~$s$ 来定义，
+简记为 $\Sat{M}{!A}[s]$。定义中加入一款，处理含!!{variable}的原子
+!!{formula}：
+\begin{enumerate}
+  \item $\Sat{M}{\Atom{\Obj P}{\Obj a}}[s]$ 当且仅当
+  $\Assign{\Obj a}{M} \in \Assign{\Obj P}{M}$.
+  \item $\Sat{M}{\Atom{\Obj P}{\Obj v_i}}[s]$ 当且仅当
+  $s(\Obj v_i) \in \Assign{\Obj P}{M}$.
+  \item $\Sat{M}{\lnot !A}[s]$ 当且仅当 $\Sat{M}{!A}[s]$ 不成立。
+  \item $\Sat{M}{(!A \land !B)}[s]$ 当且仅当 $\Sat{M}{!A}[s]$ 与
+  $\Sat{M}{!B}[s]$ 都成立。
+\end{enumerate}
+这解决了一个问题：现在可以说明，$\Struct{M}$ 何时满足
+$\Atom{\Obj P}{\Obj v_0}$，其取值为~$s(\Obj v_0)$。但要正确处理
+$\lexists[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]$，还需要一步。我们希望
+$\Sat{M}{\lexists[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]}[s]$ 成立，当且仅当
+存在一种使 $\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[s']$ 成立的
+\emph{某种}方式~$s'$，给~$\Obj v_0$ 指派值。但指派给~$\Obj v_0$ 的值
+不一定是 $s(\Obj v_0)$ 所指定的值。为此引入记号：若 $m \in \Domain{M}$，
+则 $\Subst{s}{m}{\Obj v_0}$ 表示一个与~$s$ 相同（对~$\Obj v_0$ 以外所有
+!!{variable}而言）、而给~$\Obj v_0$ 指派~$m$ 的赋值。于是定义可以写成：
+\begin{enumerate}\setcounter{enumi}{4}
+  \item $\Sat{M}{\lexists[\Obj v_i][!A]}[s]$ 当且仅当
+  $\Sat{M}{!A}[\Subst{s}{m}{\Obj v_i}]$ 对某个~$m \in \Domain{M}$ 成立。
+\end{enumerate}
+这一定义可行吗？设 $s(\Obj v_i) = 0$ 对所有~$i \in \Nat$ 成立。
+$\Sat{M}{\lexists[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]}[s]$ 成立，
+当且仅当存在 $m \in \Domain{M}$，使
+$\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[\Subst{s}{m}{\Obj v_0}]$ 成立。
+这样的选择确实存在：可取 $m = 1$ 或 $m = 2$。注意，即便 $s(\Obj v_0)$
+这个给~$\Obj v_0$ 的值（由 $s$ 本身指派——本例中为 $0$）不能满足要求，存在式
+仍为真。我们有 $\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[\Subst{s}{1}{\Obj v_0}]$，
+却没有 $\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[s]$。
+
+如果这看起来既费解又累赘，那是因为它确实如此。但若要为所有!!{formula}
+给出精确的归纳满足定义，并进一步精确定义语义概念，这些额外复杂性不可
+避免。还有其他做法，不过它们也同样（不）优雅。
+
+\end{document}

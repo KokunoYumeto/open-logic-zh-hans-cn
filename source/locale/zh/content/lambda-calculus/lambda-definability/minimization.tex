@@ -1,0 +1,64 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: minimization
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{ldf}{min}
+\olsection{极小化}
+
+一般递归函数是从基本函数~$\Zero$、$\Succ$、$\Proj{n}{i}$ 出发，通过复合、
+原始递归与正规极小化所得的函数。为了证明所有一般递归函数都是
+!!{lambda definable}，必须证明：从一个~!!a{lambda definable}函数通过正规
+极小化定义出的任意函数，本身仍是~!!{lambda definable}。
+
+\begin{lem}
+  \ollabel{lem:min} 若~$f(x_1,\dots,x_k,y)$ 是正规且~!!{lambda definable}
+  的函数，则由
+  \[
+  g(x_1, \dots, x_k) = \umin{y}{f(x_1,\dots,x_k, y) = 0}
+  \]
+  所定义的~$g$ 也是~!!{lambda definable}。
+\end{lem}
+
+\begin{proof}
+  设 lambda 项~$F$ 用~$\lambda$ 定义正规函数~$f(\vec x,y)$。为
+  !!{lambda define}~$g$，使用一个搜索函数和一个不动点组合子：
+  \begin{align*}
+    \fn{Search} & \ident \lambd[g][\lambd[f\,\vec{x}\,y][
+        \fn{IsZero} (f\, \vec{x}\, y)\, y\, (g\, \vec{x} (\fn{Succ}\, y))]]\\
+    G & \ident \lambd[\vec x][(Y \, \fn{Search}) F\, \vec{x}\, \num{0}],
+  \end{align*}
+  其中~$Y$ 是任意不动点组合子。非形式地说，$\fn{Search}$ 是一个自指函数：
+  从~$y$ 开始，检验~$f\,\vec x\,y$ 是否为零；若为零，就返回~$y$，否则以
+  $\fn{Succ}\,y$ 为新参数调用自身。因此，
+  $(Y\,\fn{Search})F\num{n_1}\dots\num{n_k}\,\num0$ 返回满足
+  $f(n_1,\dots,n_k,m)=0$ 的最小~$m$。
+  
+  具体地，注意
+  \begin{align*}
+    (Y \, \fn{Search}) F \num{n_1}
+    \dots\num{n_k}\, \num{m} & \red \num{m}
+    \intertext{当~$f(n_1,\dots,n_k,m)=0$ 时成立；否则}
+    & \red (Y \, \fn{Search}) F\, \num{n_1} \dots\num{n_k}\, \num{m+1}
+    \intertext{成立。由于~$f$ 正规，存在某个~$y$ 使
+      $f(n_1,\dots,n_k,y)=0$，因而}
+    (Y \, \fn{Search}) F \num{n_1} \dots\num{n_k}\,\num{0}
+    & \red \num{g(n_1, \dots, n_k)}.
+    \end{align*}
+\end{proof}
+
+
+\begin{prop}
+  每个一般递归函数都是~!!{lambda definable}。
+\end{prop}
+
+\begin{proof}
+ 由~\olref[prf]{lem:basic}，所有基本函数都是~!!{lambda definable}；由
+ \olref[prf]{lem:comp}、\olref[prf]{lem:prim} 与~\olref{lem:min}，
+ !!{lambda definable}函数对复合、原始递归与正规极小化封闭。
+\end{proof}
+
+\end{document}

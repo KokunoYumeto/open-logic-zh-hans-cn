@@ -1,0 +1,111 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: proof-terms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{int}{pty}{ter}
+
+\olsection{证明项}
+
+在 \Log{N1i} 中，我们用变量给假设加标（例如 $!A^x$），把这些变量作为解除
+标签。在 \Log{N2i} 中，每个相继式 $\Gamma \Sequent !A$ 的左侧语境
+$\Gamma$ 都是由变量--!!{formula}对组成的集合。因此，\Log{N2i} 的
+!!a{proof}中每个相继式不仅记录该!!{proof}到目前为止!!{prove}了什么（即
+$!A$），还记录该处有哪些假设尚未解除（即 $\Gamma$）。如果再让每个相继式记录
+$!A$ 是\emph{怎样}被!!{prove}的，会怎样？为此，可以定义一个
+\emph{项标记}系统 \Log{tN2ip}，其相继式形如
+$\Gamma \Sequent N : !A$。这里的 $\Gamma$ 与~$!A$ 含义同前：$\Gamma$ 是
+形如 $x:!B$ 的带标号公式所成的集合，而~$!A$ 是以该相继式为末端的
+子!!{proof}从~$\Gamma$ 中假设推出的!!{formula}。$N$ 则是编码这个
+!!{proof}的某个项。
+
+指派给各相继式的项由变量 $x,y,\dots$ 以及编码此前所作推理的函数符号构成。
+每条推理规则都需要一个单独的函数符号。与!!{introduction}规则对应的函数符号
+称为“构造子”（constructor），与!!{elimination}规则对应的称为“析构子”（destructor）。每个函数符号的
+参数个数等于相应规则的前提数。例如，与 \Intro{\land} 和
+\Elim{\land}[1] 对应的函数符号可以分别取为二元的 $c^\land$ 和一元的
+$d^\land_1$。于是，在 \Log{tN2ip} 中这两条规则变为
+\[
+\Axiom$\Gamma_1 \fCenter N: !A$
+\Axiom$\Gamma_2 \fCenter M: !B$
+\RightLabel{\Intro{\land}}
+\BinaryInf$\Gamma_1, \Gamma_2 \fCenter c^\land(N, M) : !A \land !B $
+\DisplayProof
+\quad
+\Axiom$\Gamma \fCenter N: !A \land !B$
+\RightLabel{\Elim{\land}[1]}
+\UnaryInf$\Gamma \fCenter d^\land_1(N) : !A$
+\DisplayProof
+\]
+若一条推理规则解除某个假设，也就是说，某前提的语境含有带标号
+!!{formula}~$x:!A$，而结论语境不含它，就必须在证明项（proof term）中也表示这一点。与
+这类规则对应的函数符号会\emph{约束}相应变量。例如，\Intro{\lif} 规则从前提
+$x:!A, \Gamma \Sequent !B$ 得到结论 $\Gamma \Sequent !A \lif !B$。
+构造子 $c^{\lif}$ 取一个参数，但还必须表明变量~$x$ 变成约束变量；证明项以此
+表示带标签~$x$ 的假设已被解除。例如，若前提的证明项为~$N$，就可以把结论的
+证明项写成 $c^{\lif}([x]N)$，并把规则写成
+\[
+\Axiom$x:!A, \Gamma \fCenter N: !B$
+\RightLabel{\Intro{\lif}}
+\UnaryInf$\Gamma \fCenter c^{\lif}([x]N) : !A \lif !B$
+\DisplayProof
+\]
+
+为了能够完整重构!!a{proof}，还需要一些信息。若一条规则的前提
+!!{formula}不能完全确定结论!!{formula}，就必须把所缺信息加入项中。
+\Intro{\lif} 就属于这种情形，所以写作 $c^{\lif}([x:!A]N)$。
+\Intro{\lor} 与~\FalseInt 也一样，因此使用携带相应信息的函数符号。例如，
+\[
+\Axiom$\Gamma \fCenter N:!A$
+\RightLabel{\Intro{\lor}[1]}
+\UnaryInf$\Gamma \fCenter c^{\lor{!B}}_1(N):!A \lor !B$
+\DisplayProof
+\quad
+\Axiom$\Gamma \fCenter N:\lfalse$
+\RightLabel{\FalseInt}
+\UnaryInf$\Gamma \fCenter d^\lfalse_{!A}(N):!A$
+\DisplayProof
+\]
+
+利用这些想法，可以构造一种相继式风格的自然演绎系统，其中每个相继式都形如
+$\Gamma \Sequent N : !A$，而~$N$ 是一个\emph{证明项}。
+
+事实证明，这些证明项与所谓\emph{有类型 lambda 演算}中的项有密切联系。为了
+体现这一联系，下文不用上面的通用构造子和析构子符号，而采用 lambda 演算文献
+中的惯用符号。例如，用 $\lambd[\typeof{x}{!A}][N]$ 代替
+$c^{\lif}([x:!A]N)$，用 $(NM)$ 代替 $d^{\lif}(N,M)$，用
+$\pair{N}{M}$ 代替 $c^\land(N,M)$，并用 $\proj{i}{N}$ 代替
+$d^\land_i(N)$。
+
+\begin{defn}
+  证明项由下列规则归纳生成：
+  \begin{enumerate}
+  \item 每个变量~$x$ 都是证明项（公理）。
+  \item 若~$x$ 是变量，$!A$ 是!!a{formula}，$N$ 是证明项，则
+    $\lambd[\typeof{x}{!A}][N]$ 也是证明项（\Intro\lif）。
+  \item 若~$N$ 与~$M$ 是证明项，则 $(NM)$ 也是证明项（\Elim\lif）。
+  \item 若~$N$ 与~$M$ 是证明项，则 $\pair{N}{M}$ 也是证明项
+    （\Intro\land）。
+  \item 若~$N$ 是证明项，则 $\proj{i}{N}$ 也是证明项，其中
+    $i$ 为 $1$ 或~$2$（\Elim\land[i]）。
+  \item 若~$N$ 是证明项，$!A$ 是公式，则 $\inj[!A]{i}{N}$ 是证明项，
+    其中 $i$ 为 $1$ 或~$2$（\Intro\lor[i]）。
+  \item 若 $M,N_1,N_2$ 是证明项，$x_1,x_2$ 是变量，则
+    $\dcase{M}{x_1}{N_1}{x_2}{N_2}$ 是证明项（\Elim\lor）。
+  \item 若~$N$ 是证明项，$!A$ 是!!a{formula}，则
+    $\abort{!A}{N}$ 是证明项（\FalseInt）。
+  \end{enumerate}
+\end{defn}
+
+并非每个证明项都是某个!!a{proof}的证明项。例如，项 $\pair{N}{M}$ 编码
+一个以~\Intro{\land} 推理结束的证明，所以其终!!{formula}是合取
+$!A \land !B$。这个公式不能充当~\Elim{\lif} 规则的大前提，因此
+$(\pair{N}{M}P)$ 不可能是正确证明的证明项。只有遵循 \Log{tN2ip} 规则的
+证明项才是\emph{正确}证明项（correct proof term）。这些规则见 \olref{tab:tN2ip}。
+
+\subfile{rules-tN2}
+
+\end{document}

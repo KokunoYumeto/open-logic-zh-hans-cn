@@ -1,0 +1,105 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{seq}{int}
+
+\olsection{导言}
+
+相继式演算是 Gerhard Gentzen 在 20 世纪 30 年代引入的!!{proof}系统。
+它们主要不是用作!!{proving}的实用方法；Gentzen 引入它们，是为了证明
+有关!!{proof}可能具有的结构及其性质的某些结果。这类问题恰是证明论所
+研究的问题。
+
+顾名思义，相继式演算作用于\emph{相继式}，而不是!!{formula}。相继式是由
+两个!!{formula}序列或多重集（multiset）组成的有序对。Gentzen 的原始系统
+（\Log{LK} 与 \Log{LJ}）使用序列；今天的证明论研究者更偏好使用多重集。
+多重集类似于集合，但一个!!{element}可以在多重集中出现多次。与集合一样，
+!!{element}的次序并不重要。因此，表达式 $\{!A,!A,!B\}$ 与
+$\{!A,!B,!A\}$ 描述同一多重集；但它不同于 $\{!A,!B\}$，也不同于
+$\{!A,!A,!B,!B\}$，因为后两者所含 $!A$ 与 $!B$ 的个数不同。
+
+传统上，证明论用大写希腊字母表示!!{formula}的多重集。因此，写
+$\Gamma$、$\Delta$、$\Pi$、$\Lambda$ 或 $\Theta$ 时，是指当前所研究
+逻辑中!!{formula}的多重集。另一个传统是，证明论研究者不写
+$\tuple{\Gamma,\Delta}$，而用相继式符号分隔两个分量；本书使用
+~$\Sequent$。
+
+\begin{defn}[相继式]
+\emph{相继式}是如下形式的表达式：
+\[
+\Gamma \Sequent \Delta
+\]
+其中 $\Gamma$ 与 $\Delta$ 是有限（可以为空）的!!{formula}多重集（formula multiset）。
+$\Gamma$ 称为\emph{前件}，$\Delta$ 称为\emph{后件}。
+\end{defn}
+
+令 $!G$ 为~$\Gamma$ 中各!!{formula}的合取式（空合取取为~$\ltrue$），令
+$!D$ 为~$\Delta$ 中各!!{formula}的析取式（空析取取为~$\lfalse$）。那么，
+相继式 $\Gamma\Sequent\Delta$ 在某个结构~$\Struct{M}$ 中为真，当且仅当
+$!G\lif !D$ 为真。在经典逻辑中，这等价于：$\Gamma$ 中至少有一个
+!!{formula}为假，或 $\Delta$ 中至少有一个!!{formula}为真。
+
+若 $\Gamma$ 是!!{formula}的多重集，则以 $\Gamma,!A$（或
+$!A,\Gamma$）表示向~$\Gamma$ 加入 $!A$ 的结果。若 $\Delta$ 也是
+!!{formula}的多重集，则 $\Gamma,\Delta$ 表示两者的多重集并：若
+$!A$ 在 $\Gamma$ 中的\emph{重数}（multiplicity）为~$n$（即 $\Gamma$ 含有~$n$ 个
+$!A$），在 $\Delta$ 中的重数为~$m$，那么 $!A$ 在
+$\Gamma,\Delta$ 中的重数为~$n+m$。若相继式某一侧的多重集为空，通常就
+留空。例如，$\Sequent !A$ 的前件为空，而后件含有一个~$!A$，其重数为~$1$。
+
+相继式演算中的!!^a{proof}是一棵相继式树：最上方的相继式（即初始相继式）
+是所考虑系统的公理；一个相继式若位于另外一个或两个相继式下方，就必须由
+系统中的某条推理规则正确导出。首先考虑经典逻辑的两个不同相继式系统
+$\Log{G1c}$ 与~$\Log{G3c}$。它们的公理和规则见
+\cref{pt:seq:int:tab:G1c,pt:seq:int:tab:G3c}。
+\oliflabeldef{fol:seq::chap}{（Gentzen 的原始系统 \Log{LK} 见
+\olref[fol][seq][]{chap}。）}{}
+
+\subfile{rules-G1c}
+\subfile{rules-G3c}
+
+两个系统有一些细微差异，因而具有不同的证明论性质。\Log{G1c} 的公理为
+$!A\Sequent !A$，其中不允许出现其他!!{formula}。\Log{G3c} 的公理具有
+$!C,\Gamma\Sequent\Delta,!C$ 的形式，$\Gamma$ 与~$\Delta$ 中可含任意
+“侧”!!{formula}，但同时出现在两侧的!!{formula}~$!C$ 必须是
+\emph{原子的}。\Log{G1c} 的 $\LeftR{\land}$ 与 $\RightR{\lor}$ 各有
+两个版本，而 \Log{G3c} 各只有一个版本。此外，\Log{G1c} 还有称为
+“收缩”（$\LeftR{\Contraction}$、$\RightR{\Contraction}$）与
+“弱化”（$\LeftR{\Weakening}$、$\RightR{\Weakening}$）的额外“结构规则”。
+
+系统 \Log{G1c} 与 \Log{G3c} 对经典逻辑都是可靠且完备的。换言之，在这些
+系统中!!{provable}的每个相继式都在每个!!{structure}中为真，而在每个
+!!{structure}中都为真的每个相继式都有!!a{proof}。因此，一个相继式
+\emph{是否}有!!a{proof}，也可用逻辑学的其他方法（例如模型论方法）回答。
+而且，两个系统恰好都能!!{prove}在每个!!{structure}中为真的相继式，所以
+它们所证明的相继式完全相同。
+
+不过，证明论不只关心某个对象\emph{是否}可证，还关心它\emph{如何}被证明。
+证明论研究者会问：“某条规则是否总能避免？”“把这条规则加入系统后，是否
+不会产生新的可证相继式？”或者“一个系统中的!!{proof}能否转换成另一个系统
+中的!!{proof}？”若这类问题的答案为“是”，通常对!!{proof}的复杂度作归纳，
+或等价地对!!{proof}的结构作归纳，来证明这一事实。这样得到的不只是事实的
+证明（例如，若 \Log{G1c} 证明某个相继式，则 \Log{G3c} 也证明它），还得到
+一个过程（例如，把~\Log{G1c} 中的!!{proof}转换为~\Log{G3c} 中的
+!!{proof}）。
+
+证明论的一个核心结果是\emph{切割消去定理}。它表明，可以向相继式系统加入
+切割规则
+\[
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$!A, \Pi \fCenter \Lambda$
+\RightLabel{\Cut}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+而不改变哪些相继式是!!{provable}的。此外，该定理的证明还给出一种方法：
+把任何同时使用 \Log{G1c}（或 \Log{G3c}）规则与 \Cut{} 的!!{proof}，
+转换为一个只使用 \Log{G1c}（或 \Log{G3c}）规则的证明。换言之，
+这个过程从使用 \Cut{} 的!!{proof}中“消去”了该规则，名称由此而来。
+
+\end{document}

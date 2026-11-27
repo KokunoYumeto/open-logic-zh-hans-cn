@@ -1,0 +1,98 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: equinumerous-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{siz}{equ}
+
+\olsection{等势性}
+
+我们对集合的“大小”有一个直观概念，它很适合有限集。但无限集又该怎样处理？
+若要给出一种形式方法，比较\emph{任意}大小的两个集合，最好先定义两个集合
+在何种情况下大小相同。弗雷格写道：
+\begin{quote}
+  如果一名侍者想确认自己在桌上摆放的刀与盘子恰好一样多，只要他在每个盘子
+  右边放一把刀，并且桌上的每把刀都位于某个盘子的右边，就无须清点二者。
+  这样，盘子与刀便彼此建立了唯一对应，而且正是借助同一种空间关系建立的。
+  \citep[\S70]{Frege1884}
+\end{quote}
+这段话中的洞见可以用一个形式定义明确表达：
+
+\begin{defn}\ollabel{comparisondef}
+  $A$ 与 $B$ \emph{等势}（equinumerous），记作 $\cardeq{A}{B}$，当且仅当存在!!{bijection}
+  $f \colon A \to B$。
+\end{defn}
+
+\begin{prop}\ollabel{equinumerosityisequi}
+等势性（equinumerosity）是一种等价关系。
+\end{prop}
+
+\begin{proof} 
+必须证明等势性具有自反性、对称性和传递性。设 $A, B$ 和 $C$ 是集合。
+
+\emph{自反性。} 恒等映射 $\Id{A} \colon A \to A$ 满足
+$\Id{A} (x) = x$（对所有 $x \in A$），并且是!!{bijection}。所以
+$\cardeq{A}{A}$。
+
+\emph{对称性。} 假设 $\cardeq{A}{B}$，即存在!!{bijection}
+$f\colon A \to B$。由于 $f$ 是!!{bijective}的，它的逆 $f^{-1}$ 存在，
+并且也是!!{bijective}的。因此，$f^{-1}\colon B \to A$ 是!!{bijection}，
+所以 $\cardeq{B}{A}$。
+
+\emph{传递性。} 假设 $\cardeq{A}{B}$ 且 $\cardeq{B}{C}$；也就是说，存在
+!!{bijection} $f\colon A \to B$ 和 $g\colon B \to C$。那么复合映射
+$\comp{f}{g}\colon A \to C$ 是!!{bijective}的，因而 $\cardeq{A}{C}$。
+\end{proof}
+
+\begin{prop}
+若 $\cardeq{A}{B}$，则 $A$ !!{enumerable}，当且仅当 $B$ 也如此。
+\end{prop}
+
+\begin{editorial}
+下面的证明采用 \olref[enm]{defn:enumerable}（若收入了
+\olref[enm]{sec}）；否则采用
+\olref[enm-alt]{defn:enumerable}。
+\end{editorial}
+
+\begin{proof}
+假设 $\cardeq{A}{B}$，因而存在!!{bijection} $f \colon A \to B$；再假设
+$A$ !!{enumerable}。
+\oliflabeldef{sfr:siz:enm:defn:enumerable}{
+  那么要么 $A = \emptyset$，要么存在!!{surjective}函数
+  $g\colon \PosInt \to A$。若 $A = \emptyset$，则 $B = \emptyset$
+  （否则会有!!{element}~$y \in B$，却没有 $x \in A$ 满足 $g(x) = y$）。
+  另一方面，若 $g\colon \PosInt \to A$ 是!!{surjective}的，则
+  $\comp{g}{f} \colon \PosInt \to B$ 是!!{surjective}的。为看出这一点，
+  任取 $y \in B$。由于 $f$ 是!!{surjective}的，存在 $x \in A$ 使
+  $f(x) = y$。由于 $g$ 是!!{surjective}的，存在 $n \in \PosInt$ 使
+  $g(n) = x$。因此，
+\[
+(\comp{g}{f})(n) = f(g(n)) = f(x) = y
+\]
+所以 $\comp{g}{f}$ 是!!{surjective}的。于是 $\comp{g}{f}$ 是~$B$ 的一个
+枚举，故 $B$ !!{enumerable}。}
+{
+  那么要么 $A  = \emptyset$，要么存在!!{bijection}~$g$，其值域为 $A$，
+  定义域为 $\Nat$ 或自然数的一个初始段。若 $A = \emptyset$，则
+  $B = \emptyset$（否则会有某个~$y \in B$，却没有 $x \in A$ 满足
+  $g(x) = y$）。因此，假设已有这样的!!{bijection}~$g$。那么
+  $\comp{g}{f}$ 是!!{bijection}，其值域为~$B$，定义域与~$g$ 相同
+  （即 $\Nat$ 或它的一个初始段），所以 $B$ !!{enumerable}。}
+
+若 $B$ !!{enumerable}，重复上述论证即可得到 $A$ !!{enumerable}；其中用
+!!{bijection} $f^{-1}\colon B \to A$ 代替~$f$。
+\end{proof}
+
+\begin{prob}
+证明：若 $\cardeq{A}{C}$、$\cardeq{B}{D}$，并且
+$A \cap B = C \cap D = \emptyset$，则 $\cardeq{A \cup B}{C \cup D}$。
+\end{prob}
+
+\begin{prob}
+证明：若 $A$ 是无限集且!!{enumerable}，则 $\cardeq{A}{\Nat}$。
+\end{prob}
+
+\end{document}

@@ -1,0 +1,71 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: From Z to Q
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{arith}{rat}
+\olsection{从 $\Int$ 到 $\Rat$}
+
+刚才我们看到，如何借助一些朴素集合论从自然数构造整数。现在将以极其相似的
+方式说明如何从整数构造有理数。先作两个基本观察：
+\begin{enumerate}
+	\item 每个有理数都能写成 $\nicefrac{i}{j}$ 的形式，其中 $i$ 和 $j$
+	都是整数，但 $j$ 不为零。
+	\item 表达式 $\nicefrac{i}{j}$ 所编码的信息同样可以由有序对
+	$\tuple{ i, j}$ 编码。
+\end{enumerate}
+最直接的做法似乎是把有理数\emph{看作}取自
+$\Int \times (\Int \setminus \{0_\Int\})$ 的有序对。不过，与前面一样，
+这种做法仍然过于朴素，因为我们希望
+$\nicefrac{3}{2} = \nicefrac{6}{4}$，但
+$\tuple{ 3, 2}\neq \tuple{ 6, 4}$。更一般地，我们希望：
+\[
+	\nicefrac{a}{b} = \nicefrac{c}{d} \text{ 当且仅当 } a \times d = b \times c
+\]
+为此，在 $\Int \times (\Int \setminus \{0_\Int\})$ 上定义如下等价关系：
+\[
+	\tuple{ a, b }\Ratequiv \tuple{ c, d} \text{ 当且仅当 }a \times d = b \times c
+\]
+我们必须验证这确实是等价关系。其证明与 $\Intequiv$ 的情形十分相似，留作
+练习。
+\begin{prob}
+证明：$\Ratequiv$ 是等价关系。
+\end{prob}
+利用这个关系，现在可以给出如下定义：
+\begin{defn}
+有理数就是整数有序对（其第二个分量非零）在 $\Ratequiv$ 下的等价类。也就是
+说，$\Rat =
+\equivclass{(\Int \times (\Int\setminus \{0_\Int\}))}{\Ratequiv}$。
+\end{defn}
+
+与整数的情形一样，我们还要定义一些基本运算。用
+$\equivrep{i,j}{\Ratequiv}$ 表示 $\Ratequiv$ 下以 $\tuple{i, j}$ 为
+!!{element} 的等价类，约定：
+\begin{align*}
+	\equivrep{a, b}{\Ratequiv} + \equivrep{c, d}{\Ratequiv} &= \equivrep{ad + bc,  bd}{\Ratequiv}\\
+	\equivrep{a, b}{\Ratequiv} \times \equivrep{c, d}{\Ratequiv} &= \equivrep{a  c, b d}{\Ratequiv}.
+\intertext{为了在这些有理数上定义 $r \leq s$，利用如下事实：$r \le s$ 当且仅当
+$s - r$ 非负，亦即 $s - r$ 能写成 $\nicefrac{i}{j}$ 的形式，其中 $i$ 非负且
+$j$ 为正数：}
+	\equivrep{a, b}{\Ratequiv} \leq \equivrep{c, d}{\Ratequiv} &\text{ 当且仅当 }
+	\equivrep{c, d}{\Ratequiv} - \equivrep{a, b}{\Ratequiv} =
+	\equivrep{i_\Int, j_\Int}{\Ratequiv}
+\end{align*}
+这里的 $i \in \Nat$ 且 $0 \neq j \in \Nat$。
+
+接下来需要核验这些定义确实按其\emph{应有}的方式运作；这项工作留到
+\olref[check]{sec} 中完成。不过，它们的确如此！最后，我们还需要某种方式
+把整数\emph{当作}有理数。为此，对每个 $i \in \Int$，约定
+$i_\Rat = \equivrep{i, 1_\Int}{\Ratequiv}$。同样，我们将在
+\olref[check]{sec} 中核验这一切都能正确运作。
+
+\begin{prob}
+证明：$(i + j)_\Rat = i_\Rat+ j_\Rat$、
+$(i \times j)_\Rat = i_\Rat \times j_\Rat$，以及
+$i \leq j \liff i_\Rat \leq j_\Rat$ 对任意 $i, j \in \Int$ 都成立。
+\end{prob}
+
+\end{document}

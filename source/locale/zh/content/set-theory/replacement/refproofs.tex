@@ -1,0 +1,169 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{replacement}{refproofs}
+\olsection{附录：替换原则相关结果}
+
+本节将在 $\ZF$ 中证明反射原理，还会说明反射原理在何种意义上与替换原则
+等价，并由此证明一项关于反射原理与替换原则之强度的有趣推论。
+\emph{警告：这很可能是本教材中数学上最为高深的部分。}
+
+先从一条引理开始。为使记号简洁，引理用\emph{上横线}表示变元或对象的序列。
+例如，“$\overline{a}_k$”是“$a_{k_1},\dots,a_{k_n}$”的缩写，其中 $n$
+由上下文确定。
+
+\begin{lem}\ollabel{lemreflection}
+对每个 $1\leq i\leq k$，令 $\phi_i(\overline{v}_i,x)$ 为一个公式。则对每个
+$\alpha$，都存在某个 $\beta>\alpha$，使得对任意
+$\overline{a}_1,\ldots,\overline{a}_k\in V_\beta$ 以及每个
+$1\leq i\leq k$，都有：
+\[
+	\exists x\phi_i(\overline{a}_i, x) \rightarrow (\exists x \in V_\beta) \phi_i(\overline{a}_i, x)
+\]
+\end{lem}
+
+\begin{proof}
+如下定义项 $\mu$：$\mu(\overline{a}_1,\ldots,\overline{a}_k)$ 是满足下列
+所有条件句的最早阶段~$V$，其中 $1\leq i\leq k$：
+\[
+\exists x\phi_i(\overline{a}_i, x) \rightarrow (\exists x \in V) \phi_i(\overline{a}_i, x)
+\]
+容易确认，对所有 $\overline{a}_1,\ldots,\overline{a}_k$，
+$\mu(\overline{a}_1,\ldots,\overline{a}_k)$ 都存在。现在利用替换原则和递归
+定理，定义：
+\begin{align*}
+	S_0 & = V_{\alpha+1}\\
+	S_{n+1} & = S_n \cup \bigcup
+	\Setabs{\mu(\overline{a}_1, \ldots, \overline{a}_k)}
+	{\overline{a}_1, \ldots, \overline{a}_k \in S_n} \\
+	S &= \bigcup_{m < \omega} S_m.
+\end{align*}
+每个 $S_n$ 都是晚于 $V_\alpha$ 的阶段，因而 $S$ 本身也是。现固定
+$\overline{a}_1,\dots,\overline{a}_k\in S$；于是存在某个 $n<\omega$，使得
+$\overline{a}_1,\dots,\overline{a}_k\in S_n$。再固定某个
+$1\leq i\leq k$，并假设 $\exists x\phi_i(\overline{a}_i,x)$。由构造，
+$(\exists x\in\mu(\overline{a}_1,\ldots,\overline{a}_k))
+\phi_i(\overline{a}_i,x)$，所以
+$(\exists x\in S_{n+1})\phi_i(\overline{a}_i,x)$，进而
+$(\exists x\in S)\phi_i(\overline{a}_i,x)$。因此，$S$ 就是所需的
+$V_\beta$。
+\end{proof}
+\noindent 
+现在可以相当直接地证明 \olref[sth][replacement][ref]{reflectionschema}：
+
+\begin{proof}[证明]
+固定 $\alpha$。不失一般性，可以假设 $\phi$ 只使用 $\exists$、$\lnot$ 和
+$\land$（因为这三个联结词在表达上已经充分）。把 $\phi$ 的所有存在量词
+子公式的矩阵列为
+$\psi_1(\overline{v}_1,x),\ldots,\psi_k(\overline{v}_k,x)$。由
+\olref{lemreflection}，存在 $\beta>\alpha$，使得对每个
+$1\leq i\leq k$ 和任意 $\overline{a}_i\in V_\beta$，都有：
+\begin{align}\label{reflectionnicelybehaved}
+	\exists x\psi_i(\overline{a}_i, x) \rightarrow 
+	(\exists x \in V_\beta) \psi_i(\overline{a}_i, x)\tag{*}
+\end{align}
+我们对复杂度作结构归纳，证明 $\phi$ 的每个子公式
+$\theta(\overline{a})$ 在任意 $\overline{a}\in V_\beta$ 上都满足
+$\theta(\overline{a})\leftrightarrow
+\theta^{V_\beta}(\overline{a})$。若 $\theta$ 是原子公式，结论显然成立；若
+$\theta$ 是满足该性质的子公式之否定或合取，双条件也立即保留。唯一需要
+处理的情形是量化。设
+$\theta(\overline{a}_i)=\exists x\psi_i(\overline{a}_i,x)$，其中
+$\overline{a}_i\in V_\beta$，则：
+\begin{align*}
+	(\exists x \psi_i(\overline{a}_i, x))^{V_\beta}
+	&\text{ 当且仅当 }
+	(\exists x \in V_\beta)\psi_i^{V_\beta}(\overline{a}_i, x)
+	&&\text{由定义}\\
+	&\text{ 当且仅当 }
+	(\exists x \in V_\beta)\psi_i(\overline{a}_i,  x)
+	&&\text{由归纳假设}\\
+	&\text{ 当且仅当 }
+	\exists x \psi_i(\overline{a}_i, x)
+	&&\text{由 \eqref{reflectionnicelybehaved}}
+\end{align*}
+归纳至此完成；把 $\theta$ 取为 $\phi$ 即得结论。
+\end{proof}
+
+我们已经在 $\ZF$ 中证明了反射原理。这个证明基本遵循
+\citet{Montague1961}。现在要在 $\Z$ 中证明反射原理蕴涵替换原则。证明遵循
+\citet{Levy1960}，但作了一项简化。
+
+由于现在在 $\Z$ 中工作，不能完全沿用上面的形式来表述反射原理。毕竟，上述
+表述使用了“$V_\alpha$”记号，而它在 $\Z$ 中无法定义（见
+\olref[sth][spine][zf]{sec}）。因此，改用反射原理的一种表面上更弱的表述：
+
+\begin{defish}
+\emph{弱反射（weak-reflection）。}对任意公式 $\phi$，存在传递集 $S$，使得 $0$、$1$ 以及
+$\phi$ 的所有参数都是 $S$ 的!!{element}，并且
+$(\forall\overline{x}\in S)(\phi\liff\phi^S)$。
+\end{defish}
+
+为了用它证明替换原则，先遵循 \citet[定理 2 的前半部分]{Levy1960}，说明可以
+同时“反射”两个公式：
+
+\begin{lem}[在 $\Z+\text{弱反射}$ 中]\ollabel{lem:reflect}
+对任意公式 $\psi,\chi$，存在传递集 $S$，使得 $0$、$1$（以及这些公式的
+所有参数）都是 $S$ 的!!{element}，并且
+$(\forall\overline{x}\in S)((\psi\liff\psi^S)\land
+(\chi\liff\chi^S))$。
+\end{lem}
+
+\begin{proof}
+令 $\phi$ 为公式 $(z=0\land\psi)\lor(z=1\land\chi)$。
+
+这里使用了缩写；严格展开时，应把“$z=0$”写成
+“$\forall t\,t\notin z$”，把“$z=1$”写成
+“$\forall s(s\in z\liff\forall t\,t\notin s)$”。但由于 $0,1\in S$ 且
+$S$ 传递，这两个公式对于 $S$ 是\emph{绝对的}；也就是说，无论是否把其中
+的量词限制到 $S$，它们都适用于相同的对象。\footnote{更形式地说，令
+$\xi$ 为这两个公式中的任意一个，则 $\xi(z)\liff\xi^S(z)$。}
+
+由弱反射，存在适当的 $S$，使得：
+\begin{align*}
+	(\forall z, \overline{x} \in S)(&\phi \liff \phi^S)\\
+	\text{即 }(\forall z, \overline{x} \in S)(&((z = 0 \land \psi) \lor (z = 1 \land \chi)) \liff {}\\
+	&\phantom{(}((z = 0 \land \psi) \lor (z = 1 \land \chi))^S)\\
+	\text{即 }(\forall z, \overline{x} \in S)(&((z = 0 \land \psi) \lor (z = 1 \land \chi))\liff {}\\
+	&\phantom{(}((z = 0 \land \psi^S) \lor (z = 1 \land \chi^S)))\\
+	\text{即 }(\forall \overline{x} \in S)(&(\psi \liff \psi^S) \land (\chi \liff \chi^S))
+\end{align*}
+第二项蕴涵第三项，因为“$z=0$”和“$z=1$”对 $S$ 绝对；又因为
+$0\neq1$，第四项随即成立。
+\end{proof}\noindent
+遵循 \citet[定理 6]{Levy1960} 的证明并将其简化，现在即可得到替换原则：
+
+\begin{thm}[在 $\Z+\text{弱反射}$ 中]\label{thm:replacement}
+对任意公式 $\phi(v,w)$ 和任意 $A$，若
+$(\forall x\in A)\lexists![y][\phi(x,y)]$，则
+$\Setabs{y}{(\exists x\in A)\phi(x,y)}$ 存在。
+\end{thm}
+
+\begin{proof}
+固定满足 $(\forall x\in A)\lexists![y][\phi(x,y)]$ 的 $A$，并定义公式：
+\begin{align*}
+	\psi &\text{ 为 } (\phi(x, z) \land A = A)\\
+	\chi &\text{ 为 } \lexists[y][\phi(x, y)]
+\end{align*}
+使用 \olref{lem:reflect}，并注意 $A$ 是 $\psi$ 的参数，可得一个传递集~$S$，
+使 $0,1,A\in S$（其他参数也都在其中），并且：
+\[
+	(\forall x,z \in S)((\psi \liff \psi^S) \land (\chi \liff \chi^S))
+\]
+特别地：
+\begin{align*}
+	(\forall  x, z \in S)(&\phi(x, z) \liff \phi^S(x, z))\\
+	(\forall x \in S)(&\exists y\phi(x, y) \liff (\exists y \in S)\phi^S(x, y)) 
+\end{align*}
+把两式结合起来，并注意到 $A\in S$ 且 $S$ 传递，因而 $A\subseteq S$，可得：
+\begin{align*}
+	(\forall x \in A)(&\exists y\phi(x, y) \liff (\exists y \in S)\phi(x, y))
+\end{align*}
+又因为 $(\forall x\in A)\lexists![y][\phi(x,y)]$，所以
+$(\forall x\in A)(\lexists![y\in S])\phi(x,y)$。于是分离原则给出
+$\Setabs{y\in S}{(\exists x\in A)\phi(x,y)}
+=\Setabs{y}{(\exists x\in A)\phi(x,y)}$。
+\end{proof}
+
+\end{document}

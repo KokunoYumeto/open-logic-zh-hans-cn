@@ -1,0 +1,59 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+
+\documentclass[../../../include/open-logic-chapter]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olchapterid[zh]{fol}{axd}
+       \olchapter{fol}{axd}{公理化\usetoken{P}{derivation}}}
+      {\olchapterid[zh]{pl}{axd}
+       \olchapter{pl}{axd}{公理化\usetoken{P}{derivation}}}
+
+\begin{editorial}
+  本章材料尚未针对各种标签作调整；这些标签用来指明哪些联结词和量词是原始的，
+  哪些是定义出来的。本章假定除 $\liff$ 外的一切联结词和量词都是原始的，并假定
+  $\liff$ 是定义出来的。若 FOL 标签为真，则生成含量词的版本；否则生成不含量词
+  的版本。
+\end{editorial}
+
+\olimport{rules-and-proofs}
+
+\olimport{axioms-rules-propositional}
+
+\iftag{FOL}{%
+  \olimport{axioms-rules-quantifiers}
+}{}
+
+\olimport{proving-things}
+
+\iftag{FOL}{%
+  \olimport{proving-things-quant}
+}{}
+
+\olimport{proof-theoretic-notions}
+
+\olimport{deduction-theorem}
+
+\iftag{FOL}{%
+  \olimport{deduction-theorem-quantifiers}
+}{}
+
+\olimport{provability-consistency}
+
+\olimport{provability-propositional}
+
+\iftag{FOL}{%
+  \olimport{provability-quantifiers}
+}{}
+
+\olimport{soundness}
+
+\iftag{FOL}{
+  \olimport{identity}
+}{}
+
+\OLEndChapterHook
+
+\end{document}

@@ -1,0 +1,100 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{tab}{ide}
+
+\olsection{含\usetoken{S}{identity}的\usetoken{P}{tableau}}
+
+含!!{identity}的!!^{tableau}需要附加推理规则。$\eq$ 的规则如下（$t$、$t_1$ 和
+$t_2$ 都是闭项）：
+
+\begin{defish}
+\AxiomC{}
+\RightLabel{$\eq$}
+\UnaryInfC{\sFmla{\True}{\eq[t][t]}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\True}{\eq[t_1][t_2]}}
+\noLine
+\UnaryInfC{\sFmla{\True}{!A(t_1)}}
+\RightLabel{$\TRule{\True}{\eq}$}
+\UnaryInfC{\sFmla{\True}{!A(t_2)}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\True}{\eq[t_1][t_2]}}
+\noLine
+\UnaryInfC{\sFmla{\False}{!A(t_1)}}
+\RightLabel{$\TRule{\False}{\eq}$}
+\UnaryInfC{\sFmla{\False}{!A(t_2)}}
+\DisplayProof
+\end{defish}
+注意，与其他规则不同，$\TRule{\True}{\eq}$ 和 $\TRule{\False}{\eq}$ 要求
+分支上已经出现\emph{两个}带符号!!{formula}，即
+$\sFmla{\True}{\eq[t_1][t_2]}$ 和 $\sFmla{S}{!A(t_1)}$。
+
+\begin{ex}
+若 $s$ 和 $t$ 是闭项，则 $\eq[s][t], !A(s) \Proves !A(t)$：
+\begin{oltableau}
+  [\sFmla{\False}{\formula{A}(t)}, just = \TAss
+    [\sFmla{\True}{\eq[s][t]}, just = \TAss
+      [\sFmla{\True}{\formula{A}(s)}, just = \TAss
+        [\sFmla{\True}{\formula{A}(t)}, just={\TRule{\True}{\eq}[2, 3]}, close]
+      ]
+    ]
+  ]
+\end{oltableau}
+这就是熟知的“同一者可替换原理”，也称莱布尼茨律。
+
+!!^{tableau}可证明 $\eq$ 是对称的，即
+$\eq[s_1][s_2] \Proves \eq[s_2][s_1]$：
+\begin{oltableau}
+  [\sFmla{\False}{\eq[s_2][s_1]}, just = \TAss
+    [\sFmla{\True}{\eq[s_1][s_2]}, just = \TAss
+      [\sFmla{\True}{\eq[s_1][s_1]}, just = {$\eq$}
+        [\sFmla{\True}{\eq[s_2][s_1]}, just = {\TRule{\True}{\eq}[2, 3]}, close]
+      ]
+    ]
+  ]
+\end{oltableau}
+这里，第 $2$ 行是 $\TRule{\True}{\eq}$ 的第一个前提!!{formula}
+~$\sFmla{\True}{\eq[s_1][s_2]}$。第~$3$ 行是第二个前提，形如
+$\sFmla{\True}{!A(s_1)}$：把 $!A(x)$ 看作 $\eq[x][s_1]$，则 $!A(s_1)$ 是
+$\eq[s_1][s_1]$，而 $!A(s_2)$ 是 $\eq[s_2][s_1]$。
+
+它们也证明 $\eq$ 是传递的，即
+$\eq[s_1][s_2], \eq[s_2][s_3] \Proves \eq[s_1][s_3]$：
+\begin{oltableau}
+  [\sFmla{\False}{\eq[s_1][s_3]}, just = \TAss
+    [\sFmla{\True}{\eq[s_1][s_2]}, just = \TAss
+      [\sFmla{\True}{\eq[s_2][s_3]}, just = \TAss
+        [\sFmla{\True}{\eq[s_1][s_3]}, just = {\TRule{\True}{\eq}[3, 2]}, close]
+      ]
+    ]
+  ]
+\end{oltableau}
+在这棵!!{tableau}中，$\TRule{\True}{\eq}$ 的第一个前提!!{formula}是第~$3$
+行的 $\sFmla{\True}{\eq[s_2][s_3]}$（$s_2$ 扮演~$t_1$ 的角色，$s_3$ 扮演
+~$t_2$ 的角色）。形如~$\sFmla{\True}{!A(s_2)}$ 的第二个前提是第~$2$ 行。
+这里把 $!A(x)$ 看作 $\eq[s_1][x]$；于是 $!A(s_2)$ 就是第~$2$ 行的
+$\eq[s_1][s_2]$，而 $!A(s_3)$ 就是结论中的!!{formula}
+~$\eq[s_1][s_3]$。
+\end{ex}
+
+\begin{prob}
+为下列各组构造闭合!!{tableau}：
+\begin{enumerate}
+\item $\sFmla{\False}{\lforall[x][\lforall[y][((x = y \land !A(x))
+      \lif !A(y))]]}$
+\item $\sFmla{\False}{\lexists[x][(!A(x) \land
+    \lforall[y][(!A(y) \lif y = x)])]}$,\\
+  $\sFmla{\True}{\lexists[x][!A(x)] \land
+    \lforall[y][\lforall[z][((!A(y) \land !A(z)) \lif y = z)]]}$
+\end{enumerate}
+\end{prob}
+
+\end{document}

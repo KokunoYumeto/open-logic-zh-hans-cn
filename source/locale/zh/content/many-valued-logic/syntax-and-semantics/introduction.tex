@@ -1,0 +1,50 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mvl}{syn}{int}
+
+\olsection{导论}
+
+在经典逻辑中，我们研究由!!{propositional variable}通过命题联结词
+$\lnot$、$\land$、$\lor$、$\lif$ 和~$\liff$ 构成的!!{formula}。
+定义经典逻辑的语义时，我们使用 $\True$ 与~$\False$ 两个真值。
+!!a{valuation}~$\pAssign{v}$ 给每个!!{propositional variable}指派
+$\True$ 或~$\False$。每个!!{valuation}由此为任意!!{formula}~$!A$
+确定一个真值~$\pValue{v}(!A)$；!!{formula}~$!A$ 被
+!!{valuation}~$\pAssign{v}$ 满足（记作~$\pSat{v}{!A}$），当且仅当
+$\pValue{v}(!A)=\True$。
+
+多值逻辑把允许的真值从 $\True$、$\False$ 两个扩展到更多真值，因而是经典
+二值逻辑的推广。在多值逻辑中，!!a{valuation}~$\pAssign{v}$ 是一个函数，
+它给每个!!{propositional variable}~$p$ 指派某个可能的真值。我们通常把允许
+的真值集合记作~$V$。经典逻辑本身也可看作一种多值逻辑，其中
+$V=\{\True,\False\}$，而~$\pValue{v}(!A)$ 按照各联结词熟悉的特征真值表
+计算。
+
+加入额外真值后，对于读作“且”“或”“非”和“如果……那么……”的联结词，
+如何计算~$\pValue{v}(!A)$ 往往有不止一种自然选择。因此，一种多值逻辑不仅
+由真值集合确定，还由我们为每个联结词选定的\emph{真值函数}确定。不过，一旦
+为多值逻辑~$\Log L$ 作出这些选择，真值~$\pValue{v}(!A)[\Log L]$ 就会像
+经典逻辑中一样由赋值唯一确定。多值逻辑与经典逻辑一样，都具有
+\emph{真值函数性}。
+
+有了这些语义构件，我们便可定义重言式、语义蕴涵和可满足性等语义概念在多值
+逻辑中的对应物。在经典逻辑中，!!a{formula}~$!A$ 是重言式，当且仅当对任意
+$\pAssign{v}$ 都有~$\pValue{v}(!A)=\True$。多值逻辑中还必须对此作进一步
+推广。首先，不要求真值集合~$V$ 包含~$\True$。例如，有些多值逻辑把从~$0$
+到~$1$ 的所有有理数作为真值；此时，$1$ 通常扮演~$\True$ 的角色。在另一些
+逻辑中，扮演这一角色的不止一个真值。因此，我们要求每种多值逻辑都有一个
+\emph{指定真值}（designated truth value）集合~$V^+$。于是可规定：!!{formula}~$!A$ 被
+!!{valuation}~$\pAssign{v}$ 满足（记作~$\pSat{v}{!A}[\Log L]$），当且仅当
+$\pValue{v}(!A)[\Log L]\in V^+$。!!{formula}~$!A$ 是该逻辑的重言式
+（记作~$\Entails[\Log L] !A$），当且仅当对任意~$\pAssign{v}$ 都有
+$\pValue{v}(!A)[\Log L]\in V^+$。最后，若每个满足~$\Gamma$ 中所有
+!!{formula}的!!{valuation}也都满足~$!A$，就说!!{formula}集~$\Gamma$
+语义蕴涵~$!A$，记作~$\Gamma\Entails[\Log L] !A$。
+
+\end{document}

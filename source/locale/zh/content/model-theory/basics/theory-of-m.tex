@@ -1,0 +1,62 @@
+% Part: first-order-logic
+% Chapter: model-theory
+% Section: theory-of-m
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mod}{bas}{thm}
+
+\section{\printtoken{S}{structure}的理论}
+
+每个!!{structure}~$\Struct{M}$ 都使一些!!{sentence}为真，使另一些为假。
+它所使真的全部!!{sentence}构成的集合称为它的\emph{理论}。这个集合确实是
+一个理论，因为它所后承的任何句子都必须在它的所有模型中为真，其中也包括
+~$\Struct{M}$。
+
+\begin{defn}
+  给定!!a{structure}~$\Struct M$，$\Struct{M}$ 的\emph{理论}是由所有
+  在 $\Struct{M}$ 中为真的!!{sentence}组成的集合~$\Theory{M}$，即
+  $\Theory{M} = \Setabs{!A}{\Sat{M}{!A}}$。
+\end{defn}
+
+我们也非正式地用“理论”一词指具有预期解释的!!{sentence}集，而不论它是否
+在推导下封闭。
+
+\begin{prop}
+对任意~$\Struct{M}$，$\Theory{M}$ 都是完备的。
+\end{prop}
+
+\begin{proof}
+对任意!!{sentence}~$!A$，或者 $\Sat{M}{!A}$，或者
+$\Sat{M}{\lnot !A}$，所以或者 $!A \in \Theory{M}$，或者
+$\lnot !A \in \Theory{M}$。
+\end{proof}
+
+\begin{prop}\ollabel{prop:equiv}
+  若对每个 $!A \in \Theory{M}$ 都有 $\Struct{N} \models !A$，则
+  $\Struct{M} \elemequiv \Struct{N}$。
+\end{prop}
+
+\begin{proof}
+由于对所有 $!A \in \Theory{M}$ 都有 $\Sat{N}{!A}$，故
+$\Theory{M} \subseteq \Theory{N}$。若 $\Sat{N}{!A}$，则
+$\Sat/{N}{\lnot !A}$，所以 $\lnot !A \notin \Theory{M}$。又因
+$\Theory{M}$ 完备，故 $!A \in \Theory{M}$。因此
+$\Theory{N} \subseteq \Theory{M}$，从而 $\Struct{M} \elemequiv
+\Struct{N}$。
+\end{proof}
+
+\begin{rem}\ollabel{remark:R}
+  考虑 $\Struct{R} = \langle\Real, <\rangle$。这是一个!!{structure}：
+  其论域是实数集~$\Real$；它的!!{language}只含一个二元!!{predicate}，
+  该谓词解释为实数上的~$<$ 关系。显然，$\Struct{R}$ 是
+  !!{nonenumerable}的；不过，$\Theory{R}$ 显然一致，所以根据
+  勒文海姆--斯科伦定理，它有一个!!a{enumerable}模型，不妨记为
+  $\Struct{S}$。由 \olref{prop:equiv}，$\Struct{R} \equiv \Struct{S}$。
+  此外，$\Struct{R}$ 与 $\Struct{S}$ 不同构，这说明
+  \olref[iso]{thm:isom} 的逆命题一般不成立。
+\end{rem}
+
+\end{document}

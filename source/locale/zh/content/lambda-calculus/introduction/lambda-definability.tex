@@ -1,0 +1,48 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: lambda-definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{int}{rep}
+\olsection{\usetoken{S}{lambda definable}的算术函数}
+
+lambda 演算怎样充当计算模型？起初，甚至不清楚这句话应当怎样理解。要讨论
+自然数上的可计算性，就必须找到自然数的一种适当表示。下面这种表示出乎意料地
+好用。
+
+\begin{defn}
+对每个自然数~$n$，把\emph{Church 数码}（Church numeral）~$\num{n}$ 定义为 lambda 项
+$\lambd[x][\lambd[y][(x(x(x(\dots x(y)))))]]$，其中总共有~$n$ 个~$x$。
+\end{defn}
+
+项~$\num{n}$ 是“迭代器”（iterator）：输入~$f$ 后，$\num{n}$ 返回把~$y$ 映到
+$f^n(y)$ 的函数。注意，每个数码都是范式。现在可以说明一个 lambda 项“计算”
+自然数上某个函数是什么意思。
+
+\begin{defn}
+设~$f(x_0,\dots,x_{k-1})$ 是从~$\Nat$ 到~$\Nat$ 的~$k$ 元部分函数。
+称~$\lambd$-项~$F$ \emph{!!{lambda define}}~$f$，当且仅当对每一列自然数
+$n_0,\dots,n_{k-1}$，若~$f(n_0,\dots,n_{k-1})$ 有定义，则
+\[
+F\, \num{n_0}\, \num{n_1} \dots \num{n_{k-1}} \red \num{f(n_0, n_1, \dots,
+  n_{k-1})};
+\]
+而在其他情形下，
+$F\, \num{n_0}\, \num{n_1}\dots \num{n_{k-1}}$ 没有范式。
+\end{defn}
+
+\begin{thm}
+\ollabel{thm:lambda-def}
+函数~$f$ 是部分可计算函数，当且仅当它由某个 lambda 项
+!!{lambda defined}。
+\end{thm}
+
+\begin{explain}
+这个定理颇为惊人。作为计算模型，lambda 演算相当简单，仅有 lambda 抽象和
+应用两种操作！{}然而，只凭这些有限的资源，就能实现任意计算过程。
+\end{explain}
+
+\end{document}

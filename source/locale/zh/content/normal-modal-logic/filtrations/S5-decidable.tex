@@ -1,0 +1,37 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: S5-decidable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{fil}{dec}
+
+\olsection{\Log{S5} 是可判定的}
+
+有限模型性质为证明由模式给出的模态逻辑系统\emph{可判定}提供了一条
+简便途径；也就是说，存在一个可计算程序，可以判定!!a{formula}在该系统
+中是否!!{derivable}。
+
+\begin{thm}
+  \Log{S5} 是可判定的。
+\end{thm}
+
+\begin{proof}
+  给定~$!A$，设其中出现的!!{propositional variable}都在
+  $p_1,\dots,p_k$ 之中。对每个~$n$，在~$n$ 个世界上并给
+  $p_1,\dots,p_k$ 赋值的全关系模型只有有限多个。因此，可以
+  \emph{并行}执行两个枚举过程：一方面按某种系统方式生成证明，枚举
+  \Log{S5} 的所有定理；另一方面依次枚举含有 $1$、$2$、\dots 个世界的
+  所有有限全关系模型，并检验~$!A$ 是否在其中某个世界处失败。最终两个
+  并行过程之一必会给出答案，因为由
+  \olref[com][fra]{thm:generaldet} 和
+  \olref[fmp]{cor:S5fmp}，$!A$ 要么!!{derivable}，要么在某个有限
+  全关系模型中失败。
+\end{proof}
+
+上述证明适用于~\Log{S5}，因为全关系模型的过滤自动仍为全关系模型。
+对自反性和串行性也同样如此；对其他性质则需要更多工作。
+
+\end{document}

@@ -1,0 +1,244 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: minimization-representable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{req}{min}
+\olsection{正规极小化在~$\Th{Q}$ 中可表示}
+
+来考虑无界搜索。设~$g(x,z)$ 是正规函数，并且在~$\Th{Q}$ 中可表示，比如由
+!!{formula}~$!A_g(x,z,y)$ 表示。令
+$f(z)=\umin{x}{[g(x,z)=0]}$。我们希望找到一个表示~$f$ 的
+!!a{formula}~$!A_f(z,y)$。$f(z)$ 的值是满足以下两点的数~$x$：
+（a）$g(x,z)=0$；（b）它是满足（a）的最小数，也就是说，对每个~$w<x$，
+$g(w,z)\neq0$。因此，下式是自然的选择：
+\[
+!A_f(z,y) \ident !A_g(y, z, \Obj 0) \land \lforall[w][(w < y \lif \lnot
+  !A_g(w, z, \Obj 0))].
+\]
+当然，在一般情形中，需要把~$z$ 换成~$z_0,\dots,z_k$。
+
+证明仍要用到几个引理，以说明~$\Th{Q}$ 的强度足以证明哪些事实。
+
+\begin{lem}
+\ollabel{lem:succ} 对每个!!{constant}~$a$ 和每个自然数~$n$，
+\[
+\Th{Q} \Proves \eq[(a' + \num n)][(a + \num n)'].
+\]
+\end{lem}
+
+\begin{proof}
+仍照例对~$n$ 作归纳。在基础情形~$n=0$ 中，需要证明~$\Th{Q}$ 证明
+$\eq[(a'+\Obj 0)][(a+\Obj 0)']$。而我们有：
+\begin{align}
+  \Th{Q} & \Proves \eq[(a' + \Obj 0)][a'] \quad \text{由公理~$!Q_4$}
+  \ollabel{step1}\\
+  \Th{Q} & \Proves  \eq[(a + \Obj 0)][a] \quad \text{由公理~$!Q_4$}
+  \ollabel{step2} \\
+  \Th{Q} & \Proves \eq[(a + \Obj 0)'][a'] \quad \text{由\olref{step2}}
+  \ollabel{step3} \\
+  \Th{Q} & \Proves \eq[(a' + \Obj 0)][(a + \Obj 0)'] \quad
+  \text{由\olref{step1}和\olref{step3}}\notag
+\end{align}
+在归纳步骤中，假设已经证明
+$\Th{Q}\Proves\eq[(a'+\num n)][(a+\num n)']$。由于~$\num{n+1}$
+就是~$\num n'$，需要证明
+$\Th{Q}\Proves\eq[(a'+\num n')][(a+\num n')']$。我们有：
+\begin{align}
+  \Th{Q} & \Proves \eq[(a' + \num n')][(a' + \num n)'] \quad
+  \text{由公理~$!Q_5$} \ollabel{step5}\\
+  \Th{Q} & \Proves \eq[(a' + \num n)'][(a + \num n)''] \quad
+  \text{由归纳假设}\notag\\
+  \Th{Q} & \Proves \eq[(a + \num n')'][(a + \num n)''] \quad
+  \text{由公理~$!Q_5$}\notag\\
+  \Th{Q} & \Proves \eq[(a' + \num n)'][(a + \num n')'] \quad
+  \text{由前两式} \ollabel{step6}\\
+  \Th{Q} & \Proves \eq[(a' + \num n')][(a + \num n')'] \quad
+  \text{由\olref{step5}和\olref{step6}}\notag
+\end{align}
+\end{proof}
+
+仍值得指出，这比断言~$\Th{Q}$ 证明
+$\lforall[x][\lforall[y][\eq[(x'+y)][(x+y)']]]$ 要弱。后一
+!!{sentence}在~$\Struct{N}$ 中为真，但~$\Th{Q}$ 并不证明它。
+
+\begin{lem}
+\ollabel{lem:less-zero}
+$\Th{Q} \Proves \lforall[x][\lnot x < \Obj 0]$。
+\end{lem}
+
+\begin{proof}
+这里给出非形式化证明，也就是只提示如何构造形式
+!!{derivation}。
+
+任取~$a$，需要证明~$\lnot a<\Obj 0$。根据~$<$ 的定义，需要在
+$\Th{Q}$ 中证明
+$\lnot\lexists[y][\eq[(y'+a)][\Obj 0]]$。假设
+$\lexists[y][\eq[(y'+a)][\Obj 0]]$，并推出矛盾。设
+$\eq[(b'+a)][\Obj 0]$。由~$!Q_3$，
+$\eq[a][\Obj 0]\lor\lexists[y][\eq[a][y']]$。分两种情形。
+
+情形一：$\eq[a][\Obj 0]$。由~$\eq[(b'+a)][\Obj 0]$ 可得
+$\eq[(b'+\Obj 0)][\Obj 0]$。由~$\Th{Q}$ 的公理~$!Q_4$，
+$\eq[(b'+\Obj 0)][b']$，从而~$\eq[b'][\Obj 0]$。但由公理~$!Q_2$
+以及相等的对称性，还有~$\eq/[b'][\Obj 0]$，矛盾。
+
+情形二：对某个~$c$，$\eq[a][c']$。于是
+$\eq[(b'+c')][\Obj 0]$。由公理~$!Q_5$，
+$\eq[(b'+c)'][\Obj 0]$，这再次与公理~$!Q_2$ 矛盾。
+\end{proof}
+
+\begin{lem}
+\ollabel{lem:less-nsucc}
+对每个自然数~$n$，
+  \[
+  \Th{Q} \Proves
+  \lforall[x][(x < \num {n+1} \lif (\eq[x][\Obj 0] \lor \dots \lor
+    \eq[x][\num n]))].
+  \]
+\end{lem}
+
+\begin{proof}
+对~$n$ 作归纳。先考虑基础情形~$n=0$。此时，任取~$a$，需要证明
+$a<\num 1\lif\eq[a][\Obj 0]$。设~$a<\num 1$。由~$<$ 的定义公理，
+$\lexists[y][\eq[(y'+a)][\Obj 0']]$，因为~$\num 1\ident\Obj 0'$。
+
+设~$b$ 具有该性质，即~$\eq[(b'+a)][\Obj 0']$。需要证明
+$\eq[a][\Obj 0]$。由公理~$!Q_3$，或者~$\eq[a][\Obj 0]$，或者存在
+$c$ 使~$\eq[a][c']$。前一种情形无须再证。现设~$\eq[a][c']$，于是
+$\eq[(b'+c')][\Obj 0']$。由~$\Th{Q}$ 的公理~$!Q_5$，
+$\eq[(b'+c)'][\Obj 0']$。再由公理~$!Q_1$，
+$\eq[(b'+c)][\Obj 0]$。但根据公理~$!Q_8$，这意味着~$c<\Obj 0$，
+与\olref{lem:less-zero}矛盾。
+
+现在进行归纳步骤。假设~$n$ 的情形成立，证明~$n+1$ 的情形。设
+$a<\num{n+2}$。再次使用~$!Q_3$，分为两种情形：
+$\eq[a][\Obj 0]$；或者对某个~$b$ 有~$\eq[a][b']$。第一种情形下，
+$\eq[a][\Obj 0]\lor\dots\lor\eq[a][\num{n+1}]$ 显然成立。第二种情形下，
+$b'<\num{n+2}$，即~$b'<\num{n+1}'$。由公理~$!Q_8$，对某个~$c$，
+$\eq[(c'+b')][\num{n+1}']$。由公理~$!Q_5$，
+$\eq[(c'+b)'][\num{n+1}']$。由公理~$!Q_1$，
+$\eq[(c'+b)][\num{n+1}]$，再由公理~$!Q_8$ 得~$b<\num{n+1}$。
+根据归纳假设，
+$\eq[b][\Obj 0]\lor\dots\lor\eq[b][\num n]$。由逻辑可得
+$\eq[b'][\Obj 0']\lor\dots\lor\eq[b'][\num n']$；再结合
+$\eq[a][b']$，便有
+$\eq[a][\num 1]\lor\dots\lor\eq[a][\num{n+1}]$。
+\end{proof}
+
+\begin{lem}
+  \ollabel{lem:trichotomy} 对每个自然数~$m$，
+  \[
+  \Th{Q} \Proves
+  \lforall[y][((y < \num{m} \lor \num{m} < y) \lor \eq[y][\num{m}])].
+  \]
+\end{lem}
+
+\begin{proof}
+对~$m$ 作归纳。先考虑~$m=0$。由~$!Q_3$，
+$\Th{Q}\Proves
+\lforall[y][(\eq[y][\Obj 0]\lor\lexists[z][\eq[y][z']])]$。任取~$a$。
+或者~$\eq[a][\Obj 0]$，或者对某个~$b$ 有~$\eq[a][b']$。在前一种
+情形下，
+$(a<\Obj 0\lor\Obj 0<a)\lor\eq[a][\Obj 0]$ 也成立。若
+$\eq[a][b']$，则由相等逻辑，
+$\eq[(b'+\Obj 0)][(a+\Obj 0)]$。由~$!Q_4$，
+$\eq[(a+\Obj 0)][a]$，所以~$\eq[(b'+\Obj 0)][a]$，从而
+$\lexists[z][\eq[(z'+\Obj 0)][a]]$。根据~$!Q_8$ 中~$<$ 的定义，
+$\Obj 0<a$。因此，
+$(a<\Obj 0\lor\Obj 0<a)\lor\eq[a][\Obj 0]$ 成立。
+
+现在假设
+\begin{align*}
+  \Th{Q} & \Proves \lforall[y][((y < \num{m} \lor \num{m} < y) \lor
+    \eq[y][\num{m}])]
+  \intertext{并要证明}
+  \Th{Q} & \Proves \lforall[y][((y < \num{m+1} \lor \num{m+1} < y) \lor
+    \eq[y][\num{m+1}])]
+\end{align*}
+任取~$a$。由~$!Q_3$，或者~$\eq[a][\Obj 0]$，或者对某个~$b$ 有
+$\eq[a][b']$。第一种情形下，由~$!Q_4$ 有
+$\eq[\num m'+a][\num{m+1}]$，所以由~$!Q_8$ 得~$a<\num{m+1}$。
+
+现考虑第二种情形~$\eq[a][b']$。由归纳假设，
+$(b<\num m\lor\num m<b)\lor\eq[b][\num m]$。
+
+第一个析取支~$b<\num m$ 由~$!Q_8$ 等价于
+$\lexists[z][\eq[(z'+b)][\num m]]$。设~$c$ 具有这一性质。若
+$\eq[(c'+b)][\num m]$，则也有~$\eq[(c'+b)'][\num m']$。由~$!Q_5$，
+$\eq[(c'+b)'][(c'+b')]$，故~$\eq[(c'+b')][\num m']$。记住
+$\num m'\ident\num{m+1}$，并以~$c$ 为见证作存在概括，可得
+$\lexists[u][\eq[(u'+b')][\num{m+1}]]$。因此，若~$b<\num m$，则
+$b'<\num{m+1}$，进而~$a<\num{m+1}$。
+
+再设~$\num m<b$，即
+$\lexists[z][\eq[(z'+\num m)][b]]$。设~$c$ 是这样的~$z$，即
+$\eq[(c'+\num m)][b]$。由逻辑，
+$\eq[(c'+\num m)'][b']$。由~$!Q_5$，
+$\eq[(c'+\num m')][b']$。结合~$\eq[a][b']$ 以及
+$\num m'\ident\num{m+1}$，可得
+$\eq[(c'+\num{m+1})][a]$。由~$!Q_8$，$\num{m+1}<a$。
+
+最后，设~$\eq[b][\num m]$。由逻辑，
+$\eq[b'][\num m']$，因此~$\eq[a][\num{m+1}]$。
+
+所以，从关于~$m,b$ 的情形中的每个析取支，都能得到关于~$m+1,a$ 的
+相应析取支。
+\end{proof}
+  
+\begin{prop}
+\ollabel{prop:rep-minimization}
+若~$g(x,z)$ 是正规函数，且~$!A_g(x,z,y)$ 在~$\Th{Q}$ 中表示
+$g(x,z)$，则
+\[
+!A_f(z,y) \ident !A_g(y, z, \Obj 0) \land \lforall[w][(w < y \lif \lnot
+  !A_g(w, z, \Obj 0))]
+\]
+表示~$f(z)=\umin{x}{[g(x,z)=0]}$。
+\end{prop}
+
+\begin{proof}
+首先证明：若~$f(n)=m$，则~$\Th{Q}\Proves !A_f(\num n,\num m)$，即
+\begin{align}
+  \Th{Q} & \Proves !A_g(\num{m}, \num{n}, \Obj 0) \land \lforall[w][(w <
+    \num{m} \lif \lnot !A_g(w, \num{n}, \Obj 0))]. \notag
+  \intertext{因为~$!A_g(x,z,y)$ 表示~$g(x,z)$，而~$f(n)=m$ 时
+    $g(m,n)=0$，所以}
+\Th{Q} & \Proves !A_g(\num{m}, \num{n}, \Obj 0). \notag
+\intertext{若~$k<m$，令~$l=g(k,n)$，则~$l\neq0$。由~$!A_g$ 的表示
+  唯一性条件和\olref[bre]{lem:q-proves-neq}，所以}
+\Th{Q} & \Proves \lnot !A_g(\num{k}, \num{n}, \Obj 0). \notag
+\intertext{从而}
+\Th{Q} & \Proves \lforall[w][(w < \num{m} \lif \lnot
+  !A_g(w, \num{n}, \Obj 0))]. \ollabel{rep-less}
+\end{align}
+最后一步在~$m=0$ 时由\olref{lem:less-zero}得到，在~$m>0$ 时由
+\olref{lem:less-nsucc}以及关于每个~$k<m$ 的上述结论得到。
+
+现在证明：若~$f(n)=m$，则
+$\Th{Q}\Proves
+\lforall[y][(!A_f(\num n,y)\lif\eq[y][\num m])]$。这里仍只勾勒非形式化
+论证，把形式化留给读者。
+
+设~$!A_f(\num n,b)$。由此得到（a）$!A_g(b,\num n,\Obj 0)$，以及
+（b）$\lforall[w][(w<b\lif\lnot !A_g(w,\num n,\Obj 0))]$。由
+\olref{lem:trichotomy}，
+$(b<\num m\lor\num m<b)\lor\eq[b][\num m]$。下面说明
+$b<\num m$ 和~$\num m<b$ 都会分别导致矛盾。
+
+若~$\num m<b$，则由（b）得到
+$\lnot !A_g(\num m,\num n,\Obj 0)$。但~$m=f(n)$，所以~$g(m,n)=0$；
+又因~$!A_g$ 表示~$g$，
+$\Th{Q}\Proves !A_g(\num m,\num n,\Obj 0)$，于是产生矛盾。
+
+再设~$b<\num m$。由\olref{rep-less}，
+$\Th{Q}\Proves
+\lforall[w][(w<\num m\lif\lnot !A_g(w,\num n,\Obj 0))]$，故得到
+$\lnot !A_g(b,\num n,\Obj 0)$，这又与（a）矛盾。因此只剩
+$\eq[b][\num m]$，所需唯一性条件得证。
+\end{proof}
+
+\end{document}

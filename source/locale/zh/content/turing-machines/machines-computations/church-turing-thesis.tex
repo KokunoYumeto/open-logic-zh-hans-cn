@@ -1,0 +1,34 @@
+% Part: computability
+% Chapter: tm-computations
+% Section: church-turing-thesis
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{tur}{mac}{ctt}
+\olsection{Church--Turing 论题}
+
+图灵机旨在为“能行过程”（effective procedure）这一概念提供一种精确定义。Turing 认为，凡是同时理解
+能行过程概念和图灵机概念的人，都会直观地认为：任何能通过能行过程完成的事情，
+也能由图灵机完成。为这一主张提供支持的事实是，其他所有为能行过程概念提出的
+精确定义，最终都与图灵机概念外延等价---也就是说，它们恰好能计算同一组函数。
+这一主张称为\emph{Church--Turing 论题}。
+
+\begin{defn}[Church--Turing 论题]
+\emph{Church--Turing 论题}断言：任何能通过能行过程计算的东西都是图灵可计算的。
+\end{defn}
+
+Church--Turing 论题有两种用法。第一种用法是给偷懒找一个理由。假设我们已经
+描述了计算某个对象的能行过程，例如用“伪代码”作了描述。那么即使尚未真正
+构造出图灵机，也可以援引 Church--Turing 论题，证明某台图灵机能够计算同一个
+函数。
+
+Church--Turing 论题的另一种用法在哲学上更有意思。可以证明，存在图灵机无法
+计算的函数。再利用 Church--Turing 论题，就能断定无论采用什么过程，都不可能
+能行地计算这个函数。因为假如存在这样的过程，Church--Turing 论题就会推出
+存在一台相应的图灵机。因此，如果能证明没有图灵机计算它，也就不可能存在一个
+能行过程。特别地，人们援引 Church--Turing 论题，是为了断言所谓停机问题不仅
+不能由图灵机解决，而且根本不能以任何能行方式解决。
+
+\end{document}

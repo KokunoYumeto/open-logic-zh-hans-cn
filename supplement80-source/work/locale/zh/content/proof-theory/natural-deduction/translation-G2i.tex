@@ -1,0 +1,213 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: translation-G2i
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{nat}{tgi}
+
+\olsection{从 \Log{G2i} 到 \Log{N2i} 的转换}
+
+\Log{G2i} 中相继式的前件是由!!{formula}构成的多重集~$\Gamma$，
+而 \Log{N2i} 中相继式的前件则是由带标号公式构成的集合~$\Gamma'$，
+且每个标号在其中至多出现一次。称带标号!!{formula}集合~$\Gamma'$
+\emph{对应于}多重集~$\Gamma$，若对每个!!{formula}~$!A$，$\Gamma'$
+中形如 $x:!A$ 的!!{element}数不大于~$!A$ 在~$\Gamma$ 中的重数
+（即~$!A$ 的出现次数）。
+
+\begin{prop}\ollabel{prop:G2i-to-N2i}
+若 $\Log{G2i}+\Cut \Proves \Gamma \Sequent \Delta$，则存在一个对应于
+$\Gamma$ 的~$\Gamma'$，使得
+$\Log{N2i}\Proves \Gamma' \Sequent !C$；当~$\Delta$ 为空时
+$!C\ident\lfalse$，而当 $\Delta=\{!A\}$ 时 $!C\ident !A$。
+\end{prop}
+
+\begin{proof}
+  我们证明：若 $\pi$ 是 $\Log{G2i}+\Cut$ 中
+  $\Gamma \Sequent \Delta$ 的一个!!a{proof}，则存在对应于~$\Gamma$
+  的~$\Gamma'$，并且在 \Log{N2i} 中存在
+  $\Gamma' \Sequent !C$ 的一个!!a{proof}~$\delta$。对
+  $n=\pheight{\pi}$ 作归纳。
+
+  若 $n=0$，则 $\pi$ 是公理。若它是公理
+  $\lfalse \Sequent \quad$，则取 $\delta$ 为公理
+  $x:\lfalse \Sequent \lfalse$，即
+  $\Gamma'=\{x:\lfalse\}$ 且 $!C\ident\lfalse$。若~$\pi$ 是形如
+  $!A \Sequent !A$ 的公理，则取 $\delta$ 为
+  $x:!A \Sequent !A$。
+  
+  若 $n>0$，则 $\pi$ 以规则~$R$ 结尾。归纳假设保证：在
+  \Log{N2i} 中存在该规则各前提所对应相继式的!!{proof}。必要时重标号，
+  便可假定这些证明中的所有解除标签彼此不同；若某标号~$x$ 确实被解除，
+  则它只出现在解除它的推理上方。下面说明怎样组合这些!!{proof}，得到
+  某个适当的 $\Gamma' \Sequent !C$ 的证明。按照~$R$
+  分类讨论。
+
+  \begin{enumerate}
+    \item 若 $R$ 为 \RightR{\Weakening}，则 $\pi$ 结尾如下：
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$\Gamma \fCenter !A$
+    \DisplayProof
+    \]
+    对 $\pi_1$ 应用归纳假设，得到
+    $\Gamma' \Sequent \lfalse$ 的一个!!a{proof}。再应用
+    $\FalseInt$，便得到 $\Gamma' \Sequent !A$ 的一个!!a{proof}。
+    \item 若 $R$ 为 \LeftR{\Weakening}，则 $\pi$ 结尾如下：
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\Weakening}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    对 $\pi_1$ 应用归纳假设，得到
+    $\Gamma' \Sequent !C$ 的一个!!a{proof}，取它为~$\delta$。
+    注意，若 $\Gamma'$ 对应于~$\Gamma$，它也对应于~$!A,\Gamma$：
+    $\Gamma'$ 中形如 $x:!A$ 的元素数不大于~$!A$ 在~$\Gamma$
+    中的重数，因而也不大于~$!A$ 在~$!A,\Gamma$ 中的重数。
+    \item 若 $R$ 为 \LeftR{\Contraction}，则 $\pi$ 结尾如下：
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, !A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\Contraction}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    对 $\pi_1$ 应用归纳假设，得到
+    $\Pi,\Gamma' \Sequent !C$ 的一个!!a{proof}~$\delta_1$，其中
+    $\Pi\subseteq\{x:!A,y:!A\}$。若
+    $\Pi=\{x:!A,y:!A\}$，就在~$\delta_1$ 中把所有带标号的
+    !!{formula}~$y:!A$ 替换为~$x:!A$。由于~$x$ 出现在
+    $\delta_1$ 的终相继式语境中，可以假定~$\delta_1$ 中没有推理解除
+    形如~$x:!B$ 的!!a{formula}；也就是说，$\delta_1$ 中任何相继式左侧
+    的~$x:!B$ 都不是作用公式。因此替换所得结果仍是 \Log{N2i} 中的
+    一个!!a{proof}。若~$\Pi$ 少于两个元素，则不必替换。无论哪种情形，
+    所得终语境都对应于~$!A,\Gamma$，取所得证明为~$\delta$。
+    \item 若 $R$ 为 $\RightR{\lif}$，则 $\pi$ 结尾如下：
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, \Gamma \fCenter !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\Gamma \fCenter !A \lif !B$
+    \DisplayProof
+    \]
+    由归纳假设，存在 $x:!A,\Gamma' \Sequent !B$ 或
+    $\Gamma' \Sequent !B$ 的一个!!a{proof}~$\delta_1$，其中
+    $\Gamma'$ 对应于~$\Gamma$。在~$\delta_1$ 末端应用
+    \Intro{\lif}，并在第一种情形中解除~$x:!A$，所得证明就是
+    $\delta$。
+    \item 若 $R$ 为 \LeftR{\lif}，则 $\pi$ 结尾如下：
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$!B, \Gamma_2 \fCenter \Delta$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma_1, \Gamma_2 \fCenter \Delta$
+    \DisplayProof
+    \]
+    归纳假设给出!!{proof}~$\delta_1$ 与~$\delta_2$：前者证明
+    $\Gamma_1' \Sequent !A$，后者证明
+    $x:!B,\Gamma_2' \Sequent !C$ 或
+    $\Gamma_2' \Sequent !C$。若
+    $\delta_2$ 具有后一种形式，可直接取 $\delta=\delta_2$。否则，可把
+    $\delta_1$ 中所有带标号公式及解除标签重新标号，使任何标号都不同时
+    出现在 $\delta_1$ 与~$\delta_2$ 中。于是
+    $\Gamma_1'\cup\Gamma_2'$ 对应于多重集前件（multiset antecedent）~$\Gamma_1,\Gamma_2$。
+    因为 $x:!B$ 出现在~$\delta_2$ 的终相继式中，所以在~$\delta_2$
+    中，$x:!B$ 不可能是任何解除标签为~$x$ 的推理的作用公式。用如下
+    !!{proof}~$\delta_3$ 替换~$\delta_2$ 中的每个公理
+    $x:!B \Sequent !B$：
+    \[
+    \Axiom$x: !A \lif !B \fCenter !A \lif !B$
+    \AxiomC{}
+    \RightLabel{$\delta_1$}
+    \Deduce$\Gamma_1' \fCenter !A$
+    \RightLabel{\Elim{\lif}}
+    \BinaryInf$x: !A \lif !B, \Gamma_1' \fCenter !B$
+    \DisplayProof
+    \]
+    同时把~$\delta_2$ 中每个 $x:!B$ 都替换为
+    $x:!A \lif !B$。所得
+    $\Subst{\delta_2}{\delta_3}{x:!B}$ 是
+    $x:!A \lif !B,\Gamma_1',\Gamma_2' \Sequent !C$ 的一个
+    !!a{proof}。
+    \item 若 $R$ 为 \RightR{\land}，则 $\pi$ 结尾如下：
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\Gamma_2 \fCenter !B$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma_1, \Gamma_2 \fCenter !A \land !B$
+    \DisplayProof
+    \]
+    归纳假设给出 $\Gamma_1' \Sequent !A$ 的证明~$\delta_1$
+    和 $\Gamma_2' \Sequent !B$ 的证明~$\delta_2$。把
+    $\delta_2$ 中所有带标号公式及解除标签重新标号，便可保证没有标号
+    同时出现在 $\delta_1$ 与~$\delta_2$ 中。于是
+    $\Gamma_1'\cup\Gamma_2'$ 对应于多重集前件~$\Gamma_1,\Gamma_2$。
+    对 $\delta_1$ 与~$\delta_2$ 的终相继式应用
+    $\Intro{\land}$，所得!!{proof}即为~$\delta$。
+    \item 若 $R$ 为 $\LeftR{\land}$，例如 $\pi$ 结尾如下：
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    由归纳假设，存在 $x:!A,\Gamma' \Sequent !C$ 或
+    $\Gamma' \Sequent !C$ 的一个!!a{proof}~$\delta_1$，其中
+    $\Gamma'$ 对应于~$\Gamma$。在后一种情形中，取
+    $\delta=\delta_1$。在前一种情形中，因为~$x:!A$ 出现在终相继式中，
+    它不是~$\delta_1$ 中任何解除标签为~$x$ 的推理的作用公式。用如下
+    !!{proof}~$\delta_2$ 替换~$\delta_1$ 中每个公理
+    $x:!A \Sequent !A$：
+    \[
+    \Axiom$x: !A \land !B \fCenter !A \land !B$
+    \RightLabel{\Elim{\land}}
+    \UnaryInf$x: !A \land !B \fCenter !A$
+    \DisplayProof
+    \]
+    同时把~$\delta_1$ 中每个 $x:!A$ 都替换为
+    $x:!A\land !B$，也就是考察
+    $\Subst{\delta_1}{\delta_2}{x:!A}$。它是
+    $x:!A\land !B,\Gamma' \Sequent !C$ 的一个!!a{proof}。
+    \item 若 $R$ 为 \Cut，则 $\pi$ 结尾如下：
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$!A, \Gamma_2 \fCenter \Delta$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma_1, \Gamma_2 \fCenter \Delta$
+    \DisplayProof
+    \]
+    归纳假设给出 $\Gamma_1' \Sequent !A$ 的证明~$\delta_1$，
+    以及 $x:!A,\Gamma_2' \Sequent !C$ 或
+    $\Gamma_2' \Sequent !C$ 的证明~$\delta_2$。在后一种情形中，
+    取 $\delta=\delta_2$。否则，用~$\delta_1$ 替换~$\delta_2$ 中
+    每个公理 $x:!A \Sequent !A$，所得
+    $\Subst{\delta_2}{\delta_1}{x:!A}$ 是
+    $\Gamma_1',\Gamma_2' \Sequent !C$ 的!!a{proof}；取它为~$\delta$。
+  \end{enumerate}
+\end{proof}
+
+\end{document}

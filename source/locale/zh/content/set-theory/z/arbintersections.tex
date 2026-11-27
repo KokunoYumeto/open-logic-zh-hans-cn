@@ -1,0 +1,54 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{z}{arbintersections}
+\olsection{附录：闭包、概括与交集}
+
+在 \olref[sth][z][milestone]{sec} 中，我们建议回顾
+\olref[sfr][][]{part} 里的朴素工作，并检验它们能否在~$\Zminus$ 中完成。
+如果你照做了，可能会被\emph{一个}问题绊住：Dedekind 在处理\emph{闭包}时
+使用了\emph{交集}。
+
+回想 \olref[sfr][infinite][dedekind]{Closure} 中的定义：
+\begin{align*}
+  \closureofunder{f}{o} & = \bigcap\Setabs{X}{o \in X \text{ 且 $X$ 对
+$f$ 封闭}}.
+\intertext{其一般形式是如下定义：}
+  C & = \bigcap\Setabs{X}{\phi(X)}.
+\end{align*}
+但这里应当拉响警报：朴素概括原则已经失败，所以没有理由保证
+$\Setabs{X}{\phi(X)}$ 存在。因此，这类定义看起来很可能是在\emph{作弊}。
+
+好在它们并非作弊；更准确地说，即使目前的写法\emph{算是}作弊，也可以老老实实
+做些工作，使其合规。我们在 \olref[sth][z][sep]{prop:intersectionsexist}
+中说明为何任意 $A\neq\emptyset$ 的 $\bigcap A$ 都存在时，已经预示了这项
+工作。下面把它明确写出来。
+
+给定外延性，当我们试图把 $C$ 定义为 $\bigcap\Setabs{X}{\phi(X)}$ 时，真正
+要求的不过是一个满足下式的对象 $C$：
+\begin{equation}\ollabel{bicondelimarbintersection}
+	\forall x(x \in C \liff \forall X(\phi(X) \lif x \in X))\tag{*}
+\end{equation}
+现在假设存在\emph{某个}集合 $S$，使得 $\phi(S)$。那么，为得到
+\olref{bicondelimarbintersection}，只须用\emph{分离原则}如下定义 $C$：
+\[
+	C = \Setabs{x \in S}{\forall X(\phi(X) \lif x \in X)}.
+\]
+留作练习：检验这个定义确实如愿给出
+\olref{bicondelimarbintersection}。
+%  固定 $x$。先假设按上述（重新）定义有 $x\in C$；则 $x\in S$ 且
+%  $\forall X(\phi(X)\lif x\in X)$。由于 $\phi(S)$，这就归结为条件
+%  $\forall X(\phi(X)\lif x\in X)$。反过来，假设
+%  $\forall X(\phi(X)\lif x\in X)$；那么由 $\phi(S)$ 又有 $x\in S$，
+%  所以按上述（重新）定义，$x\in C$。
+这一一般策略使我们能够避开交集定义中任何表面上对朴素概括原则的使用。回到
+引出这条思路的特例 $\closureofunder{f}{o}$。在
+\olref[sfr][infinite][dedekind]{closureproperties} 的证明开头，我们注意到
+$o\in\ran{f}\cup\{o\}$，而且 $\ran{f}\cup\{o\}$ 对 $f$ 封闭。因此可以
+如下定义所需对象：
+\[
+	\closureofunder{f}{o} = \Setabs{x \in \ran{f} \cup \{o\}}{(\forall X \ni o)(X \text{ 对 $f$ 封闭} \lif x \in X)}.
+\]
+
+\end{document}

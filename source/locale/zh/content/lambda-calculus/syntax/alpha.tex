@@ -1,0 +1,260 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: alpha
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{syn}{alp}
+\olsection{$\alpha$-变换}
+
+$\lambd[x][x]$ 与~$\lambd[y][y]$ 有什么关系？二者都表示恒等函数。当然，它们
+在语法上是不同的项；区别只在于受约束变元的名称，其中一个可以由另一个
+“重命名”受约束变元而得。这称为\emph{$\alpha$-变换}。
+
+\begin{defn}[改变受约束变元，$\aconvone$]
+  设项~$M$ 含有~$\lambd[x][N]$ 的一次出现，$y\notin\FV{N}$，并且
+  $\Subst{N}{y}{x}$ 有定义。把这次出现替换为
+  \begin{equation*}
+    \lambd[y][\Subst{N}{y}{x}]
+  \end{equation*}
+  而得到~$M'$，称为一次\emph{受约束变元的改变}，记作
+  $M\redone[\alpha]M'$。
+\end{defn}
+
+\begin{defn}[关系的相容性]
+  若项上的关系~$R$ 满足下列条件，就称~$R$ 是\emph{相容的}：
+  \begin{enumerate}
+  \item 若~$RNN'$，则~$R\lambd[x][N]\lambd[x][N']$；
+  \item 若~$RPP'$，则~$R(PQ)(P'Q)$；
+  \item 若~$RQQ'$，则~$R(PQ)(PQ')$。
+  \end{enumerate}
+\end{defn}
+
+于是可以把定义改述如下。
+\begin{defn}[改变受约束变元，$\aconvone$]
+  \emph{改变受约束变元}（change of bound variable，$\redone[\alpha]$）是满足下列条件的最小相容项关系：
+  \begin{align*}
+    &\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}] && \text{若
+      $x \neq y$、$y \notin \FV{N}$} \\
+    & &&\text{且 $\Subst{N}{y}{x}$ 有定义。}
+  \end{align*}
+\end{defn}
+
+这里的“最小”是指该关系只含有相容性及附加条件所要求的那些项对，而不含其他
+项对。因此，也可以把这个关系定义如下。
+
+\begin{defn}[改变受约束变元，$\aconvone$] \ollabel{defn:aconvone}
+  \emph{改变受约束变元}（$\aconvone$）归纳定义如下：
+  \begin{enumerate}
+  \item 若~$N\aconvone N'$，则~$\lambd[x][N]\aconvone
+    \lambd[x][N']$。\ollabel{defn:aconvone1}
+  \item 若~$P\aconvone P'$，则~$(PQ)\aconvone(P'Q)$。
+    \ollabel{defn:aconvone2}
+  \item 若~$Q\aconvone Q'$，则~$(PQ)\aconvone(PQ')$。
+    \ollabel{defn:aconvone3}
+  \item 若~$x\neq y$、$y\notin\FV{N}$ 且~$\Subst{N}{y}{x}$ 有定义，则
+    $\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}]$.
+    \ollabel{defn:aconvone4}
+  \end{enumerate}
+\end{defn}
+
+这些定义彼此等价，证明留作练习。下文将采用归纳定义。
+
+\begin{defn}[$\alpha$-变换，$\aconv$]
+  \emph{$\alpha$-变换}（$\aconv$）是包含~$\aconvone$ 的最小自反、传递项关系。
+\end{defn}
+
+同上，“最小”表示该关系只含有传递性和~$\aconvone$ 所要求的项对。由此得到下面
+这个等价定义。
+
+\begin{defn}[$\alpha$-变换，$\aconv$] \ollabel{defn:aconv}
+  \emph{$\alpha$-变换}（$\aconv$）归纳定义如下：
+  \begin{enumerate}
+  \item 若~$P\aconv Q$ 且~$Q\aconv R$，则~$P\aconv R$。
+    \ollabel{defn:aconv1}
+  \item 若~$P\aconvone Q$，则~$P\aconv Q$。\ollabel{defn:aconv2}
+  \item $P \aconv P$. \ollabel{defn:aconv3}
+  \end{enumerate}
+\end{defn}
+
+\begin{ex}
+  $\lambd[x][f x]$ 可以~$\alpha$-变换到~$\lambd[y][f y]$，反之亦然。非形式地
+  说，二者都是接受一个自变量并返回~$f$ 在该自变量上的值的函数，其中~$f$
+  指向环境变元。
+
+  $\lambd[x][f x]$ 不能~$\alpha$-变换到~$\lambd[x][g x]$。非形式地说，二者
+  分别指向环境变元~$f,g$，因而是不同的函数：在~$f,g$ 取值不同的环境中，它们
+  的行为不同。
+\end{ex}
+
+\begin{prob}
+  下列各对项能否通过~$\alpha$-变换彼此得到？
+  \begin{enumerate}
+  \item $\lambd[x][\lambd[y][x]]$ 与~$\lambd[y][\lambd[x][y]]$
+  \item $\lambd[x][\lambd[y][x]]$ 与~$\lambd[c][\lambd[b][a]]$
+  \item $\lambd[x][\lambd[y][x]]$ 与~$\lambd[c][\lambd[b][a]]$
+  \end{enumerate}
+\end{prob}
+
+\begin{lem}\ollabel{lem:fv-one}
+  若~$P\aconvone Q$，则~$\FV{P}=\FV{Q}$。
+\end{lem}
+
+\begin{proof}
+  对~$P\aconvone Q$ 的!!{derivation}进行归纳。
+  \begin{enumerate}
+  \item 若最后使用的规则是\olref{defn:aconvone4}，则~$P$ 具有
+    $\lambd[x][N]$ 的形式，$Q$ 具有~$\lambd[y][\Subst{N}{y}{x}]$ 的形式，
+    其中~$x\neq y$、$y\notin\FV{N}$，且~$\Subst{N}{y}{x}$ 有定义。按照
+    $x$ 是否属于~$\FV{N}$ 分情形讨论：
+    \begin{enumerate}
+    \item 若~$x\in\FV{N}$，则：
+      \begin{align*}
+        \FV{\lambd[y][\Subst{N}{y}{x}]} &=
+        \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
+        & = ((\FV{N} \setminus \{x\}) \cup \{y\}) \setminus \{y\}
+         && \text{由\olref[sub]{thm:infv}} \\
+        & = \FV{N} \setminus \{x\} \\
+        & = \FV{\lambd[x][N]}
+      \end{align*}
+    \item 若~$x\notin\FV{N}$，则：
+      \begin{align*}
+        \FV{\lambd[y][\Subst{N}{y}{x}]}
+        & = \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
+        & = \FV{N} \setminus \{x\}
+         && \text{由\olref[sub]{thm:notinfv}} \\
+        & = \FV{\lambd[x][N]}.
+      \end{align*}
+    \end{enumerate}
+  \item 其余三个情形留作练习。
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  完成\olref[lam][syn][alp]{lem:fv-one}的证明。
+\end{prob}
+
+\begin{lem}\ollabel{lem:inv}
+  若~$P\aconvone Q$，则~$Q\aconvone P$。
+\end{lem}
+
+\begin{proof}
+  对~$P\aconvone Q$ 的!!{derivation}进行归纳。
+  \begin{enumerate}
+  \item 若最后使用的规则是\olref{defn:aconvone4}，则~$P$ 具有
+    $\lambd[x][N]$ 的形式，$Q$ 具有~$\lambd[y][\Subst{N}{y}{x}]$ 的形式，
+    其中~$x\neq y$、$y\notin\FV{N}$，且~$\Subst{N}{y}{x}$ 有定义。首先，由
+    \olref[sub]{thm:clr}有~$x\notin\FV{\Subst{N}{y}{x}}$。由
+    \olref[sub]{thm:inv}，$\Subst{\Subst{N}{y}{x}}{x}{y}$ 不但有定义，而且
+    等于~$N$。于是由\olref{defn:aconvone4}，
+    $\lambd[y][\Subst{N}{y}{x}]
+    \aconvone \lambd[x][\Subst{\Subst{N}{y}{x}}{x}{y}] =
+    \lambd[x][N]$.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  完成\olref[lam][syn][alp]{lem:inv}的证明。
+\end{prob}
+
+\begin{thm}
+  $\alpha$-变换是项上的等价关系，即它具有自反性、对称性和传递性。
+\end{thm}
+
+\begin{proof}
+  \begin{enumerate}
+  \item 对每个项~$M$，作\emph{零次}受约束变元的改变即可把~$M$ 变为~$M$。
+  \item 若一系列受约束变元的改变把~$P$ $\alpha$-变换到~$Q$，则从~$Q$ 出发，
+    只须按相反顺序逆转这些改变（由\olref{lem:inv}），便得到~$P$。
+  \item 若一系列受约束变元的改变把~$P$ $\alpha$-变换到~$Q$，另一系列把~$Q$
+    变到~$R$，则先作第一系列改变、再作第二系列改变，就能把~$P$ 变到~$R$。
+  \end{enumerate}
+\end{proof}
+
+从现在起，称~$M,N$ \emph{$\alpha$-等价}，记作~$M\aeq N$，当且仅当~$M$
+可以~$\alpha$-变换到~$N$。由刚才的证明，这又等价于~$N$ 可以~$\alpha$-变换
+到~$M$。
+
+\begin{thm}\ollabel{thm:fv}
+  若~$M\aeq N$，则~$\FV{M}=\FV{N}$。
+\end{thm}
+
+\begin{proof}
+  由\olref{lem:fv-one}立即可得。
+\end{proof}
+
+\begin{lem}\ollabel{lem:sub:R}
+  若~$R\aeq R'$ 且~$\Subst{M}{R}{y}$ 有定义，则~$\Subst{M}{R'}{y}$ 也有
+  定义，并且与~$\Subst{M}{R}{y}$ $\alpha$-等价。
+\end{lem}
+
+\begin{proof}
+  留作练习。
+\end{proof}
+
+\begin{prob}
+  证明\olref[lam][syn][alp]{lem:sub:R}。
+\end{prob}
+
+回想\olref[sub]{sec}：代入在某些情形下没有定义。不过，对项作~$\alpha$-变换，
+可以通过重命名受约束变元使代入总有定义。所得结果保持~$\alpha$-等价性，如下述
+定理所示。
+
+\begin{thm}\ollabel{thm:sub}
+  对任意~$M,R,y$，都存在~$M'$，使~$M\aeq M'$ 且~$\Subst{M'}{R}{y}$
+  有定义。此外，若另有~$M''\aeq M$ 与~$R''$，使
+  $\Subst{M''}{R''}{y}$ 有定义且~$R''\aeq R$，则
+  $\Subst{M'}{R}{y}\aeq\Subst{M''}{R''}{y}$。
+\end{thm}
+
+\begin{proof}
+  对~$M$ 的构成进行归纳：
+  \begin{enumerate}
+  \item $M$ 是变元~$z$：留作练习。
+  \item 设~$M$ 具有~$\lambd[x][N]$ 的形式。选择一个异于~$x,y$ 的变元~$z$，
+    使~$z\notin\FV{N}$ 且~$z\notin\FV{R}$。由归纳假设，存在~$N'$，使
+    $N'\aeq N$ 且~$\Subst{N'}{z}{x}$ 有定义。由
+    \olref{defn:aconvone}\olref{defn:aconvone1}所给的相容性，
+    $\lambd[x][N]\aeq\lambd[x][N']$。又由
+    \olref{defn:aconvone}\olref{defn:aconvone4}，
+    $\lambd[x][N']\aeq\lambd[z][\Subst{N'}{z}{x}]$。这是可行的，因为
+    $z\ne x$；由自由变元保持性有~$z\notin\FV{N'}$；并且
+    $\Subst{N'}{z}{x}$ 有定义。最后，
+    $\Subst{\lambd[z][\Subst{N'}{z}{x}]}{R}{y}$ 有定义，因为~$z\neq y$ 且
+    $z\notin\FV{R}$。
+
+    此外，若另有满足相同条件的~$N'',R''$，则
+    \begin{multline*}
+      \Subst{(\lambd[z][\Subst{N''}{z}{x}])}{R''}{y} \\
+    \begin{aligned}
+      &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R''}{y}] \\
+      &\aeq \lambd[z][\Subst{\Subst{N''}{z}{x}}{R}{y}] && \text{由
+        \olref{lem:sub:R}}\\
+      &\aeq\lambd[z][\Subst{\Subst{N'}{z}{x}}{R}{y}]
+      && \text{由归纳假设}\\
+      &=\Subst{(\lambd[z][\Subst{N'}{z}{x}])}{R}{y}
+    \end{aligned}
+    \end{multline*}
+    \item $M$ 具有~$(PQ)$ 的形式：留作练习。
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  完成\olref[lam][syn][alp]{thm:sub}的证明。
+\end{prob}
+
+\begin{cor}\ollabel{cor:sub}
+  对任意~$M,R,y$，都存在一对~$M',R'$，使~$M'\aeq M$、$R\aeq R'$，且
+  $\Subst{M'}{R'}{y}$ 有定义。此外，若另有~$M''\aeq M$ 与~$R''\aeq R$，
+  并且~$\Subst{M''}{R''}{y}$ 有定义，则~$\Subst{M'}{R'}{y}\aeq
+  \Subst{M''}{R''}{y}$。
+\end{cor}
+
+\begin{proof}
+  由\olref{thm:sub}立即可得。
+\end{proof}
+
+\end{document}
+

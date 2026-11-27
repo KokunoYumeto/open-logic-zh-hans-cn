@@ -1,0 +1,65 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{choice}{banach}
+\olsection{巴拿赫--塔斯基悖论}
+
+也可以像布洛斯试图证成替换公理那样，诉诸\emph{外在}考量来证成选择公理
+（见 \olref[replacement][extrinsic]{sec}）。毕竟，接受选择公理会带来许多
+可取的后果：能够比较任意两个基数，能够良序化每个集合，能够把基数视为一类
+特殊序数，等等。
+
+不过，有时人们声称选择公理也有\emph{不可取的}后果；主要理由是
+\cite{BanachTarski1924} 的一个结果。
+
+\begin{thm}[巴拿赫--塔斯基悖论（在 $\ZFC$ 中）]
+任意球体都能分解为有限多个部分；这些部分经过旋转和平移后，可以重新拼成
+原球体的两个副本。
+\end{thm}
+\noindent
+乍看之下，这相当惊人。两个球体的体积显然是原球体的\emph{两倍}；但刚性
+运动（rigid motion）——旋转和平移——不会改变体积。因此，巴拿赫--塔斯基悖论（Banach--Tarski paradox）似乎能凭空
+变出新的物质。
+
+事情还会更糟。\footnote{见 \citet[Theorem 3.12]{Wagon2016}。}类似论证
+表明，一粒豌豆可以切成有限多个部分，再经旋转和平移，重新拼成一个形状和
+大小都与大本钟相同的物体。
+
+然而，单靠 $\ZF$ 无法得到这些结论。\footnote{不过，严格弱于选择公理的
+原则已经足以证明巴拿赫--塔斯基悖论；见 \citet[303]{Wagon2016}。}所以我们
+面临一个选择：拒绝选择公理，或者学会接受这个“悖论”。
+
+我们主张应当学会接受这个“悖论”；事实上，它并没有多么悖谬。尤其看不出它
+为什么比下列任何一个结果更悖谬或更不悖谬：\footnote{
+\citet[276--7]{Potter2004}、\citet[16]{Weston2003} 和
+\citet[31, 308--9]{Wagon2016} 用其他例子提出了类似观点。}
+\begin{enumerate}
+	\item 区间 $(0,1)$ 中的点与 $\Real$ 中的点一样多。
+	\\\emph{证明}：考察 $\tan(\pi(r-\nicefrac{1}{2}))$。
+	\item 一条直线上的点与一个正方形中的点一样多。
+	\\见 \olref[his][set][pathology]{sec} 和
+	\olref[his][set][cantorplane]{sec}。
+	\item 存在空间填充曲线（space-filling curve）。
+	\\见 \olref[his][set][pathology]{sec} 和
+	\olref[his][set][hilbertcurve]{sec}。
+\end{enumerate}
+这三个结果都不需要选择公理。如今，我们只是把它们看作令人惊喜而优美的数学
+成果。也许对巴拿赫--塔斯基悖论也应采取同样态度。
+
+诚然，这里需要作一项技术说明；但只需保持清醒。刚性运动保持体积。因此，
+球体分成的五个部分\footnote{上面的陈述只说“有限多个部分”。事实上，
+\citet{Robinson1947} 证明只需\emph{五}部分，而且不能更少。证明见
+\citet[pp.~66--7]{Wagon2016}。}不可能全都\emph{可测}（measurable）。粗略地说，给每个
+部分指派体积根本没有意义。应把它们想成无法图示的点的“无限散布”。或许这种
+“无限散布”的集合有些“怪异”，但它们的存在似乎直接来自 \stagesacc{} 所
+体现的指令：形成早先可用集合的\emph{一切可能集合}。
+
+若这些都不能说服你，这里还有最后一个支持接受巴拿赫--塔斯基悖论的外在
+理由：它立即给出有史以来最好的数学笑话。
+\begin{enumerate}
+	\item[] \emph{问}：“Banach--Tarski”的字母异位词是什么？
+	\item[] \emph{答}：“Banach--Tarski Banach--Tarski”。
+\end{enumerate}
+
+\end{document}

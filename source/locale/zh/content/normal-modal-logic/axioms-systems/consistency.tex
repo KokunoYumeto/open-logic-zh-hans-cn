@@ -1,0 +1,58 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{prf}{con}
+
+\olsection{一致性}
+
+一致性是!!{formula}集的一项重要性质。若能由一个!!{formula}集推导出矛盾式
+（例如~$\lfalse$），就称它不一致；否则称它一致。若一个集合不一致，其中的
+!!{formula}就不可能全都在某个模型的某个世界处为真。为证明完备性定理，
+我们将证明其逆命题：每个一致集都在某个模型的某个世界处为真；这个模型
+就是“典范模型”（canonical model）。
+
+\begin{defn}
+  当且仅当~$\Gamma\Proves/[\Sigma]\lfalse$ 时，称集合~$\Gamma$ 相对于
+  系统~$\Sigma$ \emph{一致}，或简称~$\Sigma$-一致。
+\end{defn}
+
+例如，集合~$\{\Box(p\lif q),\Box p,\lnot\Box q\}$ 相对于命题逻辑一致，
+但不是~\Log{K}-一致的。类似地，集合
+$\{\Diamond p,\Box\Diamond p\lif q,\lnot q\}$ 不是~\Log{K5}-一致的。
+
+\begin{prop}\ollabel{prop:consistencyfacts}
+  设~$\Gamma$ 为!!{formula}集。则：
+  \begin{enumerate}
+  \item $\Gamma$ 为~$\Sigma$-一致，当且仅当存在某个!!{formula}~$!A$，
+    使~$\Gamma\Proves/[\Sigma] !A$。
+  \item \ollabel{prop:consistencyfacts-b}%
+    $\Gamma\Proves[\Sigma] !A$ 当且仅当
+    $\Gamma\cup\{\lnot!A\}$ 不是~$\Sigma$-一致的。
+  \item \ollabel{prop:consistencyfacts-c}%
+    若~$\Gamma$ 为~$\Sigma$-一致，则对任意!!{formula}~$!A$，或者
+    $\Gamma\cup\{!A\}$ 是~$\Sigma$-一致的，或者
+    $\Gamma\cup\{\lnot!A\}$ 是~$\Sigma$-一致的。
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  利用经典命题逻辑很容易得到这些事实。这里只证明
+  \olref{prop:consistencyfacts-c}。作逆否论证，设
+  $\Gamma\cup\{!A\}$ 与~$\Gamma\cup\{\lnot!A\}$ 都不是~$\Sigma$-一致的。
+  由\olref{prop:consistencyfacts-b}，同时有
+  $\Gamma,!A\Proves[\Sigma]\lfalse$ 与
+  $\Gamma,\lnot !A\Proves[\Sigma]\lfalse$。由演绎定理，
+  $\Gamma\Proves[\Sigma] !A\lif\lfalse$ 且
+  $\Gamma\Proves[\Sigma]\lnot!A\lif\lfalse$。而
+  $(!A\lif\lfalse)\lif((\lnot!A\lif\lfalse)\lif\lfalse)$ 是一个重言式实例，
+  所以由\olref[prp]{prop:derivabilityfacts}的
+  \olref[prp]{prop:derivabilityfacts-ruleT}，有
+  $\Gamma\Proves[\Sigma]\lfalse$。
+\end{proof}
+
+\end{document}

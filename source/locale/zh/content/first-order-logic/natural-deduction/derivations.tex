@@ -1,0 +1,94 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: derivations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{ntd}{der}}
+      {\olfileid[zh]{pl}{ntd}{der}}
+
+\olsection{\usetoken{P}{derivation}}
+
+\begin{explain}
+我们已经说明了什么是假设，也已经给出了推理规则。自然演绎的!!^{derivation}
+由此归纳生成：每个!!{derivation}或者只是一个假设，或者由一个、两个或三个
+!!{derivation}再接上一条正确推理组成。
+\end{explain}
+
+\begin{defn}[!!^{derivation}]
+从假设~$\Gamma$ 出发得到!!{sentence}~$!A$ 的\emph{!!{derivation}}，是满足以下条件的
+!!{sentence}有限树：
+\begin{enumerate}
+\item 树最顶端的!!{sentence}或者属于 $\Gamma$，或者由树中的某次推理!!{discharged}。
+\item 树最底端的!!{sentence}是~$!A$。
+\item 除底端句子~$!A$ 外，树中的每个!!{sentence}都是一次正确应用推理规则的前提，
+  而该规则的结论在树中恰好位于这个!!{sentence}下方。
+\end{enumerate}
+于是称 $!A$ 为该!!{derivation}的\emph{结论}，称 $\Gamma$ 为其!!{undischarged}假设。
+
+若存在从~$\Gamma$ 出发得到 $!A$ 的!!{derivation}，就称 $!A$ 可从~$\Gamma$
+\emph{!!{derivable}}；用符号写作 $\Gamma \Proves !A$。若存在一个得到~$!A$ 的
+!!{derivation}，其中每个假设都已!!{discharged}，则写作~$\Proves !A$。
+\end{defn}
+
+\begin{ex}
+每个假设本身都是一个!!{derivation}。例如，$!A$ 单独构成一个!!{derivation}，
+$!B$ 也一样。比如应用 $\Intro{\land}$ 规则，就可以从二者得到新的!!{derivation}：
+\begin{prooftree}
+\AxiomC{$!A$}
+\AxiomC{$!B$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!A \land !B$}
+\end{prooftree}
+这些规则具有一般性：可以把其中的 $!A$ 和~$!B$ 换成任意!!{sentence}，例如换成
+$!C$ 和~$!D$。此时结论为 $!C \land !D$，所以
+\begin{prooftree}
+\AxiomC{$!C$}
+\AxiomC{$!D$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!C \land !D$}
+\end{prooftree}
+是正确的!!{derivation}。当然，也可以交换假设，让 $!D$ 扮演~$!A$ 的角色，
+让 $!C$ 扮演~$!B$ 的角色。因此，
+\begin{prooftree}
+\AxiomC{$!D$}
+\AxiomC{$!C$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!D \land !C$}
+\end{prooftree}
+也是正确的!!{derivation}。
+
+现在还可以应用另一条规则，比如 $\Intro{\lif}$；它允许得出一个条件句，并允许
+!!{discharge}任何与该条件句前件相同的假设。因此，下面两者都是正确的!!{derivation}：
+\begin{prooftree}
+\AxiomC{$\Discharge{!C}{1}$}
+\AxiomC{$!D$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!C \land !D$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$!C \lif (!C \land !D)$}
+\DisplayProof\bottomAlignProof
+\AxiomC{$!C$}
+\AxiomC{$\Discharge{!D}{1}$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!C \land !D$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$!D \lif (!C \land !D)$}
+\end{prooftree}
+它们分别表明 $!D \Proves !C \lif (!C \land !D)$ 和
+$!C \Proves !D \lif (!C \land !D)$。
+
+要记住，解除假设只是许可，并非要求：不一定要解除假设。特别是，即使相应假设
+没有出现在!!{derivation}中，也可以应用规则。例如，虽然下面没有可供
+!!{discharged}的假设~$!A$，这个推导仍然合法：
+\begin{prooftree}
+  \AxiomC{$!B$}
+  \DischargeRule{\Intro{\lif}}{1}
+  \UnaryInfC{$!A \lif !B$}
+\end{prooftree}
+\end{ex}
+
+\end{document}

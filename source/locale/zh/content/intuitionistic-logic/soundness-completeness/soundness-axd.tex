@@ -1,0 +1,57 @@
+% Part: intuitionistic-logic
+% Chapter: soundness-completeness
+% Section: soundness-axd
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{int}{sc}{sax}
+
+\olsection{公理化\usetoken{P}{derivation}的可靠性}
+
+\begin{editorial}
+  这个可靠性证明依赖于所有公理在直觉主义逻辑中都有效这一事实；这一点仍有待
+  证明，例如可以在语义章中证明。
+\end{editorial}
+
+\begin{thm}[可靠性]
+  \ollabel{thm:soundness}
+  如果~$\Gamma \Proves !A$，那么~$\Gamma \Entails !A$。
+\end{thm}
+
+\begin{proof}
+  证明：如果~$\Gamma \Proves !A$，那么~$\Gamma \Entails !A$。
+  对从~$\Gamma$ 得到~$!A$ 的!!{derivation}中!!{formula}的数目~$n$
+  作归纳。我们证明：如果~$!A_1$、\dots、$!A_n = !A$ 是从~$\Gamma$
+  出发的一个!!a{derivation}，那么~$\Gamma \Entails !A_n$。注意，如果
+  $!A_1$、\dots、$!A_n$ 是!!a{derivation}，那么对任意~$k<n$，
+  $!A_1$、\dots、$!A_k$ 也是!!a{derivation}。
+
+  不存在长度为~$0$ 的!!{derivation}，所以当~$n=0$ 时结论空泛成立。
+  因而可以假设结论对所有长度小于~$n$ 的!!{derivation}成立。按照
+  $!A_n$ 的理由分类讨论。
+  
+  \begin{enumerate}
+  \item $!A_n$ 是公理。所有公理都有效，所以对任意~$\Gamma$ 都有
+    $\Gamma \Entails !A_n$。
+  \item $!A_n \in \Gamma$。对任意~$\mModel{M}$ 和~$w$，如果
+    $\mSat{M}{\Gamma}[w]$，显然有~$\mSat{M}{!A_n}[w]$；也就是说，
+    $\Gamma \Entails !A_n$。
+  \item $!A_n$ 由~$!A_i$ 与~$!A_j \ident !A_i \lif !A_n$ 通过
+    \MP{} 推出。$!A_1$、\dots、$!A_i$ 与~$!A_1$、\dots、$!A_j$
+    都是从~$\Gamma$ 出发的!!{derivation}，所以由归纳假设，
+    $\Gamma \Entails !A_i$ 且~$\Gamma \Entails !A_i \lif !A_n$。
+    
+    假设~$\mSat{M}{\Gamma}[w]$。由~$\Gamma \Entails !A_i \lif !A_n$
+    得~$\mSat{M}{!A_i \lif !A_n}[w]$。按照定义，这意味着对每个满足
+    $Rww'$ 的~$w'$，只要~$\mSat{M}{!A_i}[w']$，就有
+    $\mSat{M}{!A_n}[w']$。由于~$R$ 自反，$w$ 是满足~$Rww'$ 的
+    $w'$ 之一；因此，如果~$\mSat{M}{!A_i}[w]$，就有
+    $\mSat{M}{!A_n}[w]$。又由~$\Gamma \Entails !A_i$ 得
+    $\mSat{M}{!A_i}[w]$。所以~$\mSat{M}{!A_n}[w]$，正是所需。
+  \end{enumerate}
+\end{proof}
+
+\end{document}
+

@@ -1,0 +1,138 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{card-arithmetic}{opps}
+\olsection{基本运算的定义}
+
+由于不必记录次序，基数算术（cardinal arithmetic）的定义比序数算术容易得多。下面同时定义加法、
+乘法和幂运算。
+
+\begin{defn}
+当 $\cardfont{a}$ 和 $\cardfont{b}$ 是基数时：
+\begin{align*}
+	\cardfont{a} \cardplus \cardfont{b} &\defis 
+	\card{\cardfont{a} \disjointsum \cardfont{b}}\\
+	\cardfont{a} \cardtimes \cardfont{b} &\defis 
+	\card{\cardfont{a} \times \cardfont{b}}\\
+	\cardexpo{\cardfont{a}}{\cardfont{b}} &\defis 
+	\card{\funfromto{\cardfont{b}}{\cardfont{a}}}
+\end{align*}
+其中
+$\funfromto{X}{Y}=\Setabs{f}{f\text{ 是函数 }X\to Y}$。（容易证明，对
+任意集合 $X,Y$，$\funfromto{X}{Y}$ 都存在；留作练习。）
+\end{defn}
+
+\begin{prob}
+在 $\Zminus$ 中证明：对任意集合 $X,Y$，$\funfromto{X}{Y}$ 都存在。再在
+$\ZF$ 中仿照 \olref[sth][ord-arithmetic][using-addition]{rankcomputation}，
+由 $\setrank{X}$ 和 $\setrank{Y}$ 计算
+$\setrank{\funfromto{X}{Y}}$。
+\end{prob}
+
+解释一下这个定义会有帮助。对于加法，我们使用
+\olref[ord-arithmetic][add]{defdissum} 中定义的不交和
+$\disjointsum$；容易看出，这一定义在有限情形下给出正确结果。对于乘法，
+\olref[sfr][set][pai]{cardnmprod} 告诉我们：若 $A$ 有 $n$ 个元素，$B$ 有
+$m$ 个元素，则 $A\times B$ 有 $n\cdot m$ 个元素；所以，这一定义只是把该
+想法推广到超限乘法。幂运算也一样：我们只是把有限情形的想法推广到超限
+情形。事实上，在某些方面，超限基数算术比超限序数算术更像“普通”算术：
+
+\begin{prop}\ollabel{cardplustimescommute}
+$\cardplus$ 和 $\cardtimes$ 都满足交换律和结合律。
+\end{prop}
+
+\begin{proof}
+对于交换律，由
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}，只需注意
+$\cardeq{(\cardfont{a}\disjointsum\cardfont{b})}{(\cardfont{b}
+\disjointsum\cardfont{a})}$ 且
+$\cardeq{(\cardfont{a}\times\cardfont{b})}{(\cardfont{b}\times
+\cardfont{a})}$。结合律留作练习。
+\end{proof}
+
+\begin{prob}
+证明 $\cardplus$ 和 $\cardtimes$ 满足结合律。
+\end{prob}
+
+\begin{prop}
+$A$ 是无限集，当且仅当
+$\card{A}\cardplus 1=1\cardplus\card{A}=\card{A}$。
+\end{prop}
+
+\begin{proof}
+与 \olref[cardinals][classing]{generalinfinitycharacter} 中一样，由
+\olref[ord-arithmetic][using-addition]{ordinfinitycharacter} 和
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} 可得。
+\end{proof}
+
+这解释了为什么序数加法、乘法与基数加法（cardinal addition）、乘法必须使用不同符号：它们确实是
+\emph{不同的}运算。下面一对结果表明，序数幂与基数幂（cardinal exponentiation）也是不同的运算。（回顾
+\olref[z][infinity-again]{defnomega} 蕴涵 $2=\{0,1\}$。）
+
+\begin{lem}\ollabel{lem:SizePowerset2Exp}
+对任意 $A$，$\card{\Pow{A}}=\cardexpo{2}{\card{A}}$。
+\end{lem}
+
+\begin{proof}
+对每个子集 $B\subseteq A$，定义 $\chi_B\in\funfromto{A}{2}$ 如下：
+\begin{align*}
+	\chi_{B}(x) &\defis
+	\begin{cases}
+		1 & \text{若 }x\in B\\
+		0 & \text{否则。}
+	\end{cases}
+\end{align*}
+令 $f(B)=\chi_B$；这定义了!!a{bijection}
+$f\colon\Pow{A}\to\funfromto{A}{2}$。所以
+$\cardeq{\Pow{A}}{\funfromto{A}{2}}$。进而
+$\cardeq{\Pow{A}}{\funfromto{\card{A}}{2}}$，于是
+$\card{\Pow{A}}=\card{\funfromto{\card{A}}{2}}=2^{\card{A}}$。
+\end{proof}
+
+这个简洁的证明实质上涵盖了 \olref[sfr][siz][red-alt]{sec} 中的讨论。在那里，
+我们说明了如何把 $\Pow{\omega}$ 的不可数性“归约”为无限二进制串集合
+$\Bin^\omega$ 的不可数性。实际上，$\Bin^\omega$ 就是
+$\funfromto{\omega}{2}$；而上面的证明表明，把 $\omega$ 换成任意集合 $A$，
+\olref[sfr][siz][red-alt]{sec} 中的论证仍然成立。该结果还立即给出一个关于
+基数幂的事实：
+
+\begin{cor}\ollabel{cantorcor}
+对任意基数 $\cardfont{a}$，
+$\cardfont{a}<\cardexpo{2}{\cardfont{a}}$。
+\end{cor}
+
+\begin{proof}
+由康托尔定理（\olref[sfr][siz][car]{thm:cantor}）和
+\olref{lem:SizePowerset2Exp}。
+\end{proof}
+\noindent
+所以 $\omega<\cardexpo{2}{\omega}$。但要注意，这是关于\emph{基数}幂的
+结果。它应与\emph{序数}幂形成对照，因为在后一种情形下
+$\omega=\ordexpo{2}{\omega}$（见 \olref[ord-arithmetic][expo]{sec}）。
+
+既然谈到基数幂，还可以更精确地说明 $\Real$ 以何种“方式”是
+!!{nonenumerable}的。
+
+\begin{thm}\ollabel{continuumis2aleph0}
+$\card{\Real}=\cardexpo{2}{\omega}$。
+\end{thm}
+
+\begin{proof}[证明提纲]
+证明方法很多。最直接的方法是先论证
+$\cardle{\Pow{\omega}}{\Real}$ 和
+$\cardle{\Real}{\Pow{\omega}}$，再用施罗德-伯恩斯坦定理推出
+$\cardeq{\Real}{\Pow{\omega}}$，最后由
+\olref[card-arithmetic][opps]{lem:SizePowerset2Exp} 推出
+$\card{\Real}=\cardexpo{2}{\omega}$。定义单射
+$f\colon\Pow{\omega}\to\Real$ 和
+$g\colon\Real\to\Pow{\omega}$，留作一项颇有启发性的练习。
+\end{proof}
+
+\begin{prob}
+证明 $\cardle{\Pow{\omega}}{\Real}$ 和
+$\cardle{\Real}{\Pow{\omega}}$，从而补全
+\olref[sth][card-arithmetic][opps]{continuumis2aleph0} 的证明。
+\end{prob}
+
+\end{document}

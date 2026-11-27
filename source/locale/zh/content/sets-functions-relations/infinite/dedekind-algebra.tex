@@ -1,0 +1,113 @@
+% Part: sets-functions-relations
+% Chapter: infinite
+% Section: dedekind
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{infinite}{dedekind}
+\olsection{戴德金代数}
+
+我们不仅希望自然数是无限的，还希望它们具有某些（代数）性质：自然数在加法、
+乘法等运算下应当表现良好。
+
+戴德金的想法是把\emph{后继函数}当作基础，再用下列性质刻画自然数：
+\begin{enumerate}
+	\item 存在一个数 $0$，它不是任何数的后继
+	\\即 $0 \notin \ran{s}$
+	\\即 $\forall x\ s(x) \neq 0$
+	\item 不同的数有不同的后继
+	\\即 $s$ 是!!{injection}
+	\\即 $\forall x \forall y (s(x) = s(y) \lif x = y)$
+	\item\ollabel{repeatedapplication} 每个数都可由 $0$ 反复应用后继函数而得到。
+\end{enumerate}
+前两个条件很容易用一阶逻辑处理（见上文）。但是，仅用一阶逻辑无法处理
+\olref{repeatedapplication}。戴德金的突破在于从集合论角度把条件
+\olref{repeatedapplication} 改述如下：
+\begin{enumerate}
+	\item[3$'$.] 自然数构成对后继函数\emph{封闭}的最小集合；也就是说，对该
+	集合的任一!!{element}应用 $s$，所得仍是该集合的!!{element}。
+\end{enumerate}
+不过，我们需要逐步把这个想法精确表述出来。
+
+\begin{defn}\ollabel{Closure}
+	设 $f \colon A \to A$。集合 $X \subseteq A$ 称为对 $f$\emph{封闭}，当且仅当
+	$(\forall x \in X)f(x) \in X$。现对任意 $o \in A$ 定义：
+	$$\closureofunder{f}{o} = \bigcap\Setabs{X}{o \in X\text{ 且 }X
+\text{ 对 $f$ 封闭}}$$
+\end{defn}
+
+因此，$\closureofunder{f}{o}$ 是所有对 $f$ 封闭且以 $o$ 为!!{element}的集合
+之交。直观地说，$\closureofunder{f}{o}$ 就是对 $f$ 封闭且以 $o$ 为!!{element}
+的\emph{最小}集合。
+下面的结果把这一直观想法精确化：
+\begin{lem}\ollabel{closureproperties}
+	对任意函数 $f \colon A \to A$ 和任意 $o \in A$：
+	\begin{enumerate}
+		\item\ollabel{closurehaselem} $o \in \closureofunder{f}{o}$；
+		\item\ollabel{closureclosed} $\closureofunder{f}{o}$ 对 $f$ 封闭；
+		\item\ollabel{closuresmallest} 若 $X$ 对 $f$ 封闭且 $o \in X$，则
+		$\closureofunder{f}{o} \subseteq X$。
+	\end{enumerate}
+\end{lem}
+
+\begin{proof}
+注意，至少存在一个对 $f$ 封闭且以 $o$ 为!!{element}的集合，即
+$\ran{f}\cup\{o\}$。
+所以，作为\emph{所有}这类集合之交的 $\closureofunder{f}{o}$ 存在。现在必须
+验证 \olref{closurehaselem}--\olref{closuresmallest}。
+
+关于 \olref{closurehaselem}：$o \in \closureofunder{f}{o}$，因为所相交的每个
+集合都以 $o$ 为!!{element}。
+
+关于 \olref{closureclosed}：设 $x \in \closureofunder{f}{o}$。若 $o \in X$ 且
+$X$ 对 $f$ 封闭，则 $x \in X$，又因 $X$ 对 $f$ 封闭而有 $f(x) \in X$。
+所以 $f(x) \in \closureofunder{f}{o}$。
+
+关于 \olref{closuresmallest}：一般而言，若 $X \in C$，则
+$\bigcap C \subseteq X$。
+\end{proof}
+
+利用这个结果，我们可以定义：
+
+\begin{defn}
+\emph{戴德金代数}（Dedekind algebra）由一个集合 $A$、一个函数 $f \colon A \to A$ 和某个
+$o \in A$ 组成，并满足：
+	\begin{enumerate}
+		\item \ollabel{ded:proper} $o \notin \ran{f}$；
+		\item \ollabel{ded:injection} $f$ 是!!{injection}；
+		\item \ollabel{ded:closure} $A = \closureofunder{f}{o}$
+	\end{enumerate}
+\end{defn}
+
+因为 $A = \closureofunder{f}{o}$，前面的结果告诉我们，$A$ 是对 $f$ 封闭且以
+$o$ 为!!{element}的最小集合。戴德金代数显然是戴德金无限的；只须看定义中的
+\olref{ded:proper} 和 \olref{ded:injection} 两项即可。但更值得注意的事实是，
+任意戴德金无限集都能构造成戴德金代数。
+
+\begin{thm}\ollabel{thm:DedekindInfiniteAlgebra}
+若存在戴德金无限集，则存在戴德金代数。
+\end{thm}
+
+\begin{proof}
+设 $D$ 是戴德金无限的。于是存在单射 $g \colon D \to D$ 和元素
+$o \in D \setminus \ran{g}$。令 $A = \closureofunder{g}{o}$；由
+\olref{closureproperties}，$A$ 存在且 $o \in A$。再令
+$f = \funrestrictionto{g}{A}$。我们将证明 $A, f, o$ 构成一个戴德金代数。
+
+关于 \olref{ded:proper}：$o \notin \ran{g}$ 且
+$\ran{f} \subseteq \ran{g}$，故 $o\notin \ran{f}$。
+
+关于 \olref{ded:injection}：$g$ 是 $D$ 上的单射，而 $f \subseteq g$，故这个
+限制必为单射。
+
+关于 \olref{ded:closure}：由 \olref{closureproperties}，$A$ 对 $g$ 封闭，因而
+$A$ 更对 $f$ 封闭。故由 \olref{closureproperties}，
+$\closureofunder{f}{o} \subseteq A$。另一方面，$\closureofunder{f}{o}$ 对 $f$
+封闭，且 $f = \funrestrictionto{g}{A}$；结合上面的包含关系可知，
+$\closureofunder{f}{o}$ 对 $g$ 封闭。
+再由 \olref{closureproperties}，$A \subseteq \closureofunder{f}{o}$。
+\end{proof}
+
+\end{document}

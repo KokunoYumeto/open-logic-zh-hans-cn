@@ -1,0 +1,123 @@
+% Part: applied-modal-logic
+% Chapter: temporal-logic
+% Section: temporal-logic-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{aml}{tl}{sem}
+
+\olsection{时态逻辑的语义}
+
+\begin{defn}
+时态逻辑的基本语言包含：
+\begin{enumerate}
+  \tagitem{prvFalse}{表示!!{falsity}的命题常项~$\lfalse$。}{}
+  \tagitem{prvTrue}{表示!!{truth}的命题常项~$\ltrue$。}{}
+  \item 一个可数无限的!!{propositional variable}集：$\Obj
+    p_0$, $\Obj p_1$, $\Obj p_2$, \dots
+  \item 命题联结词：\startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$（否定）}{}%
+  \iftag{prvAnd}{\ycomma $\land$（合取）}{}%
+  \iftag{prvOr}{\ycomma $\lor$（析取）}{}%
+  \iftag{prvIf}{\ycomma $\lif$（!!{conditional}）}{}%
+  \iftag{prvIff}{\ycomma $\liff$（!!{biconditional}）}{}。
+  \item 过去算子~$\Ptemp$ 与~$\Htemp$。
+  \item 未来算子~$\Ftemp$ 与~$\Gtemp$。
+\end{enumerate}
+\end{defn}
+
+稍后还将讨论加入其他种类模态算子的可能性。
+
+\begin{defn}
+时态语言的\emph{!!^{formula}}归纳定义如下：
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ 是原子!!{formula}。}{}
+
+\tagitem{prvTrue}{$\ltrue$ 是原子!!{formula}。}{}
+
+\item 每个命题变元~$\Obj p_i$ 都是（原子）!!{formula}。
+
+\tagitem{prvNot}{若~$!A$ 是!!a{formula}，则~$\lnot !A$ 也是!!a{formula}。}{}
+
+\tagitem{prvAnd}{若~$!A$ 与~$!B$ 是!!{formula}，则~$(!A \land
+  !B)$ 是!!a{formula}。}{}
+
+\tagitem{prvOr}{若~$!A$ 与~$!B$ 是!!{formula}，则~$(!A \lor !B)$
+  是!!a{formula}。}{}
+
+\tagitem{prvIf}{若~$!A$ 与~$!B$ 是!!{formula}，则~$(!A \lif !B)$
+  是!!a{formula}。}{}
+
+\tagitem{prvIff}{若~$!A$ 与~$!B$ 是!!{formula}，则~$(!A \liff !B)$
+  是!!a{formula}。}{}
+
+\item 若~$!A$ 是!!a{formula}，则~$\Ptemp !A$、$\Htemp !A$、
+  $\Ftemp !A$ 与~$\Gtemp !A$ 都是!!{formula}。
+
+\tagitem{limitClause}{除上述情形外，没有别的对象是!!a{formula}。}{}
+\end{enumerate}
+\end{defn}
+
+与其他内涵逻辑一样，时态逻辑的语义由关系模型给出。
+
+\begin{defn}
+  时态语言的一个\emph{模型}是三元组
+  $\mModel{M} = \tuple{T, \prec, V}$，其中
+  \begin{enumerate}
+  \item $T$ 是非空集，其元素解释为时刻。
+  \item $\prec$ 是~$T$ 上的二元关系。
+  \item $V$ 是一个函数，它给每个!!{propositional variable}~$p$
+    指派一个时刻集~$V(p)$。
+  \end{enumerate}
+  当~$t \prec t'$ 时，称~$t$ \emph{先于}~$t'$。
+  当~$t \in V(p)$ 时，称~$p$ \emph{在~$t$ 处为真}。
+\end{defn}
+
+目前我们没有对先于关系（precedence relation）~$\prec$ 施加任何条件。因而，时态模型的结构暂不
+受限：时间可以是线性的、分支式的、循环式的，也可以具有任意其他结构。
+
+与正规模态逻辑一样，每个时态模型都决定哪些!!{formula}在其中哪些时刻
+为真。关系语义的基本概念仍记作“模型~$\mModel{M}$ 使!!{formula}~$!A$
+在时刻~$t$ 为真”。这一关系按归纳方式定义；对所有非模态算子，其定义与
+正规模态逻辑完全相同。
+
+\begin{defn}\ollabel{defn:tmodels}
+  !!a{formula}~$!A$ \emph{在模型~$\mModel M$ 的~$t$ 处为真}，记作
+  $\mSat{M}{!A}[t]$，归纳定义如下：
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat{M}{\lfalse}[t]$ 从不成立}。}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M}{\ltrue}[t]$ 总成立}。}{}
+  \item $\mSat{M}{p}[t]$ 当且仅当~$t \in V(p)$。
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[t]$ 当且仅当
+    $\mSat/{M}{!B}[t]$}。}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[t]$ 当且仅当
+    $\mSat{M}{!B}[t]$ 且~$\mSat{M}{!C}[t]$}。}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[t]$ 当且仅当
+    $\mSat{M}{!B}[t]$ 或~$\mSat{M}{!C}[t]$}（也可二者都成立）。}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[t]$ 当且仅当
+    $\mSat/{M}{!B}[t]$ 或~$\mSat{M}{!C}[t]$}。}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[t]$ 当且仅当
+    $\mSat{M}{!B}[t]$ 与~$\mSat{M}{!C}[t]$ 二者都成立，或者
+    $\mSat{M}{!B}[t]$ 与~$\mSat{M}{!C}[t]$ 二者都不成立}。}{}
+  \item\ollabel{defn:sub:mmodels-p}
+    \indcase{!A}{\Ptemp  !B}{$\mSat{M}{\indfrm}[t]$ 当且仅当
+    存在~$t' \in T$，使~$t' \prec t$ 且~$\mSat{M}{!B}[t']$}
+\item\ollabel{defn:sub:mmodels-h}
+    \indcase{!A}{\Htemp  !B}{$\mSat{M}{\indfrm}[t]$ 当且仅当
+    对每个满足~$t' \prec t$ 的~$t' \in T$，都有~$\mSat{M}{!B}[t']$}
+   \item\ollabel{defn:sub:mmodels-f}
+    \indcase{!A}{\Ftemp  !B}{$\mSat{M}{\indfrm}[t]$ 当且仅当
+    存在~$t' \in T$，使~$t \prec t'$ 且~$\mSat{M}{!B}[t']$}
+\item\ollabel{defn:sub:mmodels-g}
+    \indcase{!A}{\Gtemp  !B}{$\mSat{M}{\indfrm}[t]$ 当且仅当
+    对每个满足~$t \prec t'$ 的~$t' \in T$，都有~$\mSat{M}{!B}[t']$}
+  \end{enumerate} 
+\end{defn}
+
+由这些语义可见，算子~$\Ptemp$ 与~$\Htemp$ 互为对偶，算子~$\Ftemp$
+与~$\Gtemp$ 也互为对偶。因此可以把~$\Htemp !A$ 定义为
+$\lnot\Ptemp\lnot !A$，并以同样方式用~$\Ftemp$ 定义~$\Gtemp$。
+
+\end{document}

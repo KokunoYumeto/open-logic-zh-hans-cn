@@ -1,0 +1,50 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: oconsis-ext-of-q-undec
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{tcp}{oqn}
+
+\olsection{$\Th{Q}$ 的~$\omega$-一致扩张不可判定}
+
+\begin{explain}
+关于~$\Th{Q}$ 是 c.e.-完备（c.e.-complete）的证明使用了如下事实：$\Th{Q}$ 中的每个
+可证句子对于自然数都为“真”。下面的定义和定理准确抽取上述证明真正需要的
+“真”的那些方面，从而加强该结果。不过不必在这个定理上停留太久，因为很快
+还会进一步加强它。这里收入它主要是出于历史原因：哥德尔的原始论文使用
+$\omega$-一致性，而不久之后，人们就以通常的一致性取代~$\omega$-一致性，
+加强了他的结果。
+\end{explain}
+
+\begin{defn}
+\ollabel{thm:oconsis-q}
+若理论~$\Th{T}$ 满足下列条件，就称它是~$\omega$-一致的：对任意句子
+$\lexists[x][!A(x)]$，如果~$\Th{T}$ 证明
+$\lnot !A(\num 0),$\allowbreak
+$\lnot !A(\num 1),$\allowbreak
+$\lnot !A(\num 2),$\allowbreak $\dots$，
+那么~$\Th{T}$ 不证明~$\lexists[x][!A(x)]$。
+\end{defn}
+
+\begin{thm}
+设~$\Th{T}$ 是任意包含~$\Th{Q}$ 的~$\omega$-一致理论。则~$\Th{T}$
+不可判定。
+\end{thm}
+
+\begin{proof}
+若~$\Th{T}$ 包含~$\Th{Q}$，则~$\Th{T}$ 表示所有可计算函数与关系。
+只需修改前一个证明。与前面一样，若~$x\in K$，则~$\Th{T}$ 证明
+$\lexists[s][!A_T(\num x,\num x,s)]$。反过来，设~$\Th{T}$ 证明该
+存在式。那么~$x$ 必须属于~$K$：否则，编号为~$x$ 的机器在输入~$x$
+上没有停机计算；由于~$!A_T$ 表示 Kleene 的~$T$ 关系，$\Th{T}$ 会证明
+\[
+\lnot !A_T(\num x,\num x,\num 0),\quad
+\lnot !A_T(\num x,\num x,\num 1),\quad\dots,
+\]
+这就使~$\Th{T}$ 成为~$\omega$-不一致的理论。
+\end{proof}
+
+\end{document}

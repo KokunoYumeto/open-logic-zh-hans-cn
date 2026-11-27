@@ -1,0 +1,85 @@
+% Part: intuitionistic-logic
+% Chapter: soundness-completeness
+% Section: decidability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{int}{sc}{dec}
+
+\olsection{可判定性}
+
+完备性定理的证明为每个~$\Gamma \Proves/ !A$ 给出一个世界数目无限的模型，
+以见证~$\Gamma \Entails/ !A$。下面的定理说明，要证明~$\Entails !A$，
+只需证明~$\mSat{M}{!A}$ 对所有有限模型（即世界集有限的模型）都成立。
+
+\begin{thm}\ollabel{thm:decidability}
+  如果~$\Entails/ !A$，就存在有限关系模型~$\mModel{M'}$，使得
+  $\mSat/{M'}{!A}$。
+\end{thm}
+
+\begin{proof}
+  由~$\Entails/ !A$，可取关系模型
+  $\mModel{M}=\tuple{W,R,V}$ 与世界~$w_0 \in W$，使得
+  $\mSat/{M}{!A}[w_0]$。令~$\Sigma$ 为~$!A$ 的所有子公式组成的有限集；
+  其中把~$\lnot !B$ 看作~$!B \lif \lfalse$ 的缩写。对每个~$w \in W$，
+  定义它的~$\Sigma$-理论
+  \[
+    [w]_\Sigma =
+    \Setabs{!B \in \Sigma}{\mSat{M}{!B}[w]}.
+  \]
+  定义~$\mModel{M'}=\tuple{W',R',V'}$，其中
+  \[
+    W'=\Setabs{[w]_\Sigma}{w\in W},
+    \qquad
+    R'[w]_\Sigma[v]_\Sigma \quad\text{当且仅当}\quad
+    [w]_\Sigma\subseteq[v]_\Sigma,
+  \]
+  并且
+  \[
+    V'(p)=
+    \begin{cases}
+      \Setabs{[w]_\Sigma\in W'}{p\in[w]_\Sigma} & \text{如果 }p\in\Sigma,\\
+      \emptyset & \text{如果 }p\notin\Sigma.
+    \end{cases}
+  \]
+  由于~$W'$ 是~$\Sigma$ 的幂集的子集，它至多有~$2^{|\Sigma|}$ 个元素，
+  因而有限。集合包含关系是偏序，且~$V'$ 相对于它单调，所以
+  $\mModel{M'}$ 是有限关系模型。
+
+  对每个~$!B\in\Sigma$，对~$!B$ 的构造作归纳可证
+  \[
+    \mSat{M}{!B}[w] \quad\text{当且仅当}\quad
+    \mSat{M'}{!B}[[w]_\Sigma].
+  \]
+  原子、$\lfalse$、合取与析取情形直接由定义和归纳假设得到。关键的条件式
+  情形如下。若~$\mSat{M}{!C\lif !D}[w]$ 且
+  $R'[w]_\Sigma[v]_\Sigma$，则~$!C\lif !D\in[w]_\Sigma\subseteq
+  [v]_\Sigma$，所以~$\mSat{M}{!C\lif !D}[v]$。如果
+  $\mSat{M'}{!C}[[v]_\Sigma]$，由归纳假设得~$\mSat{M}{!C}[v]$，
+  从而~$\mSat{M}{!D}[v]$，再由归纳假设得
+  $\mSat{M'}{!D}[[v]_\Sigma]$。反过来，如果
+  $\mSat/{M}{!C\lif !D}[w]$，就存在满足~$Rwv$ 的~$v$，使
+  $\mSat{M}{!C}[v]$ 且~$\mSat/{M}{!D}[v]$。真值持久性给出
+  $[w]_\Sigma\subseteq[v]_\Sigma$，归纳假设于是给出~$\mModel{M'}$
+  中反驳~$!C\lif !D$ 的可达世界~$[v]_\Sigma$。否定情形由它作为
+  蕴涵到~$\lfalse$ 的缩写得到。
+
+  最后，$!A\in\Sigma$，所以由~$\mSat/{M}{!A}[w_0]$ 与上述等价式，
+  $\mSat/{M'}{!A}[[w_0]_\Sigma]$。因此~$\mSat/{M'}{!A}$。
+\end{proof}
+
+\begin{prob}
+补全~\olref[int][sc][dec]{thm:decidability} 中过滤真值引理的归纳细节，即证明
+对每个~$!B\in\Sigma$ 与~$w\in W$，
+$\mSat{M}{!B}[w]$ 当且仅当~$\mSat{M'}{!B}[[w]_\Sigma]$。
+\end{prob}
+
+由~\olref{thm:decidability} 以及界~$|W'|\leq 2^{|\Sigma|}$ 可知：
+可以枚举这个有限范围内的偏序与单调赋值（monotone valuation），从而用算法判定~$\Entails !A$
+是否成立。
+
+
+\end{document}
+

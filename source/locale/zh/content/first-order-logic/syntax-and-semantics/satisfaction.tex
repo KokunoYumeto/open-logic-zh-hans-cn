@@ -1,0 +1,391 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: satisfaction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{syn}{sat}
+
+\olsection{\printtoken{S}{structure}中\printtoken{S}{formula}的满足}
+
+\begin{explain}
+把项和!!{formula}之类的表达式同!!{structure}联系起来的两个基本概念，是项的
+\emph{!!{value}}和!!{formula}的\emph{满足}。直观地说，项的!!{value}是
+!!{structure}的一个!!{element}：如果该项只是一个常元符号，它的!!{value}
+就是!!{structure}指派给这个常元符号的对象；如果该项由!!{function}构成，
+则用常元符号的!!{value}以及结构指派给项中各!!{function}的函数来计算它的
+!!{value}。如果赋予各谓词的解释使!!{formula}在!!{structure}的论域中为真，
+就说该!!{formula}在这个!!{structure}中\emph{得到满足}。满足概念按归纳方式
+规定：结构的规定直接说明原子!!{formula}何时得到满足；对于复合!!{formula}，
+则根据其主联结词或量词以及各直接!!{subformula}是否得到满足来定义。
+
+量词情形稍微棘手，因为量化!!{formula}的直接!!{subformula}含有自由
+!!{variable}，而!!{structure}并不指定!!{variable}的!!{value}。为处理这个
+困难，我们还要引入\emph{变元赋值}，并且不再只相对于一个!!{structure}，
+而是相对于一个!!{structure}连同一个!!{variable}赋值来定义满足。
+\end{explain}
+
+\begin{defn}[变元赋值]
+!!{structure}~$\Struct{M}$ 的\emph{变元赋值}~$s$ 是把每个!!{variable}映到
+~$\Domain M$ 中一个!!{element}的函数，即 $s\colon \Var \to \Domain M$。
+\end{defn}
+
+\begin{explain}
+!!{structure}为每个!!{constant}指派一个!!{value}，而变元赋值为每个变元
+指派一个值。不过，我们还希望由它们构成的项也能指称!!{domain}中的
+!!{element}。为此，我们归纳定义项的!!{value}。对于!!{constant}和变元，
+其值分别由!!{structure}和变元赋值直接给出；对于更复杂的项，则使用
+!!{structure}指派给!!{function}的函数递归计算。
+\end{explain}
+
+\begin{defn}[项的!!{value}]
+设 $t$ 是语言~$\Lang L$ 的项，$\Struct M$ 是~$\Lang L$ 的
+!!{structure}，$s$ 是~$\Struct M$ 的!!{variable}赋值。项的
+\emph{!!{value}}~$\Value{t}{M}[s]$ 定义如下：
+\begin{enumerate}
+\item \indcase{t}{c}{$\Value{\indfrm}{M}[s] = \Assign{\indcomplex}{M}$.}
+\item \indcase{t}{x}{$\Value{\indfrm}{M}[s] = s(\indcomplex)$.}
+\item \indcase{t}{\Atom{f}{t_1, \ldots, t_n}}{
+\[
+\Value{\indfrm}{M}[s] = \Assign{f}{M}(\Value{t_1}{M}[s], \ldots,
+\Value{t_n}{M}[s]).
+\]}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[$x$-变体]
+设 $s$ 是!!{structure}~$\Struct M$ 的!!{variable}赋值。若~$\Struct M$ 的
+!!{variable}赋值~$s'$ 至多只在对~$x$ 的指派上与~$s$ 不同，则称~$s'$ 为
+~$s$ 的\emph{$x$-变体}。若 $s'$ 是~$s$ 的 $x$-变体，记作
+$\varAssign{s'}{s}{x}$。
+\end{defn}
+
+\begin{explain}
+请注意，赋值~$s$ 的 $x$-变体并\emph{不一定}要给~$x$ 指派不同的对象。
+事实上，每个赋值都是自身的 $x$-变体。
+\end{explain}
+
+\begin{defn}
+  设 $s$ 是!!{structure}~$\Struct M$ 的!!{variable}赋值，且
+  $m \in \Domain{M}$。赋值~$\Subst{s}{m}{x}$ 定义为
+  \[\Subst{s}{m}{x}(y) = \begin{cases}
+    m & \text{若 } y \ident x\\
+    s(y) & \text{否则。}
+  \end{cases}\]
+\end{defn}
+
+换言之，$\Subst{s}{m}{x}$ 是~$s$ 的一个特定 $x$-变体：它把论域
+!!{element}~$m$ 指派给~$x$，而对~$x$ 以外的!!{variable}作出与~$s$
+相同的指派。
+
+\begin{defn}[满足]
+\ollabel{defn:satisfaction}
+!!{formula}~$!A$ 在!!{structure}~$\Struct M$ 中相对于!!{variable}赋值
+~$s$ 的\emph{满足}，记作 $\Sat{M}{!A}[s]$，递归定义如下。（我们用
+$\Sat/{M}{!A}[s]$ 表示“$\Sat{M}{!A}[s]$ 不成立”。）
+\begin{enumerate}
+\tagitem{prvFalse}{%
+  \indcase{!A}{\lfalse}{$\Sat/{M}{\indfrm}[s]$.}}{}
+
+\tagitem{prvTrue}{%
+  \indcase{!A}{\ltrue}{$\Sat{M}{\indfrm}[s]$.}}{}
+
+\item \indcase{!A}{\Atom{R}{t_1, \dots, t_n}}{$\Sat{M}{\indfrm}[s]$
+  当且仅当 $\langle \Value{t_1}{M}[s], \dots, \Value{t_n}{M}[s] \rangle \in
+  \Assign{R}{M}$.}
+
+\item \indcase{!A}{\eq[t_1][t_2]}{$\Sat{M}{\indfrm}[s]$ 当且仅当
+  $\Value{t_1}{M}[s] = \Value{t_2}{M}[s]$.}
+
+\tagitem{prvNot}{%
+  \indcase{!A}{\lnot !B}{$\Sat{M}{\indfrm}[s]$ 当且仅当
+    $\Sat/{M}{!B}[s]$.}}{}
+
+\tagitem{prvAnd}{%
+  \indcase{!A}{(!B \land !C)}{$\Sat{M}{\indfrm}[s]$ 当且仅当
+    $\Sat{M}{!B}[s]$ 且 $\Sat{M}{!C}[s]$。}}{}
+
+\tagitem{prvOr}{%
+  \indcase{!A}{(!B \lor !C)}{$\Sat{M}{\indfrm}[s]$ 当且仅当
+    $\Sat{M}{!B}[s]$ 或 $\Sat{M}{!C}[s]$（或二者皆成立）。}}{}
+
+\tagitem{prvIf}{%
+  \indcase{!A}{(!B \lif !C)}{$\Sat{M}{\indfrm}[s]$ 当且仅当
+    $\Sat/{M}{!B}[s]$ 或 $\Sat{M}{!C}[s]$（或二者皆成立）。}}{}
+
+\tagitem{prvIff}{%
+  \indcase{!A}{(!B \liff !C)}{$\Sat{M}{\indfrm}[s]$ 当且仅当
+    $\Sat{M}{!B}[s]$ 与 $\Sat{M}{!C}[s]$ 二者皆成立，或二者皆不成立。}}{}
+
+\tagitem{prvAll}{%
+  \indcase{!A}{\lforall[x][!B]}{$\Sat{M}{\indfrm}[s]$ 当且仅当对每个
+    !!{element}~$m \in \Domain M$，都有 $\Sat{M}{!B}[\Subst{s}{m}{x}]$。}}{}
+
+\tagitem{prvEx}{%
+  \indcase{!A}{\lexists[x][!B]}{$\Sat{M}{\indfrm}[s]$ 当且仅当至少存在一个
+  !!{element}~$m \in \Domain M$，使 $\Sat{M}{!B}[\Subst{s}{m}{x}]$。}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+在最后\iftag{notprvEx,notprvAll}{一条}{两条}子句中，变元赋值至关重要。
+\iftag{prvAll}{我们不能用“对所有 $m \in \Domain{M}$ 都有
+$\Sat{M}{!B(m)}$”来定义 $\lforall[x][!B(x)]$ 的满足。}{}
+\iftag{prvEx}{我们不能用“至少存在一个 $m \in \Domain{M}$ 使
+$\Sat{M}{!B(m)}$”来定义 $\lexists[x][!B(x)]$ 的满足。}{}
+原因在于：若 $m \in \Domain M$，则 $m$ 并不是该语言的符号，所以
+$!B(m)$ 不是!!{formula}（即 $\Subst{!B}{m}{x}$ 没有定义）。我们也不能假定
+现有的!!{constant}或项足以命名~$\Struct{M}$ 的每个!!{element}，因为
+!!{structure}的定义并没有提出这一要求。在标准语言中，!!{constant}集是
+!!{denumerable}的；因此，如果 $\Domain{M}$ 不!!{enumerable}，那么甚至没有
+足够多的!!{constant}来命名每个对象。
+
+我们通过引入!!{variable}赋值来解决这个问题；变元赋值使我们能够把变元
+直接同论域的!!{element}联系起来。于是，我们不再说
+\iftag{prvEx}{$\lexists[x][!B(x)]$}{$\lforall[x][!B(x)]$} 在~$\Struct M$
+中得到满足，当且仅当\iftag{prvEx}{至少存在一个 $m \in \Domain{M}$ 使
+$\Sat{M}{!B(m)}$}{对每个 $m \in \Domain{M}$ 都有 $\Sat{M}{!B(m)}$}；
+而说它在~$\Struct M$ 中\emph{相对于}~$s$ 得到满足，当且仅当
+\iftag{prvEx}{至少存在一个}{对于每一个} $m \in \Domain M$，
+$!B(x)$ 相对于~$\Subst{s}{m}{x}$ 得到满足。
+\end{explain}
+
+\begin{ex}
+设 $\Lang{L} = \{a, b, f, R\}$，其中 $a$ 和 $b$ 是!!{constant}，
+$f$ 是二元!!{function}，$R$ 是二元!!{predicate}。考虑如下定义的
+!!{structure}~$\Struct{M}$：
+\begin{enumerate}
+\item $\Domain M = \{1, 2, 3, 4\}$
+\item $\Assign{a}{M} = 1$
+\item $\Assign{b}{M} = 2$
+\item 若 $x+y \le 3$，则 $\Assign{f}{M}(x, y) = x+y$；否则
+  $\Assign{f}{M}(x, y) = 3$。
+\item $\Assign{R}{M} = \{\tuple{1, 1}, \tuple{1, 2}, \tuple{2, 3}, \tuple{2, 4}\}$
+\end{enumerate}
+函数 $s(x) = 1$ 把 $1 \in \Domain{M}$ 指派给每个!!{variable}；它是
+~$\Struct{M}$ 的一个变元赋值。
+
+于是
+\begin{align*}
+\Value{f(a,b)}{M}[s] & = \Assign{f}{M}(\Value{a}{M}[s], \Value{b}{M}[s]).
+\intertext{由于 $a$ 和 $b$ 是!!{constant}，$\Value{a}{M}[s]
+  = \Assign{a}{M} = 1$ 且 $\Value{b}{M}[s] = \Assign{b}{M} = 2$，故}
+\Value{f(a,b)}{M}[s] & = \Assign{f}{M}(1, 2) = 1+2 = 3.
+\intertext{为计算 $f(f(a,b),a)$ 的值，需要考察}
+\Value{f(f(a,b),a)}{M}[s] & = \Assign{f}{M}(\Value{f(a, b)}{M}[s],
+\Value{a}{M}[s]) = \Assign{f}{M}(3, 1) = 3,
+\intertext{因为 $3+1 > 3$。又因 $s(x) = 1$ 且 $\Value{x}{M}[s] =
+  s(x)$，还有}
+\Value{f(f(a,b),x)}{M}[s] & = \Assign{f}{M}(\Value{f(a, b)}{M}[s],
+\Value{x}{M}[s]) = \Assign{f}{M}(3, 1) = 3,
+\end{align*}
+
+原子!!{formula}~$R(t_1, t_2)$ 得到满足，当且仅当其自变量值组成的序对，
+即 $\tuple{\Value{t_1}{M}[s], \Value{t_2}{M}[s]}$，是
+~$\Assign{R}{M}$ 的!!{element}。例如，$\Sat{M}{R(b,f(a,b))}[s]$ 成立，
+因为 $\tuple{\Value{b}{M}[s], \Value{f(a,b)}{M}[s]} =
+\tuple{2, 3} \in \Assign{R}{M}$；但 $\Sat/{M}{R(x, f(a,b))}[s]$，
+因为 $\tuple{1, 3} \notin \Assign{R}{M}$。
+
+要判断一个非原子公式~$!A$ 是否得到满足，就应用归纳定义中对应于其
+主联结词的子句。例如，$R(a, a) \lif (R(b, x) \lor R(x, b))$ 的主联结词是
+~$\lif$，并且
+\begin{align*}
+  & \Sat{M}{R(a, a) \lif (R(b, x) \lor R(x, b))}[s] \text{ 当且仅当 }\\
+  & \qquad
+  \Sat/{M}{R(a,a)}[s] \text{ 或 } \Sat{M}{R(b, x) \lor R(x, b)}[s]
+  \intertext{由于 $\Sat{M}{R(a,a)}[s]$ 成立（因为
+    $\tuple{1,1} \in \Assign{R}{M}$），我们还不能得出答案，必须先判断
+    $\Sat{M}{R(b, x) \lor R(x, b)}[s]$ 是否成立：}
+  & \Sat{M}{R(b, x) \lor R(x, b)}[s] \text{ 当且仅当 }\\
+  & \qquad \Sat{M}{R(b,x)}[s] \text{ 或 } \Sat{M}{R(x, b)}[s]
+  \intertext{后者确实成立，因为 $\Sat{M}{R(x, b)}[s]$ 成立
+    （这是由于 $\tuple{1,2} \in \Assign{R}{M}$）。}
+\end{align*}
+
+回顾：$s$ 的 $x$-变体是至多只在对~$x$ 的指派上与~$s$ 不同的变元赋值。
+对于~$\Domain{M}$ 的每个!!{element}，都有一个~$s$ 的 $x$-变体：
+\begin{align*}
+  s_1 & = \Subst{s}{1}{x}, &
+  s_2 & = \Subst{s}{2}{x},\\
+  s_3 & = \Subst{s}{3}{x}, &
+  s_4 & = \Subst{s}{4}{x}.
+\end{align*}
+例如，$s_2(x) = 2$，并且对于~$x$ 以外的所有变元~$y$，都有
+$s_2(y) = s(y) = 1$。由于 $\Domain{M} = \{1, 2, 3, 4\}$，这些就是
+~$\Struct{M}$ 中~$s$ 的全部 $x$-变体。特别要注意 $s_1 = s$（$s$ 始终是
+自身的 $x$-变体）。
+
+\iftag{prvEx}{要判断存在量化!!{formula}~$\lexists[x][!A(x)]$ 是否得到满足，
+  必须判断是否至少存在一个 $m \in \Domain M$，使
+  $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$。因此，
+  \[
+  \Sat{M}{\lexists[x][(R(b,x) \lor R(x,b))]}[s],
+  \]
+  因为 $\Sat{M}{R(b,x) \lor R(x, b)}[\Subst{s}{1}{x}]$ 成立
+  （$\Subst{s}{3}{x}$ 也可以作为见证）。但是，
+  \[
+  \Sat/{M}{\lexists[x][(R(b,x) \land R(x,b))]}[s]
+  \]
+  因为无论选取哪个 $m \in \Domain{M}$，都有
+  $\Sat/{M}{R(b,x) \land R(x,b)}[\Subst{s}{m}{x}]$。}{}
+
+\iftag{prvAll}{要判断全称量化!!{formula}~$\lforall[x][!A(x)]$ 是否得到满足，
+  必须判断对所有 $m \in \Domain M$ 是否都有
+  $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$。因此，
+  \[
+  \Sat{M}{\lforall[x][(R(x,a) \lif R(a,x))]}[s],
+  \]
+  因为对所有 $m \in \Domain M$ 都有
+  $\Sat{M}{R(x,a) \lif R(a,x)}[\Subst{s}{m}{x}]$。当 $m = 1$ 时，
+  $\Sat{M}{R(a,x)}[\Subst{s}{1}{x}]$，所以后件为真；当
+  $m = 2$、$3$ 或~$4$ 时，$\Sat/{M}{R(x,a)}[\Subst{s}{m}{x}]$，
+  所以前件为假。但是，
+  \[
+  \Sat/{M}{\lforall[x][(R(a,x) \lif R(x,a))]}[s]
+  \]
+  因为 $\Sat/{M}{R(a,x) \lif R(x,a)}[\Subst{s}{2}{x}]$（这是由于
+  $\Sat{M}{R(a, x)}[\Subst{s}{2}{x}]$ 且
+  $\Sat/{M}{R(x, a)}[\Subst{s}{2}{x}]$）。}{}
+
+\iftag{defEx}{要判断存在量化!!{formula}~$\lexists[x][!A(x)]$ 是否得到满足，
+  必须判断 $\Sat{M}{\lnot \lforall[x][\lnot !A(x)]}[s]$ 是否成立。例如，
+  \[
+  \Sat{M}{\lexists[x][(R(b,x) \lor R(x,b))]}[s].
+  \]
+  首先，$\Sat{M}{R(b,x) \lor R(x, b)}[\Subst{s}{1}{x}]$ 成立
+  （$\Subst{s}{3}{x}$ 也可以作为见证）。所以
+  $\Sat/{M}{\lnot(R(b,x) \lor R(x,b))}[\Subst{s}{1}{x}]$，从而
+  $\Sat/{M}{\lforall[x][\lnot(R(b,x) \lor R(x,b))]}[s]$，故
+  $\Sat{M}{\lnot\lforall[x][\lnot(R(b,x) \lor R(x,b))]}[s]$。
+  另一方面，
+  \[
+  \Sat/{M}{\lexists[x][(R(b,x) \land R(x,b))]}[s].
+  \]
+  这是因为 $\Sat{M}{\lforall[x][\lnot(R(b,x) \land R(x,b))]}[s]$：
+  不存在 $m \in \Domain M$ 使
+  $\Sat{M}{R(b,x) \land R(x,b)}[\Subst{s}{m}{x}]$。从这些例子不难猜到，
+  $\Sat{M}{\lexists[x][!A(x)]}[s]$ 当且仅当至少存在一个
+  $m \in \Domain M$，使 $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$。}{}
+
+\iftag{defAll}{要判断全称量化!!{formula}~$\lforall[x][!A(x)]$ 是否得到满足，
+  必须判断 $\Sat{M}{\lnot\lexists[x][\lnot !A(x)]}[s]$ 是否成立。例如，
+  \[
+  \Sat{M}{\lforall[x][(R(x,a) \lif R(a,x))]}[s],
+  \]
+  首先，对所有 $m \in \Domain M$ 都有
+  $\Sat{M}{R(x,a) \lif R(a,x)}[\Subst{s}{m}{x}]$（当 $m = 1$ 时有
+  $\Sat{M}{R(a,x)}[\Subst{s}{1}{x}]$；当 $m = 2$、$3$ 或~$4$ 时有
+  $\Sat/{M}{R(x,a)}[\Subst{s}{m}{x}]$）。因此，不存在
+  $m \in \Domain M$ 使
+  $\Sat{M}{\lnot(R(x,a) \lif R(a,x))}[\Subst{s}{m}{x}]$，从而
+  $\Sat/{M}{\lexists[x][\lnot(R(x,a) \lif R(a,x))]}[s]$。所以
+  $\Sat{M}{\lnot\lexists[x][\lnot(R(x,a) \lif R(a,x))]}[s]$。
+  另一方面，
+  \[
+  \Sat/{M}{\lforall[x][(R(a,x) \lif R(x,a))]}[s],
+  \]
+  因为 $\Sat/{M}{R(a,x) \lif R(x,a)}[\Subst{s}{2}{x}]$，所以
+  $\Sat{M}{\lexists[x][\lnot(R(a,x) \lif R(x,a))]}[s]$。从这些例子不难
+  猜到，$\Sat{M}{\lforall[x][!A(x)]}[s]$ 当且仅当对每个
+  $m \in \Domain M$ 都有 $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$。}{}
+
+再看一个更复杂的情形：
+\[
+\lforall[x][(R(a,x) \lif \lexists[y][R(x,y)])].
+\]
+由于 $\Sat/{M}{R(a,x)}[\Subst{s}{3}{x}]$ 且
+$\Sat/{M}{R(a,x)}[\Subst{s}{4}{x}]$，需要考察条件式后件的情形只有
+$m = 1$ 和 $m = 2$。$\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{1}{x}]$
+是否成立？只要至少存在一个 $n \in \Domain M$，使
+$\Sat{M}{R(x,y)}[\Subst{\Subst{s}{1}{x}}{n}{y}]$，它就成立。事实上，
+取 $n = 1$，便有 $\Subst{\Subst{s}{1}{x}}{n}{y} =
+\Subst{s}{1}{y} = s$。由于 $s(x) = 1$、$s(y) = 1$，且
+$\tuple{1,1} \in \Assign{R}{M}$，答案是肯定的。
+
+要判断 $\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{2}{x}]$ 是否成立，需要
+考察!!{variable}赋值 $\Subst{\Subst{s}{2}{x}}{n}{y}$。当 $n = 1$ 时，
+这个赋值就是~$s_2 = \Subst{s}{2}{x}$；它不满足 $R(x,y)$，因为
+$s_2(x) = 2$、$s_2(y) = 1$，且 $\tuple{2,1}\notin \Assign{R}{M}$。
+不过，考察 $\Subst{\Subst{s}{2}{x}}{3}{y} = \Subst{s_2}{3}{y}$。
+由于 $\tuple{2,3} \in \Assign{R}{M}$，有
+$\Sat{M}{R(x,y)}[\Subst{s_2}{3}{y}]$，从而
+$\Sat{M}{\lexists[y][R(x,y)]}[s_2]$。
+
+因此，对每个 $m \in \Domain M$，或者
+$\Sat/{M}{R(a,x)}[\Subst{s}{m}{x}]$（当 $m = 3$ 或~$4$ 时），或者
+$\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{m}{x}]$（当 $m = 1$ 或~$2$ 时）。
+所以
+\[
+\Sat{M}{\lforall[x][(R(a,x) \lif \lexists[y][R(x,y)])]}[s].
+\]
+另一方面，
+\[
+\Sat/{M}{\lexists[x][(R(a,x) \land \lforall[y][R(x,y)])]}[s].
+\]
+只有在 $m = 1$ 或 $m = 2$ 时，
+$\Sat{M}{R(a,x)}[\Subst{s}{m}{x}]$ 才成立。但对于这两个~$m$ 值，反过来
+都有一个 $n \in \Domain M$，即 $n = 4$，使
+$\Sat/{M}{R(x,y)}[\Subst{\Subst{s}{m}{x}}{n}{y}]$。所以，当
+$m = 1$ 或 $m = 2$ 时，都有
+$\Sat/{M}{\lforall[y][R(x,y)]}[\Subst{s}{m}{x}]$。总之，不存在
+$m \in \Domain M$ 使
+$\Sat{M}{R(a,x) \land \lforall[y][R(x,y)]}[\Subst{s}{m}{x}]$。
+\end{ex}
+
+\iftag{defEx}{%
+\begin{prop}\ollabel{prop:sat-ex}
+$\Sat{M}{\lexists[x][!B(x)]}[s]$ 当且仅当存在~$s$ 的一个 $x$-变体
+$s'$，使 $\Sat{M}{!B(x)}[s']$。
+\end{prop}
+
+\begin{proof}
+  留作练习。
+\end{proof}
+}{}
+
+\tagprob{defEx}
+\begin{prob}
+  证明 \olref[fol][syn][sat]{prop:sat-ex}。
+\end{prob}
+\tagendprob
+
+\iftag{defAll}{%
+\begin{prop}\ollabel{prop:sat-all}
+$\Sat{M}{\lforall[x][!B(x)]}[s]$ 当且仅当对~$s$ 的每个 $x$-变体
+~$s'$，都有 $\Sat{M}{!B(x)}[s']$。
+\end{prop}
+
+\begin{proof}
+  留作练习。
+\end{proof}
+}{}
+
+\tagprob{defAll}
+\begin{prob}
+  证明 \olref[fol][syn][sat]{prop:sat-all}。
+\end{prob}
+\tagendprob
+
+\begin{prob}
+设 $\Lang L = \{c, f, A\}$，其中有一个!!{constant}、一个一元
+!!{function}和一个二元!!{predicate}；并给定!!{structure}~$\Struct{M}$：
+\begin{enumerate}
+\item $\Domain M = \{1, 2, 3\}$
+\item $\Assign{c}{M} = 3$
+\item $\Assign{f}{M}(1) = 2, \Assign{f}{M}(2) = 3, \Assign{f}{M}(3) = 2$
+\item $\Assign{A}{M} = \{\tuple{1, 2}, \tuple{2, 3}, \tuple{3, 3}\}$
+\end{enumerate}
+(a) 对所有!!{variable}~$v$，令 $s(v) = 1$。判断是否有
+\[
+\Sat{M}{\lexists[x][(A(f(z), c) \lif \lforall[y][(A(y, x) \lor A(f(y),
+      x))])]}[s]
+\]
+并说明理由。
+
+(b) 给出另一个结构和!!{variable}赋值，使该!!{formula}不得到满足。
+\end{prob}
+
+\end{document}

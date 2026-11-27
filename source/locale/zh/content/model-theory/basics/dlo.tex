@@ -1,0 +1,76 @@
+% Part: first-order-logic
+% Chapter: model-theory
+% Section: dense-linear-orders
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mod}{bas}{dlo}
+\section{稠密线性序}
+
+\begin{defn}
+  \emph{无端点稠密线性序}（dense linear ordering without endpoints）是!!a{structure}~$\Struct{M}$：其
+  !!{language}只含一个二元!!{predicate}~$<$，并且满足下列句子：
+  \begin{enumerate}
+  \item $\lforall[x][\lnot x < x]$;
+  \item $\lforall[x][\lforall[y][\lforall[z][(x < y \lif (y < z \lif x
+    <z ))]]]$;
+  \item $\lforall[x][\lforall[y][(x< y \lor \eq[x][y] \lor y < x)]]$;
+  \item $\lforall[x][\lexists[y][x < y]]$;
+  \item $\lforall[x][\lexists[y][y < x]]$;
+  \item $\lforall[x][\lforall[y][(x < y \lif \lexists[z][(x < z \land
+        z < y))]]]$.
+ \end{enumerate}
+\end{defn}
+
+\begin{thm}\ollabel{thm:cantorQ}
+  任意两个!!{enumerable}的无端点稠密线性序都同构。
+\end{thm}
+
+\begin{proof}
+  设 $\Struct{M_1}$ 与 $\Struct{M_2}$ 是!!{enumerable}的无端点稠密
+  线性序，${<_1} = \Assign{<}{M_1}$，${<_2} = \Assign{<}{M_2}$；令
+  $\PIso{I}$ 为它们之间所有部分同构之集。由于至少有
+  $\emptyset \in \PIso{I}$，故 $\PIso{I}$ 非空。我们证明
+  $\PIso{I}$ 满足往返性质。于是 $\Struct{M_1} \iso[p] \Struct{M_2}$，
+  再由 \olref[pis]{thm:p-isom1} 即得定理。
+
+  为证明 $\PIso{I}$ 满足往性质，取 $p \in \PIso{I}$，并设
+  $p(a_i) = b_i$（$i = 1$, \dots,~$n$）。若 $a$ 已在 $p$ 的定义域中，
+  取 $q=p$ 即可。若 $p=\emptyset$，则对给定的
+  $a \in \Domain{M_1}$，可在 $\Domain{M_2}$ 中任取~$b$。余下情形不妨设
+  $a_1 <_1 a_2 <_1 \cdots <_1 a_n$；按如下方式为给定的
+  $a \in \Domain{M_1}$ 寻找 $b \in \Domain{M_2}$：
+  \begin{enumerate}
+  \item 若 $a <_1 a_1$，取 $b \in \Domain{M_2}$ 使得 $b <_2 b_1$；
+  \item 若 $a_n <_1 a$，取 $b \in \Domain{M_2}$ 使得 $b_n <_2 b$；
+ \item 若对某个~$i$ 有 $a_i <_1 a <_1 a_{i+1}$，则取
+   $b \in \Domain{M_2}$ 使得 $b_i <_2 b <_2 b_{i+1}$。
+  \end{enumerate}
+  因为 $\Struct{M_2}$ 是无端点稠密线性序，总能找到具有所需性质的~$b$。
+  定义 $q = p \cup \{ \langle a, b \rangle \}$，则 $q \in \PIso{I}$
+  正是所需的 $p$ 的扩张。这就证明了往性质。返性质的证明类似。因此
+  $\Struct{M_1} \iso[p] \Struct{M_2}$；再由
+  \olref[pis]{thm:p-isom1}，得到 $\Struct{M_1} \iso \Struct{M_2}$。
+\end{proof}
+
+\begin{prob}
+  验证 $\PIso{I}$ 满足返性质，从而完成
+  \olref[mod][bas][dlo]{thm:cantorQ} 的证明。
+\end{prob}
+
+\begin{rem}
+  设 $\Struct{S}$ 是任意!!{enumerable}的无端点稠密线性序。由
+  \olref{thm:cantorQ}，$\Struct{S} \iso \Struct{Q}$，其中
+  $\Struct{Q} = (\Rat, <)$ 是以有理数集~$\Rat$ 为论域的
+  !!{enumerable}稠密（dense）线性序。再考虑 \olref[thm]{remark:R} 中的
+  !!{structure}~$\Struct{R} = (\Real, <)$。我们已经看到，存在一个
+  !!a{enumerable} !!{structure}~$\Struct{S}$，使
+  $\Struct{R} \elemequiv \Struct{S}$。但 $\Struct{S}$ 是
+  !!a{enumerable}无端点稠密线性序，所以它与!!{structure}~$\Struct{Q}$
+  同构，因而初等等价。由初等等价的传递性，
+  $\Struct{R} \elemequiv \Struct{Q}$。（也可以用同样的往返论证直接建立
+  $\Struct{R} \iso[p] \Struct{Q}$。）
+\end{rem}
+\end{document}

@@ -1,0 +1,169 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: schemas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{syn}{sch}
+
+\olsection{模式与有效性}
+
+\begin{defn}
+  \emph{模式}是由某个模态!!{formula}~$!C$ 的所有且仅有的代入实例组成的
+  !!{formula}集合，即
+  \[
+  \Setabs{!B}{\lexists[!D_1], \dots, \lexists[!D_n] \left(!B =
+  \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \right) }.
+  \]
+  !!{formula}~$!C$ 称为该模式的\emph{特征}!!{formula}（characteristic formula）；在重命名
+  !!{propositional variable}的意义下，它是唯一的。若!!^a{formula}~$!A$
+  属于这个集合，就称~$!A$ 是该模式的一个\emph{实例}。
+\end{defn}
+
+用元语言表达式表示模式很方便：在~$!C$ 中以“$!A$”“$!B$”等替换其原子成分
+即可。例如，下列表达式都表示模式：
+“$!A$”“$!A\lif\Box !A$”“$!A\lif(!B\lif !A)$”。它们分别对应特征
+!!{formula}~$p$、$p\lif\Box p$、$p\lif(q\lif p)$。模式“$!A$”表示
+\emph{所有}!!{formula}组成的集合。
+
+\begin{defn}
+  一个模式\emph{在模型中为真}（true in a model），当且仅当它的所有实例都在该模型中为真；
+  一个模式\emph{有效}，当且仅当它在每个模型中都为真。
+\end{defn}
+
+\begin{prop}\ollabel{prop:Kvalid}
+  下列模式~\Ax{K} 有效：
+  \begin{equation*}
+  \Box(!A \lif !B) \lif (\Box !A \lif \Box !B). \tag{\Ax{K}}
+  \end{equation*}
+\end{prop}
+
+\begin{proof}
+  需要证明该模式的每个实例都在每个模型的每个世界处为真。任取
+  $\mModel{M}=\tuple{W,R,V}$ 与~$w\in W$。为证明一个条件式在某世界处
+  为真，可以假设其前件为真，再证明后件也为真。这里假设
+  $\mSat{M}{\Box(!A\lif !B)}[w]$ 且~$\mSat{M}{\Box !A}[w]$，须证明
+  $\mSat{M}{\Box !B}[w]$。任取满足~$Rww'$ 的~$w'$。由第一个假设有
+  $\mSat{M}{!A\lif !B}[w']$，由第二个假设有~$\mSat{M}{!A}[w']$，从而
+  $\mSat{M}{!B}[w']$。由于~$w'$ 任意，故~$\mSat{M}{\Box !B}[w]$。
+\end{proof}
+
+\begin{prop}\ollabel{prop:Dual-valid}
+  下列模式~\Dual{} 有效：
+  \begin{equation*}
+  \Diamond !A \liff \lnot\Box\lnot !A. \tag{\Dual}
+  \end{equation*}
+\end{prop}
+
+\begin{proof}
+  练习。
+\end{proof}
+
+\begin{prob}
+  证明~\olref[nml][syn][sch]{prop:Dual-valid}。
+\end{prob}
+
+\begin{prop}\ollabel{prop:soundMP}
+  若~$!A$ 与~$!A\lif !B$ 在一个模型的某个世界处为真，则~$!B$
+  也在那里为真。因此，有效!!{formula}关于肯定前件式封闭。
+\end{prop}
+
+\begin{prop}\ollabel{prop:valid-instances}
+  !!^a{formula}~$!A$ 有效，当且仅当它的所有代入实例都有效。换言之，
+  一个模式有效，当且仅当它的特征!!{formula}有效。
+\end{prop}
+
+\begin{proof}
+  “若所有代入实例都有效，则~$!A$ 有效”这一方向显然，因为~$!A$ 是自身的
+  一个代入实例。
+
+  为证明反方向，先证明下述断言。设
+  $\mModel{M}=\tuple{W,R,V}$ 是一个模态模型，并且
+  $!B\ident\SSubst{!A}{\subst{!D_1}{p_1},\dots,\subst{!D_n}{p_n}}$
+  是~$!A$ 的一个代入实例。定义
+  $\mModel{M'}=\tuple{W,R,V'}$，其中
+  $V'(p_i)=\Setabs{w}{\mSat{M}{!D_i}[w]}$。那么对任意~$w\in W$，
+  $\mSat{M}{!B}[w]$ 当且仅当~$\mSat{M'}{!A}[w]$。（证明留作练习。）
+  现在假设~$!A$ 有效，但它的某个代入实例~$!B$ 无效。于是对某个
+  $\mModel{M}=\tuple{W,R,V}$ 和某个~$w\in W$ 有
+  $\mSat/{M}{!B}[w]$。由上述断言，
+  $\mSat/{M'}{!A}[w]$，所以~$!A$ 无效，矛盾。
+\end{proof}
+
+\begin{prob}
+  证明~\olref[nml][syn][sch]{prop:valid-instances} 的反方向证明中所用的
+  断言。（提示：对~$!A$ 作归纳。）
+\end{prob}
+
+不过，“一个模式在某模型中为真，当且仅当其特征公式在该模型中为真”并不成立。
+当然，其中一个方向成立：若~$!A$ 的每个实例都在~$\mModel{M}$ 中为真，则
+$!A$ 自身也在~$\mModel{M}$ 中为真。但可能出现这样的情形：$!A$ 在~$\mModel{M}$ 中
+为真，而~$!A$ 的某个实例却在~$\mModel{M}$ 的某个世界处为假。一个很简单
+的反例是：模型只有一个世界~$w$，且~$V(p)=\{w\}$。于是~$p$ 在~$w$ 处
+为真；但~$\lfalse$ 是~$p$ 的一个实例，却不在~$w$ 处为真。
+
+\begin{prob}
+  证明下列!!{formula}都无效：
+  \begin{enumerate}
+    \item[\Ax{D}:] \quad $\Box p \lif \Diamond p$;
+    \item[\Ax{T}:] \quad $\Box p \lif p$;
+    \item[\Ax{B}:] \quad $p \lif \Box\Diamond p$;
+    \item[\Ax{4}:] \quad $\Box p \lif \Box \Box p$;
+    \item[\Ax{5}:] \quad $\Diamond p \lif \Box \Diamond
+      p$.
+  \end{enumerate}
+\end{prob}
+
+\begin{table}[t]
+    \centering
+    \begin{tabular}{| l || l |}
+      \hline
+      {\emph{有效模式}} & {\emph{无效模式}} \\
+      \hline\hline
+      $\Box(!A \lif !B) \lif (\Diamond !A \lif \Diamond !B)$
+      & $\Box (!A \lor !B) \lif (\Box !A \lor \Box !B)$ \\
+      $\Diamond (!A \lif !B) \lif (\Box !A \lif \Diamond
+      !B)$
+      & $(\Diamond !A \land \Diamond !B) \lif \Diamond (!A
+      \land !B)$\\
+      $\Box (!A \land !B) \liff (\Box !A \land \Box !B)$
+      & $!A \lif \Box !A$ \\
+      $\Box !A \lif \Box (!B \lif !A)$
+      & $\Box \Diamond !A \lif !B$ \\
+      $\lnot \Diamond !A \lif \Box (!A \lif !B)$
+      & $\Box \Box !A \lif \Box !A$ \\
+      $\Diamond (!A \lor !B) \liff (\Diamond !A \lor
+      \Diamond !B)$
+      & $\Box \Diamond !A \lif \Diamond \Box !A$. \\
+      \hline
+    \end{tabular}
+    \caption{有效模式与无效模式。}
+    \ollabel{tab:valid-invalidSchemas}
+\end{table}
+
+\begin{prob}%\ollabel{ex:in/validSchemas}
+  证明~\olref[nml][syn][sch]{tab:valid-invalidSchemas} 第一列中的模式有效，
+  第二列中的模式无效。
+\end{prob}
+
+\begin{prob}
+  判定下列模式有效还是无效：
+  \begin{enumerate}
+  \item $(\Diamond !A \lif \Box !B) \lif (\Box !A \lif \Box
+    !B)$;
+  \item $\Diamond(!A \lif !B) \lor \Box(!B \lif !A)$.
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  对下列每个模式，找出一个模型~$\mModel{M}$，使该!!{formula}的每个实例
+  都在~$\mModel{M}$ 中为真：
+  \begin{enumerate}
+  \item $p \lif \Diamond\Diamond p$;
+  \item $\Diamond p \lif \Box p$.
+  \end{enumerate}
+\end{prob}
+
+\end{document}

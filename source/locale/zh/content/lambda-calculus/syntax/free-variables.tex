@@ -1,0 +1,101 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: free-variables
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{syn}{fv}
+\olsection{自由变元}
+
+lambda 演算研究函数，而 lambda 抽象是产生函数的方式。直观上，
+$\lambd[x][M]$ 是这样一个函数：把函数的自变量赋给~$x$ 后，其值由~$M$ 给出。
+但~$M$ 中并非每个~$x$ 的出现都与此有关：若~$M$ 含有另一个抽象
+$\lambd[x][N]$，那么~$N$ 中~$x$ 的各次出现与~$\lambd[x][N]$ 有关，却与
+$\lambd[x][M]$ 无关。因此，$\lambd[x][M]$ 内的 lambda 抽象~$\lambd[x]$
+\emph{约束}~$M$ 中那些尚未被另一个 lambda 抽象约束的~$x$ 的出现，也就是
+$x$ 在~$M$ 中的\emph{自由}出现。
+
+\begin{defn}[辖域]
+若~$\lambd[x][M]$ 出现在项~$N$ 内，则其中相应的~$M$ 的出现称为
+$\lambd[x]$ 的\emph{辖域}。
+\end{defn}
+
+
+\begin{defn}[自由出现与约束出现]
+  项~$M$ 中变元~$x$ 的一次出现，如果不在任何~$\lambd[x]$ 的辖域内，就称为
+  \emph{自由}的；否则称为\emph{受约束}的。$\lambd[x][M]$ 中变元~$x$ 的一次
+  出现由开头的~$\lambd[x]$ 约束，当且仅当该次~$x$ 在~$M$ 中是自由的。
+\end{defn}
+
+\begin{ex}
+  在~$\lambd[x][x y]$ 中，$x,y$ 都处于~$\lambd[x]$ 的辖域内，所以~$x$ 由
+  $\lambd[x]$ 约束。由于~$y$ 不在任何~$\lambd[y]$ 的辖域内，所以它是自由的。
+  在~$\lambd[x][x x]$ 中，$x$ 的两次出现都由~$\lambd[x]$ 约束，因为它们在
+  $xx$ 中都是自由的。在~$((\lambd[x][xx])x)$ 中，$x$ 的最后一次出现是自由的，
+  因为它不在任何~$\lambd[x]$ 的辖域内。在
+  $\lambd[x][(\lambd[x][x])x]$ 中，第一个~$\lambd[x]$ 的辖域是
+  $(\lambd[x][x])x$，第二个~$\lambd[x]$ 的辖域则是~$x$ 的倒数第二次出现。
+  在~$(\lambd[x][x])x$ 中，$x$ 的最后一次出现是自由的，倒数第二次出现受
+  约束。因此，在~$\lambd[x][(\lambd[x][x])x]$ 中，$x$ 的倒数第二次出现由
+  第二个~$\lambd[x]$ 约束，最后一次出现由第一个~$\lambd[x]$ 约束。
+\end{ex}
+
+对于项~$P$，可以检查其中变元的每次出现，从而得到一个自由变元集（free-variable set）。这个集合记作
+$\FV{P}$，其自然定义如下。
+
+\begin{defn}[项的自由变元] \ollabel{def:fv}
+  项的\emph{自由变元}集归纳定义如下：
+  \begin{enumerate}
+    \item $\FV{x} = \{x\}$ \ollabel{def:fv1} 
+    \item $\FV{\lambd[x][N]} = \FV{N} \setminus \{x\}$    \ollabel{def:fv2}
+    \item $\FV{PQ} = \FV{P} \cup \FV{Q}$ \ollabel{def:fv3}
+  \end{enumerate}
+\end{defn}
+
+\begin{prob}
+  \begin{enumerate}
+  \item 在项~$\lambd[g][(\lambd[x][g (x x)]) \lambd[x][g (x x)]]$ 中，
+    指出~$\lambd[g]$ 与两个~$\lambd[x]$ 各自的辖域。
+  \item 在~$\lambd[g][(\lambd[x][g (x x)]) \lambd[x][g (x x)]]$ 中，
+    变元的每次出现是否都受约束？它们分别由哪个抽象约束？
+    \item 求~$\FV{\lambd[x][(\lambd[y][(\lambd[z][x y]) z]) y]}$。
+  \end{enumerate}
+\end{prob}
+
+\begin{explain}
+自由变元就像对外部世界（即\emph{环境}）的引用。含有自由变元的项可以看作一个
+只得到部分说明的项，因为它的行为取决于怎样设置环境。例如，项
+$\lambd[x][f x]$ 接受自变量~$x$，并返回把~$f$ 应用于这个自变量所得的结果；
+其中变元~$f$ 是自由的。该项的值取决于它所处的环境，尤其取决于~$f$ 在该环境中
+的值。
+
+若再对这个项施行抽象，就得到~$\lambd[f][\lambd[x][f x]]$。这个项不再依赖
+环境变元~$f$，因为它现在表示一个接受两个自变量、并返回把第一个应用于第二个
+所得结果的函数。改变环境中的~$f$ 不会影响该项的行为，因为这个项只使用作为
+自变量传入的东西，而不使用环境中~$f$ 的值。
+\end{explain}
+
+\begin{defn}[闭项与组合子]
+  不含自由变元的项称为\emph{闭项}，也称为\emph{组合子}。
+\end{defn}
+
+\begin{lem}\ollabel{lem:fv}
+  \begin{enumerate}
+    \item \ollabel{lem:fv-abs} 若~$y\neq x$，则~$y\in
+      \FV{\lambd[x][N]}$ 当且仅当~$y\in\FV{N}$。
+    \item \ollabel{lem:fv-app} $y\in\FV{PQ}$ 当且仅当~$y\in\FV{P}$
+      或~$y\in\FV{Q}$。
+    \end{enumerate}
+\end{lem}
+
+\begin{proof}
+  留作练习。
+\end{proof}
+
+\begin{prob}
+  证明\olref[lam][syn][fv]{lem:fv}。
+\end{prob}
+
+\end{document}

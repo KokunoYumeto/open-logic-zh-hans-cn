@@ -1,0 +1,45 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: lists
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{ldf}{lst}
+\olsection{列表}
+
+列表 $[M_1, M_2, \ldots, M_n]$ 定义为：
+\[
+  [M_1, M_2, \ldots, M_n] \ident \lambd[sz][s M_1 (s M_2 (\ldots (s M_n z)))]
+\]
+直观地说，表示一个列表的项就是该列表的“累加器”（accumulator）函数：这个函数接受两个项；
+第一个项是一个函数，它接收累加值（accumulated value）与一个新元素，并返回新的累加值；第二个项是
+初始累加值。它逐个累加元素，最后返回结果。
+
+\begin{digress}
+  如果熟悉函数式编程，就会发现这个定义类似于\emph{右折叠}（right fold）：列表被定义为
+  其所含元素的右折叠函数。
+\end{digress}
+
+借助这种编码，可以轻松定义一些有用的函数：
+\begin{align*}
+  \fn{Sum} & \ident
+  \lambd[l][l \, (\lambd[xa][\fn{Add} \, x \, a])\,  \num{0}]\\
+  \fn{Len} & \ident
+  \lambd[l][l \, (\lambd[xa][\fn{Add} \, a \, \num{1}]) \num{0}]
+\end{align*}
+
+$\fn{Sum}$ 计算 Church 数码列表中各项之和。它在列表上进行累加，初始值为
+$\num{0}$；对于每个元素，都以~$\fn{Add} \, x\, a$ 作为新的值（其中~$x$
+是当前元素，$a$ 是累加值）。结果就是所有元素之和。
+
+\begin{prob}
+  $\fn{Len}$ 的作用是什么？请说明。
+\end{prob}
+
+\begin{prob}
+  定义一个反转列表的函数。
+\end{prob}
+\end{document}
+

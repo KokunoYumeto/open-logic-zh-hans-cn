@@ -1,0 +1,86 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: proofs-about-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{set}{prf}
+\olsection{关于集合的证明}
+
+\begin{editorial}
+本节已由 \verb|content/method/proofs| 取代，因而在默认情况下已从本章移除。
+\end{editorial}
+
+\begin{explain}
+到目前为止引入的集合及其记号，为指定集合和表达集合之间的关系提供了方便的
+简写。我们还经常需要证明关于这些关系的论断。如果你不熟悉数学证明，这些内容
+对你来说可能是新的。因此，我们将仔细讲解一个简单的例子。我们要证明：对任意
+集合 $X$ 和 $Y$，恒有 $X \cap (X \cup Y) = X$。怎样证明这样的集合恒等式呢？
+回忆一下，集合完全由其 !!{element} 决定；也就是说，两个集合相同当且仅当
+它们具有相同的 !!{element}。所以在本例中，我们必须证明：(a) $X \cap
+(X \cup Y)$ 的每个 !!{element} 也是 $X$ 的 !!{element}；反过来，(b) $X$
+的每个 !!{element} 也是 $X \cap (X \cup Y)$ 的 !!{element}。换言之，我们要
+同时证明 (a) $X \cap (X \cup Y) \subseteq X$ 和 (b) $X \subseteq X \cap
+(X \cup Y)$。
+
+要证明“每个 !!{element}~$z$，若它属于 $X \cap (X \cup Y)$，它也是 $X$ 的
+!!{element}”这样的全称论断，先假定任意给定的 $z \in X \cap (X \cup Y)$，
+再由这一假定证明 $z \in X$。你可能知道这种模式叫作“一般条件证明”（general conditional proof）。在这个
+证明中，我们还必须使用假定和结论所涉及的定义；例如，在本例中要使用
+“$\cap$”和“$\cup$”的定义。因此，情形 (a) 可以论证如下：
+
+\begin{quote}
+(a) 我们先要证明 $X \cap (X \cup Y) \subseteq X$；也就是说，根据
+$\subseteq$ 的定义，要证明若 $z \in X \cap (X \cup Y)$，则 $z \in X$
+（对任意~$z$）。因此，假定 $z \in X \cap (X \cup Y)$。$z$ 是两个集合之交的
+!!{element}，当且仅当它是这两个集合各自的 !!{element}，所以可以得出
+$z \in X$ 且 $z \in X \cup Y$。特别地，$z \in X$；这正是我们要证明的。
+\end{quote}
+
+这就完成了证明的前半部分。注意，在最后一步中，我们使用了如下事实：如果一个
+合取式（$z \in X$ 且 $z \in X \cup Y$）可由某个假定推出，那么它的每个
+合取项也可由同一假定推出。你可能知道这条规则叫作“合取消去”，即
+$\land$Elim。现在来证明 (b)：
+
+\begin{quote}
+(b) 现在证明 $X \subseteq X \cap (X \cup Y)$；也就是说，根据 $\subseteq$
+的定义，要证明若 $z \in X$，则还有 $z \in X \cap (X \cup Y)$（对任意~$z$）。
+假定 $z \in X$。要证明 $z \in X \cap (X \cup Y)$，根据“$\cap$”的定义，
+必须证明 (i) $z \in X$，而且 (ii) $z \in X \cup Y$。其中 (i) 正是我们的
+假定，无须再作证明。对于 (ii)，回忆一下：$z$ 是若干集合之并的 !!{element}，
+当且仅当它是其中至少一个集合的 !!{element}。这里 $z \in X$，而 $X \cup Y$
+是 $X$ 与 $Y$ 的并，所以条件成立。因此 $z \in X \cup Y$。我们已经同时证明
+(i) $z \in X$ 和 (ii) $z \in X \cup Y$，所以根据“$\cap$”的定义，有
+$z \in X \cap (X \cup Y)$。
+\end{quote}
+
+上面的论证有些冗长，但它说明了我们怎样对集合及其关系进行推理。通常我们不会
+写得如此详尽，尤其不会把所有定义都重复一遍。在程度更高的教材中，这一结果的
+证明会压缩得多，大概会写成下面这样。
+\end{explain}
+
+
+\begin{prop}[吸收律]
+对任意集合 $X$、$Y$，
+\[
+X \cap (X \cup Y) = X
+\]
+\end{prop}
+
+\begin{proof}
+(a) 假定 $z \in X \cap (X \cup Y)$。于是 $z \in X$，所以 $X \cap (X
+  \cup Y) \subseteq X$。
+
+(b) 再假定 $z \in X$。于是还有 $z \in X \cup Y$，因而也有 $z \in X \cap
+  (X \cup Y)$。所以 $X \subseteq X \cap (X \cup Y)$。
+\end{proof}
+
+\begin{prob}
+详细证明 $X \cup (X \cap Y) = X$，再给出一个简短、压缩的证明。（提示：在
+$X \cup (X \cap Y) \subseteq X$ 这一方向上，需要使用分情况证明，即
+$\lor$Elim。）
+\end{prob}
+
+\end{document}

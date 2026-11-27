@@ -1,0 +1,61 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: syntax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{int}{syn}
+\olsection{Lambda 演算的语法}
+
+从变元序列~$x,y,z,\dots$ 和一些常量符号~$a,b,c,\dots$ 出发，项集按如下方式
+归纳定义：
+\begin{enumerate}
+\item 每个变元都是项。
+\item 每个常量都是项。
+\item 若~$M$ 与~$N$ 是项，则~$(MN)$ 也是项。
+\item 若~$M$ 是项且~$x$ 是变元，则~$(\lambd[x][M])$ 是项。
+\end{enumerate}
+形如~$(MN)$ 的项称为\emph{应用式}（application），形如~$(\lambd[x][M])$ 的项称为
+\emph{抽象式}。
+
+完全没有常量的系统称为\emph{纯} lambda 演算（pure lambda calculus）。我们主要研究纯
+$\lambd$-演算，因此所有小写字母都表示变元；大写字母（$M,N$ 等）则用来
+表示~$\lambd$-演算的项。
+
+下面采用几条记号约定：
+
+\begin{conv}
+\begin{enumerate}
+\item 省略括号时，应用按左结合。比如，若~$M,N,P,Q$ 都是项，则
+  $MNPQ$ 是~$(((MN)P)Q)$ 的缩写。
+\item 同样在省略括号时，lambda 抽象具有尽可能宽的作用域。例如，
+  $\lambd[x][MNP]$ 读作~$(\lambd[x][((MN)P)])$。
+\item 一个 lambda 可以同时抽象多个变元。例如，$\lambd[xyz][M]$ 是
+  $\lambd[x][\lambd[y][\lambd[z][M]]]$ 的缩写。
+\end{enumerate}
+\end{conv}
+
+例如，
+\[
+\lambd[xy][xxyx \lambd[z][xz]]
+\]
+是下式的缩写：
+\[
+\lambd[x][\lambd[y][((((xx)y)x)(\lambd[z][(xz)]))]].
+\]
+应当记住这些约定。它们起初会让人抓狂，不过你会逐渐习惯；过一阵子，与陷入
+括号的迷宫相比，这些约定反而没那么让人抓狂。
+
+仅在约束变元的名称上不同的两个项称为~$\alpha$-\emph{等价}，例如
+$\lambd[x][x]$ 与~$\lambd[y][y]$。把它们看成“同一个”项会很方便；换言之，
+当我们说~$M$ 与~$N$ 相同时，也包括“相差约束变元改名”的情形。处在某个
+$\lambd$ 作用域内的变元称为“约束”的，其他变元称为“自由”的。前一个例子
+没有自由变元；但在
+\[
+(\lambd[z][yz])x
+\]
+中，$y$ 与~$x$ 是自由变元，$z$ 是约束变元。
+
+\end{document}

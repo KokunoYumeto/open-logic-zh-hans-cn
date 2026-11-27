@@ -1,0 +1,61 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: composition
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{fun}{cmp}
+\olsection{函数的复合}
+
+\begin{explain}
+\oliflabeldef{sfr:fun:inv:sec}{我们在\olref[inv]{sec} 中看到，$f^{-1}$ 是
+!!{bijection}~$f$ 的逆，并且它本身也是函数。函数上的另一种运算是复合（composition）。}{}可以通过
+复合两个函数 $f$ 与~$g$ 来定义新函数，也就是先应用 $f$，再应用~$g$。
+当然，这只有在值域与定义域相匹配时才可能，即~$f$ 的值域必须是~$g$ 的
+定义域的子集。\oliflabeldef{sfr:rel:ops:sec}{函数上的这一运算类似于
+\olref[rel][ops]{sec} 中关系的相对积运算。}{}
+
+图示有助于说明复合的思想。\olref{fig:composition} 描绘了两个函数
+$f \colon A \to B$ 和 $g \colon B \to C$，以及它们的复合~$(\comp{f}{g})$。
+函数 $(\comp{f}{g}) \colon A \to C$ 把~$A$ 的每个 !!{element} 与~$C$ 的一个
+!!{element} 配对。如下确定 $C$ 中哪个 !!{element} 与 $A$ 中的某个
+!!{element} 配对：给定输入 $x \in A$，先把函数 $f$ 应用于~$x$，得到某个
+$f(x) = y \in B$；再把函数 $g$ 应用于~$y$，得到某个
+$g(f(x)) = g(y) = z \in C$。
+\begin{figure}[htbp]
+  \olasset[2\olphotowidth]{assets/diagrams/composition.tikz}
+  \caption{复合 $g \circ f$，其中两个函数为 $f$ 与~$g$。}
+  \ollabel{fig:composition}
+\end{figure}
+\end{explain}
+
+\begin{defn}[复合]
+设 $f\colon A \to B$ 和 $g\colon B \to C$ 是函数。$f$ 与~$g$ 的
+\emph{复合}是 $\comp{f}{g} \colon A \to C$，其中
+$(\comp{f}{g})(x) = g(f(x))$。
+\end{defn}
+
+\begin{ex}
+考察函数 $f(x) = x + 1$ 和 $g(x) = 2x$。由于
+$(\comp{f}{g})(x) = g(f(x))$，对每个输入~$x$，必须先取其后继，再把结果乘以
+二。因此，它们的复合由 $(\comp{f}{g})(x) = 2(x+1)$ 给出。
+\end{ex}
+
+\begin{prob}
+证明：若 $f \colon A \to B$ 和 $g \colon B \to C$ 都是 !!{injective}，
+则 $\comp{f}{g}\colon A \to C$ 是 !!{injective}。
+\end{prob}
+
+\begin{prob}
+证明：若 $f \colon A \to B$ 和 $g \colon B \to C$ 都是 !!{surjective}，
+则 $\comp{f}{g}\colon A \to C$ 是 !!{surjective}。
+\end{prob}
+
+\begin{prob}
+设 $f \colon A \to B$ 且 $g \colon B \to C$。证明 $\comp{f}{g}$ 的图是
+$R_f \mid R_g$。
+\end{prob}
+
+\end{document}

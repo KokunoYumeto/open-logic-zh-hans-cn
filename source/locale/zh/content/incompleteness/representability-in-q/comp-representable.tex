@@ -1,0 +1,46 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: comp-representable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{req}{crq}
+\olsection{可计算函数在~$\Th{Q}$ 中可表示}
+
+\begin{thm}
+每个可计算函数都在~$\Th{Q}$ 中可表示。
+\end{thm}
+
+\begin{proof}
+为使说法明确，借助 Church--Turing 论题，我们约定：一个函数可计算，当且
+仅当它是一般递归的。一般递归函数是从零函数~$\Zero$、后继函数~$\Succ$ 和投影函数
+$\Proj{n}{i}$ 出发，通过复合、原始递归和正规极小化定义出的函数。由
+\olref[pri]{lem:prim-rec}，任何由~$f,g$ 通过原始递归定义的函数~$h$，
+也能由~$f,g$ 以及~$\Zero$、$\Succ$、$\Proj{n}{i}$、$\Add$、
+$\Mult$、$\Char{=}$ 通过复合与正规极小化定义。因此，一个函数是一般
+递归的，当且仅当它能由~$\Zero$、$\Succ$、$\Proj{n}{i}$、$\Add$、
+$\Mult$、$\Char{=}$ 通过复合与正规极小化定义。
+
+此外，我们已经证明上述基本函数都在~$\Th{Q}$ 中可表示
+(\cref{inc:req:bre:prop:rep-zero,inc:req:bre:prop:rep-succ,inc:req:bre:prop:rep-proj,inc:req:bre:prop:rep-id,inc:req:bre:prop:rep-add,inc:req:bre:prop:rep-mult}),
+并且由可表示函数通过复合或正规极小化定义出的函数
+(\olref[cmp]{prop:rep-composition},
+\olref[min]{prop:rep-minimization})仍可表示。所以，每个一般递归函数都在
+$\Th{Q}$ 中可表示。
+\end{proof}
+
+\begin{explain}
+我们已经说明，可计算函数类可以刻画为在~$\Th{Q}$ 中可表示的函数类。事实上，
+该证明更为一般。由可表示性的定义不难看出，任何扩张~$\Th{Q}$ 的理论
+（或任何能在其中解释~$\Th{Q}$ 的理论）都能表示可计算函数。反过来，在任何
+其!!{derivation}概念可计算的!!{derivation}系统中，每个可表示函数都可计算。
+因此，例如，可计算函数类也可刻画为在皮亚诺算术中，甚至在
+Zermelo--Fraenkel 集合论（Zermelo--Fraenkel set theory）中可表示的函数类。正如哥德尔所指出的，这多少有些
+出人意料。我们将看到，在可证性问题上，答案对所选理论极为敏感；粗略地说，
+公理越强，能证明的命题越多。但在相当广泛的公理理论中，只要理论可公理化，
+可表示函数就恰好是可计算函数；更强的理论并不会表示更多函数。
+\end{explain}
+
+\end{document}

@@ -1,0 +1,335 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: provability
+
+% 验证完备性章节中极大一致集所需的可推导性性质。
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{axd}{prv}}
+      {\olfileid[zh]{pl}{axd}{prv}}
+
+\olsection{\usetoken{S}{derivability}的性质}
+
+\begin{prop}[单调性]
+若 $\Gamma \subseteq \Delta$ 且 $\Gamma \Proves !A$，则
+$\Delta \Proves !A$。
+\end{prop}
+
+\begin{proof}
+任意有限集 $\Gamma_0 \subseteq \Gamma$ 也都是 $\Delta$ 的有限子集，故
+$\Gamma_0 \Proves !A$ 的!!{derivation}也表明 $\Delta \Proves !A$。
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability}
+$\Gamma \Proves !A$，当且仅当 $\Gamma\cup \{\lnot !A\}$ 不一致。
+\end{prop}
+
+\begin{prop}
+\begin{enumerate}
+\item \ollabel{prop:provability-contr}
+若 $\Gamma \Proves !A$ 且 $\Gamma \cup \{!A\} \Proves \lfalse$，则
+$\Gamma$ 不一致。
+
+\item \ollabel{prop:provability-lnot}
+若 $\Gamma \cup \{!A\} \Proves \lfalse$，则
+$\Gamma \Proves \lnot !A$。
+
+\item \ollabel{prop:provability-exhaustive}
+若 $\Gamma \cup \{!A\} \Proves \lfalse$ 且
+$\Gamma \cup \{\lnot !A\} \Proves \lfalse$，则
+$\Gamma \Proves \lfalse$。
+
+\tagitem{prvOr}{\ollabel{prop:provability-lor-left}
+若 $\Gamma \cup \{!A\} \Proves \lfalse$ 且
+$\Gamma \cup \{!B\} \Proves \lfalse$，则
+$\Gamma \cup \{!A \lor !B\} \Proves \lfalse$。}{}
+
+\tagitem{prvOr}{\ollabel{prop:provability-lor-right}
+若 $\Gamma \Proves !A$ 或 $\Gamma \Proves !B$，则
+$\Gamma \Proves !A \lor !B$。}{}
+
+\tagitem{prvAnd}{\ollabel{prop:provability-land-left}
+若 $\Gamma \Proves !A \land !B$，则
+$\Gamma \Proves !A$ 且 $\Gamma \Proves !B$。}{}
+
+\tagitem{prvAnd}{\ollabel{prop:provability-land-right}
+若 $\Gamma \Proves !A$ 且 $\Gamma \Proves !B$，则
+$\Gamma \Proves !A \land !B$。}{}
+
+\tagitem{prvIf}{\ollabel{prop:provability-mp}
+若 $\Gamma \Proves !A$ 且 $\Gamma \Proves !A \lif !B$，则
+$\Gamma \Proves !B$。}{}
+
+\tagitem{prvIf}{\ollabel{prop:provability-lif}
+若 $\Gamma \Proves \lnot !A$ 或 $\Gamma \Proves !B$，则
+$\Gamma \Proves !A \lif !B$。}{}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+\begin{enumerate}
+\item 设 $\Gamma_0 \cup \{!A\} \Proves \lfalse$。
+
+\begin{derivation}
+1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & 假设 \\
+2. & $\Gamma_1 \Proves !A$ & 假设 \\
+3. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & 割规则 \\
+\end{derivation}
+
+由于 $\Gamma_0 \subseteq \Gamma$ 且 $\Gamma_1 \subseteq \Gamma$，
+所以 $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$，从而
+$\Gamma \Proves \lfalse$。
+
+\item 设 $\Gamma_0 \cup \{!A\} \Proves \lfalse$。
+
+\begin{derivation}
+1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & 假设 \\
+2. & $\Gamma_0 \Proves !A \lif \lfalse$ & 演绎定理 \\
+3. & $\Gamma_0 \Proves (!A \lif \lfalse) \lif \lnot !A$ & Ax0 \\
+4. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 3 \\
+\end{derivation}
+
+\item 设 $\Gamma_0 \cup \{!A\} \Proves \lfalse$ 且
+$\Gamma_1 \cup \{\lnot !A\} \Proves \lfalse$。
+
+\begin{derivation}
+1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & 假设 \\
+2. & $\Gamma_0 \Proves !A \lif \lfalse$ & 演绎定理 \\
+3. & $\Gamma_1 \cup \{\lnot !A\} \Proves \lfalse$ & 假设 \\
+4. & $\Gamma_0 \Proves (!A \lif \lfalse) \lif \lnot !A$ & Ax0 \\
+5. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 4 \\
+6. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & 割规则 3, 5 \\
+\end{derivation}
+
+由于 $\Gamma_0 \subseteq \Gamma$ 且 $\Gamma_1 \subseteq \Gamma$，
+所以 $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$。因此
+$\Gamma \Proves \lfalse$。
+
+% prop:provability-lor-left
+\tagitem{prvOr}{}{
+\iftag{probOr}{习题。}{习题。}}
+
+% prop:provability-lor-right
+\tagitem{prvOr}{}{
+\iftag{probOr}{习题。}{
+设 $\Gamma_0 \Proves !A$。
+
+\begin{derivation}
+1. & $\Gamma_0 \Proves !A$ & 假设 \\
+2. & $\Gamma_0 \Proves !A \lif (!A \lor !B)$ & Ax0 \\
+3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+\end{derivation}
+
+因此 $\Gamma \Proves !A \lor !B$。当 $\Gamma \Proves !B$ 时，证明类似。}}
+
+% prop:provability-land-left
+\tagitem{prvAnd}{}{
+\iftag{probAnd}{习题。}{
+设 $\Gamma_0 \Proves !A \land !B$。
+
+\begin{derivation}
+1. & $\Gamma_0 \Proves !A \land !B$ & 假设 \\
+2. & $\Gamma_0 \Proves (!A \land !B) \lif !A$ & Ax0 \\
+3. & $\Gamma_0 \Proves !A$ & MP 1, 2 \\
+\end{derivation}
+
+故 $\Gamma \Proves !A$。从另一个合取消去公理出发作类似的
+!!{derivation}，可得 $\Gamma \Proves !B$。}}
+
+% prop:provability-land-right
+\tagitem{prvAnd}{}{\iftag{probAnd}{习题。}{习题。}}
+
+% prop:provability-mp
+\tagitem{prvIf}{}{
+\iftag{probIf}{习题。}{
+设 $\Gamma_0 \Proves !A$ 且 $\Gamma_1 \Proves !A \lif !B$。
+
+\begin{derivation}
+1. & $\Gamma_0 \Proves !A$ & 假设 \\
+2. & $\Gamma_1 \Proves !A \lif !B$ & 假设 \\
+3. & $\Gamma_0 \cup \Gamma_1 \Proves !B$ & MP 1, 2 \\
+\end{derivation}
+
+由于 $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$，这表明
+$\Gamma \Proves !B$。}}
+
+% prop:provability-lif
+\tagitem{prvIf}{}{
+\iftag{probIf}{习题。}{
+先设 $\Gamma \Proves \lnot !A$。
+
+\begin{derivation}
+1. & $\Gamma_0 \Proves \lnot !A$ & 假设 \\
+2. & $\Gamma_0 \Proves \lnot !A \lif (!A \lif !B)$ & Ax0 \\
+3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1, 2 \\
+\end{derivation}
+
+当 $\Gamma \Proves !B$ 时，证明类似：
+
+\begin{derivation}
+1. & $\Gamma_0 \Proves !B$ & 假设 \\
+2. & $\Gamma_0 \Proves !B \lif (!A \lif !B)$ & Ax0 \\
+3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1, 2 \\
+\end{derivation}}}
+
+\end{enumerate}
+\end{proof}
+
+\begin{probtag}{probOr,probAnd,probIf}
+完成 \olref[fol][axd][prv]{prop:provability} 的证明。
+\end{probtag}
+
+\begin{thm}[概括]
+\ollabel{thm:Generalization}
+若 $\Gamma \Proves !A$，且 $x$ 在 $\Gamma$ 的任一!!{formula}中都不自由，
+则 $\Gamma \Proves \lforall[x][!A]$。
+\end{thm}
+
+\begin{proof}
+对 $\mathsf{Thm}_\Gamma$ 归纳。若 $!A$ 是公理，则
+$\lforall[x][!A]$ 也是公理。若 $!A \in \Gamma$，则 $x$ 在 $!A$
+中不自由，故 $!A \lif \lforall[x][!A]$ 是公理
+（\textbf{Ax3}），再由 MP 得 $\Gamma \Proves \lforall[x][!A]$。
+现在设 $!A$ 由 MP 得到，因为
+$\Gamma \Proves !B$ 且 $\Gamma \Proves !B \lif !A$。由归纳假设，
+$\Gamma \Proves \lforall[x][!B]$ 且
+$\Gamma \Proves \lforall[x][(!B \lif !A)]$。又由 \textbf{Ax2}，
+\[
+\Gamma \Proves
+\lforall[x][(!B \lif !A)] \lif
+(\lforall[x][!B] \lif \lforall[x][!A]).
+\]
+应用两次 MP，便得所需的 $\Gamma \Proves \lforall[x][!A]$。
+\end{proof}
+
+\begin{thm}
+\ollabel{thm:WeakGen}
+（\emph{关于常项的弱概括}（weak generalization on constants））
+若 $\Gamma \Proves !A$，且!!a{constant}~$c$ 不出现在 $\Gamma$ 中，
+则存在一个完全不出现在 $!A$ 中的变元 $x$，使得
+$\Gamma \Proves \lforall[x][\Subst{!A}{x}{c}]$，而且该证明不含 $c$。
+\end{thm}
+
+\begin{proof}
+设 $!A_1,\ldots,!A_n$ 是从 $\Gamma$ 得到 $!A$ 的一个证明，其中
+$!A=!A_n$。选取一个不出现在 $!A_1,\ldots,!A_n$ 中的变元 $x$，并考虑新序列
+$\Subst{!A_1}{x}{c},\ldots,\Subst{!A_n}{x}{c}$。这个序列是从
+$\Gamma$ 得到 $\Subst{!A}{x}{c}$ 的证明。事实上，对每个
+$i=1,\ldots,n$：
+\begin{itemize}
+\item 若 $!A_i$ 是公理，则 $\Subst{!A_i}{x}{c}$ 也是公理；
+\item 若 $!A_i \in \Gamma$，则因 $c$ 不出现在 $\Gamma$ 中，
+  $\Subst{!A_i}{x}{c}=!A_i\in\Gamma$；
+\item 若 $!A_i$ 由 $!A_j$ 和 $!A_j \lif !A_i$ 得到，则
+  $\Subst{!A_i}{x}{c}$ 由 MP 从 $\Subst{!A_j}{x}{c}$ 以及
+  $\Subst{(!A_j \lif !A_i)}{x}{c}
+  = \Subst{!A_j}{x}{c} \lif \Subst{!A_i}{x}{c}$ 得到。
+\end{itemize}
+显然，!!{constant}~$c$ 不再出现在新序列中。令 $\Gamma'$ 由 $\Gamma$
+中实际出现在 $\Subst{!A}{x}{c}$ 的!!{derivation}里的那些!!{formula}组成；
+则 $x$ 在 $\Gamma'$ 的任一!!{formula}中都不自由，且
+$\Gamma' \Proves \Subst{!A}{x}{c}$。由概括定理
+（\olref{thm:Generalization}），
+$\Gamma' \Proves \lforall[x][\Subst{!A}{x}{c}]$；再由单调性，
+$\Gamma \Proves \lforall[x][\Subst{!A}{x}{c}]$，如所欲证。
+\end{proof}
+
+\begin{explain}
+我们的目标是把 \olref{thm:WeakGen} 中“$x$ 完全不出现在 $!A$ 中”的要求，
+减弱为“$x$ 在 $!A$ 中不自由，且在 $!A$ 中 $x$ 可自由代入 $c$”。
+这显然可以通过更换约束!!{variable}（change of bound variable）来完成，所以先证明这一点。
+\end{explain}
+
+\begin{lem}
+\ollabel{lem:free-for}
+若在 $!A$ 中 $x$ 可自由代入 $c$，且 $y$ 在 $!A$ 中不自由，则在
+$\Subst{!A}{y}{c}$ 中 $x$ 可自由代入 $y$。
+\end{lem}
+
+\begin{proof}
+若在 $\Subst{!A}{y}{c}$ 中 $x$ 不能自由代入 $y$，则
+$\Subst{!A}{y}{c}$ 中 $y$ 的某个自由出现落在量词
+$\lforall[x]$ 的辖域内。由假设，$y$ 在 $!A$ 中不自由，故所有这样的出现都来自
+代入 $\Subst{}{y}{c}$。因此，$!A$ 中 $c$ 的某个出现落在
+$\lforall[x]$ 的辖域内，于是 $x$ 在 $!A$ 中不能自由代入 $c$，矛盾。
+\end{proof}
+
+\begin{lem}[更换约束变元]
+\ollabel{lem:ChangeBdVar}
+若 $x$ 与 $y$ 在 $!A$ 中都不自由，并且二者在 $!A$ 中都可自由代入 $c$，
+则 $\Proves \lforall[x][\Subst{!A}{x}{c}] \equiv
+\lforall[y][\Subst{!A}{y}{c}]$（而且该证明不含 $c$）。
+\end{lem}
+
+\begin{proof}
+由假设，$y$ 在 $!A$ 中可自由代入 $c$，且 $x$ 在 $!A$ 中不自由；故由
+\olref{lem:free-for}，在 $\Subst{!A}{x}{c}$ 中 $y$ 可自由代入 $x$。于是
+$\lforall[x][\Subst{!A}{x}{c}] \lif
+\Subst{!A}{x}{c} \Subst{}{y}{x}$ 是公理（\textbf{Ax1}）。
+由于 $x$ 在 $!A$ 中不自由，
+$\Subst{!A}{x}{c} \Subst{}{y}{x}=\Subst{!A}{y}{c}$，所以
+\[
+\Proves \lforall[x][\Subst{!A}{x}{c}] \lif \Subst{!A}{y}{c}.
+\]
+由演绎定理，
+$\lforall[x][\Subst{!A}{x}{c}] \Proves \Subst{!A}{y}{c}$。
+由于 $y$ 在 $!A$ 中不自由，它在
+$\lforall[x][\Subst{!A}{x}{c}]$ 中也不自由，故由概括定理，
+$\lforall[x][\Subst{!A}{x}{c}]
+\Proves \lforall[y][\Subst{!A}{y}{c}]$。再次应用演绎定理，得到
+$\Proves \lforall[x][\Subst{!A}{x}{c}] \lif
+\lforall[y][\Subst{!A}{y}{c}]$。反向蕴涵
+$\Proves \lforall[y][\Subst{!A}{y}{c}] \lif
+\lforall[x][\Subst{!A}{x}{c}]$ 的证明完全对称，故由 Taut 得到结论。
+\end{proof}
+
+\begin{thm}[关于常项的强概括]
+\ollabel{thm:StrongGen}
+若 $\Gamma \Proves !A$，!!{constant}~$c$ 不出现在 $\Gamma$ 中，
+且 $x$ 在 $!A$ 中不自由但可自由代入 $c$，则
+$\Gamma \Proves \lforall[x][\Subst{!A}{x}{c}]$。
+\end{thm}
+
+\begin{proof}
+由 $\Gamma \Proves !A$ 且 $c$ 不出现在 $\Gamma$ 中，再由弱概括定理，
+存在一个完全不出现在 $!A$ 中的!!a{variable}~$y$，使得
+$\Gamma \Proves \lforall[y][\Subst{!A}{y}{c}]$。由于 $y$ 完全不出现在
+$!A$ 中，它在 $!A$ 中不自由，而且在 $!A$ 中可自由代入 $c$。此外，由假设，
+$x$ 在 $!A$ 中不自由且可自由代入 $c$。因此，更换约束!!{variable}的条件成立，
+从而 $\Proves \lforall[x][\Subst{!A}{x}{c}] \equiv
+\lforall[y][\Subst{!A}{y}{c}]$。于是
+$\Gamma \Proves \lforall[x][\Subst{!A}{x}{c}]$。
+\end{proof}
+
+\begin{thm}
+\ollabel{thm:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{
+若 $\Gamma \Proves !A(t)$，则
+$\Gamma \Proves \lexists[x][!A(x)]$。}{}
+\tagitem{prvAll}{
+若 $\Gamma \Proves \lforall[x][!A(x)]$，则
+$\Gamma \Proves !A(t)$。}{}
+\end{tagenumerate}
+\end{thm}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+%% 需要存在量词公理
+\tagitem{prvEx}{习题。}{}
+\tagitem{prvAll}{
+设 $\Gamma_0 \Proves \lforall[x][!A(x)]$。
+
+\begin{derivation}
+1. & $\Gamma_0 \Proves \lforall[x][!A(x)]$ & 假设 \\
+2. & $\Gamma_0 \Proves \lforall[x][!A(x)] \lif \Subst{!A}{t}{x}$ & Ax1 \\
+3. & $\Gamma_0 \Proves \Subst{!A}{t}{x}$ & MP 1, 2 \\
+\end{derivation}}{}
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

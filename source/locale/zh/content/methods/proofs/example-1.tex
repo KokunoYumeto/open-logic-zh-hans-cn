@@ -1,0 +1,151 @@
+% Part: methods
+% Chapter: proofs
+% Section: example-1
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mth}{prf}{ex1}
+
+\olsection{一个例子}
+
+第一个例子是下面这个关于集合的并与交的简单事实。它将示范怎样展开定义、
+证明合取、证明全称主张以及分情况证明。
+
+\begin{prop}
+对任意集合 $A$、$B$ 和 $C$，
+$A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$。
+\end{prop}
+
+来证明它！
+
+\begin{proof}
+我们要证明：对任意集合 $A$、$B$ 和 $C$，
+$A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$。
+\begin{quote}
+先展开命题中“$=$”的定义。回想一下，要证明两个集合相同，就是要说明它们
+具有相同的!!{element}；也就是 $A \cup (B \cap C)$ 的所有!!{element}
+也都是 $(A \cup B) \cap (A \cup C)$ 的!!{element}，反之亦然。
+这里“反之亦然”意味着 $(A \cup B) \cap (A \cup C)$ 的每个!!{element}
+也必须是 $A \cup (B \cap C)$ 的!!a{element}。所以，展开定义后可以看出，
+我们必须证明一个合取。把它写下来：
+\end{quote}
+按定义，$A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$ 当且仅当
+$A \cup (B \cap C)$ 的每个!!{element}也都是
+$(A \cup B) \cap (A \cup C)$ 的!!a{element}，并且
+$(A \cup B) \cap (A \cup C)$ 的每个!!{element}都是
+$A \cup (B \cap C)$ 的!!a{element}。
+\begin{quote}
+既然这是一个合取，就必须分别证明每个合取支。先从第一个开始：证明
+$A \cup (B \cap C)$ 的每个!!{element}也都是
+$(A \cup B) \cap (A \cup C)$ 的!!a{element}。
+
+这是全称主张，所以取 $A \cup (B \cap C)$ 的一个任意!!{element}，并说明
+它必定也是 $(A \cup B) \cap (A \cup C)$ 的!!a{element}。我们选一个变量
+来称呼这个任意!!{element}，比如 $z$。证明继续如下：
+\end{quote}
+首先证明 $A \cup (B \cap C)$ 的每个!!{element}也都是
+$(A \cup B) \cap (A \cup C)$ 的!!a{element}。令
+$z \in A \cup (B \cap C)$。我们必须证明
+$z \in (A \cup B) \cap (A \cup C)$。
+\begin{quote}
+现在要展开 $\cup$ 和 $\cap$ 的定义。例如，$\cup$ 的定义是
+$A \cup B = \Setabs{z}{z \in A \text{ 或 } z \in B}$。把定义应用于
+“$A \cup (B \cap C)$”时，定义中“$B$”的角色由“$B \cap C$”扮演，所以
+$A \cup (B \cap C)=\Setabs{z}{z \in A \text{ 或 } z \in B \cap C}$。
+因此，假设 $z \in A \cup (B \cap C)$ 就等于
+$z \in \Setabs{z}{z \in A \text{ 或 } z \in B \cap C}$。而
+$z \in \Setabs{z}{\dots z\dots}$ 当且仅当 $\dots z\dots$；在这里就是
+$z \in A$ 或 $z \in B \cap C$。
+\end{quote}
+按 $\cup$ 的定义，或者 $z \in A$，或者 $z \in B \cap C$。
+\begin{quote}
+由于这是析取，适合分情况证明。取两个情况，并说明在每种情况下都能得到目标
+结论“$z \in (A \cup B) \cap (A \cup C)$”。
+\end{quote}
+情况 1：假设 $z \in A$。
+\begin{quote}
+单靠假设似乎没有多少别的事情可做，所以来看看结论要求什么。我们要证明
+$z \in (A \cup B) \cap (A \cup C)$。按 $\cap$ 的定义，这要求证明 $z$
+既属于 $A \cup B$，也属于 $A \cup C$。但 $z \in A \cup B$ 当且仅当
+$z \in A$ 或 $z \in B$，而情况 1 的假设已经给出 $z \in A$。把 $B$
+换成 $C$，同理得到 $z \in A \cup C$。刚才是逆着所需证明的方向分析的，
+现在按证明所需的方向把推理写出来。
+\end{quote}
+因为 $z \in A$，所以 $z \in A$ 或 $z \in B$；于是按 $\cup$ 的定义，
+$z \in A \cup B$。同理，$z \in A \cup C$。按 $\cap$ 的定义，这意味着
+$z \in (A \cup B) \cap (A \cup C)$。
+\begin{quote}
+分情况证明的第一个情况完成了。现在要在第二个情况
+$z \in B \cap C$ 下推出结论。
+\end{quote}
+情况 2：假设 $z \in B \cap C$。
+\begin{quote}
+这里又遇到两个集合的交。应用 $\cap$ 的定义：
+\end{quote}
+由于 $z \in B \cap C$，按 $\cap$ 的定义，$z$ 必须同时是 $B$ 和 $C$
+的!!a{element}。
+\begin{quote}
+再看一次结论。必须证明 $z$ 同时属于 $A \cup B$ 和 $A \cup C$，而答案
+仍然是直接的。
+\end{quote}
+因为 $z \in B$，所以 $z \in A \cup B$。因为 $z \in C$，也有
+$z \in A \cup C$。所以 $z \in (A \cup B) \cap (A \cup C)$。
+\begin{quote}
+这里又使用了 $\cup$ 和 $\cap$ 的定义。不过，我们已经回顾过这些定义，也已
+说明对象若属于两个集合之一，就属于它们的并，因此不必再把每一步说得那么
+明确。
+
+第二个情况也完成了，所以现在可以断言第一个结论。
+\end{quote}
+所以，若 $z \in A \cup (B \cap C)$，则
+$z \in (A \cup B) \cap (A \cup C)$。
+\begin{quote}
+现在只需证明另一方向：$(A \cup B) \cap (A \cup C)$ 的每个!!{element}
+都是 $A \cup (B \cap C)$ 的!!a{element}。与前面一样，先假设有第一个集合
+的一个任意!!{element}，再说明它必须属于第二个集合。先写明要做什么。
+\end{quote}
+现在假设 $z \in (A \cup B) \cap (A \cup C)$。我们要证明
+$z \in A \cup (B \cap C)$。
+\begin{quote}
+现在使用的假设是 $z \in (A \cup B) \cap (A \cup C)$。这里与证明的前半
+部分使用同一个 $z$，但愿不会造成困惑。前半部分完成时，那里作出的所有假设
+都已不再有效，所以现在可以对 $z$ 作新的假设。若这仍令你困惑，只要在下文
+把 $z$ 换成另一个变量即可。
+
+按 $\cap$ 的定义，$z$ 同时属于 $A \cup B$ 和 $A \cup C$。再按 $\cup$
+的定义展开，就是：$z \in A$ 或 $z \in B$，并且 $z \in A$ 或
+$z \in C$。这看起来又像分情况证明，只不过中间的“并且”容易令人困惑。
+你也许会以为这里只存在三种可能：$z$ 属于 $A$、$B$ 或 $C$。但这是错误的。
+我们必须小心，依次处理两个析取。
+\end{quote}
+按 $\cap$ 的定义，$z \in A \cup B$ 且 $z \in A \cup C$。按 $\cup$
+的定义，$z \in A$ 或 $z \in B$。分情况讨论。
+\begin{quote}
+因为目前只关注第一个析取，所以还没有使用由展开 $A \cup C$ 得到的第二个
+析取。事实上，现在也不需要它。第一种情况是 $z \in A$，而集合的
+!!a{element}也是该集合与任意另一集合之并的!!a{element}。因此情况 1 很容易：
+\end{quote}
+情况 1：假设 $z \in A$。于是 $z \in A \cup (B \cap C)$。
+\begin{quote}
+再看第二种情况 $z \in B$。这里要展开第二个 $\cup$，再作一次分情况证明：
+\end{quote}
+情况 2：假设 $z \in B$。由于 $z \in A \cup C$，所以 $z \in A$ 或
+$z \in C$。进一步分情况讨论：
+
+情况 2a：$z \in A$。那么仍有 $z \in A \cup (B \cap C)$。
+\begin{quote}
+好吧，这一步有点奇怪：在这种情况下其实并没有用到 $z \in B$ 的假设，
+但这没有关系。
+\end{quote}
+情况 2b：$z \in C$。于是 $z \in B$ 且 $z \in C$，所以
+$z \in B \cap C$；从而 $z \in A \cup (B \cap C)$。
+\begin{quote}
+两层分情况证明都结束了，第二个方向也就完成了。
+\end{quote}
+所以，若 $z \in (A \cup B) \cap (A \cup C)$，则
+$z \in A \cup (B \cap C)$。
+\end{proof}
+
+\end{document}

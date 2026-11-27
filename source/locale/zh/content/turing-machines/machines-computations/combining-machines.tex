@@ -1,0 +1,153 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: combining-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{tur}{mac}{cmb}
+\olsection{组合图灵机}
+
+\begin{explain}
+到目前为止，我们看到的图灵机例子性质都相当简单。但事实上，凡是能够用现代
+编程语言解决的问题，也都可以用图灵机解决。为了构造更复杂的图灵机，必须确认
+我们可以组合图灵机；这样就能把计算过程分解为较简单的部分，再构造机器解决
+复杂问题。如果能找到一种自然的方式，把复杂问题分解为若干组成部分，就可以
+分几个阶段处理这个问题，构造几台简单的图灵机，再把它们组合成一台能够解决
+原问题的机器。在下一节处理停机问题时，这一点尤其重要。
+
+怎样组合图灵机~$M=\tuple{Q,\Sigma,q_0,\delta}$ 和
+$M'=\tuple{Q',\Sigma',q_0',\delta'}$？我们把~$M$ 停机后的纸带配置用作机器~$M'$
+一次运行的输入配置。要得到一台完成这一任务的图灵机~$M\frown M'$，可按如下
+步骤进行：
+\begin{enumerate}
+    \item 重新编号（或重新标记）$M'$ 的所有状态~$Q'$，使~$M$ 与~$M'$ 没有
+    公共状态，即~$Q\cap Q'=\emptyset$；
+    \item $M\frown M'$ 的状态集为~$Q\cup Q'$；
+    \item 纸带字母表为~$\Sigma\cup\Sigma'$；
+    \item 初始状态为~$q_0$；
+    \item 转移函数为下列函数~$\delta''$：
+    \[\delta''(q,\sigma) =
+    \begin{cases}
+      \delta(q,\sigma) & \text{若~$q\in Q$ 且~$\delta(q,\sigma)$ 有定义},\\
+      \delta'(q,\sigma) & \text{若~$q\in Q'$},\\
+      \tuple{q_0',\sigma,\TMstay} & \text{若~$q\in Q$ 且
+      $\delta(q,\sigma)$ 没有定义}.
+    \end{cases}\]
+\end{enumerate}
+所得机器处于状态~$q\in Q$ 时采用~$M$ 的指令，处于状态~$q\in Q'$ 时采用
+$M'$ 的指令。当它处于某个状态~$q\in Q$ 并扫描符号~$\sigma$，而~$M$ 对该符号
+没有转移时（也就是~$M$ 本应停机时），机器就转入~$M'$ 的初始状态，同时保持
+纸带内容和读写头位置不变。
+
+注意，除非机器~$M$ 是规范的，否则我们不知道~$M$ 停机时读写头在哪里，因而
+$M$ 的停机配置未必使读写头扫描~$1$ 号方格。组合机器时，牢记这一点很重要。
+\end{explain}
+
+\begin{ex}
+\emph{组合机器：}我们要设计一台机器：启动时，输入由长度分别为~$n$ 和~$m$ 的
+两段~$\TMstroke$ 组成；停机时，纸带上有一段由~$2(m+n)$ 个~$\TMstroke$ 组成
+的符号串。为构造这台机器，可以组合两台已经熟悉的机器：加法机和倍增机。
+先画出加法机的状态图。
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge [loop above] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (C);
+\end{tikzpicture}
+\]
+我们不希望机器在状态~$q_2$ 停机，而要继续运行，将输出加倍。回想一下，倍增机
+擦去输入中的第一笔，并在独立的输出区写入两笔。我们增加一条指令，以保证读写
+头正在读取加法机输出的第一笔。
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (E) [below left of=D] {$q_4$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+            edge node[left, xshift=-2mm] {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (E);
+\end{tikzpicture}
+\]
+现在很容易把输入加倍---只需把倍增机接到状态~$q_4$ 上。为此必须重新命名倍增机
+的状态，使其从~$q_4$ 而非~$q_0$ 开始；这样就不会出现两个初始状态。最后的状态
+图应当如\olref{fig:combined}所示。
+\begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (E) [below left of=D] {$q_4$};
+  \node[state]         (2) [right of=E] {$q_5$};
+  \node[state]         (3) [right of=2] {$q_6$};
+  \node[state]         (4) [below of=3] {$q_7$};
+  \node[state]         (5) [left of=4]  {$q_8$};
+  \node[state]         (6) [left of=5]  {$q_9$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+            edge node[left, xshift=-2mm] {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (E)
+    (E) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMright}} (2)
+    (2) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (2)
+      edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (3)
+    (3) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (3)
+        edge node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (4)
+    (4) edge [loop below] node {\TMtrans{\TMblank}{\TMstroke}{\TMleft}} (4)
+        edge node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+    (5) edge [loop below]  node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (6)
+    (6) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (6)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (E);
+\end{tikzpicture}
+\]
+\caption{组合加法机与倍增机}
+\ollabel{fig:combined}
+\end{figure}
+\end{ex}
+
+\begin{prop}
+    若~$M$ 和~$M'$ 都是规范图灵机，并分别计算函数
+    $f\colon\Nat^k\to\Nat$ 和~$f'\colon\Nat\to\Nat$，则~$M\frown M'$ 也是
+    规范图灵机，并计算~$\comp{f}{f'}$。
+\end{prop}
+
+\begin{proof}
+    因为~$M$ 是规范的，所以当它以输出~$f(n_1,\dots,n_k)=m$ 停机时，读写头
+    正在扫描~$1$ 号方格。此时若转入~$M'$ 的初始状态，机器就会以输出~$f'(m)$
+    停机，且读写头同样扫描~$1$ 号方格。\olref[dis]{defn:disciplined}中的其他
+    条件也都得到满足。
+\end{proof}
+
+\begin{prob}
+    取\cref{tur:mac:dis:prob:disc-succ}中的机器~$M$，构造~$M\frown M$，从而给出
+    一台计算~$f(x)=x+2$ 的规范图灵机。
+\end{prob}
+\end{document}

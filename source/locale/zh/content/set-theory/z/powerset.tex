@@ -1,0 +1,55 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{z}{power}
+\olsection{幂集}
+
+下面再加入一条公理：
+
+\begin{axiom}[幂集]
+对任意集合 $A$，集合 $\Pow{A}=\Setabs{x}{x\subseteq A}$ 存在。
+\[
+	\forall A \exists P \forall x(x \in P \liff (\forall z \in x)z \in A)
+\]
+\end{axiom}
+
+这条公理的证成相当直接。假设 $A$ 在阶段 $S$ 形成。于是 $A$ 的所有元素在
+$S$ 之前都已可用（由 \stagesacc）。按照证成分离原则时的思路，$A$ 的每个
+子集至迟在阶段 $S$ 形成。因此，在 $S$ 之后的任一阶段，可以把它们全都组成
+一个集合。我们又知道这样的阶段存在，因为 $S$ 不是最后阶段（由
+\stagessucc）。所以 $\Pow{A}$ 存在。
+
+幂集公理有如下一个很好的推论：
+
+\begin{prop}\label{thm:Products}
+对任意集合 $A,B$，它们的笛卡尔积 $A\times B$ 存在。
+\end{prop}
+
+\begin{proof}
+由幂集公理和 \olref[sth][z][pairs]{prop:pairsconsequences}，集合
+$\Pow{\Pow{A\cup B}}$ 存在。因此由分离原则，下列集合存在：
+\[
+	C = \Setabs{z \in \Pow{\Pow{A \cup B}}}{(\exists x \in A)(\exists y \in B) z = \tuple{x, y}}.
+\]
+对任意 $x\in A$ 和 $y\in B$，由
+\olref[sth][z][pairs]{prop:pairsconsequences}，集合 $\tuple{x,y}$ 存在。
+又因 $x,y\in A\cup B$，有 $\{x\},\{x,y\}\in\Pow{A\cup B}$，进而
+$\tuple{x,y}\in\Pow{\Pow{A\cup B}}$。所以 $A\times B=C$。
+\end{proof}
+
+在这个证明中，幂集公理与分离原则相互配合。这并不奇怪。没有分离原则，幂集
+公理就不会是一条十分\emph{有力}的原则。毕竟，分离原则告诉我们一个集合的
+哪些子集存在，从而决定每个幂集究竟有多“厚”。
+
+\begin{prob}
+证明：对任意集合 $A,B$，（i）定义域为 $A$、值域为 $B$ 的所有关系构成的
+集合存在；（ii）从 $A$ 到 $B$ 的所有函数构成的集合存在。
+\end{prob}
+
+\begin{prob}
+设 $A$ 是集合，$\sim$ 是 $A$ 上的等价关系。证明：$A$ 关于 $\sim$ 的
+等价类构成的集合，即 $\equivclass{A}{\sim}$，存在。
+\end{prob}
+
+\end{document}

@@ -1,0 +1,225 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: normalization
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{int}{pty}{nor}
+
+\olsection{正规化}
+
+本节证明，按某种归约次序，任一推导都能归约为正规推导；这称为
+\emph{正规化性质}。我们将利用命题即类型对应：先证明每个证明项都能归约到
+范式，自然演绎!!{derivation}的正规化随即得出。
+
+首先定义几个度量项之复杂度的函数。!!a{formula}~$!A$ 的
+\emph{长度}~$\len{!A}$ 定义如下：
+\begin{align*}
+  \len{p} &= 0\\
+  \len{!A \land !B} &= \len{!A} + \len{!B} + 1\\
+  \len{!A \lor !B} &= \len{!A} + \len{!B} + 1 \\
+  \len{!A \lif !B} &= \len{!A} + \len{!B} + 1.
+\end{align*}
+可约式~$M$ 的复杂度用其\emph{切割秩}~$\cutrank{M}$ 度量：
+\begin{align*}
+  \cutrank{(\lambd[\typeof{x}{!A}][\typeof{N}{!B}])Q} &=
+  \len{!A} + \len{!B} + 1 \\
+  \cutrank{\ande{i}{\andi{\typeof{M}{!A}}{\typeof{N}{!B}}}} &=
+  \len{!A} + \len{!B} + 1 \\
+  \cutrank{\ore{\ori{i}{!A_{i}}{\typeof{M}{!A_i}}}
+    {\typeof{x_1}{!A_1}}{\typeof{N_1}{!C}}
+    {\typeof{x_2}{!A_2}}{\typeof{N_2}{!C}}} &=
+  \len{!A_1} + \len{!A_2} + 1
+\end{align*}
+证明项的复杂度由其中最复杂的可约式度量；若它是正规的，则复杂度为~$0$：
+\[
+  \maxrank{M} = \max \bigl(\{\cutrank{N} \mid N \text{ 是 } M
+    \text{ 的可约子项}\} \cup \{0\}\bigr)
+\]
+
+\begin{lem}\ollabel{lem:subst}
+  若 $\Subst{M}{\typeof{N}{!A}}{\typeof{x}{!A}}$ 是可约式且
+  $M \not\ident x$，则必有下列情形之一：
+  \begin{enumerate}
+  \item $M$ 本身是可约式；
+  \item $M$ 形如 $\ande{i}{x}$，而 $N$ 形如 $\andi{P_1}{P_2}$；
+  \item $M$ 形如 $\ore{x}{x_1}{P_1}{x_2}{P_2}$，而 $N$ 形如
+    $\ori{i}{}{Q}$；
+  \item $M$ 形如 $x Q$，而 $N$ 形如 $\lambd[y][P]$。
+  \end{enumerate}
+  在第一种情形中，
+  $\cutrank{\Subst{M}{N}{x}} = \cutrank{M}$；在其余情形中，
+  $\cutrank{\Subst{M}{N}{x}} = \len{!A}$。
+\end{lem}
+\begin{proof}
+  对~$M$ 作归纳。
+  \begin{enumerate}
+  \item 若 $M$ 是单个变量~$y$ 且 $y \not\ident x$，则
+    $\Subst{y}{N}{x}$ 就是~$y$，因而不是可约式。
+  \item 若 $M$ 形如 $\andi{N_1}{N_2}$、$\lambd[x][N]$ 或
+    $\ori{i}{!A}{N}$，则
+    $\Subst{M}{\typeof{N}{!A}}{\typeof{x}{!A}}$ 仍具有相同的外层形式，
+    因而不是可约式。
+  \item 若 $M$ 形如 $\ande{i}{P}$，分两种情形讨论。
+    \begin{enumerate}
+      \item 若 $P$ 形如 $\andi{P_1}{P_2}$，则
+        $M \ident \ande{i}{\andi{P_1}{P_2}}$ 是可约式，而且显然
+        \[
+        \Subst{M}{N}{x} \ident
+        \ande{i}{\andi{\Subst{P_1}{N}{x}}{\Subst{P_2}{N}{x}}}
+        \]
+        也是可约式，且二者的切割秩相等。
+      \item 若 $P$ 是单个变量，要使代入结果成为可约式，$P$ 必须是~$x$，
+        而 $N$ 必须形如 $\andi{P_1}{P_2}$。此时
+        \[
+        \Subst{M}{N}{x} \ident \Subst{\ande{i}{x}}{\andi{P_1}{P_2}}{x},
+        \]
+        即 $\ande{i}{\andi{P_1}{P_2}}$，其切割秩为 $\len{!A}$。
+    \end{enumerate}
+  \end{enumerate}
+  $\ore{N}{x_1}{N_1}{x_2}{N_2}$ 与 $P Q$ 两种情形类似。
+\end{proof}
+
+\begin{lem}
+  若 $M$ 收缩到 $M'$，而对~$M$ 的每个真可约子项~$N$ 都有
+  $\cutrank{M} > \cutrank{N}$，则
+  $\cutrank{M} > \maxrank{M'}$。
+\end{lem}
+
+\begin{proof}
+  分类证明。
+  \begin{enumerate}
+  \item 若 $M$ 形如 $\ande{i}{\andi{M_1}{M_2}}$，则 $M'$ 是~$M_i$。
+    $M_i$ 的任一子项也是~$M$ 的真子项，所以结论成立。
+  \item 若 $M$ 形如
+    $(\lambd[\typeof{x}{!A}][N])\typeof{Q}{!A}$，则
+    $M'$ 是 $\Subst{N}{\typeof{Q}{!A}}{\typeof{x}{!A}}$。考虑~$M'$
+    中的任一可约式。要么~$N$ 中有一个对应的同切割秩可约式；依假设，其切割秩
+    小于 $\cutrank{M}$。要么该可约式由代入新产生，其切割秩等于
+    $\len{!A}$；按定义，这小于
+    $\cutrank{(\lambd[\typeof{x}{!A}][N])Q}$。
+  \item 若 $M$ 形如
+    \[
+    \ore{\ori{i}{}{\typeof{N}{!A_i}}}
+        {\typeof{x_1}{!A_1}}{\typeof{N_1}{!C}}
+        {\typeof{x_2}{!A_2}}{\typeof{N_2}{!C}},
+    \]
+    则 $M' \ident \Subst{N_i}{N}{\typeof{x_i}{!A_i}}$。考虑~$M'$
+    中的任一可约式。要么~$N_i$ 中有一个对应的同切割秩可约式；依假设，其切割秩
+    小于 $\cutrank{M}$。要么该可约式由代入新产生，其切割秩等于
+    $\len{!A_i}$；按定义，这小于
+    $\cutrank{\ore{\ori{i}{}{\typeof{N}{!A_i}}}
+      {\typeof{x_1}{!A_1}}{\typeof{N_1}{!C}}
+      {\typeof{x_2}{!A_2}}{\typeof{N_2}{!C}}}$。
+  \end{enumerate}
+\end{proof}
+
+\begin{thm}
+  每个证明项都可归约到范式；每个!!{derivation}都可归约为正规
+  !!{derivation}。
+\end{thm}
+
+\begin{proof}
+  第二个结论由第一个结论推出。设~$M$ 为证明项；对
+  $m=\maxrank{M}$ 作完全归纳，证明第一个结论。
+  \begin{enumerate}
+
+  \item 若 $m=0$，则 $M$ 已经正规。
+  \item
+    否则，再对~$M$ 中切割秩等于~$m$ 的可约式数目~$n$ 作归纳。
+    \begin{enumerate}
+    \item 若 $n=1$，取切割秩为~$m$ 的可约式~$N$。它的每个真可约子项~$P$
+      都满足 $m=\cutrank{N}>\cutrank{P}$；否则就会有不止一个切割秩为~$m$
+      的可约式。
+
+      令 $N'$ 为~$N$ 的收缩式。由上一引理，
+      $\maxrank{N'}<\cutrank{N}=m$。因此，在~$M$ 中把这次出现的~$N$
+      换成~$N'$ 后，切割秩为~$m$ 的可约式数目减少。由于原来 $n=1$，所得
+      整项的最大秩小于~$m$，可以应用关于~$m$ 的归纳假设。
+    \item 归纳步骤中设 $n>1$。采用同一过程，$n$ 会减少但仍可能为正，因而
+      最大秩~$m$ 可能不变；此时应用关于~$n$ 的归纳假设。
+    \end{enumerate}
+\end{enumerate}
+\end{proof}
+
+有类型 lambda 项可正规化，意味着每个这样的项\emph{都有范式}。若把对
+lambda 项作~$\beta$-归约直至范式看作执行计算，并把范式看作计算值，那么每次
+有类型 lambda 演算中的计算最终都会停机并产生一个值。此外，类型保持性保证
+该值具有正确的类型。例如，设~$N$ 的类型为 $!A \lif !B$，即~$N$ 是一个
+应接受~$!A$ 型参数并产生~$!B$ 型值的函数；把它应用于类型为~$!A$ 的项~$M$
+（输入）后，$(NM)$ 归约到某个项~$N'$（输出），而该输出必为~$!B$ 型。
+
+事实上，有类型 lambda 演算中的项不仅能按某一种对子项施行~$\beta$-归约的
+方式到达范式；\emph{任何}施行~$\beta$-归约的方式最终都会终止于一个范式。
+这一性质称为\emph{强正规化}（strong normalization）。它不仅意味着存在一种保证计算最终停机并产生值的
+执行方式，而且意味着\emph{每一种}执行方式最终都会产生值。
+
+怎样知道不同执行方式产生的是\emph{同一个}值？到目前为止，类型保持性只告诉
+我们所有所得值具有同一类型。有类型 lambda 演算还有一项重要性质：它是
+\emph{合流的}，也就是说，它满足 \emph{Church--Rosser 性质}。若
+$N \red N_1$ 且 $N \red N_2$，则存在某个项~$N'$，使
+$N_1 \red N'$ 且 $N_2 \red N'$。回忆 $N \red N'$ 的含义：经零步或多步
+$\redone$ 归约可由~$N$ 得到~$N'$。若~$N_1$ 已是范式，则满足
+$N_1 \red N'$ 的唯一项~$N'$ 就是~$N_1$ 本身（对应零步~$\redone$ 归约）。
+所以，若~$N_1$ 与~$N_2$ 都是范式，就有 $N_1=N'=N_2$。换言之，由于
+一步归约~$\redone$ 强正规化，归约一个项的每种方式最终都会得到范式；由于
+$\red$ 满足
+Church--Rosser 性质，任意两个这样的范式都相等。因此，有类型 lambda 演算中的
+计算总会终止，而且无论计算怎样进行，所得值（范式）都相同。
+
+证明一个关系合流通常很困难。不过，可以容易地建立下列较弱条件：
+
+\begin{prop}[弱 Church--Rosser 性质]
+若 $N \redone N_1$ 且 $N \redone N_2$，则存在项~$N'$，使
+$N_1 \red N'$ 且 $N_2 \red N'$。
+\end{prop}
+
+\begin{proof}
+  $N_1$ 与~$N_2$ 分别是把~$N$ 中的可约式~$M_1$ 或~$M_2$ 换成其收缩式
+  所得的项。$M_1$ 与~$M_2$ 是~$N$ 中的两个子项出现，因而不可能部分重叠：
+  要么其中一个是另一个的子项，要么二者位于~$N$ 中互不相交的位置。
+
+  先考虑后一种情形。示意地把~$N$ 写成 $N(M_1,M_2)$。以收缩式~$M_1'$
+  替换~$M_1$，得到 $N_1=N(M_1',M_2)$；以收缩式~$M_2'$ 替换~$M_2$，
+  得到 $N_2=N(M_1,M_2')$。二者都归约到 $N(M_1',M_2')$。
+
+  再考虑嵌套情形。设~$M_2$ 是~$M_1$ 的子项（另一种情形对称），并按~$M_1$
+  的可约式种类分类。例如，若
+  $M_1 \ident \proj{1}{\pair{O_1}{O_2}}$，则它收缩到~$O_1$。若~$M_2$
+  是~$O_1$ 的子项，而收缩~$M_2$ 得到~$O_1'$，则先收缩~$M_1$、再收缩
+  $M_2$ 会得到~$O_1'$；先收缩~$M_2$ 则得到
+  $\proj{1}{\pair{O_1'}{O_2}}$，它也收缩到~$O_1'$。其余可约式种类同理。
+\end{proof}
+
+\begin{lem}[Newman 引理]
+若一步归约~$\redone$ 强正规化且满足弱 Church--Rosser 性质（weak Church--Rosser property），则其自反传递闭包
+$\red$ 合流。
+\end{lem}
+
+\begin{proof}
+  由于~$\redone$ 强正规化，每个一步归约序列都终止于范式。在此条件下，范式
+  唯一当且
+  仅当~$\red$ 合流。反设某个项~$N$ 有两个不同的范式~$N'$ 与~$N''$，分别
+  由下列归约序列得到：
+  \begin{align*}
+  N & \redone N_1' \redone N_2' \redone \dots \redone N_k' = N',\\
+  N & \redone N_1'' \redone N_2'' \redone \dots \redone N_l'' = N''.
+  \end{align*}
+  这些序列的长度必须大于~$0$；否则~$N$ 本身已经是范式。
+
+  若 $N_1'=N_1''$，则这个共同的第一步收缩式有两个不同范式~$N'$ 与~$N''$。
+  若 $N_1'\neq N_1''$，则由弱 Church--Rosser 性质，存在某个~$N'''$，使
+  $N_1'\red N'''$ 且 $N_1''\red N'''$。由强正规化，$N'''$ 又归约到某个
+  范式~$P$。于是~$N_1'$ 归约到~$N'$ 和~$P$，而~$N_1''$ 归约到~$N''$
+  和~$P$。由于 $N'\neq N''$，$P$ 至少不同于二者之一；因此~$N_1'$ 或
+  $N_1''$ 有两个不同范式。
+
+  这就说明：若~$N$ 有两个不同范式，就存在~$N_1$，使
+  $N\redone N_1$ 且~$N_1$ 也有两个不同范式。反复应用这一结论会产生无限序列
+  $N\redone N_1\redone N_2\redone\dots$，但这与~$\redone$ 强正规化矛盾。
+\end{proof}
+
+
+\end{document}

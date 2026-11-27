@@ -1,0 +1,147 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: size-of-domain
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sol}{syn}{siz}
+
+\olsection{描述无限与\usetoken{S}{enumerable}\usetoken{P}{domain}}
+
+集合~$M$ 是（Dedekind）无限集，当且仅当存在!!a{injective}函数
+$f\colon M\to M$，但它不是!!{surjective}的，也就是
+$\ran{f}\neq M$。在一阶逻辑中，可以考虑一个一元!!{function}~$f$，
+并断言!!a{structure}~$\Struct{M}$ 指派给它的函数~$\Assign{f}{M}$
+是!!{injective}的，而且~$\ran{f}\neq\Domain{M}$：
+\[
+\lforall[x][\lforall[y][(\eq[f(x)][f(y)]\lif\eq[x][y])]]
+\land
+\lexists[y][\lforall[x][\eq/[y][f(x)]]].
+\]
+若~$\Struct{M}$ 满足这个!!{sentence}，则
+$\Assign{f}{M}\colon\Domain{M}\to\Domain{M}$ 是!!{injective}函数，
+所以~$\Domain{M}$ 必定无限。反之，若~$\Domain{M}$ 无限，因而存在这样的
+函数，就可以令~$\Assign{f}{M}$ 为该函数，于是~$\Struct{M}$ 满足这个
+!!{sentence}。不过，这要求语言含有专为此目的使用的非逻辑符号~$f$。
+在二阶逻辑中，可以直接说这样的函数\emph{存在}，不再需要符号~$f$，从而得到
+纯二阶逻辑中的!!{sentence}
+\[
+\fn{Inf}\ident
+\lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)]
+  \lif\eq[x][y])]]
+\land\lexists[y][\lforall[x][\eq/[y][u(x)]]])].
+\]
+$\Sat{M}{\fn{Inf}}$ 当且仅当~$\Domain{M}$ 无限。继而可以定义
+$\fn{Fin}\ident\lnot\fn{Inf}$；$\Sat{M}{\fn{Fin}}$ 当且仅当
+$\Domain{M}$ 有限。纯一阶逻辑中没有任何单个!!{sentence}能够表达
+!!{domain}无限，尽管无穷多个句子可以共同表达这一点。也不存在一个纯一阶
+!!{sentence}集，恰好在论域有限的!!a{structure}中得到满足。
+
+\begin{prop}
+$\Sat{M}{\fn{Inf}}$ 当且仅当~$\Domain{M}$ 无限。
+\end{prop}
+
+\begin{proof}
+$\Sat{M}{\fn{Inf}}$ 成立，当且仅当对某个~$s$，
+\[
+\Sat{M}{
+  \lforall[x][\lforall[y][(\eq[u(x)][u(y)]\lif\eq[x][y])]]
+  \land\lexists[y][\lforall[x][\eq/[y][u(x)]]]}[s].
+\]
+若该式成立，则~$s(u)$ 是!!a{injective}函数，而且某个
+$y\in\Domain{M}$ 不在~$s(u)$ 的像中。反之，若存在!!a{injective}函数
+$f\colon\Domain{M}\to\Domain{M}$，且
+$\ran{f}\neq\Domain{M}$，则取~$s(u)=f$ 即得所需变元赋值。
+\end{proof}
+
+集合~$M$ 是!!{enumerable}的，如果其!!{element}可以列成
+\[
+m_0,m_1,m_2,\dots
+\]
+而无重复，列举可以是有限的。这样的列举存在，当且仅当存在!!a{element}
+$z\in M$ 和函数~$f\colon M\to M$，使
+$z,f(z),f(f(z)),\dots$ 恰好是~$M$ 的全部!!{element}。若列举已经给定，
+取~$z=m_0$、$f(m_k)=m_{k+1}$；若~$m_k$ 是列举中的最后一个
+!!{element}，则取~$f(m_k)=m_k$，便得到所需!!{element}与函数。反之，
+若这样的~$z,f$ 存在，则~$z,f(z),f(f(z)),\dots$ 枚举~$M$，所以
+$M$ 是!!{enumerable}的。可以在二阶逻辑中表达~$z,f$ 的存在，从而得到
+一个!!{sentence}：它在!!a{structure}中为真，当且仅当该
+!!{structure}是!!{enumerable}的：
+\[
+\fn{Count}\ident
+\lexists[z][\lexists[u][\lforall[X][((X(z)\land
+  \lforall[x][(X(x)\lif X(u(x)))])\lif
+  \lforall[x][X(x)])]]].
+\]
+
+\begin{prop}
+$\Sat{M}{\fn{Count}}$ 当且仅当~$\Domain{M}$ !!{enumerable}。
+\end{prop}
+
+\begin{proof}
+先设~$\Domain{M}$ !!{enumerable}，并令~$m_0,m_1,\dots$ 为一个列举。
+删去重复项后，可保证每个~$m_k$ 至多出现一次。按
+$f(m_k)=m_{k+1}$ 定义~$f$；若列举有限，则仍采用上面约定，让最后一项映到
+自身。令~$s(z)=m_0$ 且~$s(u)=f$。下面证明
+\[
+\Sat{M}{\lforall[X][((X(z)\land
+  \lforall[x][(X(x)\lif X(u(x)))])
+  \lif\lforall[x][X(x)])]}[s].
+\]
+任取~$A\subseteq\Domain{M}$，并进一步假设
+\[
+\Sat{M}{(X(z)\land\lforall[x][(X(x)\lif X(u(x)))])}
+  [\Subst{s}{A}{X}].
+\]
+那么~$\Subst{s}{A}{X}(z)\in A$，而且只要~$x\in A$，就有
+$(\Subst{s}{A}{X}(u))(x)\in A$。换言之，由于
+$\varAssign{\Subst{s}{A}{X}}{s}{X}$，有~$m_0\in A$，并且
+$x\in A$ 蕴涵~$f(x)\in A$；所以
+\[
+m_0\in A,\quad m_1=f(m_0)\in A,\quad
+m_2=f(f(m_0))\in A,\quad\dots
+\]
+由该序列枚举整个论域，得到~$A=\Domain{M}$，因而
+$\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{A}{X}]$。由于
+$A\subseteq\Domain{M}$ 任意，结论成立：
+$\Sat{M}{\fn{Count}}$。
+
+现在反设~$\Sat{M}{\fn{Count}}$，也就是对某个~$s$，
+\[
+\Sat{M}{\lforall[X][((X(z)\land
+  \lforall[x][(X(x)\lif X(u(x)))])
+  \lif\lforall[x][X(x)])]}[s].
+\]
+令~$m=s(z)$、$f=s(u)$，并考虑
+\[
+A=\{m,f(m),f(f(m)),\dots\}.
+\]
+按定义，$A$ 显然!!{enumerable}。由假设，
+\[
+\Sat{M}{(X(z)\land\lforall[x][(X(x)\lif X(u(x)))])
+  \lif\lforall[x][X(x)]}[\Subst{s}{A}{X}].
+\]
+又因为~$A\ni m=\Subst{s}{A}{X}(z)$，有
+$\Sat{M}{X(z)}[\Subst{s}{A}{X}]$；并且只要~$x\in A$ 就有
+$f(x)\in A$，所以
+\[
+\Sat{M}{\lforall[x][(X(x)\lif X(u(x)))]}
+  [\Subst{s}{A}{X}].
+\]
+既然前件与条件式都得到满足，后件也必须得到满足：
+\[
+\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{A}{X}].
+\]
+这意味着~$A=\Domain{M}$。由于~$A$ 按定义可列举，
+$\Domain{M}$ 也!!{enumerable}。
+\end{proof}
+
+\begin{prob}
+!!{sentence}~$\fn{Inf}\land\fn{Count}$ 恰好在!!{denumerable}论域中
+为真。调整~$\fn{Count}$ 的定义，使它成为另一个!!{sentence}，直接表达
+论域!!{denumerable}，并证明该句确实如此。
+\end{prob}
+
+\end{document}

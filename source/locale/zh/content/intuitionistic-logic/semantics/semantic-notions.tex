@@ -1,0 +1,74 @@
+% Part: intuitionistic-logic
+% Chapter: semantics
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{int}{sem}{sem}
+
+\olsection{语义概念}
+
+\begin{defn}
+  如果对每个~$w \in W$ 都有~$\mSat{M}{!A}[w]$，就称~$!A$
+  \emph{在模型~$\mModel{M} = \tuple{W,R,V}$ 中为真}，记作
+  $\mSat{M}{!A}$。如果~$!A$ 在所有模型中都为真，就称它\emph{有效}，
+  记作~$\Entails !A$。如果对每个模型~$\mModel{M}$ 以及每个满足
+  $\mSat{M}{\Gamma}[w]$ 的~$w$，都有~$\mSat{M}{!A}[w]$，就称
+  !!{formula}集~$\Gamma$ \emph{蕴涵}~$!A$，记作
+  $\Gamma \Entails !A$。
+\end{defn}
+
+\begin{prop}\ollabel{prop:sat-entails}
+  \begin{enumerate}
+  \item\ollabel{prop:sat-entails1} 如果~$\mSat{M}{\Gamma}[w]$ 且
+    $\Gamma \Entails !A$，那么~$\mSat{M}{!A}[w]$。
+  \item\ollabel{prop:sat-entails2} 如果~$\mSat{M}{\Gamma}$ 且
+    $\Gamma \Entails !A$，那么~$\mSat{M}{!A}$。
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item 假设~$\mSat{M}{\Gamma}[w]$。由~$\Gamma \Entails !A$ 的定义，
+    立即得到~$\mSat{M}{!A}[w]$。
+  \item 假设~$\mSat{M}{\Gamma}$。任取~$u \in W$，便有
+    $\mSat{M}{\Gamma}[u]$；由~\olref{prop:sat-entails1} 得
+    $\mSat{M}{!A}[u]$。因此~$\mSat{M}{!A}$。
+  \end{enumerate}
+\end{proof}
+
+
+\begin{defn}\ollabel{defn:restrict}
+  假设~$\mModel{M}$ 是关系模型且~$w \in W$。$\mModel{M}$ 到~$w$ 的
+  \emph{限制}~$\mModel{M}_w=\tuple{W_w, R_w, V_w}$ 定义如下：
+  \begin{align*}
+    W_w & = \Setabs{u \in W}{Rwu},\\
+    R_w  & = R \cap (W_w)^2, \text{ 且}\\
+    V_w(p) & = V(p) \cap W_w.
+  \end{align*}
+\end{defn}
+
+\begin{prop}\ollabel{prop:restrict}
+  $\mSat{M}{!A}[w]$ 当且仅当~$\mSat{M_w}{!A}$。
+\end{prop}
+
+\begin{prob}
+  证明~\olref[int][sem][sem]{prop:restrict}。
+\end{prob}
+
+\begin{prop}
+  假设对每个满足~$\mSat{M}{\Gamma}$ 的模型~$\mModel{M}$，都有
+  $\mSat{M}{!A}$。那么~$\Gamma \Entails !A$。
+\end{prop}
+
+\begin{proof}
+  假设~$\mSat{M}{\Gamma}[w]$。把~\olref{prop:restrict} 应用于每个
+  $!B \in \Gamma$，得到~$\mSat{M_w}{\Gamma}$。由假设可得
+  $\mSat{M_w}{!A}$。再用一次~\olref{prop:restrict}，便得到
+  $\mSat{M}{!A}[w]$。
+\end{proof}
+
+\end{document}
+

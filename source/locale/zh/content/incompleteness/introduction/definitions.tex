@@ -1,0 +1,253 @@
+% Part: incompleteness
+% Chapter: introduction
+% Section: definitions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{int}{def}
+
+\olsection{定义}
+
+要实现希尔伯特的计划，即把数学形式化，并证明这种形式化既一致又完备，首要的任务
+是选定一种语言、一个逻辑框架和一套公理。就我们的目的而言，不妨假定数学能够在
+一阶语言中形式化，也就是说，存在某个由!!{constant}、!!{function}和!!{predicate}
+组成的集合，它们与一阶逻辑的联结词和量词一起，使我们能够表达数学中的各种断言。
+大多数人都同意这样的语言是存在的：集合论语言，其中~$\in$ 是唯一的非逻辑符号。
+这样简单的语言竟有如此强的表达能力，初看起来当然极难令人置信；人们做了大量
+工作，才确立几乎全部数学都能用这套极其简朴的词汇表达。为简单起见，我们暂且把
+讨论限制在算术上，也就是数学中只处理自然数~$\Nat$ 的那一部分。表达算术事实最
+自然的语言是~$\Lang L_A$。$\Lang L_A$ 包含一个二元!!{predicate}~$<$、一个
+!!{constant}~$\Obj 0$、一个一元!!{function}~$\prime$，以及两个二元
+!!{function}~$+$ 和~$\times$。
+
+\begin{defn}
+!!{sentence}集~$\Gamma$ 称为\emph{理论}，如果它对蕴涵封闭，即
+$\Gamma = \Setabs{!A}{\Gamma \Entails !A}$。
+\end{defn}
+
+指定理论有两种简便的方式。一种是把理论指定为在某个!!{structure}中为真的
+!!{sentence}之集。例如，考虑如下的~$\Lang L_A$ 的!!{structure}：其!!{domain}
+为~$\Nat$，所有非逻辑符号都按人们预期的方式解释。
+
+\begin{defn}\ollabel{def:standard-model}
+\emph{算术的标准模型}是如下定义的!!{structure}~$\Struct N$：
+\begin{enumerate}
+\item $\Domain N = \Nat$
+\item $\Assign{\Obj 0}{N} = 0$
+\item 对所有~$n \in \Nat$，$\Assign{\Obj \prime}{N}(n) = n + 1$
+\item 对所有~$n, m \in \Nat$，$\Assign{\Obj +}{N}(n, m) = n + m$
+\item 对所有~$n, m \in \Nat$，$\Assign{\Obj \times}{N}(n, m) = n\cdot m$
+\item $\Assign{\Obj <}{N} = \Setabs{\tuple{n, m}}{n \in \Nat, m \in
+  \Nat, n < m}$
+\end{enumerate}
+\end{defn}
+
+请注意“$\times$”与“$\cdot$”的区别：$\times$ 是算术语言中的一个符号。当然，我们
+选用它是为了让人联想到乘法，但~$\times$ 不是乘法运算，而是一个二元函数符号
+（正式地说，它是~$\Obj f^2_1$）。相比之下，$\cdot$~\emph{才是}通常的乘法函数。
+看到~$n \cdot m$ 这样的表达式时，我们指的是数~$n$ 与~$m$ 的积；看到~$x \times y$
+这样的表达式时，我们谈论的是算术语言中的一个项。在标准模型中，函数符号~$\times$
+被解释为自然数上的函数~$\cdot$。至于加法，我们用~$+$ 既表示算术语言的函数符号，
+也表示自然数上的加法函数。这时必须借助上下文来确定所指的是什么。
+
+\begin{defn}
+\emph{真算术}理论是在算术的标准模型中被满足的全部!!{sentence}组成的集合，即
+\[
+\Th{TA} = \Setabs{!A}{\Sat{N}{!A}}.
+\]
+\end{defn}
+
+$\Th{TA}$ 是一个理论，因为只要~$\Th{TA} \Entails !A$，$!A$ 就在每个满足
+$\Th{TA}$ 的!!{structure}中被满足。由于~$\Sat{N}{\Th{TA}}$，我们有
+$\Sat{N}{!A}$，因此~$!A \in \Th{TA}$。
+
+指定理论~$\Gamma$ 的另一种方式，是把它指定为某个句子集~$\Gamma_0$ 所蕴涵的全部
+!!{sentence}之集。这时，$\Gamma$ 是~$\Gamma_0$ 在蕴涵下的“闭包”。只有当
+$\Gamma_0$ 被明确给出时，例如列出了~$\Gamma_0$ 的!!{element}，这样指定理论才有
+意义。至少，$\Gamma_0$ 必须是可判定的，也就是说，必须有一种可计算的检验，用来
+判断一个!!a{sentence}是否算作~$\Gamma_0$ 的元素。我们把~$\Gamma_0$ 中的
+!!{sentence}称为~$\Gamma$ 的\emph{公理}，并说~$\Gamma$ 由~$\Gamma_0$
+\emph{公理化}。
+
+\begin{defn}
+理论~$\Gamma$ 由~$\Gamma_0$ \emph{公理化}，当且仅当
+\[
+\Gamma = \Setabs{!A}{\Gamma_0 \Entails !A}
+\]
+\end{defn}
+
+\begin{defn}
+由下列句子公理化的理论~$\Th{Q}$ 称为“罗宾逊~$\Th{Q}$”，它是一个非常简单的
+算术理论。
+\begin{align*}
+& \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]] \tag{$!Q_1$}\\
+& \lforall[x][\eq/[\Obj 0][x']] \tag{$!Q_2$}\\
+& \lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[x][y']])] \tag{$!Q_3$}\\
+& \lforall[x][\eq[(x + \Obj 0)][x]] \tag{$!Q_4$}\\
+& \lforall[x][\lforall[y][\eq[(x + y')][(x + y)']]] \tag{$!Q_5$}\\
+& \lforall[x][\eq[(x \times \Obj 0)][\Obj 0]] \tag{$!Q_6$}\\
+& \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]] \tag{$!Q_7$}\\
+& \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y]])]] \tag{$!Q_8$}
+\end{align*}
+!!{sentence}集~$\{!Q_1, \dots, !Q_8\}$ 是~$\Th{Q}$ 的公理，因此~$\Th{Q}$ 由这些
+公理所蕴涵的全部!!{sentence}组成：
+\[
+\Th{Q} = \Setabs{!A}{\{!Q_1, \dots, !Q_8\} \Entails !A}.
+\]
+\end{defn}
+
+\begin{defn}
+设~$!A(x)$ 是~$\Lang L_A$ 中的!!a{formula}，其自由变元为~$x$ 和
+$y_1$, \dots, $y_n$。那么，任何形如
+\[
+\lforall[y_1][\dots\lforall[y_n][((!A(\Obj 0) \land \lforall[x][(!A(x)
+\lif !A(x'))]) \lif \lforall[x][!A(x)])]]
+\]
+的!!{sentence}都是\emph{归纳模式}的一个实例。
+
+\emph{皮亚诺算术}~$\Th{PA}$ 是由~$\Th{Q}$ 的公理连同归纳模式的全部实例公理化的
+理论。
+\end{defn}
+
+\begin{explain}
+归纳模式的每个实例在~$\Struct{N}$ 中都为真。当!!{formula}~$!A$ 只有一个自由
+!!{variable}~$x$ 时，这一点最容易看出。这时，$!A(x)$ 在~$\Struct{N}$ 中定义了
+$\Nat$ 的一个子集~$X_{!A}$：$X_{!A}$ 是所有满足下述条件的~$n \in \Nat$ 组成的
+集合：当~$s(x) = n$ 时，$\Sat{N}{!A(x)}[s]$。相应的归纳模式实例是
+\[
+((!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif
+  \lforall[x][!A(x)]).
+\]
+如果它的前件在~$\Struct{N}$ 中为真，那么~$0 \in X_{!A}$，并且只要
+$n \in X_{!A}$，就有~$n+1 \in X_{!A}$。由~$0 \in X_{!A}$ 得到~$1 \in X_{!A}$；
+由~$1 \in X_{!A}$ 又得到~$2 \in X_{!A}$；依此类推。所以，对每个~$n \in \Nat$，
+都有~$n \in X_{!A}$。而这意味着~$\lforall[x][!A(x)]$ 在~$\Struct{N}$ 中被满足。
+\end{explain}
+
+$\Th{Q}$ 和~$\Th{PA}$ 都是已公理化（axiomatized）的理论。关键问题是：它们有多强？例如，
+$\Th{PA}$ 能否证明所有能在~$\Lang L_A$ 中表达的关于~$\Nat$ 的真理？具体地说，
+$\Th{PA}$ 的公理能否解决所有能在~$\Lang L_A$ 中表述的问题？
+
+换一种说法，就是问：$\Th{PA} = \Th{TA}$ 吗？$\Th{TA}$ 显然证明（也就是包含）关于
+$\Nat$ 的全部真理，并且解决了所有能在~$\Lang L_A$ 中表述的问题，因为如果~$!A$
+是~$\Lang L_A$ 中的!!a{sentence}，那么或者~$\Sat{N}{!A}$，或者
+$\Sat{N}{\lnot !A}$，从而或者~$\Th{TA} \Entails !A$，或者
+$\Th{TA} \Entails \lnot !A$。我们称这样的理论是\emph{!!{complete}}的。
+
+\begin{defn}
+理论~$\Gamma$ 称为\emph{!!{complete}}的，当且仅当对其语言中的每个
+!!{sentence}~$!A$，都有~$\Gamma \Entails !A$ 或~$\Gamma \Entails \lnot !A$。
+\end{defn}
+
+\begin{explain}
+由完备性定理，$\Gamma \Entails !A$ 当且仅当~$\Gamma \Proves !A$；所以，$\Gamma$
+完备当且仅当对其语言中的每个!!{sentence}~$!A$，都有~$\Gamma \Proves !A$ 或
+$\Gamma \Proves \lnot !A$。
+\end{explain}
+
+由此我们还会问另一个问题：是否存在一种计算过程，可以用来检验一个!!a{sentence}
+是否属于~$\Th{TA}$、是否属于~$\Th{PA}$，甚至仅仅是否属于~$\Th{Q}$？我们可以定义
+一个集合（例如一个!!{sentence}集）何时是!!{decidable}的，从而把这个问题表述得
+更精确。
+
+\begin{defn}
+集合~$X$ 称为\emph{!!{decidable}}的，当且仅当存在一种计算过程，它在输入~$x$ 时，
+若~$x \in X$ 就返回~$1$，否则返回~$0$。
+\end{defn}
+
+于是我们的问题变成：$\Th{TA}$（$\Th{PA}$、$\Th{Q}$）是否!!{decidable}？
+
+所有这些问题的答案都将是：否。这些理论都不是可判定的。不过，这一现象并非这几个
+特定理论所独有。事实上，满足某些条件的\emph{任何}理论都受同样结果的制约。其中
+一个条件是：理论由一个!!a{decidable}的公理集公理化；$\Th{Q}$ 和~$\Th{PA}$ 都
+满足这一条件。
+
+\begin{defn}
+如果一个理论由某个!!a{decidable}的公理集公理化，就称它是
+\emph{!!{axiomatizable}}的。
+\end{defn}
+
+\begin{ex}
+任何由有限!!{sentence}集公理化的理论都是!!{axiomatizable}的，因为任何有限集合
+都是!!{decidable}的。因此，例如~$\Th{Q}$ 就是!!{axiomatizable}的。
+
+像~$\Th{PA}$ 这样用模式公理化的理论也是!!{axiomatizable}的。因为要检验~$!B$
+是否属于~$\Th{PA}$ 的公理，也就是要计算函数~$\Char{X}$，其中若~$!B$ 是
+$\Th{PA}$ 的公理，则~$\Char{X}(!B) = 1$，否则~$= 0$，可以这样做：首先，检查
+$!B$ 是否为~$\Th{Q}$ 的某条公理。如果是，答案就是“是”，且~$\Char{X}(!B) = 1$。
+如果不是，就检验它是否为归纳模式的一个实例。这可以系统地进行；就本例而言，下面
+的做法或许最容易看出确实可行：归纳模式的任何实例都以若干全称量词开头，后面是
+一个子!!{formula}，它是一个条件式。这个条件式的后件是
+$\lforall[x][!A(x, y_1, \dots, y_n)]$，其中~$x$ 和~$y_1$, \dots, $y_n$ 是~$!A$
+的全部自由变元，而~$!B$ 开头的量词约束变元~$y_1$, \dots,~$y_n$。提取出这个
+$!A$，并核实它的自由变元与开头的全称量词以及~$\lforall[x]$ 所约束的变元相符
+之后，我们接着检查这个条件式的前件是否与
+\[
+!A(\Obj 0, y_1, \dots, y_n) \land \lforall[x][(!A(x, y_1, \dots, y_n)
+\lif !A(x', y_1, \dots, y_n))]
+\]
+相符。同样，如果相符，$!B$ 就是归纳模式的实例；如果不相符，$!B$ 就不是。
+\end{ex}
+
+在回答这个问题——以及哪些理论完备或可判定这个更一般的问题——时，再考虑下面的
+定义也会很有用。回忆一下，集合~$X$ 是!!{enumerable}的，当且仅当它为空，或者
+存在一个!!a{surjective}函数~$f \colon \Nat \to X$。这样的函数称为~$X$ 的一个
+枚举。
+
+\begin{defn}
+集合~$X$ 称为\emph{!!{computably enumerable}}的（简称 c.e.），当且仅当它为空，
+或者它有一个可计算的枚举。
+\end{defn}
+
+除!!{axiomatizability}（axiomatizability）外，不完备性定理所适用的理论还要满足另一个条件：它们必须
+足够强，能够证明关于可计算函数和!!{decidable}关系的基本事实。所谓“基本事实”，
+指的是这样一些!!{sentence}，它们表达可计算函数在其每组自变量上的值是什么。所谓
+“足够强”，指的是所讨论的理论把这些句子列为自己的定理。例如，考虑一个典型的
+可计算函数：加法。$+$ 在自变量~$2$ 和~$3$ 上的值是~$5$，即~$2+3 = 5$。算术语言
+中表达“$+$ 在自变量~$2$ 和~$3$ 上的值是~$5$”的一个句子是：
+$(\num{2} + \num{3}) = \num{5}$。而例如~$\Th{Q}$ 就能证明这个句子。更一般地，我们
+希望对每个可计算函数~$f(x_1, x_2)$，$\Lang{L_A}$ 中都有!!a{formula}
+$!A_f(x_1, x_2, y)$，使得只要~$f(n_1, n_2) = m$，就有
+$\Th{Q} \Proves !A_f(\num{n_1}, \num{n_2}, \num{m})$。这样，$\Th{Q}$ 就证明了
+$f$ 在自变量~$n_1$、$n_2$ 上的值是~$m$。事实上，我们要求它证明得更多一点，即
+没有别的数是~$f$ 在自变量~$n_1$、$n_2$ 上的值。!!{decidable}关系的情形也是如此。
+下面两个定义把这一点表述得更精确。
+
+\begin{defn}
+!!{formula}~$!A(x_1, \dots, x_k, y)$ 在~$\Gamma$ 中\emph{!!{represents}}函数
+$f\colon \Nat^k \to \Nat$，当且仅当每当~$f(n_1, \dots, n_k) = m$ 时，
+\begin{enumerate}
+\item $\Gamma \Proves !A(\num{n_1}, \dots, \num{n_k}, \num{m})$，并且
+\item $\Gamma \Proves \lforall[y](!A(\num{n_1}, \dots, \num{n_k},
+y) \lif y = \num{m})$。
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+!!{formula}~$!A(x_1, \dots, x_k)$ 在~$\Gamma$ 中\emph{!!{represents}}关系
+$R \subseteq \Nat^k$，当且仅当
+\begin{enumerate}
+\item 每当~$R(n_1, \dots, n_k)$ 成立时，都有~$\Gamma \Proves !A(\num{n_1},
+\dots, \num{n_k})$，并且
+\item 每当~$R(n_1, \dots, n_k)$ 不成立时，都有~$\Gamma \Proves \lnot
+!A(\num{n_1}, \dots, \num{n_k})$。
+\end{enumerate}
+\end{defn}
+
+如果一个理论!!{represents}所有可计算函数和所有!!{decidable}关系，它就“足够强”，
+足以使不完备性定理适用。$\Th{Q}$ 及其扩张都满足这一条件，但我们要花一番工夫才能
+确立这一点——这是关于~$\Th{Q}$ 能证明哪些东西的一个非平凡的事实；它之所以难以
+证明，是因为~$\Th{Q}$ 只有少数几条公理，而我们必须从这几条公理出发证明所有这些
+事实。不过，$\Th{Q}$ 是一个很弱的理论。因此，尽管证明~$\Th{Q}$ 表示所有可计算
+函数并不容易，但大多数值得关注的理论都比~$\Th{Q}$ 强，也就是说，它们能证明的比
+$\Th{Q}$ 更多。而只要~$\Th{Q}$ 证明了某个命题，任何更强的理论也都证明它；既然
+$\Th{Q}$ 表示所有可计算函数，每个更强的理论也都如此。这意味着，许多值得关注的
+理论都满足不完备性定理的这个条件。所以，我们的艰苦工作将会得到回报，因为它表明
+不完备性定理适用于范围很广的理论。当然，任何旨在形式化“全部数学”的理论都必须
+证明~$\Th{Q}$ 所证明的一切，因为它至少应当能够把握初等计算的结果。因此，任何
+可以充当“全部数学”之理论的候选者，都会是不完备性定理所适用的理论。
+
+
+\end{document}

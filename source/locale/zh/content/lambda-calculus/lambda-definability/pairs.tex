@@ -1,0 +1,51 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: pairs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{ldf}{pai}
+\olsection{有序对与前驱}
+
+\begin{defn}
+$M$ 与~$N$ 的有序对（记作~$\tuple{M,N}$）定义如下：
+\[
+\tuple{M,N} \ident \lambd[f][fMN].
+\]
+\end{defn}
+  
+直观地说，它是一个接受函数作为参数、再把该函数应用于有序对两个分量的函数。
+依照这个思路，可定义如下构造函数：它接受两个项，返回以这两个项为分量的
+有序对：
+\[
+  \fn{Pair} \ident \lambd[mn][\lambd[f][fmn]]
+\]
+给定一个有序对，我们还希望取回它的两个分量。为此需要两个访问函数；它们以
+有序对为参数，分别返回其中的第一或第二分量：
+\begin{align*}
+  \fn{Fst} & \ident \lambd[p][p(\lambd[mn][m])]\\
+  \fn{Snd} & \ident \lambd[p][p(\lambd[mn][n])]
+\end{align*}
+
+\begin{prob}
+  请说明访问函数~$\fn{Fst}$ 与~$\fn{Snd}$ 为何有效。
+\end{prob}
+
+借助有序对，现在可以~!!{lambda define} 前驱函数：
+\[
+  \fn{Pred} \ident \lambd[n][\fn{Fst}(n (\lambd[p][\tuple{\fn{Snd}\, {p}, \fn{Succ}(\fn{Snd}\, {p})}]) \tuple{\num 0, \num 0})]
+\]
+回忆~$\num n\,fx$ 归约到~$f^n(x)$。这里，$f$ 是一个接受有序对~$p$ 并返回
+新有序对的函数；新有序对的两个分量分别是~$p$ 的第二分量及其后继，而~$x$
+是有序对~$\tuple{\num0,\num0}$。因此，当~$n=0$ 时结果为
+$\tuple{\num0,\num0}$；否则结果为~$\tuple{\num{n-1},\num n}$。
+$\fn{Pred}$ 随后返回结果的第一分量。
+
+减法可以定义为把~$\fn{Pred}$ 对~$a$ 应用~$b$ 次：
+\[
+\fn{Sub} \ident \lambd[ab][b \fn{Pred}\, a].
+\]
+    
+\end{document}

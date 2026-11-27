@@ -1,0 +1,38 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{int}{sem}
+
+\olsection{语义概念}
+
+上文提到，在考察 $\Sat{M}{!A}[s]$ 是否成立时，为方便起见，我们让 $s$
+给所有!!{variable}赋值，但实际只使用它给~$!A$ 中各!!{variable}所赋的值。
+事实上，只有~$!A$ 中\emph{自由}变元的值才有影响。当然，为求严谨，我们会
+证明这一事实。!!{sentence}没有自由变元，因此它们是否在!!a{structure}中
+得到满足完全不受~$s$ 影响。所以，当 $!A$ 是!!a{sentence}时，可以把
+$\Sat{M}{!A}$ 定义为“$\Sat{M}{!A}[s]$ 对所有~$s$ 成立”；而这恰好又等价于
+$\Sat{M}{!A}[s]$ 对至少一个~$s$ 成立。为了给!!{formula}的满足下一个可行的
+定义，我们必须引入!!{variable}赋值；但对!!{sentence}而言，满足与
+!!{variable}赋值无关。
+
+有了“$\Sat{M}{!A}$”的定义，我们就知道，对一阶逻辑的!!{sentence}而言，
+“情形”和“在其中为真”是什么意思。在!!{sentence}的 $\Sat{M}{!A}$ 定义
+基础上，便可以定义有效性、语义蕴涵和可满足性等基本语义概念。一个句子若
+每个!!{structure}都满足它，就称为有效，记作 $\Entails !A$。一个
+!!{sentence}集若被每个同时也满足该句的结构所满足，就称其语义蕴涵该句，
+记作 $\Gamma \Entails !A$；换言之，每个满足~$\Gamma$ 中所有!!{sentence}
+的!!{structure}也满足~$!A$。若存在某个
+!!{structure}同时满足一个!!{sentence}集中的所有句子，则称该集合可满足。
+
+由于!!{formula}是归纳定义的，而满足又按!!{formula}的结构归纳定义，我们
+可以用归纳法证明语义的性质，并建立已定义的各语义概念之间的关系。我们会
+汇集并证明其中一些性质：一方面因为它们各自很有意义，更主要的是因为在
+继续研究语义与!!{derivation}系统之间的关系时，许多性质都会派上用场。
+为此，还必须（即通过归纳）精确定义一些尚未提及的句法概念和运算。
+
+\end{document}

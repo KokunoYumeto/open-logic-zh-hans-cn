@@ -1,0 +1,127 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: reduction-alt
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{siz}{red-alt}
+
+\olsection{归约}
+
+\begin{editorial}
+  本节用归约证明不可枚举性，所得结果与 \olref[nen-alt]{sec} 一致。另一个
+  略为详尽的版本所得结果与 \olref[nen]{sec} 一致，见 \olref[red]{sec}。
+\end{editorial}
+
+我们已经用对角化论证证明 $\Bin^\omega$ 是 !!{nonenumerable} 的，也用
+类似的对角化论证证明 $\Pow{\Nat}$ 是 !!{nonenumerable} 的。还可以用另
+一种方法证明 $\Pow{\Nat}$ 是 !!{nonenumerable} 的：证明\emph{若
+$\Pow{\Nat}$ 是 !!{enumerable} 的，则 $\Bin^\omega$ 也
+!!{enumerable}}。由于已知 $\Bin^\omega$ 是 !!{nonenumerable} 的，
+便可推出 $\Pow{\Nat}$ 也是如此。
+
+这称为把一个问题\emph{归约}到另一个问题。在这里，我们把枚举
+$\Bin^\omega$ 的问题归约到枚举 $\Pow{\Nat}$ 的问题。后一个问题的解，
+即 $\Pow{\Nat}$ 的一个枚举，会给出前一个问题的解，即
+$\Bin^\omega$ 的一个枚举。
+
+要把枚举集合~$B$ 的问题归约到枚举集合~$A$ 的问题，需要给出一种方法，
+把~$A$ 的枚举转化为~$B$ 的枚举。最简单的做法是定义 !!{surjection}
+$f\colon A \to B$。若 $x_1$、$x_2$、\dots{} 枚举~$A$，那么
+$f(x_1)$、$f(x_2)$、\dots{} 就会枚举~$B$。在这里，我们要寻找
+!!{surjection} $f\colon \Pow{\Nat} \to \Bin^\omega$。
+
+\begin{prob}
+证明：若存在 !!{injective} 函数 $g\colon B \to A$，并且 $B$ 是
+!!{nonenumerable} 的，那么~$A$ 也是如此。为此，说明如何利用~$g$
+把~$A$ 的一个枚举转化为~$B$ 的一个枚举。
+\end{prob}
+
+\begin{proof}[用归约证明 {\olref[nen-alt]{thm:nonenum-pownat}}]
+为作归约，假设 $\Pow{\Nat}$ 是 !!{enumerable} 的，因而它有一个枚举
+$N_{1}$、$N_{2}$、$N_{3}$、\dots
+
+定义函数 $f \colon \Pow{\Nat} \to \Bin^\omega$：令 $f(N)$ 为字符串
+$s_{k}$，使得 $s_{k}(n) = 1$ 当且仅当 $n \in N$，否则
+$s_k(n) = 0$。
+
+这显然定义了一个函数，因为只要 $N \subseteq \Nat$，任意
+$n \in \Nat$ 要么是~$N$ 的 !!{element}，要么不是。例如，偶自然数集合
+$2\Nat = \Setabs{2n}{n \in \Nat} = \{0,2, 4, 6, \dots\}$ 被映到字符串
+$1010101\dots$；$\emptyset$ 被映到 $0000\dots$；$\Nat$ 被映到
+$1111\dots$。
+
+它还是 !!{surjective} 的：每个由 $0$ 和 $1$ 组成的字符串都对应某个
+自然数集合，即由字符串中取值为~$1$ 的位置所对应的自然数组成的集合。
+更精确地说，若 $s \in \Bin^\omega$，则如下定义 $N \subseteq \Nat$：
+\[
+N = \Setabs{n \in \Nat}{s(n) = 1}
+\]
+于是 $f(N) = s$；查阅~$f$ 的定义即可验证这一点。
+
+现在考察列表
+\[
+f(N_1), f(N_2), f(N_3), \dots
+\]
+由于 $f$ 是 !!{surjective} 的，$\Bin^\omega$ 的每个元素都必定是~$f$
+在某个自变量处的值，因而必定出现在该列表中。所以，这个列表枚举了整个
+$\Bin^\omega$。
+
+因此，若 $\Pow{\Nat}$ 是 !!{enumerable} 的，则 $\Bin^\omega$ 也会
+!!{enumerable}。但 $\Bin^\omega$ 是 !!{nonenumerable} 的
+（\olref[nen-alt]{thm:nonenum-bin-omega}）。所以 $\Pow{\Nat}$ 是
+!!{nonenumerable} 的。
+\end{proof}
+
+%\begin{explain}
+%归约的方向很容易混淆。例如，!!{surjective} 函数
+%$g \colon \Bin^\omega \to X$ \emph{不能}说明 $X$ 是 !!{nonenumerable} 的。
+%（考虑 $g
+%\colon \Bin^\omega \to \Bin$，其定义为 $g(s) = s(1)$；这个函数
+%把由 $0$ 和 $1$ 构成的序列映到它的第一个 !!{element}。它是满射，因为有些
+%序列以 $0$ 开头，有些以 $1$ 开头，但 $\Bin$ 是有限集。）还要注意，函数
+%$f$ 必须是满射，否则论证无法成立：$f(x_1)$、$f(x_2)$、\dots{} 不能保证
+%包含~$Y$ 的所有 !!{element}。例如，由下式定义的 $h\colon \Nat \to
+%\Bin^\omega$
+%\[
+%h(n) = \underbrace{000\dots0}_{\text{$n$ 个 $0$}}
+%\]
+%是一个函数，但 $\Nat$ 是 !!{enumerable} 的。
+%\end{explain}
+
+\begin{prob}\label{sfr:siz:red-alt:prob:nat-nat}
+  用归约论证证明：集合~$X$ 由所有函数 $f\colon \Nat \to \Nat$ 组成，并且
+  是 !!{nonenumerable} 的。（提示：给出一个从 $X$ 到~$\Bin^\omega$
+  的满射函数。）
+\end{prob}
+
+\begin{prob}
+用归约论证证明：由自然数有序对组成的所有\emph{集合}所形成的集合，即
+$\Pow{\Nat \times \Nat}$，是 !!{nonenumerable} 的。
+\end{prob}
+
+\begin{prob}
+用归约论证证明：自然数无限序列组成的集合 $\Nat^\omega$ 是
+!!{nonenumerable} 的。
+\end{prob}
+
+%\begin{prob}
+%设 $P$ 是从 $\Nat$ 到集合 $\{0\}$ 的所有函数组成的集合，$Q$ 是从正整数
+%集合到集合 $\{0\}$ 的所有\emph{偏}函数组成的集合。证明 $P$ 是
+%!!{enumerable} 的，而 $Q$ 不是。（提示：把枚举 $\Bin^\omega$ 的问题
+%归约到枚举~$Q$ 的问题。）
+%\end{prob}
+
+\begin{prob}
+设 $S$ 是从 $\Nat$ 到集合 $\{0,1\}$ 的所有 !!{surjection} 组成的集合；
+也就是说，$S$ 由所有 !!{surjection} $f \colon \Nat \to \Bin$ 组成。
+证明 $S$ 是 !!{nonenumerable} 的。
+\end{prob}
+
+\begin{prob}
+证明所有实数组成的集合~$\Real$ 是 !!{nonenumerable} 的。
+\end{prob}
+
+\end{document}

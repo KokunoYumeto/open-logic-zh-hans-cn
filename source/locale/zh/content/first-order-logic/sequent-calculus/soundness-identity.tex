@@ -1,0 +1,41 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: soundness-identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{seq}{sid}
+
+\olsection{含\usetoken{S}{identity}时的可靠性}
+
+\begin{prop}
+加入同一性的初始相继式和规则后，$\Log{LK}$ 仍然可靠。
+\end{prop}
+
+\begin{proof}
+形如 ${} \Sequent \eq[t][t]$ 的初始相继式有效，因为对每个!!{structure}
+~$\Struct M$，都有 $\Sat{M}{\eq[t][t]}$。（注意，假定项 $t$ 是闭项，也就是
+不含变元，所以变元指派无关紧要。）
+
+假设一项!!{derivation}的最后一次推理是 $=$。此时前提是
+$\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_1)$，结论是
+$\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_2)$。任取!!{structure}
+~$\Struct M$。要证明结论有效，即若 $\Sat{M}{\eq[t_1][t_2]}$ 且
+$\Sat{M}{\Gamma}$，则或者对某个 $!C \in \Delta$ 有 $\Sat{M}{!C}$，或者
+$\Sat{M}{!A(t_2)}$。
+
+由归纳假设，前提有效。这意味着，若 $\Sat{M}{\eq[t_1][t_2]}$ 且
+$\Sat{M}{\Gamma}$，则或者 (a) 对某个 $!C \in \Delta$ 有 $\Sat{M}{!C}$，
+或者 (b) $\Sat{M}{!A(t_1)}$。在 (a) 中证明已完成。考察 (b)。取满足
+$s(x) = \Value{t_1}{M}$ 的变元指派 $s$。由
+\olref[syn][ass]{prop:sentence-sat-true}，有 $\Sat{M}{!A(t_1)}[s]$。由于
+$\varAssign{s}{s}{x}$，由 \olref[syn][ext]{prop:ext-formulas} 得
+$\Sat{M}{!A(x)}[s]$。又因 $\Sat{M}{\eq[t_1][t_2]}$，有
+$\Value{t_1}{M} = \Value{t_2}{M}$，从而 $s(x) = \Value{t_2}{M}$。再次应用
+\olref[syn][ext]{prop:ext-formulas}，得到 $\Sat{M}{!A(t_2)}[s]$。最后由
+\olref[syn][ass]{prop:sentence-sat-true}，得到 $\Sat{M}{!A(t_2)}$。
+\end{proof}
+
+\end{document}

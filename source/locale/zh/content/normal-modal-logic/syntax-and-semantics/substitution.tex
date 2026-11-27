@@ -1,0 +1,103 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{syn}{sub}
+
+\olsection{同时代入}
+
+!!a{formula}~$!A$ 的一个\emph{实例}，是把~$!A$ 中某个
+!!a{propositional variable}的所有出现都换成另一个!!{formula}所得的结果。
+!!{formula}的实例在讨论有效性与!!{derivability}时都会经常用到，因此有必要
+精确定义这个概念。
+
+\begin{defn}\ollabel{def:subst-inst}
+  设~$!A$ 是一个模态!!{formula}，其中所有!!{propositional variable}都在
+  $p_1$, \dots, $p_n$ 之中，并且~$!D_1$, \dots, $!D_n$ 也是模态
+  !!{formula}。把每个~$!D_i$ 同时代入（simultaneous substitution）~$!A$ 中的~$p_i$ 所得的结果定义为
+  $\SSubst{!A}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$。
+  严格地说，这是关于~$!A$ 的归纳定义：
+  \begin{enumerate}
+    \tagitem{prvFalse}{\indcase{!A}{\lfalse}{%
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ 为~$\lfalse$。}}{}
+    \tagitem{prvTrue}{\indcase{!A}{\ltrue}{%
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ 为~$\ltrue$。}}{}
+    \item \indcase{!A}{q}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+        \subst{!D_n}{p_n}}$ 为~$q$，条件是对~$i=1$, \dots, $n$
+      都有~$q\not\ident p_i$。}
+    \item \indcase{!A}{p_i}{$\SSubst{\indfrm}{\subst{!D_1}{p_1},
+        \dots, \subst{!D_n}{p_n}}$ 为~$!D_i$。}
+    \tagitem{prvNot}{\indcase{!A}{\lnot !B}{%
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$
+        为~$\lnot \SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+        \subst{!D_n}{p_n}}$。}}{}
+    \tagitem{prvAnd}{\indcase{!A}{(!B \land
+        !C)}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ 为
+        \[(\SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \land
+          \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}).\]}}{}
+    \tagitem{prvOr}{\indcase{!A}{(!B \lor
+          !C)}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ 为
+        \[(\SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \lor
+          \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}).\]}}{}
+    \tagitem{prvIf}{\indcase{!A}{(!B \lif
+          !C)}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ 为
+        \[(\SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \lif
+          \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}).\]}}{}
+    \tagitem{prvIff}{\indcase{!A}{(!B \liff
+          !C)}{$\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}$ 为
+        \[(\SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \liff
+          \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}).\]}}{}
+    \item \indcase{!A}{\Box !B}{%
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$
+        为~$\Box
+        \SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$。}
+    \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{%
+        $\SSubst{\indfrm}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$
+        为~$\Diamond
+        \SSubst{!B}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}}$。}}{}
+  \end{enumerate}
+  !!{formula}~$\SSubst{!A}{\subst{!D_1}{p_1}, \dots,
+    \subst{!D_n}{p_n}}$ 称为~$!A$ 的一个\emph{代入实例}（substitution instance）。
+\end{defn}
+
+\begin{ex}
+  设~$!A$ 为~$p_1\lif\Box(p_1\land p_2)$，$!D_1$ 为
+  $\Diamond(p_2\lif p_3)$，而~$!D_2$ 为~$\lnot\Box p_1$。那么
+  $\SSubst{!A}{\subst{!D_1}{p_1}, \subst{!D_2}{p_2}}$ 为
+  \begin{align*}
+    \Diamond(p_2 \lif p_3) &
+    \lif \Box(\Diamond(p_2 \lif p_3) \land \lnot\Box p_1)
+    \intertext{而
+      $\SSubst{!A}{\subst{!D_2}{p_1}, \subst{!D_1}{p_2}}$ 为}
+    \lnot\Box p_1 &
+    \lif \Box(\lnot\Box p_1 \land \Diamond(p_2 \lif p_3))
+    \intertext{注意，同时代入一般不同于迭代代入（iterated substitution）。例如，把上面的
+      $\SSubst{!A}{\subst{!D_1}{p_1}, \subst{!D_2}{p_2}}$ 与
+      $\Subst{(\Subst{!A}{!D_1}{p_1})}{!D_2}{p_2}$ 比较；后者为}
+    & \Subst{\Diamond(p_2 \lif p_3) \lif
+      \Box(\Diamond(p_2 \lif p_3) \land p_2)}
+      {\lnot\Box p_1}{p_2}, \quad \text{即}\\
+    \Diamond(\lnot\Box p_1 \lif p_3) &
+    \lif \Box(\Diamond(\lnot\Box p_1
+    \lif p_3) \land \lnot\Box p_1)\\
+    \intertext{再与
+      $\Subst{(\Subst{!A}{!D_2}{p_2})}{!D_1}{p_1}$ 比较：}
+    & \Subst{p_1 \lif \Box(p_1 \land \lnot\Box p_1)}
+      {\Diamond(p_2 \lif p_3)}{p_1}, \quad \text{即}\\
+    \Diamond(p_2 \lif p_3) &
+    \lif \Box(\Diamond(p_2
+    \lif p_3) \land \lnot\Box\Diamond(p_2 \lif p_3)).
+  \end{align*}
+\end{ex}
+
+\end{document}

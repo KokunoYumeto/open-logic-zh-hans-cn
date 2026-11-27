@@ -1,0 +1,46 @@
+% Part: first-order-logic
+% Chapter: model-theory
+% Section: substructures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mod}{bas}{sub}
+\olsection{子\printtoken{p}{structure}}
+
+!!a{structure}~$\Struct{M}$ 的!!{domain}可能是另一个结构~$\Struct{M'}$
+的!!{domain}的子集。但显然，只有当 $\Domain{M} \subseteq \Domain{M'}$，
+并且 $\Struct{M}$ 与 $\Struct{M'}$ 至少在公共部分~$\Domain{M}$ 上对语言
+符号的解释“相符”时，我们才应把 $\Struct{M}$ 看作 $\Struct{M'}$ 的“一部分”。
+
+\begin{defn}
+\ollabel{defn:substructure}
+给定同一语言~$\Lang L$ 的!!{structure}~$\Struct M$ 与 $\Struct M'$。
+若且唯若满足下列条件，称 $\Struct M$ 是 $\Struct M'$ 的
+\emph{子!!{structure}}（substructure），并称 $\Struct M'$ 是 $\Struct M$ 的
+\emph{扩张}，记作 $\Struct M \substruct \Struct M'$：
+\begin{enumerate}
+\item $\Domain{M} \subseteq \Domain{M'}$,
+\item 对每个常元 $c \in \Lang L$，$\Assign{c}{M} =
+    \Assign{c}{M'}$;
+\item 对每个 $n$ 元!!{function}~$f \in \Lang L$，
+  $\Assign{f}{M}(a_1, \dots, a_n) = \Assign{f}{M'}(a_1, \dots, a_n)$
+  对所有 $a_1$, \dots, $a_n \in \Domain{M}$ 成立。
+\item 对每个 $n$ 元!!{predicate}~$R \in \Lang L$，$\langle
+  a_1, \dots, a_n\rangle \in \Assign{R}{M}$ 当且仅当 $\langle a_1, \dots,
+  a_n\rangle \in \Assign{R}{M'}$，且该条件对所有 $a_1$, \dots, $a_n \in
+  \Domain{M}$ 成立。
+\end{enumerate}
+\end{defn}
+
+\begin{rem}
+\ollabel{rem:substructure}
+若语言不含常元或!!{function}，则任意 $N \subseteq \Domain{M}$ 都通过令
+$\Assign{R}{N} = \Assign{R}{M} \cap N^n$，确定 $\Struct M$ 的一个
+子!!{structure}~$\Struct{N}$，其!!{domain}为~$\Domain{N} = N$。
+\end{rem}
+
+% 是否应在此证明某个结论？是否应补充例子？
+
+\end{document}

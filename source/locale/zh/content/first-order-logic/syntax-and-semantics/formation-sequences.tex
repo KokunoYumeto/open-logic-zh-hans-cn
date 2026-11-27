@@ -1,0 +1,246 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: formation-sequences
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{syn}{fseq}
+
+\olsection{形成序列}
+
+用归纳定义来定义!!{formula}，再用与之配套的归纳法证明!!{formula}的性质，
+是一种优雅而高效的做法。不过，从更自下而上、逐步构造的角度考察
+!!{formula}也很有用；这里借助\emph{形成序列}这一概念来这样做。
+%
+为了说明如何用这种方式引入项和!!{formula}而无须诉诸其归纳定义，我们先
+引入由某个语言~$\Lang L$ 的符号组成的任意符号串这一概念。
+
+\begin{defn}[符号串]
+\ollabel{defn:string}
+设 $\Lang L$ 是一阶语言。\emph{$\Lang L$-符号串}是由~$\Lang L$ 的符号
+组成的有限序列。若上下文已经明确固定语言~$\Lang L$，常把 $\Lang L$-符号串
+简称为\emph{符号串}。
+\end{defn}
+
+\begin{ex}
+对任何一阶语言 $\Lang L$，所有 $\Lang L$-!!{formula}都是 $\Lang L$-符号串，
+反之却不成立。例如，\[)(\Obj v_0\lif\lexists\] 是 $\Lang L$-符号串，但
+不是 $\Lang L$-!!{formula}。
+\end{ex}
+
+\begin{defn}[项的形成序列]
+\ollabel{defn:fseq-trm}
+由 $\Lang L$-符号串组成的有限序列 $\tuple{t_0,\dotsc,t_n}$ 称为项 $t$
+的\emph{形成序列}，若 $t \ident t_n$，并且对所有 $i \leq n$，要么 $t_i$
+是!!a{variable}或!!a{constant}，要么 $\Lang L$ 含有一个 $k$ 元
+!!{function}~$f$，且存在 $m_0,\dotsc,m_{k-1} < i$，使得
+$t_i \ident f(t_{m_0},\dotsc,t_{m_{k-1}})$。需要加以区分时，把项的形成序列
+称为\emph{项形成序列}。
+\end{defn}
+
+\begin{ex}
+序列
+\[
+    \tuple{\Obj c_0, \Obj v_0, \Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}, \Atom{\Obj f^1_0}{\Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}}}
+\]
+是项 $\Atom{\Obj f^1_0}{\Atom{\Obj
+f^2_0}{\Obj c_0, \Obj v_0}}$ 的形成序列；下列序列也是：
+\[
+    \tuple{\Obj v_0, \Obj c_0, \Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}, \Atom{\Obj f^1_0}{\Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}}}.
+\]
+\end{ex}
+
+\begin{defn}[公式的形成序列]
+\ollabel{defn:fseq-frm}
+由 $\Lang L$-符号串组成的有限序列 $\tuple{!A_0,\dotsc,!A_n}$ 称为
+~$!A$ 的\emph{形成序列}，若 $!A \ident !A_n$，并且对所有 $i \leq n$，
+要么 $!A_i$ 是原子!!{formula}，要么存在 $j,k < i$ 和!!a{variable}~$x$，
+使下列条件之一成立：
+\begin{enumerate}
+    \tagitem{prvNot}{$!A_i \ident \lnot !A_j$.}{}%
+    \tagitem{prvAnd}{$!A_i \ident (!A_j \land !A_k)$.}{}%
+    \tagitem{prvOr}{$!A_i \ident (!A_j \lor !A_k)$.}{}%
+    \tagitem{prvIf}{$!A_i \ident (!A_j \lif !A_k)$.}{}%
+    \tagitem{prvIff}{$!A_i \ident (!A_j \liff !A_k)$.}{}%
+    \tagitem{prvAll}{$!A_i \ident \lforall[x][!A_j]$.}{}%
+    \tagitem{prvEx}{$!A_i \ident \lexists[x][!A_j]$.}{}%
+\end{enumerate}
+需要加以区分时，把公式的形成序列称为\emph{公式形成序列}。
+\end{defn}
+
+\begin{ex}
+\[
+\tuple{
+    \Atom{\Obj A^1_0}{\Obj v_0},
+    \Atom{\Obj A^1_1}{\Obj c_1},
+    (\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0}),
+    \lexists[\Obj v_0][(\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0})]
+}
+\]
+是 $\lexists[\Obj v_0][(\Atom{\Obj A^1_1}{\Obj
+c_1} \land \Atom{\Obj A^1_0}{\Obj v_0})]$ 的形成序列；下列序列也是：
+\begin{multline*}
+\tuple{
+    \Atom{\Obj A^1_0}{\Obj v_0},
+    \Atom{\Obj A^1_1}{\Obj c_1},
+    (\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0}),
+    \Atom{\Obj A^1_1}{\Obj c_1},\\
+    \lforall[\Obj v_1][\Atom{\Obj A^1_0}{\Obj v_0}],
+    \lexists[\Obj v_0][(\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0})]
+}.
+\end{multline*}
+%
+从第二个例子可见，形成序列可能含有“冗余项”：多余的、或对构造没有贡献的
+!!{formula}。
+\end{ex}
+
+\begin{prop}\ollabel{prop:formed}
+每个!!{formula}~$!A$（属于~$\Frm[L]$）都有形成序列。
+\end{prop}
+
+\begin{proof}
+假设 $!A$ 是原子公式。则序列 $\tuple{!A}$ 是~$!A$ 的形成序列。
+%
+再假设 $!B$ 和~$!C$ 分别有形成序列
+$\tuple{!B_0,\dotsc,!B_n}$ 和 $\tuple{!C_0,\dotsc,!C_m}$
+。
+%
+\begin{enumerate}
+  \tagitem{prvNot}{若 $!A \ident \lnot !B$，则
+      $\tuple{!B_0,\dotsc,!B_n,\lnot !B_n}$ 是~$!A$ 的形成序列。}{}
+  \tagitem{prvAnd}{若 $!A \ident (!B \land !C)$，则
+      $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \land !C_m)}$
+      是~$!A$ 的形成序列。}{}
+  \tagitem{prvOr}{若 $!A \ident (!B \lor !C)$，则
+      $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lor !C_m)}$
+      是~$!A$ 的形成序列。}{}
+  \tagitem{prvIf}{若 $!A \ident (!B \lif !C)$，则
+      $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lif !C_m)}$
+      是~$!A$ 的形成序列。}{}
+  \tagitem{prvIff}{若 $!A \ident (!B \liff !C)$，则
+      $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \liff !C_m)}$
+      是~$!A$ 的形成序列。}{}
+  \tagitem{prvAll}{若 $!A \ident \lforall[x][!B]$，则
+      $\tuple{!B_0,\dotsc,!B_n,\lforall[x][!B_n]}$ 是~$!A$ 的形成序列。}{}
+  \tagitem{prvEx}{若 $!A \ident \lexists[x][!B]$，则
+      $\tuple{!B_0,\dotsc,!B_n,\lexists[x][!B_n]}$ 是~$!A$ 的形成序列。}{}
+\end{enumerate}
+由!!{formula}的归纳原理，每个!!{formula}都有形成序列。
+\end{proof}
+
+还可以证明逆命题。这一点很重要，因为它表明定义公式的两种方式等价：二者
+给出相同的结果。它还意味着，可以对形成序列的长度作普通归纳，以证明关于
+公式的定理。
+
+\begin{lem}
+\ollabel{lem:fseq-init}
+假设 $\tuple{!A_0,\dotsc,!A_n}$ 是~$!A_n$ 的形成序列，且 $k \leq n$。
+则 $\tuple{!A_0,\dotsc,!A_k}$ 是~$!A_k$ 的形成序列。
+\end{lem}
+
+\begin{proof}
+留作习题。
+\end{proof}
+
+\begin{prob}
+证明\olref[fol][syn][fseq]{lem:fseq-init}。
+\end{prob}
+
+\begin{thm}
+\ollabel{thm:fseq-frm-equiv}
+$\Frm[L]$ 是所有满足如下条件的 $\Lang L$-符号串~$!A$ 组成的集合：存在
+~$!A$ 的公式形成序列。
+\end{thm}
+
+\begin{proof}
+令 $F$ 为语言~$\Lang L$ 中所有具有形成序列的符号串组成的集合。我们已在
+\olref[fol][syn][fseq]{prop:formed}中看到 $\Frm[L] \subseteq F$，现在证明
+反向包含。
+
+假设 $!A$ 有形成序列 $\tuple{!A_0,\dotsc,!A_n}$。证明
+$!A \in \Frm[L]$，方法是对~$n$ 作强归纳。归纳假设是：每个具有长度
+$m < n$ 的形成序列的符号串
+都属于 $\Frm[L]$。按形成序列的定义，要么 $!A \ident !A_n$ 是原子的，
+要么必存在 $j,k < n$，使下列情形之一成立：
+\begin{enumerate}
+    \tagitem{prvNot}{$!A \ident \lnot !A_j$.}{}%
+    \tagitem{prvAnd}{$!A \ident (!A_j \land !A_k)$.}{}%
+    \tagitem{prvOr}{$!A \ident (!A_j \lor !A_k)$.}{}%
+    \tagitem{prvIf}{$!A \ident (!A_j \lif !A_k)$.}{}%
+    \tagitem{prvIff}{$!A \ident (!A_j \liff !A_k)$.}{}%
+    \tagitem{prvAll}{$!A \ident \lforall[x][!A_j]$.}{}%
+    \tagitem{prvEx}{$!A \ident \lexists[x][!A_j]$.}{}%
+\end{enumerate}
+现在分情形论证。若 $!A$ 是原子的，则
+$!A_n \in \Frm[L]$。否则，假设
+$!A \ident (!A_j \land !A_k)$。由
+\olref[fol][syn][fseq]{lem:fseq-init},
+$\tuple{!A_0,\dotsc,!A_j}$ 和 $\tuple{!A_0,\dotsc,!A_k}$ 分别是
+$!A_j$ 和~$!A_k$ 的形成序列。由于它们是~$!A$ 的形成序列的真初始子序列，
+二者长度都小于~$n$。所以由归纳假设，$!A_j$ 和~$!A_k$ 都属于~$\Frm[L]$；
+再由!!a{formula}的定义，$(!A_j \land !A_k)$ 也属于其中。其他情形同理。
+\end{proof}
+
+项的形成序列具有与!!{formula}形成序列类似的性质。
+
+\begin{prop}
+\ollabel{prop:fseq-trm-equiv}
+$\Trm[L]$ 是所有满足如下条件的 $\Lang L$-符号串 $t$ 组成的集合：存在
+~$t$ 的项形成序列。
+\end{prop}
+
+\begin{proof}
+留作习题。
+\end{proof}
+
+\begin{prob}
+证明\olref[fol][syn][fseq]{prop:fseq-trm-equiv}。
+提示：采用与\olref[fol][syn][fseq]{thm:fseq-frm-equiv}的证明类似的策略。
+\end{prob}
+
+形成序列中可能出现两类“冗余项”：重复元素，以及与公式或项的构造无关的
+元素。考察极小形成序列，可以排除这两类冗余。
+
+\begin{defn}[极小形成序列]
+\ollabel{defn:minimal-fseq}
+形成序列 $\tuple{!A_0, \ldots, !A_n}$（属于公式~$!A$）称为~$!A$ 的
+\emph{极小形成序列}，若对每个其他形成序列~$s$（属于~$!A$），$s$ 的长度都
+大于或等于~$n+1$。
+
+类似地，形成序列 $\tuple{t_0, \ldots, t_n}$（属于项~$t$）称为~$t$ 的
+\emph{极小形成序列}，若对每个其他形成序列~$s$（属于~$t$），$s$ 的长度都
+大于或等于~$n+1$。
+\end{defn}
+
+请注意，一个公式或项可以有不止一个极小形成序列，但这些序列所含的符号串
+完全相同。
+
+\begin{prop}
+\ollabel{prop:subformula-equivs}
+下列条件等价：
+\begin{enumerate}
+    \item $!B$ 是~$!A$ 的!!{subformula}。
+    \item $!B$ 出现在~$!A$ 的每个形成序列中。
+    \item $!B$ 出现在~$!A$ 的某个极小形成序列中。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+留作习题。
+\end{proof}
+
+\begin{prob}
+证明\olref[fol][syn][fseq]{prop:subformula-equivs}。
+\end{prob}
+
+\begin{history}
+雷蒙德·斯穆里安在其教材\emph{《一阶逻辑》}
+\ifdefined\OLFocusedSyntaxBuild（Smullyan，1968）\else\citep{Smullyan1968}\fi
+中引入了形成序列。形成序列的其他性质由
+\ifdefined\OLFocusedSyntaxBuild Zuckerman（1973）\else\citet{Zuckerman1973}\fi
+建立。
+\end{history}
+
+\end{document}

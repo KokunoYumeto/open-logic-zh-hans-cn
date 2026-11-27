@@ -1,0 +1,175 @@
+% Part: proof-theory
+% Chapter: proof-search
+% Section: tableaux
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{ps}{tab}
+
+\olsection{语义树}
+
+语义树系统是一类与相继式演算密切相关的!!{proof}系统，尤其适合由手工或
+软件进行证明搜索。语义树中的!!a{proof}不是由相继式构成的树，而是由
+!!{formula}构成的树；但与自然演绎不同，其规则对应着相继式演算的规则。
+一份语义树!!{proof}实质上是在显式搜索一个模型。因此，语义树也有
+\emph{语义表}或\emph{真值树}之称。
+
+\emph{带符号语义树}是由带符号!!{formula}构成的树；带符号公式可以形如
+$\sFmla{\True}{!A}$ 或 $\sFmla{\False}{!A}$。树向下生长，其顶端写下说明
+我们要!!{prove}什么的!!{formula}。例如，为了!!{prove}相继式
+$!A, !B \Sequent !C, !D$，起始处应写
+$\sFmla{\True}{!A}, \sFmla{\True}{!B},
+\sFmla{\False}{!C}, \sFmla{\False}{!D}$。任何使 $!A$ 和 $!B$ 为真、
+$!C$ 和 $!D$ 为假的!!^a{structure}，都会表明
+$!A, !B \Sequent !C, !D$ 并非有效相继式。
+
+语义树的叶节点（最下方的节点）可由分支扩展规则延伸：规则或者在同一分支上
+添加节点，或者在其下添加两个兄弟节点，把该分支分成两个新分支。这些规则可
+应用于同一分支上位于叶节点之上的任一带符号!!{formula}。经典语义树系统
+\Log{Tc} 的分支扩展规则见 \olref{tab:Tc}。
+
+\subfile{rules-Tc}
+
+可以看出，这些规则恰是将 \Log{G3c} 的规则上下倒置；符号 $\True$ 与
+$\False$ 分别表示某个!!a{formula}在相继式左侧或右侧充当主公式。
+
+若语义树的一条分支同时含有 $\sFmla{\True}{!A}$ 与
+$\sFmla{\False}{!A}$，则称该分支\emph{闭合}。若每条分支都闭合，则称
+整棵语义树闭合。例如，下面给出相继式
+$!A \lor (!B \land !C) \Sequent (!A \lor !B) \land (!A \lor !C)$
+的一棵子句语义树；也就是说，它以
+$\sFmla{\True}{!A \lor (!B \land !C)}$ 和
+$\sFmla{\False}{(!A \lor !B) \land (!A \lor !C)}$ 起始：
+\begin{oltableau}
+  [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
+    just=\TAss, checked
+    [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
+        (\formula{A} \lor \formula{C})}, just=\TAss, checked
+      [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{C}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+      ]
+      [\sFmla{\True}{\formula{B} \land \formula{C}},
+        just={\TRule{\True}{\lor}[1]}, checked
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\True}{\formula{B}},
+            just={\TRule{\True}{\land}[3]}, move by=2
+            [\sFmla{\True}{\formula{C}},
+              just={\TRule{\True}{\land}[3]}
+              [\sFmla{\False}{\formula{A}},
+                just={\TRule{\False}{\lor}[4]}
+                [\sFmla{\False}{\formula{B}},
+                  just={\TRule{\False}{\lor}[4]},close
+                ]
+              ]
+            ]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\True}{\formula{B}},
+            just={\TRule{\True}{\land}[3]}, move by=2
+              [\sFmla{\True}{\formula{C}},
+                just={\TRule{\True}{\land}[3]}
+                [\sFmla{\False}{\formula{A}},
+                  just={\TRule{\False}{\lor}[4]}
+                  [\sFmla{\False}{\formula{C}},
+                  just={\TRule{\False}{\lor}[4]},close
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+\end{oltableau}
+
+勾号表示相应规则已在该带符号!!a{formula}下方的所有分支上应用。符号
+$\otimes$ 表示一条分支已经闭合。规则后的行号指明该规则应用于哪个带符号
+!!{formula}，即同一分支上所标行号处的!!{formula}。
+
+用语义树进行证明搜索很容易。我们分阶段生成一棵语义树。在第 $0$ 阶段，只需
+把起始!!{formula}写在树顶。在第 $n+1$ 阶段，对每个叶节点执行如下步骤：找出
+尚未打勾的第一个（最靠上的）带符号公式，并对它应用分支扩展规则。当这条规则
+已在所有包含该带符号公式的分支上应用后，给它打勾。（上例正是用此算法生成的。）
+
+形如 $\sFmla{\True}{\lforall[x][!B(x)]}$ 与
+$\sFmla{\False}{\lexists[x][!B(x)]}$ 的带符号!!{formula}永不打勾，
+因此必须特殊处理。若分支上出现此类公式，我们必须保证最终对每个适用项都应用
+$\TRule{\True}{\lforall}$ 或 $\TRule{\False}{\lexists}$ 规则。例如，
+可以在每个阶段、每条分支上对所有此类公式应用相应规则（先处理不属于这两类的
+最上方未打勾带符号!!{formula}）。所用的项 $t$ 是满足如下条件的第一个项：它可
+由分支上已经出现的!!{constant}（若没有!!{constant}，则使用 $\Obj c_0$）以及
+起始!!{formula}中出现的!!{function}构成，并且相应的带符号!!{formula}
+$\sFmla{\True}{!B(t)}$ 或 $\sFmla{\False}{!B(t)}$ 尚未出现在该分支上。
+若本阶段不存在这样的新项，就暂时跳过该公式。
+
+若这一证明搜索没有生成闭合语义树，则它要么含有一条有限的开放饱和分支，其中
+所有普通的非原子!!{formula}均已打勾，而且当前所需的每个量词实例均已出现；
+要么生成一棵无限的有限分支树，而该树必含一条无限分支。与
+\olref[cpl]{sec} 中一样，我们可以定义!!a{structure}~$\Struct{M}$，使得：
+若 $\sFmla{\True}{!A}$ 出现在该分支上，则 $\Sat{M}{!A}$；若
+$\sFmla{\False}{!A}$ 出现在该分支上，则 $\Sat/{M}{!A}$。（取
+$\Theta = \Setabs{!A}{\sFmla{\True}{!A} \text{在该分支上}}$ 以及
+$\Xi = \Setabs{!A}{\sFmla{\False}{!A} \text{在该分支上}}$。）
+
+给每个节点指派一个相继式，就能很容易地把由这种证明搜索方法生成的语义树转换为
+\Log{G3c} 证明。若起始公式对应相继式 $\Gamma \Sequent \Delta$，就用
+$\Gamma \Sequent \Delta$ 标记每个起始公式。若分支因把分支扩展规则应用于
+带符号!!{formula} $\sFmla{\True}{!A}$ 而延伸，则把叶节点标记为
+$!A, \Pi \Sequent \Lambda$；若规则应用于带符号!!{formula}
+$\sFmla{\False}{!A}$，则把叶节点标记为 $\Pi \Sequent \Lambda, !A$。
+语义树在何处应用 $\TRule{\True}{\star}$ 规则，就对相继式应用
+$\LeftR{\star}$ 规则（以 $!A$ 为主公式）；在何处应用
+$\TRule{\False}{\star}$ 规则，就应用 $\RightR{\star}$ 规则。该规则的前提
+就是语义树中相应新增节点所标记的相继式。当一棵语义树因
+$\sFmla{\True}{!A}$ 与 $\sFmla{\False}{!A}$ 而闭合时，最终叶节点的标记
+将是形如 $!A, \Pi \Sequent \Lambda, !A$ 的相继式。语义树中有些相邻节点
+会被指派同一相继式；删去这些重复节点。例如，上述语义树转换成如下!!{proof}：
+\[\small
+\Axiom$!A \fCenter !A, !B$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!A \fCenter !A \lor !B$
+\Axiom$!A \fCenter !A, !C$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!A \fCenter !A \lor !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!A \fCenter (!A \lor !B) \land (!A \lor !C)$
+\Axiom$!B, !C \fCenter !A, !B$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!B, !C \fCenter !A \lor !B$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C \fCenter !A \lor !B$
+\Axiom$!B, !C \fCenter !A, !C$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!B, !C \fCenter !A \lor !C$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C \fCenter !A \lor !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!B \land !C \fCenter (!A \lor !B) \land
+(!A \lor !C)$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!A \lor (!B \land !C) \fCenter (!A \lor !B) \land
+(!A \lor !C)$
+\DisplayProof
+\]
+
+\end{document}

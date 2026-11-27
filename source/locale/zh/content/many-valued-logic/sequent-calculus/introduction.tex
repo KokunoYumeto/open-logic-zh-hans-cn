@@ -1,0 +1,76 @@
+% Part: many-valued-logic
+% Chapter: sequent-calculus
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mvl}{seq}{int}
+
+\olsection{导论}
+
+经典逻辑的相继式演算是一种高效而简洁的!!{derivation}系统。如果一个多值逻辑
+由真值数目有限的矩阵定义，即~$V$ 是有限集，那么就可以为它给出一套相继式
+演算。构造方法来自对经典情形中相继式的含义和推理规则形式的考察。
+
+先回顾相继式
+\begin{align*}
+    !A_1, \dots, !A_m & \Sequent !B_1, \dots, !B_n
+\intertext{可以解释为!!{formula}}
+    (!A_1 \land \cdots \land !A_m) & \lif (!B_1 \lor \cdots \lor
+!B_n)
+\end{align*}
+换言之，!!^a{valuation}~$\pAssign{v}$ \emph{满足}相继式
+$\Gamma\Sequent\Delta$，当且仅当存在~$!A\in\Gamma$ 使
+$\pValue{v}(!A)=\False$，或者存在~$!A\in\Delta$ 使
+$\pValue{v}(!A)=\True$。按这种解释，初始相继式
+$!A\Sequent !A$ 总被满足，因为或者~$\pValue{v}(!A)=\True$，或者
+$\pValue{v}(!A)=\False$。
+
+下面是~$\Log{LK}$ 中条件联结词的推理规则，其中省略了旁公式
+$\Gamma$ 和~$\Delta$：
+
+\begin{defish}
+    \Axiom$ \fCenter !A$
+    \Axiom$ !B \fCenter $
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$ !A \lif !B \fCenter $
+    \DisplayProof
+    \hfill
+    \Axiom$ !A \fCenter !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$ \fCenter !A \lif !B $
+    \DisplayProof
+\end{defish}
+
+应用上述相继式语义解释，可以把~$\LeftR{\lif}$ 规则读作：若
+$\pValue{v}(!A)=\True$ 且~$\pValue{v}(!B)=\False$，则
+$\pValue{v}(!A\lif !B)=\False$。类似地，$\RightR{\lif}$ 规则说：
+若~$\pValue{v}(!A)=\False$ 或~$\pValue{v}(!B)=\True$，则
+$\pValue{v}(!A\lif !B)=\True$。事实上，这两个条件命题都是双条件命题。
+对于标准形式的~$\LeftR{\land}$ 和~$\RightR{\lor}$ 规则，相应的条件命题
+并不是双条件命题；不过，它们有如下替代形式，使相应条件成为双条件：
+
+\begin{defish}
+    \Axiom$!A, !B, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \hfill
+    \Axiom$ \Gamma \fCenter \Delta, !A, !B$
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
+    \DisplayProof
+\end{defish}
+
+把这个基本思想用于一个~$n$ 值逻辑，便得到具有~$n$ 个位置而不是两个位置的
+相继式演算，每个位置对应一个真值。对于
+$V=\{\False,\Undef,\True\}$ 的三值逻辑，相继式是表达式
+$\Gamma\mid\Pi\mid\Delta$。它在!!a{valuation}~$\pAssign v$ 中被满足，
+当且仅当存在~$!A\in\Gamma$ 使~$\pValue{v}(!A)=\False$，或存在
+$!A\in\Delta$ 使~$\pValue{v}(!A)=\True$，或存在~$!A\in\Pi$ 使
+$\pValue{v}(!A)=\Undef$。因此，初始相继式
+$!A\mid !A\mid !A$ 总被满足。
+
+\end{document}

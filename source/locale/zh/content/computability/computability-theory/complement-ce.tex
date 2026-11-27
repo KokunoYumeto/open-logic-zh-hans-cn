@@ -1,0 +1,54 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: complement-ce
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{cmp}
+\olsection{可计算枚举集合对补运算不封闭}
+
+设 $A$ 可计算枚举。$A$ 的补集 $\Complement{A}=\Nat\setminus A$ 是否
+也总是可计算枚举？下面的定理及其推论表明，答案是否定的。
+
+\begin{thm}
+\ollabel{thm:ce-comp}
+设 $A$ 为任意自然数集合。则 $A$ 可计算，当且仅当 $A$ 与
+$\Complement{A}$ 都可计算枚举。
+\end{thm}
+
+\begin{proof}
+正向很容易：若 $A$ 可计算，则 $\Complement{A}$ 也可计算
+（$\Char{A}=1\tsub\Char{\Complement{A}}$），因而二者都可计算枚举。
+
+反过来，设 $A$ 与~$\Complement{A}$ 都可计算枚举。令 $A$ 为
+$\cfind{d}$ 的定义域，$\Complement{A}$ 为~$\cfind{e}$ 的定义域，并定义
+\[
+h(x)=\umin{s}{(T(d,x,s)\lor T(e,x,s))}.
+\]
+换言之，在输入~$x$ 上，$h$ 搜索~$\cfind{d}$ 或~$\cfind{e}$ 的停机
+计算。若 $x\in A$，第一种搜索就会成功；若 $x\in\Complement{A}$，
+第二种搜索就会成功。因此 $h$ 是全可计算函数。现在，对每个~$x$，都有
+$x\in A$ 当且仅当 $T(d,x,h(x))$，也就是当且仅当有定义的是
+$\cfind{d}$。由于 $T(d,x,h(x))$ 是可计算关系，$A$ 可计算。
+\end{proof}
+
+\begin{explain}
+用非形式的计算语言更容易理解这里发生的事情：要判定 $A$，就在输入 $x$
+上同时搜索~$\cfind{d}$ 与~$\cfind{e}$ 的停机计算。二者必有一个停机；
+若停机的是 $\cfind{d}$，则 $x\in A$，否则 $x\in\Complement{A}$。
+\end{explain}
+
+\begin{cor}
+\ollabel{cor:comp-k}
+$\Complement{K_0}$ 不可计算枚举。
+\end{cor}
+
+\begin{proof}
+已知 $K_0$ 可计算枚举但不可计算。若 $\Complement{K_0}$ 也可计算枚举，
+则由 \olref{thm:ce-comp}，$K_0$ 可计算，这与
+\olref[ncp]{thm:K-0} 矛盾。
+\end{proof}
+
+\end{document}

@@ -1,0 +1,80 @@
+% Part: history
+% Chapter: set-theory
+% Section: limits
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+	
+\olfileid[zh]{his}{set}{limits}	
+
+\olsection{极限的严格定义}
+	
+如今，解决上述问题的标准办法是摆脱无穷小量。下面说明具体做法。
+
+我们已经看到，$\beta$ 越小，对斜率的近似就越好。事实上，当 $\beta$
+任意接近 $0$ 时，相应差商的值便无限趋近于我们所求的斜率。因此，我们不必
+考虑在 $\beta = 0$ \emph{时}会发生什么，只须考察该差商在 $\beta$ 趋近
+$0$ 时的\emph{变化趋势}。
+
+这样一来，一般性任务便是说明如下形式的断言究竟是什么意思：
+\begin{center}
+当 $x$ 趋近 $c$ 时，$g(x)$ 无限趋近于 $\ell$。
+\end{center}
+可以把它更紧凑地写成：
+\[
+\lim_{x \rightarrow c}g(x) = \ell.
+\]
+19世纪，魏尔斯特拉斯在柯西早期工作的基础上，为这个表达式给出了完全严格的
+定义。其思想正是：只要让 $x$ 适当地接近~$c$，就能使 $g(x)$ 任意接近
+~$\ell$。更准确地说，我们约定
+$\lim_{x \rightarrow c} g(x) = \ell$ 意味着：
+\[
+(\forall\epsilon > 0)(\exists \delta > 0)\forall x
+\left(0 < |x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
+\]
+这里的竖线表示绝对值。也就是说，当 $x \geq 0$ 时 $|x| = x$，而当
+$x < 0$ 时 $|x| =-x$；这个函数的图像如下：
+\begin{center}
+	\begin{tikzpicture}[scale=1]
+	\draw[->, gray] (-2.5,0) -- (2.5,0) node[right] {$x$};
+	\draw[->, gray] (0,-.2) -- (0,2.5) node[above] {$|x|$};
+	
+	\foreach \x/\xtext in {-2/-2, -1,1, 1/1, 2/2}
+	\draw[shift={(\x,0)}] (0pt,2pt) -- (0pt,-2pt) node[below] {{$\xtext$}};
+	
+	\foreach \y/\ytext in {1/1, 2/2}
+	\draw[shift={(0,\y)}] (2pt,0pt) -- (-2pt,0pt) node[left] {{$\ytext$}};
+	
+	\draw[thick] (-2.5, 2.5)--(0,0)--(2.5, 2.5);
+	\end{tikzpicture}
+\end{center}
+因此，这个定义粗略地说就是：可以选取与~$c$ 相距不足 $\delta$ 的自变量
+（即 $|x-c|<\delta$，并且不取 $x=c$），从而使“误差”小于
+$\epsilon$（即 $|g(x)-\ell|<\epsilon$）。
+
+定义了极限概念后，我们就可以彻底避开无穷小量，约定 $f$ 在 $c$ 处的斜率
+由下式给出：
+\[
+	{f}'(c) = \lim_{x \rightarrow 0}\left(\frac{f(c +x) - f(c)}{x}\right)
+	\text{，只要该极限存在。}
+\]
+不过，必须明白为什么定义中要加上“只要该极限存在”这一限制。举一个简单例子：
+考虑刚才画过图像的 $f(x)=|x|$。显然，$f'(0)$ 没有良定义：从“右侧”
+趋近 $0$ 时，斜率始终为 $1$；从“左侧”趋近 $0$ 时，斜率始终为 $-1$；
+所以极限不存在。因此还可以说，函数~$f$ 在~$x$ 处\emph{可微}（differentiable），当且仅当
+这样的极限存在。
+
+我们已经看到怎样用\emph{极限}概念处理微分。同一个概念还可以用来定义
+\emph{连续}函数。（实际上，玻尔查诺到1817年已经认识到这一点。）柯西--
+魏尔斯特拉斯对连续性的处理如下。粗略地说，若想让函数输出达到某一精度，
+只须要求输入达到相应精度便能保证这一点，那么函数~$f$（在某一点）连续。
+更准确地说：若当 $x$ 趋近于零时，$f(c+x)$ 与 $f(c)$ 之差趋近于 $0$，
+则 $f$ 在 $c$ 处连续。换言之，$f$ 在 $c$ 处\emph{连续}，当且仅当
+$f(c)=\lim_{x\rightarrow c}f(x)$。
+
+若再深入下去，就会从本书的集合论主题转入实分析。因此，我们在这里停下，
+概括所得的教训：19世纪，数学家借助严格定义的\emph{极限}概念，学会了在
+不使用无穷小量的情况下开展分析。
+
+\end{document}

@@ -1,0 +1,36 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: first-incompleteness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{tcp}{inc}
+
+\olsection{$\Th{Q}$ 没有完备、一致且!!^{axiomatizable}的扩张}
+
+\begin{thm}
+\ollabel{thm:first-incompleteness}
+不存在~$\Th{Q}$ 的完备、一致且!!{axiomatizable}的扩张。
+\end{thm}
+
+\begin{proof}
+我们已经知道，$\Th{Q}$ 没有一致且可判定的扩张。但如果~$\Th{T}$ 完备
+并且!!{axiomatized}，那么它可判定。
+\end{proof}
+
+\begin{explain}
+这个定理已经很接近哥德尔在~1931 年对第一不完备性定理的原始表述。除较现代
+的术语外，关键差别有两点：哥德尔使用“$\omega$-一致”而非“一致”；而且当时
+形式化的可计算性概念尚未建立，所以他还不能在完全一般的意义下说
+“!!{axiomatizable}”。在随后十年中，包括哥德尔在内的研究者发展了各种
+可计算性形式模型；这样做的一个重要目的，正是刻画哪些理论会出现哥德尔现象。
+
+该定理说，完备性、一致性和!!{axiomatizability}不可能兼得。不过放弃其中
+任意一项，另外两项就可以同时满足：$\Th{Q}$ 一致且可计算公理化（computably axiomatizable），但不完备；
+不一致理论完备且可计算公理化，例如以
+$\{\eq/[\Obj 0][\Obj 0]\}$ 为公理，但不一致；算术真句子集完备且一致，
+但不能可计算公理化。
+\end{explain}
+\end{document}

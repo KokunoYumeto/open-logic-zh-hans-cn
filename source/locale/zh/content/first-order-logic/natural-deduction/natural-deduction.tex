@@ -1,0 +1,55 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+
+\documentclass[../../../include/open-logic-chapter]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olchapterid[zh]{fol}{ntd}
+       \olchapter{fol}{ntd}{自然演绎}}
+      {\olchapterid[zh]{pl}{ntd}
+       \olchapter{pl}{ntd}{自然演绎}}
+
+\begin{editorial}
+本章介绍根岑—普拉维茨风格的自然演绎系统。
+  
+若要包含或排除把自然演绎视为证明系统的相关材料，请使用“prfND”标签。
+\end{editorial}
+
+\olimport{rules-and-proofs}
+
+\olimport{propositional-rules}
+
+\iftag{FOL}{%
+  \olimport{quantifier-rules}
+}{}
+
+\olimport{derivations}
+
+\olimport{proving-things}
+
+\iftag{FOL}{%
+  \olimport{proving-things-quant}
+}{}
+
+\olimport{proof-theoretic-notions}
+
+\olimport{provability-consistency}
+
+\olimport{provability-propositional}
+
+\iftag{FOL}{%
+  \olimport{provability-quantifiers}
+}{}
+
+\olimport{soundness}
+
+\iftag{FOL}{%
+  \olimport{identity}
+  \olimport{soundness-identity}
+}{}
+
+\OLEndChapterHook
+
+\end{document}

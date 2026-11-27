@@ -1,0 +1,189 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: checking-details
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+
+\begin{document}
+	
+\olfileid[zh]{sfr}{arith}{check}
+\olsection{有序环与有序域}
+
+在本章中，我们一直声称某些定义会“按其应有的方式”运作。在这个技术附录
+中，将明确说明这句话的含义，并（概述如何）证明这些定义确实“正确”运作。
+
+在 \olref[int]{sec} 中，我们定义了 $\Int$ 上的加法和乘法。现在要证明，按
+照这些定义，它们赋予 $\Int$ 我们“希望”它具有的结构。具体来说，这种结构
+就是交换环（commutative ring）。
+
+\begin{defn}
+	\emph{交换环}是一个集合 $S$，配有指定的元素 $0$ 和 $1$ 以及运算 $+$ 和
+	$\times$，并满足以下八个公式：
+	\begin{align*}
+		\emph{结合律}&&a + (b+ c) & = (a + b) + c \\
+		&& (a \times b) \times c & = a \times (b\times c)\\
+		\emph{交换律}&&a + b &= b+ a  \\
+		&&  a \times b&= b\times a\\ 
+		\emph{单位元}&&a + 0 &= a \\
+		&& a \times 1 &= a\\
+		\emph{加法逆元}&&(\exists b\in S)0&=a + b\\
+		\emph{分配律}&&a \times (b+ c ) &= (a \times b) + (a \times c)
+	\end{align*}
+	这里默认所有变量都受限于 $S$ 上的全称量词。还要注意，此处的元素 $0$
+	和~$1$ 不必就是同名的自然数。
+\end{defn}
+
+因此，要核验整数构成交换环，只须核验上述八个条件。每个条件都不{难}证明，
+但逐一处理有些繁琐。例如，下面证明加法的\emph{结合律}（associativity）：
+
+\begin{proof}
+任取 $i, j, k \in \Int$。于是存在
+$a_1, b_1, a_2, b_2, a_3, b_3 \in \Nat$，使得
+$i = \equivrep{a_1, b_1}{}$、$j = \equivrep{a_2,b_2}{}$ 且
+$k = \equivrep{a_3, b_3}{}$。（为了易读，这里写
+“$\equivrep{x, y}{}$”而不写“$\equivrep{x, y}{\Intequiv}$”；本节将始终采用
+这种简写。）现在：
+\begin{align*}
+	i + (j + k) &= \equivrep{a_1, b_1}{}+(\equivrep{a_2, b_2}{} + \equivrep{a_3, b_3}{}) \\
+	&= \equivrep{a_1,  b_1}{} + \equivrep{a_2+a_3, b_2+b_3}{}\\
+	&= \equivrep{a_1 + (a_2 + a_3), b_1 + (b_2 + b_3)}{}\\
+	&= \equivrep{(a_1 + a_2) + a_3, (b_1 + b_2) + b_3}{}\\
+	&= \equivrep{a_1 + a_2, b_1 + b_2}{} + \equivrep{a_3, b_3}{}\\
+	&= (\equivrep{a_1, b_1}{} + \equivrep{a_2, b_2}{}) + \equivrep{a_3, b_3}{}\\
+	&= (i+j) + k
+\end{align*}
+这里可以自由使用 $\Nat$ 上加法的性质。
+\end{proof}
+
+同样，下面证明\emph{加法逆元}（additive inverse）条件：
+
+\begin{proof}
+任取 $i \in \Int$，于是 $i = \equivrep{a,b}{}$，其中
+$a,b \in \Nat$。令 $j = \equivrep{b,a}{} \in \Int$。利用自然数的
+性质，$(a+b) + 0 = 0 + (a+b)$，所以根据定义，
+$\tuple{a+b, b+a} \sim_\Int \tuple{0,0}$，从而
+$\equivrep{a+b, b+a}{} = \equivrep{0, 0}{} = 0_\Int$。因此现在
+$i + j = \equivrep{a,b}{}+\equivrep{b,a}{}=\equivrep{a+b, b+a}{}=
+\equivrep{0, 0}{} = 0_\Int$。
+\end{proof}
+
+下面再证明\emph{分配律}（distributivity）：
+
+\begin{proof}
+与上面一样，任取 $i = \equivrep{a_1, b_1}{}$、
+$j = \equivrep{a_2,b_2}{}$ 和 $k = \equivrep{a_3, b_3}{}$。于是：
+\begin{align*}
+	i \times (j + k) 
+	&= \equivrep{a_1, b_1}{} \times (\equivrep{a_2,b_2}{} + \equivrep{a_3, b_3}{})\\
+	&= \equivrep{a_1, b_1}{} \times \equivrep{a_2 + a_3,b_2+b_3}{}\\
+	&= \equivrep{a_1  (a_2 + a_3) + b_1  (b_2+b_3), a_1  (b_2 + b_3) + b_1 (a_2 + a_3)}{}\\
+	&= \equivrep{a_1 a_2 + a_1a_3 + b_1 b_2+b_1b_3, a_1 b_2 + a_1b_3 + a_2b_1 + a_3b_1}{}\\		
+%		&= \equivrep{a_1 a_2 + b_1b_2 + a_1a_3 + b_1 b_2+b_1b_3, a_1 b_2 + a_1b_3 + a_2b_1 + a_3b_1}{}\\		
+	&= \equivrep{a_1a_2 + b_1b_2, a_1b_2 + a_2b_1}{} + \equivrep{a_1a_3 + b_1b_3, a_1b_3 + a_3b_1}{}\\
+	&= (\equivrep{a_1, b_1}{} \times \equivrep{a_2,b_2}{}) + (\equivrep{a_1, b_1}{} \times  \equivrep{a_3, b_3}{})\\
+	&= (i \times j) + (i \times k)
+\end{align*}
+\end{proof}
+
+其余五个条件的证明留作练习。完成之后，就证明了 $\Int$ 构成交换环，也就是
+证明了按上述方式定义的加法和乘法会按其应有的方式运作。
+
+\begin{prob}
+证明：$\Int$ 是交换环。
+\end{prob}
+
+不过，任务尚未结束。除了在 $\Int$ 上定义加法和乘法之外，我们还定义了序
+关系 $\leq$，并且必须核验它也会按其应有的方式运作。更具体地说，必须证明
+$\Int$ 构成\emph{有序}环（ordered ring）。\footnote{回顾
+\olref[sfr][rel][ord]{def:linearorder}：全序是一种自反、传递、反对称且连通的
+关系。在序关系的语境中，连通性（connectivity）有时称为\emph{三歧律}（trichotomy），因为对任意 $a$ 和
+$b$，都有 $a \leq b \lor a = b \lor a \geq b$。}
+
+\begin{defn}
+\emph{有序环}是还配有全序关系 $\leq$ 的交换环，并且满足：
+\begin{align*}
+	a \leq b &\lif a + c \leq b + c\\
+	(a \leq b \land 0 \leq c) &\lif a \times c \leq b \times c
+\end{align*}
+\end{defn}
+
+\begin{prob}
+证明：$\Int$ 是有序环。
+\end{prob}
+
+与前面一样，证明按上述方式构造的~$\Int$ 是有序环虽然繁琐，却只是例行
+工作。这项工作留给读者。
+
+整数至此处理完毕。现在需要对有理数证明极其相似的结果。具体来说，按照我们
+给出的 $+$、$\times$ 和 $\leq$ 的定义，现在必须证明有理数构成有序
+\emph{域}：
+\begin{defn}\ollabel{orderedfield}
+\emph{有序域}是还满足下列条件的有序环：
+\begin{align*}
+	\emph{乘法逆元}& & (\forall a \in S \setminus \{0\})(\exists b \in S) a\times b& = 1
+\end{align*}
+\end{defn}
+
+证明了 $\Int$ 构成有序环之后，再证明 $\Rat$ 构成有序域并不困难，只是
+繁琐。
+
+\begin{prob}
+证明：$\Rat$ 是有序域。
+\end{prob}
+
+处理完整数和有理数之后，只剩实数。具体来说，需要证明 $\Real$ 构成
+\emph{完备}有序域，也就是具有完备性的有序域。
+\olref[cuts]{realcompleteness} 已经证明 $\Real$ 具有完备性。不过，仍须完成
+一项（繁琐的）核验，证明 $\Real$ 是有序域。
+
+在投入\emph{那项}繁琐练习之前，还需要核验一些更“直接”的事实。例如，必须
+保证按定义得到的 $\alpha + \beta$ 确实是一个\emph{分割}，并且这对任意分割
+$\alpha$ 和 $\beta$ 都成立。下面给出证明：
+
+\begin{proof}	
+由于 $\alpha$ 和 $\beta$ 都是分割，
+$\alpha + \beta = \Setabs{p + q}{p \in \alpha \land q \in \beta}$ 是
+$\Rat$ 的非空真子集。现在假设 $x < p + q$，其中 $p \in \alpha$ 且
+$q \in \beta$。于是 $x - p < q$，所以
+$x - p \in \beta$，进而 $x = p + (x - p) \in \alpha + \beta$。因此
+$\alpha + \beta$ 是 $\Rat$ 的初始段。最后，对任意
+$p + q \in \alpha + \beta$，由于 $\alpha$ 和 $\beta$ 都是分割，存在
+$p_1 \in \alpha$ 和 $q_1 \in \beta$，使得 $p < p_1$ 且 $q < q_1$；所以
+$p + q < p_1 + q_1 \in \alpha + \beta$；因此 $\alpha + \beta$ 没有最大元。
+\end{proof}
+
+用类似方法可以核验 $\alpha - \beta$、$\alpha \times \beta$ 和
+$\alpha \div \beta$ 都是分割（最后一种情形中，忽略 $\beta$ 是零分割（zero-cut）的
+情况）。不过，这些工作仍然全部留给读者。
+
+\begin{prob}
+证明：$\Real$ 是有序域。
+\end{prob}
+
+不过，还有一个小小的遗留问题需要处理。在 \olref[cuts]{sec} 中，我们提出
+可以取 $\sqrt{2} = \Setabs{p \in \Rat}{p < 0 \text{ 或 }p^2 < 2}$。但确实还
+需要证明这个集合是一个\emph{分割}。下面给出证明：
+
+\begin{proof}
+显然，这是有理数的一个非空真初始段；所以只须证明它没有最大元。具体来说，
+只须证明：若 $p$ 是满足 $p^2 < 2$ 的正有理数，并且
+$q = \frac{2p+2}{p+2}$，则 $p < q$ 和 $q^2 < 2$ 都成立。为证明 $p < q$，
+只须注意：
+\begin{align*}
+	p^2 &< 2\\
+	p^2 + 2p &< 2 + 2p\\
+	p(p + 2) &< 2 + 2p\\
+	p &< \tfrac{2+2p}{p+2} = q
+\end{align*}
+为证明 $q^2 < 2$，只须注意：
+\begin{align*}
+	p^2 &< 2\\
+	2p^2 + 4p + 2 &< p^2 + 4p+ 4\\
+	4p^2 + 8p + 4 &< 2(p^2 + 4p + 4)\\
+	(2p+2)^2 & <2(p+2)^2\\
+	\tfrac{(2p+2)^2}{(p+2)^2} &< 2\\
+	q^2 &< 2
+\end{align*}
+\end{proof}
+\end{document}

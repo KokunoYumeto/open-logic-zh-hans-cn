@@ -1,0 +1,74 @@
+% Part: turing-machines 
+% Chapter: undecidability 
+% Section: unsolvability-decision-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{tur}{und}{uns}
+\olsection{判定问题不可解}
+
+\begin{thm}
+\ollabel{thm:decision-prob}
+判定问题不可解：不存在这样的图灵机~$D$，使得当纸带上以一阶逻辑的
+!!a{sentence}~$!B$ 作为输入启动时，$D$ 最终停机，并且当且仅当~$!B$ 有效时
+输出~$1$，否则输出~$0$。
+\end{thm}
+
+\begin{proof}
+假设判定问题可解，也就是说，假设存在这样的图灵机~$D$。那么可以如下解决停机
+问题。构造一台图灵机~$E$：给定图灵机~$M_e$ 的编号~$e$ 和输入~$w$，它计算
+相应的!!{sentence}~$!T(M_e,w)\lif !E(M_e,w)$，然后停机并扫描纸带最左端的
+方格。于是，机器~$E\frown D$ 收到输入~$e$ 和~$w$ 后，先计算
+$!T(M_e,w)\lif !E(M_e,w)$，再以它为输入运行判定问题机器~$D$。当且仅当
+$!T(M_e,w)\lif !E(M_e,w)$ 有效时，$D$ 停机并输出~$1$；否则输出~$0$。由
+\olref[ver]{lem:halt-if-valid}和\olref[ver]{lem:valid-if-halt}，
+$!T(M_e,w)\lif !E(M_e,w)$ 有效，当且仅当~$M_e$ 对输入~$w$ 停机。因此，
+$E\frown D$ 收到输入~$e$ 和~$w$ 后，当且仅当~$M_e$ 对输入~$w$ 停机时停机并
+输出~$1$，否则停机并输出~$0$。换言之，$E\frown D$ 将解决停机问题。但由
+\olref[hal]{thm:halting-problem}可知，这样的图灵机不可能存在。
+\end{proof}
+
+\begin{cor}\ollabel{cor:undecidable-sat}%
+任意给定的一阶逻辑!!{sentence}是否可满足，是不可判定的。
+\end{cor}
+
+\begin{proof}
+  假设可满足性可以由一台图灵机~$S$ 判定。那么可以如下解决判定问题：以一个
+  !!a{sentence}~$!B$ 为输入，把~$!B$ 向右移动一格，再回到~$1$ 号方格并写入
+  符号~$\lnot$。
+
+  现在运行图灵机~$S$。它最终停机，并在纸带上输出~$1$（若~$\lnot !B$ 可满足）
+  或~$0$（若~$\lnot !B$ 不可满足）。如果~$1$ 号方格上有一个~$\TMstroke$，就
+  把它擦除；如果~$1$ 号方格为空，就写入一个~$\TMstroke$；然后停机。
+
+  这台图灵机总会停机，并且当且仅当~$\lnot !B$ 不可满足时输出~$1$，否则输出
+  $0$。由于~$!B$ 有效当且仅当~$\lnot !B$ 不可满足，这台机器当且仅当~$!B$
+  有效时输出~$1$，否则输出~$0$；也就是说，它将解决判定问题。
+\end{proof}
+
+\begin{explain}
+所以，不存在一台图灵机能对“$!B$ 是否为一阶逻辑的有效!!{sentence}？”这个问题
+总是正确回答“是”或“否”。不过，确实存在一台图灵机，只要正确答案是“是”，它
+就总能给出这个答案；而当答案是“否”时，它只是不停机。这由一阶逻辑的可靠性与
+完备性定理，以及!!{derivation}可以有效枚举这一事实得出。
+\end{explain}
+
+\begin{thm}
+  \ollabel{thm:valid-ce}%
+  一阶逻辑!!{sentence}的有效性是半可判定的：存在一台图灵机~$E$，当它在含有
+  一阶逻辑!!a{sentence}~$!B$ 作为输入的纸带上启动时，当且仅当~$!B$ 有效，
+  $E$ 最终停机并输出~$1$；否则它不停机。
+\end{thm}
+
+\begin{proof}
+  一种有效算法可以逐个生成一阶逻辑所有可能的!!{derivation}。机器~$E$ 就这样
+  做；当它找到一个表明~$\Proves !B$ 的!!a{derivation}时，便停机并输出~$1$。
+  由可靠性定理，如果~$E$ 停机并输出~$1$，那么必有~$\Entails !B$。由完备性
+  定理，如果~$\Entails !B$，就存在一个表明~$\Proves !B$ 的!!a{derivation}。
+  由于~$E$ 系统地生成所有可能的!!{derivation}，它最终会找到一个表明
+  $\Proves !B$ 的推导，因而最终停机并输出~$1$。
+\end{proof}
+
+\end{document}

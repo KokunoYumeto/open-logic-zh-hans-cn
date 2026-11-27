@@ -1,0 +1,37 @@
+% Part: first-order-logic
+% Chapter: model-theory
+% Section: overspill
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mod}{bas}{ove}
+\olsection{溢出}
+
+\begin{thm}
+\ollabel{overspill} 若句子集 $\Gamma$ 有任意大的有限模型（arbitrarily large finite model），则它有无限模型。
+\end{thm}
+
+\begin{proof}
+在 $\Gamma$ 的语言中加入可数多个新常元 $c_0$, $c_1$, \dots，并考虑集合
+$\Gamma \cup \{c_i \neq c_j : i \neq j\}$。说 $\Gamma$ 有任意大的有限模型，
+是指对每个 $m >0$，都存在 $n\ge m$，使 $\Gamma$ 有一个基数为~$n$ 的模型。
+由此可知，$\Gamma \cup \{c_i \neq c_j : i \neq j\}$ 是有限可满足的。根据
+紧致性，$\Gamma \cup \{c_i \neq c_j : i \neq j\}$ 有一个模型~$\Struct M$；
+由于它满足所有不等式 $c_i \neq c_j$，其论域必为无限集。
+\end{proof}
+
+\begin{prop}
+\ollabel{inf-not-fo} 
+任意一阶语言中都不存在这样的句子~$!A$：它在!!a{structure}~$\Struct M$
+中为真，当且仅当该!!{structure}的论域~$\Domain{M}$ 是无限的。
+\end{prop}
+
+\begin{proof}
+若存在这样的~$!A$，则其否定~$\lnot !A$ 恰在所有有限!!{structure}中为真。
+因此，它会有任意大的有限模型，却没有无限模型，这与 \olref{overspill}
+矛盾。
+\end{proof}
+
+\end{document}

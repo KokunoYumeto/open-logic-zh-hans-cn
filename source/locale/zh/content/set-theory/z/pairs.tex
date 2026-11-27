@@ -1,0 +1,67 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{z}{pairs}
+\olsection{配对}
+
+下一条要考察的公理如下：
+
+\begin{axiom}[配对]
+对任意集合 $a,b$，集合 $\{a,b\}$ 存在。
+\[
+	\forall a \forall b \exists P \forall x (x \in P \liff (x = a \lor x = b))
+\]
+\end{axiom}
+
+可以用迭代观如下证成这条公理。假设 $a$ 在阶段 $S$ 已可用，而 $b$ 在阶段
+$T$ 已可用。令 $M$ 为阶段 $S$ 与 $T$ 中较晚的那个。由于 $a$ 和 $b$ 在
+阶段 $M$ 都已可用，在 $M$ 之后的任一阶段，都可以把它们组成集合
+$\{a,b\}$。
+
+但先等一下！{}为什么假定 $M$ 之后\emph{还有}阶段？若没有，上述证成就会
+失败。因此，为证成配对公理（axiom of pairing），我们必须给 \olref[sth][z][story]{sec} 中的
+叙述再添一条原则：
+\begin{enumerate}
+	\item[] \stagessucc. 不存在最后阶段（no last stage）。
+\end{enumerate}
+这条原则有根据吗？Shoenfield 的叙述没有\emph{明确}说不存在最后阶段。不过，
+即使严格说来它是对原叙述的额外补充，也很契合集合分阶段形成这一基本思想。
+下文将直接接受它，从而也接受配对公理。
+
+有了这条新公理，我们就能证明更多集合存在。例如：
+
+\begin{prop}\ollabel{prop:pairsconsequences}
+对任意集合 $a$ 和 $b$，下列集合都存在：
+	\begin{enumerate}
+		\item\ollabel{singleton} $\{a\}$
+		\item\ollabel{binunion} $a \cup b$
+		\item\ollabel{tuples} $\tuple{a, b}$
+	\end{enumerate}
+\end{prop}
+
+\begin{proof}
+\olref{singleton}. 由配对公理，$\{a,a\}$ 存在；由外延性，它就是 $\{a\}$。
+
+\olref{binunion}. 由配对公理，$\{a,b\}$ 存在。再由并集公理（axiom of union），
+$a \cup b = \bigcup\{a,b\}$ 存在。
+
+\olref{tuples}. 由 \olref{singleton}，$\{a\}$ 存在；由配对公理，
+$\{a,b\}$ 存在。再次运用配对公理，就得到
+$\{\{a\},\{a,b\}\}=\tuple{a,b}$ 存在。
+\end{proof}
+
+\begin{prob}
+证明：对任意集合 $a,b,c$，集合 $\{a,b,c\}$ 存在。
+\end{prob}
+
+\begin{prob}
+证明：对任意集合 $a_1,\ldots,a_n$，集合
+$\{a_1,\ldots,a_n\}$ 存在。
+\end{prob}
+
+%\begin{proof} 三次运用配对公理可知 $\{\{a_1,a_2\},\{a_1,a_3\}\}$
+%   存在。由并集公理和外延性，$\bigcup\{\{a_1,a_2\},\{a_1,a_3\}\}
+%   =\{a_1,a_2,a_3\}$ 存在。按需反复使用这一技巧即可。\end{proof}
+
+\end{document}

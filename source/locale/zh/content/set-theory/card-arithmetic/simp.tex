@@ -1,0 +1,144 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+\olfileid[zh]{sth}{card-arithmetic}{simp}
+
+\olsection{加法与乘法的化简}
+
+事实证明，超限基数的加法和乘法\emph{极其}简单。这是因为基数是（某些）
+序数，因而是良序的，可以用某种方式处理。不过，证明这一点\emph{并不}
+简单。首先需要一个颇为巧妙的定义：
+
+\begin{defn}
+在序数对上定义一个\emph{典范次序}（canonical ordering） $\canonord$：
+$\tuple{\alpha_1,\alpha_2}\canonord\tuple{\beta_1,\beta_2}$ 当且仅当
+下列情形之一成立：
+\begin{enumerate}
+	\item $\max(\alpha_1,\alpha_2)<\max(\beta_1,\beta_2)$；或
+	\item $\max(\alpha_1,\alpha_2)=\max(\beta_1,\beta_2)$ 且
+	$\alpha_1<\beta_1$；或
+	\item $\max(\alpha_1,\alpha_2)=\max(\beta_1,\beta_2)$，且
+	$\alpha_1=\beta_1$ 且 $\alpha_2<\beta_2$。
+\end{enumerate}
+\end{defn}
+
+\begin{lem}
+对任意序数 $\alpha$，$\tuple{\alpha\times\alpha,\canonord}$ 是良序。
+\end{lem}
+
+\begin{proof}
+显然，$\canonord$ 在 $\alpha\times\alpha$ 上是连通的。假设
+$\tuple{\alpha_1,\alpha_2}$ 与 $\tuple{\beta_1,\beta_2}$ 中任一个都不
+$\canonord$-小于另一个。则
+$\max(\alpha_1,\alpha_2)=\max(\beta_1,\beta_2)$、
+$\alpha_1=\beta_1$ 且 $\alpha_2=\beta_2$，所以
+$\tuple{\alpha_1,\alpha_2}=\tuple{\beta_1,\beta_2}$。
+
+为证明良序性，设非空 $X\subseteq\alpha\times\alpha$。由于 $\alpha$ 是
+序数，集合
+$\Setabs{\max(\gamma_1,\gamma_2)}{\tuple{\gamma_1,\gamma_2}\in X}$
+有最小元 $\delta$。在
+$\Setabs{\tuple{\gamma_1,\gamma_2}\in X}{\max(\gamma_1,\gamma_2)=
+\delta}$ 中，只保留第一坐标最小的序数对；再从这些序数对中选取第二坐标
+最小者。所得序数对就是 $X$ 的 $\canonord$-最小元。
+\end{proof}
+\noindent
+下面先作一个很小而简单的观察：
+
+\begin{prop}\ollabel{simplecardproduct}
+若 $\cardeq{\alpha}{\beta}$，则
+$\cardeq{\alpha\times\alpha}{\beta\times\beta}$。
+\end{prop}
+
+\begin{proof}
+取一个双射 $f\colon\alpha\to\beta$，令它诱导
+$\tuple{\gamma_1,\gamma_2}\mapsto
+\tuple{f(\gamma_1),f(\gamma_2)}$ 即可。
+\end{proof}
+\noindent
+现在利用上述结果证明一个关键引理：
+\begin{lem}\ollabel{alphatimesalpha}
+对任意无限序数 $\alpha$，$\cardeq{\alpha}{\alpha\times\alpha}$。
+\end{lem}
+
+\begin{proof}
+反证。设 $\alpha$ 是使该结论不成立的最小无限序数。
+\olref[sfr][siz][zigzag]{natsquaredenumerable} 表明
+$\cardeq{\omega}{\omega\times\omega}$，所以 $\omega\in\alpha$。
+此外，$\alpha$ 是基数。否则 $\card{\alpha}\in\alpha$；由于
+$\alpha$ 无限，$\card{\alpha}$ 也无限，故由 $\alpha$ 的最小性，
+$\cardeq{\card{\alpha}}{\card{\alpha}\times\card{\alpha}}$。按定义又有
+$\cardeq{\card{\alpha}}{\alpha}$；结合 \olref{simplecardproduct}，得到
+$\cardeq{\alpha}{\alpha\times\alpha}$，矛盾。
+
+现在，对每个 $\tuple{\gamma_1,\gamma_2}\in\alpha\times\alpha$，考察
+初始段：
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) &= \Setabs{\tuple{\delta_1, \delta_2} \in \alpha \times \alpha}{\tuple{\delta_1, \delta_2} \canonord \tuple{\gamma_1, \gamma_2}}
+\end{align*}
+令 $\gamma=\max(\gamma_1,\gamma_2)$。注意
+$\tuple{\gamma_1,\gamma_2}\canonord\tuple{\gamma+1,\gamma+1}$。若
+$\gamma$ 无限，则：
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) & 
+	\precsim ((\gamma\ordplus1)\times(\gamma\ordplus1))\\
+	&\approx (\gamma\times\gamma)
+	\text{，由 \olref[ord-arithmetic][using-addition]{ordinfinitycharacter} 和
+	\olref{simplecardproduct}}\\
+	&\approx\gamma\text{，由最小性假设}\\
+	&\prec\alpha\text{，因为 $\alpha$ 是基数。}
+\end{align*}
+若 $\gamma$ 有限，则该初始段包含在有限集
+$(\gamma\ordplus1)\times(\gamma\ordplus1)$ 中，故其基数也严格小于
+$\omega$，从而严格小于 $\alpha$。因此，每个真初始段的基数都严格小于
+$\alpha$。
+
+令 $\theta=\ordtype{\alpha\times\alpha,\canonord}$。若
+$\alpha<\theta$，则在给出该序型的序同构下，对应于 $\alpha\in\theta$ 的
+序数对之前的初始段与 $\alpha$ 等势，这与刚才的结论矛盾。因此
+$\theta\leq\alpha$，从而 $\cardle{\alpha\times\alpha}{\alpha}$。显然也有
+$\cardle{\alpha}{\alpha\times\alpha}$，故由施罗德-伯恩斯坦定理得到结论。
+\end{proof}
+
+最后得到所需的化简结果：
+
+\begin{thm}\ollabel{cardplustimesmax}
+若 $\cardfont{a},\cardfont{b}$ 是无限基数，则：
+\[
+	\cardfont{a}
+\cardtimes \cardfont{b} = \cardfont{a} \cardplus \cardfont{b} =
+\text{max}(\cardfont{a},\cardfont{b}).
+\]
+\end{thm}
+
+\begin{proof}
+不失一般性，设
+$\cardfont{a}=\max(\cardfont{a},\cardfont{b})$。由
+\olref{alphatimesalpha}，
+$\cardfont{a}\cardtimes\cardfont{a}=\cardfont{a}\leq
+\cardfont{a}\cardplus\cardfont{b}\leq
+\cardfont{a}\cardplus\cardfont{a}\leq
+\cardfont{a}\cardtimes\cardfont{a}$。\end{proof}\noindent
+类似地，若 $\cardfont{a}$ 是无限基数，则由 $\cardfont{a}$ 个大小不超过
+$\cardfont{a}$ 的集合组成的并集，其大小仍不超过 $\cardfont{a}$：
+
+\begin{prop}\ollabel{kappaunionkappasize}
+设 $\cardfont{a}$ 是无限基数。对每个序数
+$\beta\in\cardfont{a}$，设 $X_\beta$ 是满足
+$\card{X_\beta}\leq\cardfont{a}$ 的集合。则
+$\card{\bigcup_{\beta\in\cardfont{a}}X_\beta}\leq\cardfont{a}$。
+\end{prop}
+
+\begin{proof}
+对每个 $\beta\in\cardfont{a}$，固定!!a{injection}
+$f_\beta\colon X_\beta\to\cardfont{a}$。\footnote{这些函数如何被“固定”下来？
+见 \olref[sth][choice][countablechoice]{sec}。}定义!!a{injection}
+$g\colon\bigcup_{\beta\in\cardfont{a}}X_\beta\to
+\cardfont{a}\times\cardfont{a}$ 如下：若 $v\in X_\beta$，且对所有
+$\gamma\in\beta$ 都有 $v\notin X_\gamma$，则
+$g(v)=\tuple{\beta,f_\beta(v)}$。由 \olref{cardplustimesmax}，
+$\bigcup_{\beta\in\cardfont{a}}X_\beta\preceq
+\cardfont{a}\times\cardfont{a}\approx\cardfont{a}$。
+\end{proof}
+
+\end{document}

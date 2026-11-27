@@ -1,0 +1,157 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: beta-function
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{req}{bet}
+\olsection{Beta 函数引理}
+
+
+为了证明只要有加法、乘法和~$\Char{=}$ 就能实施原始递归，我们需要构造处理
+序列的函数。（如果还能使用幂运算，任务会容易一些。）有原始递归时，可以定义
+“第~$n$ 个素数”之类的函数，并选用相当直接的编码。但这里没有原始递归——
+事实上，我们正要证明可以用极小化实施原始递归——所以必须采取更巧妙的办法。
+
+\begin{lem}
+\ollabel{lem:beta}
+存在函数~$\beta(d,i)$，使得对每个序列~$a_0,\dots,a_n$，都存在数~$d$，
+满足对每个~$i\leq n$ 都有~$\beta(d,i)=a_i$。此外，$\beta$ 可以仅用
+复合与正规极小化由基本函数定义出来。
+\end{lem}
+
+可以把~$d$ 看作序列~$\tuple{a_0,\dots,a_n}$ 的编码，而~$\beta(d,i)$
+返回第~$i$ 个元素。（请注意，这种“编码”\emph{并不}使用我们已经熟悉的
+素数幂编码！）该引理的断言相当弱：它没有说可以拼接序列或追加元素，甚至没有
+说能用由复合与正规极小化定义的函数，从~$a_0,\dots,a_n$ \emph{计算}出~$d$。
+它只说存在一个“解码”函数，使每个序列都以某种方式“被编码”。
+
+记号~$\beta$ 源自哥德尔。重申一遍，证明该引理的难点，是只用看似受限的资源，
+即复合与极小化，定义出合适的~$\beta$；不过，我们可以使用加法、乘法和
+$\Char{=}$。该引理有多种证明方法，其中最简洁的方法之一仍是哥德尔的原始
+方法；它使用了一个称为孙子定理（Sunzi's theorem）的数论事实（传统上称为“中国剩余定理”（Chinese remainder theorem））。
+
+\begin{defn}
+自然数~$a$ 与~$b$ \emph{互素}（relatively prime），当且仅当它们的最大公约数为~$1$；换言之，
+它们没有其他公因数。
+\end{defn}
+
+\begin{defn}
+自然数~$a$ 与~$b$ \emph{模~$c$ 同余}，记作
+$a\equiv b\mod c$，当且仅当~$c\mid(a-b)$（这里把差看作整数）；也就是说，
+$a$ 与~$b$ 除以~$c$ 所得的余数相同。
+\end{defn}
+
+孙子定理如下：
+\begin{thm}
+设~$x_0,\dots,x_n$ 两两互素，而~$y_0,\dots,y_n$ 是任意数。则存在数~$z$，
+使得
+\begin{align*}
+z & \equiv y_0 \mod x_0 \\
+z & \equiv y_1 \mod x_1 \\
+& \vdots  \\
+z & \equiv y_n \mod x_n.
+\end{align*}
+\end{thm}
+
+我们将这样使用孙子定理：若~$x_0,\dots,x_n$ 分别大于
+$y_0,\dots,y_n$，就可以用~$z$ 编码序列~$\tuple{y_0,\dots,y_n}$。
+要恢复~$y_i$，只须用~$z$ 除以~$x_i$ 并取余数。为采用这种编码，还须为
+$x_0,\dots,x_n$ 找到适当的值。
+
+下面两点观察很有帮助。给定~$y_0,\dots,y_n$，令
+\begin{align*}
+j &= \max(n, y_0 + 1, \dots, y_n + 1), \\
+m &= \lcm(1,\dots,j),
+\end{align*}
+并令
+\begin{align*}
+x_0 & = 1 + m \\
+x_1 & = 1 + 2 \cdot m \\
+x_2 & = 1 + 3 \cdot m \\
+& \vdots  \\
+x_n & = 1 + (n+1) \cdot m
+\end{align*}
+则下列两点成立：
+\begin{enumerate}
+\item\ollabel{rel-prime} $x_0,\dots,x_n$ 两两互素。
+\item\ollabel{less} 对每个~$i$，都有~$y_i<x_i$。
+\end{enumerate}
+要证明\olref{rel-prime}，请注意：若~$p$ 是素数，且~$p\mid x_i$、
+$p\mid x_k$，则~$p\mid 1+(i+1)m$ 且~$p\mid 1+(k+1)m$。于是~$p$
+整除二者之差
+\[
+(1 + (i+1)m) - (1+ (k+1)m) = (i-k) m.
+\]
+由于~$p$ 整除~$1+(i+1)m$，它不可能同时整除~$m$（否则前一个数除以~$p$
+会余~$1$）。又因~$p\mid(i-k)m$，故~$p\mid(i-k)$。但是
+$\left|i-k\right|\leq n$，而我们选择了~$j\geq n$；这便推出
+$p\mid m$，再次产生矛盾。因此，没有素数同时整除~$x_i$ 与~$x_k$。
+\olref{less}则很容易，因为~$y_i<j\leq m<x_i$。
+
+现在证明~$\beta$ 函数引理。回想一下，我们可以使用~$0$、后继、加法、乘法、
+$\Char{=}$、投影，以及由它们通过复合和对正规函数施行极小化所定义的任意函数。
+若一个关系的特征函数可如此定义，也可以使用这个关系。同前一样，可以证明这些
+关系对布尔组合和有界量化封闭。例如：
+\begin{align*}
+\fn{not}(x) & \defis \Char{=}(x,0)\\
+\bmin{x \leq z}{R(x,y)} & \defis \umin{x}{(R(x,y) \lor x = z)}\\
+\bexists{x \leq z}{R(x,y)} & \defiff R(\bmin{x \leq z}{R(x,y)}, y)
+\end{align*}
+于是还可以证明，下列各项都能不用原始递归而定义：
+\begin{enumerate}
+\item 配对函数
+  $J(x,y)=\frac{1}{2}[(x+y)(x+y+1)]+x$；
+% 也许应进一步解释这里的做法；目前略显费解。
+\item 投影函数
+\begin{align*}
+K(z) & = \bmin{x \leq z}{\bexists{y \leq z}{z = J(x,y)}},\\
+L(z) & = \bmin{y \leq z}{\bexists{x \leq z}{z = J(x,y)}};
+\end{align*}
+\item 小于关系~$x<y$；
+\item 整除关系~$x\mid y$；
+% \item $x \tsub y$
+% \item $\fn{Prime}(x)$
+% \item 假设~$p$ 是素数，关系“$x$ 是~$p$ 的幂”：
+% \[
+% \bforall{y \leq x}{(y \mid x \lif y = 1 \lor y = x)}.
+% \]
+\item 函数~$\fn{rem}(x,y)$；当~$x>0$ 时，它返回~$y$ 除以~$x$ 的余数，
+  并可在~$x=0$ 时指定任意固定值，使之成为全函数。
+\end{enumerate}
+现在定义
+\begin{align*}
+\beta^*(d_0,d_1,i) & = \fn{rem}(1+(i+1) d_1,d_0) \text{，且}\\
+\beta(d,i) & = \beta^*(K(d),L(d),i).
+\end{align*}
+这就是所需的函数。给定如上的~$a_0,\dots,a_n$，令
+\[
+j = \max(n,a_0+1,\dots,a_n+1),
+\]
+并令~$d_1=\lcm(1,\dots,j)$。由上面的\olref{rel-prime}，
+$1+d_1,1+2d_1,\dots,1+(n+1)d_1$ 两两互素；由\olref{less}，它们分别
+大于~$a_0,\dots,a_n$。根据孙子定理，存在~$d_0$，使得对每个~$i$，
+\[
+d_0 \equiv a_i \mod (1+(i+1)d_1)
+\]
+因而（由于~$d_1>a_i$），
+\[
+a_i = \fn{rem}(1+(i+1)d_1,d_0).
+\]
+令~$d=J(d_0,d_1)$。于是，对每个~$i\leq n$，都有
+\begin{align*}
+\beta(d,i) & =  \beta^*(d_0,d_1,i) \\
+& =  \fn{rem}(1+(i+1) d_1,d_0) \\
+& =  a_i
+\end{align*}
+这正是所需结论。$\beta$ 函数引理得证。
+
+\begin{prob}
+  证明关系~$x<y$、$x\mid y$ 以及函数~$\fn{rem}(x,y)$ 都能不用原始
+  递归而定义。可以使用~$0$、后继、加法、乘法、$\Char{=}$、投影、有界
+  极小化和有界量化。
+\end{prob}
+
+\end{document}

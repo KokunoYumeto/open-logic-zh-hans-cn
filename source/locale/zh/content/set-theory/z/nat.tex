@@ -1,0 +1,46 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+	
+\olfileid[zh]{sth}{z}{nat}
+\olsection{选择我们的自然数}
+
+%姑且认为非形式原则 \stagesinf{} 可以得到证成。不过，从这条非形式原则中
+%提取出的那条特定公理，也值得评论。
+
+在 \olref[infinity-again]{defnomega} 中，我们明确规定了“自然数”这一表达式。
+应当怎样理解这项规定？它不是一个形而上学主张，而只是决定把某些集合
+\emph{当作}自然数。我们在 \olref[sfr][rel][ref]{sec}、
+\olref[sfr][arith][ref]{sec} 和
+\olref[sfr][infinite][dedekindsproof]{sec} 中已经谈到这样看待问题的理由，
+现在可以把这些理由说得更尖锐一些。
+
+我们的无穷公理沿用了 \citet{VonNeumann1925} 的做法。不过，也可以改为采用
+下面这条公理：
+
+\begin{defish}
+\emph{Zermelo 的 \citeyear{Zermelo1908Untersuchungen} 年无穷公理。}
+存在集合 $A$，使得 $\emptyset\in A$ 且
+$(\forall x\in A)\{x\}\in A$。
+\end{defish}
+
+如果采用 Zermelo 的公理，而不是我们这条受 von Neumann 启发的无穷公理，
+同样会得到一个戴德金无限集，从而得到一个戴德金代数。在 Zermelo 的方案中，
+代数的特出元素仍是 $\emptyset$（我们用它代替 $0$），但单射由映射
+$x\mapsto\{x\}$ 给出，而不是由 $x\mapsto x\cup\{x\}$ 给出。最直接的结果是：
+Zermelo 把 $2$ 当作 $\{\{\emptyset\}\}$，而我们采用 von Neumann 的方案，
+把 $2$ 当作 $\{\emptyset,\{\emptyset\}\}$。
+
+为什么选择其中一条无穷公理，而不选择另一条？主要的实际理由是，von
+Neumann 的方案能很好地“扩展”到超限数。我们将从
+\olref[ordinals][]{chap} 开始探讨这一点。然而，若只从\emph{做算术}的角度
+看，两种方案同样合用。所以，如果有人告诉你自然数\emph{就是}集合，显然应当
+追问：\emph{究竟是哪些集合？}
+
+\citet{Benacerraf1965} 使这个问题声名远扬。不过需要强调，它只是我们已经
+多次遇到的一种现象中最著名的例子。基本要点如下：集合论使我们能够
+\emph{模拟}许多“直观”的实体——实数、有理数、整数和自然数，也包括有序对、
+函数与关系。然而，集合论从不为模拟提供\emph{唯一}选择；\emph{总是}存在
+别的方案，而且显然同样适用。
+
+\end{document}

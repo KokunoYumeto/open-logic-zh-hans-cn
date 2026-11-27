@@ -1,0 +1,249 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: enumerations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{siz}{enm}
+
+\olsection{枚举与\usetoken{S}{enumerable}集合}
+
+\begin{editorial}
+  本节讨论集合的枚举，并把它们定义为从 $\PosInt$ 出发的满射。为了照顾
+  数学背景较少的读者，这里会较为细致地展开。\olref[enm-alt]{sec} 给出了
+  一个更简洁的替代版本，其中以不同方式定义枚举：把枚举定义为与 $\Nat$
+  （或某个初始段）之间的双射。
+\end{editorial}
+
+\begin{explain}
+我们已经通过列出集合的 !!{element} 给出过集合的例子。现在更一般地讨论：
+即使一个集合是无穷的，我们如何以及何时能够列出它的 !!{element}。
+\end{explain}
+
+\begin{defn}[枚举（非形式定义）]
+非形式地说，集合~$A$ 的一个\emph{枚举}是由~$A$ 的 !!{element} 组成的
+一个（可能无穷的）列表，并且 $A$ 的每个 !!{element} 都在这个列表的某个
+有限位置出现。若 $A$ 有一个枚举，就称 $A$ 是\emph{!!{enumerable}}。
+\end{defn}
+
+\begin{explain}
+关于枚举，需要注意以下几点：
+\begin{enumerate}
+\item 只有这样的列表才算枚举：它有开头，并且每个 !!{element}（第一个
+  除外）之前都紧接着唯一一个 !!{element}。换言之，列表的
+  第一个 !!{element} 与任何其他 !!{element} 之间都只有有限多个元素。
+  特别地，这意味着枚举中的每个 !!{element} 都处在有限位置：第一个
+  !!{element} 的位置是~$1$，第二个的位置是~$2$，依此类推。
+\item 同一个集合~$A$ 可以有不同的枚举，各枚举中 !!{element} 出现的
+  次序可以不同：$4$、$1$、$25$、$16$、$9$ 与 $1$、$4$、$9$、$16$、
+  $25$ 一样，都枚举了前五个平方数所组成的集合。
+\item 带有重复项的枚举仍然是枚举：$1$、$1$、$2$、$2$、$3$、$3$、
+  \dots{} 与 $1$、$2$、$3$、\dots{} 枚举的是同一个集合。
+\item 指定一个枚举时，次序与重复项\emph{确实}重要：可以从 $1$、$2$、
+  $3$、$1$、\dots{} 开始枚举正整数，但按标准方式枚举为 $1$、$2$、$3$、
+  $4$、\dots 时，规律更容易看出。
+\item 枚举必须有开头：\dots、$3$、$2$、$1$ 不是正整数的枚举，因为它
+  没有第一个 !!{element}。要看出这一点如何由非形式定义推出，可以问自己：
+  “数 76 出现在列表的什么位置？”
+\item 以下列表不是正整数的枚举：$1$、$3$、$5$、\dots、$2$、$4$、$6$、
+  \dots\@ 问题在于，偶数出现在位置 $\infty + 1$、$\infty + 2$、
+  $\infty + 3$，而不是有限位置。
+\item 空集是可枚举的：空列表就枚举了它！{}
+\end{enumerate}
+\end{explain}
+
+\begin{prop}
+  若 $A$ 有枚举，那么它也有不含重复项的枚举。
+\end{prop}
+
+\begin{proof}
+  设 $A$ 有枚举 $x_1$、$x_2$、\dots{}，其中每个 $x_i$ 都是~$A$ 的
+  !!{element}。删除重复的 !!{element}，就能从枚举中去掉重复项。例如，
+  可以把原枚举变成一个新枚举：若 $x_i$ 是~$A$ 中不属于 $x_1$、\dots、
+  $x_{i-1}$ 的 !!{element}，就把它列出；若 $x_i$ 已经在 $x_1$、\dots、
+  $x_{i-1}$ 中出现，就把它从列表中删除。
+\end{proof}
+
+上面的论证表明，为了准确把握枚举和 !!{enumerable} 集合并证明有关结论，
+需要一个更精确的定义。下面就给出这个定义。
+
+\begin{defn}[枚举（形式定义）]
+集合 $A \neq \emptyset$ 的一个\emph{枚举}，是任意一个 !!{surjective}
+函数 $f \colon \PosInt \to A$。
+\end{defn}
+
+\begin{explain}
+下面说明形式定义与使用可能无穷列表的非形式定义彼此等价。首先，任何从
+$\PosInt$ 到集合~$A$ 的 !!{surjective} 函数都会枚举~$A$。这样的函数
+确定了一个符合上述非形式定义的枚举，即列表 $f(1)$、$f(2)$、$f(3)$、
+\dots。由于 $f$ 是 !!{surjective}，~$A$ 的每个 !!{element} 都必定是某个
+$f(n)$ 的值，其中 $n \in \PosInt$。因此，$A$ 的每个 !!{element} 都在
+列表的某个有限位置出现。由于这个函数不一定是 !!{injective}，列表可能
+含有重复项，但这是允许的（如上所述）。
+
+反过来，给定一个枚举~$A$ 的所有 !!{element} 的列表，可以定义一个
+!!{surjective} 函数 $f\colon \PosInt \to A$：令 $f(n)$ 为列表中的第 $n$
+个 !!{element}；若不存在第 $n$ 个 !!{element}，就令它为列表的最后一个
+!!{element}。只有当 $A$ 为空、因而列表也为空时，这种做法才不能产生
+!!{surjective} 函数。因此，每个非空列表都确定一个 !!{surjective} 函数
+$f\colon \PosInt \to A$。
+\end{explain}
+
+\begin{defn}
+  \ollabel{defn:enumerable}
+  集合~$A$ 是 !!{enumerable}，当且仅当它为空或有一个枚举。
+\end{defn}
+
+\begin{ex}
+枚举正整数（$\PosInt$）的一个函数就是由 $f(n) = n$ 给出的恒等函数。
+枚举自然数 $\Nat$ 的一个函数是 $g(n) = n - 1$。
+\end{ex}
+
+\begin{ex}
+由下式给出的函数 $f\colon \PosInt \to \PosInt$ 和
+$g \colon \PosInt \to \PosInt$
+\begin{align*}
+f(n) & = 2n \text{，且}\\
+g(n) & = 2n - 1
+\end{align*}
+分别枚举正偶数和正奇数。然而，这两个函数都不是 $\PosInt$ 的枚举，因为
+它们都不是 !!{surjective}。
+\end{ex}
+
+\begin{prob}
+给出正平方数 $1$、$4$、$9$、$16$、\dots 的一个枚举。
+\end{prob}
+
+\begin{ex}
+函数 $f(n) = (-1)^{n} \lceil \frac{(n-1)}{2}\rceil$（其中
+$\lceil x \rceil$ 表示\emph{上取整}函数（ceiling function），它把 $x$ 向上取到最近的整数）
+枚举整数集~$\Int$。注意 $f$ 如何在正整数与负整数之间来回“跳跃”，生成
+$\Int$ 中的值：
+\[
+\begin{array}{c c c c c c c c}
+f(1) & f(2) & f(3) & f(4) & f(5) & f(6) & f(7) & \dots \\ \\
+- \lceil \tfrac{0}{2} \rceil & \lceil \tfrac{1}{2}\rceil & - \lceil \tfrac{2}{2} \rceil & \lceil \tfrac{3}{2} \rceil & - \lceil \tfrac{4}{2} \rceil  & \lceil \tfrac{5}{2}
+\rceil & - \lceil \tfrac{6}{2} \rceil & \dots \\ \\
+0 & 1 & -1 & 2 & -2 & 3 & \dots
+\end{array}
+\]
+也可以把 $f$ 看成如下按情形定义的函数：
+\[
+f(n) = \begin{cases}
+  0 & \text{若 $n = 1$}\\
+  n/2 & \text{若 $n$ 为偶数}\\
+  -(n-1)/2 & \text{若 $n$ 为奇数且其值 $>1$}
+  \end{cases}
+\]
+\end{ex}
+
+\begin{prob}
+  证明：若 $A$ 和 $B$ 都是 !!{enumerable}，则 $A \cup B$ 也可枚举。
+  为此，设存在 !!{surjective} 函数 $f\colon \PosInt \to
+  A$ 和 $g\colon \PosInt \to B$，定义一个 !!{surjective} 函数
+  $h\colon \PosInt \to A \cup B$，并证明它是 !!{surjective}。还要考虑
+  $A$ 或~$B = \emptyset$ 的情形。
+\end{prob}
+  
+\begin{prob}
+  证明：若 $B \subseteq A$ 且 $A$ 是 !!{enumerable}，则~$B$ 也可枚举。
+  为此，设存在一个 !!{surjective} 函数
+  $f\colon \PosInt \to A$。定义一个 !!{surjective} 函数
+  $g\colon \PosInt \to B$，并证明它是 !!{surjective}。若
+  $B = \emptyset$，会发生什么？
+\end{prob}
+    
+\begin{prob}
+  对 $n$ 使用归纳法证明：若 $A_1$、$A_2$、\dots、$A_n$ 都是
+  !!{enumerable}，则 $A_1 \cup \dots \cup A_n$ 也可枚举。
+  可以假定如下事实：若两个集合 $A$ 和~$B$ 都是 !!{enumerable}，则
+  $A \cup B$ 也可枚举。
+\end{prob}
+
+列出一个集合的 !!{element} 时，从第 $1$ 个 !!{element} 开始计数也许更
+自然；但数学家喜欢用自然数~$\Nat$ 来计数。他们会谈论列表的第 $0$ 个、
+第 $1$ 个、第 $2$ 个以及后续 !!{element}。相应地，可以把枚举定义为从
+$\Nat$ 到~$A$ 的 !!{surjective} 函数。当然，这两个定义彼此等价。
+
+\begin{prop}\ollabel{prop:enum-shift}
+  存在 !!{surjection} $f\colon \PosInt \to A$，当且仅当存在
+  !!{surjection} $g\colon \Nat \to A$。
+\end{prop}
+
+\begin{proof}
+  给定 !!{surjection} $f\colon \PosInt \to A$，可以定义
+  $g(n) = f(n+1)$，对所有 $n \in \Nat$ 均如此。容易看出，
+  $g\colon \Nat \to A$
+  是 !!{surjective}。反过来，给定 !!{surjection} $g\colon \Nat \to A$，
+  定义 $f(n) = g(n-1)$。
+\end{proof}
+
+由此得到如下结果：
+
+\begin{cor}\ollabel{cor:enum-nat}
+集合 $A$ 是 !!{enumerable}，当且仅当它为空，或者存在 !!{surjective}
+函数 $f\colon \Nat \to A$。
+\end{cor}
+
+上面已经讨论过，集合~$A$ 的 !!{element} 所组成的列表可以变成不含重复项
+的列表。枚举也有同样的性质，不过要严格表述和证明它会稍难一些。任何函数
+$f\colon \PosInt \to A$ 都必须对所有 $n \in \PosInt$ 有定义。若~$A$ 中
+只有有限多个 !!{element}，那么显然不可能存在一个定义在~$\PosInt$ 的无穷
+多个 !!{element} 上的函数，它既以~$A$ 的所有 !!{element} 为值，又从不
+重复取同一个值。在这种情况下，即不含重复项的列表为有限列表时，必须为~$f$
+选择另一个只有有限多个 !!{element} 的定义域。不含重复项意味着 $f$ 必须是
+!!{injective}。由于它还是 !!{surjective}，我们要寻找的是某个有限集合
+$\{1, \dots, n\}$ 或 $\PosInt$ 与~$A$ 之间的 !!{bijection}。
+
+\begin{prop}\ollabel{prop:enum-bij}
+若 $f\colon \PosInt \to A$ 是 !!{surjective}（即~$A$ 的一个枚举），
+则存在 !!{bijection} $g\colon Z \to A$，其中 $Z$ 或者是~$\PosInt$，
+或者是某个 $\{1, \dots, n\}$，这里 $n \in \PosInt$。
+\end{prop}
+
+\begin{proof}
+  递归地定义函数 $g$：令 $g(1) = f(1)$。若 $g(i)$ 已经定义，就在存在
+  这样的值时，令 $g(i+1)$ 等于 $f(1)$、$f(2)$、\dots 中第一个尚未
+  出现在 $g(1)$、\dots、$g(i)$ 中的值。若 $A$ 恰有 $n$ 个
+  !!{element}，则 $g(1)$、\dots、$g(n)$ 全部有定义，因而已经定义了函数
+  $g\colon \{1, \dots, n\} \to A$。若 $A$ 有无穷多个 !!{element}，
+  那么对任意 $i$，必有~$A$ 的一个 !!{element} 出现在枚举 $f(1)$、
+  $f(2)$、\dots 中，却尚未出现在 $g(1)$、\dots、$g(i)$ 中。在这种情况下，已经
+  定义了函数 $g\colon \PosInt \to A$。
+  
+  函数 $g$ 是 !!{surjective}，因为~$A$ 的任意元素都在 $f(1)$、$f(2)$、
+  \dots{} 中（因为 $f$ 是 !!{surjective}），所以最终必会成为 $g(i)$ 的值，
+  某个~$i$ 会使这一点成立。它还是 !!{injective}：若存在 $j < i$ 使得
+  $g(j) = g(i)$，那么 $g(i)$ 就已经在 $g(1)$、\dots、$g(i-1)$ 中，
+  这与~$g$ 的定义方式矛盾。
+\end{proof}
+
+\begin{cor}\ollabel{cor:enum-nat-bij}
+集合 $A$ 是 !!{enumerable}，当且仅当它为空，或者存在 !!{bijection}
+$f\colon N \to A$，其中或者 $N = \Nat$，或者
+$N = \{0, \dots, n\}$，这里 $n \in \Nat$。
+\end{cor}
+
+\begin{proof}
+$A$ 是 !!{enumerable}，当且仅当 $A$ 为空，或者存在 !!{surjective}
+$f\colon \PosInt \to A$。由 \olref{prop:enum-bij}，后一条件成立，当且
+仅当存在 !!{bijective} 函数~$f\colon Z \to A$，其中 $Z = \PosInt$，
+或者 $Z = \{1, \dots, n\}$，这里 $n \in \PosInt$。再使用
+\olref{prop:enum-shift} 的证明中的同一论证，这又等价于存在 !!{bijection}
+$g\colon N \to A$，其中或者 $N = \Nat$，或者
+$N = \{0, \dots, n-1\}$。
+\end{proof}
+
+\begin{prob}
+  根据 \olref[sfr][siz][enm]{defn:enumerable}，集合 $A$ 是可枚举的，当且
+  仅当 $A = \emptyset$，或者存在 !!{surjective} $f\colon \PosInt \to A$。
+  还可以用如下方式精确定义“!!{enumerable} 集合”：一个集合可枚举，当且
+  仅当存在 !!{injective} 函数 $g\colon A \to \PosInt$。证明这两个定义
+  等价，即证明：存在 !!{injective} 函数 $g\colon A \to \PosInt$，当且
+  仅当 $A = \emptyset$，或者存在 !!{surjective}
+  $f\colon \PosInt \to A$。
+\end{prob}
+
+\end{document}

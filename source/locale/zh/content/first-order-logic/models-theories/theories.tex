@@ -1,0 +1,122 @@
+% Part: first-order-logic
+% Chapter: models-theories
+% Section: theories
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{mat}{the}
+
+\olsection{一阶理论举例}
+
+\begin{ex}
+语言~$\Lang L_<$ 中的严格线性序（strict linear order）理论由下列集合公理化：
+\begin{align*}
+\{\quad & \lforall[x][\lnot x < x], \\
+& \lforall[x][\lforall[y][((x < y \lor y <
+    x) \lor x = y)]], \\
+& \lforall[x][\lforall[y][\lforall[z][((x < y
+      \land y < z) \lif x < z)]]] \quad \}
+\end{align*}
+它完全刻画了预期的!!{structure}：每个严格线性序都是这个公理系统的模型；
+反过来，如果~$R$ 是集合~$X$ 上的线性序，那么满足 $\Domain M = X$ 且
+$\Assign{<}{M} = R$ 的结构~$\Struct M$ 就是这个理论的模型。
+\end{ex}
+
+\begin{ex}
+在以~$\Obj 1$ 为!!{constant}、以~$\cdot$ 为二元!!{function}的语言中，
+群论由下列句子公理化：
+\begin{align*}
+& \lforall[x][\eq[(x \cdot \Obj 1)][x]]\\
+& \lforall[x][\lforall[y][\lforall[z][\eq[(x \cdot (y \cdot z))][((x
+          \cdot y) \cdot z)]]]]\\
+& \lforall[x][\lexists[y][\eq[(x \cdot y)][\Obj 1]]]
+\end{align*}
+\end{ex}
+
+\begin{ex}
+皮亚诺算术（Peano arithmetic）理论由算术语言~$\Lang L_A$ 中的下列句子公理化：
+\begin{align*}
+& \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]]\\
+& \lforall[x][\eq/[\Obj 0][x']]\\
+& \lforall[x][\eq[(x + \Obj 0)][x]]\\
+& \lforall[x][\lforall[y][\eq[(x + y')][(x + y)']]]\\
+& \lforall[x][\eq[(x \times \Obj 0)][\Obj 0]]\\
+& \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]]\\
+& \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y])]]]\\
+\intertext{以及所有具有下列形式的句子：}
+& (!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif \lforall[x][!A(x)]
+\end{align*}
+由于后一种形式的句子有无限多个，这个公理系统是无限的。后一种形式称为
+\emph{归纳模式}（induction schema）。（严格说来，归纳模式比这里所说的还要复杂一些。）
+
+最后一条公理是~$<$ 的一个\emph{显式定义}（explicit definition）。
+\end{ex}
+
+\begin{ex}
+纯集合（pure set）理论在数学基础（以及数学哲学）中发挥着重要作用。如果一个集合的所有
+!!{element}也都是纯集合，这个集合就是纯的。因此空集算作纯集合；但若一个
+集合以某个并非集合的对象为!!a{element}，它就不是纯的。所以，纯集合是只从
+空集构造而成、其中没有“本原元素”（urelement，即本身并非集合的对象）的集合。
+
+下列句子可以看作纯集合理论的一个公理系统：
+\begin{align*}
+& \lexists[x][\lnot \lexists[y][y \in x]]\\
+& \lforall[x][\lforall[y][(\lforall[z](z \in x \liff z \in y) \lif 
+\eq[x][y])]]\\
+& \lforall[x][\lforall[y][\lexists[z][\lforall[u][(u \in z \liff
+(\eq[u][x] \lor \eq[u][y]))]]]]\\
+& \lforall[x][\lexists[y][\lforall[z][(z \in y \liff \lexists[u][(z \in
+        u \land u \in x)])]]]\\
+\intertext{以及所有具有下列形式的句子：} &
+\lexists[x][\lforall[y][(y \in x \liff !A(y))]]
+\end{align*}
+第一条公理说存在一个没有!!{element}的集合（即~$\emptyset$ 存在）；第二条
+说集合是外延的；第三条说对任意集合~$X$ 和~$Y$，集合~$\{X, Y\}$ 存在；
+第四条说对任意集合~$X$，集合~$\cup X$ 存在，其中~$\cup X$ 是~$X$ 的
+所有元素的并集。
+
+最后提到的这些!!{sentence}合称\emph{朴素概括模式}（comprehension schema）。它实质上说，对于每个
+$!A(x)$，集合~$\Setabs{x}{!A(x)}$ 都存在——乍看之下，这是一条正确、有用，
+甚至可能必不可少的公理。之所以称为“朴素”，是因为它其实会使这个理论不可满足：
+若令~$!A(y)$ 为~$\lnot y \in y$，便得到!!{sentence}
+\[
+\lexists[x][\lforall[y][(y \in x \liff \lnot y \in y)]]
+\]
+而任何!!{structure}都不满足这个!!{sentence}。
+\end{ex}
+
+\begin{ex}
+在\emph{部分论}（mereology）中，\emph{部分关系}（parthood）是一种基本关系。与集合理论一样，
+部分关系也有各种理论，用来公理化对这种关系的不同理解，而这些理解有时彼此
+冲突。
+
+部分论的语言只含一个二元谓词符号~$\Obj P$，$\Atom{\Obj P}{x, y}$
+“表示”$x$ 是~$y$ 的一部分。以这种解释为意向时，该语言的!!a{structure}
+称为\emph{部分关系结构}。当然，并不是每个只有一个二元谓词的结构都当得起
+这个名称。要有可能刻画“部分关系”，$\Assign{\Obj P}{M}$ 必须满足一些条件，
+我们可以把这些条件规定为部分关系理论的公理。例如，部分关系是对象上的偏序：
+每个对象都是自身的一部分（尽管只是\emph{非真部分}（improper part））；两个不同对象不可能
+互为对方的部分；一个对象的某部分的部分，本身也是该对象的一部分。注意，
+在这个意义上，“是……的一部分”类似于“是……的子集”，却不像既不自反也不
+传递的“是……的元素”。
+\begin{align*}
+& \lforall[x][\Atom{\Obj P}{x,x}] \\
+& \lforall[x][\lforall[y][((\Part{x}{y} \land \Part{y}{x})
+      \lif \eq[x][y])]] \\
+& \lforall[x][\lforall[y][\lforall[z][((\Part{x}{y} \land
+        \Part{y}{z}) \lif \Part{x}{z})]]]\\
+\intertext{此外，任意两个对象都有一个部分论之和（mereological sum，一个以这两个对象为部分，
+  且在此意义下最小的对象）。}  &
+\lforall[x][\lforall[y][\lexists[z][\lforall[u][(\Part{z}{u} \liff
+        (\Part{x}{u} \land \Part{y}{u}))]]]]
+\end{align*}
+这些只是形而上学家所研究的部分关系基本原则中的一部分。不过，如果不先引入
+一些有定义的关系，更进一步的原则很快就会变得难以表述或写出。例如，大多数
+研究部分论的形而上学家也把下列说法视为有效原则：每当对象~$x$ 有一个真部分
+~$y$ 时，它还有一个部分~$z$，这个部分与~$y$ 不共有任何部分，并且~$y$
+与~$z$ 的融合（fusion）就是~$x$。
+\end{ex}
+
+\end{document}

@@ -1,0 +1,124 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+\typeout{OLSUP-UNIT OLP-ZH-0686}
+
+\olfileid[zh]{int}{pty}{int}
+
+\olsection{导论}
+
+lambda 演算是一种简单的计算模型，它处理由变量构成的项。若 $N$ 与 $M$ 都是
+项，则 $(NM)$ 也是项（“把 $N$ 应用于~$M$”）。若 $N$ 是项，则
+$\lambd[x][N]$ 也是项。若 $N$ 含变量~$x$，则 $\lambd[x][N]$ 中相应的
+$x$ 出现受算子 $\lambd[x]$ 约束，因而不再是自由出现。称形如
+$(\lambd[x][N]M)$ 的项 $\beta$-收缩到 $\Subst{N}{M}{x}$；后者是把~$N$
+中每个自由出现的~$x$ 都替换为~$M$ 所得的结果。若 $N'$ 是对~$N$ 的某个子项
+作~$\beta$-收缩所得的项，则称 $N$ 一步~$\beta$-归约到~$N'$，记作
+$N \redone N'$。lambda 演算中的一次计算是一列
+$N \redone N_1 \redone N_2 \redone \dots$。若该序列终止于项~$N_k$，且
+$N_k$ 的任何子项都不能再作~$\beta$-收缩，则称~$N_k$ 是\emph{正规的}，
+或称它是~$N$ 的一个范式。可以把 lambda 演算中的计算理解为这样的序列：
+得到范式时，计算即告停机，而该范式就是计算结果。事实证明，这一简单计算模型
+是图灵完备的：每个部分递归函数都能由 lambda 演算中的某个项计算。
+
+Haskell Curry 与 William Howard 分别独立发现了自然演绎和 lambda 演算之间
+的密切相似性。直观地说，项 $\lambd[x][N]$ 是一个函数：$x$ 是参数，而~$N$
+说明给定~$x$ 后怎样计算函数值。项 $(\lambd[x][N]M)$ 就是把函数
+$\lambd[x][N]$ 应用于参数~$M$；$\beta$-收缩告诉我们如何求值：在~$N$ 中
+用~$M$ 替换~$x$，然后继续对所得项求值。现在把这些项看成具有固定定义域和值域
+的函数。若 $\lambd[x][N]$ 的定义域为~$A$、值域为~$B$，就应把变量~$x$ 看成
+只能取~$A$ 中的参数，而~$N$ 只能产生~$B$ 中的值。因此，只有当
+$\lambd[x][N]$ 是函数 $A \to B$ 且 $M \in A$ 时，
+$(\lambd[x][N]M)$ 才应有意义。把这项信息加入 lambda 演算，就得到
+\emph{有类型} lambda 演算。在有类型 lambda 演算中，并非每个表达式
+$(\lambd[x][N]M)$ 都合法；只有 $\lambd[x][N]$ 与~$M$ 的“类型”相互匹配时
+才合法，即 $\lambd[x][N]$ 的类型为 $A \lif B$，而~$M$ 的类型为~$A$。
+仅当~$x$ 的类型为~$A$、$N$ 的类型为~$B$ 时，$\lambd[x][N]$ 的类型才是
+$A \to B$。一般而言，并非每个表达式 $(M_1M_2)$ 都合法。只有当~$M_1$ 的
+类型为 $A \to B$、$M_2$ 的类型为~$A$ 时，项 $(M_1M_2)$ 才合法；此时
+$(M_1M_2)$ 的类型为~$B$。
+
+现在可以清楚看出，这些类型规则对应于自然演绎中的!!{derivation}：类型由
+!!{formula}表示，而!!{derivation}本身则对应于 lambda 项。例如，
+$!A \lif !B$ 的!!a{derivation}对应于项
+$\lambd[\typeof{x}{!A}][N]$，该项具有函数类型 $!A \lif !B$。自然演绎的
+推理规则对应于有类型 lambda 演算的类型规则。例如，
+\begin{prooftree}
+  \AxiomC{$\Discharge{!A}{x}$}
+  \DeduceC{$!B$}
+  \DischargeRule{\Intro\lif}{x}
+  \UnaryInfC{$!A \lif !B$}
+  \DisplayProof\bottomAlignProof
+  \quad\text{对应于}\quad
+  \Axiom$x: !A \fCenter N: !B$
+  \UnaryInf$ \fCenter \lambd[\typeof{x}{!A}][N] : !A \lif !B$
+\end{prooftree}
+右侧规则的意思是：若~$x$ 的类型为~$!A$、$N$ 的类型为~$!B$，则
+$\lambd[\typeof{x}{!A}][N]$ 的类型为~$!A \lif !B$。
+
+$\Elim\lif$ 规则对应于应用项的类型规则，即
+\[
+  \AxiomC{$!A \lif !B$}
+  \AxiomC{$!A$}
+  \RightLabel{\Elim\lif}
+  \BinaryInfC{$!B$}
+  \DisplayProof
+  \quad\text{对应于}\quad
+  \Axiom$\fCenter M_1: !A \lif !B$
+  \Axiom$\fCenter M_2: !A$
+  \BinaryInf$ \fCenter (M_1M_2) : !B$
+  \DisplayProof
+\]
+若一条 \Intro\lif{} 规则后紧接一条 \Elim\lif{} 规则，则可以化简该
+!!{derivation}：
+\begin{gather*}
+  \AxiomC{$\Discharge{!A}{x}$}
+  \DeduceC{$!B$}
+  \DischargeRule{\Intro\lif}{x}
+  \UnaryInfC{$!A \lif !B$}
+  \AxiomC{}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim\lif}
+  \BinaryInfC{$!B$}
+  \DisplayProof
+  \quad\redone\quad
+  \AxiomC{}
+  \DeduceC{$!A$}
+  \DeduceC{$!B$}
+  \DisplayProof
+\end{gather*}
+这对应于 lambda 项的~$\beta$-收缩：
+\[
+(\lambd[\typeof{x}{!A}][N]M) \quad\redone\quad
+\Subst{N}{M}{x}.
+\]
+
+对于 $\land$ 的规则与“积”类型、$\lor$ 的规则与“和”类型，也有类似的对应。
+
+简类型 lambda 演算中的项与自然演绎!!{derivation}之间的这种对应，称为
+“柯里--霍华德对应”、“证明即程序”对应或“命题即类型”（propositions as types）对应。除了
+!!{formula}（命题）对应于类型、证明对应于项之外，还可以把这些对应概括如下：
+\begin{center}
+  \begin{tabular}{c c}
+    逻辑 & 程序 \\
+    \hline
+    命题/!!{formula} & 类型 \\
+    证明 & 项 \\
+    假设 & 变量 \\
+    已解除的假设 & 约束变量 \\
+    未解除的假设 & 自由变量 \\
+    $!A \lif !B$ & 函数类型 \\
+    $!A \land !B$ & 积类型 \\
+    $!A \lor !B$ & 和类型 \\
+    $\lfalse$ & 空类型 \\
+    \hline
+  \end{tabular}
+\end{center}
+
+柯里--霍华德对应是自动证明助理和程序类型检查器的基石之一，因为检查一个见证
+某命题的证明（如上所做），就等同于检查一个程序（项）是否具有所声明的类型。
+\end{document}

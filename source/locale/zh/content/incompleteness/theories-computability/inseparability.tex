@@ -1,0 +1,45 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: inseparability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{tcp}{ins}
+
+\olsection{$\Th{Q}$ 中可证与可驳斥的句子计算不可分离}
+
+令~$\Th{\bar Q}$ 表示其\emph{否定}在~$\Th{Q}$ 中可证的句子集，即
+$\Th{\bar Q}=\Setabs{!A}{\Th{Q}\Proves\lnot !A}$。回忆：若不交集合
+$A,B$ 之间不存在可计算集合~$C$ 使
+$A\subseteq C$ 且~$B\subseteq\Complement{C}$，就称~$A,B$
+\emph{计算不可分离}（computably inseparable）。
+
+\begin{lem}
+$\Th{Q}$ 与~$\Th{\bar Q}$ 计算不可分离。
+\end{lem}
+
+\begin{proof}
+反设存在可计算集合~$C$，使~$\Th{Q}\subseteq C$ 且
+$\Th{\bar Q}\subseteq\Complement{C}$。规定关系~$R(x,y)$ 如下：
+\begin{quote}
+$x$ 编码公式~$!D(u)$，并且~$!D(\num y)\in C$。
+\end{quote}
+下面证明~$R(x,y)$ 是通用可计算关系，从而推出矛盾。
+
+设~$S(y)$ 可计算，并且在~$\Th{Q}$ 中由~$!D_S(u)$ 表示。则
+\begin{eqnarray*}
+S(n) & \lif & \Th{Q}\Proves !D_S(\num n) \\
+& \lif & !D_S(\num n)\in C
+\end{eqnarray*}
+以及
+\begin{eqnarray*}
+\lnot S(n) & \lif & \Th{Q}\Proves\lnot !D_S(\num n) \\
+& \lif & !D_S(\num n)\in\Th{\bar Q} \\
+& \lif & !D_S(\num n)\not\in C.
+\end{eqnarray*}
+所以~$S(y)$ 等价于~$R(\Gn{!D_S(u)},y)$。
+\end{proof}
+
+\end{document}

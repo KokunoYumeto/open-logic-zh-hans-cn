@@ -1,0 +1,44 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: frames
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{frd}{fra}
+
+\olsection{框架}
+
+\begin{defn}
+  \emph{框架}是二元组~$\mModel{F}=\tuple{W,R}$，其中~$W$ 是非空的世界
+  集合，$R$ 是~$W$ 上的二元关系。模型~$\mModel{M}$ \emph{基于}框架
+  $\mModel{F}=\tuple{W,R}$，当且仅当对某个赋值~$V$ 有
+  $\mModel{M}=\tuple{W,R,V}$。
+\end{defn}
+
+\begin{defn}
+  若~$\mModel{F}$ 是框架，并且对每个基于~$\mModel{F}$ 的模型
+  $\mModel{M}$ 都有~$\mSat{M}{!A}$，就称~$!A$\emph{在
+  $\mModel{F}$ 中有效}，记为~$\mModel{F}\Entails !A$。
+  
+  若~$\mClass{F}$ 是框架类，并且对每个框架
+  $\mModel{F}\in\mClass{F}$ 都有~$\mModel{F}\Entails !A$，就称~$!A$
+  \emph{在~$\mClass{F}$ 中有效}，记为~$\mClass{F}\Entails !A$。
+\end{defn}
+
+框架之所以重要，是因为模式与可达关系~$R$ 的性质之间的对应发生在框架层面，
+而\emph{不}发生在模型层面。例如，虽然~\Ax{T} 在所有自反模型中为真，但并非
+每个使~\Ax{T} 为真的模型都是自反的。另一方面，\Ax{T} 不仅在所有自反
+\emph{框架}上\emph{有效}，而且每个使~\Ax{T} 有效的框架也确实是自反的。
+
+\begin{rem}
+相对于框架类的有效性，是相对于模型类之有效性的一个特例：
+$\mClass{F}\Entails !A$ 当且仅当~$\mClass{C}\Entails !A$，其中
+$\mClass{C}$ 是基于~$\mClass{F}$ 中某个框架的所有模型组成的类。
+
+显然，若!!a{formula}或一个模式有效，即相对于\emph{所有}模型组成的类有效，
+那么它相对于任意框架类~$\mClass{F}$ 也有效。
+\end{rem}
+
+\end{document}

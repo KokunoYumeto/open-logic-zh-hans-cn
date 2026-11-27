@@ -1,0 +1,40 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: duals
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{prf}{dua}
+
+\olsection{对偶\usetoken{P}{formula}}
+
+\begin{defn}\ollabel{def:duals}
+  !!{formula}~\Ax{T}、\Ax{B}、\Ax{4}、\Ax{5} 各有一个\emph{对偶式}，
+  以下标菱形记号表示如下：
+  \begin{align}
+    \tag{\Ax{T_\Diamond}} p & \lif \Diamond p\\
+    \tag{\Ax{B_\Diamond}} \Diamond\Box p & \lif p\\
+    \tag{\Ax{4_\Diamond}} \Diamond\Diamond p & \lif \Diamond p\\
+    \tag{\Ax{5_\Diamond}} \Diamond\Box p & \lif \Box p
+    \end{align}
+\end{defn}
+
+上述每个对偶!!{formula}（dual formula）都可由相应公式经以下步骤得到：以~$\lnot p$ 代入
+$p$，取逆否式，以~$\Diamond$ 替换~$\lnot\Box\lnot$，并以~$\Box$ 替换
+$\lnot\Diamond\lnot$。在此意义下，\Ax{D}，即
+$\Box!A\lif\Diamond!A$，是自身的对偶式。
+
+\begin{prop}\ollabel{prop:dualsys}
+  对\olref[nml][prf][dua]{def:duals}中的每个!!{formula}~$!A$，都有
+  $\Log{K}!A = \Log{K}!A_{\Diamond}$.
+\end{prop}
+\begin{proof}
+  留作练习。
+\end{proof}
+\begin{prob}
+  证明\olref[nml][prf][dua]{prop:dualsys}。
+\end{prob}
+
+\end{document}

@@ -1,0 +1,31 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: basic-pr-lambda
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{int}{bas}
+\olsection{基本原始递归函数是\usetoken{S}{lambda definable}的}
+
+\begin{lem}
+函数~$\Zero$、$\Succ$ 与~$\Proj{n}{i}$ 都是!!{lambda definable}的。
+\end{lem}
+
+\begin{proof}
+$\Zero$ 就是~$\lambd[x][\lambd[y][y]]$。
+
+后继函数~$\Succ$ 由
+$\fn{Succ}(u)=\lambd[x][\lambd[y][x(uxy)]]$ 定义。应当想一想它为什么有效：
+把每个数码~$\num{n}$ 看作迭代器，则对每个函数~$f$，
+$\fn{Succ}(\num{n},f)$ 都是这样一个函数：输入~$y$ 后，先从~$y$ 开始应用
+$f$ 共~$n$ 次，再多应用一次。
+
+投影函数没有什么需要解释的：
+$\fn{Proj}^n_i(x_0,\dots,x_{n-1})=x_i$。换言之，按照前述约定，
+$\fn{Proj}^n_i$ 就是 lambda 项
+$\lambd[x_0][\dots \lambd[x_{n-1}][x_i]]$。
+\end{proof}
+
+\end{document}

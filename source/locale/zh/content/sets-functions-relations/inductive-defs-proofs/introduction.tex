@@ -1,0 +1,119 @@
+% Part: sets-functions-relations
+% Chapter: induction
+% Section: induction
+
+\documentclass[../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{ind}{int}
+
+\olsection{引言}
+
+\begin{explain}
+归纳法是数学与逻辑中常用的证明技巧。读者或许已经从数学中的自然数归纳法
+熟悉了它。事实上，数学和逻辑中还有许多不同种类的对象集适合用归纳法处理。
+
+一般而言，归纳法用来证明全称断言，即证明某一类的每个对象都具有某种性质。
+特别是，当“全称引入”的证明方法过于复杂时，归纳法往往很有用。归纳法只
+适用于以特定方式构造的数学对象：若集合中的每个元素要么是基本元素，要么由
+基本元素构成，就可以对该集合使用归纳法。更精确地说：
+\end{explain}
+
+\begin{defn}
+集合 $S$ 称为对函数 $f$ \emph{封闭}，当且仅当只要 $x\in S$，就有
+$f(x)\in S$。
+\end{defn}
+
+\begin{explain}
+例如，自然数集（$\mathbb{N}$）对后继函数 $f(x)=x+1$ 封闭。若 $x$ 是
+自然数，则 $x+1$ 也是自然数。不过，自然数集对前驱函数 $f(x)=x-1$
+并不封闭，因为 $0$ 是自然数，而 $-1$ 不是。
+\end{explain}
+
+\begin{defn}
+若对 $f$ 定义域中的任意对象 $a$，$P(a)$ 都蕴涵 $P(f(a))$（即若 $a$
+具有性质 $P$，则 $f(a)$ 也具有性质 $P$），就称性质 $P$ 在函数 $f(x)$
+下\emph{得到保持}。
+\end{defn}
+
+\begin{explain}
+“是偶数”这一性质在函数 $f(x)=x+2$ 下得到保持，因为若 $x$ 是偶数，
+$x+2$ 也是偶数。“是偶数”这一性质在后继函数下却不保持，因为若 $x$
+是偶数，$x+1$ 就是奇数。
+
+归纳法适用于自然数，是因为每个自然数都可从 $0$ 出发，经有限次应用后继
+函数而得到。任何可对其使用归纳法的集合都具有这种特征。
+\end{explain}
+
+\begin{defn}[对 $\Nat$ 的归纳法]
+若 $0$ 具有性质 $P$，且 $P$ 在后继函数下得到保持，则每个自然数都具有
+性质 $P$。
+\end{defn}
+
+\begin{ex} 从 $0$ 到 $n$ 的自然数之和为 $\frac{n(n+1)}{2}$。\\
+
+\textbf{基础情形。} 从 $0$ 到 $0$ 的自然数之和为
+$0=\frac{0\cdot 1}{2}$。\\
+
+\textbf{归纳步骤。} 假设该性质对 $k$ 成立。下面证明它对 $k+1$ 也成立。
+换言之，假设 $P(k)$ 成立，即
+\[ 0 + 1 + \ldots + k = \frac{k(k+1)}{2} \]
+要利用 $P(k)$ 这一假设来证明 $P(k+1)$ 成立，即
+\[ 0 + 1 + \ldots + k + (k+1) = \frac{(k+1)(k+2)}{2} \]
+
+\begin{align*}
+0 + 1 + \ldots + k &= \frac{k(k+1)}{2} \tag{归纳假设} \\
+0 + 1 + \ldots + k + (k+1) &= \frac{k(k+1)}{2} + (k+1)
+\tag{两边同加 $k+1$} \\
+&= \frac{k(k+1) + 2(k+1)}{2} \\
+&= \frac{k^2 + k + 2k +2}{2} \\
+&=\frac{(k+1)(k+2)}{2}
+\end{align*}
+因此归纳步骤成立，断言得证。
+\end{ex}
+
+\begin{explain}
+对于!!{formula}，基本元素是原子!!{formula}。更复杂的!!{formula}通过
+运算符把较简单的!!{formula}结合起来而得到。每个运算符都可看作对应于
+一个以!!{formula}为输入的函数；该函数用相应运算符把输入结合起来，返回
+一个新的!!{formula}。例如，把两个!!{formula}~$!!^a$ 与 $!B$ 结合成
+合取式的函数可写作
+$\mathcal E _\land (!!^a,!B)=!!^a\land !B$。可把这些函数称为
+\emph{公式构造函数}（formula-building function）。!!{formula}集对这些函数封闭：只要 $!!^a$ 与 $!B$
+是!!{formula}，$\lnot !!^a$、$!!^a\land !B$ 等也都是公式。
+\end{explain}
+
+\begin{defn}[对!!{formula}的归纳法]
+若每个原子!!{formula}都具有性质 $P$，且 $P$ 在各!!{formula}构造函数下
+得到保持，则每个!!{formula}都具有性质 $P$。
+\end{defn}
+
+\begin{explain}
+这个定义给出了对!!{formula}作归纳证明的“处方”。若要证明每个!!{formula}
+都具有性质 $P$，可遵循下列步骤：\\
+
+\textbf{基础情形。} 设 $!!^a$ 是原子!!{formula}。[\ldots]
+因此，$!!^a$ 具有性质 $P$。
+
+\textbf{归纳步骤。} 设 $!!^a$ 与 $!B$ 是!!{formula}，并且两者都具有
+性质 $P$。
+
+情形 $\lnot$：[\ldots] 因此，$\lnot !!^a$ 具有性质 $P$。
+
+情形 $\land$：[\ldots] 因此，$!!^a\land !B$ 具有性质 $P$。
+
+情形 $\lor$：[\ldots] 因此，$!!^a\lor !B$ 具有性质 $P$。
+
+情形 $\lif$：[\ldots] 因此，$!!^a\lif !B$ 具有性质 $P$。
+
+情形 $\liff$：[\ldots] 因此，$!!^a\liff !B$ 具有性质 $P$。
+
+情形 $\lforall[]$：[\ldots] 因此，$\lforall[x] !!^a$ 具有性质 $P$。
+
+情形 $\lexists[]$：[\ldots] 因此，$\lexists[x] !!^a$ 具有性质 $P$。\\
+
+因此，每个!!{formula}都具有性质 $P$。
+\end{explain}
+
+\end{document}

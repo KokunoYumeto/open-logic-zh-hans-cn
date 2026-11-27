@@ -1,0 +1,57 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: intepretability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{tcp}{itp}
+
+\olsection{可解释~$\Th{Q}$ 的理论不可判定}
+
+这些结果还能进一步加强。非形式地说，把语言~$\Lang{L_1}$ 解释到另一语言
+$\Lang{L_2}$ 中，需要用~$\Lang{L_2}$ 的!!{formula}定义
+$\Lang{L_1}$ 的论域、关系符号和函数符号。虽然这里不花篇幅讨论，但可以把
+这个定义精确化。
+
+\begin{thm}
+设~$\Th{T}$ 是某个理论，其语言中可以解释算术语言，并且~$\Th{T}$ 与
+$\Th{Q}$ 在该解释下的像相容。则~$\Th{T}$ 不可判定。若~$\Th{T}$
+证明~$\Th{Q}$ 各公理在该解释下的像，则~$\Th{T}$ 的任何一致扩张（consistent extension）都
+不可判定。
+\end{thm}
+
+证明只需略微修改上一个定理的证明：若有反例，就能据此分离~$\Th{Q}$ 与
+$\Th{\bar Q}$。可以取~$\Th{ZFC}$，即带选择公理的 Zermelo--Fraenkel
+集合论，作为足以开展大量普通数学的公理基础。在~$\Th{ZFC}$ 中可以定义
+自然数；通过这一解释，$\Th{ZFC}$ 可证明~$\Th{Q}$ 各公理的解释。因此有：
+
+\begin{cor}
+$\Th{ZFC}$ 没有一致的可判定扩张。
+\end{cor}
+
+\begin{cor}
+$\Th{ZFC}$ 没有完备、一致且可计算!!{axiomatizable}的扩张。
+\end{cor}
+
+$\Th{ZFC}$ 的语言只有一个二元关系~$\in$，事实上甚至不需要相等符号。
+所以有：
+
+\begin{cor}
+任何含有二元关系符号的语言，其一阶逻辑都不可判定。
+\end{cor}
+
+该结果也适用于含有两个一元函数符号的任何语言，因为可以用它们模拟一个二元
+关系符号。上述结果已经达到精确界限：事实证明，若一种一阶语言只含
+\emph{一元}关系符号，并且至多含一个\emph{一元}函数符号，则其一阶逻辑
+可判定。
+
+最后补充一则事实。我们知道，在标准模型中为真的、语言含
+$\Obj 0$、$'$、$+$、$\times$、$<$ 的句子集不可判定。事实上，可以用
+其余符号定义~$<$，继而可以用~$\times$ 与~$'$ 定义~$+$。因此，在标准
+模型中为真的、语言只含~$\Obj 0$、$'$、$\times$ 的句子集也不可判定。
+另一方面，Presburger 已证明，在算术标准模型中为真的、语言只含
+$\Obj 0$、$'$、$+$ 的句子集可判定。不过，其判定过程在计算上并不实用。
+
+\end{document}

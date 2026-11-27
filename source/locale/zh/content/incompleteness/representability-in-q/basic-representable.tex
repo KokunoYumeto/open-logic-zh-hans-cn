@@ -1,0 +1,221 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: basic-representable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{req}{bre}
+\olsection{基本函数在~$\Th{Q}$ 中可表示}
+
+首先必须证明所有基本函数都在~$\Th{Q}$ 中可表示。归根结底，需要说明如何为
+每个~$k$ 元基本函数~$f(x_0,\dots,x_{k-1})$ 指派一个表示它的
+!!a{formula}~$!A_f(x_0,\dots,x_{k-1},y)$。
+
+我们将表示零函数、后继函数、加法、乘法、相等关系的特征函数以及投影函数。
+每一种情形下，适当的表示公式（representing formula）都很直接。例如，公式~$y=\Obj 0$ 表示零函数，
+!!{formula}~$x_0'=y$ 表示后继函数，而!!{formula}~$(x_0+x_1)=y$
+表示加法。真正需要做的是证明~$\Th{Q}$ 能证明相应的!!{sentence}。例如，要说
+上面的!!{formula}表示加法，就必须证明：对每一对自然数~$m,n$，
+$\Th{Q}$ 都能证明
+\begin{align*}
+& \eq[\num n + \num m][\num {n+m}] \text{，且}\\
+& \lforall[y][(\eq[(\num n + \num m)][y] \lif \eq[y][\num{n+m}])].
+\end{align*}
+
+\begin{prop}
+\ollabel{prop:rep-zero}
+零函数~$\Zero(x)=0$ 在~$\Th{Q}$ 中由
+$!A_{\Zero}(x,y)\ident\eq[y][\Obj 0]$ 表示。
+\end{prop}
+
+\begin{prop}
+\ollabel{prop:rep-succ}
+后继函数~$\Succ(x)=x+1$ 在~$\Th{Q}$ 中由
+$!A_{\Succ}(x,y)\ident\eq[y][x']$ 表示。
+\end{prop}
+
+\begin{prop}
+\ollabel{prop:rep-proj}
+投影函数~$\Proj{n}{i}(x_0,\dots,x_{n-1})=x_i$ 在~$\Th{Q}$ 中由
+\[
+!A_{\Proj{n}{i}}(x_0,\dots,x_{n-1},y)\ident\eq[y][x_i]
+\]
+表示。
+\end{prop}
+
+\begin{prob}
+证明~$\eq[y][\Obj 0]$、$\eq[y][x']$ 和~$\eq[y][x_i]$ 分别表示
+$\Zero$、$\Succ$ 和~$\Proj{n}{i}$。
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:rep-id}
+相等关系的特征函数
+\[
+\Char{=}(x_0, x_1) =
+\begin{cases}
+  1 & \text{若 }x_0=x_1,\\
+  0 & \text{否则}
+\end{cases}
+\]
+在~$\Th{Q}$ 中由
+\[
+  !A_{\Char{=}}(x_0, x_1, y) \ident (\eq[x_0][x_1] \land \eq[y][\num{1}]) \lor (\eq/[x_0][x_1] \land
+\eq[y][\num{0}]).
+\]
+表示。
+\end{prop}
+
+证明需要下述引理。
+
+\begin{lem}
+\ollabel{lem:q-proves-neq} 给定自然数~$n,m$，若~$n\neq m$，则
+$\Th{Q}\Proves\eq/[\num n][\num m]$。
+\end{lem}
+
+\begin{proof}
+对~$n$ 作归纳，证明对每个~$m$，若~$n\neq m$，则
+$\Th{Q}\Proves\eq/[\num n][\num m]$。
+
+在基础情形中，$n=0$。若~$m\neq0$，则对某个自然数~$k$ 有~$m=k+1$。
+我们有公理~$\lforall[x][\eq/[\Obj 0][x']]$。由量词公理，以~$\num k$
+代入~$x$，可得~$\eq/[\Obj 0][\num k']$；而~$\num k'$ 就是~$\num m$。
+
+在归纳步骤中，假设断言对~$n$ 成立，并考虑~$n+1$。任取自然数~$m$。
+有两种可能：或者~$m=0$，或者对某个~$k$ 有~$m=k+1$。第一种情形与上面
+相同。在第二种情形中，设~$n+1\neq k+1$，于是~$n\neq k$。由关于~$n$
+的归纳假设，
+$\Th{Q}\Proves\eq/[\num n][\num k]$。另有公理
+$\lforall[x][\lforall[y][\eq[x'][y']\lif\eq[x][y]]]$。由量词公理可得
+$\eq[\num n'][\num k']\lif\eq[\num n][\num k]$。再由命题逻辑，在
+$\Th{Q}$ 中可推出
+$\eq/[\num n][\num k]\lif\eq/[\num n'][\num k']$。应用肯定前件式便得到
+$\eq/[\num n'][\num k']$。这正是所需结论，因为~$\num k'$ 就是
+$\num m$。
+\end{proof}
+
+\begin{explain}
+请注意，该引理的断言并不强：本质上，它只是说~$\Th{Q}$ 能证明不同数码
+指称不同对象。例如，$\Th{Q}$ 能证明~$0''\neq0'''$。但要证明这一点普遍
+成立，仍须相当谨慎。还要注意，虽然我们使用了归纳法，但这是在~$\Th{Q}$
+\emph{之外}进行的归纳。
+\end{explain}
+
+\begin{proof}[\olref{prop:rep-id}的证明]
+若~$n=m$，则~$\num n$ 与~$\num m$ 是同一个项，并且
+$\Char{=}(n,m)=1$。由于
+$\Th{Q}\Proves(\eq[\num n][\num m]\land\eq[\num 1][\num 1])$，
+故~$\Th{Q}$ 证明~$!A_{\Char{=}}(\num n,\num m,\num 1)$。若~$n\neq m$，
+则~$\Char{=}(n,m)=0$。由\olref{lem:q-proves-neq}，
+$\Th{Q}\Proves\eq/[\num n][\num m]$，因而也证明
+$(\eq/[\num n][\num m]\land\eq[\num 0][\num 0])$。所以
+$\Th{Q}\Proves !A_{\Char{=}}(\num n,\num m,\num 0)$。
+
+对于表示定义的第二个条件，也分两种情形。若~$n=m$，需要证明
+$\Th{Q}\Proves\lforall[y][(!A_{\Char{=}}(\num n,\num m,y)
+\lif\eq[y][\num 1])]$。在元层面上论证，设
+$!A_{\Char{=}}(\num n,\num m,y)$ 成立，即
+\[
+(\eq[\num n][\num n]\land\eq[y][\num 1])\lor
+(\eq/[\num n][\num n]\land\eq[y][\num 0]).
+\]
+左析取支由逻辑推出~$\eq[y][\num 1]$；右析取支与可由逻辑证明的
+$\eq[\num n][\num n]$ 矛盾。
+
+另一方面，设~$n\neq m$。此时~$!A_{\Char{=}}(\num n,\num m,y)$ 是
+\[
+(\eq[\num n][\num m]\land\eq[y][\num 1])\lor
+(\eq/[\num n][\num m]\land\eq[y][\num 0]).
+\]
+这里，左析取支与由\olref{lem:q-proves-neq}可在~$\Th{Q}$ 中证明的
+$\eq/[\num n][\num m]$ 矛盾；右析取支则蕴涵~$\eq[y][\num 0]$。
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:rep-add}
+加法函数~$\Add(x_0,x_1)=x_0+x_1$ 在~$\Th{Q}$ 中由
+\[
+  !A_{\Add}(x_0, x_1, y) \ident \eq[y][(x_0 + x_1)].
+\]
+表示。
+\end{prop}
+
+\begin{lem}
+\ollabel{lem:q-proves-add}
+$\Th{Q}\Proves\eq[(\num n+\num m)][\num{n+m}]$。
+\end{lem}
+
+\begin{proof}
+对~$m$ 作归纳。若~$m=0$，断言就是
+$\Th{Q}\Proves\eq[(\num n+\Obj 0)][\num n]$，这由公理~$!Q_4$ 得到。
+现假设断言对~$m$ 成立，并证明它对~$m+1$ 成立，即证明
+$\Th{Q}\Proves\eq[(\num n+\num{m+1})][\num{n+m+1}]$。注意，
+$\num{m+1}$ 就是~$\num m'$，而~$\num{n+m+1}$ 就是~$\num{n+m}'$。
+由公理~$!Q_5$，
+$\Th{Q}\Proves\eq[(\num n+\num m')][(\num n+\num m)']$。
+由归纳假设，
+$\Th{Q}\Proves\eq[(\num n+\num m)][\num{n+m}]$。所以
+$\Th{Q}\Proves\eq[(\num n+\num m')][\num{n+m}']$。
+\end{proof}
+
+\begin{proof}[\olref{prop:rep-add}的证明]
+表示~$\Add$ 的!!{formula}~$!A_\Add(x_0,x_1,y)$ 是
+$\eq[y][(x_0+x_1)]$。首先证明：若~$\Add(n,m)=k$，则
+$\Th{Q}\Proves !A_\Add(\num n,\num m,\num k)$，也就是
+$\Th{Q}\Proves\eq[\num k][(\num n+\num m)]$。因为~$k=n+m$，
+$\num k$ 就是~$\num{n+m}$；而由\olref{lem:q-proves-add}及相等的
+对称性，$\Th{Q}\Proves\eq[\num{n+m}][(\num n+\num m)]$。
+
+还须证明：若~$\Add(n,m)=k$，则
+\[
+\Th{Q}\Proves\lforall[y][(!A_\Add(\num n,\num m,y)\lif
+  \eq[y][\num k])].
+\]
+设有~$\eq[y][(\num n+\num m)]$。由于
+\[
+\Th{Q}\Proves\eq[(\num n+\num m)][\num{n+m}],
+\]
+由相等的传递性可得~$\eq[y][\num{n+m}]$，也就是~$\eq[y][\num k]$。
+由于~$y$ 是任意的，便可作全称概括。
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:rep-mult}
+乘法函数~$\Mult(x_0,x_1)=x_0\cdot x_1$ 在~$\Th{Q}$ 中由
+\[
+  !A_{\Mult}(x_0,x_1,y)\ident\eq[y][(x_0\times x_1)].
+\]
+表示。
+\end{prop}
+
+\begin{proof} 留作练习。 \end{proof}
+
+\begin{lem}
+\ollabel{lem:q-proves-mult}
+$\Th{Q}\Proves\eq[(\num n\times\num m)][\num{n\cdot m}]$。
+\end{lem}
+
+\begin{proof} 留作练习。 \end{proof}
+
+\begin{prob}
+证明\olref[inc][req][bre]{lem:q-proves-mult}。
+\end{prob}
+
+\begin{prob}
+利用\olref[inc][req][bre]{lem:q-proves-mult}证明
+\olref[inc][req][bre]{prop:rep-mult}。
+\end{prob}
+
+\begin{explain}
+  回想一下，我们用~$\times$ 表示算术语言中的函数符号，用~$\cdot$ 表示
+  数上的通常乘法运算。因此，$\cdot$ 可以出现在数的表达式之间（例如
+  $m\cdot n$），而~$\times$ 只出现在算术语言的项之间（例如
+  $(\num m\times\num n)$）。更容易混淆的是，$+$ 既表示!!{function}符号，
+  又表示加法运算。当它出现在项之间时，例如~$(\num n+\num m)$，它是算术
+  语言中的二元!!{function}符号；当它出现在数之间时，例如~$n+m$，它是
+  加法运算。这也包括~$\num{n+m}$ 这种情形：它是与数~$n+m$ 对应的标准数码（standard numeral）。
+\end{explain}
+
+\end{document}

@@ -1,0 +1,111 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: cuts
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{arith}{cuts}
+\olsection{从 $\Rat$ 到 $\Real$}
+
+完备性从本质上表明，实数轴上的任意一点 $\alpha$ 都会把实数轴恰好分成
+两半：一半以 $\alpha$ 为上确界，另一半以 $\alpha$ 为下确界（greatest lower bound）。为了从有理数
+\emph{构造}实数，戴德金建议直接把实数看作划分有理数的\emph{分割}（cut）。也就是
+说，把 $\sqrt{2}$ 等同于这样一个\emph{分割}：它将
+$< \sqrt{2}$ 的有理数与 $> \sqrt{2}$ 的有理数分开。
+
+下面把这个想法整理清楚。如果把有理数切成两半，那么只考察划分的
+\emph{下半部}，就足以唯一确定所作的划分。因此，严格地说，给出如下定义：
+
+\begin{defn}[分割]
+\emph{分割} $\alpha$ 是有理数的任意非空真初始段（proper initial segment），并且没有最大元（greatest element）。也就是
+说，$\alpha$ 是分割，当且仅当：
+\begin{enumerate}
+	\item \emph{非空且为真子集}：$\emptyset \neq \alpha \subsetneq \Rat$
+	\item \emph{为初始段}：对所有 $p,q \in \Rat$，若
+	$p < q \in \alpha$，则 $p \in \alpha$
+	\item \emph{无最大元}：对每个 $p \in \alpha$，都存在
+	$q \in \alpha$ 使得 $p < q$
+\end{enumerate}
+于是，$\Real$ 就是所有分割组成的集合。
+\end{defn}
+
+现在可以说，$\sqrt{2} = \Setabs{p \in \Rat}{p^2 < 2\text{
+或 }p < 0}$。当然，还必须核验它\emph{确实}是一个分割；这项工作留到
+\olref[check]{sec} 中完成。
+
+与前面一样，定义了一些对象之后，接下来还要定义其上的基本函数和关系。
+先从一个简单的定义开始：
+\begin{align*}
+	\alpha \leq \beta \text{ 当且仅当 }\alpha \subseteq \beta
+\end{align*}
+有了这个序的定义，就能\emph{陈述}核心结果：分割集具有完备性。完整展开后，
+命题具有如下形式。若 $S$ 是一个非空、有上界的分割集，则 $S$ 有上确界。
+更具体地说，存在分割 $\lambda$，它是 $S$ 的上界，即
+$(\forall \alpha \in S)\alpha \subseteq \lambda$；而且 $\lambda$ 是满足这一
+条件的最小分割，即
+$(\forall \beta \in \Real)((\forall \alpha \in S)\alpha \subseteq \beta \lif \lambda \subseteq \beta)$。
+下面给出这个结果的证明：
+
+\begin{thm}\ollabel{realcompleteness}
+分割集具有完备性。
+\end{thm}
+
+\begin{proof}
+任取一个非空、有上界的分割集 $S$。令 $\lambda = \bigcup S$。
+%\Setabs{p \in \Rat}{(\exists \alpha \in S)p \in \alpha}$$
+首先证明 $\lambda$ 是分割：
+\begin{enumerate}
+\item 由于 $S$ 非空，至少有一个分割属于 $S$，所以
+$\emptyset \neq \lambda$。由于 $S$ 是分割集，故
+$\lambda \subseteq \Rat$。又因为 $S$ 有上界，存在某个
+$p \in \Rat$，它不属于任何分割 $\alpha \in S$。因此
+$p\notin \lambda$，从而 $\lambda \subsetneq \Rat$。
+\item 假设 $p < q \in \lambda$。于是存在某个 $\alpha \in S$ 使得
+$q \in \alpha$。由于 $\alpha$ 是分割，故 $p \in \alpha$，所以
+$p \in \lambda$。
+\item 假设 $p \in \lambda$。于是存在某个 $\alpha \in S$ 使得
+$p \in \alpha$。由于 $\alpha$ 是分割，存在某个 $q \in \alpha$ 使得
+$p < q$。所以 $q \in \lambda$。
+\end{enumerate}
+这就证明了上述断言。此外，显然
+$(\forall \alpha \in S)\alpha \subseteq \bigcup S = \lambda$，也就是说，
+$\lambda$ 是 $S$ 的上界。现在再假设 $\beta \in \mathbb{R}$ 也是一个上界，
+即 $(\forall \alpha \in S)\alpha \subseteq \beta$。对任意
+$p \in \Rat$，若 $p \in \lambda$，则存在 $\alpha \in S$ 使得
+$p \in \alpha$，从而 $p \in \beta$。任意化可得
+$\lambda \subseteq \beta$。所以 $\lambda$ 是 $S$ 的\emph{上确界}。
+\end{proof}
+
+这样就得到了一批满足完备性的对象。换一种说法，我们的分割中不存在
+“空隙”。（因此，进一步分割实数而非有理数，不会产生任何有趣的新对象。）
+
+接下来必须定义实数上的一些运算。先把有理数嵌入实数：约定
+$p_\Real = \Setabs{q \in \Rat}{q < p}$ 对每个 $p \in \Rat$ 都成立。然后
+定义：
+\begin{align*}
+	\alpha + \beta &= \Setabs{p + q}{p \in \alpha \land q \in \beta}\\
+%	\alpha - \beta &\defis \Setabs{p - q}{p \in \alpha \land q \in \Rat \setminus \beta}\\
+	\alpha \times \beta &=
+	\Setabs{p \times q}{0 \leq p \in \alpha \land 0 \leq q \in \beta} \cup 0^\mathbb{R} & \text{若 }\alpha, \beta \geq 0_\Real
+%	\alpha \div \beta &\defis
+%	\Setabs{\nicefrac{p}{q}}{p \in \alpha \land q \in \Rat \setminus \beta}  & \text{若 }\alpha \geq 0_\Real, \beta > 0_\Real
+\end{align*}
+为处理其他乘法情形，先令：%即 $0_\Real \times \alpha = 0_\Real = \alpha \times 0_\Real$，并加入：
+\begin{align*}
+	-\alpha &= \Setabs{p - q}{p < 0 \land q \notin \alpha}
+\end{align*}
+再约定：
+\begin{align*}
+	\alpha \times \beta &\defis
+	\begin{cases}
+		\mathord{-}\alpha \times \mathord{-}\beta &\text{若 }\alpha < 0_\Real\text{ 且 }\beta < 0_\Real\\
+		\mathord{-}(\mathord{-}\alpha \times \beta) &\text{若 }\alpha < 0_\Real \text{ 且 }\beta > 0_\Real\\
+		\mathord{-}(\alpha \times \mathord{-}\beta) &\text{若 }\alpha > 0_\Real \text{ 且 }\beta < 0_\Real
+	\end{cases}
+\end{align*}
+接下来还必须核验，每一个定义所得的对象总是一个分割。最后，还需要完成一项
+容易但冗长的论证，说明按上述方式定义的分割恰好按其应有的方式运作。不过，
+这些工作全部留到 \olref[check]{sec} 中完成。
+\end{document}

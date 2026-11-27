@@ -1,0 +1,133 @@
+% Part: proof-theory
+% Chapter: proof-search
+% Section: search-algorithm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{ps}{sal}
+
+\olsection{\Log{G3c} 的搜索算法}
+
+下面给出一套用于 \Log{G3c} 的搜索算法。它既不是唯一可能的算法，也不是
+最高效的算法，但它是正确的：若相继式 $\Gamma\Sequent\Delta$ 有
+!!a{proof}，算法最终会停机并找到一个!!a{proof}。它也不会漏证：若算法
+没有找到!!a{proof}便中止，或永不停止，则
+$\Gamma\Sequent\Delta$ 原本就无效。
+
+算法必须具备的一个关键性质是：它保证
+$\Gamma\Sequent\Delta$ 中以及证明搜索过程中产生的相继式中的每个
+!!{formula}都会被“归约”，即被当作反向应用之推理规则的主公式（principal formula），而且在
+必要时反复如此处理。我们把这个性质称为\emph{公平性}（fairness）。
+
+算法分阶段运行。每个阶段的输出是一棵相继式树；下一阶段的输出，是在
+每个尚非公理的最上端相继式中归约一个!!a{formula}而得到的。
+
+阶段~$0$ 从 $\Gamma\Sequent\Delta$ 开始。为保证公平性，我们给
+$\Gamma$ 与~$\Delta$ 中的!!{formula}分配数字指标，使不同的公式出现
+取得不同数字。例如，可以从左到右依次编号，并把数字写作上标。若要搜索
+$!A,!B\Sequent !C$ 的!!a{proof}，阶段~$0$ 的输出就是
+$!A^1,!B^2\Sequent !C^3$。这种带指标相继式中作为上标出现的最大数字
+称为其\emph{最大指标}（本例中为~$3$）。
+
+若相继式含量词，在右侧归约 $\lexists[x][!A(x)]$ 或在左侧归约
+$\lforall[x][!A(x)]$ 时，还必须知道使用哪些项。我们只需考虑由
+!!{constant} $\Obj c_0,\Obj c_1,\Obj c_2,\dots$ 以及~$\Gamma$ 与
+$\Delta$ 中出现的函数符号构成的项。假定所有这些项已有一个固定枚举，
+于是可以谈论例如“不出现在 $\Gamma\Sequent\Delta$ 中的第一个
+!!{constant}”。算法生成的树中，每个带指标相继式都有一个关联的
+!!{constant}集合。阶段~$0$ 中相继式所关联的集合，是其中出现的所有
+!!{constant}所成的集合；若其中没有!!{constant}，则取
+$\{\Obj c_0\}$。
+
+假设算法在阶段~$n$ 已生成一棵带指标相继式树，各相继式还带有关联的
+!!{constant}集合。在阶段~$n+1$，对每个最上端相继式作如下处理。
+
+若某个!!a{formula}~$!A$ 同时出现在相继式的左右两侧，或左侧含有
+$\lfalse$，则什么也不做：这种相继式在~\Log{G3c} 中已有!!a{proof}，
+所以这个最上端相继式无须再处理。
+
+若相继式中没有非原子!!{formula}，则中止算法；
+$\Gamma\Sequent\Delta$ 没有!!a{proof}。
+
+否则，选取指标~$i$ 最小的非原子!!{formula}~$!A$。所考察的最上端
+相继式或者是 $!A^i,\Pi\Sequent\Lambda$，或者是
+$\Pi\Sequent\Lambda,!A^i$。令~$k$ 为该相继式的最大指标，$C$ 为其
+关联的!!{constant}集合。
+
+我们“归约”~$!A^i$：按照~$!A$ 的!!{main operator}以及~$!A^i$ 位于
+左侧还是右侧，反向应用相应推理规则，生成新的最上端相继式。
+
+\begin{enumerate}
+  \item 设 $!A\ident !B\land !C$ 且出现在左侧。在
+  $(!B\land !C)^i,\Pi\Sequent\Lambda$ 上方添加一个新的最上端相继式：
+  \[
+  \Axiom$!B^{k+1}, !C^{k+2}, \Pi \fCenter \Lambda$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$(!B \land !C)^i, \Pi \fCenter \Lambda$
+  \DisplayProof
+  \]
+  新相继式所关联的!!{constant}集合仍为~$C$。
+
+  \item 设 $!A\ident !B\land !C$ 且出现在右侧。在
+  $\Pi\Sequent\Lambda,(!B\land !C)^i$ 上方添加两个新的最上端相继式：
+  \[
+  \Axiom$\Pi \fCenter \Lambda, !B^{k+1}$
+  \Axiom$\Pi \fCenter \Lambda, !C^{k+1}$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$\Pi \fCenter \Lambda, (!B \land !C)^i$
+  \DisplayProof
+  \]
+  两个新相继式所关联的!!{constant}集合均为~$C$。
+
+  \item $!A\ident\lnot !B$、$!A\ident !B\lor !C$ 与
+  $!A\ident !B\lif !C$ 的情形类似，留作练习。
+
+  \item 设 $!A\ident\lexists[x][!B(x)]$ 且出现在左侧。在
+  $\lexists[x][!B(x)]^i,\Pi\Sequent\Lambda$ 上方添加一个新的最上端
+  相继式：
+  \[
+  \Axiom$!B(c)^{k+1}, \Pi \fCenter \Lambda$
+  \RightLabel{\LeftR{\lexists}}
+  \UnaryInf$\lexists[x][!B(x)]^i, \Pi \fCenter \Lambda$
+  \DisplayProof
+  \]
+  其中~$c$ 是不属于~$C$ 的第一个!!{constant}。新相继式所关联的
+  !!{constant}集合为 $C\cup\{c\}$。
+
+  \item 设 $!A\ident\lexists[x][!B(x)]$ 且出现在右侧。在
+  $\Pi\Sequent\Lambda,\lexists[x][!B(x)]^i$ 上方添加一个新的最上端
+  相继式：
+  \[
+  \Axiom$\Pi \fCenter \Lambda,
+    \lexists[x][!B(x)]^{k+1}, !B(t)^{k+2}$
+  \RightLabel{\RightR{\lexists}}
+  \UnaryInf$\Pi \fCenter \Lambda, \lexists[x][!B(x)]^i$
+  \DisplayProof
+  \]
+  其中~$t$ 是固定枚举中第一个只含~$C$ 内!!{constant}、且尚未用于该
+  相继式下方右侧 $\lexists[x][!B(x)]$ 归约的项。若所有这类项都已用过，
+  就再次取固定枚举中的第一个合格项。新相继式所关联的!!{constant}集合
+  仍为~$C$。
+
+  \item $!A\ident\lforall[x][!B(x)]$ 的情形类似，留作练习。
+\end{enumerate}
+
+若在阶段~$n+1$ 没有向任何最上端相继式添加新相继式，算法就成功终止。
+此时已经找到 $\Gamma\Sequent\Delta$ 的!!a{proof}：把阶段~$n+1$ 的树中
+所有指标删去即可。所有最上端相继式都形如
+$!A,\Pi\Sequent\Lambda,!A$ 或 $\lfalse,\Pi\Sequent\Lambda$，所有推理
+也都是~\Log{G3c} 的正确推理。对命题联结词规则（connective rule），这一点显然成立。
+
+再注意，在每一步中，与相继式关联的!!{constant}集合~$C$ 都包含该相继式
+中出现的所有!!{constant}。因此，在使用 \LeftR{\lexists} 与
+\RightR{\lforall} 归约时，特征变元条件得到满足：特征变元~$c$ 不属于
+与结论关联的集合~$C$，所以它也不出现在结论中。由此得到：
+
+\begin{prop}
+\Log{G3c} 的证明搜索算法是正确的：若它成功终止，则起始相继式
+$\Gamma\Sequent\Delta$ 有!!a{proof}。
+\end{prop}
+
+\end{document}

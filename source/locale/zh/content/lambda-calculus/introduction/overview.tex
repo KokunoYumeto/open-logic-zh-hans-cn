@@ -1,0 +1,56 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: overview
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{int}{ovr}
+\olsection{概览}
+
+Alonzo Church 在 20 世纪 30 年代初设计 lambda 演算时，原本是要以它作为
+构造逻辑的基础，\emph{而不是}把它当作可计算函数的模型。不过，人们很快证明，
+它与图灵可计算函数、部分递归函数等其他可计算性定义等价。这个结果起初令人
+略感意外，也因此使这种刻画更加耐人寻味。
+
+lambda 记号（lambda notation）可以直接用定义函数的符号表达式来指称该函数，而不必先给它指定
+名称。与其说“令~$f$ 为由~$f(x)=x+3$ 定义的函数”，不如说“令~$f$ 为函数
+$\lambd[x][(x+3)]$”。换言之，$\lambd[x][(x+3)]$ 只是“给自变量加三”这一
+函数的一个\emph{名称}。在这个表达式中，$x$ 是哑变元（dummy variable）或占位符；同一个函数
+完全可以写成~$\lambd[y][(y+3)]$。即使还有其他参数，这种记号仍然适用。
+例如，设~$g(x,y)$ 是二元函数，$k$ 是自然数，那么
+$\lambd[x][g(x,k)]$ 就是把任意~$x$ 映到~$g(x,k)$ 的函数。
+
+这种从符号表达式定义函数的方法称为\emph{lambda 抽象}（lambda abstraction）。lambda 抽象的另一面是
+\emph{应用}：若已有函数~$f$（比如定义在自然数上），就可以把它\emph{应用}于
+任意值，例如~$2$。在通常的记号中，其结果当然写作~$f(2)$。
+
+把 lambda 抽象与应用结合起来会怎样？可以把应用的自变量“代入”被抽象的变元，
+从而化简所得表达式。例如，
+\[
+(\lambd[x][(x + 3)])(2)
+\]
+可以化简为~$2+3$。
+
+到这里为止，我们所做的无非是为传统概念引入新记号。然而，lambda 演算比
+集合论观点走得更远。在这个框架中：
+\begin{enumerate}
+\item 一切对象都表示函数。
+\item 可以用 lambda 抽象定义函数。
+\item 任何对象都可以应用于任何其他对象。
+\end{enumerate}
+例如，若~$F$ 是 lambda 演算中的项，就总是假定~$F(F)$ 有意义。这种宽松的框架
+称为\emph{无类型} lambda 演算（untyped lambda calculus）；这里“无类型”是指“不限制什么可以应用于什么”。
+
+\begin{digress}
+还有一种\emph{有类型} lambda 演算（typed lambda calculus），是无类型版本的重要变体。尽管有类型
+lambda 演算在许多方面与无类型版本相似，但它更容易与经典集合论框架协调，
+而且具有一些很不相同的性质。
+
+对 lambda 演算的研究已成为理论计算机科学与程序设计语言设计的核心内容。
+John McCarthy 在 20 世纪 50 年代设计的 LISP，就是较早受到这些思想影响的
+语言之一。
+\end{digress}
+
+\end{document}

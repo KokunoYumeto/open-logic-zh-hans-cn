@@ -1,0 +1,200 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: cauchy
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{arith}{cauchy}
+
+\olsection{附录：把实数构造为柯西序列的等价类}
+
+在 \olref[cuts]{sec} 中，我们把实数构造为戴德金分割。本节将说明另一种
+构造。它以柯西对某种对象所下的定义为基础，这种对象就是我们现在所说的柯西
+序列；不过，利用这个定义
+\emph{构造}实数的工作由其他 19 世纪作者完成，其中以魏尔斯特拉斯、海涅、
+梅雷和康托尔最为著名。（一段精彩的历史叙述见
+\citeauthor{OConnorRobertson:RN}，\citeyear{OConnorRobertson:RN}。）
+
+在进入 19 世纪之前，值得先考察西蒙·斯蒂文（1548--1620）。简言之，斯蒂文
+认识到，可以用十进制展开来理解每个实数。因此，即使是像 $\sqrt{2}$ 这样的
+无理数，也有清晰的十进制展开，其开头是：
+\[
+	1.41421356237\ldots
+\]
+在集合论中为十进制展开建模非常容易：只须把它们看作函数
+$d \colon \Nat \to \Nat$，其中 $d(n)$ 是我们所考察的小数点后第 $n$ 位。
+接着还须略作调整，以处理实数在小数点之前的部分（这里就是 $1$）。此外，还
+需要另一项调整（一个等价关系），以保证例如 $0.999\ldots = 1$。不过，在
+集合论中完全可以按照斯蒂文的方式，给出一种完全严格的实数构造。
+
+斯蒂文并不是这里的重点。（关于斯蒂文的更多内容，见
+\citealt{KatzKatz2012}。）但下面有一个密切相关的想法。与其直接处理
+$\sqrt{2}$ 的十进制展开，不如考察一列逐渐精确的有理数，用它们来逼近
+$\sqrt{2}$；也就是考察精度逐渐提高的展开：
+\[
+1, 1.4, 1.414, 1.4142, 1.41421,\ldots
+\]
+把实数理解为“越来越好的近似”，为另一系列洞见奠定了基础（类似于构造
+$\Rat$ 时从 $\Int$ 出发，或构造 $\Int$ 时从 $\Nat$ 出发所用的认识）。基本
+洞见如下：
+\begin{enumerate}
+	\item 每个实数都能写成一个（可能无限的）十进制展开。
+	\item 一个（可能无限的）十进制展开所编码的信息，同样可以由有理数序列
+	编码。
+	\item 有理数序列可以看作从 $\Nat$ 到 $\Rat$ 的函数；只须令 $f(n)$ 为
+	序列中的第 $n$ 个有理数。
+\end{enumerate}
+当然，并非从 $\Nat$ 到 $\Rat$ 的\emph{任意}函数都会给出实数。例如，考察
+下面的函数：
+\[
+	f(n) =\begin{cases}
+			1 & \text{若 }n\text{ 为奇数}\\
+			0 &\text{若 }n\text{ 为偶数}
+		\end{cases}
+\]
+这里的根本问题是，序列 $0,1,0,1,0,1,0,\ldots$ 似乎并没有逐渐逼近任何
+实数。因此，为确保所考察的序列确实逐渐逼近某个实数，需要把注意力限制在
+具有某种\emph{极限}（limit）的序列上。
+
+我们已经在 \olref[his][set][limits]{sec} 中遇到过极限的概念。不过，不能
+\emph{完全}沿用那里使用的定义。那里的表达式“$(\forall \epsilon>0)$”暗中
+涉及对实数的量化；而且当时考察的是实数上的函数极限。因此，调用那个定义就
+会预先使用实数，而实数恰恰是我们想要\emph{构造}的对象。幸运的是，可以使用
+一个密切相关的极限概念。
+\begin{defn}\ollabel{def:CauchySequence}
+  函数 $f: \Nat \to \Rat$ 是\emph{柯西序列}，当且仅当对任意正有理数
+  $\epsilon \in \Rat$，都有 $(\exists \ell \in
+  \Nat)(\forall m, n > \ell)|f(m) - f(n)| < \epsilon$。
+\end{defn}
+
+极限的一般思想与前面相同：若想达到某种精度（由~$\epsilon$ 衡量），就存在
+一个可供考察的“区域”（大于~$\ell$ 的任何输入）。很容易看出，我们的序列
+$1$、$1.4$、$1.414$、$1.4142$、$1.41421$\ldots 是柯西序列：若想逼近
+$\sqrt{2}$，并把误差控制在 $\nicefrac{1}{10^{n}}$ 以内，只须考察第 $n$ 项
+之后的任意一项。
+
+于是，一个显而易见的想法是说，实数\emph{就是}任意柯西序列。不过，与
+$\Int$ 和 $\Rat$ 的构造一样，这样仍然过于朴素：对任意给定的实数，都有多个
+不同的柯西序列表示它。下面是一种说明此事的简单办法。给定柯西序列~$f$，
+定义 $g$ 与~$f$ 在所有地方都完全相同，只有 $g(0)\neq f(0)$。由于两个序列
+从第一项之后处处相同，最终将希望说，它们在
+\olref{def:CauchySequence} 所采用的意义下具有相同的极限，因而应当视为
+“定义”了同一个实数。所以，真正应当把这些柯西序列看作同一个实数。
+
+因此，需要再次在柯西序列上定义等价关系，并把实数等同于相应的等价类。
+首先需要一个函数在极限处趋于 $0$ 的概念。对任意函数
+$h : \Nat \to \Rat$，规定\emph{$h$ 趋于 $0$}，当且仅当对任意正有理数
+$\epsilon \in \Rat$，都有 $(\exists \ell \in \Nat)(\forall n > \ell)|h(n)| <
+\epsilon$。\footnote{将此定义与
+$\lim_{x \mathord{\rightarrow}\infty}f(x) = 0$ 在
+\olref[his][set][limits]{sec} 中的定义相比较。}此外，若 $f$ 和 $g$ 是从
+$\Nat \to \Rat$ 的函数，令 $(f-g)(n) = f(n) - g(n)$。现在定义：
+\[
+	f \Realequiv g \text{ 当且仅当 $(f-g)$ 趋于 $0$}.
+\]
+必须核验 $\Realequiv$ 是等价关系；它确实如此。这样，如果愿意，就可以把
+实数定义为柯西序列在 $\Realequiv$ 下的等价类，其中这些序列都是从
+$\Nat \to \Rat$ 的函数。
+
+\begin{prob}
+令 $f(n) = 0$ 对每个 $n$ 都成立。令 $g(n) = \frac{1}{(n+1)^2}$。证明二者
+都是柯西序列，而且两个函数的极限确实都是 $0$，所以还有
+$f \sim_\Real g$。
+\end{prob}
+
+完成这些工作之后，按照惯例，用 $\equivrep{f}{\Realequiv}$ 表示以 $f$ 为
+!!{element} 的等价类。不过，为便于阅读，下面将省略下标，只写
+$\equivrep{f}{}$。还约定：对每个 $q \in \Rat$，都有
+$q_{\Real} = \equivrep{c_{q}}{}$，其中 $c_{q}$ 是常值函数，并且
+$c_q(n) = q$ 对所有 $n \in \Nat$ 都成立。然后定义实数上的基本关系和运算，
+例如：
+\begin{align*}
+	\equivrep{f}{} + \equivrep{g}{} &= 	\equivrep{(f + g)}{} \\
+	\equivrep{f}{} \times 	\equivrep{g}{} &= \equivrep{(f \times g)}{}
+\end{align*}
+其中 $(f + g)(n) = f(n) + g(n)$ 且
+$(f \times g)(n) = f(n) \times g(n)$。当然，还需要核验 $(f + g)$、
+$(f-g)$ 和 $(f\times g)$ 中的每一个在 $f$ 和 $g$ 是柯西序列时也都是柯西
+序列；它们确实如此，这项证明留给读者。
+
+最后定义序的概念。规定 $\equivrep{f}{}$ 是\emph{正的}，当且仅当
+$\equivrep{f}{}\neq 0_\Real$ 且 $(\exists
+\ell \in \Nat)(\forall n > \ell)0 < f(n)$ 都成立。再规定
+$\equivrep{f}{} < \equivrep{g}{}$，当且仅当 $\equivrep{(g - f)}{}$ 是正的。
+必须核验这是良定义的（也就是它不依赖于从等价类中选取哪个“代表”函数）。
+%\begin{align*}
+%	\equivrep{f}{} \leq \equivrep{g}{} \text{ 当且仅当 }&\equivrep{f}{} = \equivrep{g}{} \text{ 或 }\\
+%	&(\exists \ell \in \Nat)(\forall n \in \Nat)(\ell < n \lif f(n) \leq g(n))
+%\end{align*}
+完成这些工作之后，很容易证明所得结构具有正确的代数性质。也就是说：
+\begin{thm}\ollabel{thm:cauchyorderedfield}
+柯西序列的等价类构成有序域。
+\end{thm}
+
+\begin{proof}
+留作练习。
+\end{proof}
+
+\begin{prob}
+证明：柯西序列的等价类构成有序域。
+\end{prob}
+
+要证明按这种方式构造的实数具有完备性更为困难，所以下面给出证明。
+
+\begin{thm}
+每个由柯西序列（按上述等价类理解）组成的非空有上界集合都有上确界。
+\end{thm}
+
+\begin{proof}[证明概要] 任取由柯西序列组成的非空有上界集合 $S$。于是存在
+某个 $p \in \Rat$，使得 $p_{\Real}$ 是 $S$ 的上界。任取 $r \in S$；则存在
+某个 $q \in \Rat$，使得 $q_{\Real} < r$。因此，如果 $S$ 的上确界存在，它
+就在 $q_\Real$ 和 $p_\Real$ 之间（包括两端）。
+
+我们将同时从下方和上方逼近上确界。具体来说，定义两个函数
+$f, g \colon \Nat \to \Rat$，目标是让 $f$ 从上方逼近上确界，让 $g$ 从下方
+逼近上确界。先定义：
+\begin{align*}
+	f(0) &= p \\
+	g(0) &= q
+\end{align*}
+然后，在 $a_n = \frac{f(n) + g(n)}{2}$ 时，令：\footnote{这是一个递归定义（recursive definition）。
+但我们\emph{尚未}给出任何理由，说明递归定义是正当的。}
+\begin{align*}
+	f(n+1) &=
+	\begin{cases}
+		a_n &\text{若 }(\forall h \in S)\equivrep{h}{} \leq (a_n)_\Real\\
+		f(n)&\text{否则}
+	\end{cases}\\
+	g(n+1) &=
+	\begin{cases}
+		a_n &\text{若 }(\exists h \in S)\equivrep{h}{} \geq (a_n)_\Real\\
+	 	g(n) &\text{否则}
+	\end{cases}
+\end{align*}
+$f$ 和 $g$ 都是柯西序列。（这一点相当容易核验，但仍留作练习。）注意函数
+$(f-g)$ 趋于 $0$，因为 $f$ 与 $g$ 的差在每一步都会减半。因此
+$\equivrep{f}{} = \equivrep{g}{}$。
+
+先证明 $\equivrep{f}{}$ 是 $S$ 的上界，也就是
+$(\forall h \in S)\equivrep{h}{} \leq \equivrep{f}{}$。
+（证明过程中将调用 \olref{thm:cauchyorderedfield}。）任取 $h \in S$，并用
+反证法假设 $\equivrep{f}{} < \equivrep{h}{}$，从而
+$0_\Real < \equivrep{(h-f)}{}$。由于 $f$ 是单调递减（monotonically decreasing）的柯西序列，存在某个
+$n \in \Nat$，使得
+$\equivrep{(c_{f(n)} - f)}{} < \equivrep{(h-f)}{}$。于是：
+\[
+	(f(n))_\Real = \equivrep{c_{f(n)}}{} < \equivrep{f}{} + \equivrep{(h-f)}{} = \equivrep{h}{},
+\]
+这与构造所保证的 $\equivrep{h}{} \leq (f(n))_\Real$ 相矛盾。
+
+接下来证明 $\equivrep{f}{} = \equivrep{g}{}$ 是 $S$ 的\emph{上确界}。任取
+柯西序列 $j$，并假设 $\equivrep{j}{} < \equivrep{g}{}$。与上面类似地推理
+（这里使用 $g$ \emph{单调递增}（monotonically increasing）这一事实），存在 $n \in \Nat$ 使得
+$\equivrep{j}{} < (g(n))_\Real$。但根据构造，存在 $h \in S$ 使得
+$(g(n))_\Real \leq \equivrep{h}{}$，所以
+$\equivrep{j}{} < \equivrep{h}{}$，因而 $\equivrep{j}{}$ 不是 $S$ 的上界。
+\end{proof}
+
+\end{document}

@@ -1,0 +1,250 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{choice}{vitali}
+\olsection{附录：维塔利悖论}
+
+若要真正判断巴拿赫--塔斯基构造能否接受，就应考察它的\emph{证明}。遗憾的
+是，这需要的代数远超本书所能介绍的范围。不过，可以通过下面的结果作一些
+简要说明，从而帮助理解巴拿赫--塔斯基证明：\footnote{更完整的论述见
+\cite{Weston2003} 或 \cite{Wagon2016}。}
+
+\begin{thm}[维塔利悖论（在 $\ZFC$ 中）]\ollabel{vitaliparadox}
+任意圆周都能分解为可数多个部分；这些部分经过旋转和平移后，可以重新拼成
+该圆周的两个副本。
+\end{thm}
+
+维塔利悖论（Vitali paradox）比巴拿赫--塔斯基悖论容易证明得多。我们称它为“维塔利悖论”，
+因为它可以从维塔利在 \citeyear{Vitali1905} 年构造不可测（unmeasurable）集的方法推出。不过，
+维塔利悖论与巴拿赫--塔斯基悖论的证明在集合论方面非常相似。二者的关键区别
+只是：巴拿赫--塔斯基使用\emph{有限}分解，而维塔利悖论使用\emph{可数无限}
+分解。正如 \citet{Weston2003} 所说，维塔利悖论“当然远不如巴拿赫--塔斯基悖论
+那样惊人，但它确实说明，即使在‘简单’情形中也会出现几何悖论”。
+
+维塔利悖论涉及二维图形——圆周，所以我们在平面 $\Real^2$ 上工作。令
+$\rotationsgroup$ 为所有如下顺时针旋转组成的集合：绕原点旋转
+$2\pi q$ 弧度，其中 $q\in\Rat\cap[0,1)$。也就是说，角度是整周的有理
+倍数，而不是任意“有理弧度”。下面列出 $\rotationsgroup$ 的若干代数事实
+（即使暂时不熟悉结论的说法，证明也会说明其含义）：
+
+\begin{lem}\ollabel{rotationsgroupabelian}
+$\rotationsgroup$ 在函数复合下构成阿贝尔{群}。
+\end{lem}
+
+\begin{proof}
+以 $0_{\rotationsgroup}$ 表示旋转 $0$ 弧度的恒等旋转。对任意
+$\rho\in\rotationsgroup$，都有
+$\comp{0_{\rotationsgroup}}{\rho}=\comp{\rho}{0_{\rotationsgroup}}=
+\rho$，所以它是单位元（identity element）。
+
+每个元素都有逆元。若 $\rho$ 旋转 $2\pi q$ 弧度，则当 $q=0$ 时其逆元仍是
+恒等旋转；当 $0<q<1$ 时，$\rho^{-1}$ 旋转 $2\pi(1-q)$ 弧度。因此
+$\rho\circ\rho^{-1}=0_{\rotationsgroup}$，且逆元仍属于
+$\rotationsgroup$。
+
+函数复合满足结合律：对任意
+$\rho,\sigma,\tau\in\rotationsgroup$，
+$\comp{\rho}{(\comp{\sigma}{\tau})}=
+\comp{(\comp{\rho}{\sigma})}{\tau}$。
+
+这些绕同一中心的旋转还满足交换律：对任意
+$\rho,\sigma\in\rotationsgroup$，
+$\comp{\rho}{\sigma}=\comp{\sigma}{\rho}$。
+\end{proof}
+
+事实上，可以把群 $\rotationsgroup$ 分成两半，并从任一半恢复整个群：
+
+\begin{lem}\ollabel{disjointgroup}
+存在 $\rotationsgroup$ 的一个划分，其两部分
+$\rotationsgroup_1$、$\rotationsgroup_2$ 互不相交；而且任取其中一部分，
+其元素的平方恰好遍历整个 $\rotationsgroup$。
+\end{lem}
+
+\begin{proof}
+令 $\rotationsgroup_1$ 由满足
+$q\in\Rat\cap[0,\nicefrac{1}{2})$ 的 $2\pi q$ 旋转组成，并令
+$\rotationsgroup_2=\rotationsgroup\setminus\rotationsgroup_1$。由初等
+代数，倍角映射给出
+\[
+\Setabs{\comp{\rho}{\rho}}{\rho\in\rotationsgroup_1}
+=\rotationsgroup.
+\]
+对 $\rotationsgroup_2$，把 $2q$ 按模 $1$ 约化，得到同样结论。
+\end{proof}
+
+下面用这个群论事实证明 \olref{vitaliparadox}。令 $\onesphere$ 为单位圆周，
+即平面中到原点距离恰为 $1$ 的点集：
+$\Setabs{\tuple{r,s}\in\Real^2}{\sqrt{r^2+s^2}=1}$。在
+$\onesphere$ 上定义关系：
+\[
+	r\sim s\emph{ 当且仅当 }(\exists\rho\in\rotationsgroup)\rho(r)=s.
+\]
+也就是说，$\onesphere$ 上两点相关，当且仅当可以通过绕原点旋转整周的某个
+有理倍数，从一点到达另一点。不出所料：
+
+\begin{lem}
+$\sim$ 是等价关系。
+\end{lem}
+
+\begin{proof}
+由 \olref{rotationsgroupabelian} 立即可得。
+\end{proof}
+
+现在调用选择公理，得到集合 $C$，它从 $\onesphere$ 关于 $\sim$ 的每个等价类
+中恰好含一个元素。具体地，在等价类集合\footnote{由于
+$\rotationsgroup$ 是!!{enumerable}，$E$ 的每个!!{element}都
+!!{enumerable}。又因 $\onesphere$ 是!!{nonenumerable}，由
+\olref{vitalicover} 和
+\olref[card-arithmetic][simp]{kappaunionkappasize} 可知 $E$ 也
+!!{nonenumerable}。所以这里使用的是\emph{不可数}选择公理。}
+\[
+	E=\Setabs{\equivrep{r}{\sim}}{r\in\onesphere}
+\]
+上取选择函数 $f$，并令 $C=\ran{f}$。对每个
+$\rho\in\rotationsgroup$，集合 $\funimage{\rho}{C}$ 由把旋转 $\rho$
+施于 $C$ 的每一点所得。下面两个结果表明，这些集合无重叠地覆盖整个圆周：
+
+\begin{lem}\ollabel{vitalicover}
+$\onesphere=\bigcup_{\rho\in\rotationsgroup}\funimage{\rho}{C}$。
+\end{lem}
+
+\begin{proof}
+固定 $s\in\onesphere$。存在某个 $r\in C$ 使
+$r\in\equivrep{s}{\sim}$；也就是说 $r\sim s$，所以对某个
+$\rho\in\rotationsgroup$ 有 $\rho(r)=s$。
+\end{proof}
+
+\begin{lem}\ollabel{vitalinooverlap}
+若 $\rho_1\neq\rho_2$，则
+$\funimage{\rho_1}{C}\cap\funimage{\rho_2}{C}=\emptyset$。
+\end{lem}
+
+\begin{proof}
+假设 $s\in\funimage{\rho_1}{C}\cap\funimage{\rho_2}{C}$。则对某些
+$r_1,r_2\in C$，有
+$s=\rho_1(r_1)=\rho_2(r_2)$。所以
+$\rho_2^{-1}(\rho_1(r_1))=r_2$，且
+$\comp{\rho_1}{\rho_2^{-1}}\in\rotationsgroup$，从而
+$r_1\sim r_2$。由于 $C$ 从每个 $\sim$-等价类恰取一个元素，故
+$r_1=r_2$。于是 $\rho_1(r_1)=\rho_2(r_1)$；绕原点的两个旋转在圆周上一点
+取相同值，便有相同转角，所以 $\rho_1=\rho_2$。
+\end{proof}
+
+现在把前面的代数事实应用到圆周：
+
+\begin{lem}\ollabel{pseudobanachtarski}
+存在 $\onesphere$ 的一个划分，其两部分 $D_1,D_2$ 互不相交；$D_1$ 可以再
+划分为可数多个集合，把这些集合分别旋转后可组成 $\onesphere$ 的一个副本；
+$D_2$ 也一样。
+\end{lem}
+
+\begin{proof}
+使用 \olref{disjointgroup} 中的
+$\rotationsgroup_1,\rotationsgroup_2$，令：
+\begin{align*}
+	D_1&=\bigcup_{\rho\in\rotationsgroup_1}\funimage{\rho}{C}&
+	D_2&=\bigcup_{\rho\in\rotationsgroup_2}\funimage{\rho}{C}.
+\end{align*}
+由 \olref{vitalicover}，这是 $\onesphere$ 的一个划分；由
+\olref{vitalinooverlap}，$D_1,D_2$ 互不相交。按构造，$D_1$ 被划分为可数
+多个集合 $\funimage{\rho}{C}$（$\rho\in\rotationsgroup_1$）。把每个
+这样的部分再旋转 $\rho$，便可组成 $\onesphere$，因为由
+\olref{disjointgroup} 和 \olref{vitalicover}，
+\[
+	\onesphere
+	=\bigcup_{\rho\in\rotationsgroup}\funimage{\rho}{C}
+	=\bigcup_{\rho\in\rotationsgroup_1}
+	\funimage{(\comp{\rho}{\rho})}{C}.
+\]
+对 $D_2$ 的论证完全相同。
+\end{proof}
+\noindent
+这立即推出维塔利悖论。把 $\onesphere$ 分成可数多个部分（各个
+$\funimage{\rho}{C}$），再刚性移动它们，就能由 $D_1,D_2$ 各自得到一个
+圆周：分别旋转 $D_1$ 的各部分；对 $D_2$ 也作相应旋转，再用一个固定平移把
+所得第二个圆周移到与第一个不相交的位置。
+
+回顾证明策略。我们从平面旋转群的一些代数事实出发，用该群把
+$\onesphere$ 划分为等价类，再用选择公理从每个等价类选取元素，由此得到
+一个“悖论”。
+
+巴拿赫--塔斯基证明采用完全相同的策略。主要差别只是其中的代数事实复杂得
+多，而这些代数事实本身与选择公理无关。下面作一简述。
+
+首先证明 \olref{disjointgroup} 的一个类似结论：任意\emph{自由群}（free group）都能分成
+四部分，直观地说，可以“移动”这些部分以恢复原群的两个副本。\footnote{
+使用\emph{四}部分的结果归功于 \cite{Robinson1947}。近期证明见
+\citet[Theorem 5.2]{Wagon2016}。我们沿用 \citet[p.~3]{Weston2003} 的
+说法，把群的这些部分称为可被“移动”。}然后证明，$\Real^3$ 中绕原点的两个
+特定旋转生成一个抽象自由旋转群 $F$。\footnote{见
+\citet[Theorem 2.1]{Wagon2016}。}到这里尚未使用选择公理。
+
+不过，$F$ 在整个球面上的作用并不自由：每个非单位旋转都会固定其转轴与球面
+的两个交点。把所有这些固定点及其 $F$-轨道（orbit）并成 $N$；由于 $F$ 可数，$N$
+也可数。在去掉 $N$ 的球面上，$F$ 的作用才是自由的。现在\emph{使用选择
+公理}，从这个自由作用（free action）的每个轨道中恰选一点。像
+\olref{pseudobanachtarski} 那样，把 $F$ 的四部分作用于去掉 $N$ 的球面，
+便得到四部分，并可将它们移动成该穿孔球面的两个副本。最后用标准的可数点
+“吸收”步骤把 $N$ 纳回，便得到 \citep{Hausdorff1914}：
+
+\begin{thm}[豪斯多夫悖论（在 $\ZFC$ 中）]
+任意球面都能分解为有限多个部分；这些部分经过旋转和平移后，可以重新拼成
+该球面的两个互不相交的副本。
+\end{thm}
+
+要得到完整的巴拿赫--塔斯基定理，还需要几个代数技巧，因为它不仅涉及球面，
+还涉及球体内部。不过，坦率地说，这只是代数蛋糕上的糖霜。因此韦斯顿写道：
+\begin{quote}
+  ［\ldots］自由群的结果是巴拿赫--塔斯基悖论证明中的\emph{关键步骤}。
+  从这个角度看，巴拿赫--塔斯基悖论与其说是关于 $\Real^3$ 的陈述，不如说
+  是关于［$\Real^3$ 中平移与旋转］群之复杂性的陈述。
+  \cite[p.~16]{Weston2003}
+\end{quote}
+也就是说，究竟能作\emph{有限}分解（巴拿赫--塔斯基），还是只能作\emph{可数
+无限}分解（维塔利悖论），取决于在二维或三维中工作时的某些群论事实。
+
+诚然，这个观察略微破坏了 \olref[banach]{sec} 结尾的笑话。因为
+“Banach--Tarski”是二维文字，若要把各部分重新排列成
+“Banach--Tarski Banach--Tarski”，就必须把它分成可数\emph{无穷}多个
+部分。要修复笑话，必须用三维文字书写。留给读者练习。
+
+最后再说明一点。在 \olref[banach]{sec} 中，我们提到所得球面“部分”不可能
+全都\emph{可测}，而必定是无法图示的“无限散布”。利用选择公理得到
+\olref{pseudobanachtarski} 时也是如此，值得解释。
+
+仍需简述一些背景（但这\emph{只是}梗概；读者可查阅关于\emph{测度}（measure）的教材）。
+在集合 $X$ 上定义测度，是在 $X$ 的某个“$\sigma$-代数”上给每个集合 $E$
+指派数值 $\mu(E)\in\Real$。细节并不重要，只需知道 $\mu$ 必须满足可数可加
+性（countable additivity）：两两不交的可数族（countable family）之并的测度，等于各集合测度之和；即当各 $X_n$ 两两
+不交时，
+$\mu(\bigcup_{n<\omega}X_n)=\sum_{n<\omega}\mu(X_n)$。说某个集合
+“不可测”，是说它不属于所讨论测度的定义域。现在再次使用
+$\rotationsgroup$：
+
+\begin{cor}[维塔利]
+设 $\mu$ 是定义在 $\onesphere$ 的一个旋转不变 $\sigma$-代数上的可数可加
+测度，且 $\mu(\onesphere)=1$；若 $X,Y$ 全等，则
+$\mu(X)=\mu(Y)$。那么对每个 $\rho\in\rotationsgroup$，
+$\funimage{\rho}{C}$ 都不是 $\mu$-可测集。
+\end{cor}
+
+\begin{proof}
+反证。设对某个 $\sigma\in\rotationsgroup$，
+$\mu(\funimage{\sigma}{C})=r$。由定义域和测度的旋转不变性，对任意
+$\rho\in\rotationsgroup$，$\funimage{\rho}{C}$ 与
+$\funimage{\sigma}{C}$ 全等且可测，故
+$\mu(\funimage{\rho}{C})=r$。由 \olref{vitalicover} 和
+\olref{vitalinooverlap}，
+$\onesphere=\bigcup_{\rho\in\rotationsgroup}\funimage{\rho}{C}$ 是可数
+多个两两不交集合的并。因此可数可加性要求：
+\[
+	1=\mu(\onesphere)
+	=\sum_{\rho\in\rotationsgroup}\mu(\funimage{\rho}{C})
+	=\sum_{\rho\in\rotationsgroup}r.
+\]
+但测度非负；若 $r=0$，右端为 $0$，若 $r>0$，右端发散为 $\infty$。两种
+情形都与左端为 $1$ 矛盾。
+\end{proof}
+
+\end{document}

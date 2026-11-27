@@ -1,0 +1,108 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: completeness-theorem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{com}{cth}}
+      {\olfileid[zh]{pl}{com}{cth}}
+
+\olsection{完备性定理}
+
+\begin{explain}
+综合前述结果，即得完备性定理。
+\end{explain}
+
+\begin{thm}[完备性定理]
+\ollabel{thm:completeness}
+设 $\Gamma$ 是!!{sentence}集。若 $\Gamma$ 一致，则它可满足。
+\end{thm}
+
+\begin{proof}
+设 $\Gamma$ 一致。\iftag{FOL}{由 \olref[hen]{lem:henkin}，存在饱和一致集
+  $\Gamma' \supseteq \Gamma$。}{}由 \olref[lin]{lem:lindenbaum}，存在一致且
+!!{complete}的 $\Gamma^* \supseteq \iftag{FOL}{\Gamma'}{\Gamma}$。
+\iftag{FOL}{
+  由于 $\Gamma' \subseteq \Gamma^*$，对每个!!{formula}~$!A(x)$，
+  $\Gamma^*$ 都包含一个如下形式的!!{sentence}：
+  \iftag{prvEx}
+        {$\lexists[x][!A(x)] \lif !A(c)$}
+        {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$}
+  ，故 $\Gamma^*$ 饱和。若 $\Gamma$ 不含~$\eq$，则由}{由}
+\olref[mod]{lem:truth},
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ 当且仅当
+$!A \in \Gamma^*$。特别地，对所有 $!A \in \Gamma$ 都有
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$，故 $\Gamma$
+可满足。\iftag{FOL}{若 $\Gamma$ 含~$\eq$，则由 \olref[ide]{lem:truth}，
+  对所有!!{sentence}~$!A$，$\Sat{\equivclass{M}{\approx}}{!A}$ 当且仅当
+  $!A \in \Gamma^*$。特别地，对所有 $!A \in \Gamma$ 都有
+  $\Sat{\equivclass{M}{\approx}}{!A}$，故 $\Gamma$ 可满足。}{}
+\end{proof}
+
+\begin{cor}[完备性定理的第二种形式]
+\ollabel{cor:completeness}
+对所有 $\Gamma$ 和!!{sentence}~$!A$：若 $\Gamma \Entails !A$，则
+$\Gamma \Proves !A$。
+\end{cor}
+
+\begin{proof}
+注意，\olref{cor:completeness} 和 \olref{thm:completeness} 中的
+$\Gamma$ 都受全称量化。为免混淆，改用另一变元\iftag{notFOL}{（variable）}{}重述
+\olref{thm:completeness}：对任意!!{sentence}集~$\Delta$，若 $\Delta$
+一致，则它可满足。取逆否命题：若 $\Delta$ 不可满足，则 $\Delta$ 不一致。
+下面用此结论证明推论。
+
+设 $\Gamma \Entails !A$。由 \olref[syn][sem]{prop:entails-unsat}，
+$\Gamma \cup \{\lnot !A\}$ 不可满足。令
+$\Delta=\Gamma \cup \{\lnot !A\}$，则由上一种形式的
+\olref{thm:completeness}，$\Gamma \cup \{\lnot !A\}$ 不一致。由
+\iftag{FOL}{%
+  \tagrefs{prfAX/{fol:axd:prv:prop:prov-incons},
+    prfSC/{fol:seq:prv:prop:prov-incons},
+    prfND/{fol:ntd:prv:prop:prov-incons},
+    prfTab/{fol:tab:prv:prop:prov-incons}}}{%
+  \tagrefs{prfAX/{pl:axd:prv:prop:prov-incons},
+    prfSC/{pl:seq:prv:prop:prov-incons},
+    prfND/{pl:ntd:prv:prop:prov-incons},
+    prfTab/{pl:tab:prv:prop:prov-incons}}}，
+$\Gamma \Proves !A$。
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+用 \olref[fol][com][cth]{cor:completeness} 证明
+\olref[fol][com][cth]{thm:completeness}，从而说明完备性定理的两种表述等价。
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+用 \olref[pl][com][cth]{cor:completeness} 证明
+\olref[pl][com][cth]{thm:completeness}，从而说明完备性定理的两种表述等价。
+\end{prob}
+\tagendprob
+
+\tagprob{FOL}
+\begin{prob}
+一个!!a{derivation}系统若要完备，其规则必须足以证明每个不可满足集均不一致。
+证明完备性需要用到哪些!!{derivation}规则？其中是否有规则在整个证明中从未使用？
+为回答这些问题，请列出清单或绘制图表，说明在通向
+\olref[fol][com][cth]{thm:completeness} 的各项结果中分别使用了哪些
+!!{derivation}规则，并务必注明证明中对规则的任何隐含使用。
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+一个!!a{derivation}系统若要完备，其规则必须足以证明每个不可满足集均不一致。
+证明完备性需要用到哪些!!{derivation}规则？其中是否有规则在整个证明中从未使用？
+为回答这些问题，请列出清单或绘制图表，说明在通向
+\olref[pl][com][cth]{thm:completeness} 的各项结果中分别使用了哪些
+!!{derivation}规则，并务必注明证明中对规则的任何隐含使用。
+\end{prob}
+\tagendprob
+
+\end{document}

@@ -1,0 +1,54 @@
+% Part: first-order-logic
+% Chapter: axiomatic-proofs
+% Section: identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{axd}{ide}
+
+\olsection{含\usetoken{S}{identity}的\usetoken{P}{derivation}}
+
+为在!!{derivation}中容纳~$\eq$，只需添加新的公理模式。!!{derivation}与
+$\Proves$ 的定义保持不变，只是还允许使用这些新公理。
+
+\begin{defn}[!!{identity}公理]
+\begin{align}
+\ollabel{ax:id1} & \eq[t][t], \\
+\ollabel{ax:id2} & \eq[t_1][t_2] \lif (!B(t_1) \lif
+  !B(t_2)),
+\end{align}
+其中 $t$、$t_1$、$t_2$ 为任意闭项。
+\end{defn}
+
+\begin{prop}\ollabel{prop:sound}
+  公理 \olref{ax:id1} 与 \olref{ax:id2} 都有效。
+\end{prop}
+
+\begin{proof}
+  留作习题。
+\end{proof}
+
+\begin{prob}
+证明 \olref[fol][axd][ide]{prop:sound}。
+\end{prob}
+
+\begin{prop}\ollabel{prop:iden1}
+ 对任意项 $t$ 和集合~$\Gamma$，都有 $\Gamma \Proves \eq[t][t]$。
+\end{prop}
+
+\begin{prop}\ollabel{prop:iden2}
+  若 $\Gamma \Proves !A(t_1)$ 且 $\Gamma \Proves
+  \eq[t_1][t_2]$，则 $\Gamma \Proves !A(t_2)$。
+\end{prop}
+
+\begin{proof}
+!!{formula}
+\[
+(\eq[t_1][t_2] \lif (!A(t_1) \lif !A(t_2)))
+\]
+是~\olref{ax:id2} 的一个实例。应用两次~\MP 即得结论。
+\end{proof}
+
+\end{document}

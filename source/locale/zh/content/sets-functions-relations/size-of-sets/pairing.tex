@@ -1,0 +1,101 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: pairing
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{siz}{pai}
+\olsection{配对函数与编码}
+
+\begin{explain}
+康托尔之字形法直观地表明了 $\Nat^n$ 的可枚举性（enumerability）。不过，现在把注意力集中在
+表示 $\Nat^2$ 的阵列上。沿着阵列中的之字形路线逐一计数，可以验证
+$\tuple{1,2}$ 对应于数~$7$。但若能更直接地算出这一点会更好。也就是说，
+若能得到之字形枚举的\emph{逆} $g\colon \Nat^2 \to \Nat$，并使它满足
+\[
+g(\tuple{0,0}) = 0, \;
+g(\tuple{0,1}) = 1, \;
+g(\tuple{1,0}) = 2, \; \dots,  
+g(\tuple{1,2}) = 7, \; \dots
+\]
+就能准确算出 $\tuple{n, m}$ 会出现在枚举中的哪个位置。
+
+事实上，利用两个观察就能直接定义 $g$。第一，若第 $n$ 行第 $m$ 列的值
+为~$v$，则第 $(n+1)$ 行第 $(m-1)$ 列的值为 $v + 1$。第二，枚举的第一行
+由三角数（triangular number）组成，从 $0$、$1$、$3$、$6$ 等开始。第 $k$ 个三角数是所有
+$< k$ 的自然数之和，可以计算为 $k(k+1)/2$。把这两个观察结合起来，
+考察如下函数：
+\[
+  g(n,m) = \frac{(n+m+1)(n+m)}{2} + n
+\]
+为了更易阅读，通常只写 $g(n, m)$，而不写 $g(\tuple{n, m})$。这个公式
+要求先确定第 $(n+m)^\text{th}$ 个三角数，再加上 $n$；它恰好以我们所需的
+方式填充阵列。因此，特别地，有序对 $\tuple{1, 2}$ 被映到
+$\frac{4 \times 3}{2} + 1 = 7$。
+
+这个函数 $g$ 是某个有序对集合枚举的\emph{逆}。这类函数称为
+\emph{配对函数}（pairing function）。
+\end{explain}
+
+\begin{defn}[配对函数]
+  函数 $f\colon A \times B \to \Nat$ 是算术\emph{配对函数}，如果 $f$
+  是单射。也称 $f$ 对 $A \times B$ 进行了\emph{编码}（encode），并称
+  $f(x,y)$ 是 $\tuple{x,y}$ 的\emph{编码}。
+\end{defn}
+
+\begin{explain}
+可以用配对函数来编码自然数对等对象。换言之，可以用\emph{一个}数表示
+元素的每个\emph{有序对}。利用配对函数的逆，可以对这个数进行\emph{解码}（decode），
+即找出它表示哪个有序对。
+\end{explain}
+
+\begin{prob}
+给出所有非负有理数组成的集合的一个枚举。
+\end{prob}
+
+\begin{prob}
+证明 $\Rat$ 是 !!{enumerable}。回忆：任意有理数都能写成分数 $z/m$，
+其中 $z \in \Int$、$m \in \Nat^+$。
+\end{prob}
+
+\begin{prob}
+定义 $\Bin^*$ 的一个枚举。
+\end{prob}
+
+\begin{prob}
+回忆初等逻辑课程中的知识：每个可能的真值表（truth table）都表示一个真值函数（truth function）。换言之，
+真值函数就是从 $\Bin^k \to \Bin$ 的所有函数，其中~$k$ 取某个值。证明所有
+真值函数组成的集合是可枚举的。
+\end{prob}
+
+\begin{prob}
+证明：任意无限 !!{enumerable} 集合的所有有限子集所组成的集合是
+!!{enumerable}。
+\end{prob}
+
+\begin{prob}
+称 $\Nat$ 的一个子集为\emph{余有限的}（cofinite），当且仅当它是 $\Nat$ 中某个有限集
+的补集（complement）；也就是说，$A \subseteq \Nat$ 是余有限的，当且仅当
+$\Nat\setminus A$ 是有限集。设 $I$ 是这样一个集合：它的 !!{element}
+恰好是 $\Nat$ 的有限子集和余有限子集。证明 $I$ 是 !!{enumerable}。
+\end{prob}
+
+\begin{prob}
+证明：由 !!{enumerable} 个 !!{enumerable} 集合形成的并是
+!!{enumerable}。也就是说，只要 $A_1$、$A_2$、\dots{} 是集合，并且每个
+$A_i$ 都是 !!{enumerable}，那么它们的并 $\bigcup_{i=1}^\infty A_i$
+也是 !!{enumerable}。[注意：这很难！]
+\end{prob}
+
+\begin{prob}
+设 $f \colon A \times B \to \Nat$ 是任意配对函数。证明 $f$ 的逆是
+$A \times B$ 的一个枚举。
+\end{prob}
+
+\begin{prob}
+给出一个编码 $\Nat^3$ 的函数。
+\end{prob}
+
+\end{document}

@@ -1,0 +1,78 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: ce-closed-cup-cap
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{clo}
+
+\olsection[可计算枚举集合的并与交]{可计算枚举集合对并与交封闭}
+
+下面的定理给出可计算枚举集合的若干封闭性质。
+
+\begin{thm}
+设 $A$ 和 $B$ 都可计算枚举。则 $A\cap B$ 与 $A\cup B$ 也都可计算枚举。
+\end{thm}
+
+\begin{proof}
+由 \olref[eqc]{thm:ce-equiv}，我们可以使用可计算枚举集合的各种刻画。
+为说明这些刻画的用法，下面给出几种不同的证明。
+
+在第一个证明中，设可计算函数~$f$ 枚举 $A$，可计算函数~$g$ 枚举 $B$。
+令
+\begin{align*}
+h(x) &= \umin{y}{(f(y)=x\lor g(y)=x)} \text{，且}\\
+j(x) &= \umin{y}{(f((y)_0)=x\land g((y)_1)=x)}.
+\end{align*}
+于是 $A\cup B$ 是 $h$ 的定义域，而 $A\cap B$ 是~$j$ 的定义域。
+
+\begin{explain}
+从计算的角度看，情形如下：给定枚举 $A$ 与 $B$ 的过程，只要在任一枚举中
+寻找 $x$，就能半判定元素 $x$ 是否属于 $A\cup B$；同时在两个枚举中寻找
+$x$，就能半判定 $x$ 是否属于 $A\cap B$。
+\end{explain}
+
+在第二个证明中，仍设~$f$ 枚举 $A$，而~$g$ 枚举 $B$。令
+\[
+k(x) = \begin{cases}
+f(x/2) & \text{若 $x$ 为偶数} \\
+g((x-1)/2) & \text{若 $x$ 为奇数。}
+\end{cases}
+\]
+于是 $k$ 枚举 $A\cup B$；其想法是让 $k$ 在~$f$ 与~$g$ 给出的两个枚举
+之间交替取值。枚举 $A\cap B$ 要稍微棘手一些。若 $A\cap B$ 为空集，它
+显然可计算枚举。否则任取 $c\in A\cap B$，并定义
+\[
+l(x) = \begin{cases}
+f((x)_0) & \text{若 $f((x)_0)=g((x)_1)$} \\
+c & \text{否则。}
+\end{cases}
+\]
+从计算的角度说，$l$ 逐一考察~$f$ 与~$g$ 两个枚举中的元素对，输出找到的
+每个相等值；不相等时则以输出 $c$ 的方式原地踏步。
+
+在最后一个证明中，设 $A$ 是部分函数 $m(x)$ 的\emph{定义域}，$B$ 是
+部分函数 $n(x)$ 的定义域。则 $A\cap B$ 是部分函数 $m(x)+n(x)$ 的
+定义域。
+
+\begin{explain}
+从计算的角度说，若 $A$ 是使 $m$ 停机的输入所成的集合，而 $B$ 是使 $n$
+停机的输入所成的集合，则 $A\cap B$ 正是使这两个过程都停机的输入所成的
+集合。
+\end{explain}
+
+把 $A\cup B$ 表示成停机输入的集合要困难一些，因为必须并行模拟（parallel simulation） $m$ 与
+$n$。令 $d$ 为 $m$ 的指标，令 $e$ 为 $n$ 的指标；换言之，
+$m=\cfind{d}$ 且 $n=\cfind{e}$。于是 $A\cup B$ 是下列函数的定义域：
+\[
+p(x)=\umin{y}{(T(d,x,y)\lor T(e,x,y))}.
+\]
+\begin{explain}
+从计算的角度说，在输入 $x$ 上，$p$ 搜索 $m$ 或 $n$ 的停机计算；只要
+找到其中任何一个，就立即停机。
+\end{explain}
+\end{proof}
+
+\end{document}

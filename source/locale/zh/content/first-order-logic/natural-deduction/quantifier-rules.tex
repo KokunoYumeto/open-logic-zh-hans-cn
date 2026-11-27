@@ -1,0 +1,97 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: quantifier-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{ntd}{qrl}
+
+\olsection{量词规则}
+
+\subsection{$\lforall$ 的规则}
+
+\begin{defish}
+\AxiomC{$!A(a)$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[x][\Atom{!A}{x}]$}
+\DisplayProof
+\hfill
+\AxiomC{$\lforall[x][\Atom{!A}{x}]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!A(t)$}
+\DisplayProof
+\end{defish}
+
+在~$\lforall$ 的规则中，$t$ 是闭项（即不含任何变元的项），而 $a$ 是一个
+!!{constant}：它既不出现在结论~$\lforall[x][!A(x)]$ 中，也不出现在以
+前提~$!A(a)$ 结束的!!{derivation}里任何!!{undischarged}假设中。我们称 $a$ 为
+$\Intro{\lforall}$ 推理的\emph{特征变元}。\footnote{虽然上述规则中的 $a$ 是常元，
+我们仍使用“特征变元”一词；这是出于历史原因。}
+
+\subsection{$\lexists$ 的规则}
+
+\begin{defish}
+\AxiomC{$\Atom{!A}{t}$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][\Atom{!A}{x}]$}
+\DisplayProof
+\hfill
+\AxiomC{$\lexists[x][\Atom{!A}{x}]$}
+\AxiomC{[$\Atom{!A}{a}$]$^n$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{n}
+\BinaryInfC{$!C$}
+\DisplayProof
+\end{defish}
+
+同样，$t$ 是闭项，而 $a$ 是一个!!{constant}：它不出现在前提
+$\lexists[x][!A(x)]$、结论~$!C$，或以这两个前提结束的!!{derivation}中的任何
+!!{undischarged}假设里（假设 $!A(a)$ 除外）。我们称 $a$ 为
+$\Elim{\lexists}$ 推理的\emph{特征变元}。
+
+对于 \Intro{\lforall} 或 \Elim{\lexists} 推理，要求特征变元既不出现在前提中，
+也不出现在导向这些前提的!!{derivation}中任何!!{undischarged}假设里；这一条件称为
+\emph{特征变元条件}。
+
+\begin{explain}
+回忆以下约定：当 $!A$ 是一个其中!!{variable}~$x$ 自由出现的!!{formula}时，
+我们把它写成~$!A(x)$。在同一语境中，$!A(t)$ 是~$\Subst{!A}{t}{x}$ 的简写。
+因此，$\Intro\lexists$ 规则也可以写成：
+\begin{prooftree}
+\AxiomC{$\Subst{!A}{t}{x}$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!A]$}
+\end{prooftree}
+注意，$t$ 可能已经出现在~$!A$ 中；例如，$!A$ 可以是
+$\Atom{\Obj P}{t,x}$。因此，从~$\Atom{\Obj P}{t,t}$ 推出
+$\lexists[x][\Atom{\Obj P}{t,x}]$ 是对~$\Intro\lexists$ 的正确应用——可以用
+受约束!!{variable}~$x$“替换”前提中~$t$ 的一个或多个出现，而不必替换全部出现。
+然而，$\Intro\lforall$ 和~$\Elim\lexists$ 的特征变元条件要求!!{constant}~$a$
+不出现在~$!A$ 中。因此，不能使用~$\Intro\lforall$ 从
+$\Atom{\Obj P}{a,a}$ 正确推出 $\lforall[x][\Atom{\Obj P}{a,x}]$。
+\end{explain}
+
+\begin{explain}
+在 \Intro{\lexists} 和 \Elim{\lforall} 中没有限制，项~$t$ 可以是任意项，因此
+不必考虑附加条件。另一方面，在 \Elim{\lexists} 和 \Intro{\lforall} 规则中，
+特征变元条件要求!!{constant}~$a$ 不出现在结论或任何!!{undischarged}假设中。
+这一条件是确保系统可靠所必需的；也就是说，系统只能从能蕴涵相应!!{sentence}的
+!!{undischarged}假设中!!{derive}该!!{sentence}。若没有此条件，下面的推导将会被允许：
+\begin{prooftree}
+  \AxiomC{$\lexists[x][!A(x)]$}
+  \AxiomC{$\Discharge{!A(a)}{1}$}
+  \RightLabel{*\Intro{\lforall}}
+  \UnaryInfC{$\lforall[x][!A(x)]$}
+  \RightLabel{\Elim{\lexists}}
+  \BinaryInfC{$\lforall[x][!A(x)]$}
+\end{prooftree}
+但 $\lexists[x][!A(x)] \Entails/ \lforall[x][!A(x)]$。
+
+由于量词的消去规则只允许用闭项代换!!{variable}，所以从一组!!{sentence}中可推导的
+任何!!{formula}本身也是一个!!{sentence}。
+\end{explain}
+
+
+\end{document}

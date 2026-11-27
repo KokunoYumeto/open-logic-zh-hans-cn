@@ -1,0 +1,105 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: From N to Z
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+
+\begin{document}
+
+\olfileid[zh]{sfr}{arith}{int}
+\olsection{从 $\Nat$ 到 $\Int$}
+
+先作两个基本观察：
+	\begin{enumerate}
+		\item 每个整数都能写成 $n - m$ 的形式，其中 $n, m \in\Nat$。
+		\item 表达式 $n - m$ 所编码的信息同样可以由有序对 $\tuple{n, m}$ 编码。
+	\end{enumerate}
+我们已经知道，自然数有序对是 $\Nat^2$ 的 !!{element}，并且假定自己理解
+$\Nat$。因此，根据上面两个观察，可以提出一个朴素的建议：
+\emph{把整数看作自然数有序对}。
+
+事实上，这个建议过于朴素。显然，我们希望 $0- 2 = 4 - 6$，但
+$\tuple{0, 2 }\neq \tuple{4, 6}$。所以不能简单地说 $\Nat^2$ 就是整数集。
+
+把前面的问题一般化，我们想要的是：
+	$$a - b = c - d \text{ 当且仅当 }a + d = c + b$$
+（整数本来就\emph{应当}如此运作，这一点应该很明显：只须在等式两边都加上
+$b$ 和 $d$。）保证这种行为的简便办法，是在有序对之间定义如下等价关系
+$\Intequiv$：
+$$\tuple{ a, b } \Intequiv \tuple{c, d}\text{ 当且仅当 }a + d = c + b$$
+现在必须证明它确实是等价关系。
+\begin{prop} $\Intequiv$ 是等价关系。
+\end{prop}
+	\begin{proof}
+	必须证明 $\Intequiv$ 具有自反性、对称性和传递性。
+
+	\emph{自反性：}显然 $\tuple{a, b} \Intequiv \tuple{a, b}$，因为
+	$a + b = b + a$。
+
+	\emph{对称性：}假设 $\tuple{a, b} \Intequiv \tuple{c, d}$，所以
+	$a + d = c + b$。于是 $c + b = a + d$，从而
+	$\tuple{c, d} \Intequiv \tuple{a, b}$。
+
+	\emph{传递性：}假设
+	$\tuple{a, b} \Intequiv \tuple{c, d}\Intequiv \tuple{m, n}$。
+	于是 $a + d = c + b$ 且 $c + n = m + d$。因此
+	$a + d + c + n = c + b + m + d$，进而 $a + n = m + b$。
+	所以 $\tuple{a, b } \Intequiv \tuple{m, n}$。
+\end{proof}
+
+现在可以利用这个等价关系取等价类：
+
+\begin{defn}
+		整数就是自然数有序对在 $\Intequiv$ 下的等价类；也就是说，
+		$\Int = \equivclass{\Nat^2}{\Intequiv}$。
+\end{defn}
+
+对于这个约定性定义，人们可能会有许多不同的\emph{哲学}反应。不过，在
+考虑这些反应之前，值得先继续处理一些技术细节。
+
+既然已经说明整数是什么，就还需要在其上定义基本函数和关系。用
+$\equivrep{m, n}{\Intequiv}$ 表示 $\Intequiv$ 下以 $\tuple{m, n}$ 为
+!!{element} 的等价类。\footnote{注意：采用
+\olref[sfr][rel][eqv]{def:equivalenceclass} 中引入的记号，同一个对象应写成
+$\equivrep{\tuple{m,n}}{\Intequiv}$；不过，这样稍难阅读。}也就是说：
+	$$\equivrep{m, n}{\Intequiv} = \Setabs{\tuple{a, b} \in \Nat^2}{\tuple{a, b}\Intequiv \tuple{m, n}}$$
+现在给出如下定义：
+	\begin{align*}
+		\equivrep{a, b}{\Intequiv} + \equivrep{c, d}{\Intequiv} &= \equivrep{a + c, b + d}{\Intequiv}\\
+		\equivrep{a, b}{\Intequiv} \times \equivrep{c, d}{\Intequiv} &= \equivrep{a c + b  d, a  d + b c}{\Intequiv}\\
+		\equivrep{a, b}{\Intequiv} \leq \equivrep{c, d}{\Intequiv} &\text{ 当且仅当 }a + d \leq b + c
+	\end{align*}
+（按照惯例，这里用“$ab$”表示“$(a \times b)$”，只是为了让这些公理更易
+阅读。）接下来必须确认这些定义确实按其\emph{应有}的方式运作。完整说明其
+含义并逐项核验相当费事；细节放在 \olref[check]{sec} 中。简言之：一切可行！
+
+还剩最后一点。我们用自然数构造了整数，但这意味着自然数\emph{本身并不是
+整数}。我们将在 \olref[ref]{sec} 中回到这一点的哲学意义。不过，从纯技术
+角度看，需要某种方式把自然数\emph{当作}整数。想法很简单：对每个
+$n \in \Nat$，直接约定 $n_\Int = \equivrep{n, 0}{\Intequiv}$。还必须确认
+这个定义是良好的；也就是说，对任意 $m, n \in \Nat$ 都有
+\begin{align*}
+	(m + n)_\Int &= m_\Int + n_\Int\\
+	(m \times n)_\Int &= m_\Int \times n_\Int\\
+	m \leq n &\liff m_\Int \leq n_\Int
+\end{align*}
+这些都很直接。例如，为证明其中第二式，可以直接利用自然数的运算性质，
+作如下推导：
+%\begin{proof}
+%	直接利用自然数的运算性质，显然：
+	\begin{align*}
+%		(m + n)_\Int  = \equivrep{m + n, 0}{\Intequiv} = \equivrep{m + n, 0 + 0}{\Intequiv} = \equivrep{m, 0}{\Intequiv} + \equivrep{n, 0}{\Intequiv} = m_\Int + n_\Int\\
+		(m \times n)_\Int  &= \equivrep{m \times n, 0}{\Intequiv} \\
+		&= \equivrep{m \times n + 0 \times 0, m \times 0 + 0 \times n}{\Intequiv} \\
+		&= \equivrep{m, 0}{\Intequiv} \times \equivrep{n, 0}{\Intequiv} \\
+		&= m_\Int \times n_\Int
+\end{align*}
+%\end{proof}
+其余两个条件留作练习。
+\begin{prob}
+	证明：$(m + n)_\Int = m_\Int + n_\Int$ 以及
+	$m \leq n \liff m_\Int \leq n_\Int$ 对任意
+	$m, n \in \Nat$ 都成立。
+\end{prob}
+\end{document}

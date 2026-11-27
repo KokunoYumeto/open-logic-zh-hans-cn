@@ -1,0 +1,124 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: interpretation-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{seq}{irl}
+
+\olsection{规则的解释}
+
+回顾相继式的解释：相继式 $\Gamma \Sequent \Delta$ 在
+!!a{structure}~$\Struct{M}$ 中为真，当且仅当至少有一个
+$!A\in\Gamma$ 为假，或至少有一个~$!A\in\Delta$ 为真。可以把
+\Log{G3c} 的逻辑规则理解为对其主!!{formula}真值条件（principal-formula truth condition）的编码。考虑
+\RightR{\lif}。它的主!!{formula}为 $!A\lif !B$；该式为真，当且仅当
+$!A$ 为假或~$!B$ 为真。因此，相继式 $\ \Sequent !A\lif !B$ 为真，
+当且仅当 $!A\Sequent !B$ 为真。把语境!!{formula}集合 $\Gamma$ 与
+$\Delta$ 分别加入这些相继式的前件和后件，所得恰是
+\RightR{\lif} 规则的结论与前提。对~\LeftR{\lif} 情形类似。
+$!A\lif !B$ 为假，当且仅当 $!A$ 为真且 $!B$ 为假。因此
+$!A\lif !B\Sequent\ $ 为真，当且仅当 $\ \Sequent !A$ 与
+$!B\Sequent\ $ 都为真。\LeftR{\lif} 的结论等价于其各前提的合取。
+这种模式保证 \Log{G3c} 的规则可靠（若所有前提都为真，则结论为真），
+同时也保证完备性。
+
+事实上，任一真值函数联结词的真值条件，都能用一组相继式这样描述。这是
+因为经典逻辑中的每个真值函数都能由一个合取范式的!!a{formula}描述，
+也就是由原子!!{formula}及其否定的析取式所组成的合取式。例如，规定
+$!A\oplus !B$ 为真，当且仅当 $!A$ 与 $!B$ 中恰有一个为真，即“异或”（exclusive or）。
+那么，$!A\oplus !B$ 为真，当且仅当
+$(!A\lor !B)\land(\lnot !A\lor\lnot !B)$ 为真；它为假，当且仅当
+$(\lnot !A\lor !B)\land(!A\lor\lnot !B)$ 为真。因此可为 $\oplus$
+引入如下相继式演算规则：
+\begin{align*}
+&
+\Axiom$\Gamma \fCenter \Delta, !A, !B$
+\Axiom$!A, !B, \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\oplus}}
+\BinaryInf$\Gamma \fCenter \Delta, !A \oplus !B$
+\DisplayProof
+\\
+& \Axiom$!A, \Gamma \fCenter \Delta, !B$
+\Axiom$!B, \Gamma \fCenter \Delta, !A$
+\RightLabel{\LeftR{\oplus}}
+\BinaryInf$!A \oplus !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\end{align*}
+这些规则同样可靠且完备。其结论为真，当且仅当所有前提都为真。
+
+\begin{prob}
+设 $!A\downarrow !B$ 为真，当且仅当 $!A$ 与~$!B$ 都不为真（“或非”）。
+它在 \Log{G3c} 中的规则是什么？（找出两个恰在
+$!A\downarrow !B$ 为真时同时为真的相继式，由此得到
+\RightR{\downarrow} 规则；再找出一个恰在 $!A\downarrow !B$ 为假时为真的
+相继式，由此得到 \LeftR{\downarrow} 规则。）
+\end{prob}
+
+\Log{G3c} 中每个联结词和量词恰有两条规则：一条左规则和一条右规则。
+但在 \Log{G1c} 中，$\LeftR{\land}$ 与 $\RightR{\lor}$ 各有两条规则。
+原因在于，\Log{G1c} 所仿照的 Gentzen 原始系统~\Log{LK}，有一个用于重要
+非经典逻辑——直觉主义逻辑——的变体~\Log{LJ}。为了得到对直觉主义逻辑
+可靠且完备的系统，\Log{LJ} 中任一相继式的后件被限制为至多包含一个
+!!{formula}。这使得 \Log{G3c} 的 \RightR{\lor} 规则无法使用，因为它的
+前提在后件中同时含有 $!A$ 与~$!B$。因此，Gentzen 为 \Log{LJ} 使用一对
+\RightR{\lor} 规则，并在~\Log{LK} 中沿用同一对规则。类似地，直觉主义
+版本~\Log{G1i} 就是把~\Log{G1c} 的所有后件都限制为至多含一个
+!!{formula}。（\Log{G3c} 也有直觉主义版本，但其中若干规则不同于
+\Log{G3c} 的对应规则；例如，它同样使用一对 \RightR{\lor} 规则。）
+
+\Log{G1c} 的结构规则显然可靠。例如，若 $\Gamma\Sequent\Delta$ 的前件
+含有一个假的!!{formula}，或后件含有一个真的!!{formula}，那么
+$\Gamma\Sequent\Delta,!A$ 也含有同一个真值见证；$!A$ 本身是真是假并不
+相关。因此，若~\RightR{\Weakening} 的前提为真，其结论也为真。注意，
+逆命题并不成立：结论可能因为 $!A$ 为真而为真，此时不能保证前提为真。
+
+为什么还要引入结构规则？例如，要!!{prove}
+$\ \Sequent !A\lor\lnot !A$，就需要收缩
+（$\RightR{\Contraction}$、$\LeftR{\Contraction}$）。从
+$!A\Sequent !A$ 出发，先用~\RightR{\lnot} 得到
+$\Sequent !A,\lnot !A$。随后依次使用两个版本的 \RightR{\lor}：
+一次从 $\lnot !A$ 得到 $!A\lor\lnot !A$，另一次从~$!A$ 得到
+$!A\lor\lnot !A$。所得为
+$\ \Sequent !A\lor\lnot !A,!A\lor\lnot !A$。因此，要在~\Log{G1c} 中
+得到 $\Sequent !A\lor\lnot !A$，必须能在!!a{proof}中“收缩”同一
+!!{formula}的两个出现：
+\[
+\Axiom$!A \fCenter !A$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\fCenter !A, \lnot !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$\fCenter !A, !A \lor \lnot !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$\fCenter !A \lor \lnot !A, !A \lor \lnot !A$
+\RightLabel{\RightR{\Contraction}}
+\UnaryInf$\fCenter !A \lor \lnot !A$
+\DisplayProof
+\]
+事实上，有些有效相继式若不用弱化或收缩，就不能在~\Log{G1c} 中
+!!{prove}。例如，$!A\Sequent !B\lif !A$ 在~\Log{G1c} 中的
+!!a{proof}必以 \RightR{\lif} 结束（因为只有 $!B\lif !A$ 能作为主公式），
+而这要求以 $!B,!A\Sequent !A$ 为前提。反过来，要从公理
+$!A\Sequent !A$ 得到这个前提，就需要 \LeftR{\Weakening}：
+\[
+\Axiom$!A \fCenter !A$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!B, !A \fCenter !A$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!A \fCenter !B \lif !A$
+\DisplayProof
+\]
+
+\Log{G3c} 完全不需要收缩规则和弱化规则：弱化已内置于公理；对有两个前提
+的规则，把语境 $\Gamma,\Delta$ 的两个副本合并为一个，通常即可避免收缩。
+\Log{G1c} 与 \Log{G3c} 都有这种“共享语境”的规则。在单前提规则中，
+只有 \RightR{\lor}、\LeftR{\land}、\RightR{\lexists} 与
+~\LeftR{\lforall} 需要收缩；这些规则在~\Log{G3c} 中的版本则使收缩完全
+多余。另有一个系统 \Log{G2c}（见 \olref{tab:G2c}），其中双前提规则具有
+彼此独立的语境。在 \Log{G2c} 中，收缩甚至比在~\Log{G1c} 中更重要。
+
+\subfile{rules-G2c}
+
+\end{document}

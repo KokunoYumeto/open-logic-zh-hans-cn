@@ -12,6 +12,12 @@ Open Logic Project — Complete Mainland Simplified-Chinese Edition (`zh-Hans-CN
 
 冻结来源为 Open Logic Project 提交 `9620cc73f9c8e0ad003c514a5d3748f29611c4c0` 的全部 722 个内容 TeX 单元。上游完整版驱动程序选用的 642 个单元构成主读本，其余 80 个替代、草稿或实验性单元构成补充读本。两册无删节合订为一份 868 页 PDF：第 1–744 页为主读本，第 745–868 页为补充读本。
 
+## 可编辑来源 / Editable sources
+
+本仓库的 `source/` 是发布 ZH-OLP-PUB-0006 中 `OpenLogic_zh-Hans-CN_Source.zip` 的完整内容（主读本，642 个单元；中文单元在 `source/locale/zh/`），`supplement80-source/` 是 `OpenLogic_zh-Hans-CN_Supplement80_Source.zip` 的完整内容（补充读本，80 个单元）。构建方法见 [BUILD.md](BUILD.md)。
+
+The editable sources are in this repository: `source/` is the release ZIP `OpenLogic_zh-Hans-CN_Source.zip` unpacked (the main reader, 642 units; the Chinese units are in `source/locale/zh/`), and `supplement80-source/` is `OpenLogic_zh-Hans-CN_Supplement80_Source.zip` unpacked (the supplement, 80 units). [BUILD.md](BUILD.md) gives the build.
+
 ## 英文术语括注
 
 术语在正文中首次出现时（不计公式、标题、定理名、图表说明和交叉引用），中文术语后用括注给出英文原词，例如“集合（set）”“非直谓的（impredicative）”“可列（denumerable）集合”。全书共 923 处：主读本 844 处，补充读本 79 处，每处只出现一次。英文一般用小写，专名和缩写除外（如 Kőnig’s lemma、BHK interpretation）。对照表按 PDF 页码列出每一处的中文术语、英文、所在部分和来源文件。

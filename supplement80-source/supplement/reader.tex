@@ -1,0 +1,74 @@
+\documentclass[openany]{memoir}
+\newcommand*{\olpath}{../work}
+\newcommand*{\ollangid}{zh}
+\newcommand*{\ollanguage}{american}
+\newcommand*{\olclevereflanguage}{english}
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}[AutoFakeBold=2,AutoFakeSlant=.2]
+\setCJKsansfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold,AutoFakeSlant=.2]
+\setCJKmonofont{SimSun}
+\usepackage{mathpazo}
+\usepackage{helvet}
+\usepackage{courier}
+\input{\olpath/sty/open-logic.sty}
+% Keep exercises inline: orphan supplemental units do not all end chapters.
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Courier New}
+\newcommand{\OLMainRef}[1]{%
+  \ifstrequal{#1}{iso}{\href{https://zenodo.org/records/22001949/files/OpenLogic_zh-Hans-CN_Complete.pdf\#page=286}{主读本定理25.9}}{%
+  \ifstrequal{#1}{dlo}{\href{https://zenodo.org/records/22001949/files/OpenLogic_zh-Hans-CN_Complete.pdf\#page=290}{主读本定理25.26}}{%
+  \ifstrequal{#1}{sem}{\href{https://zenodo.org/records/22001949/files/OpenLogic_zh-Hans-CN_Complete.pdf\#page=89}{主读本命题7.20}}{\PackageError{supplement}{Unknown main reference #1}{}}}}}
+\tagtrue{defIff,defTrue}
+\tagfalse{prvIff,prvTrue,probOr,probAnd,probIf,probAll,probDiamond}
+\setlrmarginsandblock{0.85in}{0.85in}{*}
+\setulmarginsandblock{0.8in}{0.8in}{*}
+\setlength{\headheight}{16pt}
+\checkandfixthelayout
+\makeatletter
+\renewcommand*{\normalsize}{%
+  \@setfontsize\normalsize{10.5pt}{15.5pt}%
+  \abovedisplayskip 10.5pt plus 2pt minus 5pt%
+  \abovedisplayshortskip \z@ plus 3pt%
+  \belowdisplayshortskip 6.5pt plus 3pt minus 3pt%
+  \belowdisplayskip \abovedisplayskip\let\@listi\@listI}
+\makeatother
+\includeenv{editorial}
+\newcounter{OLSuppProblemCount}
+\AtBeginEnvironment{prob}{\stepcounter{OLSuppProblemCount}\typeout{OLSUP-PROBLEM \arabic{OLSuppProblemCount} \theolpart:\theolchapter:\theolsection}}
+\AtEndDocument{\typeout{OLSUP-PROBLEMS-TOTAL \arabic{OLSuppProblemCount}}}
+\let\cleardoublepage\clearpage
+\pagestyle{plain}
+\begin{document}
+\begin{titlingpage}
+\centering
+{\Huge\bfseries 开放逻辑文本\par}
+\vspace{1cm}
+{\LARGE 80 单元补充读本\par}
+\vspace{0.6cm}
+{\Large 大陆简体中文（zh-Hans-CN）\par}
+\vspace{1cm}
+原作：Open Logic Project\par
+\vspace{0.4cm}
+冻结源代码提交：\texttt{9620cc73f9c8}\par
+\vspace{0.8cm}
+\begin{minipage}{0.9\textwidth}
+本读本收录未由上游主读本驱动程序选择的 80 个已译内容单元，
+包括证明论材料、替代展开和章节组织文件。它与 642 单元主读本配套使用，
+不是另一份删节版。只负责组织主读本内容的重复导入在此略去；
+这些组织文件自身的标题和说明仍然保留。习题紧随相关内容排印，避免遗漏独立单元中的习题。
+指向主读本的交叉引用明确标示为“主读本”，并链接到相应版本的页面。
+
+部分原始材料被作者标明为草稿、实验性内容或尚未完成；本译本保留这些状态，
+不将其改称正式定稿。本文为 AI 生成的翻译与排版，未经人工审校，
+不表示 Open Logic Project 的官方认可。
+\end{minipage}
+\vfill
+\ollicense
+\end{titlingpage}
+\tableofcontents*
+\input{body.tex}
+% The current photo-credit stream is empty; do not create an empty chapter.
+% No citations are emitted by these 80 units; retain the source bibliography
+% in the editable package, but do not print an empty bibliography chapter.
+\end{document}

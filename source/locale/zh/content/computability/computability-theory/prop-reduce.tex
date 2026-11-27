@@ -1,0 +1,86 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: prop-reduce
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{ppr}
+\olsection{归约性的性质}
+
+若 $A$ 可归约到~$B$，就写作 $A\leq_m B$。这个记号暗示：若
+$A\leq_m B$，则 $A$“不比”$B$“更难”，而 $B$“至少与”$A$“一样难”；
+并且像数上的通常次序~$\le$ 一样，$\le_m$ 按复杂性给集合（或判定问题）
+排序。下面两个命题支持这种直觉。第一个命题说明 $\le_m$ 具有传递性。
+
+\begin{prop}
+\ollabel{prop:trans-red}
+若 $A\leq_m B$ 且 $B\leq_m C$，则 $A\leq_m C$。
+\end{prop}
+
+\begin{proof}
+把从 $A$ 到~$B$ 的归约与从 $B$ 到~$C$ 的归约复合，就得到从 $A$ 到
+~$C$ 的归约。
+\end{proof}
+
+\begin{prob}
+证明 \olref{prop:trans-red}：若 $f$ 与~$g$ 分别是从 $A$ 到~$B$、从
+$B$ 到~$C$ 的多一归约，则 $\comp{f}{g}$ 是从 $A$ 到~$C$ 的多一归约。
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:reduce}
+设 $A,B$ 为任意集合，且 $A\leq_m B$。
+\begin{enumerate}
+\item 若 $B$ 可计算枚举，则 $A$ 也可计算枚举。
+\item 若 $B$ 可计算，则 $A$ 也可计算。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+令 $f$ 为从 $A$ 到~$B$ 的多一归约。对第一个结论，只需验证：若 $B$ 是
+部分函数~$g$ 的定义域，则 $A$ 是~$\comp{f}{g}$ 的定义域：
+\begin{align*}
+x\in A &\quad\text{当且仅当}\quad f(x)\in B \\
+&\quad\text{当且仅当}\quad g(f(x))\fdefined.
+\end{align*}
+
+对第二个结论，回忆：若 $B$ 可计算，则 $B$ 与~$\Complement{B}$ 都可计算
+枚举（\olref[cmp]{thm:ce-comp}）。不难验证，$f$ 也是从
+$\Complement{A}$ 到 $\Complement{B}$ 的多一归约。因此由证明的第一部分，
+$A$ 与~$\Complement{A}$ 都是!!{computably enumerable}。再由
+\olref[cmp]{thm:ce-comp}，$A$ 也可计算。（另一种做法是验证
+$\Char{A}=\comp{f}{\Char{B}}$；所以若 $\Char{B}$ 可计算，则
+$\Char{A}$ 也可计算。）
+\end{proof}
+
+\begin{prob}
+设 $f$ 是从 $A$ 到~$B$ 的多一归约。证明 $f$ 也是从
+$\Complement{A}$ 到 $\Complement{B}$ 的多一归约。
+\end{prob}
+
+\begin{prob}
+证明：若 $f\colon\Nat\to\Nat$ 是从 $A$ 到~$B$ 的多一归约，则
+$\Char{A}=\comp{f}{\Char{B}}$。
+\end{prob}
+
+\begin{digress}
+一种更一般的归约概念称为\emph{Turing 归约}（Turing reduction），它在其他语境中很有用，
+尤其适合证明不可判定性结果。注意，由 \olref[cmp]{cor:comp-k}，
+$\Complement{K_0}$ 不能多一归约到~$K_0$，因为它不可计算枚举。但直观上，
+若知道所有关于 $K_0$ 的问题的答案，也就会知道关于其补集的问题的答案。
+若能用一个可以询问~$B$ 的可计算过程来确定关于~$A$ 的问题的答案，就称
+集合 $A$ Turing 可归约到~$B$。这比多一归约宽松；在多一归约中，
+（1）只允许询问一个关于 $B$ 的问题，并且（2）“是”的回答必须转化为
+关于 $A$ 的问题的“是”回答，“否”的回答亦然。若 $A$ Turing 可归约到
+~$B$ 且 $B$ 可计算，仍然可以推出 $A$ 可计算（不过正如已经看到的，
+把“可计算”换成“可计算枚举”后，类似结论并不成立）。
+
+请思考我们讨论过的各种归约概念，并理解它们之间的区别。不过，本章只处理
+多一归约。顺便说，上一段讨论的两种归约在计算复杂性理论中也有对应概念，
+只是额外要求 Turing 机在多项式时间内运行：多一归约的复杂性版本称为
+\emph{Karp 归约}（Karp reduction），Turing 归约的复杂性版本称为\emph{Cook 归约}（Cook reduction）。
+\end{digress}
+
+\end{document}

@@ -1,0 +1,99 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: coding-terms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{art}{trm}
+\olsection{项的编码}
+
+\begin{explain}
+项不过是某一类符号序列：它按照项的形成规则，由常元和变量归纳构成。利用符号
+编码方案和数列编码方法，可以把符号序列编码为数，所以为项指派哥德尔数并不
+困难。真正的挑战在于证明：一个数是合式项的哥德尔数这一性质可计算，事实上
+还是原始递归的。
+\end{explain}
+
+!!^{variable}与!!{constant}是最简单的项，很容易检验~$x$ 是否为这种项的
+哥德尔数：若对某个~$i$，$x$ 是~$\Gn{\Obj v_i}$，则~$\fn{Var}(x)$ 成立。
+换言之，$x$ 是长度为~$1$ 的序列，且其唯一元素~$(x)_0$ 是某个
+!!{variable}~$\Obj v_i$ 的编码；也就是说，对某个~$i$，
+$x$ 是~$\tuple{\tuple{1, i}}$。类似地，若对某个~$i$，$x$ 是
+$\Gn{\Obj c_i}$，则~$\fn{Const}(x)$ 成立。这两个关系都是原始递归的，
+因为如果这样的~$i$ 存在，就必有~$i < x$：
+\begin{align*}
+  \fn{Var}(x) & \defiff \bexists{i<x}{x = \tuple{\tuple{1, i}}}\\
+  \fn{Const}(x) & \defiff \bexists{i<x}{x = \tuple{\tuple{2, i}}}
+\end{align*}
+
+\begin{prop}
+\ollabel{prop:term-primrec}
+关系~$\fn{Term}(x)$ 和~$\fn{ClTerm}(x)$ 分别在~$x$ 是某个项或闭项的
+哥德尔数时成立；这两个关系都是原始递归的。
+\end{prop}
+
+\begin{proof}
+符号序列~$s$ 是项，当且仅当存在项序列
+$s_0$, \dots, $s_{k-1} = s$，记录如何按照项的形成规则由!!{constant}和
+!!{variable}构成项~$s$。一个候选形成序列要遵守形成规则，必须满足：
+对每个~$i < k$，下列情形之一成立：
+\begin{enumerate}
+\item $s_i$ 是!!a{variable}~$\Obj v_j$；或
+\item $s_i$ 是!!a{constant}~$\Obj c_j$；或
+\item $s_i$ 由位置~$i$ 之前出现的~$n$ 个项~$t_1$, \dots, $t_n$，
+  使用一个~$n$ 元!!{function}~$\Obj f^n_j$ 构成。
+\end{enumerate}
+要证明哥德尔数上的相应关系是原始递归的，就必须用原始递归函数、原始递归关系
+和有界量化，把这个条件原始递归地表达出来。
+
+设~$y$ 是序列~$s_0$, \dots, $s_{k-1}$ 的编码，即
+$y = \tuple{\Gn{s_0}, \dots, \Gn{s_{k-1}}}$。$y$ 编码哥德尔数为~$x$ 的
+项的一条形成序列，当且仅当对所有~$i < k$：
+\begin{enumerate}
+\item $\fn{Var}((y)_i)$；或
+\item $\fn{Const}((y)_i)$；或
+\item 存在~$n$ 和数~$z = \tuple{z_1, \dots, z_n}$，使每个~$z_l$
+  都等于某个~$(y)_{i'}$，其中~$i' < i$，并且
+\[
+(y)_i = \Gn{\Obj f^n_j(} \concat \fn{flatten}(z) \concat \Gn{)},
+\]
+\end{enumerate}
+此外还有~$(y)_{k-1} = x$。（函数~$\fn{flatten}(z)$ 把序列
+$\tuple{\Gn{t_1}, \dots, \Gn{t_n}}$ 转换为~$\Gn{t_1, \dots, t_n}$；
+该函数是原始递归的。）
+
+在第 (3) 种情形中，指标~$j$、$n$、各项~$t_l$ 的哥德尔数~$z_l$，以及序列
+$\tuple{z_1, \dots, z_n}$ 的编码~$z$，全都小于~$y$。还可把上文的~$k$
+替换为~$\len{y}$。因此，我们能够以一种表明该关系是原始递归的方式，表达
+“$y$ 是哥德尔数为~$x$ 的项的一条形成序列的编码”。
+
+现在只需确认~$y$ 存在一个原始递归界。如果~$x$ 是某个项的哥德尔数，那么该项
+必有一条至多包含~$\len{x}$ 个项的形成序列（因为~$s$ 的形成序列中每个项都必须
+从~$s$ 的某个位置开始，而且任意两个子项不能从同一位置开始）。$s$ 的每个子项
+的哥德尔数当然都不超过~$x$。因此，总有一条形成序列，其编码不超过
+$p_{k-1}^{k(x+1)}$，其中~$k=\len{x}$。
+
+对于~$\fn{ClTerm}$，只须删去!!{variable}对应的条款。
+\end{proof}
+
+\begin{prob}
+证明函数~$\fn{flatten}(z)$ 是原始递归的；它把序列
+$\tuple{\Gn{t_1}, \dots, \Gn{t_n}}$ 转换为
+$\Gn{t_1, \dots, t_n}$。
+\end{prob}
+
+\begin{prop}\ollabel{prop:num-primrec}
+  函数~$\fn{num}(n) = \Gn{\num{n}}$ 是原始递归的。
+\end{prop}
+
+\begin{proof}
+  通过原始递归定义~$\fn{num}(n)$：
+  \begin{align*}
+    \fn{num}(0) & = \Gn{\Obj 0}\\
+    \fn{num}(n+1) & = \Gn{\prime(} \concat \fn{num}(n) \concat \Gn{)}.
+  \end{align*}
+\end{proof}
+
+\end{document}

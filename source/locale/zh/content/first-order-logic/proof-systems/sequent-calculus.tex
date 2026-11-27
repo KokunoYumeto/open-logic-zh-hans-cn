@@ -1,0 +1,55 @@
+% Part: first-order-logic
+% Chapter: proof-systems
+% Section: seqeunt-calculus
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{prf}{seq}}
+      {\olfileid[zh]{pl}{prf}{seq}}
+
+\olsection{相继式演算}
+
+许多!!{derivation}系统以!!{sentence}的排列为操作对象，而相继式演算以
+\emph{相继式}为操作对象。相继式是如下形式的表达式：
+\[
+!A_1, \dots, !A_m \Sequent !B_1, \dots, !B_m,
+\]
+也就是由相继式符号~$\Sequent$ 分隔的一对!!{sentence}序列。任一序列都可以
+为空。相继式演算中的!!{derivation}是一棵相继式树，其中最上端的相继式具有
+特殊形式（称为“初始相继式”\iftag{notFOL}{（initial sequent）}{}或“公理”），其余每个相继式都由紧邻其上的相继式
+依某条推理规则得出。推理规则或者操作相继式中的!!{sentence}（在左侧或右侧
+添加、删除或重新排列它们），或者在规则的结论中引入一个复杂!!{formula}。
+例如，$\LeftR{\land}$ 规则允许从 $!A, \Gamma \Sequent \Delta$ 推出
+$!A \land !B, \Gamma \Sequent \Delta$；而 $\RightR{\lif}$ 允许从
+$!A, \Gamma \Sequent \Delta, !B$ 推出
+$\Gamma \Sequent \Delta, !A \lif !B$，这里 $\Gamma$、$\Delta$、$!A$ 和~$!B$
+任意。（特别地，$\Gamma$ 和~$\Delta$ 可以为空。）
+
+基于相继式演算的 $\Proves$ 关系定义如下：$\Gamma \Proves !A$ 当且仅当存在
+某个序列 $\Gamma_0$，使得 $\Gamma_0$ 中每个 $!A$ 都属于~$\Gamma$，并且存在
+一个以相继式~$\Gamma_0 \Sequent !A$ 为根的!!{derivation}。在相继式演算中，
+若相继式~$\Sequent !A$ 有!!{derivation}，则 $!A$ 是定理。例如，下面的
+!!{derivation}表明 $\Proves (!A \land !B) \lif !A$：
+\begin{prooftree}
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!A \land !B \fCenter !A$
+  \RightLabel{\RightR{\lif}}
+  \UnaryInf$\fCenter (!A \land !B) \lif !A$
+\end{prooftree}
+
+在相继式演算中，若存在 $\Gamma_0 \Sequent$ 的!!{derivation}（其中每个
+$!A \in \Gamma_0$ 都属于~$\Gamma$，而相继式的右侧为空），则集合 $\Gamma$
+不一致。利用规则 \RightR{\Weakening}，可以从不一致的集合推导出任意
+!!{sentence}。
+
+相继式演算由格哈德·根岑（Gerhard Gentzen）在 20 世纪 30 年代创立。由于其
+设计系统而对称，它是发展!!{derivation}理论的一种非常有用的形式体系。在相继式
+演算中寻找!!{derivation}相对容易，但这些!!{derivation}往往难以阅读，它们与
+证明之间的联系有时也不容易看出。尽管如此，相继式演算已被证明是研究
+!!{derivation}系统的一种非常优雅的方法，许多逻辑都有相继式演算系统。
+
+\end{document}

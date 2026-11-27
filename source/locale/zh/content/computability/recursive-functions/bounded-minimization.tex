@@ -1,0 +1,64 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: bounded-minimization
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{rec}{bmi}
+\olsection{有界极小化}
+
+\begin{explain}
+把函数定义为满足某个性质或关系~$P$ 的最小数，往往很有用。若 $P$ 可判定，
+只须依次尝试所有可能的数 $0$、$1$、$2$、\dots，直到找到满足~$P$ 的最小
+数，就能计算这个函数。这种无界搜索会超出原始递归函数的范围。不过，若
+只关心\emph{小于某个独立给定界限}的最小数，所得函数仍是原始递归的。
+更一般地，设有原始递归关系~$R(x,z)$。考虑把 $x$、$y$ 映到满足
+$R(x,z)$ 的最小 $z<y$ 的函数。逐一检验 $R(x,0)$、$R(x,1)$、\dots、
+$R(x,y-1)$，也能计算它。但为什么它是原始递归的？
+\end{explain}
+
+\begin{prop}
+若 $R(\vec x,z)$ 是原始递归的，则函数 $m_R(\vec x,y)$ 也是原始递归的；
+若存在小于~$y$ 且满足 $R(\vec x,z)$ 的~$z$，它返回其中最小者，否则返回
+$y$。把函数~$m_R$ 记作
+\[
+\bmin{z < y}{R(\vec{x}, z)},
+\]
+\end{prop}
+
+\begin{proof}
+不存在满足 $R(\vec x,z)$ 的 $z<0$，因为根本不存在 $z<0$。所以
+$m_R(\vec x,0)=0$。
+
+当界限形如 $y+1$ 时，有三种情形：
+\begin{enumerate}
+\item 存在满足 $R(\vec x,z)$ 的 $z<y$；此时
+$m_R(\vec x,y+1)=m_R(\vec x,y)$。
+\item 不存在这样的 $z<y$，但 $R(\vec x,y)$ 成立；此时
+$m_R(\vec x,y+1)=y$。
+\item 不存在满足 $R(\vec x,z)$ 的 $z<y+1$；此时
+$m_R(\vec x,y+1)=y+1$。
+\end{enumerate}
+因此，可如下通过原始递归定义 $m_R$：
+\begin{align*}
+m_R(\vec{x}, 0) & = 0\\
+m_R(\vec{x}, y+1) & =
+\begin{cases}
+m_R(\vec{x}, y) & \text{若 $m_R(\vec x,y)\neq y$}\\
+y & \text{若 $m_R(\vec x,y)=y$ 且 $R(\vec x,y)$ 成立}\\
+y+1 & \text{否则}.
+\end{cases}
+\end{align*}
+注意，存在满足 $R(\vec x,z)$ 的 $z<y$，当且仅当
+$m_R(\vec x,y)\neq y$。
+\end{proof}
+
+\begin{prob}
+设 $R(\vec x,z)$ 是原始递归的。由~$\Char{R}$ 通过原始递归定义函数
+$m'_R(\vec x,y)$：若存在小于~$y$ 且满足 $R(\vec x,z)$ 的~$z$，它返回
+其中最小者，否则返回~$0$。
+\end{prob}
+
+\end{document}

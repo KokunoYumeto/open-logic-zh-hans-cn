@@ -1,0 +1,248 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: multiple-designation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mvl}{thr}{mul}
+
+\olsection{不只指定 $\True$}
+
+到目前为止，我们看到的逻辑都以~$V^+=\{\True\}$ 为指定真值集；也就是说，
+一个命题算作真，当且仅当它的真值是~$\True$。不过，也可以把只要不为
+$\False$ 的命题都算作真。例如，在矩阵中规定
+$V^+=\{\True,\Undef\}$，便会得到另一种逻辑。
+
+\begin{defn}
+\emph{悖论逻辑}（logic of paradox）~$\LogLP$ 由下列矩阵定义：
+\begin{enumerate}
+  \item 由~$\lnot$、$\land$、$\lor$ 和~$\lif$ 组成的无常项命题语言。
+  \item 真值集合~$V=\{\True,\Undef,\False\}$。
+  \item $\True$ 与~$\Undef$ 都是指定真值，即
+  $V^+=\{\True,\Undef\}$。
+  \item 真值函数与 Kleene 强逻辑中的相同。
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+Halld\'en 的\emph{无意义逻辑}（logic of nonsense）~$\LogHal$ 由下列矩阵定义：
+\begin{enumerate}
+  \item 由~$\lnot$、$\land$、$\lor$、$\lif$ 以及一元联结词~$+$
+  组成的无常项命题语言。
+  \item 真值集合~$V=\{\True,\Undef,\False\}$。
+  \item $\True$ 与~$\Undef$ 都是指定真值，即
+  $V^+=\{\True,\Undef\}$。
+  \item $\lnot$、$\land$、$\lor$、$\lif$ 的真值函数与 Kleene 弱逻辑
+  中的相同；此外还有“无意义”算子：
+  \begin{center}
+    \begin{tabular}{c|c}
+    $\tf{+}$ & \\
+    \hline
+    $\True$ & $\False$ \\
+    $\Undef$ & $\True$ \\
+    $\False$ & $\False$
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+与它们共享真值表的两种 Kleene 逻辑不同，这两种逻辑\emph{确实}有重言式。
+
+\begin{prop}\ollabel{prop:LP-taut-CL}
+  在由~$\lnot$、$\land$、$\lor$、$\lif$ 生成的共同片段中，
+  $\LogLP$ 的重言式恰好是经典命题逻辑的重言式。
+\end{prop}
+
+\begin{proof}
+  由~\olref[syn][sub]{prop:mvl-cl}，若
+  $\Entails[\LogLP] !A$，则~$\Entails[\LogCL] !A$。为证逆向蕴含，
+  我们证明：若存在!!a{valuation}
+  \[
+    \pAssign{v}\colon\PVar\to\{\False,\True,\Undef\}
+  \]
+  使~$\pValue{v}(!A)[\LogKs]=\False$，则存在!!a{valuation}
+  \[
+    \pAssign{v'}\colon\PVar\to\{\False,\True\}
+  \]
+  使~$\pValue{v'}(!A)[\LogCL]=\False$。
+
+  这足以证明关于~$\LogLP$ 的结论：$\LogKs$ 与~$\LogLP$ 具有相同的
+  特征真值函数，而~$\False$ 是~$\LogLP$ 中唯一不被指定的真值；这也是
+  $\LogLP$ 与~$\LogKs$ 的唯一区别。因此，若
+  $\Entails/[\LogLP] !A$，就有某个!!{valuation}~$\pAssign{v}$ 使
+  \[
+    \pValue{v}(!A)[\LogLP]
+    =\pValue{v}(!A)[\LogKs]
+    =\False.
+  \]
+  由正在证明的断言，存在~$\pAssign{v'}$ 使
+  $\pValue{v'}(!A)[\LogCL]=\False$，即
+  $\Entails/[\LogCL] !A$。
+
+  为证明该断言，先定义
+  \[
+    \pAssign{v'}(p)=
+    \begin{cases}
+      \True & \text{若 }\pAssign{v}(p)\in\{\True,\Undef\},\\
+      \False & \text{否则。}
+    \end{cases}
+  \]
+  下面对~$!A$ 作归纳，同时证明：(a)~若
+  $\pValue{v}(!A)[\LogKs]=\False$，则
+  $\pValue{v'}(!A)[\LogCL]=\False$；(b)~若
+  $\pValue{v}(!A)[\LogKs]=\True$，则
+  $\pValue{v'}(!A)[\LogCL]=\True$。
+  \begin{enumerate}
+    \item 归纳基：$!A\ident p$。由
+    \olref[syn][val]{defn:pValue}，若
+    $\pValue{v}(p)[\LogKs]=\pAssign{v}(p)=\False$，则按定义
+    $\pAssign{v'}(p)=\False$，故 (a) 成立；若
+    $\pValue{v}(p)[\LogKs]=\pAssign{v}(p)=\True$，则
+    $\pAssign{v'}(p)=\True$，故 (b) 成立。当
+    $\pAssign{v}(p)=\Undef$ 时，(a)、(b) 的前件都不成立。
+
+    对归纳步骤，分下列情形。
+    \item $!A\ident\lnot !B$。
+    \begin{enumerate}
+      \item 假设
+      $\pValue{v}(\lnot !B)[\LogKs]=\False$。由
+      $\tf{\lnot}[\LogKs]$ 的定义，
+      $\pValue{v}(!B)[\LogKs]=\True$。由归纳假设 (b)，
+      $\pValue{v'}(!B)[\LogCL]=\True$，所以
+      $\pValue{v'}(\lnot !B)[\LogCL]=\False$。
+      \item 假设
+      $\pValue{v}(\lnot !B)[\LogKs]=\True$。由
+      $\tf{\lnot}[\LogKs]$ 的定义，
+      $\pValue{v}(!B)[\LogKs]=\False$。由归纳假设 (a)，
+      $\pValue{v'}(!B)[\LogCL]=\False$，所以
+      $\pValue{v'}(\lnot !B)[\LogCL]=\True$。
+    \end{enumerate}
+
+    \item $!A\ident(!B\land !C)$。
+    \begin{enumerate}
+      \item 假设
+      $\pValue{v}(!B\land !C)[\LogKs]=\False$。由
+      $\tf{\land}[\LogKs]$ 的定义，
+      $\pValue{v}(!B)[\LogKs]=\False$ 或
+      $\pValue{v}(!C)[\LogKs]=\False$。由归纳假设 (a)，
+      $\pValue{v'}(!B)[\LogCL]=\False$ 或
+      $\pValue{v'}(!C)[\LogCL]=\False$，所以
+      $\pValue{v'}(!B\land !C)[\LogCL]=\False$。
+      \item 假设
+      $\pValue{v}(!B\land !C)[\LogKs]=\True$。由
+      $\tf{\land}[\LogKs]$ 的定义，
+      $\pValue{v}(!B)[\LogKs]=\True$ 且
+      $\pValue{v}(!C)[\LogKs]=\True$。由归纳假设 (b)，
+      $\pValue{v'}(!B)[\LogCL]=\True$ 且
+      $\pValue{v'}(!C)[\LogCL]=\True$，所以
+      $\pValue{v'}(!B\land !C)[\LogCL]=\True$。
+    \end{enumerate}
+  \end{enumerate}
+
+  其余两个情形类似，留作练习。也可以这样结束证明：上述论证已经处理了只含
+  $\lnot$ 与~$\land$ 的所有!!{formula}，而在~$\LogKs$ 与~$\LogCL$
+  中，对任意~$\pAssign{v}$ 都有
+  \[
+    \pValue{v}(!B\lor !C)
+    =\pValue{v}(\lnot(\lnot !B\land\lnot !C))
+  \]
+  以及
+  \[
+    \pValue{v}(!B\lif !C)
+    =\pValue{v}(\lnot(!B\land\lnot !C)).
+  \]
+\end{proof}
+
+\begin{prob}
+  补全~\olref[mvl][thr][mul]{prop:LP-taut-CL} 的证明，即在
+  $!A\ident(!B\lor !C)$ 与~$!A\ident(!B\lif !C)$ 两种情形中
+  证明 (a)、(b)。
+\end{prob}
+
+\begin{prob}
+  证明：在由~$\lnot$、$\land$、$\lor$、$\lif$ 生成的共同片段中，
+  每个经典重言式都是~$\LogHal$ 的重言式。
+\end{prob}
+
+尽管在这个共同片段中，它们与经典逻辑具有相同的重言式，但语义蕴涵关系并不
+相同。例如，$\LogLP$ 是\emph{次协调的}（paraconsistent）：
+$\lnot p,p\Entails/ q$，所以爆炸原理（principle of explosion）
+$\lnot !A,!A\Entails !B$ 一般不成立。（它对某些~$!A,!B$ 成立；
+例如，当~$!B$ 是重言式时就成立。）
+
+\begin{prob}
+  下列哪些关系在 (a)~$\LogLP$ 与 (b)~$\LogHal$ 中成立？
+  分别给出真值表。
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $\lnot q, p \lif q \Entails \lnot p$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $\lnot p, p \Entails q$
+    \item $p \Entails p \lor q$
+    \item $p \lif q, q\lif r \Entails p \lif r$
+  \end{enumerate}
+\end{prob}
+
+如果把~$\Undef$ 也指定为~$\LogLuk[3]$ 的真值，会得到什么？
+
+\begin{defn}
+  \emph{三值 R-Mingle 逻辑}~$\LogRM[3]$ 由下列矩阵定义：
+  \begin{enumerate}
+    \item 含~$\lfalse$、$\lnot$、$\land$、$\lor$、$\lif$ 的标准
+    命题语言~$\Lang L_0$。
+    \item 真值集合~$V=\{\True,\Undef,\False\}$。
+    \item $\True$ 与~$\Undef$ 都是指定真值，即
+    $V^+=\{\True,\Undef\}$。
+    \item 真值函数与~\L ukasiewicz 逻辑~$\LogLuk[3]$ 中的相同。
+  \end{enumerate}
+\end{defn}
+
+\begin{prob}
+  下列哪些关系在~$\LogRM[3]$ 中成立？
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $\lnot p, p \Entails q$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+有时，只要改变指定真值，不同的真值表就能生成同一种逻辑，也就是同一个语义
+蕴涵关系。例如，在哥德尔逻辑中把
+$V^+=\{\True,\Undef\}$ 取代~$\{\True\}$，就会出现这种情形。
+
+\begin{prop}\ollabel{prop:gl-udes}
+  取~$V=\{\False,\Undef,\True\}$、
+  $V^+=\{\True,\Undef\}$，并采用三值哥德尔逻辑的真值函数；
+  所得矩阵定义经典逻辑。
+\end{prop}
+
+\begin{proof}
+  练习。
+\end{proof}
+
+\begin{prob}
+  证明~\olref[mvl][thr][mul]{prop:gl-udes}。具体地，设逻辑~$\Log L$
+  与哥德尔逻辑定义相同，只把指定真值集改为
+  $V^+=\{\True,\Undef\}$；证明若
+  $\Gamma\Entails/[\Log L] !B$，则
+  $\Gamma\Entails/[\LogCL] !B$。采用
+  \olref[mvl][thr][mul]{prop:LP-taut-CL} 的思路，但不证明 (a)、(b)，
+  而是证明
+  \[
+    \pValue{v}(!A)[\LogGod]=\False
+    \quad\text{当且仅当}\quad
+    \pValue{v'}(!A)[\LogCL]=\False;
+  \]
+  从而
+  \[
+    \pValue{v}(!A)[\LogGod]\in\{\True,\Undef\}
+    \quad\text{当且仅当}\quad
+    \pValue{v'}(!A)[\LogCL]=\True.
+  \]
+  说明为什么这足以证明该命题。
+\end{prob}
+
+\end{document}

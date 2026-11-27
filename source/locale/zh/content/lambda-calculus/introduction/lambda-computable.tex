@@ -1,0 +1,34 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: lambda-computable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{int}{cmp}
+\olsection{\usetoken{S}{lambda definable}函数是可计算的}
+
+\begin{thm}
+\ollabel{thm:lambda-computable}
+若部分函数~$f$ 由某个 lambda 项!!{lambda defined}，则~$f$ 可计算。
+\end{thm}
+
+\begin{proof}
+设函数~$f$ 由 lambda 项~$X$ !!{lambda defined}。下面描述一个计算~$f$ 的
+非形式过程。输入~$m_0,\dots,m_{n-1}$ 后，写下项
+$X \num m_0 \ldots \num m_{n-1}$。构造一棵树：先写出原项的全部一步归约；
+再在下一层写出这些项的全部一步归约（也就是原项的全部两步归约）；如此继续。
+一旦到达某个数码，就返回该数码所表示的数；若始终没有到达数码，则函数在该
+输入处无定义。
+
+援引 Church--Turing 论题即可断定这个函数可计算。更好的证明方式，是递归地描述
+上述搜索过程。例如，可以定义一系列原始递归函数和关系：
+“$\fn{IsASubterm}$”、\allowbreak “$\fn{Substitute}$”、\allowbreak
+“$\fn{ReducesToInOneStep}$”、\allowbreak “$\fn{ReductionSequence}$”、\allowbreak
+“$\fn{Numeral}$”等。于是，计算~$f(m_0,\dots,m_{n-1})$ 的部分递归过程，
+就是搜索一列一步归约：它从~$X \num{m_0}\dots\num{m_{n-1}}$ 开始，以一个
+数码结束；然后返回该数码所对应的数。细节冗长乏味，但并无实质困难。
+\end{proof}
+
+\end{document}

@@ -1,0 +1,111 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: goedel
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mvl}{thr}{god}
+
+\olsection{哥德尔逻辑}
+
+Kurt 哥德尔引入了一列~$n$ 值逻辑；每一种都包含直觉主义逻辑的所有
+有效!!{formula}，而其有效式又都包含在经典逻辑中。第一个非平凡的例子如下。
+
+\begin{defn}\ollabel{defn:goedel}
+\emph{三值哥德尔逻辑}（Gödel logic）~$\LogGod$ 由下列矩阵定义：
+\begin{enumerate}
+  \item 含~$\lfalse$、$\lnot$、$\land$、$\lor$ 和~$\lif$ 的标准命题语言
+  $\Lang L_0$。
+  \item 真值集合~$V=\{\True,\Undef,\False\}$。
+  \item $\True$ 是唯一的指定真值，即~$V^+=\{\True\}$。
+  \item 对~$\lfalse$，规定~$\tf{\lfalse}=\False$；其余联结词的真值函数
+  由下表给出：
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}[\LogGod]$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\False$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\False$\\ 
+      $\False$ & $\False$ & $\False$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\True$ & $\True$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\True$ & $\True$ & $\False$  \\ 
+      $\False$ & $\True$ & $\True$ & $\True$ 
+    \end{tabular}
+  \end{center} 
+\end{enumerate}
+\end{defn}
+
+可以看出，$\land$ 与~$\lor$ 的真值表同~\L ukasiewicz 逻辑和 Kleene 强逻辑
+中的真值表相同，但这三种逻辑中~$\lnot$ 与~$\lif$ 的真值表各不相同。
+在哥德尔逻辑中，$\tf{\lnot}(\Undef)=\False$。不同于~\L ukasiewicz 逻辑
+和 Kleene 逻辑，这里~$\tf{\lif}(\Undef,\False)=\False$；不同于 Kleene
+逻辑而同于~\L ukasiewicz 逻辑，这里
+$\tf{\lif}(\Undef,\Undef)=\True$。
+
+正如上文提到的直觉主义联系所表明的，$\LogGod[3]$ 与直觉主义逻辑很接近。
+直觉主义逻辑中的所有有效式都是~$\LogGod[3]$ 的重言式；许多在直觉主义逻辑中
+无效的经典重言式，在~$\LogGod[3]$ 中也不是重言式。例如，下列公式都不是
+重言式：
+\begin{align*}
+  & p \lor \lnot p && (p \lif q) \lif (\lnot p \lor q) \\
+  & \lnot\lnot p \lif p && \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+  & ((p \lif q) \lif p) \lif p && \lnot(p \lif q) \lif (p \land \lnot q)
+\end{align*}
+不过，$\LogGod[3]$ 的重言式并非全都在直觉主义逻辑中有效；例如
+$\lnot\lnot p\lor\lnot p$ 与~$(p\lif q)\lor(q\lif p)$ 就是反例。
+
+\begin{prob}
+  给出真值表，说明下列公式都是~$\LogGod[3]$ 的重言式：
+  \begin{align*}
+    & \lnot\lnot p \lor \lnot p\\
+    & (p \lif q) \lor (q \lif p) \\
+    & \lnot(p \land q) \lif (\lnot p \lor \lnot q) \\
+    & (p \lif q) \lor (q \lif r) \lor (r \lif s)
+  \end{align*}
+\end{prob}
+
+\begin{prob}
+  给出真值表，说明下列公式都不是~$\LogGod[3]$ 的重言式：
+  \begin{align*}
+    & (p \lif q) \lif (\lnot p \lor q) \\
+    & \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+    & ((p \lif q) \lif p) \lif p \\
+    & \lnot(p \lif q) \lif (p \land \lnot q)
+  \end{align*}
+\end{prob}
+
+\begin{prob}
+  下列哪些关系在哥德尔逻辑中成立？分别给出真值表。
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $p \land q \Entails p$
+    \item $p \Entails p \land p$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+\end{document}

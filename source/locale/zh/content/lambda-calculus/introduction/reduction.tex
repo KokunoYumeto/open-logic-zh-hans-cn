@@ -1,0 +1,67 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{int}{red}
+\olsection{Lambda 项的归约}
+
+可以怎样处理 lambda 项？化简它们。若~$M,N$ 是任意 lambda 项，$x$ 是任意
+变元，就用~$\Subst{M}{N}{x}$ 表示在~$M$ 中以~$N$ 代入~$x$ 所得的结果；
+代入之前，要先改名~$M$ 中那些会在代入后与~$N$ 的自由变元冲突的约束变元。
+例如，
+\[
+\Subst{(\lambd[w][xxw])}{yyz}{x} = \lambd[w][(yyz)(yyz)w].
+\]
+
+\begin{digress}
+代入还可写作~$[N/x]M$、$[x/N]M$ 或~$M[x/N]$。务必小心！
+\end{digress}
+
+直观上，$(\lambd[x][M])N$ 与~$\Subst{M}{N}{x}$ 意义相同；用后一个项替换
+前一个项的操作称为~\emph{$\beta$-收缩}。$(\lambd[x][M])N$ 称为
+\emph{可约式}（redex），$\Subst{M}{N}{x}$ 称为它的\emph{收缩式}（contractum）。一般地，若能通过
+对某个子项作一次~$\beta$-收缩，把项~$P$ 变成~$P'$，就说~$P$
+\emph{一步~$\beta$-归约到~$P'$}，记作~$P \redone P'$。若从~$P$ 出发，
+经过若干次一步归约（也可以一次都不作）能够得到~$P'$，就说~$P$
+\emph{$\beta$-归约到}~$P'$，记作~$P \red P'$。不能再作~$\beta$-归约的项
+称为\emph{$\beta$-不可约的}，也称为\emph{$\beta$-范式}。语境清楚时，
+将简称“归约”，而不再说“$\beta$-归约”等。
+
+来看几个例子。
+\begin{enumerate}
+\item 有
+\begin{align*}
+(\lambd[x][xxy]) \lambd[z][z] & \redone (\lambd[z][z])(\lambd[z][z]) y \\
+& \redone (\lambd[z][z]) y \\
+& \redone y.
+\end{align*}
+\item 对项作“化简”可能使它更复杂：
+\begin{align*}
+(\lambd[x][xxy])(\lambd[x][xxy]) & \redone (\lambd[x][xxy])(\lambd[x][xxy])y \\
+& \redone (\lambd[x][xxy])(\lambd[x][xxy])yy \\
+& \redone \dots
+\end{align*}
+\item 归约也可能使项保持不变：
+\[
+(\lambd[x][xx])(\lambd[x][xx]) \redone (\lambd[x][xx])(\lambd[x][xx]).
+\]
+\item 此外，有些项能以不止一种方式归约。例如，
+\[
+(\lambd[x][(\lambd[y][yx]) z)] v \redone (\lambd[y][yv]) z
+\]
+是收缩最外层应用所得；而
+\[
+(\lambd[x][(\lambd[y][yx]) z)] v \redone (\lambd[x][zx]) v
+\]
+是收缩最内层应用所得。不过请注意，在这个例子中，两个所得项都能进一步
+归约到同一个项~$zv$。
+\end{enumerate}
+
+上一个例子的最终结果并非巧合，而是展示了 lambda 演算一个深刻而重要的性质，
+即“Church--Rosser 性质”。
+
+\end{document}

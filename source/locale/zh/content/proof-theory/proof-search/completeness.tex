@@ -1,0 +1,187 @@
+% Part: proof-theory
+% Chapter: proof-search
+% Section: completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{ps}{cpl}
+
+\olsection{完备性}
+
+现在证明，证明搜索算法不会漏证：若算法中止或永不
+停机，起始相继式~$\Gamma \Sequent \Delta$ 就没有!!a{proof}。为此，
+我们构造一个!!a{structure}~$\Struct M$，使每个 $!A\in\Gamma$ 都满足
+$\Sat{M}{!A}$，而每个 $!A\in\Delta$ 都满足 $\Sat/{M}{!A}$。换言之，
+$\Gamma$ 中的所有!!{formula}在~$\Struct M$ 中为真，$\Delta$ 中的所有
+!!{formula}在其中为假，因而 $\Gamma \Sequent \Delta$ 无效。由于
+\Log{G3c} 是可靠的，$\Gamma \Sequent \Delta$ 没有!!a{proof}。
+
+我们从两个!!{formula}集合~$\Theta,\Xi$ 和一个!!{constant}集合~$C$
+定义~$\Struct{M}$。这些集合取自证明搜索一次失败运行（即中止或不终止
+的运行）的一个\emph{失败分支}（failure branch）。失败分支由一列相继式
+$\Pi_n \Sequent \Lambda_n$ 及其!!{constant}集合~$C_n$ 构成，其中
+$\Pi_0 \Sequent \Lambda_0$ 是终相继式 $\Gamma \Sequent \Delta$，而
+$\Pi_{n+1}\Sequent\Lambda_{n+1}$ 是阶段~$n+1$ 在
+$\Pi_n\Sequent\Lambda_n$ 上生成、且算法未能为之找到!!a{proof}的一个
+前提。对每个~$n$，这样的前提显然都存在；否则算法就已经找到
+!!a{proof}。令~$C_n$ 为与 $\Pi_n\Sequent\Lambda_n$ 关联的
+!!{constant}集合。
+
+若算法在一个只含原子!!{formula}的最上端相继式处中止，则以该相继式
+结尾的分支就是失败分支。若算法永不终止，它会生成越来越大的有限树。
+可以把这些树看成一棵不断生长的无限树，即算法经过无限多个阶段后会有的
+树。这棵树虽是无限的，却是有限分支的：每个节点只有一个或两个子节点，
+也就是紧邻其上方的相继式。由柯尼希引理，每棵无限的有限分支树都有一条
+无限分支。在搜索算法永远运行的情形中，这样的无限分支就是失败分支。
+
+给定失败分支 $\Pi_n\Sequent\Lambda_n,C_n$，令
+$\Theta=\bigcup_n\Pi_n$、$\Xi=\bigcup_n\Lambda_n$（去掉指标，并删除
+!!{formula}的重复出现），以及 $C=\bigcup_n C_n$。
+
+现在定义~$\Struct{M}$。
+\begin{enumerate}
+\item $\Domain{M}$ 是由~$C$ 中的常项以及
+  $\Gamma\Sequent\Delta$ 中出现的!!{function}（若有）构成、且不含
+  !!{variable}的所有项所成的集合。
+\item 若 $c\in C$，则 $\Assign{c}{M}=c$。
+\item 若~$f$ 是 $\Gamma\Sequent\Delta$ 中的一个 $m$ 元
+  !!{function}，且 $t_1,\dots,t_m\in\Domain{M}$，则
+  $\Assign{f}{M}(t_1,\dots,t_m)=f(t_1,\dots,t_m)$。
+\item 若~$R$ 是 $\Gamma\Sequent\Delta$ 中的一个 $m$ 元
+  !!{predicate}，则
+  $\Assign{R}{M}
+  =\Setabs{\tuple{t_1,\dots,t_m}\in\Domain{M}^m}
+    {R(t_1,\dots,t_m)\in\Theta}$。
+\end{enumerate}
+$\Struct{M}$ 是一个\emph{项模型}：其论域是项的集合，而对!!{constant}与
+!!{function}的解释保证 $\Value{t}{M}=t$。用~$\Theta$ 中的原子
+!!{formula}定义~$\Assign{R}{M}$，便保证
+$\Sat{M}{R(t_1,\dots,t_m)}$ 当且仅当
+$R(t_1,\dots,t_m)\in\Theta$。
+
+\begin{lem}\ollabel{lem:truth}
+对每个 $!A\in\Theta\cup\Xi$：
+\begin{enumerate}
+  \item 若 $!A\in\Theta$，则 $\Sat{M}{!A}$。
+  \item 若 $!A\in\Xi$，则 $\Sat/{M}{!A}$。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+对 $\depth{!A}$ 作归纳。
+
+先设~$!A$ 是原子的，即 $!A\ident\lfalse$ 或
+$!A\ident R(t_1,\dots,t_m)$。
+
+由于 $\Pi_n\Sequent\Lambda_n$ 是失败分支，任何~$\Pi_n$ 都不含
+$\lfalse$，否则 $\Pi_n\Sequent\Lambda_n$ 就是公理。又由
+$\Struct{M}$ 的定义，
+$\Sat{M}{R(t_1,\dots,t_m)}$ 当且仅当
+$R(t_1,\dots,t_m)\in\Theta$。两者合起来说明：若
+$!A\in\Theta$，则 $\Sat{M}{!A}$。
+
+若原子~$!A$ 属于~$\Pi_n$，则 $!A\in\Pi_{n+1}$；若
+$!A\in\Lambda_n$，则 $!A\in\Lambda_{n+1}$。（这是证明搜索算法生成
+后继相继式的方式所决定的。）因此，若 $!A\in\Theta\cap\Xi$，就存在
+某个~$n$ 使 $!A\in\Pi_n\cap\Lambda_n$。这会使
+$\Pi_n\Sequent\Lambda_n$ 成为公理，而失败分支不含公理。所以对原子
+$!A$，构造保证 $!A\notin\Theta\cap\Xi$；特别地，若
+$!A\in\Xi$，则 $!A\notin\Theta$。当 $!A\ident\lfalse$ 时，它依语义
+为假；当 $!A\ident R(t_1,\dots,t_m)$ 时，这一结论由
+$\Struct{M}$ 对~$R$ 的定义给出。因此，若 $!A\in\Xi$，则
+$\Sat/{M}{!A}$。
+
+归纳步骤中，假设 (1) 与 (2) 对所有!!{depth}小于~$!A$ 的!!{formula}
+都成立。下面分类证明它们对~$!A$ 也成立。
+
+先注意，若 $!A^i$ 出现在 $\Pi_n\Sequent\Lambda_n$ 中，则它也出现在
+$\Pi_{n+1}\Sequent\Lambda_{n+1}$ 中，除非~$i$ 是该相继式所有非原子
+公式指标中的最小者。由于每个阶段在最上端相继式中归约具有最小指标的
+非原子公式，而新产生的公式取得大于当前最大指标的新指标，最终总会到达
+一个仍含~$!A^i$、且~$i$ 为非原子公式最小指标的
+$\Pi_n\Sequent\Lambda_n$；在阶段~$n+1$，算法就归约~$!A^i$。换言之，
+若 $!A\in\Theta$，则对某个~$n$，
+$\Pi_n=\Pi_n',!A^i$，且~$i$ 是非原子公式的最小指标；若
+$!A\in\Xi$，则对某个~$n$，
+$\Lambda_n=\Lambda_n',!A^i$，且~$i$ 也是这样的最小指标。
+
+\begin{enumerate}
+  \item 设 $!A\in\Theta$ 且 $!A\ident !B\land !C$。则对某个~$n$，
+  $\Pi_n=\Pi_n',(!B\land !C)^i$。相继式
+  $\Pi_{n+1}\Sequent\Lambda_{n+1}$ 是相应
+  \LeftR{\land} 推理的前提；若~$k$ 是结论的最大指标，则
+  $\Pi_{n+1}=\Pi_n',!B^{k+1},!C^{k+2}$。
+  因而 $!B,!C\in\Theta$。由归纳假设，
+  $\Sat{M}{!B}$ 且 $\Sat{M}{!C}$；再由 $\Sat{M}{}$ 的定义，
+  $\Sat{M}{!B\land !C}$。
+
+  \item 设 $!A\in\Xi$ 且 $!A\ident !B\land !C$。则对某个~$n$，
+  $\Lambda_n=\Lambda_n',(!B\land !C)^i$。
+  $\Pi_{n+1}\Sequent\Lambda_{n+1}$ 是以
+  $\Pi_n\Sequent\Lambda_n',(!B\land !C)^i$ 为结论的
+  \RightR{\land} 推理的两个前提之一。若~$k$ 是结论的最大指标，则
+  $\Lambda_{n+1}=\Lambda_n',!B^{k+1}$ 或
+  $\Lambda_{n+1}=\Lambda_n',!C^{k+1}$。
+  因而 $!B\in\Xi$ 或 $!C\in\Xi$。由归纳假设，
+  $\Sat/{M}{!B}$ 或 $\Sat/{M}{!C}$；再由 $\Sat{M}{}$ 的定义，
+  $\Sat/{M}{!B\land !C}$。
+
+  \item $!A\ident\lnot !B$、$!A\ident !B\lor !C$ 与
+  $!A\ident !B\lif !C$ 的情形类似，留作练习。
+
+  \item 设 $!A\in\Theta$ 且
+  $!A\ident\lexists[x][!B(x)]$。则对某个~$n$，
+  $\Pi_n=\Pi_n',\lexists[x][!B(x)]^i$。
+  $\Pi_{n+1}\Sequent\Lambda_{n+1}$ 是相应
+  \LeftR{\lexists} 推理的前提；若~$k$ 是结论的最大指标，则
+  $\Pi_{n+1}=\Pi_n',!B(c)^{k+1}$，其中~$c$ 是新常项。因此
+  $!B(c)\in\Theta$ 且 $c\in C$。由归纳假设
+  $\Sat{M}{!B(c)}$；再由 $\Sat{M}{}$ 的定义，
+  $\Sat{M}{\lexists[x][!B(x)]}$。
+
+  \item 设 $!A\in\Xi$ 且
+  $!A\ident\lexists[x][!B(x)]$。则对某个~$n$，
+  $\Lambda_n=\Lambda_n',\lexists[x][!B(x)]^i$。每当右侧的
+  $\lexists[x][!B(x)]$ 被归约时，它都会带着新指标保留在前提相继式
+  的右侧；所以，只要它出现在失败分支右侧，就会被归约无穷多次。
+  任取 $t\in\Domain{M}$。项~$t$ 只含有限多个来自~$C$ 的常项，故对
+  某个~$n$，这些常项全都属于~$C_n$。算法按固定枚举逐一选取尚未用于
+  该右侧存在公式归约的合格项；因此~$t$ 最终会被选中。于是对某个~$n$
+  有 $!B(t)\in\Lambda_n$，从而 $!B(t)\in\Xi$。由归纳假设，对每个
+  $t\in\Domain{M}$ 都有 $\Sat/{M}{!B(t)}$；再由
+  $\Sat{M}{}$ 的定义，$\Sat/{M}{\lexists[x][!B(x)]}$。
+
+  \item $!A\ident\lforall[x][!B(x)]$ 的情形类似，留作练习。
+\end{enumerate}
+\end{proof}
+
+\begin{cor}\ollabel{cor:complete}
+\Log{G3c} 的证明搜索算法是完备的：若它中止或永不停止，则起始相继式
+$\Gamma\Sequent\Delta$ 无效，因而没有!!a{proof}。
+\end{cor}
+
+\begin{proof}
+若算法中止或永不停止，就存在一个失败分支，可由此定义~$\Struct{M}$。
+由\olref{lem:truth}，对每个 $!A\in\Gamma$ 都有 $\Sat{M}{!A}$，而对
+每个 $!A\in\Delta$ 都有 $\Sat/{M}{!A}$。（回忆
+$\Pi_0=\Gamma$ 且 $\Lambda_0=\Delta$，所以
+$\Gamma\subseteq\Theta$ 且 $\Delta\subseteq\Xi$。）因此
+$\Gamma\Sequent\Delta$ 无效。由~\Log{G3c} 的可靠性，
+$\Gamma\Sequent\Delta$ 没有!!a{proof}。
+\end{proof}
+
+\begin{cor}
+\Log{G3c} 是完备的：若 $\Gamma\Sequent\Delta$ 有效，则
+$\Log{G3c}\Proves\Gamma\Sequent\Delta$。
+\end{cor}
+
+\begin{proof}
+证明其逆否命题。设
+$\Log{G3c}\Proves/\Gamma\Sequent\Delta$。证明搜索算法不可能成功
+终止，因为成功终止就会给出一个!!a{proof}；所以它必然中止或永不停止。
+由\olref{cor:complete}，$\Gamma\Sequent\Delta$ 无效。
+\end{proof}
+
+\end{document}

@@ -1,0 +1,49 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{replacement}{limofsize}
+\olsection{大小限制原则}
+
+为替换原则提供“内在”证成的最常见尝试，或许诉诸如下观念：
+\begin{enumerate}
+	\item[] \limofsize. 任意一些对象都形成一个集合，只要它们的数量没有
+	多到过量。
+\end{enumerate}
+这条原则会立即支持替换原则。毕竟，由替换原则形成的集合，不会比产生它的
+集合更大。准确地说，假设用替换原则形成集合
+$\funimage{\tau}{A}=\Setabs{\tau(x)}{x\in A}$；映射
+$x\mapsto\tau(x)$ 把 $A$ 满射到 $\funimage{\tau}{A}$（特别地，若 $A$
+可良序化（well-orderable），则 $\cardle{\funimage{\tau}{A}}{A}$）。所以，如果 $A$ 的
+!!{element}没有多到不能形成集合，它们的像也不会多到不能形成
+$\funimage{\tau}{A}$。
+
+用 \limofsize{} 证成替换原则有一个显而易见的困难：我们\emph{尚未}提出任何
+类似 \limofsize 的原则。而且，在
+\crefrange{sth:story::chap}{sth:z::chap} 中讲述集合的累积迭代观念时，也没有
+任何内容\emph{暗示} \limofsize。正因为如此，Boolos 曾写道：“或许可以
+得出结论，集合论‘背后’至少有两种思想”\citeyearpar[p.~19]{Boolos1989}。
+一方面，围绕集合的累积迭代观念的那些想法旨在支持~$\Z$；另一方面，
+\limofsize{} 旨在支持替换原则。
+
+但问题并不只在于我们迄今对 \limofsize{} 一直\emph{保持沉默}。更重要的是，
+（按刚才的表述）\limofsize{} 似乎与集合的累积迭代观念很不协调。毕竟，它
+完全没有提到集合在\emph{阶段}中形成这一想法。
+
+考虑到这“两种思想”（即集合的累积迭代观念与 \limofsize）的历史，这其实
+并不奇怪。这“两种思想”最终代表两项颇为不同的、阻止集合论悖论的方案。
+集合的累积迭代观念大致这样阻止 Russell 悖论：\emph{我们本来就不该期待
+Russell 集存在，因为它不会在任何阶段“形成”}。相比之下，\limofsize{}
+大致以如下理由排除 Russell 集：\emph{我们本来就不该期待 Russell 集存在，
+因为它会大得过头}。
+
+这样一说，我们不妨直截了当：若把 \limofsize{} 看作对悖论的回应，它还需要
+\emph{多得多}的证成。例如，考察 Russell 悖论的这个版本：\emph{不存在一只
+巴哥犬，它所嗅的恰好是所有不嗅自己的巴哥犬}（见
+\olref[sth][story][rus]{sec}）。如果你问“为什么不存在这样的巴哥犬？”，
+回答说它不得不嗅太多巴哥犬，并不是好答案。那么，为什么说 Russell 集会
+“大得无法存在”，就能成为说明它不存在的良好直观解释呢？
+
+简言之，如果你对 \limofsize{} 的“直观”动机略感困惑，完全情有可原。
+
+\end{document}

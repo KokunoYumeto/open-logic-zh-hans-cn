@@ -1,0 +1,37 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{tcp}{int}
+
+\olsection{导论}
+
+\begin{editorial}
+本节有待重写。
+\end{editorial}
+
+我们已经有以下结果：
+\begin{enumerate}
+\item 函数在~$\Th{Q}$ 中可表示的定义
+  （\olref[req][int]{defn:representable-fn}）；
+\item 关系在~$\Th{Q}$ 中可表示的定义
+  （\olref[req][rel]{defn:representing-relations}）；
+\item 断言~$\Th{Q}$ 中可表示函数恰好是可计算函数的定理
+  （\olref[req][int]{thm:representable-iff-comp}）；
+\item 断言~$\Th{Q}$ 中可表示关系（representable relation）恰好是可计算关系的定理
+  （\olref[req][rel]{thm:representing-rels}）。
+\end{enumerate}
+
+一个\emph{理论}是演绎封闭（deductively closed）的句子集，也就是说，它具有如下性质：只要
+$\Th{T}$ 证明~$!A$，就有~$!A\in\Th{T}$。最好把理论理解为一组句子连同
+这些句子所蕴涵的一切。从现在起，我们用~$\Th{Q}$ 指由
+\olref[req][int]{sec}中的八条公理可推出的全部句子组成的\emph{理论}。
+回忆一下，可以把~$\Th{Q}$ 的公式编码成数；若~$!A$ 是这样的公式，就以
+$\Gn{!A}$ 表示~$!A$ 的编码。在这一编码之下，现在可以询问各种公式集是否
+可计算。
+
+\end{document}

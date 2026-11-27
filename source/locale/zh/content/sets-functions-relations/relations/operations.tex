@@ -1,0 +1,70 @@
+% Part: sets-functions-relations
+% Chapter: relations
+% Section: operations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{rel}{ops}
+\olsection{关系上的运算}
+
+修改或组合关系往往很有用。在
+\olref[sfr][rel][ord]{prop:stricttopartial} 中，我们考察了关系的\emph{并}，
+它就是把两个关系视为有序对集合后所得的集合并。类似地，在
+\olref[sfr][rel][ord]{prop:partialtostrict} 中，我们考察了关系的相对差。
+下面再介绍几种可以对关系施行的运算。
+
+\begin{defn}\ollabel{relationoperations} 
+设 $R$、$S$ 是关系，$A$ 是任意集合。
+
+$R$ 的\emph{逆关系}（inverse relation）是 $R^{-1} = \Setabs{\tuple{y, x}}{\tuple{x,
+    y} \in R}$。
+
+$R$ 与 $S$ 的\emph{相对积}（relative product）是 $(R \mid S) =
+\{\tuple{x, z} : \exists y(Rxy \land Syz)\}$。
+
+$R$ 在 $A$ 上的\emph{限制}（restriction）是 $\funrestrictionto{R}{A}= R
+\cap A^2$。
+
+$R$ 对 $A$ 的\emph{作用}是 $\funimage{R}{A} = \{y :
+(\exists x \in A)Rxy\}$。
+\end{defn}
+
+\begin{ex}
+设 $S \subseteq \Int^2$ 是~$\Int$ 上的后继关系，即
+$S = \Setabs{\tuple{x, y} \in \Int^2}{x + 1 = y}$，因而 $Sxy$ 当且仅当 $x + 1 = y$。
+
+$S^{-1}$ 是 $\Int$ 上的前驱关系，即
+$\Setabs{\tuple{x,y}\in\Int^2}{x -1 =y}$。
+
+$S\mid S$ 是
+$ \Setabs{\tuple{x,y}\in\Int^2}{x + 2 =y}$。
+
+$\funrestrictionto{S}{\Nat}$ 是~$\Nat$ 上的后继关系。
+
+$\funimage{S}{\{1,2,3\}}$ 是 $\{2, 3, 4\}$。
+\end{ex}
+
+\begin{defn}[传递闭包]设 $R \subseteq A^2$ 是二元关系。
+	
+$R$ 的\emph{传递闭包}（transitive closure）是 $R^+ = \bigcup_{0 < n \in
+\Nat} R^n$，其中递归地定义 $R^1 = R$ 以及 $R^{n+1} = R^n
+\mid R$。
+
+$R$ 的\emph{自反传递闭包}（reflexive transitive closure）是 $R^* = R^+ \cup
+\Id{A}$。
+\end{defn}
+
+\begin{ex}
+取后继关系 $S \subseteq \Int^2$。$S^2xy$ 当且仅当 $x + 2 =
+y$，$S^3xy$ 当且仅当 $x + 3 = y$，依此类推。因此，$S^+xy$ 当且仅当
+$x + n = y$ 对某个 $n \geq 1$ 成立。换言之，$S^+xy$ 当且仅当 $x < y$，而 $S^*xy$ 当且仅当 $x \le
+y$。
+\end{ex}
+
+\begin{prob}
+证明 $R$ 的传递闭包确实具有传递性。
+\end{prob}
+
+\end{document}

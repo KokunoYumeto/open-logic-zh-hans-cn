@@ -1,0 +1,129 @@
+% Part: intuitionistic-logic
+% Chapter: introduction
+% Section: bhk-interpretation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{int}{int}{bhk}
+
+\olsection{布劳威尔--海廷--柯尔莫哥洛夫解释}
+
+\begin{editorial}
+  用 BHK 解释证明直觉主义命题有效的现有论述不够清楚；这些证明需要更好的说明。
+\end{editorial}
+
+直觉主义联结词有一种非形式的构造性解释，通常称为布劳威尔--海廷--柯尔莫哥洛夫
+解释。它使用“构造”这一概念，可以把构造理解为构造性证明。（在 BHK 解释中，
+我们不用“证明”一词，以免同形式!!{derivation}系统中的!!a{derivation}概念
+混淆。）BHK 解释以这一直观概念为基础，说明直觉主义联结词的含义。
+
+\begin{enumerate}
+\item 假定我们已经知道，什么算作原子陈述的一个构造。
+\item $!A_1 \land !A_2$ 的一个构造是有序对~$\tuple{M_1, M_2}$，其中
+  $M_1$ 是~$!A_1$ 的构造，$M_2$ 是~$!A_2$ 的构造。
+\item $!A_1 \lor !A_2$ 的一个构造是有序对~$\tuple{s, M}$：或者~$s$ 为~$1$
+  且~$M$ 是~$!A_1$ 的构造，或者~$s$ 为~$2$ 且~$M$ 是~$!A_2$ 的构造。
+\item $!A \lif !B$ 的一个构造，是把~$!A$ 的构造变换为~$!B$ 的构造的函数。
+\item $\lfalse$（荒谬）没有构造。
+\item $\lnot !A$ 定义为~$!A \lif \lfalse$ 的同义表达式。也就是说，
+  $\lnot !A$ 的一个构造，是把~$!A$ 的构造变换为~$\lfalse$ 的构造的函数。
+\end{enumerate}
+
+\begin{ex}
+以~$\lnot \lfalse$ 为例。它的一个构造是这样的函数：任给一个~$\lfalse$ 的
+构造作为输入，便给出一个~$\lfalse$ 的构造作为输出。显然，恒等函数
+$\Id{}$ 就是这样的构造：给定~$\lfalse$ 的构造~$M$，$\Id{}(M) = M$
+给出了~$\lfalse$ 的一个构造。
+\end{ex}
+
+一般而言，$\lnot !A$ 的意思是“$!A$ 的构造不可能存在”。
+
+\begin{ex}
+对任意命题~$!A$，证明~$!A \lif \lnot \lnot !A$；也就是证明
+$!A \lif ((!A \lif \lfalse) \lif \lfalse)$。所需构造应当是一个函数~$f$：
+给定~$!A$ 的一个构造~$M$，它返回~$(!A \lif \lfalse) \lif \lfalse$
+的一个构造~$f(M)$。下面说明~$f$ 如何构造~$(!A \lif \lfalse) \lif
+\lfalse$ 的构造。我们必须定义一个函数~$g$，它以~$!A \lif \lfalse$
+的构造~$h$ 为输入，输出~$\lfalse$ 的一个构造。可以这样定义~$g$：
+把输入~$h$ 应用于此前得到的~$!A$ 的构造~$M$。由于~$h$ 的输出
+$h(M)$ 是~$\lfalse$ 的构造，只要~$M$ 是~$!A$ 的构造，
+$f(M)(h) = h(M)$ 就是~$\lfalse$ 的构造。
+\end{ex}
+
+\begin{ex}
+给出~$\lnot(!A \land \lnot !A)$ 的一个构造，也就是给出
+$(!A \land (!A \lif \lfalse)) \lif \lfalse$ 的一个构造。它是一个函数~$f$：
+输入~$!A \land (!A \lif \lfalse)$ 的构造~$M$，输出~$\lfalse$ 的一个构造。
+合取式~$!B_1 \land !B_2$ 的一个构造是有序对~$\tuple{N_1, N_2}$，其中
+$N_1$ 是~$!B_1$ 的构造，$N_2$ 是~$!B_2$ 的构造。可以定义函数~$p_1$
+与~$p_2$，分别从~$!B_1 \land !B_2$ 的构造中取回~$!B_1$ 和~$!B_2$
+的构造：
+\begin{align*}
+  p_1(\tuple{N_1, N_2}) &= N_1\\
+  p_2(\tuple{N_1, N_2}) &= N_2
+\end{align*}
+函数~$f$ 的作用如下：先把~$p_1$ 应用于输入~$M$，得到~$!A$ 的一个构造；
+再把~$p_2$ 应用于~$M$，得到~$!A \lif \lfalse$ 的一个构造。后一构造本身是
+函数~$p_2(M)$；给它输入~$!A$ 的一个构造，它便输出~$\lfalse$ 的一个构造。
+换言之，把~$p_2(M)$ 应用于~$p_1(M)$，就得到~$\lfalse$ 的一个构造。因此，
+可以定义~$f(M) = p_2(M)(p_1(M))$。
+\end{ex}
+
+\begin{ex}
+给出~$((!A \land !B) \lif !C) \lif (!A \lif (!B \lif !C))$ 的一个构造；
+也就是说，给出一个函数~$f$，它把~$(!A \land !B) \lif !C$ 的构造~$g$
+变为~$!A \lif (!B \lif !C)$ 的构造。构造~$g$ 本身是一个函数（从
+$!A \land !B$ 的构造到~$!C$ 的构造）。输出~$f(g)$ 则是函数~$h_g$：
+它把~$!A$ 的构造映到另一些函数，而后者把~$!B$ 的构造映到~$!C$ 的构造。
+
+好吧，这确实容易令人困惑。我们必须构造一个函数~$h_g$，作为~$f$ 在输入~$g$
+处的输出。$h_g$ 的输入是~$!A$ 的构造~$M$；$h_g(M)$ 的输出应当是函数
+$k_M$，它把~$!B$ 的构造~$N$ 映到~$!C$ 的构造。令
+$k_{g,M}(N) = g(\tuple{M, N})$。记住，$\tuple{M, N}$ 是
+$!A \land !B$ 的一个构造。因此，$k_{g,M}$ 是~$!B \lif !C$ 的一个构造：
+它把~$!B$ 的构造~$N$ 映到~$!C$ 的构造。现在令~$h_g(M) = k_{g,M}$。
+这是一个把~$!A$ 的构造~$M$ 映到~$!B \lif !C$ 的构造~$k_{g,M}$ 的函数。
+再令~$f(g) = h_g$。这就是一个把~$(!A \land !B) \lif !C$ 的构造~$g$
+映到~$(!A \lif (!B \lif !C))$ 的构造的函数。终于说完了！{}
+\end{ex}
+
+陈述~$!A \lor \lnot !A$ 称为排中律。对某些具体的~$!A$，可以证明这个陈述
+（例如~$\lfalse \lor \lnot \lfalse$），但一般地不能这样做。这是因为直觉主义
+析取要求给出其中一个析取支的构造，而有些陈述目前既无法证明也无法反驳
+（例如哥德巴赫猜想）。不过，也不能反驳排中律；也就是说，
+$\lnot \lnot (!A \lor \lnot !A)$ 成立。
+
+\begin{ex}
+要证明~$\lnot \lnot (!A \lor \lnot !A)$，需要一个函数~$f$，把
+$\lnot(!A \lor \lnot !A)$ 的构造——也就是
+$(!A \lor (!A \lif \lfalse)) \lif \lfalse$ 的构造——变换为~$\lfalse$
+的构造。换言之，需要一个函数~$f$，使得只要~$g$ 是
+$\lnot(!A \lor \lnot !A)$ 的构造，$f(g)$ 就是~$\lfalse$ 的构造。
+
+假设~$g$ 是~$\lnot(!A \lor \lnot !A)$ 的一个构造，也就是一个把
+$!A \lor \lnot !A$ 的构造变换为~$\lfalse$ 的构造的函数。
+$!A \lor \lnot !A$ 的一个构造是有序对~$\tuple{s, M}$：或者~$s = 1$
+且~$M$ 是~$!A$ 的构造，或者~$s = 2$ 且~$M$ 是~$\lnot !A$ 的构造。
+令~$h_1$ 为这样的函数：它把~$!A$ 的构造~$M_1$ 映到
+$!A \lor \lnot !A$ 的构造；具体地，它把~$M_1$ 映到
+$\tuple{1, M_1}$。再令~$h_2$ 为这样的函数：它把~$\lnot !A$ 的构造
+$M_2$ 映到~$!A \lor \lnot !A$ 的构造；具体地，它把~$M_2$ 映到
+$\tuple{2, M_2}$。
+
+令~$k$ 为~$\comp{h_1}{g}$：给它输入~$!A$ 的一个构造，它便返回
+$\lfalse$ 的一个构造；因此，它是~$!A \lif \lfalse$ 即~$\lnot !A$
+的一个构造。再令~$l$ 为~$\comp{h_2}{g}$。给它输入~$\lnot !A$ 的一个
+构造，它便给出~$\lfalse$ 的一个构造。由于~$k$ 是~$\lnot !A$ 的构造，
+$l(k)$ 是~$\lfalse$ 的构造。
+
+综上，我们已经说明如何把~$\lnot(!A \lor \lnot !A)$ 的构造~$g$ 变为
+$\lfalse$ 的构造。也就是说，把~$\lnot(!A \lor \lnot !A)$ 的构造~$g$
+映到~$\lfalse$ 的构造~$l(k)$ 的函数~$f$，就是
+$\lnot\lnot(!A \lor \lnot !A)$ 的一个构造。
+\end{ex}
+
+可以看到，用 BHK 解释说明!!{formula}的直觉主义有效性，很快就会变得繁琐而
+令人困惑。所幸，直觉主义逻辑还有更好的!!{derivation}系统和更精确的语义解释。
+\end{document}

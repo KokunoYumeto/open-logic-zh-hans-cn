@@ -1,0 +1,97 @@
+% Part: second-order-logic
+% Chapter: sol-and-sets
+% Section: comparing-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sol}{set}{cmp}
+
+\olsection{比较集合}
+
+\begin{prop}
+!!{formula}~$\lforall[x][(X(x)\lif Y(x))]$ 定义子集关系，也就是说，
+\[
+\Sat{M}{\lforall[x][(X(x)\lif Y(x))]}[s]
+\quad\text{当且仅当}\quad s(X)\subseteq s(Y).
+\]
+\end{prop}
+
+\begin{prop}
+!!{formula}~$\lforall[x][(X(x)\liff Y(x))]$ 定义集合上的恒等关系，
+也就是说，
+\[
+\Sat{M}{\lforall[x][(X(x)\liff Y(x))]}[s]
+\quad\text{当且仅当}\quad s(X)=s(Y).
+\]
+\end{prop}
+
+\begin{prop}
+!!{formula}~$\lexists[x][X(x)]$ 定义非空性质，也就是说，
+\[
+\Sat{M}{\lexists[x][X(x)]}[s]
+\quad\text{当且仅当}\quad s(X)\neq\emptyset.
+\]
+\end{prop}
+
+集合~$X$ 不大于集合~$Y$，记作~$\cardle{X}{Y}$，当且仅当存在
+!!a{injective}函数~$f\colon X\to Y$。由于既能表达一个函数在~$X$ 上
+单射，也能表达它对~$X$ 中自变量所取的值属于~$Y$，所以还可以在论域子集之间
+定义“不大于”关系。
+
+\begin{prop}
+公式
+\[
+\lexists[u][(
+  \lforall[x][(X(x)\lif Y(u(x)))]\land
+  \lforall[x][\lforall[y][(
+    (X(x)\land X(y)\land\eq[u(x)][u(y)])
+    \lif\eq[x][y])]])]
+\]
+定义“不大于”关系。
+\end{prop}
+
+两个集合大小相同，或称\emph{等势}，记作~$\cardeq{X}{Y}$，当且仅当存在
+!!a{bijective}函数~$f\colon X\to Y$。
+
+\begin{prop}
+公式
+\begin{multline*}
+\lexists[u][(
+  \lforall[x][(X(x)\lif Y(u(x)))]\land{}\\
+  \lforall[x][\lforall[y][(
+    (X(x)\land X(y)\land\eq[u(x)][u(y)])
+    \lif\eq[x][y])]]
+  \land{}\\
+  \lforall[y][(Y(y)\lif
+    \lexists[x][(X(x)\land\eq[y][u(x)])])])]
+\end{multline*}
+定义等势关系。
+\end{prop}
+
+下面依次把这些!!{formula}简写为
+$X\subseteq Y$、$X=Y$、$X\neq\emptyset$、
+$\cardle{X}{Y}$ 与~$\cardeq{X}{Y}$。（这可能略显混淆，因为非形式地谈论
+集合~$X,Y$ 时也使用同样记号；但这里这些记号是涉及一元关系变元~$X,Y$ 的
+二阶逻辑!!{formula}之缩写。）
+
+\begin{prop}
+!!{sentence}
+\[
+\lforall[X][\lforall[Y][(
+  (\cardle{X}{Y}\land\cardle{Y}{X})
+  \lif\cardeq{X}{Y})]]
+\]
+有效。
+\end{prop}
+
+\begin{proof}
+若对任意子集~$X \subseteq \Domain{M}$ 与
+$Y \subseteq \Domain{M}$，从
+$\cardle{X}{Y}$ 与~$\cardle{Y}{X}$ 都能推出~$\cardeq{X}{Y}$，则这个
+!!{sentence}在!!a{structure}~$\Struct{M}$ 中得到满足。而该结论对
+\emph{任意}集合~$X,Y$ 都成立；这正是施罗德-伯恩斯坦定理。
+\end{proof}
+
+\end{document}

@@ -1,0 +1,70 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{ordinals}{replacement}
+\olsection{替换}
+
+在 \olref[sth][ordinals][vn]{sec} 中，我们提出可以把序数当作序型，也就是
+良序的典范代表，以此说明引入序数的动机。要使这项方案成立，就必须证明
+\emph{每个良序都与某个序数同构}。这样便可把 $\ordtype{A,<}$ 定义为满足
+$\tuple{A,<}\isomorphic\alpha$ 的序数 $\alpha$。
+
+遗憾的是，只用迄今引入的公理，\emph{无法}证明所需结果。（原因将在
+\olref[replacement][strength]{sec} 中看到；眼下的要点只是：我们做不到。）
+需要一个新想法：
+
+\begin{axiom}[替换公理模式]
+对任意公式 $\phi(x,y)$，下列命题都是一条公理：
+\begin{quote}
+	对任意 $A$，若 $(\forall x\in A)\lexists![y][\phi(x,y)]$，则
+	$\Setabs{y}{(\exists x\in A)\phi(x,y)}$ 存在。
+\end{quote}
+\end{axiom}
+\noindent
+与分离原则一样，这也是一个模式：无限多个不同的 $\phi$ 各给出一条公理，
+因而得到无限多条公理。它也可以（而且通常）写成如下形式：
+
+\begin{defish}
+对任意不含符号“$B$”的公式 $\phi(x,y)$，下列命题都是一条公理：
+\[
+\forall A[(\forall x \in A)\lexists![y][\phi(x,y)] \lif \exists B\forall y (y \in B \liff (\exists x \in A)\phi(x,y))]
+\]
+\end{defish}
+
+不过，初次遇到时，这个公式显得相当纠结。替换原则（replacement）的下列直接推论，或许能
+\emph{更清楚地}表达我们所用的直观想法：\footnote{项是这样一种表达式：
+无论怎样补全其自由变元，它都恰好指称一个对象。例如，“$\emptyset$”是指称
+空集的项；“$\{x\}$”是指称 $x$ 的单元素集（singleton）的项（不论 $x$ 是什么）；
+“$x\cup y$”是指称 $x$ 与 $y$ 的并集的项（不论二者是什么）。}
+
+\begin{cor}
+对任意项 $\tau(x)$ 和任意集合 $A$，下列集合存在：
+\[
+	\Setabs{\tau(x)}{x \in A} = \Setabs{y}{(\exists x \in A)y = \tau(x)}.
+\]
+\end{cor}
+
+\begin{proof}
+因为 $\tau$ 是一个\emph{项}，所以
+$\forall x\lexists![y][\tau(x)=y]$。更何况，
+$(\forall x\in A)\lexists![y][\tau(x)=y]$。因此由替换原则，
+$\Setabs{y}{(\exists x\in A)\tau(x)=y}$ 存在。
+\end{proof}
+\noindent
+这说明“替换”是这条公理的好名称：给定集合 $A$，把 $A$ 的每个元素替换为
+它在~$\tau$ 下的像，就能形成新集合 $\Setabs{\tau(x)}{x\in A}$。事实上，
+仿照函数下集合之像的记号，可以把 $\Setabs{\tau(x)}{x\in A}$ 写成
+$\funimage{\tau}{A}$。
+
+但关键在于，$\tau$ 是一个\emph{项}。它不必是
+\olref[sfr][fun][rel]{sec} 意义下的\emph{函数}（或函数的名称），即某个由
+有序对组成的集合。毕竟，若 $f$ 是这种意义下的函数，那么集合
+$\funimage{f}{A}=\Setabs{f(x)}{x\in A}$ 只是 $\ran{f}$ 的一个特定子集；
+仅用~$\Zminus$ 的公理就已经能保证它存在。\footnote{只须考察
+$\Setabs{y\in\bigcup\bigcup f}{(\exists x\in A)y=f(x)}$。}相比之下，
+替换原则是对现有公理的一项\emph{强有力}补充，正如我们将在
+\olref[sth][replacement][]{chap} 中看到的。
+
+
+\end{document}

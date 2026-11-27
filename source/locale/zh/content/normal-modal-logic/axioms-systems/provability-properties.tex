@@ -1,0 +1,47 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: provability-properties
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{prf}{prp}
+
+\olsection{\usetoken{S}{derivability}的性质}
+
+\begin{prop}\ollabel{prop:derivabilityfacts}
+  设~$\Sigma$ 为模态系统，$\Gamma$ 为模态!!{formula}集。下列性质成立：
+  \begin{enumerate}
+  \item\ollabel{prop:derivabilityfacts-monotonicity} \emph{单调性}：若
+    $\Gamma\Proves[\Sigma] !A$ 且~$\Gamma\subseteq\Delta$，则
+    $\Delta\Proves[\Sigma] !A$；
+  \item\ollabel{prop:derivabilityfacts-reflexivity}
+    \emph{自反性}：若~$!A\in\Gamma$，则~$\Gamma\Proves[\Sigma] !A$；
+  \item\ollabel{prop:derivabilityfacts-cut} \emph{切割}：若
+    $\Gamma\Proves[\Sigma] !A$ 且
+    $\Delta\cup\{!A\}\Proves[\Sigma] !B$，则
+    $\Gamma\cup\Delta\Proves[\Sigma] !B$；
+  \item\ollabel{prop:derivabilityfacts-deduction} \emph{演绎定理}：
+    $\Gamma\cup\{!B\}\Proves[\Sigma] !A$ 当且仅当
+    $\Gamma\Proves[\Sigma] !B\lif !A$；
+  \item \ollabel{prop:derivabilityfacts-ruleT}\emph{规则 T}：若
+    $\Gamma\Proves[\Sigma] !A_1$、\dots、$\Gamma\Proves[\Sigma] !A_n$，
+    且~$!A_1\lif(!A_2\lif\cdots(!A_n\lif !B)\cdots)$ 是一个重言式实例，
+    则~$\Gamma\Proves[\Sigma] !B$。
+  \end{enumerate}
+\end{prop}
+
+证明是一个简单练习。例如，由\olref{prop:derivabilityfacts-ruleT}
+（\olref{prop:derivabilityfacts}中的一项）可知，若
+$\Gamma\Proves[\Sigma] !A\lor !B$ 且~$\Gamma\Proves[\Sigma]\lnot !A$，
+则~$\Gamma\Proves[\Sigma] !B$。此外，以下用
+$\Gamma,!A\Proves[\Sigma] !B$ 代替
+$\Gamma\cup\{!A\}\Proves[\Sigma] !B$。
+
+\begin{defn}
+  当且仅当~$\Gamma\Proves[\Sigma] !A$ 蕴涵~$!A\in\Gamma$ 时，称集合
+  $\Gamma$ 相对于系统~$\Sigma$ \emph{演绎封闭}。
+\end{defn}
+
+\end{document}

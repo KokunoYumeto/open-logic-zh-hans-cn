@@ -1,0 +1,93 @@
+% Part: proof-theory
+% Chapter: proof-search
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{ps}{int}
+
+\olsection{导论}
+
+\Log{G3c} 或 \Log{N1i} 这类!!{proof}系统的公理和推理规则，规定了哪些
+相继式树或!!{formula}树算作正确的!!{proof}。给定这样一棵相继式树或
+!!{formula}树（还可能附有额外信息，例如每一步应用哪条规则，或假设的
+标签以及解除这些假设的推理规则标签），公理与规则的定义使我们能够检查
+它是否为正确的!!{proof}。另一个通常更困难的问题是：怎样从给定假设
+\emph{找到}给定相继式或给定!!{formula}的!!a{proof}。这就是
+\emph{证明搜索}问题。
+
+有一种极其朴素的证明搜索程序。可以把!!{formula}看成有限字母表上的符号
+序列；相继式以及由相继式或!!{formula}组成的树也可编码为!!{formula}
+序列（例如用特殊括号表示树的分支）。公理与规则使我们能够机械地检查
+一个符号序列是否表示正确的!!{proof}。因而，我们可以机械地生成
+\emph{所有可能的}正确!!{proof}：先生成用于表示!!{proof}的字母表上的
+所有符号序列，再逐一检查候选序列是否表示正确的!!{proof}。这种朴素
+程序不断生成正确的!!{proof}，直到找到给定相继式的一个!!{proof}；若
+目标是从给定假设推出给定!!{formula}，则直到找到一个终公式为该公式、
+且未解除假设均在给定假设之中的!!{proof}。
+
+更好的办法是采用手工寻找!!a{proof}时的朴素方法：从终相继式出发，选取
+!!a{formula}，再“反向”应用一条推理规则，生成一个或多个前提；若这些
+前提都有!!{proof}，它们便可与最后一次推理组合成给定相继式的
+!!a{proof}。在自然演绎系统中寻找!!a{proof}也采用类似但更复杂的方法。
+
+不过，这种方法并非绝不会漏证：若选错规则，或按错误顺序选择
+!!{formula}，就可能走进死胡同。它也没有完全确定下来：每一步都可能有
+多个可选的!!{formula}，或有多条规则可以反向应用。\emph{证明搜索算法}
+是一套完全确定的程序，只要!!a{proof}存在，它就会找到该!!a{proof}；
+也就是说，它不会漏证。
+
+有些!!{proof}系统比其他系统更容易给出简单的证明搜索算法。在相继式系统
+中，一个!!a{formula}的!!{main operator}以及它位于左侧还是右侧，决定
+了应反向应用哪条规则。例如，要寻找
+$\Gamma\Sequent\Delta,!A\land !B$ 的!!a{proof}，其中
+$!A\land !B$ 位于右侧，就应反向应用 \RightR{\land}，生成两个相应前提
+$\Gamma\Sequent\Delta,!A$ 与 $\Gamma\Sequent\Delta,!B$。然而，若系统
+是 \Log{G1c}，紧缩规则会增加选择，使问题更困难：也可以反向应用
+\RightR{\Contraction}，生成前提
+$\Gamma\Sequent\Delta,!A\land !B,!A\land !B$；然后又可生成含三个
+$!A\land !B$ 的前提，如此继续。
+
+在 \Log{G2c} 中情况更糟。反向应用 \RightR{\land} 时，还必须猜测满足
+$\Gamma=\Gamma_1\cup\Gamma_2$ 的 $\Gamma_1,\Gamma_2$，以及满足
+$\Delta=\Delta_1\cup\Delta_2$ 的 $\Delta_1,\Delta_2$，再尝试前提
+$\Gamma_1\Sequent\Delta_1,!A$ 与
+$\Gamma_2\Sequent\Delta_2,!B$。错误的猜测可能在以后把搜索带入死路，
+这时必须回溯到起点，改选
+$\Gamma_1,\Gamma_2,\Delta_1,\Delta_2$。若该!!{formula}为
+$!A\lor !B$，则还必须在 \RightR{\lor} 的两种可能性中选择一种，生成
+$\Gamma\Sequent\Delta,!A$ 或 $\Gamma\Sequent\Delta,!B$；选错后同样
+必须回溯。
+
+\Log{G3c} 没有这些问题。它没有结构规则，而推理规则完全由
+!!{main operator}以及!!{formula}出现的一侧决定。因此，\Log{G3c} 比
+\Log{G1c} 或 \Log{G2c} 更适合证明搜索。成功的搜索会给出一个
+\Log{G3c}-!!{proof}，随后可把该!!{proof}转换为 \Log{G1c} 或
+\Log{G2c} 中的!!{proof}（也可转换为 \Log{N1c}-!!{proof}）。所以，
+一套用于 \Log{G3c} 的证明搜索算法，加上把 \Log{G3c}-!!{proof}转换到
+其他系统的算法，也就解决了那些系统的证明搜索问题。
+
+怎样知道证明搜索算法不会漏证？必须证明：若算法找不到!!a{proof}，就不
+可能存在!!{proof}。毕竟，一个糟糕的算法即使在证明存在时也可能找不到
+它。朴素的枚举算法没有这个问题，因为它会搜索所有可能的!!{proof}；但
+我们希望证明搜索算法更有效率，并尽量少做无用功。
+
+证明一个搜索算法不会漏证的关键思想是：若算法失败，就要能从其失败方式
+看出该相继式不可能有!!a{proof}；而证明这一点的方法，是证明该相继式
+无效。在经典一阶逻辑中，相继式 $\Gamma\Sequent\Delta$ 有效，意思是
+每个!!{structure}都使~$\Gamma$ 中至少一个!!{formula}为假，或使
+$\Delta$ 中至少一个!!{formula}为真。\Log{G3c} 是\emph{可靠的}，也就是
+它只!!{prove}有效相继式。这可对!!{proof}作归纳证明：公理显然有效；
+若一条规则的各前提都有效，其结论也有效。
+
+为了证明证明搜索算法不会漏证，我们证明：若对
+$\Gamma\Sequent\Delta$ 的!!a{proof}搜索失败，就能定义一个
+!!a{structure}，使~$\Gamma$ 中所有!!{formula}都为真，而~$\Delta$
+中所有!!{formula}都为假。这也证明 \Log{G3c} 是\emph{完备的}：若
+$\Gamma\Sequent\Delta$ 有效，就存在它的一个 \Log{G3c}-!!{proof}。
+既然每次失败的证明搜索都表明 $\Gamma\Sequent\Delta$ 无效，那么对有效
+相继式的每次证明搜索都必定成功。
+
+\end{document}

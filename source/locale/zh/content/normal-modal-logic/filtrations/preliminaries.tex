@@ -1,0 +1,67 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: preliminaries
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{fil}{pre}
+
+\olsection{预备知识}
+
+过滤可以用来证明模态逻辑系统可判定：我们证明这些系统具有\emph{有限模型
+性质}，即在某个模型中为真（为假）的任何!!{formula}，也会在某个
+\emph{有限}模型中为真（为假）。过滤是相对于对子公式封闭的!!{formula}集
+定义的。
+
+\begin{defn}\ollabel{defn:modallyclosed}
+  若!!{formula}集~$\Gamma$ 包含其成员的每个子公式，就称~$\Gamma$
+  \emph{对子公式封闭}。进一步地，若~$\Gamma$ 对子公式封闭，并且
+  $!A\in\Gamma$ 蕴涵 $\Box!A,\Diamond!A\in\Gamma$，就称~$\Gamma$
+  \emph{模态封闭}（modally closed）。
+\end{defn}
+
+例如，给定!!a{formula}~$!A$，它的所有子!!{formula}组成的集合对子
+!!{formula}封闭。通过~$!A$ 的子!!{formula}集对模型作过滤时，所得模型
+具有我们需要的性质：它使~$!A$ 为真（为假），当且仅当原模型如此。
+
+通过~$\Gamma$ 对~$\mModel{M}$ 作过滤所得模型的世界集，定义为下述等价
+关系的全部等价类所组成的集合。
+
+\begin{defn}
+令 $\mModel{M}=\tuple{W,R,V}$，并设~$\Gamma$ 对子!!{formula}封闭。
+在~$W$ 上定义关系~$\equiv$：两个世界使~$\Gamma$ 中完全相同的
+!!{formula}为真时，它们满足该关系。也就是说，
+\[
+u\equiv v\quad\text{当且仅当}\quad
+\forall !A\in\Gamma:\mSat{M}{!A}[u]\Leftrightarrow
+\mSat{M}{!A}[v].
+\]
+世界~$w$ 的~$\equiv$-等价类记为~$[w]_\equiv$，简称~$[w]$；它是所有
+与~$w$ 等价的世界组成的集合：
+\[
+[w]=\Setabs{v}{v\equiv w}.
+\]
+\end{defn}
+
+\begin{prop}
+  给定~$\mModel{M}$ 和~$\Gamma$，按上述方式定义的~$\equiv$ 是一个
+  等价关系，即它是自反、对称且传递的。
+\end{prop}
+
+\begin{proof}
+  关系~$\equiv$ 是自反的，因为~$w$ 与自身使~$\Gamma$ 中完全相同的
+  !!{formula}为真。它是对称的，因为若~$u$ 与~$v$ 使~$\Gamma$ 中相同的
+  !!{formula}为真，$v$ 与~$u$ 也如此。它也是传递的，因为若~$u$ 与~$v$
+  使~$\Gamma$ 中相同的!!{formula}为真，而~$v$ 与~$w$ 也如此，那么
+  $u$ 与~$w$ 亦然。
+\end{proof}
+
+同任何等价关系一样，关系~$\equiv$ 把~$W$ 划分成若干\emph{块}：这些
+$W$ 的子集两两不交，并且合起来覆盖整个~$W$。每个~$w\in W$ 都属于其中
+一块，即~$[w]$，因为~$w\equiv w$。所以各个~$[w]$ 覆盖~$W$。它们
+两两不交：若 $u\in[w]$ 且 $u\in[v]$，则 $u\equiv w$ 且
+$u\equiv v$；由对称性和传递性，$w\equiv v$，因而 $[w]=[v]$。
+
+\end{document}

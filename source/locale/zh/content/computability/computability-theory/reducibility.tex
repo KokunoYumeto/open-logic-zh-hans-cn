@@ -1,0 +1,60 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: reducibility
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{red}
+\olsection{归约性}
+
+\begin{explain}
+现在已经知道，至少有一个集合 $K_0$ 可计算枚举却不可计算。显然还存在
+别的这类集合。归约方法使我们不必每次都回到最基本的论证，就能有力地证明
+其他集合也具有这些性质。
+
+一般来说，把集合 $A$“归约”到集合~$B$，就是把关于某个!!{element}是否
+属于~$B$ 的答案，转化为关于某个!!{element}是否属于~$A$ 的答案。我们将
+着重讨论“多一归约”（many-one reduction），但还有许多性质各异的归约概念。归约概念也是计算
+复杂性研究的核心，在那里还必须考虑效率问题。例如，一个集合称为
+“NP 完全”，若它属于 NP，并且每个 NP 问题都能用一种与下文类似的归约
+概念归约到它，只是还要额外要求该归约能在多项式时间内计算。
+
+其实我们已经隐含地用过归约概念。定义集合~$K$ 为
+\[
+K=\Setabs{x}{\cfind{x}(x)\fdefined},
+\]
+即 $K=\Setabs{x}{x\in W_x}$。停机问题不可解的证明
+（\olref[hlt]{thm:halting-problem}）最直接地表明 $K$ 不可计算。回忆
+$K_0$ 是集合
+\[
+K_0=\Setabs{\tuple{e,x}}{\cfind{e}(x)\fdefined},
+\]
+即 $K_0=\Setabs{\tuple{e,x}}{x\in W_e}$。任何关于~$K$ 不可计算的证明，
+都很容易推广成关于~$K_0$ 不可计算的证明：若 $K_0$ 可计算，只要询问
+有序对 $\tuple{x,x}$ 是否属于 $K_0$，就能判定!!{element}~$x$ 是否属于
+$K$。把 $x$ 映到 $\tuple{x,x}$ 的函数~$f$，就是把 $K$ \emph{归约}到
+$K_0$ 的一个例子。
+\end{explain}
+
+\begin{defn}
+设 $A,B$ 为自然数集合。称可计算函数 $f\colon\Nat\to\Nat$ 是把 $A$
+归约到~$B$ 的一个\emph{多一归约}，当且仅当对每个自然数~$x$，
+\[
+x\in A \quad\text{当且仅当}\quad f(x)\in B.
+\]
+若存在这样的归约~$f$，就称 $A$ \emph{多一可归约}到~$B$，记作
+$A\leq_m B$。若 $A$ 多一可归约到 $B$，且 $B$ 也多一可归约到 $A$，
+则称 $A$ 与 $B$ \emph{多一等价}（many-one equivalence），记作 $A\equiv_m B$。
+\end{defn}
+
+若上一定义中的函数 $f$ 恰好是单射，就称 $A$ \emph{一一可归约}到~$B$。
+下文描述的大多数归约都满足这个更强的要求，但我们不会用到这一事实。
+
+\begin{digress}
+一一归约（one-one reduction）确实比多一归约要求更强；这是真的，却绝不显然。换言之，存在
+无限集合 $A,B$，使 $A$ 多一可归约到~$B$，却不能一一归约到~$B$。
+\end{digress}
+
+\end{document}

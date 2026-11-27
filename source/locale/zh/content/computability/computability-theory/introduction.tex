@@ -1,0 +1,49 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{int}
+\olsection{导论}
+
+逻辑学中称为\emph{可计算性理论}的分支，研究函数与集合的可计算性或相对
+可计算性问题。这个学科过去称为\emph{递归论}，足见 Kleene 对它的影响；
+如今，这两个名称都很常用。
+
+若函数~$f\colon\Nat\pto\Nat$ 能在某种计算模型中计算，就称它是
+\emph{部分可计算的}。若 $f$ 是全函数，则简称 $f$ 是\emph{可计算的}。
+特征函数~$\Char{R}$ 可计算的关系~$R$ 也称为可计算关系。若 $f,g$ 是
+部分函数，用 $f(x)\fdefined$ 表示 $f$ 在~$x$ 处有定义，即 $x$ 属于
+$f$ 的定义域；用 $f(x)\fundefined$ 表示相反情形，即 $f$ 在~$x$ 处
+没有定义。记 $f(x)\simeq g(x)$，表示二者要么都没有定义，要么都有定义
+且相等。
+
+研究可计算性理论并不一定要诉诸某个特定的计算模型。为此，要证明存在一个
+通用部分可计算函数~$\fn{Un}(k,x)$，从而可以枚举所有部分可计算函数。
+采用记号~$\cfind{k}$ 表示第 $k$ 个一元部分可计算函数，其定义为
+$\cfind{k}(x)\simeq\fn{Un}(k,x)$。（Kleene 曾用 $\{k\}$ 表示这个
+函数，但这一记号近来使用得较少。）稍作推广，可以一致地枚举任意元数的
+部分可计算函数；用 $\cfind{k}[n]$ 表示第 $k$ 个 $n$ 元部分可计算函数。
+
+若 $f(\vec x,y)$ 是全函数或部分函数，则 $\umin{y}{f(\vec x,y)}$ 是
+$\vec x$ 的函数：在 $f(\vec x,0),\dots,f(\vec x,y-1)$ 全都有定义的
+前提下，它返回使 $f(\vec x,y)=0$ 的最小~$y$；若不存在这样的~$y$，
+则 $\umin{y}{f(\vec x,y)}$ 没有定义。若 $R(\vec x,y)$ 是关系，则
+$\umin{y}{R(\vec x,y)}$ 定义为使 $R(\vec x,y)$ 成立的最小~$y$；换言之，
+就是使 $1\tsub\Char{R}(\vec x,y)=0$ 的最小~$y$。
+
+要证明一个函数可计算，可以采用两种方式：
+\begin{enumerate}
+\item 严格方式：明确描述一台图灵机或一个部分递归函数，并证明它计算所要
+  研究的函数；
+\item 非形式方式：描述计算该函数的算法，再援引 Church 论题。
+\end{enumerate}
+两者之间没有泾渭分明的界线；对算法的详细描述应当提供足够信息，使人相当
+清楚原则上怎样设计合适的图灵机或一系列部分递归定义。完全形式化的定义
+往往不能带来多少启发，因此我们将努力在两种方式之间取得恰当平衡。简言之，
+目标是给出既直观又严格的证明，并让人确信可以由此写出精确定义。
+
+\end{document}

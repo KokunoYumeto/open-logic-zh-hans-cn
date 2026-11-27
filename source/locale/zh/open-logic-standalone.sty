@@ -1,0 +1,40 @@
+% Clean standalone-section support for the zh-Hans-CN production tree.
+% Upstream's standalone wrappers load open-logic-debug.sty, which also
+% supplies these layout primitives but exposes internal labels and tokens.
+
+\copypagestyle{openlogic}{plain}
+\makeevenfoot{openlogic}{\thepage}{}{\shortollicense}
+\makeoddfoot{openlogic}{\shortollicense}{}{\thepage}
+
+\setlength{\cftpartnumwidth}{2.2em}
+\setlength{\cftchapternumwidth}{2.2em}
+\setlength{\cftsectionnumwidth}{2.8em}
+
+% A standalone chapter uses its stable textual chapter ID (for example, int
+% or syn) in place of the cumulative edition's numeric counter. Label that
+% value as a code in Chinese instead of producing mixed forms such as
+% “第 int 章”. The cumulative edition never loads this standalone layer.
+\renewcommand*{\printchapternum}{\chapnumfont 章节代码~\thechapter}
+
+\includeenv{editorial}
+% The hook is always called with the optional locale marker as one
+% argument.  A bare \relax leaves xparse's internal -NoValue- marker in
+% the input stream, where it becomes visible text at every imported section.
+\renewcommand*{\OLUnLocalizedHook}[1]{}
+
+% Standalone builds do not load the earlier chapters that define a small
+% number of cross-references used here.  Import only the frozen labels needed
+% by the translated standalone chapters; the complete edition resolves them
+% from its own auxiliary files instead.
+\RequirePackage{xr-hyper}
+\ifdefined\OLFocusedSemanticsBuild
+  % Every reference used by the focused semantics chapter is defined inside
+  % that chapter, so importing the cumulative label witness would duplicate
+  % its local labels on the second pass.
+\else
+  \ifdefined\OLFocusedCompletenessBuild
+    \externaldocument{\olpath/locale/zh/olp-ext-9620cc7}[]
+  \else
+    \externaldocument{\olpath/locale/zh/olp-ref-9620cc7}[]
+  \fi
+\fi

@@ -1,0 +1,91 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pl}{syn}{sem}
+
+\olsection{语义概念}
+
+我们定义下列语义概念：
+
+\begin{defn} 
+\begin{enumerate}
+\item !!{formula}~$!A$ 是\emph{可满足的}，如果对某个~$\pAssign{v}$ 有
+  $\pSat{v}{!A}$；它是\emph{不可满足的}（unsatisfiable），如果不存在 $\pAssign{v}$ 使
+  $\pSat{v}{!A}$ 成立；
+\item !!{formula}~$!A$ 是一个\emph{重言式}，如果 $\pSat{v}{!A}$ 对所有
+  !!{valuation}~$\pAssign{v}$ 均成立；
+\item !!{formula}~$!A$ 是\emph{偶然的}（contingent），如果它可满足但不是重言式；
+\item 若 $\Gamma$ 是一个!!{formula}集合，则 $\Gamma \Entails !A$
+  （“$\Gamma$ 语义蕴涵 $!A$”）当且仅当 $\pSat{v}{!A}$ 对每个
+  !!{valuation}~$\pAssign{v}$ 都成立，只要 $\pSat{v}{\Gamma}$。
+\item 若 $\Gamma$ 是一个!!{formula}集合，则 $\Gamma$ 是\emph{可满足的}，
+  如果存在!!{valuation}~$\pAssign{v}$ 使 $\pSat{v}{\Gamma}$ 成立；否则，
+  $\Gamma$ 是\emph{不可满足的}。
+\end{enumerate} 
+\end{defn}
+
+\begin{prob} 
+ 对下面四个!!{formula}逐一判断它是否：(a)~可满足，(b)~为重言式，
+ (c)~为偶然公式。
+\begin{enumerate}
+  \item \( ( \Obj p_0 \lif ( \lnot \Obj p_1 \lif \lnot \Obj p_0 ) ) \).
+  \item \( ( ( \Obj p_0 \land \lnot \Obj p_1 ) \lif ( \lnot \Obj p_0 \land \Obj p_2 )) \liff ( ( \Obj p_2 \lif \Obj p_0 ) \lif ( \Obj p_0 \lif \Obj p_1 )) \).
+  \item \( ( \Obj p_0 \liff \Obj p_1 ) \lif ( \Obj p_2 \liff \lnot \Obj p_1 ) \).
+  \item \( (( \Obj p_0 \liff ( \lnot \Obj p_1 \land \Obj p_2 )) \lor ( \Obj p_2 \lif ( \Obj p_0 \liff \Obj p_1 ))) \).
+\end{enumerate}
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:semanticalfacts} 
+\begin{enumerate} 
+\item $!A$ 是重言式，当且仅当 $\emptyset \Entails !A$；
+\item 若 $\Gamma \Entails !A$ 且 $\Gamma \Entails !A \lif !B$，则
+  $\Gamma \Entails !B$；
+\item 若 $\Gamma$ 可满足，则 $\Gamma$ 的每个有限子集也可满足；
+\item \ollabel{def:monotonicity} 单调性（monotonicity）：若 $\Gamma \subseteq \Delta$
+  且 $\Gamma \Entails !A$，则也有 $\Delta \Entails !A$；
+\item \ollabel{def:Cut} 传递性：若 $\Gamma \Entails !A$ 且
+  $\Delta \cup \{ !A\} \Entails !B$，则 $\Gamma \cup \Delta \Entails
+  !B$。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+留作习题。
+\end{proof}
+
+\begin{prob}
+证明\olref[pl][syn][sem]{prop:semanticalfacts}。
+\end{prob}
+
+\begin{prop}\ollabel{prop:entails-unsat}
+  $\Gamma \Entails !A$ 当且仅当 $\Gamma \cup \{\lnot !A\}$ 不可满足。
+\end{prop}
+
+\begin{proof}
+留作习题。
+\end{proof}
+
+\begin{prob}
+证明\olref[pl][syn][sem]{prop:entails-unsat}。
+\end{prob}
+
+\begin{thm}[语义演绎定理]
+  \ollabel{thm:sem-deduction} $\Gamma \Entails !A \lif !B$ 当且仅当
+  $\Gamma \cup \{!A\} \Entails !B$。
+\end{thm}
+
+\begin{proof}
+留作习题。
+\end{proof}
+
+\begin{prob}
+证明\olref[pl][syn][sem]{thm:sem-deduction}。
+\end{prob}
+
+\end{document}

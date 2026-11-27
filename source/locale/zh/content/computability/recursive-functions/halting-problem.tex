@@ -1,0 +1,80 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: halting-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{rec}{hlt}
+\olsection{停机问题}
+
+一般而言，\emph{停机问题}（halting problem）是如下判定问题（decision problem）：给定可计算函数的描述~$e$
+（例如程序）以及数~$n$，判断该函数在输入~$n$ 上的计算是否停机，也就是
+是否产生结果。Alan Turing 的著名结果表明，这个问题本身不能由可计算函数
+解决；也就是说，函数
+\[
+h(e, n) =
+\begin{cases}
+1 & \text{若由 $e$ 描述的计算在输入 $n$ 上停机}\\
+0 & \text{否则，}
+\end{cases}
+\]
+不是可计算的。
+
+在部分递归函数的语境中，Kleene 范式定理（Kleene's normal form theorem）给出的指标~$e$ 可以充当程序描述。
+若 $f$ 是部分递归函数，凡是使范式定理中的等式成立的~$e$，都是~$f$ 的
+指标。给定数~$e$，范式定理表明
+\[
+\cfind{e}(x) \simeq U(\mu s \; T(e, x, s))
+\]
+是部分递归的；而且，对于每个部分递归函数 $f\colon\Nat\to\Nat$，都存在
+$e\in\Nat$，使所有~$x\in\Nat$ 都满足
+$\cfind{e}(x)\simeq f(x)$。事实上，对每个这样的~$f$，相应的~$e$ 不只
+一个，而有无穷多个。\emph{停机函数}（halting function）~$h$ 定义为
+\[
+h(e, x) =
+\begin{cases}
+1 & \text{若 $\cfind{e}(x)\fdefined$}\\
+0 & \text{否则。}
+\end{cases}
+\]
+因此，$h(e,x)=0$ 当且仅当 $\cfind{e}(x)\fundefined$。
+
+\begin{thm}
+\ollabel{thm:halting-problem}
+停机函数~$h$ 不是部分递归的。
+\end{thm}
+
+\begin{proof}
+假设 $h$ 是部分递归的。定义
+\[
+d(y) =
+\begin{cases}
+1 & \text{若 $h(y,y)=0$}\\
+\umin{x}{x \neq x} & \text{否则。}
+\end{cases}
+\]
+没有数 $x$ 满足 $x\neq x$，所以 $\umin{x}{x\neq x}$ 没有定义，因而
+$d(y)\fundefined$ 当且仅当 $h(y,y)\neq0$。由定义可得：
+\begin{enumerate}
+\item $d(y)\fdefined$ 当且仅当 $\cfind{y}(y)\fundefined$。
+\item $d(y)\fundefined$ 当且仅当 $\cfind{y}(y)\fdefined$。
+\end{enumerate}
+由对部分递归函数的分情况定义，$d$ 也是部分递归的。因此，Kleene 范式
+定理给出它的某个指标~$e_d$。考察 $h(e_d,e_d)$ 的值，只有 $0$ 与~$1$
+两种可能。
+\begin{enumerate}
+\item 若 $h(e_d,e_d)=1$，则 $\cfind{e_d}(e_d)\fdefined$。由于
+  $\cfind{e_d}\simeq d$，也有 $d(e_d)\fdefined$；但 $d$ 的定义又说明
+  $d(e_d)\fdefined$ 当且仅当 $h(e_d,e_d)=0$，矛盾。
+\item 若 $h(e_d,e_d)=0$，则 $\cfind{e_d}(e_d)\fundefined$。由于
+  $\cfind{e_d}\simeq d$，也有 $d(e_d)\fundefined$；但 $d$ 的定义又说明
+  $d(e_d)\fundefined$ 当且仅当 $h(e_d,e_d)=1$，仍然矛盾。
+\end{enumerate}
+两种情形都不可能。因此，停机函数~$h$ 不是部分递归的。
+\end{proof}
+
+\end{document}
+
+

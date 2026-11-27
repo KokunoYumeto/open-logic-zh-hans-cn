@@ -1,0 +1,108 @@
+% Part: propositional-logic
+% Chapter: propositional-logic
+% Section: preliminaries
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pl}{syn}{pre}
+
+\olsection{预备知识}
+
+\begin{thm}[\emph{!!{formula}归纳原理}]
+  \ollabel{thm:induction}  
+  设某个性质~$P$ 对所有原子!!{formula}成立，并且满足：
+  \begin{enumerate}
+    \tagitem{prvNot}{它对 $\lnot !A$ 成立，只要对~$!A$ 成立；}{}
+    \tagitem{prvAnd}{它对 $(!A \land !B)$ 成立，只要对 $!A$ 和~$!B$ 成立；}{}
+    \tagitem{prvOr}{它对 $(!A \lor !B)$ 成立，只要对 $!A$ 和~$!B$ 成立；}{}
+    \tagitem{prvIf}{它对 $(!A \lif !B)$ 成立，只要对 $!A$ 和~$!B$ 成立；}{}
+    \tagitem{prvIff}{它对 $(!A \liff !B)$ 成立，只要对 $!A$ 和~$!B$ 成立。}{}
+  \end{enumerate}
+  那么 $P$ 对所有!!{formula}成立。
+\end{thm}
+
+\begin{proof}
+  令 $S$ 为所有具有性质~$P$ 的!!{formula}所成的类。显然
+  $S \subseteq \Frm[L_0]$。$S$ 满足\olref[fml]{defn:formulas}的所有条件：
+  它包含所有原子!!{formula}，并且对各!!{operator}封闭。$\Frm[L_0]$ 是满足
+  这些条件的最小类，所以 $\Frm[L_0] \subseteq S$。因此
+  $\Frm[L_0] = S$，每个公式都具有性质~$P$。
+\end{proof}
+
+\begin{prop}\ollabel{prop:balanced}
+   $\Frm[L_0]$ 中的任意!!{formula}都是\emph{括号平衡的}（balanced parentheses），即其中左括号与
+   右括号数量相同。
+\end{prop}
+
+\begin{prob}
+证明\olref[pl][syn][pre]{prop:balanced}。
+\end{prob}
+
+\begin{prop} \ollabel{prop:noinit}
+!!{formula}的任何真起始段（proper initial segment）都不是!!{formula}。
+\end{prop}
+
+\begin{prob}
+  证明\olref[pl][syn][pre]{prop:noinit}。
+\end{prob}
+
+\begin{prop}[唯一可读性]
+任意!!{formula}~$!A$ 在 $ \Frm[L_0]$ 中都恰有一种方式解析为下列形式之一：
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$.}{}
+
+\tagitem{prvTrue}{$\ltrue$.}{}
+
+\item 某个~$\Obj p_n$，其中 $\Obj p_n \in  \PVar$。
+  
+\tagitem{prvNot}{$\lnot !B$，其中~$!B$ 是某个!!{formula}。}{}
+
+\tagitem{prvAnd}{$(!B \land !C)$，其中 $!B$ 和~$!C$ 是某些!!{formula}。}{}
+
+\tagitem{prvOr}{$(!B \lor !C)$，其中 $!B$ 和~$!C$ 是某些!!{formula}。}{}
+
+\tagitem{prvIf}{$(!B \lif !C)$，其中 $!B$ 和~$!C$ 是某些!!{formula}。}{}
+
+\tagitem{prvIff}{$(!B \liff !C)$，其中 $!B$ 和~$!C$ 是某些!!{formula}。}{}
+\end{enumerate}
+而且这种解析是\emph{唯一的}。
+\end{prop}
+
+\begin{proof}
+对 $!A$ 作归纳。例如，设 $!A$ 有两种不同的解读，分别为
+$(!B \lif !C)$ 和 $(!B' \lif !C')$。那么 $!B$ 和 $!B'$ 必须相同（否则其中
+一个会是另一个的真起始段）；因此，若 $!A$ 的两种解读不同，只能是因为
+$!C$ 和 $!C'$ 是同一符号序列的不同解读，而由归纳假设（induction hypothesis）这是不可能的。
+\end{proof}
+
+
+\begin{defn}[一致代换]
+若 $!A$ 和 $!B$ 是!!{formula}，且 $\Obj p_i$ 是!!{propositional variable}，
+则 $\Subst{!A}{!B}{\Obj p_i}$ 表示把 $\Obj p_i$ 的每次出现都替换为 $!B$ 的
+一次出现所得的结果，这些替换在 $!A$ 中进行。类似地，同时代换 $\Obj p_1$、\dots、
+~$\Obj p_n$，所用!!{formula}分别为 $!B_1$、\dots、~$!B_n$，记作
+$\SSubst{!A}{\subst{!B_1}{\Obj p_1},\dots,\subst{!B_n}{\Obj p_n}}$.
+\end{defn}
+
+\begin{prob} 对下面五个!!{formula}逐一判断：该!!{formula}能否表示为代换
+ \( \Subst{!A}{!B}{\Obj p_i} \)，其中 \( !A \) 分别为
+ (i) \( \Obj p_0 \)、(ii) \( ( \lnot \Obj p_0 \land \Obj p_1) \) 和
+ (iii) \( ( ( \lnot \Obj p_0 \lif \Obj p_1 ) \land \Obj p_2 ) \)。每种情形都要
+ 指明相应的代换。
+  \begin{enumerate}
+    \item \( \Obj p_1 \) 
+    \item \( ( \lnot \Obj p_0 \land \Obj p_0 ) \)
+    \item \( ( ( \Obj p_0 \lor \Obj p_1 ) \land \Obj p_2 )  \)
+    \item \( \lnot ( ( \Obj p_0 \lif \Obj p_1 ) \land \Obj p_2 ) \)
+    \item \( (( \lnot ( \Obj p_0 \lif \Obj p_1 ) \lif ( \Obj p_0 \lor \Obj p_1 )) \land \lnot ( \Obj p_0 \land \Obj p_1 )) \)
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+用归纳法给出 $\Subst{!A}{!B}{p}$ 的严格数学定义。
+\end{prob}
+
+\end{document}
+

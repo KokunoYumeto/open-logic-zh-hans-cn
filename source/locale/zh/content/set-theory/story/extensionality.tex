@@ -1,0 +1,28 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{story}{extensionality}
+\olsection{外延性}
+
+首先要说的是，集合的个体同一性由其!!{element}决定。更准确地说：
+
+\begin{axiom}[外延性]
+如果集合 $A$ 与 $B$ 有相同的!!{element}，那么 $A$ 与 $B$ 是同一个集合。
+\[
+  \lforall[A][\lforall[B][(\lforall[x][(x \in A \liff x \in B)] \lif
+  \eq[A][B])]]
+\]
+\end{axiom}
+
+我们在 \olref[sfr][][]{part} 中始终假定了这一点，但仍值得重申。外延公理
+表达了这样一个基本思想：集合由其!!{element}决定。（因此，集合可以与
+\emph{概念}相对照：完全相同的一批对象可以落在许多不同概念之下。）
+
+为什么要接受这一原则？可以合理地说，否定外延性，就等于决定放弃任何尚可
+称为\emph{集合论}的东西。集合论恰恰就是外延性聚集体（extensional collection）的理论，不多也不少。
+
+不过，\olref[sth][][]{part} 中真正的挑战，是提出能够告诉我们\emph{哪些集合
+存在}的原则。事实表明，对这个问题唯一真正“显然”的回答，可以证明是错误的。
+
+\end{document}

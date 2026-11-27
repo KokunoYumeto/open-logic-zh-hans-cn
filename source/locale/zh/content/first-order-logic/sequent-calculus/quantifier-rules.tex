@@ -1,0 +1,95 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: quantifier-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{seq}{qrl}
+
+\olsection{量词规则}
+
+\subsection{$\lforall$ 的规则}
+
+\begin{defish}
+\Axiom$ !A(t), \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$ \lforall[x][!A(x)],\Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta, !A(a) $
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+\DisplayProof
+\end{defish}
+
+在 \LeftR{\lforall} 中，$t$ 是闭项（即不含变元的项）。在
+\RightR{\lforall} 中，$a$ 是!!{constant}，而且不得出现在
+\RightR{\lforall} 规则下方相继式的任何位置。我们称 $a$ 为
+\RightR{\forall} 推理的\emph{特征变元}（eigenvariable）。\footnote{尽管上述规则中的 $a$ 是
+!!{constant}，我们仍使用“特征变元”一词。这是出于历史原因。}
+
+\subsection{$\lexists$ 的规则}
+
+\begin{defish}
+\Axiom$ !A(a), \Gamma \fCenter \Delta $
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][!A(x)], \Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta, !A(t) $
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lexists[x][!A(x)]$
+\DisplayProof
+\end{defish}
+
+同样，$t$ 是闭项，而 $a$ 是不出现在 \LeftR{\lexists} 规则下方相继式中的
+!!{constant}。我们称 $a$ 为 \LeftR{\lexists} 推理的\emph{特征变元}。
+
+特征变元不得出现在 \RightR{\lforall} 或 \LeftR{\lexists} 推理的下方相继式中，
+这一条件称为\emph{特征变元条件}（eigenvariable condition）。
+
+\begin{explain}
+回想一下约定：若 $!A$ 是以!!{variable}~$x$ 为自由变元的!!{formula}，我们就写
+作~$!A(x)$。在同一语境中，$!A(t)$ 是~$\Subst{!A}{t}{x}$ 的简写。因此，
+\RightR{\lexists} 规则也可以写成：
+\begin{prooftree}
+  \Axiom$\Gamma \fCenter \Delta, \Subst{!A}{t}{x}$
+  \RightLabel{\RightR{\lexists}}
+  \UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!A]$
+\end{prooftree}
+注意，$t$ 可能已经出现在~$!A$ 中；例如，$!A$ 可以是
+~$\Atom{\Obj P}{t,x}$。因此，从~$\Gamma \Sequent \Delta,
+\Atom{\Obj P}{t,t}$ 推出 $\Gamma \Sequent \Delta,
+\lexists[x][\Atom{\Obj P}{t,x}]$，是对~\RightR{\lexists} 的正确应用：可以用
+受约束的!!{variable}~$x$ “替换”前提中~$t$ 的一个或多个出现，而不必替换全部
+出现。然而，\RightR{\lforall} 和~\LeftR{\lexists} 的特征变元条件要求
+!!{constant}~$a$ 不出现在~$!A$ 中。因此，不能使用~$\RightR{\lforall}$ 从
+$\Gamma \Sequent \Delta, \Atom{\Obj P}{a,a}$ 正确推出
+$\Gamma \Sequent \Delta, \lforall[x][\Atom{\Obj P}{a,x}]$。
+\end{explain}
+
+\begin{explain}
+在 \RightR{\lexists} 和 \LeftR{\lforall} 中，对项~$t$ 没有限制。另一方面，在
+\LeftR{\lexists} 和 \RightR{\lforall} 规则中，特征变元条件要求!!{constant}
+~$a$ 不得出现在上方相继式中~$!A(a)$ 之外的任何位置。这是保证系统可靠所必需
+的；也就是说，系统只能!!{derive}有效的相继式。若没有这个条件，就会允许：
+\begin{prooftree}
+  \Axiom$!A(a) \fCenter !A(a)$
+  \RightLabel{*\LeftR{\lexists}}
+  \UnaryInf$\lexists[x][!A(x)] \fCenter !A(a)$
+  \RightLabel{\RightR{\lforall}}
+  \UnaryInf$\lexists[x][!A(x)] \fCenter \lforall[x][!A(x)]$
+  \DisplayProof\bottomAlignProof
+  \qquad
+  \Axiom$!A(a) \fCenter !A(a)$
+  \RightLabel{*\RightR{\lforall}}
+  \UnaryInf$!A(a) \fCenter \lforall[x][!A(x)]$
+  \RightLabel{\LeftR{\lexists}}
+  \UnaryInf$\lexists[x][!A(x)] \fCenter \lforall[x][!A(x)]$
+\end{prooftree}
+然而，$\lexists[x][!A(x)] \Sequent \lforall[x][!A(x)]$ 并非有效。
+\end{explain}
+
+\end{document}

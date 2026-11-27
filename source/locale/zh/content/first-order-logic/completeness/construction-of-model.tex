@@ -1,0 +1,265 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: construction-of-model
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{com}{mod}}
+      {\olfileid[zh]{pl}{com}{mod}}
+
+\olsection{模型的构造}
+
+\begin{explain}
+\iftag{FOL}{目前暂不考虑 $\eq$；也就是说，我们只要证明不含~$\eq$ 的
+  !!{sentence}一致集~$\Gamma$ 可满足。先将~$\Gamma$ 扩张为一致、
+  !!{complete}且饱和的集合~$\Gamma^*$。这时模型~$\Struct{M(\Gamma^*)}$
+  的定义很简单：取~$\Lang{L'}$ 的闭项集为论域。把每个!!{constant}解释为
+  它自身，并且更一般地保证对每个闭项~$t$，都有
+  $\Value{t}{M(\Gamma^*)} = t$。为!!{predicate}指定外延，使一个原子
+  !!{sentence}在 $\Struct{M(\Gamma^*)}$ 中为真，当且仅当它属于
+  ~$\Gamma^*$。这样显然会使~$\Gamma^*$ 中所有原子!!{sentence}在
+  $\Struct{M(\Gamma^*)}$ 中为真。只要出发时的 $\Gamma^*$ 一致、完备且
+  饱和，其余句子也都会为真。}{现在可以定义一个使所有
+  $!A \in \Gamma$ 为真的!!{valuation}。先应用林登鲍姆引理（Lindenbaum's lemma），得到完备一致集
+  $\Gamma^* \supseteq \Gamma$；再让~$\Gamma^*$ 中的!!{propositional variable}
+  决定~$\pAssign v(\Gamma^*)$。}
+\end{explain}
+
+\iftag{FOL}{%
+\begin{defn}[项模型]
+\ollabel{defn:termmodel}
+设 $\Gamma^*$ 是语言~$\Lang L$ 中一个!!a{complete}、一致且饱和的
+!!{sentence}集。$\Gamma^*$ 的\emph{项模型}~$\Struct M(\Gamma^*)$
+是按如下方式定义的!!{structure}：
+\begin{enumerate}
+\item !!{domain}~$\Domain{M(\Gamma^*)}$ 是~$\Lang L$ 的所有闭项构成的集合。
+\item !!a{constant}~$c$ 的解释就是 $c$ 本身：
+  $\Assign{c}{M(\Gamma^*)} = c$.
+\item 为!!{function}~$f$ 指定如下函数：以闭项 $t_1$、\dots、$t_n$
+  为自变量时，其值为闭项 $f(t_1, \dots, t_n)$：
+\[
+\Assign{f}{M(\Gamma^*)}(t_1, \dots, t_n) = f(t_1,\dots, t_n)
+\]
+\item 若 $R$ 是 $n$ 元!!{predicate}，则
+  \[
+  \tuple{t_1, \dots,
+  t_n} \in \Assign{R}{M(\Gamma^*)} \text{ 当且仅当 } \Atom{R}{t_1, \dots,
+    t_n} \in \Gamma^*.
+  \]
+\end{enumerate}
+\end{defn}
+}{%
+\begin{defn}
+\ollabel{defn:termmodel}
+设 $\Gamma^*$ 是完备一致的!!{formula}集。令
+\[
+\pAssign v(\Gamma^*)(p) = \begin{cases}
+  \True & \text{若 $p \in \Gamma^*$}\\
+  \False & \text{若 $p \notin \Gamma^*$}
+  \end{cases}
+\]
+\end{defn}
+}
+
+\iftag{FOL}{%
+下面验证确有 $\Value{t}{M(\Gamma^*)} = t$。
+
+\begin{lem} 
+\ollabel{lem:val-in-termmodel} 设 $\Struct M(\Gamma^*)$ 是
+\olref{defn:termmodel} 的项模型，则 $\Value{t}{M(\Gamma^*)} = t$。
+\end{lem}
+\begin{proof} 
+ 对 $t$ 作归纳。归纳基础为 $t$ 是!!a{constant}的情形，此时结论直接来自
+ 项模型的定义。对归纳步骤，设 $t_1, \ldots, t_n$ 是满足
+ $\Value{t_i}{M(\Gamma^*)} = t_i$ 的闭项，且 $f$ 是 $n$ 元!!{function}。
+ 则
+\begin{align*}
+\Value{f(t_1,\ldots,t_n)}{M(\Gamma^*)} &= \Assign{f}{M(\Gamma^*)}(\Value{t_1}
+ {M(\Gamma^*)}, 
+\ldots, \Value{t_n}{M(\Gamma^*)}) \\
+&= \Assign{f}{M(\Gamma^*)}(t_1, \dots, t_n) \\
+&= f(t_1,\dots, t_n),
+\end{align*} 
+故由归纳法，等式对每个闭项~$t$ 都成立。
+\end{proof}
+}
+
+\iftag{FOL}{%
+\begin{explain}
+  \iftag{prvEx}{!!^a{structure}~$\Struct{M}$ 可能使存在量化
+    !!{sentence}~$\lexists[x][!A(x)]$ 为真，却不使它的任何实例~$!A(t)$
+    为真。}{}
+  \iftag{prvAll}{!!^a{structure}~$\Struct{M}$ 可能使全称量化
+    !!{sentence}~$\lforall[x][!A(x)]$ 的所有实例~$!A(t)$ 为真，却不使
+    $\lforall[x][!A(x)]$ 本身为真。}{} 原因是一般而言，$\Domain{M}$ 中
+  未必每个!!{element}都是某个闭项的值（$\Struct{M}$ 未必被闭项覆盖）。
+  这正是满足关系要通过变元赋值来定义的原因。但对项模型
+  ~$\Struct{M(\Gamma^*)}$ 而言无此必要，因为它被闭项覆盖。下一命题给出
+  这一事实。
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:quant-termmodel}
+设 $\Struct M(\Gamma^*)$ 是 \olref{defn:termmodel} 的项模型。
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ 当且仅当至少存在
+  一个闭项~$t$，使 $\Sat{M(\Gamma^*)}{!A(t)}$。}{}
+\tagitem{prvAll}{$\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ 当且仅当对所有
+  闭项~$t$ 都有 $\Sat{M(\Gamma^*)}{!A(t)}$。}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{%
+  \iftag{probEx}{留作习题。}{由 \olref[syn][ass]{prop:sat-quant}，
+    $\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ 当且仅当至少存在一个变元赋值
+    ~$s$，使 $\Sat{M(\Gamma^*)}{!A(x)}[s]$。由于
+    $\Domain{M(\Gamma^*)}$ 由~$\Lang{L}$ 的闭项组成，此条件又当且仅当至少
+    存在一个闭项~$t$，使 $s(x)=t$ 且
+    $\Sat{M(\Gamma^*)}{!A(x)}[s]$。由
+    \olref[fol][syn][ext]{prop:ext-formulas},
+    当 $s(x)=t$ 时，$\Sat{M(\Gamma^*)}{!A(x)}[s]$ 当且仅当
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$。又由
+    \olref[fol][syn][ass]{prop:sentence-sat-true}，因 $!A(t)$ 是句子，
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$ 当且仅当
+    $\Sat{M(\Gamma^*)}{!A(t)}$。}}{}
+\tagitem{prvAll}{%
+  \iftag{probAll}{留作习题。}{由 \olref[syn][ass]{prop:sat-quant}，
+    $\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ 当且仅当对每个变元赋值~$s$，
+    都有 $\Sat{M(\Gamma^*)}{!A(x)}[s]$。回忆
+    $\Domain{M(\Gamma^*)}$ 由~$\Lang{L}$ 的闭项组成；因此对每个闭项~$t$，
+    都有满足 $s(x)=t$ 的变元赋值，而任一变元赋值的 $s(x)$ 也都是某个闭项
+    ~$t$。由 \olref[fol][syn][ext]{prop:ext-formulas}，当 $s(x)=t$ 时，
+    $\Sat{M(\Gamma^*)}{!A(x)}[s]$ 当且仅当
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$。再由
+    \olref[fol][syn][ass]{prop:sentence-sat-true}，因 $!A(t)$ 是句子，
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$ 当且仅当
+    $\Sat{M(\Gamma^*)}{!A(t)}$。}}{}
+\end{tagenumerate}
+\end{proof}
+}{}
+
+\tagprob[FOL]{probEx,probAll}
+\begin{prob}
+补全 \olref[fol][com][mod]{prop:quant-termmodel} 的证明。
+\end{prob}
+\tagendprob
+
+\begin{lem}[真值引理]
+\ollabel{lem:truth} \iftag{FOL}{设 $!A$ 不含~$\eq$。则}{}
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ 当且仅当
+$!A \in \Gamma^*$。
+\end{lem}
+
+\begin{proof}
+对 $!A$ 作归纳，同时证明两个方向。
+\begin{enumerate}
+\tagitem{prvFalse}{\indcase{!A}{\lfalse}
+  {$\iftag{FOL}{\Sat/{M(\Gamma^*)}{\lfalse}}{\pSat/{v(\Gamma^*)}{\lfalse}}$
+    由满足关系的定义成立。另一方面，由于 $\Gamma^*$ 一致，
+    $\lfalse \notin \Gamma^*$。}}{}
+
+\tagitem{prvTrue}{\indcase{!A}{\ltrue}
+  {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\ltrue}$
+    由满足关系的定义成立。另一方面，$\Gamma^*$ 一致且!!{complete}，并且
+    $\Gamma^* \Proves \ltrue$，故 $\ltrue \in \Gamma^*$。}}{}
+
+\tagitem{FOL}{\indcase{!A}{R(t_1, \dots, t_n)}
+  {$\Sat{M(\Gamma^*)}{\Atom{R}{t_1, \dots, t_n}}$ 当且仅当
+    $\tuple{t_1, \dots, t_n} \in \Assign{R}{M(\Gamma^*)}$（由满足关系的
+    定义），又当且仅当 $R(t_1, \dots, t_n) \in \Gamma^*$（由
+    $\Struct M(\Gamma^*)$ 的构造）。}}{\indcase{!A}{p}{
+    $\pSat{v(\Gamma^*)}{p}$ 当且仅当 $\pAssign v(\Gamma^*)(p) = \True$
+    （由满足关系的定义），又当且仅当 $p \in \Gamma^*$（由
+    $\pAssign v(\Gamma^*)$ 的构造）。}}
+
+\tagitem{prvNot}{%
+  \indcase{!A}{\lnot !B}
+    {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$ 当且仅当
+    $\iftag{FOL}{\Sat/{M(\Gamma^*)}{!B}}{\pSat/{v(\Gamma^*)}{!B}}$（由满足
+    关系的定义）。由归纳假设，
+    $\iftag{FOL}{\Sat/{M(\Gamma^*)}{!B}}{\pSat/{v(\Gamma^*)}{!B}}$
+    当且仅当 $!B \notin \Gamma^*$。由于 $\Gamma^*$ 一致且!!{complete}，
+    $!B \notin \Gamma^*$ 当且仅当 $\lnot !B \in \Gamma^*$。}}{}
+
+\tagitem{prvAnd}{%
+\iftag{probAnd}{%
+  \indcase!{!A}{!B \land !C}{}}{%
+  \indcase{!A}{!B \land
+    !C}{$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$
+    当且仅当
+    $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!B}$ 且
+    $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$（由满足关系的
+    定义），又当且仅当 $!B \in \Gamma^*$ 且 $!C \in \Gamma^*$（由归纳
+    假设）。由 \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-and}，这又当且仅当
+    $(!B \land !C) \in \Gamma^*$。}}}{}
+
+\tagitem{prvOr}{%
+\iftag{probOr}{%
+  \indcase!{!A}{!B \lor !C}{}}{%
+  \indcase{!A}{!B \lor !C}
+    {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$
+    当且仅当 $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!B}$ 或
+    $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$（由满足关系的
+    定义），又当且仅当 $!B \in \Gamma^*$ 或 $!C \in \Gamma^*$（由归纳
+    假设）。由 \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-or}，这又当且仅当
+    $(!B \lor !C) \in \Gamma^*$。}}}{}
+  
+\tagitem{prvIf}{%
+\iftag{probIf}{%
+  \indcase!{!A}{!B \lif !C}{}}{%
+  \indcase{!A}{!B \lif !C}
+    {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$
+    当且仅当 $\iftag{FOL}{\Sat/{M(\Gamma^*)}}{\pSat/{v(\Gamma^*)}}{!B}$
+    不成立，或 $\iftag{FOL}{\Sat{M (\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$
+    成立（由满足关系的定义）；由归纳假设，这又当且仅当
+    $!B \notin \Gamma^*$ 或 $!C \in \Gamma^*$。由
+    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if}，这又当且仅当
+    $(!B \lif !C) \in \Gamma^*$。}}}{}
+
+\iftag{FOL}{%
+\tagitem{prvAll}{%
+  \iftag{probAll}{%
+    \indcase!{!A}{\lforall[x][!B(x)]}{}}{%
+    \indcase{!A}{\lforall[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ 当且仅当
+      对所有项~$t$ 都有 $\Sat{M(\Gamma^*)}{!B(t)}$
+      （\olref{prop:quant-termmodel}）。由归纳假设，这又当且仅当对所有项~$t$
+      都有 $!B(t) \in \Gamma^*$；再由
+      \olref[hen]{prop:saturated-instances}，这又当且仅当
+      $\lforall[x][!B(x)] \in \Gamma^*$。}}}{}
+
+\tagitem{prvEx}{%
+  \iftag{probEx}{%
+    \indcase!{!A}{\lexists[x][!B(x)]}{}}{%
+    \indcase{!A}{\lexists[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ 当且仅当
+      至少存在一个项~$t$，使 $\Sat{M(\Gamma^*)}{!B(t)}$
+      （\olref{prop:quant-termmodel}）。由归纳假设，这又当且仅当至少存在一个
+      项~$t$，使 $!B(t) \in \Gamma^*$。再由
+      \olref[hen]{prop:saturated-instances}，这又当且仅当
+      $\lexists[x][!B(x)] \in \Gamma^*$。}}}{}
+}{}
+\end{enumerate}
+\end{proof}
+
+
+\tagprob[FOL]{probOr,probAnd,probIf,probEx,probAll}
+
+\begin{prob}
+补全 \olref[fol][com][mod]{lem:truth} 的证明。
+\end{prob}
+
+\tagendprob
+
+\tagprob[notFOL]{probOr,probAnd,probIf}
+
+\begin{prob}
+补全 \olref[pl][com][mod]{lem:truth} 的证明。
+\end{prob}
+
+\tagendprob
+
+\end{document}

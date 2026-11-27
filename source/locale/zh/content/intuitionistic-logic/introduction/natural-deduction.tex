@@ -1,0 +1,243 @@
+% Part: intuitionistic-logic
+% Chapter: introduction
+% Section: natural-deduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{int}{int}{ntd}
+
+\olsection{自然演绎}
+
+去掉~$\FalseCl$ 规则的自然演绎，是直觉主义逻辑的一种标准!!{derivation}系统。
+这里重列这些规则，并用 BHK 解释说明其动机。对每条规则，都可以把它理解为：
+如果各前提有构造，那么结论也有构造。
+
+由于自然演绎!!{derivation}含有未解除假设，应当把从!!{undischarged}假设
+$\Gamma$ 得到~$!A$ 的这种!!a{derivation}，看作把所有~$!B \in \Gamma$
+的构造变换为~$!A$ 的一个构造的函数。如果存在一个从零个!!{undischarged}
+假设得到~$!A$ 的!!a{derivation}，那么按 BHK 解释，$!A$ 就有一个构造。
+不过，为便于讨论，在不需要~$\Gamma$ 时我们将略去它。
+
+假设~$!A$ 本身就是一个从!!{undischarged}假设~$!A$ 得到~$!A$ 的
+!!a{derivation}。这与 BHK 解释一致：构造上的恒等函数把~$!A$ 的任一构造
+变为~$!A$ 的一个构造。
+
+\subsection{合取}
+
+\begin{defish}
+\AxiomC{$!A$}
+\AxiomC{$!B$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!A \land !B$}
+\DisplayProof
+\hfill
+\begin{tabular}{l}
+\AxiomC{$!A \land !B$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!A$}
+\DisplayProof
+\\[3ex]
+\AxiomC{$!A \land !B$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!B$}
+\DisplayProof
+\end{tabular}
+\end{defish}
+
+假设分别有~$!A_1$ 与~$!A_2$ 的构造~$N_1$、$N_2$。于是也有
+$!A_1 \land !A_2$ 的一个构造，即有序对~$\tuple{N_1, N_2}$。
+
+按 BHK 解释，$!A_1 \land !A_2$ 的一个构造是有序对
+$\tuple{N_1, N_2}$。因此，假设已有这样一个有序对，就也有每个合取支的构造：
+$N_1$ 是~$!A_1$ 的构造，$N_2$ 是~$!A_2$ 的构造。
+
+\subsection{条件式}
+
+\begin{defish}
+  \AxiomC{$\Discharge{!A}{u}$}
+  \DeduceC{$!B$}
+  \DischargeRule{$\Intro{\lif}$}{u}
+  \UnaryInfC{$!A \lif !B$}
+  \DisplayProof
+\hfill
+  \AxiomC{$!A \lif !B$}
+  \AxiomC{$!A$}
+  \RightLabel{$\Elim{\lif}$}
+  \BinaryInfC{$!B$}
+  \DisplayProof
+\end{defish}
+
+如果有一个从!!{undischarged}假设~$!A$ 得到~$!B$ 的!!a{derivation}，
+就存在一个把~$!A$ 的构造变为~$!B$ 的构造的函数~$f$。同一个函数也是
+$!A \lif !B$ 的一个构造。因此，如果~$\Intro\lif$ 的前提在给定~$!A$
+构造的条件下有构造，那么它的结论~$!A \lif !B$ 也有构造。
+
+反过来，假设有~$!A$ 的构造~$N$ 与~$!A \lif !B$ 的构造~$f$。
+$!A \lif !B$ 的构造是把~$!A$ 的构造变为~$!B$ 的构造的函数。因此，
+$f(N)$ 是~$!B$ 的一个构造；也就是说，$\Elim\lif$ 的结论有构造。
+
+\subsection{析取}
+
+\begin{defish}
+\begin{tabular}{l}
+\AxiomC{$!A$}
+\RightLabel{\Intro{\lor}}
+\UnaryInfC{$!A \lor !B$}
+\DisplayProof
+\\[3ex]
+\AxiomC{$!B$}
+\RightLabel{\Intro{\lor}}
+\UnaryInfC{$!A \lor !B$}
+\DisplayProof
+\end{tabular}
+\hfill
+\AxiomC{$!A \lor !B$}
+\AxiomC{$\Discharge{!A}{n}$}
+\DeduceC{$!C$}
+\AxiomC{$\Discharge{!B}{n}$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lor}}{n}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\end{defish}
+
+如果有~$!A_i$ 的构造~$N_i$，就能把它变成~$!A_1 \lor !A_2$ 的构造
+$\tuple{i, N_i}$。反过来，假设已有~$!A_1 \lor !A_2$ 的一个构造，也就是
+有序对~$\tuple{i, N_i}$，其中~$N_i$ 是~$!A_i$ 的构造；还分别有把
+$!A_1$、$!A_2$ 的构造变为~$!C$ 构造的函数~$f_1$、$f_2$。于是
+$f_i(N_i)$ 是~$!C$ 的一个构造，也就是~$\Elim\lor$ 的结论的构造。
+
+\subsection{荒谬}
+
+\begin{defish}
+  \AxiomC{$\lfalse$}
+  \RightLabel{\FalseInt}
+  \UnaryInfC{$!A$}
+  \DisplayProof
+\end{defish}
+
+如果有一个从!!{undischarged}假设~$!B_1$、\dots、$!B_n$ 得到~$\lfalse$
+的!!a{derivation}，就存在一个函数~$f(M_1, \dots, M_n)$，它把
+$!B_1$、\dots、$!B_n$ 的构造变为~$\lfalse$ 的构造。由于~$\lfalse$
+没有构造，$!B_1$、\dots、$!B_n$ 不可能同时都有构造。因此，$f$ 也满足如下
+性质：\emph{如果}~$M_1$、\dots、$M_n$ 分别是~$!B_1$、\dots、$!B_n$
+的构造，\emph{那么}~$f(M_1, \dots, M_n)$ 是~$!A$ 的一个构造。
+
+\subsection{$\lnot$ 的规则}
+
+由于~$\lnot !A$ 定义为~$!A \lif \lfalse$，严格来说并不需要专门给
+$\lnot$ 规定规则。不过，如果写出这些规则，它们如下：
+
+\begin{defish}
+\AxiomC{$\Discharge{!A}{n}$}
+\noLine
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{n}
+\UnaryInfC{$\lnot !A$}
+\DisplayProof
+\hfill
+\AxiomC{$\lnot !A$}
+\AxiomC{$!A$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\DisplayProof
+\end{defish}
+
+
+\subsection{\usetoken{P}{derivation}示例}
+
+\begin{enumerate}
+\item $\Proves !A \lif (\lnot !A \lif \lfalse)$，即
+  $\Proves !A \lif ((!A \lif \lfalse) \lif \lfalse)$
+  \begin{prooftree}
+    \AxiomC{$\Discharge{!A}{2}$}
+    \AxiomC{$\Discharge{!A \lif \lfalse}{1}$}
+    \RightLabel{\Elim\lif}
+    \BinaryInfC{$\lfalse$}
+    \DischargeRule{\Intro\lif}{1}
+    \UnaryInfC{$(!A \lif \lfalse)\lif \lfalse$}
+    \DischargeRule{\Intro\lif}{2}
+    \UnaryInfC{$!A \lif ((!A \lif \lfalse) \lif \lfalse)$}
+  \end{prooftree}
+
+\item $\Proves ((!A \land !B) \lif !C) \lif (!A \lif (!B \lif !C))$
+  \begin{prooftree}
+    \AxiomC{$\Discharge{(!A \land !B) \lif !C}{3}$}
+    \AxiomC{$\Discharge{!A}{2}$}
+    \AxiomC{$\Discharge{!B}{1}$}
+    \RightLabel{\Intro\land}
+    \BinaryInfC{$!A \land !B$}
+    \RightLabel{\Elim\lif}
+    \BinaryInfC{$!C$}
+    \DischargeRule{\Intro\lif}{1}
+    \UnaryInfC{$!B \lif !C$}
+    \DischargeRule{\Intro\lif}{2}
+    \UnaryInfC{$!A \lif (!B \lif !C)$}
+    \DischargeRule{\Intro\lif}{3}
+    \UnaryInfC{$((!A \land !B) \lif !C) \lif (!A \lif (!B \lif !C))$}
+  \end{prooftree}
+
+\item $\Proves \lnot(!A \land \lnot !A)$，即
+  $\Proves (!A \land (!A \lif \lfalse))\lif \lfalse$
+  \begin{prooftree}
+    \AxiomC{$\Discharge{!A \land (!A \lif \lfalse)}{1}$}
+    \RightLabel{\Elim\land}
+    \UnaryInfC{$!A \lif \lfalse$}
+    \AxiomC{$\Discharge{!A \land (!A \lif \lfalse)}{1}$}
+    \RightLabel{\Elim\land}
+    \UnaryInfC{$!A$}
+    \RightLabel{\Elim\lif}
+    \BinaryInfC{$\lfalse$}
+    \DischargeRule{\Intro\lif}{1}
+    \UnaryInfC{$(!A \land (!A \lif \lfalse))\lif \lfalse$}
+  \end{prooftree}
+
+\item $\Proves \lnot\lnot(!A \lor \lnot !A)$，即
+  $\Proves ((!A \lor (!A \lif \lfalse))\lif \lfalse)\lif \lfalse$
+  \begin{prooftree}\hskip-3em
+    \AxiomC{$\Discharge{(!A \lor (!A \lif \lfalse))\lif \lfalse}{2}$}
+    \AxiomC{$\Discharge{(!A \lor (!A \lif \lfalse))\lif \lfalse}{2}$}
+    \AxiomC{$\Discharge{!A}{1}$}
+    \RightLabel{\Intro\lor}
+    \UnaryInfC{$!A \lor (!A \lif \lfalse)$}
+    \RightLabel{\Elim\lif}
+    \BinaryInfC{$\lfalse$}
+    \DischargeRule{\Intro\lif}{1}
+    \UnaryInfC{$!A \lif \lfalse$}
+    \RightLabel{\Intro\lor}
+    \UnaryInfC{$!A \lor (!A \lif \lfalse)$}
+    \RightLabel{\Elim\lif}
+    \insertBetweenHyps{\hskip -4em}
+    \BinaryInfC{$\lfalse$}
+    \DischargeRule{\Intro\lif}{2}
+    \UnaryInfC{$((!A \lor (!A \lif \lfalse))\lif \lfalse)\lif \lfalse$}
+  \end{prooftree}
+\end{enumerate}
+
+\begin{prop}
+  如果在直觉主义逻辑的自然演绎中~$\Gamma \Proves !A$，那么在经典逻辑中
+  也有~$\Gamma \Proves !A$。特别地，如果~$!A$ 是直觉主义定理，它也是
+  经典定理。
+\end{prop}
+
+\begin{proof}
+  每一条自然演绎规则也都是经典自然演绎中的规则，所以直觉主义逻辑中的每一个
+  !!{derivation}也是经典逻辑中的!!a{derivation}。
+\end{proof}
+
+\begin{prob}
+  在直觉主义逻辑中给出下列!!{formula}的!!{derivation}：
+  \begin{enumerate}
+    \item $(\lnot !A \lor !B) \lif (!A \lif !B)$
+    \item $\lnot\lnot\lnot !A \lif \lnot !A$
+    \item $\lnot\lnot (!A \land !B) \liff (\lnot\lnot !A\land \lnot \lnot !B)$
+    \item $\lnot (!A \lor !B) \liff (\lnot !A \land \lnot !B)$
+    \item $(\lnot !A \lor \lnot !B) \lif \lnot (!A \land !B)$
+    \item $\lnot\lnot ( !A \land !B) \lif  (\lnot\lnot !A \lor
+    \lnot\lnot !B)$
+  \end{enumerate}
+\end{prob}
+
+\end{document}

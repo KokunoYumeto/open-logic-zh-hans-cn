@@ -1,0 +1,108 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: sublogics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mvl}{syn}{sub}
+
+\olsection{作为~$\LogCL$ 子逻辑的多值逻辑}
+
+通常的多值逻辑都由这样一些矩阵定义：真值函数在参数属于
+$\{\True,\False\}$ 时与经典真值函数一致。具体而言，在这些逻辑中，若
+$x\in\{\True,\False\}$，则
+$\tf{\lnot}[\Log L](x)=\tf{\lnot}[\LogCL](x)$；若~$\star$ 是
+$\land$、$\lor$、$\lif$ 中任意一个，且
+$x,y\in\{\True,\False\}$，则
+$\tf{\star}[\Log L](x,y)=\tf{\star}[\LogCL](x,y)$。换言之，
+$\lnot$、$\land$、$\lor$ 和~$\lif$ 的真值函数限制在
+$\{\True,\False\}$ 上时，恰好就是经典真值函数。
+
+\begin{prop}\ollabel{prop:mvl-cl}
+  设多值逻辑~$\Log L$ 的语言包含联结词
+  $\lnot$、$\land$、$\lor$、$\lif$，且~$\True,\False\in V$。再设其
+  真值函数满足：
+  \begin{enumerate}
+    \item\ollabel{prop:not} 若~$x\in\{\True,\False\}$，则
+      $\tf{\lnot}[\Log L](x)=\tf{\lnot}[\LogCL](x)$；
+    \item\ollabel{prop:land} 若~$x,y\in\{\True,\False\}$，则
+      $\tf{\land}[\Log L](x,y)=\tf{\land}[\LogCL](x,y)$；
+    \item\ollabel{prop:lor} 若~$x,y\in\{\True,\False\}$，则
+      $\tf{\lor}[\Log L](x,y)=\tf{\lor}[\LogCL](x,y)$；
+    \item\ollabel{prop:lif} 若~$x,y\in\{\True,\False\}$，则
+      $\tf{\lif}[\Log L](x,y)=\tf{\lif}[\LogCL](x,y)$。
+  \end{enumerate}
+  若~$!A$ 是仅由命题变元和上述四个联结词构成的公式，且到~$V$ 的赋值
+  $\pAssign{v}$ 在每个命题变元~$\Obj p_i$ 上都取经典真值，即
+  $\pAssign{v}(\Obj p_i)\in\{\True,\False\}$，则
+  \[
+    \pValue{v}(!A)[\Log L]=\pValue{v}(!A)[\LogCL]
+  \]
+  。
+\end{prop}
+
+\begin{proof}
+  对~$!A$ 作归纳。
+  \begin{enumerate}
+  \item 若~$!A\ident\Obj p_i$ 是原子公式，则
+  $\pValue{v}(!A)[\Log L]=\pAssign{v}(\Obj p_i)
+  =\pValue{v}(!A)[\LogCL]$。
+  \item 若~$!A\ident\lnot !B$，则
+  \begin{align*}
+    \pValue{v}(!A)[\Log L]
+    &=\tf{\lnot}[\Log L](\pValue{v}(!B)[\Log L])
+      &&\text{由\olref[val]{defn:pValue}}\\
+    &=\tf{\lnot}[\Log L](\pValue{v}(!B)[\LogCL])
+      &&\text{由归纳假设}\\
+    &=\tf{\lnot}[\LogCL](\pValue{v}(!B)[\LogCL])
+      &&\text{由条件\olref{prop:not}，}\\
+    &&&\text{因为 $\pValue{v}(!B)[\LogCL]\in\{\True,\False\}$，}\\
+    &=\pValue{v}(!A)[\LogCL]
+      &&\text{由\olref[val]{defn:pValue}。}
+\end{align*}
+\item 若~$!A\ident(!B\land !C)$，则
+\begin{align*}
+  \pValue{v}(!A)[\Log L]
+  &=\tf{\land}[\Log L]
+    (\pValue{v}(!B)[\Log L],\pValue{v}(!C)[\Log L])
+    &&\text{由\olref[val]{defn:pValue}}\\
+  &=\tf{\land}[\Log L]
+    (\pValue{v}(!B)[\LogCL],\pValue{v}(!C)[\LogCL])
+    &&\text{由归纳假设}\\
+  &=\tf{\land}[\LogCL]
+    (\pValue{v}(!B)[\LogCL],\pValue{v}(!C)[\LogCL])
+    &&\text{由条件\olref{prop:land}，}\\
+  &&&\text{因为 $\pValue{v}(!B)[\LogCL],\pValue{v}(!C)[\LogCL]
+      \in\{\True,\False\}$，}\\
+  &=\pValue{v}(!A)[\LogCL]
+    &&\text{由\olref[val]{defn:pValue}。}
+\end{align*}
+\end{enumerate}
+当~$!A\ident(!B\lor !C)$ 或~$!A\ident(!B\lif !C)$ 时，证明类似。
+\end{proof}
+
+\begin{cor}
+  设多值逻辑~$\Log L$ 满足\olref{prop:mvl-cl}的条件，且
+  $\True\in V^+$、$\False\notin V^+$。在由命题变元和
+  $\lnot$、$\land$、$\lor$、$\lif$ 构成的公共公式片段上，有
+  ${\Entails[\Log L]}\subseteq{\Entails[\LogCL]}$。也就是说，若
+  $\Gamma\cup\{!B\}$ 中的公式都属于这一片段，且
+  $\Gamma\Entails[\Log L]!B$，则~$\Gamma\Entails[\LogCL]!B$。
+  特别地，$\Log L$ 在这一片段中的每个重言式也是经典重言式。
+\end{cor}
+
+\begin{proof}
+  证明其逆否命题。设~$\Gamma\Entails/[\LogCL]!B$。于是存在
+  !!a{valuation}~$\pAssign{v}\colon\PVar\to\{\True,\False\}$，使得
+  对所有~$!A\in\Gamma$ 都有~$\pValue{v}(!A)[\LogCL]=\True$，而
+  $\pValue{v}(!B)[\LogCL]=\False$。由于~$\True,\False\in V$，
+  $\pAssign{v}$ 也是~$\Log L$ 的一个!!{valuation}。由
+  \olref{prop:mvl-cl}，对所有~$!A\in\Gamma$ 都有
+  $\pValue{v}(!A)[\Log L]=\True$，并且
+  $\pValue{v}(!B)[\Log L]=\False$。再由~$\True\in V^+$ 且
+  $\False\notin V^+$，可得~$\pSat{v}{\Gamma}[\Log L]$ 而
+  $\pSat/{v}{!B}[\Log L]$。因此~$\Gamma\Entails/[\Log L]!B$。
+\end{proof}
+\end{document}

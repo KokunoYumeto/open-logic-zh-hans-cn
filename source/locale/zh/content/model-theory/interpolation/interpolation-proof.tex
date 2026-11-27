@@ -1,0 +1,191 @@
+% Part: model-theory
+% Chapter: interpolation
+% Section: interpolation-proof
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mod}{int}{prf}
+
+\olsection{Craig 插值定理}
+
+\begin{thm}[Craig 插值定理]
+\ollabel{thm:interpol}
+若 $\Entails !A \lif !B$，则存在!!a{sentence}~$!C$，使得
+$\Entails !A \lif !C$ 且 $\Entails !C \lif !B$，而且 $!C$ 中的
+每个!!{constant}、!!{function}和!!{predicate}（$\eq$ 除外）都同时
+出现在 $!A$ 与~$!B$ 中。!!{sentence}~$!C$ 称为 $!A$ 与~$!B$ 的
+\emph{插值式}。
+\end{thm}
+
+\begin{proof}
+设 $\Lang{L}_1$ 是 $!A$ 的语言，$\Lang{L}_2$ 是 $!B$ 的语言，令
+$\Lang{L}_0 = \Lang{L}_1 \cap \Lang{L}_2$。对每个
+$i \in \{0, 1, 2 \}$，向 $\Lang{L}_i$ 中加入无穷多个新
+!!{constant} $\Obj c_0, \Obj c_1, \Obj c_2, \dots$，所得语言记为
+$\Lang{L}'_i$。
+
+若 $!A$ 不可满足，则 $\lexists[x][\eq/[x][x]]$ 是插值式。若
+$\lnot !B$ 不可满足（因而 $!B$ 有效），则
+$\lexists[x][\eq[x][x]]$ 是插值式。因此还可假设 $!A$ 与
+$\lnot !B$ 都可满足。
+
+为证明插值定理的逆否命题，假设 $!A$ 与 $!B$ 没有插值式。换言之，
+假设 $\{!A\}$ 与 $\{\lnot !B\}$ 在 $\Lang{L}_0$ 中不可分离。
+
+目标是把序对 $(\{!A\}, \{\lnot!B\})$ 扩张成一个极大不可分离对（maximally inseparable pair）
+$(\Gamma^*, \Delta^*)$。令 $!A_0,!A_1,!A_2,\dots$ 枚举
+$\Lang{L}'_1$ 的!!{sentence}，令 $!B_0,!B_1,!B_2,\dots$ 枚举
+$\Lang{L}'_2$ 的!!{sentence}。对 $n \ge 0$，如下定义两个递增的
+!!{sentence}集序列 $(\Gamma_n, \Delta_n)$。先令
+$\Gamma_0 = \{!A\}$、$\Delta_0 = \{\lnot !B\}$。假设
+$(\Gamma_n, \Delta_n)$ 已定义，再如下定义 $\Gamma_{n+1}$ 与
+$\Delta_{n+1}$：
+\begin{enumerate}
+\item 若 $\Gamma_n \cup \{!A_n\}$ 与 $\Delta_n$ 在
+  $\Lang{L}'_0$ 中不可分离，则把 $!A_n$ 放入 $\Gamma_{n+1}$。
+  此外，若 $!A_n$ 是存在!!{formula} $\lexists[x][!S]$，则选取一个
+  不出现在 $\Gamma_n$、$\Delta_n$、$!A_n$ 或 $!B_n$ 中的新
+  !!{constant}~$c$，并把 $\Subst{!S}{c}{x}$ 放入
+  $\Gamma_{n+1}$。
+\item 若 $\Gamma_{n+1}$ 与 $\Delta_n \cup \{!B_n\}$ 在
+  $\Lang{L}'_0$ 中不可分离，则把 $!B_n$ 放入 $\Delta_{n+1}$。
+  此外，若 $!B_n$ 是存在!!{formula} $\lexists[x][!S]$，则选取一个
+  不出现在 $\Gamma_{n+1}$、$\Delta_n$、$!A_n$ 或 $!B_n$ 中的新
+  !!{constant}~$c$，并把 $\Subst{!S}{c}{x}$ 放入
+  $\Delta_{n+1}$。
+\end{enumerate}
+最后定义
+\begin{align*}
+  \Gamma^* & = \bigcup_{n\ge 0} \Gamma_n, &
+  \Delta^* & = \bigcup_{n\ge 0} \Delta_n.
+\end{align*}
+现在可以对~$n$ 作同步归纳，证明：
+\begin{enumerate}
+\item\ollabel{part-a} $\Gamma_n$ 与 $\Delta_n$ 在
+  $\Lang{L}'_0$ 中不可分离；
+\item\ollabel{part-b} $\Gamma_{n+1}$ 与 $\Delta_n$ 在
+  $\Lang{L}'_0$ 中不可分离。
+\end{enumerate}
+\olref{part-a} 的基础情形（base case）由 \olref[sep]{lem:sep1} 给出。对
+\olref{part-b}，须区分三种情形：
+\begin{enumerate}
+\item 若 $\Gamma_0 \cup \{!A_0\}$ 与 $\Delta_0$ 可分离，则
+  $\Gamma_1 = \Gamma_0$，此时 \olref{part-b} 就是
+  \olref{part-a}；
+\item 若 $\Gamma_1 = \Gamma_0 \cup \{!A_0\}$，则按构造，
+  $\Gamma_1$ 与 $\Delta_0$ 不可分离；
+\item 余下情形是 $!A_0$ 为存在式，因而
+  $\Gamma_1 = \Gamma_0 \cup
+  \{\lexists[x][!S], \Subst{!S}{c}{x}\}$。按构造，
+  $\Gamma_0 \cup \{\lexists[x][!S]\}$ 与 $\Delta_0$ 不可分离，
+  所以由 \olref[sep]{lem:sep2}，
+  $\Gamma_0 \cup \{\lexists[x][!S], \Subst{!S}{c}{x}\}$ 与
+  $\Delta_0$ 也不可分离。
+\end{enumerate}
+这就完成了上述 \olref{part-a} 与 \olref{part-b} 的归纳基础。现在证明
+归纳步骤。关于 \olref{part-a}：若
+$\Delta_{n+1} = \Delta_n \cup \{!B_n\}$，则按构造
+$\Gamma_{n+1}$ 与 $\Delta_{n+1}$ 不可分离（即使 $!B_n$ 是存在式，
+也可用 \olref[sep]{lem:sep2}）；若 $\Delta_{n+1} = \Delta_n$
+（因为 $\Gamma_{n+1}$ 与 $\Delta_n \cup \{!B_n\}$ 可分离），则使用
+\olref{part-b} 的归纳假设。关于 \olref{part-b} 的归纳步骤：若
+$\Gamma_{n+2} = \Gamma_{n+1} \cup \{!A_{n+1}\}$，则按构造
+$\Gamma_{n+2}$ 与 $\Delta_{n+1}$ 不可分离（即使 $!A_{n+1}$ 是
+存在式，也可用 \olref[sep]{lem:sep2}）；若
+$\Gamma_{n+2} = \Gamma_{n+1}$，则使用刚刚证明的
+\olref{part-a} 归纳情形。至此，对 \olref{part-a} 与
+\olref{part-b} 的归纳完成。
+
+由此可知 $\Gamma^*$ 与 $\Delta^*$ 不可分离；否则，由紧致性，存在
+$n \ge 0$ 使 $\Gamma_n$ 与 $\Delta_n$ 已可分离，这与
+\olref{part-a} 矛盾。特别地，$\Gamma^*$ 与 $\Delta^*$ 都一致：
+若前者或后者不一致，则分别可由
+$\lexists[x][\eq/[x][x]]$ 或 $\lforall[x][\eq[x][x]]$ 将二者分离。
+
+下面证明 $\Gamma^*$ 在 $\Lang{L}'_1$ 中极大一致；同理，
+$\Delta^*$ 在 $\Lang{L}'_2$ 中极大一致。对前者，设对某个
+$n \ge 0$，$!A_n \notin \Gamma^*$ 且
+$\lnot !A_n \notin \Gamma^*$。由 $!A_n \notin \Gamma^*$，
+$\Gamma_n \cup \{!A_n\}$ 与 $\Delta_n$ 可分离，故存在
+$!C \in \Lang{L}'_0$，同时满足
+\begin{align*}
+  \Gamma^* & \Entails !A_n \lif !C, &
+  \Delta^* & \Entails \lnot !C.
+\end{align*}
+同样，由 $\lnot !A_n \notin \Gamma^*$，存在
+$!C' \in \Lang{L}'_0$，同时满足
+\begin{align*}
+  \Gamma^* & \Entails \lnot !A_n \lif !C', &
+  \Delta^* & \Entails \lnot !C'.
+\end{align*}
+由命题逻辑，$\Gamma^* \Entails !C \lor !C'$ 且
+$\Delta^* \Entails \lnot (!C \lor !C')$，所以
+$!C \lor !C'$ 分离 $\Gamma^*$ 与 $\Delta^*$。类似论证表明
+$\Delta^*$ 也是极大的。
+
+最后证明 $\Gamma^* \cap \Delta^*$ 在 $\Lang{L}'_0$ 中极大一致。
+它显然一致，因为它是两个一致集的交。为证明极大性，任取
+$!S \in \Lang{L}'_0$。$\Gamma^*$ 在
+$\Lang{L}'_1 \supseteq \Lang{L}'_0$ 中极大，$\Delta^*$ 同样在
+$\Lang{L}'_2 \supseteq \Lang{L}'_0$ 中极大。因此，
+$!S \in \Gamma^*$ 或 $\lnot !S \in \Gamma^*$，并且
+$!S \in \Delta^*$ 或 $\lnot !S \in \Delta^*$。若
+$!S \in \Gamma^*$ 且 $\lnot !S \in \Delta^*$，则 $!S$ 会分离
+$\Gamma^*$ 与 $\Delta^*$；若 $\lnot !S \in \Gamma^*$ 且
+$!S \in \Delta^*$，则 $\lnot !S$ 会分离 $\Gamma^*$ 与
+$\Delta^*$。所以，或者
+$!S \in \Gamma^* \cap \Delta^*$，或者
+$\lnot !S \in \Gamma^* \cap \Delta^*$，从而
+$\Gamma^* \cap \Delta^*$ 是极大的。
+
+由于 $\Gamma^*$ 极大一致，它有一个模型~$\Struct{M}'_1$，其
+!!{domain} $\Domain{M'_1}$ 恰由解释各!!{constant}的元素
+$\Assign{c}{M'_1}$ 组成，这与完备性定理的证明相同
+（\olref[fol][com][cth]{thm:completeness}）。同理，$\Delta^*$ 有一个
+模型~$\Struct{M}'_2$，其!!{domain} $\Domain{M'_2}$ 由各!!{constant}
+的解释 $\Assign{c}{M'_2}$ 组成。
+
+从 $\Struct{M'_1}$ 中删去 $\Lang{L}'_1 \setminus \Lang{L}'_0$
+内各!!{constant}、!!{function}与!!{predicate}的解释，所得结构记为
+$\Struct{M_1}$；类似地得到 $\Struct{M_2}$。定义映射
+$h \colon M_1 \to M_2$，令
+$h(\Assign{c}{M'_1}) = \Assign{c}{M'_2}$。由于已经证明
+$\Gamma^* \cap \Delta^*$ 在 $\Lang{L}'_0$ 中极大一致，$h$ 是
+$\Lang{L}'_0$ 中的同构。这是因为，任意 $\Lang{L}'_0$-!!{sentence}
+或者同时属于 $\Gamma^*$ 与 $\Delta^*$，或者二者都不属于；因此，
+$\Assign{c}{M'_1} \in \Assign{P}{M'_1}$ 当且仅当
+$\Atom{P}{c} \in \Gamma^*$，当且仅当
+$\Atom{P}{c} \in \Delta^*$，又当且仅当
+$\Assign{c}{M'_2} \in \Assign{P}{M'_2}$。同构的其他条件也可类似证明。
+
+现在如下定义!!{language} $\Lang{L_1} \cup \Lang{L_2}$ 的模型
+$\Struct{M}$：
+\begin{enumerate}
+\item !!{domain} $\Domain{M}$ 就是 $\Domain{M_2}$，即所有
+  $\Assign{c}{M'_2}$ 组成的集合；
+\item 若!!a{predicate}~$P$ 属于
+  $\Lang{L_2} \setminus \Lang{L_1}$，则
+  $\Assign{P}{M} = \Assign{P}{M'_2}$；
+\item 若谓词~$P$ 属于 $\Lang{L}_1\setminus \Lang{L}_2$，则
+  $\Assign{P}{M} = h(\Assign{P}{M'_1})$，也就是说，
+  $\tuple{\Assign{c_1}{M'_2}, \dots, \Assign{c_n}{M'_2}} \in
+  \Assign{P}{M}$ 当且仅当
+  $\tuple{\Assign{c_1}{M'_1}, \dots, \Assign{c_n}{M'_1}} \in
+  \Assign{P}{M'_1}$；
+\item 若!!a{predicate}~$P$ 属于 $\Lang{L}_0$，则
+  $\Assign{P}{M} = \Assign{P}{M'_2} = h(\Assign{P}{M'_1})$；
+\item $\Lang{L}_1 \cup \Lang{L}_2$ 的!!^{function}以及其中的
+  !!{constant}均作类似处理。
+\end{enumerate}
+
+最后，对!!{formula}作归纳，即可证明：$\Struct{M}$ 在
+$\Lang{L}'_1$ 的所有!!{formula}上与 $\Struct{M'_1}$ 一致，并在
+$\Lang{L}'_2$ 的所有!!{formula}上与 $\Struct{M'_2}$ 一致。特别地，
+$\Struct{M} \Entails \Gamma^* \cup \Delta^*$，所以
+$\Struct{M} \Entails !A$ 且 $\Struct{M} \Entails \lnot!B$，从而
+$\not\Entails !A \lif !B$。Craig 插值定理（Craig's interpolation theorem）得证。
+\end{proof}
+
+\end{document}

@@ -1,0 +1,46 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: no-universal-function
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{nou}
+\olsection{不存在通用可计算函数}
+
+虽然存在一个对所有部分可计算函数通用的部分可计算函数，却不存在一个对
+所有全可计算函数通用的全可计算函数。
+
+\begin{thm}
+\ollabel{thm:no-univ}
+不存在通用的可计算函数。换言之，若全函数 $\fn{Un}'(k,x)$ 具有如下性质：
+对每个全可计算函数 $f(x)$，都存在自然数~$k$，使每个~$x$ 都满足
+$f(x)=\fn{Un}'(k,x)$，那么 $\fn{Un}'$ 不可计算。
+\end{thm}
+
+\begin{proof}
+证明是一次简单的对角化。若 $\fn{Un}'(k,x)$ 是全函数且可计算，则
+\[
+d(x) = \fn{Un}'(x, x) + 1
+\]
+也会是全可计算函数。然而根据定义，$d(k)\neq\fn{Un}'(k,k)$。因此，对
+每个 $k$，$d(x)$ 与~$\fn{Un}'(k,x)$ 至少在一个~$x$ 上取值不同，
+这个~$x$ 就是 $k$。
+\end{proof}
+
+\begin{explain}
+上面的\olref[uni]{thm:univ-comp}表明，可以避开这个对角化论证，但代价是
+容许通用函数为部分函数。也就是说，$\fn{Un}$ 对全可计算函数是通用的，
+只不过它不是全函数。对角化论证在部分函数的情形下不成立。
+\end{explain}
+
+\begin{prob}
+  为理解\olref{thm:no-univ}的证明中的对角化论证为何不适用于部分函数，
+  考察函数 $f(x)\simeq\fn{Un}(x,x)+1$。它是否部分可计算？若是，则它
+  有某个指标~$e$，即 $f(x)\simeq\fn{Un}(e,x)$。关于~$f(e)$ 能说
+  什么？
+\end{prob}
+
+
+\end{document}

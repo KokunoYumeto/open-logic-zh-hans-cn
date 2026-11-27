@@ -1,0 +1,86 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{nat}{int}
+
+\olsection{引言}
+
+自然演绎是一族!!{proof}系统，其中每个逻辑联结词或量词都有一对推理：
+一条“引入”该算子（!!a{introduction}规则），另一条“消去”该算子
+（!!a{elimination}规则）。例如，\Intro{\lif} 以形如~$!A \lif !B$ 的
+!!{formula}为结论，而 \Elim{\lif} 以形如~$!A \lif !B$ 的!!{formula}为前提。
+
+自然演绎最早的两个版本由格哈德·根岑（Gerhard Gentzen）和
+斯坦尼斯瓦夫·亚希科夫斯基（Stanisław Jaśkowski）在 20 世纪 30 年代提出。
+证明论工作者主要讨论根岑的系统；教学中使用最广的系统则源于亚希科夫斯基。
+在两种系统中，都可以从\emph{假设}开始；这些!!{formula}无需先被!!{prove}，
+却可以用来!!{proving}其他!!{formula}。整个!!{proof}可以依赖这类假设；
+由于它们尚未得到证明，该!!{proof}并不确立其结论（即它的
+\emph{终!!{formula}}），而只确立结论可由这些假设得出。
+
+有些推理规则的结论不再依赖某些假设；这种规则会“解除”假设。例如，
+\Intro{\lif} 规则把一个由假设~$!A$ 得到结论~$!B$ 的!!a{proof}作为前提，
+并以~$!A \lif !B$ 为结论。以~$!A \lif !B$ 结束的!!{proof}不再依赖~$!A$；
+假设~$!A$ 已被解除。在根岑的系统中，!!{proof}是!!{formula}树，假设是
+最上端的!!{formula}，而 \Intro{\lif} 之类的规则带有标签，用来指明解除哪些
+假设。在亚希科夫斯基的系统中，!!{proof}里依赖某个假设的部分会以某种方式
+划出，例如在竖线后缩进或置于方框内：在此被解除的假设~$!A$ 是框内首行，
+条件式的后件~$!B$ 是末行；\Intro{\lif} 的结论~$!A \lif !B$ 则写在框外。
+
+这些系统之所以称为“自然”演绎，是因为其推理规则仿照我们（至少是数学家）
+自然推理的方式。为了确立一个假设性结果（即条件式），先假定前件，再用它证明
+后件；这就是~\Intro{\lif}。已知条件式~$!A \lif !B$ 及其前件~$!A$ 时，
+推出~$!B$；这就是~\Elim{\lif}。为了说明在假设析取式~$!A \lor !B$ 时
+某个结论成立，我们使用分类证明；这就是~\Elim{\lor}。为了证明一般断言
+$\lforall[x][!A(x)]$，我们对任意的~$c$ 证明~$!A(c)$ 成立；这就是
+\Intro{\lforall}。其余规则依此类推。
+
+例如，下面是在根岑式自然演绎（Gentzen-style natural deduction）中对~$!A \lif (!A \lor !B)$ 的一个简单
+!!{proof}：
+\[
+\AxiomC{$\Discharge{!A}{x}$}
+\RightLabel{\Intro{\lor}}
+\UnaryInfC{$!A \lor !B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif (!A \lor !B)$}
+\DisplayProof
+\]
+它从假设~$!A$ 开始，用 \Intro{\lor} 推出~$!A \lor !B$，再用
+\Intro{\lif} 推出~$!A \lif (!A \lor !B)$。\Intro{\lif} 推理解除了
+假设~$!A$；标签~$x$ 表示的正是这一点。
+
+证明论工作者偏爱根岑最初的!!{formula}树系统，不过它的一种变体在证明论中
+也很重要。从假设~$\Gamma$ 得到~$!A$ 的!!^a{proof}表明~$!A$ 可由
+$\Gamma$ 得出，即 $\Gamma \Entails !A$。自然演绎的推理规则也可以自然地
+理解为关于这类蕴涵的陈述。例如，\Intro{\lif} 表示：若 $\Gamma + !A
+\Entails !B$，则 $\Gamma \Entails !A \lif !B$。因此，很自然会把规则直接
+表述为同时作用于推理规则各前提和结论中的假设及其所推出的结论，也就是说，让它们
+作用于相继式~$\Gamma \Sequent !A$。在这种系统中，上面的简单证明写作：
+\[
+\Axiom$x:!A \fCenter !A$
+\RightLabel{\Intro{\lor}}
+\UnaryInf$x:!A \fCenter !A \lor !B$
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInf$\fCenter !A \lif (!A \lor !B)$
+\DisplayProof
+\]
+可以看出，规则仍然相同：它们作用于~$\Sequent$ 右侧的!!{formula}；左侧的
+!!{formula}只是列出每一步所依赖的假设。
+
+全套!!{introduction}/!!{elimination}规则对本身还不足以得到经典逻辑的完备
+系统。还需要增加两条与~$\lfalse$ 有关的规则。第一条是“直觉主义荒谬规则”
+\FalseInt，亦称“爆炸原理”，它表示从~$\lfalse$ 可以推出任意式。第二条是
+经典间接证明原理~\FalseCl{}（或“经典矛盾规则”（classical contradiction rule））：若能从~$\lnot !A$
+!!{prove}~$\lfalse$，就已经!!{prove}了~$!A$。去掉~\FalseCl，所得系统适用于
+直觉主义逻辑；两条规则都去掉，所得系统称为“极小逻辑”（minimal logic）。
+
+下文讨论分别用于经典逻辑和直觉主义逻辑的根岑式自然演绎，即系统
+\Log{N1c} 和 \Log{N1i}。\Log{N2c} 和 \Log{N2i} 是相应的相继式系统；
+它们处理~$\Gamma \Sequent !A$，而不是单个!!{formula}~$!A$。
+
+\end{document}

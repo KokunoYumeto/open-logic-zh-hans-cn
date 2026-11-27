@@ -1,0 +1,84 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: S5-fmp
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{fil}{fmp}
+
+\olsection{\Log{K} 与 \Log{S5} 具有有限模型性质}
+
+\begin{defn}
+  若对任意!!a{formula}~$!A$，只要~$!A$ 在模态逻辑系统~$\Sigma$
+  的某个模型的某个世界处为真，它就在~$\Sigma$ 的某个\emph{有限}
+  模型的某个世界处为真，就称~$\Sigma$ 具有\emph{有限模型性质}。
+\end{defn}
+
+\begin{prop}\ollabel{prop:K-fmp}
+  \Log{K} 具有有限模型性质。
+\end{prop}
+
+\begin{proof}
+  \Log{K} 是在所有模型中有效的!!{formula}集；也就是说，任意模型都是
+  \Log{K} 的模型。若 $\mSat{M}{!A}[w]$，则由
+  \olref[fil]{thm:filtrations}，对~$\mModel{M}$ 通过~$!A$ 的子
+  !!{formula}集~$\Gamma$ 的任一过滤，都有
+  $\mSat{M^*}{!A}[{[w]}]$。任一!!{formula}都只有有限多个子
+  !!{formula}，所以~$\Gamma$ 有限。由
+  \olref[fin]{prop:filt-are-finite}，
+  $\card{W^*}\leq 2^n$，其中~$n$ 是~$\Gamma$ 中!!{formula}的个数。
+  又因~\Log{K} 对模型不加任何限制，$\mModel{M^*}$ 是一个
+  \Log{K}-模型。
+\end{proof}
+
+要用过滤证明逻辑~\Log{L} 具有有限模型性质，关键在于：
+\Log{L}-模型的过滤本身仍是~\Log{L}-模型。这通常需要相当多的工作，而且
+并非任一过滤都会得到~\Log{L}-模型。不过，对全关系模型而言，这一点仍然
+成立。
+
+\begin{prop}\ollabel{prop:univ-fin}
+  令~$\mClass{U}$ 为全关系模型类（见
+  \olref[frd][es5]{prop:S5=univ}），令
+  $\mClass{U}_\mathrm{Fin}$ 为所有有限全关系模型（finite universal model）组成的类。则任意
+  !!{formula}~$!A$ 在~$\mClass{U}$ 中有效，当且仅当它在
+  $\mClass{U}_\mathrm{Fin}$ 中有效。
+\end{prop}
+
+\begin{proof}
+  有限全关系模型当然是全关系模型，所以从左到右显然成立。反过来，设
+  $!A$ 在某个全关系模型~$\mModel{M}$ 的世界~$w$ 处为假。令
+  $\Gamma$ 包含~$!A$ 及其所有子公式；显然~$\Gamma$ 有限。取
+  $\mModel{M}$ 的一个过滤~$\mModel{M^*}$。由
+  \olref[fin]{prop:filt-are-finite}，$\mModel{M^*}$ 有限；由
+  \olref[fil]{thm:filtrations}，$!A$ 在~$\mModel{M^*}$ 的~$[w]$
+  处为假。还须注意~$\mModel{M^*}$ 也是全关系模型：任取~$u$、$v$，
+  由假设 $Ruv$；再由
+  \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R}，
+  $R^*[u][v]$。
+\end{proof}
+
+\begin{cor}\ollabel{cor:S5fmp}
+  \Log{S5} 具有有限模型性质。
+\end{cor}
+
+\begin{proof}
+  由 \olref[frd][es5]{prop:S5=univ}，若~$!A$ 在某个自反且欧几里得
+  模型的某个世界处为真，它就在某个全关系模型的某个世界处为真。由
+  \olref{prop:univ-fin}，它在某个有限全关系模型的某个世界处为真
+  （该模型可取为原模型通过~$!A$ 的子!!{formula}集所得的过滤）。
+  每个全关系模型也都是自反且欧几里得的；所以~$!A$ 在某个有限自反
+  欧几里得模型的某个世界处为真。
+\end{proof}
+
+\begin{prob}
+  证明：串行模型或自反模型的任一过滤仍分别是串行模型或自反模型。
+\end{prob}
+
+\begin{prob}
+  对某个对称（传递、欧几里得）模型，找出一个不对称（不传递、
+  非欧几里得）的过滤。
+\end{prob}
+
+\end{document}

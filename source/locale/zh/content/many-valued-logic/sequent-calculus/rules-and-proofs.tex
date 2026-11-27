@@ -1,0 +1,69 @@
+% Part: many-valued-logic
+% Chapter: sequent-calculus
+% Section: rules-and-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mvl}{seq}{rul}
+
+\olsection{规则与\usetoken{P}{derivation}}
+
+下文用~$\Gamma,\Delta,\Pi,\Lambda$ 表示由!!{sentence}组成的有限序列。
+
+\begin{defn}[相继式]
+\emph{$n$ 边相继式}是如下形式的表达式
+\[
+\Gamma_1 \nSequent \dots \nSequent \Gamma_n
+\]
+其中，每个~$\Gamma_i$ 都是由语言~$\Lang L$ 的!!{sentence}组成的有限序列
+（可以为空）。
+\end{defn}
+
+\begin{defn}[初始相继式]
+对语言中的任意!!{sentence}~$!A$，形如
+$!A\nSequent\dots\nSequent !A$ 的~$n$ 边相继式称为
+\emph{$n$ 边初始相继式}。
+
+若语言含有一个零位联结词~$\star$，即一个命题常项，那么还把相继式
+$\dots\nSequent\star\nSequent\dots$ 作为初始相继式：$\star$ 出现在与
+$\tf{\star}\in V$ 所确定的真值对应的位置，其余位置为空。
+\end{defn}
+
+对于~$n$ 值逻辑~$\Log{L}$ 的每个联结词，该联结词在~$\Log{L}$ 中可能取得
+的每个真值都有一条逻辑规则。$\Log{L}$ 的~$n$ 边相继式演算中的
+!!^{derivation}是由相继式组成的树：最上方的相继式是初始相继式，而位于一个
+或多个相继式下方的相继式，必须由~$\Log{L}$ 各联结词的一条推理规则正确推出。
+
+\begin{defn}[定理]
+!!^a{sentence}~$!A$ 称为~$n$ 值逻辑~$\Log{L}$ 的\emph{定理}，当且仅当
+下述~$n$ 边相继式有一个!!a{derivation}：在~$\Log{L}$ 的每个指定真值所对应
+的位置放置~$!A$，其余位置为空。若~$!A$ 是定理，记为
+$\Proves[\Log{L}] !A$；否则记为~$\Proves/[\Log{L}] !A$。
+\end{defn}
+
+\begin{defn}[!!^{derivability}]
+在~$n$ 值逻辑~$\Log{L}$ 中，!!^a{sentence}~$!A$
+\emph{!!{derivable}自}一个!!{sentence}集~$\Gamma$，记为
+$\Gamma\Proves[\Log{L}] !A$，当且仅当存在有限子集
+$\Gamma_0\subseteq\Gamma$，以及把~$\Gamma_0$ 中各!!{sentence}排成的一个序列
+$\Gamma_0'$，使下列相继式有一个!!a{derivation}：
+\[
+\Lambda_1\nSequent\dots\nSequent\Lambda_n.
+\]
+这里，若位置~$i$ 对应指定真值，则~$\Lambda_i$ 为~$!A$；否则
+$\Lambda_i$ 为~$\Gamma_0'$。若~$!A$ 不可从~$\Gamma$ !!{derivable}，记为
+$\Gamma\Proves/[\Log{L}] !A$。
+\end{defn}
+
+例如，三值~\L ukasiewicz 逻辑有一套三边相继式演算。在三边相继式
+$\Gamma\nSequent\Pi\nSequent\Delta$ 中，$\Gamma$ 对应~$\False$，
+$\Delta$ 对应~$\True$，而~$\Pi$ 对应~$\Undef$。公理为
+$!A\nSequent !A\nSequent !A$。由于只有~$\True$ 是指定真值，
+$\Gamma\Proves[\LogLuk[3]] !A$ 当且仅当相继式
+$\Gamma\nSequent\Gamma\nSequent !A$ 有一个!!a{derivation}。
+（若~$\Undef$ 也被指定，就需要
+$\Gamma\nSequent !A\nSequent !A$ 的一个!!a{derivation}。）
+
+\end{document}

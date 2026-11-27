@@ -1,0 +1,240 @@
+% Part: turing-machines
+% Chapter: undecidability
+% Section: trakhtenbrot
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{tur}{und}{tra}
+\olsection{Trakhtenbrot 定理}
+
+\begin{explain}
+  在\olref[rep]{sec}中，我们为图灵机~$M$ 和输入串~$w$ 定义了!!{sentence}
+  $!T(M,w)$ 与~$!E(M,w)$。随后在\olref[ver]{lem:valid-if-halt}和
+  \olref[ver]{lem:halt-if-valid}中证明：$!T(M,w)\lif !E(M,w)$ 有效，当且仅当
+  $M$ 以~$w$ 为输入启动后最终停机。由于停机问题不可判定，这说明一阶逻辑
+  !!{sentence}的有效性和可满足性不可判定
+  (\cref{tur:und:uns:thm:decision-prob,tur:und:uns:cor:undecidable-sat}).
+
+  不过，句子的有效性和可满足性是相对于任意!!{structure}定义的，无论结构有限
+  还是无限。人们可能猜想，判定一个!!a{sentence}在某个有限!!{structure}中是否
+  可满足（或者在所有有限!!{structure}中是否有效）会更容易。我们可以改造判定
+  问题不可解的证明，说明事实并非如此。
+
+  先回看\olref[ver]{lem:halt-if-valid}的证明。那里构造了~$!T(M,w)$ 的一个
+  模型~$\Struct M$，它准确描述机器~$M$ 以~$w$ 为输入启动后的运行。该模型的
+  论域是~$\Nat$，因而是无限的。但如果~$M$ 对输入~$w$ 确实停机，就可以用同样
+  的方法构造一个有限模型~$\Struct M'$。假设~$M$ 以~$w$ 为输入启动后运行~$k$
+  步停机。令~$N=\max(k,\len{w})+1$，并取集合~$\{0,\dots,N\}$ 为论域
+  $\Domain{M'}$；再令
+  \[
+    \Assign{\prime}{M'}(x) = 
+    \begin{cases}
+      x + 1 &\text{如果 $x<N$，}\\
+      N &\text{否则，}
+    \end{cases}
+  \]
+  并规定~$\tuple{x,y}\in\Assign{<}{M'}$ 当且仅当~$x<y$ 或~$x=y=N$。
+  $\Struct{M'}$ 的其他部分与~$\Struct M$ 完全相同。根据~$\Struct{M'}$ 的定义，
+  与\olref[ver]{lem:halt-if-valid}的证明一样，有~$\Sat{M'}{!T(M,w)}$。又因为
+  假设了~$M$ 对输入~$w$ 停机，所以~$\Sat{M'}{!E(M,w)}$。因此，
+  $\Struct{M'}$ 是~$!T(M,w)\land !E(M,w)$ 的一个有限模型（注意，这里用
+  $\land$ 取代了~$\lif$）。
+  
+  证明已完成一半：我们已经说明，如果~$M$ 对输入~$w$ 停机，那么
+  $!T(M,w)\land !E(M,w)$ 有一个有限模型。遗憾的是，逆命题不成立。也就是说，
+  有些图灵机对某个输入~$w$ 不停机，但~$!T(M,w)\land !E(M,w)$ 仍有有限模型。
+  例如，考虑只有一个状态~$q_0$ 和一条指令
+  $\delta(q_0,\TMblank)=\tuple{q_0,\TMblank,\TMstay}$ 的机器~$M$。它以空输入
+  $w=\emptyseq$ 启动后永不停机：它陷入无限循环，却既不改变纸带，也不移动
+  读写头。所有配置都相同（状态、读写头位置和纸带内容都相同）。可以定义一个
+  满足~$!T(M,\emptyseq)\land !E(M,\emptyseq)$ 的有限!!{structure}
+  $\Struct{M''}$（练习）。不过，我们可以适当修改~$!T(M,w)$，排除这样的
+  !!{structure}。
+
+  \begin{prob}
+    设~$M$ 是一台只有一个状态~$q_0$ 和一条指令
+    $\delta(q_0,\TMblank)=\tuple{q_0,\TMblank,\TMstay}$ 的图灵机。令
+    $\Domain{M''}=\{0,1,2\}$，
+    $\Assign{\prime}{M''}(0)=\Assign{\prime}{M''}(1)=1$，
+    $\Assign{\prime}{M''}(2)=2$，并令
+    $\Assign{<}{M''}=\{\tuple{0,1},\tuple{1,1},\tuple{2,2}\}$。定义
+    $\Assign{\Obj Q_{q_0}}{M''}$、$\Assign{\Obj S_{\TMblank}}{M''}$ 和
+    $\Assign{\Obj S_{\TMendtape}}{M''}$，使~$!T(M,\emptyseq)$ 与
+    $!E(M,\emptyseq)$ 为真，并解释它们为什么为真。提示：注意
+    $\delta(q_0,\TMendtape)$ 没有定义。应保证
+    \begin{align*}
+    & \Obj Q_{q_0}(\num{1}, \num{n}) \land \Obj S_{\TMendtape}(\num{0}, \num{n})
+      \land 
+      \lforall[x][(\num{0} < x \lif \Obj S_\TMblank(x, \num{n}))]
+      \text{\quad 对所有 $n\in\Nat$}\\
+    & \lexists[y][(\Obj Q_{q_0}(\num{0}, y) \land \Obj S_{\TMendtape}(\num{0}, y))]
+    \end{align*}
+    在~$\Struct{M''}$ 中都为真。
+  \end{prob}
+\end{explain}
+
+考虑下列描述图灵机~$M$ 对输入
+$w=\sigma_{i_1}\dots\sigma_{i_k}$ 运行情况的!!{sentence}：
+\begin{enumerate}
+\item 描述数与~$<$ 的公理（与\olref[rep]{sec}中~$!T(M,w)$ 的定义相同）。
+\item 描述输入配置的公理：与~$!T(M,w)$ 的定义相同。
+\item 描述从一个配置到下一个配置的转移的公理：
+
+在下文中，$!A(x,y)$ 的含义与前面相同，并令
+\[
+  !B(y) \ident \lforall[x][(x < y \lif \eq/[x][y])].
+\]
+\begin{enumerate}
+\item \ollabel{rep-right} 对每条指令
+  $\delta(q_i,\sigma)=\tuple{q_j,\sigma',\TMright}$，取!!{sentence}：
+\begin{align*}
+& \lforall[x][\lforall[y][(
+   (\Obj Q_{q_i}(x, y) \land \Obj S_{\sigma}(x, y)) \lif {}]] \\
+&\qquad   (\Obj Q_{q_j}(x', y') \land \Obj S_{\sigma'}(x, y') \land
+!A(x, y) \land !B(y')))
+\end{align*}
+\item \ollabel{rep-left} 对每条指令
+  $\delta(q_i,\sigma)=\tuple{q_j,\sigma',\TMleft}$，取!!{sentence}
+\begin{align*}
+& \lforall[x][\lforall[y][
+    ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
+& \qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x', y') \land
+!A(x', y) \land !B(y'))) \land {}\\
+& \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+    y)) \lif {}]\\
+& \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},
+  y') \land !A(\num{0}, y) \land !B(y')))
+\end{align*}
+\item \ollabel{rep-stay} 对每条指令
+  $\delta(q_i,\sigma)=\tuple{q_j,\sigma',\TMstay}$，取!!{sentence}：
+\begin{align*}
+& \lforall[x][\lforall[y][(
+   (\Obj Q_{q_i}(x, y) \land \Obj S_{\sigma}(x, y)) \lif {}]] \\
+&\qquad (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x, y') \land
+!A(x, y) \land !B(y')))
+\end{align*}
+\end{enumerate}
+可以看到，描述~$M$ 的转移的这些!!{sentence}，与~$!T(M,w)$ 中对应的
+!!{sentence}相同，只是在末尾加入了~$!B(y')$。$!B(y')$ 保证“下一个”配置的
+编号~$y'$ 不同于此前所有编号~$\Obj 0$、$\Obj 0'$、\dots。
+% \item Sentences that express consistency conditions:
+% \begin{enumerate}
+%   \item\ollabel{rep-con-symb}%
+%   !!^a{sentence} that says that no square can have more than one
+%   symbol on it at any given time:
+%   \[\lforall[x][\lforall[y][(\Obj S_{\sigma}(x, y) \lif \lnot \Obj
+%   S_{\sigma'}(x, y))]],\]
+%   for every pair $\sigma \neq \sigma'$ of tape symbols of~$T$.
+%   \item\ollabel{rep-con-state}%
+%   !!^a{sentence} that says that $M$ cannot be in more than one state
+%   at any given time:
+%   \[\lforall[x][\lforall[y][(\Obj Q_{q}(x, y) \lif
+%   \lforall[z][\lnot \Obj
+%   Q_{q'}(z, y))]],\]
+%   for every pair $q \neq q'$ of states of~$T$.
+%   \item\ollabel{rep-con-tape}%
+%   !!^a{sentence} that says that $M$ cannot be on more than one tape
+%   square at any given time:
+%   \[\lforall[x][\lforall[y][(\Obj Q_{q}(x, y) \lif
+%   \lforall[z][\eq/[z][y]\lif \lnot \Obj
+%   Q_{q'}(z, y))]],\]
+%   for every pair $q$, $q'$ of states of~$T$.
+% \end{enumerate}
+\end{enumerate}
+令~$!T'(M,w)$ 为针对图灵机~$M$ 和输入~$w$ 的上述所有!!{sentence}的合取。
+
+\begin{lem}\ollabel{lem:halts-sat}
+  如果~$M$ 以~$w$ 为输入启动后停机，则
+  $!T'(M,w)\land !E(M,w)$ 有一个有限模型。
+\end{lem}
+
+\begin{proof}
+  除下列规定外，令~$\Struct{M'}$ 与\olref[ver]{lem:halt-if-valid}证明中的
+  结构相同：
+  \begin{align*}
+    \Domain{M'} & = \{0, \dots, N\},\\
+    \Assign{\prime}{M'}(x) & = 
+    \begin{cases}
+      x + 1 &\text{如果 $x<N$，}\\
+      N &\text{否则，}
+    \end{cases} \\
+    \tuple{x,y} \in \Assign{<}{M'} &\text{当且仅当 $x<y$ 或 $x=y=N$，}
+  \end{align*}
+  其中~$N=\max(k,\len{w})+1$，而~$k$ 是使~$M$ 以~$w$ 为输入启动后运行~$k$
+  步即已停机的最小数。验证
+  $\Sat{M'}{!T'(M,w)\land !E(M,w)}$ 留作练习。
+\end{proof}
+
+\begin{prob}
+  证明~$\Sat{M'}{!T'(M,w)\land !E(M,w)}$，从而补全
+  \olref[tur][und][tra]{lem:halts-sat}的证明。
+\end{prob}
+
+\begin{lem}\ollabel{lem:sat-halts}
+  如果~$!T'(M,w)\land !E(M,w)$ 有一个有限模型，则~$M$ 以~$w$ 为输入启动后
+  停机。
+\end{lem}
+
+\begin{proof}
+  证明其逆否命题。假设~$M$ 以~$w$ 为输入启动后不停机。如果
+  $!T'(M,w)\land !E(M,w)$ 根本没有模型，结论已经成立。因此，假设
+  $\Struct M$ 是~$!T'(M,w)\land !E(M,w)$ 的一个模型。我们要证明它不可能
+  是有限的。
+  
+  与\olref[ver]{lem:config}中一样，可以证明：如果~$M$ 以~$w$ 为输入启动后，
+  在第~$n$ 步之前尚未停机，那么
+  $!T'(M,w)\Entails !C(M,w,n)\land !B(\num{n})$。由于~$M$ 以~$w$ 为输入
+  启动后不停机，所以对所有~$n\in\Nat$ 都有
+  $!T'(M,w)\Entails !C(M,w,n)\land !B(\num{n})$。注意，由
+  \olref[rep]{prop:mlessk}，对所有~$k<n$，
+  $!T'(M,w)\Entails \num{k}<\num{n}$。此外，
+  $!B(\num{n})\Entails \num{k}<\num{n}\lif
+  \eq/[\num{k}][\num{n}]$。所以，对所有~$k<n$，都有
+  $\Sat{M}{\eq/[\num{k}][\num{n}]}$；也就是说，无穷多个项~$\num{k}$ 在
+  $\Struct M$ 中必须具有彼此不同的值。这要求~$\Domain M$ 为无限集，故
+  $\Struct M$ 不可能是~$!T'(M,w)\land !E(M,w)$ 的有限模型。
+\end{proof}
+
+\begin{prob}
+  证明：如果~$M$ 以~$w$ 为输入启动后，在第~$n$ 步之前尚未停机，那么
+  $!T'(M,w)\Entails !B(\num{n})$；由此补全
+  \olref[tur][und][tra]{lem:sat-halts}的证明。
+\end{prob}
+
+\begin{thm}[Trakhtenbrot 定理]
+  \ollabel{thm:trakhtenbrodt}
+  任意给定的一阶逻辑!!{sentence}是否有有限模型（即是否有限可满足），是不可
+  判定的。
+\end{thm}
+
+\begin{proof}
+  假设存在一台判定有限可满足性（finite satisfiability）问题的图灵机~$F$。那么，给定任意图灵机~$M$
+  和输入~$w$，就可以计算句子~$!T'(M,w)\land !E(M,w)$，再用~$F$ 判定它是否
+  有有限模型。由
+  \cref{tur:und:tra:lem:halts-sat,tur:und:tra:lem:sat-halts}，它有有限模型当且
+  仅当~$M$ 以~$w$ 为输入启动后停机。因此，可以用~$F$ 解决停机问题；而我们
+  已知停机问题不可解。
+\end{proof}
+
+\begin{cor}\ollabel{cor:fproof-incomp}%
+  不存在对\emph{有限}有效性（finite validity）既可靠又完备的!!{derivation}系统；也就是说，
+  不存在这样的!!a{derivation}系统：$\Proves !B$ 当且仅当对每个有限
+  !!{structure}~$\Struct M$ 都有~$\Sat{M}{!B}$。
+\end{cor}
+
+\begin{proof}
+  留作练习。
+\end{proof}
+
+\begin{prob}
+  证明\olref[tur][und][tra]{cor:fproof-incomp}。注意，$!B$ 在每个有限
+  !!{structure}中都得到满足，当且仅当~$\lnot !B$ 不是有限可满足的。说明有限
+  可满足性为什么在\olref[tur][und][uns]{thm:valid-ce}所述的意义下是半可判定
+  的。由此论证：如果存在一个针对有限有效性的!!a{derivation}系统，那么有限
+  可满足性将是可判定的。
+\end{prob}
+
+
+\end{document}

@@ -1,0 +1,198 @@
+% Part: intuitionistic-logic
+% Chapter: tableaux
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{int}{tab}{sou}
+
+\olsection{直觉主义\usetoken{P}{tableau}的可靠性}
+
+\begin{explain}
+  为证明直觉主义!!{tableau}可靠，必须证明：若
+  \[
+  \sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1], \sFmla{\False}{!A}[1]
+  \]
+  有一棵闭合!!{tableau}，则 $!B_1,\dots,!B_n\Entails !A$。证明其逆否
+  命题更容易：若存在模型~$\mModel{M}$ 和世界~$w$，使所有
+  $i=1,\dots,n$ 都满足 $\mSat{M}{!B_i}[w]$，但
+  $\mSat/{M}{!A}[w]$，则任何相应!!{tableau}都不可能闭合。这样的反模型
+  表明语义树的初始假设可满足。证明策略是说明：只要!!a{tableau}某个分支
+  上的全部前缀!!{formula}可满足，应用任何规则后，至少有一个扩展分支仍可
+  满足。由于闭合分支不可满足，可满足前缀公式集的任何!!{tableau}都至少有
+  一个开放分支。
+
+  为在直觉主义情形中使用这一策略，必须把“可满足”的定义扩展到关系模型与
+  前缀。完成这一步后，证明便很直接。
+\end{explain}
+
+\begin{defn}
+  设 $P$ 是一个前缀集，即
+  $P\subseteq(\PosInt)^*\setminus\{\emptyseq\}$，并设
+  $\mModel{M}$ 是一个模型。若只要 $\sigma$ 与~$\sigma.n$ 都属于~$P$，
+  就有 $Rf(\sigma)f(\sigma.n)$，则称函数 $f\colon P\to W$ 是~$P$ 在
+  $\mModel{M}$ 中的一个\emph{解释}。
+
+  相对于前缀集~$P$ 的一个解释，可以定义：
+  \begin{enumerate}
+  \item $\mModel{M}$ 满足 $\sFmla{\True}{!A}[\sigma]$ 当且仅当
+    $\mSat{M}{!A}[f(\sigma)]$.
+  \item $\mModel{M}$ 满足 $\sFmla{\False}{!A}[\sigma]$ 当且仅当
+    $\mSat/{M}{!A}[f(\sigma)]$.
+  \end{enumerate}
+\end{defn}
+
+注意，由于 $R$ 自反且传递，而 $\sigma.{*}$ 表示 $\sigma$、
+$\sigma.n_1$、$\sigma.n_1.n_2$、$\dots$ 等任一延长，所以还有
+$Rf(\sigma)f(\sigma.{*})$。
+
+\begin{defn}
+  设 $\Gamma$ 是一个前缀!!{formula}集，$P(\Gamma)$ 是其中出现的前缀集。
+  若 $f$ 是~$P(\Gamma)$ 在~$\mModel{M}$ 中的一个解释，并且
+  $\mModel{M}$ 相对于~$f$ 满足~$\Gamma$ 中的每个前缀!!{formula}，就称
+  $\mModel{M}$ 相对于~$f$ 满足~$\Gamma$，记作
+  $\mSat{M}{\Gamma}[f]$。$\Gamma$ \emph{可满足}，当且仅当存在模型
+  $\mModel{M}$ 与~$P(\Gamma)$ 的解释~$f$，使
+  $\mSat{M}{\Gamma}[f]$。
+\end{defn}
+
+\begin{prop}
+  若对某个!!{formula}~$!A$ 与前缀~$\sigma$，$\Gamma$ 同时含有
+  $\sFmla{\True}{!A}[\sigma]$ 和
+  $\sFmla{\False}{!A}[\sigma.{*}]$，或者它含有
+  $\sFmla{\True}{\lfalse}[\sigma]$，则 $\Gamma$ 不可满足。
+\end{prop}
+
+\begin{proof}
+  由于总有 $\mSat/{M}{\lfalse}[f(\sigma)]$，任何含有
+  $\sFmla{\True}{\lfalse}[\sigma]$ 的~$\Gamma$ 都不可满足。
+
+  也不可能存在模型~$\mModel{M}$ 与~$P(\Gamma)$ 的解释~$f$，使其同时
+  满足另两个带符号公式。事实上，若
+  $\mSat{M}{!A}[f(\sigma)]$，则因
+  $Rf(\sigma)f(\sigma.{*})$，由
+  \olref[sem][rel]{prop:true-monotonic} 可得
+  $\mSat{M}{!A}[f(\sigma.{*})]$。这与
+  $\mSat/{M}{!A}[f(\sigma.{*})]$ 矛盾。
+\end{proof}
+
+\begin{thm}[可靠性]
+  \ollabel{thm:tableau-soundness}
+  若 $\Gamma$ 有一棵闭合!!{tableau}，则 $\Gamma$ 不可满足。
+\end{thm}
+
+\begin{proof}
+称!!a{tableau}的一个分支可满足，当且仅当该分支上的!!{signed formula}集
+可满足；若!!a{tableau}至少含有一个可满足分支，就称它可满足。
+
+我们证明：用任一推理规则扩展一棵可满足!!{tableau}，所得!!{tableau}仍然
+可满足。由此即可证明定理：任何闭合!!{tableau}都是从只含~$\Gamma$ 中假设的
+!!{tableau}出发，经应用推理规则得到的。因此，若 $\Gamma$ 可满足，它的任何
+!!{tableau}都可满足。然而闭合!!{tableau}显然不可满足，因为它的所有分支都
+闭合，而闭合分支不可满足。
+
+设有一棵可满足!!{tableau}，即它至少有一个可满足分支。应用推理规则，要么在
+某个分支上添加!!{signed formula}，要么把分支一分为二。若该树有一个未被此次
+规则应用扩展的可满足分支，该分支在扩展后的树中仍然可满足，故扩展后的树可
+满足。因此，只须考察规则应用于可满足分支的情形。
+
+令 $\Gamma$ 为该分支上的!!{signed formula}集，并令
+$\sFmla{S}{!A}[\sigma]\in\Gamma$ 为规则所应用的!!{signed formula}。若规则
+不产生分支，就须证明扩展后的分支，即 $\Gamma$ 与规则结论的并集，仍可满足。
+若规则产生两个分支，就须证明所得两个分支中至少有一个可满足。
+\begin{enumerate}
+\item 对 $\sFmla{\True}{\lnot !B}[\sigma]\in\Gamma$ 应用
+  $\TRule{\True}{\lnot}$ 扩展分支。扩展后的分支含有
+  $\Gamma\cup\{\sFmla{\False}{!B}[\sigma.{*}]\}$。设
+  $\mSat{M}{\Gamma}[f]$。特别地，
+  $\mSat{M}{\lnot !B}[f(\sigma)]$。于是，对任何满足
+  $Rf(\sigma)w$ 的~$w$，都有 $\mSat/{M}{!B}[w]$；其中包括
+  $f(\sigma.{*})$。所以，$\mModel{M}$ 相对于~$f$ 满足
+  $\sFmla{\False}{!B}[\sigma.{*}]$。
+\item 对 $\sFmla{\False}{\lnot !B}[\sigma]\in\Gamma$ 应用
+  $\TRule{\False}{\lnot}$ 扩展分支：习题。
+\item 对 $\sFmla{\True}{!B\land !C}[\sigma]\in\Gamma$ 应用
+  $\TRule{\True}{\land}$ 扩展分支，在该分支上产生两个新的
+  !!{signed formula}：$\sFmla{\True}{!B}[\sigma]$ 与
+  $\sFmla{\True}{!C}[\sigma]$。设 $\mSat{M}{\Gamma}[f]$；特别地，
+  $\mSat{M}{!B\land !C}[f(\sigma)]$。于是
+  $\mSat{M}{!B}[f(\sigma)]$ 且
+  $\mSat{M}{!C}[f(\sigma)]$。这意味着 $\mModel{M}$ 相对于~$f$
+  同时满足 $\sFmla{\True}{!B}[\sigma]$ 与
+  $\sFmla{\True}{!C}[\sigma]$。
+\item 对 $\sFmla{\False}{!B\lor !C}[\sigma]\in\Gamma$ 应用
+  $\TRule{\False}{\lor}$ 扩展分支：习题。
+\item 对 $\sFmla{\False}{!B\lif !C}[\sigma]\in\Gamma$ 应用
+  $\TRule{\False}{\lif}$ 扩展分支。该分支上产生两个新的
+  !!{signed formula}：$\sFmla{\True}{!B}[\sigma.n]$ 与
+  $\sFmla{\False}{!C}[\sigma.n]$，其中 $\sigma.n$ 是该分支上的
+  新前缀，即 $\sigma.n\notin P(\Gamma)$。
+  
+  由于 $\Gamma$ 可满足，存在模型 $\mModel{M}$ 与~$P(\Gamma)$ 的解释~$f$，
+  使 $\mSat{M}{\Gamma}[f]$；特别地，
+  $\mSat/{M}{!B\lif !C}[f(\sigma)]$。须证明
+  $\Gamma\cup\{\sFmla{\True}{!B}[\sigma.n],
+  \sFmla{\False}{!C}[\sigma.n]\}$ 可满足。为此，如下定义
+  $P(\Gamma)\cup\{\sigma.n\}$ 的解释。
+
+  由 $\mSat/{M}{!B\lif !C}[f(\sigma)]$，存在 $w\in W$，使
+  $Rf(\sigma)w$、$\mSat{M}{!B}[w]$ 且
+  $\mSat/{M}{!C}[w]$。令 $f'$ 与~$f$ 相同，唯独
+  $f'(\sigma.n)=w$。由于 $f'(\sigma)=f(\sigma)$ 且 $Rf(\sigma)w$，
+  有 $Rf'(\sigma)f'(\sigma.n)$，故 $f'$ 是
+  $P(\Gamma)\cup\{\sigma.n\}$ 的解释。显然
+  $\mSat{M}{!B}[f'(\sigma.n)]$ 且
+  $\mSat/{M}{!C}[f'(\sigma.n)]$。又因对每个
+  $\sigma'\in P(\Gamma)$ 都有 $f(\sigma')=f'(\sigma')$，所以
+  $\mSat{M}{\Gamma}[f']$。因此，$\mModel{M}$ 相对于~$f'$ 满足
+  $\Gamma\cup\{\sFmla{\True}{!B}[\sigma.n],
+  \sFmla{\False}{!C}[\sigma.n]\}$。
+\end{enumerate}
+现在考察产生两个分支的各种推理。
+\begin{enumerate}
+\item 对 $\sFmla{\False}{!B\land !C}[\sigma]\in\Gamma$ 应用
+  $\TRule{\False}{\land}$ 扩展分支，得到两个分支：左分支经由
+  $\sFmla{\False}{!B}[\sigma]$ 继续，右分支经由
+  $\sFmla{\False}{!C}[\sigma]$ 继续。设
+  $\mSat{M}{\Gamma}[f]$；特别地，
+  $\mSat/{M}{!B\land !C}[f(\sigma)]$。于是
+  $\mSat/{M}{!B}[f(\sigma)]$ 或
+  $\mSat/{M}{!C}[f(\sigma)]$。前一种情形下，$\mModel{M}$ 相对于~$f$
+  满足 $\sFmla{\False}{!B}[\sigma]$，故左分支可满足；后一种情形下，
+  它满足 $\sFmla{\False}{!C}[\sigma]$，故右分支可满足。
+\item 对 $\sFmla{\True}{!B\lor !C}[\sigma]\in\Gamma$ 应用
+  $\TRule{\True}{\lor}$ 扩展分支：习题。
+\item 对 $\sFmla{\True}{!B\lif !C}[\sigma]\in\Gamma$ 应用
+  $\TRule{\True}{\lif}$ 扩展分支：习题。
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+完成 \olref[int][tab][sou]{thm:tableau-soundness} 的证明。
+\end{prob}
+
+\begin{cor}
+\ollabel{cor:entailment-soundness}
+若 $\Gamma\Proves !A$，则 $\Gamma\Entails !A$。
+\end{cor}
+
+\begin{proof}
+  若 $\Gamma\Proves !A$，则对某些 $!B_1,\dots,!B_n\in\Gamma$，集合
+  $\Delta=\{\sFmla{\False}{!A}[1],\sFmla{\True}{!B_1}[1],
+  \dots,\sFmla{\True}{!B_n}[1]\}$ 有一棵闭合!!{tableau}。须证明
+  $\Gamma\Entails !A$。反设不然，则存在 $\mModel{M}$ 与~$w$，使
+  $i=1,\dots,n$ 时均有 $\mSat{M}{!B_i}[w]$，但
+  $\mSat/{M}{!A}[w]$。令 $f(1)=w$；则 $f$ 是~$P(\Delta)$ 在
+  $\mModel{M}$ 中的一个解释，且 $\mModel{M}$ 相对于~$f$ 满足
+  $\Delta$。然而由 \olref{thm:tableau-soundness}，$\Delta$ 因有闭合
+  !!{tableau}而不可满足，矛盾。因此必有 $\Gamma\Entails !A$。
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+若 $\Proves !A$，则 $!A$ 在所有模型中都为真。
+\end{cor}
+
+\end{document}

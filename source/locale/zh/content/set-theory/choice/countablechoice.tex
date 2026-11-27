@@ -1,0 +1,135 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{choice}{countablechoice}
+\olsection{可数选择公理}
+
+完全不使用选择公理或良序公理，也很容易证明：
+
+\begin{lem}[在 $\Zminus$ 中]
+每个有限集都有选择函数。
+\end{lem}
+
+\begin{proof}
+设 $a=\{b_1,\ldots,b_n\}$。为简单起见，假定每个
+$b_i\neq\emptyset$。于是存在对象 $c_1,\ldots,c_n$，使
+$c_1\in b_1,\ldots,c_n\in b_n$。由
+\olref[z][pairs]{prop:pairsconsequences}，集合
+$\{\langle b_1,c_1\rangle,\ldots,\langle b_n,c_n\rangle\}$ 存在；
+它就是 $a$ 的选择函数。
+\end{proof}
+
+但一考虑无限集，事情就不再清楚。例如，考察上面结论的这个“最小”推广：
+
+\begin{defish}
+\emph{可数选择公理（countable choice）。}每个\emph{可数}集合都有选择函数。
+\end{defish}
+
+这是选择公理的一个特殊情形。事实表明，人们曾相当频繁地调用这一原则，却
+显然没有意识到自己正在使用它。下面给出两个很好的例子。\footnote{例子取自
+\citet[\S9.4]{Potter2004} 和卢卡·因库尔瓦蒂（Luca Incurvati）。}
+
+\begin{ex}
+一个自然想法是：对任意集合 $A$，要么 $\cardle{\omega}{A}$，要么对某个
+$n\in\omega$ 有 $\cardeq{A}{n}$。这是表达“每个集合非有限即无限”这一直观
+想法的一种方式。康托尔和许多其他数学家都曾未经证明便作出这一断言。由于
+我们比较谨慎，已经在
+\olref[cardinals][classing]{generalinfinitycharacter} 中证明了它。不过，
+那里的工作是在 $\ZFC$ 中进行的，因为我们假定任意集合 $A$ 都可良序化，
+从而保证 $\card{A}$ 存在。也就是说，我们明确假定了选择公理。
+
+事实上，\citet{Dedekind1888} 曾给出如下证明：
+
+\begin{thm}[在 $\Zminus+\text{可数选择公理}$ 中]
+对任意 $A$，要么 $\cardle{\omega}{A}$，要么对某个 $n\in\omega$ 有
+$\cardeq{A}{n}$。
+\end{thm}
+
+\begin{proof}
+假定对所有 $n\in\omega$ 都有 $\cardneq{A}{n}$。特别地，对每个
+$n<\omega$，都存在恰有 $\cardexpo{2}{n}$ 个元素的子集
+$A_n\subseteq A$。利用序列 $A_0,A_1,A_2,\ldots$，对每个 $n$ 定义：
+\[
+	B_n=A_n\setminus\bigcup_{i<n}A_i.
+\]
+注意：
+\begin{align*}
+	\card{\bigcup_{i<n}A_i}
+	&\leq\card{A_0}+\card{A_1}+\ldots+\card{A_{n-1}}\\
+	&=1+2+\ldots+2^{n-1}\\
+	&=2^n-1\\
+	&<2^n=\card{A_n}.
+\end{align*}
+因此每个 $B_n$ 至少有一个元素 $c_n$。而且各 $B_n$ 两两不交，所以若
+$c_n=c_m$，则 $n=m$。又因每个 $c_n\in A$，函数 $f(n)=c_n$ 是单射
+$f\colon\omega\to A$。
+\end{proof}
+\noindent
+戴德金并未指出自己使用了可数选择公理。但\emph{你}发现了吗？再看一遍。
+（真的：\emph{再看一遍}。）
+
+证明两次使用了可数选择公理。第一次用它取得集合序列
+$A_0,A_1,A_2,\dots$；第二次用它从每个 $B_n$ 中选取元素 $c_n$。而且这种
+使用无法消去。\citet[p.~138]{Cohen1966} 证明，完全没有任何选择原则时，
+该结论可以失败。也就是说，“存在与 $\omega$ \emph{不可比}的集合”与
+$\ZF$ 相容。
+\end{ex}
+
+\begin{ex}
+在 \citeyear{Cantor1878} 年，康托尔断言可数多个可数集的并集仍可数。他没有
+给出证明，或许因为他认为证明显而易见。由于我们比较谨慎，已经在
+\olref[card-arithmetic][simp]{kappaunionkappasize} 中证明了一个更一般的
+版本；但那个证明明确假定了选择公理。即使较弱结论的证明，也需要可数选择
+公理。
+
+\begin{thm}[在 $\Zminus+\text{可数选择公理}$ 中]
+若每个 $n\in\omega$ 的 $A_n$ 都可数，则
+$\bigcup_{n<\omega}A_n$ 可数。
+\end{thm}
+
+\begin{proof}
+不失一般性，设每个 $A_n\neq\emptyset$。于是对每个 $n\in\omega$，存在
+!!a{surjection} $f_n\colon\omega\to A_n$。定义
+$f\colon\omega\times\omega\to\bigcup_{n<\omega}A_n$，令
+$f(m,n)=f_n(m)$。由于 $\omega\times\omega$ 可数
+（\olref[sfr][siz][zigzag]{natsquaredenumerable}），且 $f$ 是
+!!a{surjection}，结论成立。
+\end{proof}
+\noindent
+你发现可数选择公理用在哪里了吗？它被用来选出函数序列
+$f_0,f_1,f_2,\dots$。\footnote{类似的选择用法也出现在
+\olref[card-arithmetic][simp]{kappaunionkappasize} 中；那里给出了指令：
+“对每个 $\beta\in\cardfont{a}$，固定!!a{injection}
+$f_\beta$。”}同样，若没有任何选择原则，该结论也可以失败。具体地，
+\citet{FefermanLevy1963} 证明，“可数多个可数集的并具有基数
+$\beth_1$”与 $\ZF$ 相容。罗素（Russell）对这一点有一个有趣得多的表述：
+\begin{quote}
+  一位百万富翁每次买一双靴子时都会买一双袜子，除此以外从不买袜子；他对
+  购买二者如此着迷，以至于最终拥有了 $\aleph_0$ 双靴子和 $\aleph_0$ 双
+  袜子。靴子有左右之分，所以可以从每双中选出一只：要么全选右靴，要么全选
+  左靴；但袜子没有这种自然的选择原则。除非假定乘法公理［实际上即选择
+  公理］，否则无法确定存在一个从每双袜子中恰含一只袜子的类。
+  \citep[p.~126]{Russell1919}
+\end{quote}
+简言之，要证明下述命题就需要某种形式的选择公理：若有可数多双袜子，那么
+袜子总数也（至多）可数。事实上，没有可数选择公理或某个等价原则时，可数
+多个可数集的并集可以不是可数集。
+\end{ex}
+
+教训在于：人们一再使用可数选择公理，却很少意识到这一点。哲学问题是：
+如何\emph{证成}可数选择公理？
+
+一种直观证成的尝试可能诉诸超任务。假设第一次选择用
+$\nicefrac{1}{2}$ 分钟，第二次用 $\nicefrac{1}{4}$ 分钟，依此类推，第
+$n$ 次用 $\nicefrac{1}{2^n}$ 分钟。那么在 $1$ 分钟内，我们就会完成一个
+$\omega$-序列的选择，并定义出选择函数。
+
+但这样的思想实验究竟能告诉我们什么？首先，它把“选择”这一说法理解得过于
+字面。其次，它似乎把数学与形而上学可能性捆绑在一起。
+
+更重要的是，它不可能证成完整的选择公理，而只能证成\emph{可数}选择公理。
+若要让\emph{每个}集合都有选择函数，就必须能够完成“任意序数长度的超任务”。
+直截了当地说，这个想法很可笑。
+
+\end{document}

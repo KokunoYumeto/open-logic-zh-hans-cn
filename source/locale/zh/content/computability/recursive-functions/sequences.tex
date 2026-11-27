@@ -1,0 +1,182 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: sequences
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{rec}{seq}
+\olsection{序列}
+
+原始递归函数集的表达能力相当强。不过，一旦建立了处理\emph{序列}的适当
+方法，还能做得更多。按如下方式把自然数的有限序列与自然数对应起来：
+序列 $\langle a_0,a_1,a_2,\dots,a_k\rangle$ 对应于数
+\[
+p_0^{a_0+1} \cdot p_1^{a_1+1} \cdot p_2^{a_2+1} \cdot \dots \cdot
+p_k^{a_k+1}.
+\]
+指数中加~$1$，是为了保证例如序列 $\langle2,7,3\rangle$ 与
+$\langle2,7,3,0,0\rangle$ 有不同的数值编码。$0$ 与~$1$ 都可用来编码
+空序列；为明确起见，令 $\emptyseq$ 表示~$0$。
+
+这种序列编码（sequence code）可行，是因为所谓的算术基本定理：每个自然数 $n\geq2$ 都能
+且只能以一种方式写成
+\[
+n = p_0^{a_0} \cdot p_1^{a_1} \cdot \dots \cdot p_k^{a_k}
+\]
+其中 $a_k\geq1$。这保证映射
+$\tuple{}(a_0,\dots,a_k)=\tuple{a_0,\dots,a_k}$ 是单射：不同序列映到
+不同的数；每个数至多对应一个序列。
+
+下面证明：求序列长度、求其第 $i$ 个元素、向序列末尾添加元素以及拼接两个
+序列，这些运算全都是原始递归的。
+
+\begin{prop}
+  返回序列~$s$ 之长度的函数 $\len{s}$ 是原始递归的。
+\end{prop}
+
+\begin{proof}
+  令 $R(i,s)$ 为如下定义的关系：
+  \[
+  R(i,s) \text{ 当且仅当 }
+  p_i \mid s \land p_{i+1} \nmid s.
+  \]
+  $R$ 显然是原始递归的。若 $s$ 是非空序列的编码，即
+  \[
+  s = p_0^{a_0+1} \cdot \dots \cdot p_{k}^{a_{k}+1},
+  \]
+  则当 $p_i$ 是满足 $p_i\mid s$ 的最大素数时，也就是当 $i=k$ 时，
+  $R(i,s)$ 成立。因此，$s$ 的长度为 $i+1$，当且仅当 $p_i$ 是整除~$s$
+  的最大素数；故可令
+  \[
+  \len{s} =
+  \begin{cases}
+    0 & \text{若 $s=0$ 或 $s=1$} \\
+    1 + \bmin{i < s}{R(i, s)} & \text{否则}
+  \end{cases}
+  \]
+  这里可以使用有界极小化，因为当 $s$ 是序列编码时，满足 $R(i,s)$ 的
+  $i$ 只有一个，而且这个~$i$ 若存在，就小于~$s$ 本身。
+\end{proof}
+
+\begin{prop}
+  函数 $\fn{append}(s,a)$ 返回把 $a$ 追加到序列 $s$ 末尾所得的序列；
+  该函数是原始递归的。
+\end{prop}
+
+\begin{proof}
+  可如下定义 $\fn{append}$：
+  \[
+  \fn{append}(s,a) =
+  \begin{cases}
+    2^{a+1} & \text{若 $s=0$ 或 $s=1$} \\
+    s \cdot p_{\len{s}}^{a+1} & \text{否则。}
+  \end{cases}
+  \]
+\end{proof}
+
+\begin{prop}
+  函数 $\fn{element}(s,i)$ 返回 $s$ 的第 $i$ 个元素（首个元素称为第
+  $0$ 个元素）；若 $i$ 大于或等于 $s$ 的长度，则返回 $0$。该函数是
+  原始递归的。
+\end{prop}
+
+\begin{proof}
+注意，$a$ 是~$s$ 的第 $i$ 个元素，当且仅当 $p_i^{a+1}$ 是整除~$s$
+的最大 $p_i$ 幂，即 $p_i^{a+1}\mid s$ 而 $p_i^{a+2}\nmid s$。因此：
+  \[
+  \fn{element}(s,i) =
+  \begin{cases}
+    0 & \mbox{若 $i\geq\len{s}$} \\
+    \bmin{a < s}{(p_i^{a+2} \nmid s)} & \text{否则。}
+  \end{cases}
+  \]
+\end{proof}
+
+不用上面所定义函数的正式名称，而引入更紧凑的记号。用 $(s)_i$ 代替
+$\fn{element}(s,i)$，并用 $\tuple{s_0,\dots,s_k}$ 简记
+\[
+\fn{append}(\fn{append}(\dots \fn{append}(\emptyseq,s_0)
+\dots),s_k).
+\]
+注意，若 $s$ 的长度为~$k$，则 $s$ 的元素是
+$(s)_0,\dots,~(s)_{k-1}$。
+
+\begin{prop}
+拼接两个序列的函数 $\fn{concat}(s,t)$ 是原始递归的。
+\end{prop}
+
+\begin{proof}
+  所求函数 $\fn{concat}$ 应满足
+  \[
+    \fn{concat}(\tuple{a_0, \dots, a_k}, \tuple{b_0, \dots, b_l}) =
+    \tuple{a_0, \dots, a_k, b_0, \dots, b_l}.
+  \]
+  使用一个“辅助”函数 $\fn{hconcat}(s,t,n)$，把 $t$ 的前 $n$ 个元素
+  拼接到~$s$ 后面。这个函数可由原始递归定义如下：
+  \begin{align*}
+    \fn{hconcat}(s,t,0) & = s\\
+    \fn{hconcat}(s,t,n+1) & = \fn{append}(\fn{hconcat}(s,t,n),(t)_n)
+    \intertext{于是可如下定义 $\fn{concat}$：}
+    \fn{concat}(s,t) & = \fn{hconcat}(s,t,\len{t}).
+  \end{align*}
+\end{proof}
+
+以后用 $s\concat t$ 代替 $\fn{concat}(s,t)$。
+
+能够用序列的长度及其最大元素来界定其数值编码，将会很有用。设 $s$ 是
+长度为~$k$ 的序列，其中每个元素都小于或等于某个数~$x$。那么在~$s$
+的素因数分解中，至多有 $k$ 个素因数，每个至多为~$p_{k-1}$，而各自的
+指数至多为 $x+1$。换言之，若定义
+\[
+\fn{sequenceBound}(x,k) =
+\begin{cases}
+  1 & \text{若 $k=0$},\\
+  p_{k-1}^{k \cdot (x+1)} & \text{若 $k>0$},
+\end{cases}
+\]
+则上述序列~$s$ 的数值编码至多为~$\fn{sequenceBound}(x,k)$。
+
+有了这样的序列界（sequence bound），就能用有界搜索来定义新函数。例如，可以用有界搜索
+定义 $\fn{concat}$。只须用原始递归条件\emph{刻画}所求对象（即拼接后
+序列的编码），并给出搜索范围的界。下面的定义可行：
+\begin{align*}
+  \fn{concat}(s,t) = {} & \bmin{v < 1+\fn{sequenceBound}(s+t,\len{s} +
+    \len{t})}{} \\
+  & \quad(\len{v} = \len{s} + \len{t} \land {}\\
+  & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i)} \land {} \\
+  & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})
+\end{align*}
+
+\begin{prob}
+证明存在原始递归函数~$\fn{sconcat}(s)$，满足
+\[
+\fn{sconcat}(\tuple{s_0, \dots, s_k}) = s_0 \concat \dots \concat s_k.
+\]
+\end{prob}
+
+\begin{prob}
+证明存在原始递归函数~$\fn{tail}(s)$，满足
+\begin{align*}
+  \fn{tail}(\emptyseq) & = 0 \text{，并且}\\
+  \fn{tail}(\tuple{s_0, \dots, s_{k}}) & = \tuple{s_1, \dots, s_{k}}.
+\end{align*}
+\end{prob}
+
+\begin{prop}
+  \ollabel{prop:subseq}
+  函数 $\fn{subseq}(s,i,n)$ 返回 $s$ 中从第 $i$ 个元素开始、长度为~$n$
+  的子序列；该函数是原始递归的。
+\end{prop}
+
+\begin{proof}
+  练习。
+\end{proof}
+
+\begin{prob}
+  证明\olref[cmp][rec][seq]{prop:subseq}。
+\end{prob}
+  
+\end{document}
+

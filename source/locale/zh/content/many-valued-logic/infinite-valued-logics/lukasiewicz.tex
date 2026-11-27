@@ -1,0 +1,107 @@
+% Part: many-valued-logic
+% Chapter: infinite-valued-logics
+% Section: lukasiewicz
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mvl}{inf}{luk}
+
+\olsection{\L ukasiewicz 逻辑}
+
+\begin{editorial}
+  这只是无限值~\L ukasiewicz 逻辑（infinite-valued Łukasiewicz logic）一节的简短“占位稿”。
+\end{editorial}
+
+\begin{defn}\ollabel{def:lukasiewicz}
+无限值~\L ukasiewicz 逻辑~$\LogLuk[\infty]$ 由下列矩阵定义：
+\begin{enumerate}
+  \item 含~$\lfalse$、$\lnot$、$\land$、$\lor$ 和~$\lif$ 的标准命题语言
+  $\Lang L_0$。
+  \item 真值集合~$V_\infty$。
+  \item $1$ 是唯一的指定真值，即~$V^+=\{1\}$。
+  \item 真值函数由下列函数给出：
+  \begin{align*}
+    \tf{\lfalse} & = 0\\
+    \tf{\lnot}[\LogLuk](x) & = 1-x\\
+    \tf{\land}[\LogLuk](x,y) & = \min(x,y)\\
+    \tf{\lor}[\LogLuk](x,y) & = \max(x,y)\\
+    \tf{\lif}[\LogLuk](x,y)
+      & = \min(1,1-(x-y))
+        = \begin{cases}
+          1 & \text{若 }x\le y,\\
+          1-(x-y) & \text{否则。}
+        \end{cases}
+  \end{align*}
+\end{enumerate}
+$m$ 值~\L ukasiewicz 逻辑的定义相同，只须把真值集改为~$V=V_m$。
+\end{defn}
+
+\begin{prop}
+  三值逻辑一节的~\olref[thr][luk]{def:lukasiewicz} 所定义的
+  $\LogLuk[3]$，与本节~\olref{def:lukasiewicz} 在~$m=3$ 时定义的
+  $\LogLuk[3]$ 相同。
+\end{prop}
+
+\begin{proof}
+  比较~\olref[thr][luk]{def:lukasiewicz} 给出的各联结词真值表与
+  \olref{def:lukasiewicz} 中方程所确定的下列真值表即可看出：
+  \begin{center}
+    \begin{tabular}{c|c}
+      $\tf{\lnot}$ & \\
+      \hline
+      $1$ & $0$ \\
+      $1/2$ & $1/2$ \\
+      $0$ & $1$
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc}
+      $\tf{\land}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\
+      \hline
+      $1$ & $1$ & $1/2$ & $0$ \\
+      $1/2$ & $1/2$ & $1/2$ & $0$\\
+      $0$ & $0$ & $0$ & $0$
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc}
+      $\tf{\lor}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\
+      \hline
+      $1$ & $1$ & $1$ & $1$ \\
+      $1/2$ & $1$ & $1/2$ & $1/2$ \\
+      $0$ & $1$ & $1/2$ & $0$
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc}
+      $\tf{\lif}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\
+      \hline
+      $1$ & $1$ & $1/2$ & $0$ \\
+      $1/2$ & $1$ & $1$ & $1/2$  \\
+      $0$ & $1$ & $1$ & $1$
+    \end{tabular}
+  \end{center}
+\end{proof}
+
+\begin{prop}\ollabel{prop:luk-infty-m}
+  若~$\Gamma\Entails[\LogLuk[\infty]] !B$，则对每个~$m\ge2$ 都有
+  $\Gamma\Entails[\LogLuk[m]] !B$。
+\end{prop}
+
+\begin{proof}
+  练习。
+\end{proof}
+
+\begin{prob}
+  证明~\olref[mvl][inf][luk]{prop:luk-infty-m}。
+\end{prob}
+
+事实上，逆命题也成立。
+
+无限值~\L ukasiewicz 逻辑是最常用的模糊逻辑。在模糊逻辑文献中，条件联结词
+常定义为~$\lnot !A\lor !B$；这样得到的是无限值 Kleene 强逻辑。
+
+\begin{prob}
+  证明~$(p\lif q)\lor(q\lif p)$ 是~$\LogLuk[\infty]$ 的重言式。
+\end{prob}
+
+\end{document}

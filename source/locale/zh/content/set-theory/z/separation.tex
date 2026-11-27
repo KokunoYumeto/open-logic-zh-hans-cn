@@ -1,0 +1,96 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{z}{sep}
+\olsection{分离}
+
+先用一条原则取代朴素概括原则：
+
+\begin{axiom}[分离公理模式] 对每个公式 $\phi(x)$，下列命题都是一条公理：
+对任意 $A$，集合 $\Setabs{x \in A}{\phi(x)}$ 存在。
+\end{axiom}
+
+注意，这不是单独一条公理，而是一个公理\emph{模式}。分离公理有
+\emph{无限多条}：每个公式 $\phi(x)$ 对应一条。这个模式也可以（而且通常）
+写成如下形式：
+
+\begin{defish}
+对任意不含符号“$S$”的公式 $\phi(x)$，下列命题都是一条公理：
+\[
+	\forall A \exists S \forall x(x \in S \liff (\phi(x) \land x \in A)).
+\]
+\end{defish}
+
+按照 \olref[sth][][]{part} 开头所述的约定，分离公理中的公式~$\phi$ 可以带
+参数。\footnote{其含义见
+\olref[sfr][infinite][induction]{natinductionschema} 紧接其后的讨论。}
+
+我们一直在叙述的集合累积迭代观立即证成了分离原则。为说明这一点，设 $A$
+是一个集合。于是 $A$ 在某个阶段~$S$ 形成（由 \stageshier）。既然
+$A$ 在阶段~$S$ 已经形成，$A$ 的所有元素就在阶段 $S$ 之前形成（由
+\stagesacc）。现在特别考察那些既是 $A$ 的元素又满足 $\phi$ 的集合；显然，
+它们也全都在阶段~$S$ 之前形成。因此，在阶段~$S$，它们也会组成集合
+$\Setabs{x \in A}{\phi(x)}$（由 \stagesacc）。
+
+与朴素概括原则不同，这就避开了 Russell 悖论。我们不能直接断言集合
+$\Setabs{x}{x \notin x}$ 存在；而只能在\emph{给定}某个集合~$A$ 后，断言
+集合 $R_A = \Setabs{x \in A}{x \notin x}$ 存在。但由此至多证明
+$R_A \notin R_A$ 且 $R_A \notin A$，这两点都不令人担忧。
+
+不过，分离原则立即给出一个引人注目的推论：
+
+\begin{thm}\ollabel{thm:NoUniversalSet}
+不存在\emph{全集}（universal set）；也就是说，$\Setabs{x}{x = x}$ 不存在。
+\end{thm}
+
+\begin{proof}
+用反证法。假设 $V$ 是全集。由分离原则，
+$R = \Setabs{x \in V}{x \notin x} = \Setabs{x}{x \notin x}$ 存在，
+这与 Russell 悖论矛盾。
+\end{proof}
+
+不存在全集——乃至集合层级是开放的——是累积迭代观背后最基本的思想之一。
+因此值得看到，直观上还可以经由另一条路径得出这一点。全集必定是自身的
+!!a{element}。但在累积迭代观中，每个集合都在其所有!!{element}之后的第一个
+阶段（首次）出现在层级中。这就意味着\emph{没有}集合属于自身。因为任何
+属于自身的集合，都必须在它首次出现的阶段之后才首次出现，这是荒谬的。
+（在 \olref[sth][spine][rank]{defnsetrank} 中，我们将用集合的“秩”这一概念
+把上述说明变得更严格；不过，为此还需要先加入几条公理。）
+
+下面再列出分离原则和外延性的几个推论。
+
+\begin{prop}\ollabel{prop:emptyexists}
+只要有集合存在，$\emptyset$ 就存在。
+\end{prop}
+
+\begin{proof}
+若 $A$ 是集合，则由分离原则，
+$\emptyset = \Setabs{x \in A}{x \neq x}$ 存在。
+\end{proof}
+
+\begin{prop}
+对任意集合 $A$ 和 $B$，$A \setminus B$ 存在。
+\end{prop}
+
+\begin{proof}
+由分离原则，$A \setminus B = \Setabs{x \in A}{x \notin B}$ 存在。
+\end{proof}
+
+还能证明（几乎）任意的交集都存在：
+
+\begin{prop}\ollabel{prop:intersectionsexist}
+若 $A \neq \emptyset$，则
+$\bigcap A = \Setabs{x}{(\forall y \in A)x \in y}$ 存在。
+\end{prop}
+
+\begin{proof}
+设 $A \neq \emptyset$，于是存在某个 $c \in A$。那么
+$\bigcap A = \Setabs{x}{(\forall y \in A)x \in y}
+= \Setabs{x \in c}{(\forall y \in A)x \in y}$，它由分离原则而存在。
+\end{proof}
+
+但要注意条件 $A \neq \emptyset$：由于空泛真，$\bigcap\emptyset$ 将是全集，
+这与 \olref{thm:NoUniversalSet} 矛盾。
+
+\end{document}

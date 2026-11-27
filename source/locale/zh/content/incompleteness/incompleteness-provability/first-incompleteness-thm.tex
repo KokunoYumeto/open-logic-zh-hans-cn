@@ -1,0 +1,117 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: first-incompleteness-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{inp}{1in}
+
+\olsection{第一不完备性定理}
+
+现在可以说明哥德尔对第一不完备性定理的原始证明。设~$\Th{T}$ 是某个
+可计算公理化理论，其语言扩张算术语言，并且~$\Th{T}$ 包含~$\Th{Q}$
+的公理。特别地，这意味着~$\Th{T}$ 表示可计算函数与关系。
+
+我们已经论证过：在把公式和证明合理地编码为数之后，关系
+$\Prf[\Th{T}](x,y)$ 可计算；该关系成立，当且仅当~$x$ 是~$\Th{T}$ 中
+一个!!a{derivation}的哥德尔数，而该推导的结论是哥德尔数为~$y$ 的
+!!{formula}。事实上，对于哥德尔心目中的具体理论，他利用论文中列出的
+45 个函数和关系，证明了该关系是原始递归的。其中第~45 个关系~$x B y$
+正是他所选~$\Th{T}$ 的~$\Prf[\Th{T}](x,y)$。请记住，哥德尔论文中所说
+的“递归”，用今天的术语应称为“原始递归”。
+
+由于~$\Prf[\Th{T}](x,y)$ 可计算，它在~$\Th{T}$ 中可表示。用
+$\OPrf[\Th{T}](x,y)$ 表示它的表示公式。令~$\OProv[\Th{T}](y)$ 为公式
+$\lexists[x][\OPrf[\Th{T}](x,y)]$。这描述了哥德尔清单中的第~46 个关系
+$\fn{Bew}(y)$。哥德尔指出，这是唯一一个“不能断言为递归”的关系。他大概
+是说：仅从定义看不出它可计算；而后来的发展实际上说明它不可计算。
+
+设~$\Th{T}$ 是包含~$\Th{Q}$ 的!!{axiomatizable}理论。则
+$\Prf[\Th{T}](x,y)$ 可判定，所以在~$\Th{Q}$ 中由某个
+!!a{formula}~$\OPrf[\Th{T}](x,y)$ 表示。仍令~$\OProv[\Th{T}](y)$
+表示上述公式。由不动点引理，存在公式~$!G_\Th{T}$，使~$\Th{Q}$，从而
+$\Th{T}$，!!{derive}
+\begin{equation}
+\ollabel{eqn:qpf}
+!G_\Th{T} \liff \lnot \OProv[\Th{T}](\gn{!G_\Th{T}}).
+\end{equation}
+注意，$!G_\Th{T}$ 实质上说：“$!G_\Th{T}$ 在~$\Th{T}$ 中不是
+!!{derivable}的。”
+
+\begin{lem}\ollabel{lem:cons-G-unprov}
+若~$\Th{T}$ 是扩张~$\Th{Q}$ 的一致、!!{axiomatizable}理论，则
+$\Th{T}\Proves/ !G_\Th{T}$。
+\end{lem}
+
+\begin{proof}
+反设~$\Th{T}$ !!{derive}~$!G_\Th{T}$。那么确实存在一个
+!!a{derivation}；因而对某个数~$m$，关系
+$\Prf[\Th{T}](m,\Gn{!G_\Th{T}})$ 成立。但于是~$\Th{Q}$ !!{derive}
+句子~$\OPrf[\Th{T}](\num m,\gn{!G_\Th{T}})$，所以~$\Th{Q}$
+!!{derive}
+$\lexists[x][\OPrf[\Th{T}](x,\gn{!G_\Th{T}})]$；按定义，这就是
+$\OProv[\Th{T}](\gn{!G_\Th{T}})$。由\olref{eqn:qpf}，$\Th{Q}$
+!!{derive}~$\lnot !G_\Th{T}$；由于~$\Th{T}$ 扩张~$\Th{Q}$，
+$\Th{T}$ 也可推出该式。我们已经说明：如果~$\Th{T}$
+!!{derive}~$!G_\Th{T}$，它也!!{derive}~$\lnot !G_\Th{T}$，于是它会
+不一致。
+\end{proof}
+
+\begin{defn}
+\ollabel{thm:oconsis-q}
+若理论~$\Th{T}$ 满足下列条件，就称它是\emph{$\omega$-一致的}：
+对任意句子~$\lexists[x][!A(x)]$，如果~$\Th{T}$ !!{derive}
+$\lnot !A(\num 0),\lnot !A(\num 1),\lnot !A(\num 2),\dots$，
+那么~$\Th{T}$ 不证明~$\lexists[x][!A(x)]$。
+\end{defn}
+
+注意，每个~$\omega$-一致理论也都一致。理由很简单：若~$\Th{T}$ 不一致，
+则对每个~$!A$ 都有~$\Th{T}\Proves !A$。特别地，若~$\Th{T}$ 不一致，
+它对每个~$n$ 都!!{derive}~$\lnot !A(\num n)$，同时也
+!!{derive}~$\lexists[x][!A(x)]$。所以，不一致理论是~$\omega$-不一致的。
+取逆否命题可知，$\omega$-一致理论必定一致。
+
+\begin{lem}\ollabel{lem:omega-cons-G-unref}
+若~$\Th{T}$ 是扩张~$\Th{Q}$ 的~$\omega$-一致、
+!!{axiomatizable}理论，则~$\Th{T}\Proves/\lnot !G_\Th{T}$。
+\end{lem}
+
+\begin{proof}
+下面证明：若~$\Th{T}$ !!{derive}~$\lnot !G_\Th{T}$，则它
+$\omega$-不一致。设~$\Th{T}$ !!{derive}~$\lnot !G_\Th{T}$。若
+$\Th{T}$ 不一致，则它已经~$\omega$-不一致，证明完成。否则，
+$\Th{T}$ 一致，所以由\olref{lem:cons-G-unprov}，它不!!{derive}
+$!G_\Th{T}$。由于~$\Th{T}$ 中没有~$!G_\Th{T}$ 的!!{derivation}，
+$\Th{Q}$ !!{derive}
+\[
+\lnot \OPrf[\Th{T}](\num 0, \gn{!G_\Th{T}}), \lnot \OPrf[\Th{T}](\num 1,
+\gn{!G_\Th{T}}), \lnot \OPrf[\Th{T}](\num 2, \gn{!G_\Th{T}}), \dots
+\]
+而~$\Th{T}$ 也如此。另一方面，由\olref{eqn:qpf}，
+$\lnot !G_\Th{T}$ 等价于
+$\lexists[x][\OPrf[\Th{T}](x,\gn{!G_\Th{T}})]$。所以~$\Th{T}$
+$\omega$-不一致。
+\end{proof}
+
+\begin{prob}
+每个~$\omega$-一致理论都一致。证明其逆命题不成立，即存在一致但
+$\omega$-不一致的理论；具体地，证明
+$\Th{Q}\cup\{\lnot !G_\Th{Q}\}$ 一致但~$\omega$-不一致。
+\end{prob}
+
+\begin{thm}
+\ollabel{thm:first-incompleteness} 设~$\Th{T}$ 是扩张~$\Th{Q}$ 的任意
+$\omega$-一致、!!{axiomatizable}理论。则~$\Th{T}$ 不完备。
+\end{thm}
+
+\begin{proof}
+若~$\Th{T}$ 是~$\omega$-一致的，它就一致，所以由
+\olref{lem:cons-G-unprov}，$\Th{T}\Proves/ !G_\Th{T}$。由
+\olref{lem:omega-cons-G-unref}，
+$\Th{T}\Proves/\lnot !G_\Th{T}$。这表明~$\Th{T}$ 不完备，因为它对
+$!G_\Th{T}$ 与~$\lnot !G_\Th{T}$ 都不!!{derive}。
+\end{proof}
+
+\end{document}

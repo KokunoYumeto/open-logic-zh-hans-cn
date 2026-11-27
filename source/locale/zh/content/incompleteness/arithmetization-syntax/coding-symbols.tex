@@ -1,0 +1,106 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: coding-symbols
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{art}{cod}
+\olsection{符号编码}
+
+一阶逻辑的基础语言~$\Lang L$ 使用下列符号：
+\[
+\lfalse \quad \lnot \quad \lor \quad \land \quad \lif \quad \lforall
+\quad \lexists \quad \eq \quad ( \quad ) \quad ,
+\]
+此外还使用!!{enumerable}变量集与!!{constant}集，以及任意元数的
+!!{enumerable}~!!{function}集与!!{predicate}集。我们可以为每个符号指派一个
+\emph{编码}，使每个符号都以唯一的数为编码，而且任意两个不同符号的编码都不
+相同。全部符号组成的集合!!{enumerable}，因而与自然数集之间存在!!a{bijection}，
+所以我们知道这种指派确实可行。但我们还希望能以可计算方式从编码恢复符号
+（以及有关它的一些信息，例如!!a{function}的元数）。当然，有许多方案可以做到
+这一点。下面给出一种使用原始递归函数的方案。（回想一下，
+$\tuple{n_0, \dots, n_k}$ 是数列~$n_0$, \dots, $n_k$ 的编码。）
+
+\begin{defn}
+若~$s$ 是~$\Lang L$ 的符号，其\emph{符号编码}~$\scode s$ 定义如下：
+\begin{enumerate}
+\item 若~$s$ 是逻辑符号之一，则~$\scode s$ 由下表给出：
+\[
+\begin{array}{cccccccccc}
+  \lfalse & \lnot & \lor & \land & \lif & \lforall \\
+\tuple{0, 0} & \tuple{0, 1} & \tuple{0, 2} & \tuple{0, 3} &
+\tuple{0, 4} & \tuple{0, 5} \\
+\lexists & \eq & ( & ) & ,\\
+\tuple{0, 6} & \tuple{0, 7} &
+\tuple{0, 8} & \tuple{0, 9} & \tuple{0, 10}
+\end{array}
+\]
+\item 若~$s$ 是第~$i$ 个变量~$\Obj v_i$，则
+  $\scode s = \tuple{1, i}$。
+\item 若~$s$ 是第~$i$ 个!!{constant}~$\Obj c_i$，则
+  $\scode s = \tuple{2, i}$。
+\item 若~$s$ 是第~$i$ 个~$n$ 元!!{function}~$\Obj f_i^n$，则
+  $\scode s = \tuple{3, n, i}$。
+\item 若~$s$ 是第~$i$ 个~$n$ 元!!{predicate}~$\Obj P_i^n$，则
+  $\scode s = \tuple{4, n, i}$。
+\end{enumerate}
+\end{defn}
+
+\begin{prop}
+下列关系都是原始递归的：
+\begin{enumerate}
+\item $\fn{Fn}(x, n)$ 当且仅当~$x$ 是某个~$\Obj f^n_i$ 的编码，也就是
+  某个~$n$ 元!!{function}的编码。
+\item $\fn{Pred}(x, n)$ 当且仅当~$x$ 是某个~$\Obj P^n_i$ 的编码，或者
+  $x$ 是~$\eq$ 的编码且~$n = 2$；也就是说，$x$ 是某个~$n$ 元
+  !!{predicate}的编码。
+\end{enumerate}
+\end{prop}
+
+\begin{defn}
+若~$s_0, \dots, s_{n-1}$ 是一个符号序列，则它的\emph{哥德尔数}为
+$\tuple{\scode{s_0}, \dots, \scode{s_{n-1}}}$。
+\end{defn}
+
+\begin{explain}
+请注意，\emph{编码}与\emph{哥德尔数}并不是同一回事。例如，变量
+$\Obj v_5$ 的编码为
+$\scode{\Obj v_5} = \tuple{1, 5} = 2^2\cdot 3^6$。但把变量~$\Obj v_5$
+视为项时，它同时也是一个（长度为~$1$ 的）符号序列。\emph{项}~$\Obj v_5$
+的\emph{哥德尔数}~$\Gn{\Obj v_5}$ 为
+$\tuple{\scode{\Obj v_5}} = 2^{\scode{\Obj v_5} + 1}
+= 2^{2^2\cdot 3^6 + 1}$。
+\end{explain}
+
+\begin{ex}
+回想一下，如果~$k_0$, \dots, $k_{n-1}$ 是一个数列，那么在素数幂编码中，
+该序列的编码~$\tuple{k_0, \dots, k_{n-1}}$ 为
+\[
+2^{k_0+1}\cdot3^{k_1+1}\cdot \dots \cdot p_{n-1}^{k_{n-1}+1},
+\]
+其中~$p_i$ 是第~$i$ 个素数（从~$p_0 = 2$ 开始）。例如，公式
+$\eq[\Obj v_0][\Obj 0]$，更明确地写作
+$ {\eq}(\Obj v_0,\Obj c_0)$，其哥德尔数为
+\[
+\tuple{\scode{\eq},\scode{(},\scode{\Obj v_0},\scode{,}, \scode{\Obj
+    c_0},\scode{)}}.
+\]
+这里，$\scode{\eq}$ 是
+$\tuple{0,7} = 2^{0+1}\cdot 3^{7+1}$，
+$\scode{\Obj v_0}$ 是
+$\tuple{1,0} = 2^{1+1}\cdot3^{0+1}$，等等。因此，
+$\Gn{=(\Obj v_0,\Obj c_0)}$ 为
+\begin{multline*}
+2^{\scode{=} + 1}\cdot 3^{\scode{(}+1}\cdot 5^{\scode{\Obj v_0}+1}
+\cdot 7^{\scode{,} + 1} \cdot 11^{\scode{\Obj c_0}+1} \cdot
+13^{\scode{)}+1} = \\
+2^{2^1\cdot 3^8 + 1}\cdot 3^{2^1\cdot 3^9+1}\cdot 5^{2^2\cdot 3^1+1}
+\cdot 7^{2^1\cdot 3^{11} + 1} \cdot 11^{2^3\cdot3^1+1} \cdot
+13^{2^1\cdot3^{10}+1} = \\
+2^{13\,123}\cdot 3^{39\,367}\cdot 5^{13}\cdot 7^{354\,295}\cdot11^{25}\cdot13^{118\,099}.
+\end{multline*}
+\end{ex}
+
+\end{document}

@@ -1,0 +1,245 @@
+% Part: model-theory
+% Chapter: models-of-arithmetic
+% Section: models-of-pa
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mod}{mar}{mpa}
+\section{$\Th{PA}$ 的模型}
+
+\begin{explain}
+$\Th{TA}$ 的任意非标准模型也都是~$\Th{PA}$ 的非标准模型。我们知道
+$\Th{TA}$ 的非标准模型存在，因而 $\Th{PA}$ 的非标准模型也存在。我们还
+知道，这样的非标准模型含有非标准“数”，也就是论域中位于所有标准“数”
+“之后”的!!{element}。但这些元素如何排列？有多少个？我们已经看到，较弱
+理论~$\Th{Q}$ 的模型甚至可以只含一个非标准数。然而，这些简单的
+!!{structure}并不是 $\Th{PA}$ 或 $\Th{TA}$ 的模型。
+
+理解 $\Th{PA}$ 或 $\Th{TA}$ 模型结构的关键，在于考察这些理论中哪些事实
+是!!{derivable}的。例如，$\Th{PA}$ 已经证明
+$\lforall[x][\eq/[x][x']]$ 和
+$\lforall[x][\lforall[y][\eq[(x+y)][(y+x)]]]$，因此那些使这些
+!!{sentence}为假的简单结构不可能是~$\Th{PA}$ 的模型。
+
+设~$\Struct{M}$ 是~$\Th{PA}$ 的模型。若 $\Th{PA} \Proves !A$，
+则 $\Sat{M}{!A}$。我们再次以 $\nszero$ 表示
+$\Assign{\Obj{0}}{M}$，以 $\nssucc$ 表示 $\Assign{\prime}{M}$，
+以 $\nsplus$ 表示 $\Assign{+}{M}$，以 $\nstimes$ 表示
+$\Assign{\times}{M}$，并以 $\nsless$ 表示 $\Assign{<}{M}$。
+任意!!{sentence}~$!A$ 都陈述关于 $\nszero$、$\nssucc$、$\nsplus$、
+$\nstimes$ 与 $\nsless$ 的某个条件；若 $\Sat{M}{!A}$，该条件就必须
+满足。例如，若 $\Sat{M}{!Q_1}$，即
+$\Sat{M}{\lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]]}$，
+则 $\nssucc$ 必须是!!{injective}的。
+\end{explain}
+
+\begin{prop}
+在 $\Struct{M}$ 中，$\nsless$ 是严格线性序，即满足：
+\begin{enumerate}
+\item 对任何 $x \in \Domain{M}$，均非 $x \nsless x$；
+\item 若 $x \nsless y$ 且 $y \nsless z$，则 $x \nsless z$；
+\item 对任何 $x \neq y$，有 $x \nsless y$ 或 $y \nsless x$。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+$\Th{PA}$ 证明：
+\begin{enumerate}
+\item $\lforall[x][\lnot x < x]$；
+\item $\lforall[x][\lforall[y][\lforall[z][((x < y \land y < z) \lif x < z)]]]$；
+\item $\lforall[x][\lforall[y][((x < y \lor y < x) \lor \eq[x][y]))]]$。
+\end{enumerate}
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:M-discrete} $\nszero$ 是 $\Domain{M}$ 中按~$\nsless$
+排序的最小!!{element}。对任意~$x$，有 $x \nsless x^\nssucc$，且
+$x^\nssucc$ 是满足该性质的 $\nsless$-最小!!{element}。对任意
+$x \neq \nszero$，存在唯一的~$y$ 使 $y^\nssucc = x$。（我们称~$y$
+为 $x$ 在~$\Struct{M}$ 中的“前驱”，并记作~$^\nssucc x$。）
+\end{prop}
+
+\begin{proof}
+留作习题。
+\end{proof}
+
+\begin{prob}
+找出 $\Lang{L_A}$ 中可由~$\Th{PA}$ !!{derive}（因而在~$\Struct{N}$
+中为真）的!!{sentence}，保证 \olref[mod][mar][mpa]{prop:M-discrete}
+中 $\nszero$、$\nssucc$ 与 $\nsless$ 的各项性质。
+\end{prob}
+
+\begin{prop}
+$\Struct{M}$ 的每个标准!!{element}都小于（按~$\nsless$）每个非标准
+!!{element}。
+\end{prop}
+
+\begin{proof}
+以~$n$ 简记 $\Value{\num{n}}{M}$，即 $\Struct{M}$ 的一个标准
+!!{element}。$\Th{Q}$ 已经证明，对任意 $n \in \Nat$，
+$\lforall[x][(x < \num{n}' \lif (\eq[x][\num{0}] \lor
+  \eq[x][\num{1}] \lor \dots \lor \eq[x][\num{n}]))]$。
+不存在 $\nsless \nszero$ 的!!{element}。因此，若 $n$ 标准而 $x$
+非标准，就不可能有 $x \nsless n$。按定义，非标准元素不等于任何
+$n \in \Nat$ 的 $\Value{\num{n}}{M}$，所以也有 $x \neq n$。由于
+$\nsless$ 是线性序，必有 $n \nsless x$。
+\end{proof}
+
+\begin{prop}
+$\Domain{M}$ 的每个非标准!!{element}~$x$ 都属于子集
+\[
+\dots ^{\nssucc\nssucc\nssucc}x \nsless ^{\nssucc\nssucc}x \nsless
+^{\nssucc}x \nsless x \nsless x^{\nssucc} \nsless x^{\nssucc\nssucc}
+\nsless x^{\nssucc\nssucc\nssucc} \nsless \dots.
+\]
+我们称该子集为~$x$ 的\emph{区块}（block），记作 $[x]$。它没有最小或最大的
+!!{element}。它还可刻画为所有满足下述条件的
+$y \in \Domain{M}$ 之集：存在某个标准~$n$，使
+$x \nsplus n = y$ 或 $y \nsplus n = x$。
+\end{prop}
+
+\begin{proof}
+这样的集合~$[x]$ 显然总是存在：链中的每个非标准!!{element}~$y$
+都有唯一的后继~$y^\nssucc$ 和唯一的前驱~$^\nssucc y$。对相继的
+!!{element} $y,y^\nssucc$，有 $y \nsless y^\nssucc$，且
+$y^\nssucc$ 是 $\Domain{M}$ 中使 $y$ 小于它的 $\nsless$-最小
+!!{element}。因为总有 $^\nssucc y \nsless y$ 和
+$y \nsless y^\nssucc$，所以 $[x]$ 没有最小或最大!!{element}。
+若 $y \in [x]$，则 $x \in [y]$，因为此时或者
+$y^{\nssucc\dots\nssucc} = x$，或者
+$x^{\nssucc\dots\nssucc} = y$。若
+$y^{\nssucc\dots\nssucc} = x$（共有 $n$ 个~$\nssucc$），则
+$y \nsplus n = x$，反之亦然，因为当~$n$ 是~$\prime$ 的个数时，
+$\Th{PA} \Proves \lforall[x][\eq[x^{\prime\dots\prime}][(x +
+    \num{n})]]$。
+\end{proof}
+
+\begin{prop}
+若 $[x] \neq [y]$ 且 $x \nsless y$，则对任意 $u \in [x]$ 与任意
+$v \in [y]$，都有 $u \nsless v$。
+\end{prop}
+
+\begin{proof}
+注意，$\Th{PA} \Proves \lforall[x][\lforall[y][(x < y \lif
+(x' < y \lor x' = y))]]$。因此，若 $u \nsless v$ 且
+$[u] \neq [v]$，则对任意~$n$，还有
+$u \nsplus n^\nssucc \nsless v$。
+
+任意 $u \in [x]$ 都满足 $u \nsless y$：按假设 $x \nsless y$。
+若 $u \nsless x$，则由传递性有 $u \nsless y$。若
+$x \nsless u$ 而 $u \in [x]$，则对某个~$n$ 有
+$u = x\nsplus n^\nssucc$，因而由刚证明的事实仍有 $u \nsless y$。
+
+现设 $v \in [y]$ 且 $v \nsless y$，即对某个标准~$m$ 有
+$v \nsplus m^\nssucc = y$。这排除了 $v \nsless x$，否则会有
+$y = v \nsplus m^\nssucc \nsless x$。显然也有 $x \neq v$，否则
+$x \nsplus m^\nssucc = v \nsplus m^\nssucc = y$，从而
+$[x] = [y]$。所以 $x \nsless v$。于是对任意~$n$，也有
+$x \nsplus n^\nssucc \nsless v$。因此，若 $x \nsless u$ 且
+$u \in [x]$，则 $u \nsless v$；若 $u \nsless x$，则由传递性亦有
+$u \nsless v$。
+
+最后，若 $y \nsless v$，由于已经证明 $u \nsless y$，由传递性仍得
+$u \nsless v$。
+\end{proof}
+
+\begin{cor}
+若 $[x] \neq [y]$，则 $[x] \cap [y] = \emptyset$。
+\end{cor}
+
+\begin{proof}
+设 $z \in [x]$ 且 $x \nsless y$。则对所有 $u \in [y]$ 都有
+$z \nsless u$。若 $z \in [y]$，便会得到 $z \nsless z$。当
+$y \nsless x$ 时同理。
+\end{proof}
+
+\begin{explain}
+这意味着，区块本身也可按尊重~$\nsless$ 的方式排序：
+$[x] \nsless [y]$ 当且仅当 $x \nsless y$；等价地，对任意
+$u \in [x]$ 和 $v \in [y]$ 都有 $u \nsless v$。显然，标准区块
+$[0]$ 是最小区块。它与任何非标准区块都不相交，任意两个非标准区块也不
+相交。具体地说，反复取后继或前驱都无法“到达”另一个区块。
+\end{explain}
+
+\begin{prop}
+若 $x,y$ 都是非标准的，则 $x \nsless x \nsplus y$，且
+$x \nsplus y \notin [x]$。
+\end{prop}
+
+\begin{proof}
+若 $y$ 非标准，则 $y \neq \nszero$。$\Th{PA}$ 证明
+$\lforall[x][\lforall[y][(y \neq \Obj{0} \lif x < (x+y))]]$。
+现设 $x \nsplus y \in [x]$。由于 $x \nsless x \nsplus y$，必有
+$x \nsplus n^\nssucc = x \nsplus y$，其中~$n$ 为某个标准数。但
+$\Th{PA} \Proves
+\lforall[x][\lforall[y][\lforall[z][(\eq[(x+y)][(x+z)] \lif y = z)]]]$
+（加法消去律）。这将意味着 $y = n^\nssucc$，与 $y$ 非标准的假设矛盾。
+\end{proof}
+
+\begin{prop}
+不存在最小的非标准区块。
+\end{prop}
+
+\begin{proof}
+$\Th{PA} \Proves \lforall[x][\lexists[y][(\eq[(y+y)][x] \lor
+      \eq[(y+y)'][x])]]$，也就是说，每个~$x$ 都可被~$2$ 除
+（余数可能为~$1$）。若 $x$ 非标准，则~$y$ 也非标准。由前一命题，
+$y \nsless y \nsplus y$ 且 $y \nsplus y \notin [y]$。于是还有
+$y \nsless (y \nsplus y)^\nssucc$ 且
+$(y \nsplus y)^\nssucc \notin [y]$。但
+$x = y \nsplus y$ 或 $x = (y \nsplus y)^\nssucc$，故
+$y \nsless x$ 且 $y \notin [x]$。
+\end{proof}
+
+\begin{prop}
+不存在最大区块。
+\end{prop}
+
+\begin{proof}
+留作习题。
+\end{proof}
+
+\begin{prob}
+证明在~$\Th{PA}$ 的非标准模型中不存在最大区块。
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:blocks-dense}
+区块的排序是稠密的。也就是说，若 $x \nsless y$ 且
+$[x] \neq [y]$，则存在一个与二者均不同的区块~$[z]$ 位于它们之间。
+\end{prop}
+
+\begin{proof}
+设 $x \nsless y$。同前，$x \nsplus y$ 可被~$2$ 除（可能有余数）：
+存在 $z \in \Domain{M}$，使得或者
+$x \nsplus y = z \nsplus z$，或者
+$x \nsplus y = (z \nsplus z)^\nssucc$。元素~$z$ 是 $x$ 与~$y$
+的“平均数”，且 $x \nsless z$、$z \nsless y$。
+\end{proof}
+
+\begin{prob}
+详细写出 \olref[mod][mar][mpa]{prop:blocks-dense} 的证明。为了保证
+$z$ 存在，$\Th{PA}$ 必须!!{derive}哪个!!{sentence}？为什么
+$x \nsless z$ 且 $z \nsless y$？又为什么 $[x] \neq [z]$ 且
+$[z] \neq [y]$？
+\end{prob}
+
+\begin{explain}
+在可枚举非标准模型中，非标准区块因而像有理数一样排列：它们构成无端点的
+!!a{denumerable}稠密线性序。可以证明，任意两个这样的!!{denumerable}
+序都同构。因此，对真算术（true arithmetic）的任意两个!!{enumerable}非标准模型
+$\Struct{M}_1$ 与 $\Struct{M}_2$，把它们约化到只含 $<$ 与 $=$ 的语言，
+所得约化结构彼此同构。事实上，可以如下定义同构~$h$：
+$\Struct{M}_1$ 与 $\Struct{M}_2$ 的标准部分（standard part）都同构于标准模型
+$\Struct{N}$，因而彼此同构。组成非标准部分（non-standard part）的区块本身都像有理数一样
+排列，故其区块序同构（order-isomorphism）；选定各对应区块中的任意元素相互匹配，再规定
+$\Struct{M}_1$ 中~$x$ 的后继映到 $\Struct{M}_2$ 中~$x$ 的像的后继，
+即可把区块之间的同构扩张为区块\emph{内部}的同构。注意，这并不推出
+$\mathfrak{M}_1$ 与 $\mathfrak{M}_2$ 在完整算术语言中同构（事实上，
+同构总是相对于某个!!a{language}而言），因为可在 $\Domain{M_1}$ 与
+$\Domain{M_2}$ 上以非同构的方式定义加法与乘法。（这也可由 Vaught 的
+一个著名定理推出：完备理论（complete theory）的可数模型数目不可能恰好为~$2$。）
+\end{explain}
+\end{document}

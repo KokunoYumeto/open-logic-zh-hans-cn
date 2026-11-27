@@ -1,0 +1,134 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: translation-N2i
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+\typeout{OLSUP-UNIT OLP-ZH-0671}
+
+\olfileid[zh]{pt}{nat}{tni}
+
+\olsection{从 \Log{N2} 到 \Log{G2} 的转换}
+
+\begin{prop}\ollabel{prop:N2-to-G2}
+若 $\Log{N2c}\ (\Log{N2i}) \Proves \Gamma \Sequent !A$，则
+$\Log{G2c}\ (\Log{G2i})+\Cut \Proves \Gamma' \Sequent \Delta$，
+其中 $\Gamma'$ 是从~$\Gamma$ 中去掉标号所得的!!{formula}多重集；
+若 $!A$ 不是~$\lfalse$，则 $\Delta=\{!A\}$，若 $!A\ident\lfalse$，
+则 $\Delta=\emptyset$。
+\end{prop}
+
+\begin{proof}
+再次对 $\Gamma \Sequent !A$ 的!!{proof}~$\delta$ 的高度作归纳。
+若 $\delta$ 是公理 $x:!A \Sequent !A$，则当~$!A$ 不是~$\lfalse$ 时，
+$\pi$ 是相应公理 $!A \Sequent !A$；当 $!A\ident\lfalse$ 时，
+$\pi$ 是公理 $\lfalse \Sequent \ $。
+
+若 $\delta$ 以一条推理规则结尾，则分类讨论：
+\begin{enumerate}
+  \item 设 $R$ 为 \Intro{\lif}，主公式为~$!B\lif !C$，并且
+  $x:!B$ 出现在前提的语境中，却不出现在结论的语境中。此时
+  $\delta$ 结尾如下：
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  归纳假设给出 $!B,\Gamma' \Sequent !C$ 的一个!!a{proof}~$\pi_1$；
+  若 $!C\ident\lfalse$，则它给出的是
+  $!B,\Gamma' \Sequent \ $ 的证明。在后一种情形中先应用
+  \RightR{\Weakening} 加入~$!C$，然后应用~\RightR{\lif}；在前一种
+  情形中直接应用~\RightR{\lif}。所得证明即为~$\pi$。
+  \item 设 $R$ 为 \Intro{\lif}，但 $x:!B$ 不在前提的语境中。
+  此时 $\delta$ 结尾如下：
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  归纳假设给出 $\Gamma' \Sequent !C$ 的一个!!a{proof}~$\pi_1$；
+  若 $!C\ident\lfalse$，则它给出的是
+  $\Gamma' \Sequent \ $ 的证明。先用~$!B$ 应用
+  \LeftR{\Weakening}；在后一种情形中再应用
+  \RightR{\Weakening} 加入~$!C$；最后应用~\RightR{\lif}，所得
+  证明就是~$\pi$。
+  \item 若 $R$ 为 \Elim{\lif}，则 $\delta$ 结尾如下：
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma_1 \fCenter !B \lif !A$
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \Deduce$\Gamma_2 \fCenter !B$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$\Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  其中 $\Gamma=\Gamma_1\cup\Gamma_2$。归纳假设给出
+  !!{proof}~$\pi_1$ 与~$\pi_2$：前者证明
+  $\Gamma_1' \Sequent !B\lif !A$，后者证明
+  $\Gamma_2' \Sequent !B$。若 $!B\ident\lfalse$，后一证明原本以
+  空后件结尾，此时先应用
+  \RightR{\Weakening} 加入~$!B$，并仍把所得!!{proof}记作~$\pi_2$。
+
+  按命题中的约定，$!A \Sequent \Delta$ 表示公理
+  $!A \Sequent !A$（当 $!A$ 不是~$\lfalse$ 时）或公理
+  $\lfalse \Sequent \ $（当 $!A\ident\lfalse$ 时）；这两种公理都给出
+  $!A \Sequent \Delta$ 的一个!!a{proof}。于是可取!!{proof}~$\pi$ 为
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter !B \lif !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma_2' \fCenter !B$
+  \Axiom$!A \fCenter \Delta$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!B \lif !A, \Gamma_2' \fCenter \Delta$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma_1', \Gamma_2' \fCenter \Delta$
+  \DisplayProof
+  \]
+  多重集~$\Gamma_1',\Gamma_2'$ 未必等于
+  $\Gamma'=(\Gamma_1\cup\Gamma_2)'$。例如，若 $\Gamma_1$ 与
+  $\Gamma_2$ 都含有~$x:!C$，则~$\Gamma_1',\Gamma_2'$ 中有两个
+  $!C$，而 $(\Gamma_1\cup\Gamma_2)'$ 中只有一个。加入适当的
+  \LeftR{\Contraction} 推理即可修正这种差异。
+
+\item 若 $R$ 为 \FalseCl，则 $\delta$ 结尾如下：
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x: \lnot !A, \Gamma \fCenter \lfalse$
+  \RightLabel{\FalseCl}
+  \UnaryInf$\Gamma \fCenter !A$
+  \DisplayProof
+  \]
+  由归纳假设，存在 $\lnot !A,\Gamma' \Sequent \ $ 的一个
+  !!a{proof}~$\pi_1$。仍按命题中的~$\Delta$ 约定，取
+  !!{proof}~$\pi$ 为
+  \[
+  \Axiom$!A \fCenter \Delta$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter \Delta, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\lnot !A, \Gamma' \fCenter $
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma' \fCenter \Delta$
+  \DisplayProof
+  \]
+\end{enumerate}
+注意，只有转换 \FalseCl{} 时，所得!!a{proof}~$\pi$ 中才可能出现
+右侧含多个!!{formula}的相继式。因此，\Log{N2i}-!!{proof}的转换结果
+是 \Log{G2i}-!!{proof}。
+\end{proof}
+
+\end{document}

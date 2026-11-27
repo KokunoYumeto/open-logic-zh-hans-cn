@@ -1,0 +1,65 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: antecedent-strengthening
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cnt}{min}{agg}
+
+\olsection{前件强化}
+
+“前件强化”（antecedent strengthening）指推理 $!A\lif !C\Entails(!A\land !B)\lif !C$。这一推理对
+实质蕴涵有效，但对反事实条件句无效。假设“如果我划这根火柴，它就会燃烧”
+为真（也就是说，火柴和火柴盒的摩擦面都没有问题，我不会把火柴折断，等等）。
+但“如果我在外层空间划这根火柴，它就会燃烧”并不为真。因此，下面的推理
+无效：
+\begin{quote}
+  如果划这根火柴，它就会燃烧。
+
+  所以，如果在外层空间划这根火柴，它就会燃烧。
+\end{quote}
+
+Lewis--Stalnaker 的条件句分析解释了这一点：我在外层空间划火柴的最近世界，
+比我划火柴的最近世界离实际世界远得多。因此，火柴在后一世界中燃烧，
+在前一世界中却不燃烧；这正符合应有的结果。
+
+\begin{ex}
+  球面语义使这一推理无效；也就是说，$p\cif r\Entails/
+  (p\land q)\cif r$。考察模型 $\mModel{M}=\tuple{W,O,V}$，其中
+  $W=\{w,w_1,w_2\}$，$O_w=\{\{w\},\{w,w_1\},\{w,w_1,w_2\}\}$，
+  $V(p)=\{w_1,w_2\}$，$V(q)=\{w_2\}$，且 $V(r)=\{w_1\}$。
+  存在容纳~$p$ 的球面 $S=\{w,w_1\}$，而 $p\lif r$ 在其中所有世界处
+  都为真，所以 $\mSat{M}{p\cif r}[w]$。另有容纳~$(p\land q)$ 的球面
+  $S'=\{w,w_1,w_2\}$，但 $\mSat/{M}{(p\land q)\lif r}[w_2]$，所以
+  $\mSat/{M}{(p\land q)\cif r}[w]$（见
+  \olref{fig:antecedent-strengthening}）。
+
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[layerwidth=1.5,scale=.6]\tiny
+  \spheresystem{3}
+  \propositionintersect{-10}{3}{30}{5}
+  \begin{scope}
+    \clip plot[smooth,tension=1] coordinates
+          {(0,4.5) (30:.95) (4.5,-3.5)} -- (4.5,4.5) ;
+    \spherefill{2}
+  \end{scope}
+  \draw[proposition] plot[dashed,smooth,tension=1] coordinates
+          {(0,4.5) (30:.95) (4.5,-3.5)} ;
+  \proposition{30}{2}{30}{5}
+  \path (0,0) node[world] {$w$};
+  \spherepos{30}{2}{node[world] {$w_1$}}
+  \spherepos{-10}{3}{node[world] {$w_2$}}
+  \spherepos{-10}{4}{node {$q$}}
+  \spherepos{30}{4}{node {$r$}}
+  \draw (1,4.5) node[below] {$p$};
+\end{tikzpicture}
+\caption{前件强化的反例}
+\ollabel{fig:antecedent-strengthening}
+\end{center}
+\end{figure}
+\end{ex}
+
+\end{document}

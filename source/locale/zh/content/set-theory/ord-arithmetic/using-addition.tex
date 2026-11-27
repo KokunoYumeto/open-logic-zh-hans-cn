@@ -1,0 +1,113 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{ord-arithmetic}{using-addition}
+\olsection{序数加法的应用}
+
+利用序数加法，可以按照 \olref[spine][rank]{defnsetrank} 的定义，明确计算
+各种集合的秩：
+
+\begin{lem}\ollabel{rankcomputation}
+若 $\setrank{A}=\alpha$ 且 $\setrank{B}=\beta$，则：
+\begin{enumerate}
+	\item\ollabel{exrankpow} $\setrank{\Pow{A}} = \alpha\ordplus 1$
+	\item\ollabel{exrankpair} $\setrank{\{A, B\}} = \max(\alpha,
+	\beta) \ordplus 1$
+	\item\ollabel{exrankcup} $\setrank{A \cup B} = \max(\alpha,
+	\beta)$
+	\item\ollabel{exranktuple} $\setrank{\tuple{A,B}} = \max(\alpha,
+	\beta) \ordplus  2$
+	\item\ollabel{exranktimes} $\setrank{A \times B} \leq \max(\alpha,
+	\beta) \ordplus  2$
+	\item\ollabel{exrankunion} 当 $\alpha$ 为空或为极限序数时，
+	$\setrank{\bigcup A}=\alpha$；当 $\alpha=\gamma\ordplus1$ 时，
+	$\setrank{\bigcup A}=\gamma$。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+以下反复使用 \olref[spine][rank]{ranksupstrict}。
+
+\emph{\olref{exrankpow}.} 若 $x\subseteq A$，则
+$\setrank{x}\leq\setrank{A}$。所以
+$\setrank{\Pow{A}}\leq\alpha\ordplus1$。特别地，$A\in\Pow{A}$，故
+$\setrank{\Pow{A}}=\alpha\ordplus1$。
+
+\emph{\olref{exrankpair}.} 由 \olref[spine][rank]{ranksupstrict}。
+
+\emph{\olref{exrankcup}.} 由 \olref[spine][rank]{ranksupstrict}。
+
+\emph{\olref{exranktuple}.} 两次使用 \olref{exrankpair}。
+
+\emph{\olref{exranktimes}.} 注意
+$A\times B\subseteq\Pow{\Pow{A\cup B}}$；再依次使用
+\olref{exrankpow} 两次和 \olref{exrankcup}。
+
+\emph{\olref{exrankunion}.} 若 $\alpha=\gamma\ordplus1$，则存在某个
+$c\in A$ 满足 $\setrank{c}=\gamma$，且 $A$ 的任何!!{element}都没有更高的
+秩；所以 $\setrank{\bigcup A}=\gamma$。若 $\alpha$ 是极限序数，则 $A$ 有
+秩任意接近（但严格小于）$\alpha$ 的!!{element}，因而 $\bigcup A$ 也有秩
+任意接近（但严格小于）$\alpha$ 的!!{element}，所以
+$\setrank{\bigcup A}=\alpha$。
+\end{proof}
+\noindent
+为什么 \olref{exranktimes} 中出现的是\emph{不等式}，留作练习。
+
+\begin{prob}
+给出集合 $A,B$，使
+$\setrank{A\times B}=\max(\setrank{A},\setrank{B})$。再给出集合 $A,B$，
+使 $\setrank{A\times B}=\max(\setrank{A},\setrank{B})\ordplus2$。
+还可能出现其他秩吗？
+\end{prob}
+
+现在还可以证明，对于序数何谓“有限”或“无限”，几种合理理解彼此等价：
+
+\begin{lem}\ollabel{ordinfinitycharacter}
+对任意序数 $\alpha$，下列命题等价：
+\begin{enumerate}
+	\item\ollabel{ord:notinomega} $\alpha\notin\omega$，即 $\alpha$ 不是
+	自然数；
+	\item\ollabel{ord:omegaplus} $\omega \leq \alpha$ 
+	\item\ollabel{ord:oneplus} $1 \ordplus  \alpha = \alpha$ 
+	%\alpha \approx \alpha \ordplus 1$
+	\item\ollabel{ord:plusone} $\alpha \approx \alpha\ordplus 1$,
+	即 $\alpha$ 与 $\alpha\ordplus1$ 等势；
+	\item\ollabel{ord:infinite} $\alpha$ 是戴德金无限的。
+	\end{enumerate}
+\end{lem}
+\noindent
+因此，关于序数何时为（无）限，我们有五种可证等价的理解。
+
+\begin{proof}
+\emph{\olref{ord:notinomega} $\Rightarrow$ \olref{ord:omegaplus}.}
+由三歧律。
+
+\emph{\olref{ord:omegaplus} $\Rightarrow$ \olref{ord:oneplus}.}
+固定 $\alpha\geq\omega$。由超限归纳，存在最小的序数 $\gamma$（可能为
+$0$），使某个极限序数 $\beta$ 满足
+$\alpha=\beta\ordplus\gamma$。于是：
+\[
+	1 \ordplus \alpha =  
+	1 \ordplus (\beta \ordplus \gamma) = 
+	(1 \ordplus \beta) \ordplus \gamma =  
+	\supstrict_{\delta < \beta} (1 \ordplus  \delta) \ordplus  \gamma = 
+	\beta \ordplus  \gamma = 
+	\alpha.
+\]
+\emph{\olref{ord:oneplus} $\Rightarrow$ \olref{ord:plusone}.} 显然存在
+!!a{bijection} $f\colon(\alpha\disjointsum1)\to(1\disjointsum\alpha)$。
+若 $1\ordplus\alpha=\alpha$，则存在同构
+$g\colon(1\disjointsum\alpha)\to\alpha$。现在考察 $\comp{f}{g}$。
+
+\emph{\olref{ord:plusone} $\Rightarrow$ \olref{ord:infinite}.} 若
+$\alpha\approx\alpha\ordplus1$，则存在!!a{bijection}
+$f\colon(\alpha\disjointsum1)\to\alpha$。对每个 $\gamma<\alpha$，定义
+$g(\gamma)=f(\gamma,0)$；这个!!{injection}说明 $\alpha$ 是戴德金
+无限的，因为 $f(0,1)\in\alpha\setminus\ran{g}$。
+
+\emph{\olref{ord:infinite} $\Rightarrow$ \olref{ord:notinomega}.}
+这就是 \olref[z][infinity-again]{naturalnumbersarentinfinite}。
+\end{proof}
+
+\end{document}

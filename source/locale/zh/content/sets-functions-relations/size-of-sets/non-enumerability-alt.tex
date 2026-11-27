@@ -1,0 +1,140 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: non-enumerability-alt
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{siz}{nen-alt}
+
+\olsection{\printtoken{S}{nonenumerable}集合}
+
+\begin{editorial}
+  本节采用 \olref[enm-alt]{sec} 中的定义，证明 $\Bin^\omega$ 和
+  $\Pow{\Nat}$ 不可枚举；也就是说，要求与~$\Nat$ 之间存在双射，而不是
+  要求存在从~$\PosInt$ 出发的满射。
+\end{editorial}
+
+\begin{explain}
+自然数集~$\Nat$ 是无穷集，也显然是 !!{enumerable} 的。但值得注意的是，
+存在\emph{!!{nonenumerable}}集合，也就是并非 !!{enumerable} 的集合
+（见 \olref[sfr][siz][enm-alt]{defn:enumerable}）。
+
+这也许令人惊讶。毕竟，说 $A$ 是 !!{nonenumerable} 的，就是说\emph{不}
+存在 !!{bijection} $f \colon \Nat \to A$；也就是说，不存在一个把~$\Nat$
+的无穷多个 !!{element} 映到~$A$、并穷尽整个~$A$ 的函数。因此，若 $A$
+是 !!{nonenumerable} 的，那么~$A$ 的 !!{element} 比自然数“更多”。
+
+要证明一个集合是 !!{nonenumerable} 的，必须说明不可能存在适当的
+!!{bijection}。最好的办法是证明：每一次枚举~$A$ 的 !!{element} 的尝试
+都至少会遗漏一个 !!{element}；这就说明没有函数 $f\colon \Nat \to A$
+是 !!{surjective} 的。证明这一点的一般策略是使用康托尔的
+\emph{对角线法}。给定~$A$ 的一个 !!{element} 列表，例如 $x_1$、
+$x_2$、\dots，我们构造~$A$ 的另一个 !!{element}，使它因其构造方式
+而不可能出现在该列表中。
+
+这些想法通过例子最容易理解。第一个例子是集合~$\Bin^\omega$，即所有由
+$0$ 和 $1$ 组成的无限字符串。（“$\Bin$”表示二进制，也可以把它看成
+二元集 $\{0,1\}$。）\oliflabeldef{sfr:card-arithmetic:card-opps:sec}{\footnote{
+更准确地说，应当规定 $\Bin^\omega$ 是所有 $\omega$-序列组成的集合，其中
+每个序列都由 $0$ 和 $1$ 组成，即集合 $\funfromto{\omega}{\{0,1\}}$。
+但其含义要到 \olref[sfr][card-arithmetic][card-opps]{sec} 才会明确。}{} 不过，目前这
+种稍显宽松的说法不至于引起混淆。}
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:nonenum-bin-omega}
+$\Bin^\omega$ 是 !!{nonenumerable} 的。
+\end{thm}
+
+\begin{proof}
+任取 $\Bin^\omega$ 的一个子集的枚举。于是得到一个列表 $s_{0}$、
+$s_{1}$、$s_{2}$、\dots{}，其中每个 $s_n$ 都是由 $0$ 和~$1$ 组成的
+无限字符串。令 $s_n(m)$ 表示该列表中第 $n$ 个字符串的第 $m$ 位。
+现在可以把这个列表看成一个阵列，其中 $s_n(m)$ 位于第 $n$ 行、第 $m$ 列：
+\[
+\begin{array}{c|c|c|c|c|c}
+& 0 & 1 & 2 & 3 & \dots \\\hline
+0 & \mathbf{s_{0}(0)} & s_{0}(1) & s_{0}(2) & s_0(3) & \dots \\\hline
+1 & s_{1}(0)& \mathbf{s_{1}(1)} & s_1(2) & s_1(3) & \dots \\\hline
+2 & s_{2}(0)& s_{2}(1) & \mathbf{s_2(2)} & s_2(3) & \dots \\\hline
+3 & s_{3}(0)& s_{3}(1) & s_3(2) & \mathbf{s_3(3)} & \dots \\\hline
+\vdots & \vdots & \vdots & \vdots & \vdots & \mathbf{\ddots}
+\end{array}
+\]
+现在构造一个无限字符串~$d$，它由 $0$ 和 $1$ 组成，但不在该列表中。
+为此要指定它的每一位，也就是指定~$d(n)$，其中 $n \in \Nat$ 任意。直观地说，
+我们沿着上面阵列的对角线向下读取（“对角线法”因此得名），再把每个 $1$
+改成 $0$，再把每个 $0$ 改成~$1$。更抽象地说，把 $d(n)$ 定义为 $0$ 或
+$1$；具体取决于对角线的第 $n$ 个 !!{element} $s_n(n)$ 是 $1$ 还是 $0$：
+\[
+d(n) =
+\begin{cases}
+1 & \text{若 $s_{n}(n) = 0$}\\
+0 & \text{若 $s_{n}(n) = 1$}
+\end{cases}
+\]
+显然 $d \in \Bin^\omega$，因为它是由 $0$ 和 $1$ 组成的无限字符串。但
+我们把 $d$ 构造成满足 $d(n) \neq s_n(n)$，其中 $n \in \Nat$ 任意。
+也就是说，$d$ 与 $s_n$ 的第 $n$ 位不同。因此，$d \neq s_n$ 对任意
+$n\in \Nat$ 都成立。所以 $d$ 不可能出现在列表 $s_0$、$s_1$、$s_2$、
+\dots 中。
+
+这表明，任意给出 $\Bin^\omega$ 某个子集的枚举，它都会遗漏
+$\Bin^\omega$ 的某个 !!{element}。因此不存在集合 $\Bin^\omega$ 的枚举，
+也就是说，$\Bin^\omega$ 是 !!{nonenumerable} 的。
+\end{proof}
+
+\begin{explain}
+这种证明方法称为“对角化”，因为它利用阵列的对角线定义~$d$。不过，对角化
+并不一定需要阵列。事实上，即使没有阵列，也没有实际的对角线，我们仍能用
+类似的想法证明某个集合是 !!{nonenumerable} 的。下面的结果说明了这一点。
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:nonenum-pownat}
+$\Pow{\Nat}$ 不是 !!{enumerable} 的。
+\end{thm}
+
+\begin{proof}
+采用同样的方法，证明每一个~$\Nat$ 的子集列表都会遗漏~$\Nat$ 的某个子集。
+设有一个列表 $N_0, N_1, N_2, \ldots$，其中各项都是~$\Nat$ 的子集。
+定义集合~$D$ 如下：
+$n \in D$ 当且仅当 $n \notin N_{n}$：
+\[
+D = \Setabs{n \in \Nat}{n \notin N_n}
+\]
+显然 $D\subseteq \Nat$。但 $D$ 不可能出现在该列表中。根据构造，
+$n \in D$ 当且仅当 $n\notin N_n$，所以 $D \neq N_n$ 对任意
+$n \in \Nat$ 都成立。
+\end{proof}
+
+\begin{explain}
+前面的证明没有提到对角线。不过，可以借助下面的图像把它看成包含一条
+对角线：设把集合 $N_0$、$N_1$、\dots 写成一个阵列；把 $N_n$ 写在第
+$n$ 行，并在第 $m$ 列写下~$m$，当且仅当 $m \in N_n$。例如，
+设列表中的前四个集合是 $\{0,1,2,\dots\}$、$\{1, 3, 5, \dots\}$、
+$\{0,1,4\}$ 和 $\{2,3,4,\dots\}$；那么阵列开头如下：
+\[
+\begin{array}{r@{}rrrrrrr}
+  N_0 = \{ & \mathbf{0}, & 1, & 2, & & & & \dots\}\\
+  N_1 = \{ &  & \mathbf{1}, &  & 3, &  & 5, & \dots\}\\
+  N_2 = \{ & 0, & 1, &  &  & 4\phantom{,} &  & \}\\
+  N_3 = \{ &  &  & 2, & \mathbf{3}, & 4, & & \dots\}\\
+  &\vdots & & & & & & \ddots\phantom{\}}
+  \end{array}
+\]
+沿着对角线向下即可得到集合~$D$：令 $n \in D$ 当且仅当 $n$
+\emph{不}在对角线上。因此，在上面的例子中，我们略去 $0$ 和 $1$，
+纳入~$2$，略去~$3$，依此类推。
+\end{explain}
+
+\begin{prob}
+用明确的对角线论证证明：所有函数 $f \colon \Nat \to \Nat$ 组成的集合
+是 !!{nonenumerable} 的。也就是说，证明：若 $f_1$、$f_2$、\dots 是一个
+函数列表，并且每个 $f_i\colon \Nat \to \Nat$，那么存在某个
+$g \colon \Nat \to \Nat$ 不在这个列表中。
+\end{prob}
+
+\end{document}

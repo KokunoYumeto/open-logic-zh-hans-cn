@@ -1,0 +1,88 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: lindenbaums-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{com}{lin}}
+      {\olfileid[zh]{pl}{com}{lin}}
+
+\olsection{林登鲍姆引理}
+
+\begin{explain}
+下面证明一个引理：任意一致的!!{sentence}集，都包含于某个不仅一致而且
+!!{complete}的句子集中。证明每次加入一个!!{sentence}，并保证集合在每一步都
+保持一致。如此，对每个 $!A$，$!A$ 或 $\lnot !A$ 总会在某一阶段加入。
+该构造所有阶段的并集因而包含 $!A$ 或其否定~$\lnot !A$，故为完备集；同时，
+由于每一步都避免引入不一致，它也是一致的。
+\end{explain}
+
+\begin{lem}[林登鲍姆引理]
+\ollabel{lem:lindenbaum} 语言~$\Lang{L}$ 中的每个一致集~$\Gamma$
+都可扩张为一个!!a{complete}一致集~$\Gamma^*$。
+\end{lem}
+
+\begin{proof}
+设 $\Gamma$ 一致。将~$\Lang L$ 的所有!!{sentence}枚举为
+$!A_0$、$!A_1$、\dots{}。定义 $\Gamma_0 = \Gamma$，并令
+\[
+\Gamma_{n+1} =
+\begin{cases}
+\Gamma_n \cup \{ !A_n \} & \textrm{若 $\Gamma_n \cup \{!A_n\}$ 一致；} \\
+\Gamma_n \cup \{ \lnot !A_n \} & \textrm{否则。}
+\end{cases}
+\]
+令 $\Gamma^* = \bigcup_{n \geq 0} \Gamma_n$。
+
+每个 $\Gamma_n$ 都一致：按定义，$\Gamma_0$ 一致。若
+$\Gamma_{n+1} = \Gamma_n \cup \{!A_n\}$，这是因为后者一致；否则
+$\Gamma_{n+1} = \Gamma_n \cup \{\lnot !A_n\}$。还需验证
+$\Gamma_n \cup \{\lnot !A_n\}$ 一致。反设它不一致，则
+$\Gamma_n \cup \{!A_n\}$ 和 $\Gamma_n \cup \{\lnot !A_n\}$
+\emph{都}不一致。由
+\iftag{FOL}{%
+  \tagrefs{prfAX/{fol:axd:prv:prop:provability-exhaustive},
+    prfSC/{fol:seq:prv:prop:provability-exhaustive},
+    prfND/{fol:ntd:prv:prop:provability-exhaustive},
+    prfTab/{fol:tab:prv:prop:provability-exhaustive}}}{%
+  \tagrefs{prfAX/{pl:axd:prv:prop:provability-exhaustive},
+    prfSC/{pl:seq:prv:prop:provability-exhaustive},
+    prfND/{pl:ntd:prv:prop:provability-exhaustive},
+    prfTab/{pl:tab:prv:prop:provability-exhaustive}}}，
+这将使 $\Gamma_n$ 不一致，与归纳假设矛盾。
+
+对每个~$n$ 和每个 $i < n$，都有 $\Gamma_i \subseteq \Gamma_n$。
+这可关于~$n$ 作简单归纳得到。当 $n=0$ 时，不存在 $i<0$，故结论自动成立。
+对归纳步骤，假设结论对~$n$ 成立；我们证明若 $i<n+1$，则
+$\Gamma_i \subseteq \Gamma_{n+1}$。按构造，
+$\Gamma_{n+1} = \Gamma_n \cup \{!A_n\}$ 或
+$\Gamma_{n+1} = \Gamma_n \cup \{\lnot !A_n\}$，故
+$\Gamma_n \subseteq \Gamma_{n+1}$。若 $i<n+1$，则当 $i<n$ 时由归纳假设，
+当 $i=n$ 时由平凡事实 $\Gamma_n\subseteq\Gamma_n$，总有
+$\Gamma_i \subseteq \Gamma_n$。再由~$\subseteq$ 的传递性，得
+$\Gamma_i \subseteq \Gamma_{n+1}$。
+
+由此可知 $\Gamma^*$ 一致。理由如下：设有限集
+$\Gamma' \subseteq \Gamma^*$。每个 $!B \in \Gamma'$ 都属于某个
+$\Gamma_i$。令 $n$ 为这些指标中的最大者。由于 $i\le n$ 时
+$\Gamma_i \subseteq \Gamma_n$，每个 $!B \in \Gamma'$ 也都属于
+$\Gamma_n$；即 $\Gamma' \subseteq \Gamma_n$，而 $\Gamma_n$ 一致。
+故 $\Gamma^*$ 的每个有限子集 $\Gamma'$ 都一致。由 \iftag{FOL}{%
+  \tagrefs{prfAX/{fol:axd:ptn:prop:proves-compact},
+    prfSC/{fol:seq:ptn:prop:proves-compact},
+    prfND/{fol:ntd:ptn:prop:proves-compact},
+    prfTab/{fol:tab:ptn:prop:proves-compact}}}{%
+  \tagrefs{prfAX/{pl:axd:ptn:prop:proves-compact},
+    prfSC/{pl:seq:ptn:prop:proves-compact},
+    prfND/{pl:ntd:ptn:prop:proves-compact},
+    prfTab/{pl:tab:ptn:prop:proves-compact}}}，$\Gamma^*$ 一致。
+
+$\Frm[L]$ 中每个!!{sentence}都出现在定义~$\Gamma^*$ 所用的枚举中。
+若 $!A_n \notin \Gamma^*$，则这是因为 $\Gamma_n \cup \{!A_n\}$
+不一致；此时 $\lnot !A_n \in \Gamma^*$。因此 $\Gamma^*$ !!{complete}。
+\end{proof}
+
+\end{document}

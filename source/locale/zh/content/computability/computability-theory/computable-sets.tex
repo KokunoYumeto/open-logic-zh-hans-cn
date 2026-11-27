@@ -1,0 +1,37 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: computable-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{cps}
+\olsection{可计算集合}
+
+我们可以把可计算性的概念从可计算函数推广到可计算集合：
+
+\begin{defn}
+设 $S$ 是自然数集合。称 $S$ \emph{可计算}，当且仅当它的特征
+函数~$\Char{S}$ 可计算。换言之，$S$ 可计算，当且仅当函数
+\[
+\Char{S}(x) =
+\begin{cases}
+1 & \text{若 $x\in S$} \\
+0 & \text{否则}
+\end{cases}
+\]
+可计算。类似地，关系 $R(x_0,\dots,x_{k-1})$ 可计算，当且仅当它的
+特征函数可计算。
+
+可计算集合和可计算关系也称为\emph{可判定的}。
+\end{defn}
+
+\begin{explain}
+注意，我们现在有几种可计算性概念：部分函数的可计算性、全函数的
+可计算性和集合的可计算性。不要混淆它们！{} \iftag{TMs}{计算部分函数的
+  Turing 机在函数有定义的输入处返回函数值；计算集合的 Turing 机先判定
+  输入值是否属于该集合，再返回 $1$ 或~$0$。}{}
+\end{explain}
+
+\end{document}

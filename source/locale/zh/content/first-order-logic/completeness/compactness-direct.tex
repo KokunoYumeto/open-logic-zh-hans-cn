@@ -1,0 +1,147 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: compactness-direct
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{com}{cpd}}
+      {\olfileid[zh]{pl}{com}{cpd}}
+
+\olsection{紧致性定理的直接证明}
+
+利用完备性定理证明中的同一思想，可以不借助完备性定理而直接证明紧致性
+定理。在完备性定理的证明中，我们从!!{sentence}一致集~$\Gamma$ 出发，
+将其扩张为一致、\iftag{FOL}{饱和且}{}!!{complete}的!!{sentence}集
+~$\Gamma^*$，再证明在由 $\Gamma^*$ 构造的
+\iftag{FOL}{项模型~$\Struct{M(\Gamma^*)}$}{!!{valuation}~$\pAssign{v(\Gamma^*)}$}
+中，$\Gamma$ 的所有!!{sentence}均为真，故 $\Gamma$ 可满足。
+
+用同一方法可以证明有限可满足的句子集可满足。只需把通向真值引理\iftag{notFOL}{（truth lemma）}{}的各项结果
+中“一致”替换为“有限可满足”，并证明相应版本。
+
+\begin{prop}
+\ollabel{prop:fsat-ccs}
+设 $\Gamma$ !!{complete}且有限可满足。则：
+\begin{enumerate}
+\tagitem{prvAnd}{$(!A \land !B) \in \Gamma$
+  当且仅当 $!A \in \Gamma$ 且 $!B \in \Gamma$。}{}
+
+\tagitem{prvOr}{$(!A \lor !B) \in \Gamma$ 当且仅当
+  $!A \in \Gamma$ 或 $!B \in \Gamma$。}{}
+
+\tagitem{prvIf}{$(!A \lif !B) \in \Gamma$ 当且仅当
+  $!A \notin \Gamma$ 或 $!B \in \Gamma$。}{}
+\end{enumerate}
+\end{prop}
+
+\tagprob{FOL}
+\begin{prob}
+证明 \olref[fol][com][cpd]{prop:fsat-ccs}。不得使用 $\Proves$。
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+证明 \olref[pl][com][cpd]{prop:fsat-ccs}。不得使用 $\Proves$。
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{%
+\begin{lem}
+\ollabel{lem:fsat-henkin} 每个有限可满足集~$\Gamma$ 都可扩张为一个饱和且
+有限可满足的集合~$\Gamma'$。
+\end{lem}
+}{}
+
+\tagprob{FOL}
+\begin{prob}
+证明 \olref[fol][com][cpd]{lem:fsat-henkin}。（提示：关键一步是不借助
+!!{derivation}或一致性，证明若 $\Gamma_n$ 有限可满足，则
+$\Gamma_n \cup \{!D_n\}$ 也有限可满足。）
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{
+\begin{prop}\ollabel{prop:fsat-instances}
+设 $\Gamma$ 完备、有限可满足且饱和。
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$\lexists[x][!A(x)] \in \Gamma$ 当且仅当至少存在一个闭项
+  ~$t$，使 $!A(t) \in \Gamma$。}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \in \Gamma$ 当且仅当对所有闭项~$t$，
+  都有 $!A(t) \in \Gamma$。}{}
+\end{tagenumerate}
+\end{prop}
+}{}
+
+\tagprob{FOL}
+\begin{prob}
+证明 \olref[fol][com][cpd]{prop:fsat-instances}。
+\end{prob}
+\tagendprob
+
+\begin{lem}
+\ollabel{lem:fsat-lindenbaum} 每个有限可满足集~$\Gamma$ 都可扩张为
+!!a{complete}且有限可满足的集合~$\Gamma^*$。
+\end{lem}
+
+\tagprob{FOL}
+\begin{prob}
+证明 \olref[fol][com][cpd]{lem:fsat-lindenbaum}。（提示：关键一步是证明，
+若 $\Gamma_n$ 有限可满足，则 $\Gamma_n \cup \{!A_n\}$ 与
+$\Gamma_n \cup \{\lnot !A_n\}$ 中至少一个有限可满足。）
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+证明 \olref[pl][com][cpd]{lem:fsat-lindenbaum}。（提示：关键一步是证明，
+若 $\Gamma_n$ 有限可满足，则 $\Gamma_n \cup \{!A_n\}$ 与
+$\Gamma_n \cup \{\lnot !A_n\}$ 中至少一个有限可满足。）
+\end{prob}
+\tagendprob
+
+\begin{thm}[紧致性]
+\ollabel{thm:compactness-direct} $\Gamma$ 可满足，当且仅当它有限可满足。
+\end{thm}
+
+\begin{proof}
+若 $\Gamma$ 可满足，则存在
+\iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
+，使得对所有 $!A \in \Gamma$ 都有
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$。当然，这个
+\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} 也满足~$\Gamma$ 的每个有限子集，
+故 $\Gamma$ 有限可满足。
+
+现设 $\Gamma$ 有限可满足。\iftag{FOL}{由 \olref{lem:fsat-henkin}，存在
+有限可满足的饱和集 $\Gamma' \supseteq \Gamma$。}{}由
+\olref{lem:fsat-lindenbaum}，$\iftag{FOL}{\Gamma'}{\Gamma}$ 可扩张为
+!!a{complete}且有限可满足的集合~$\Gamma^*$\iftag{FOL}{，并且
+$\Gamma^*$ 仍然饱和}{}。按 \olref[mod]{defn:termmodel} 构造
+\iftag{FOL}{项模型~$\Struct{M(\Gamma^*)}$}{!!{valuation}~$\pAssign{v(\Gamma^*)}$}
+。\iftag{FOL}{注意，\olref[mod]{prop:quant-termmodel} 并未使用
+$\Gamma^*$ 一致这一事实（事实上也未使用其完备性或饱和性），只使用了
+$\Struct{M(\Gamma^*)}$ 被闭项覆盖这一事实。}{}在真值引理
+（\olref[mod]{lem:truth}）的证明中，把对
+\olref[ccs]{prop:ccs}\iftag{FOL}{ 和
+\olref[hen]{prop:saturated-instances} 的引用分别替换为对
+\olref{prop:fsat-ccs} 和 \olref{prop:fsat-instances} 的引用}，证明仍然成立。
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+完整写出真值引理（\olref[fol][com][mod]{lem:truth}）在证明
+\olref[fol][com][cpd]{thm:compactness-direct} 时所需版本的证明。
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+完整写出真值引理（\olref[pl][com][mod]{lem:truth}）在证明
+\olref[pl][com][cpd]{thm:compactness-direct} 时所需版本的证明。
+\end{prob}
+\tagendprob
+
+\end{document}

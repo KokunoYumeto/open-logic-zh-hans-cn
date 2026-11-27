@@ -1,0 +1,37 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: normal-form
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{rec}{nft}
+\olsection{Kleene 范式定理}
+
+\begin{thm}[Kleene 范式定理]
+\ollabel{thm:kleene-nf}
+存在原始递归关系 $T(e,x,s)$ 和原始递归函数 $U(s)$，具有如下性质：
+若 $f$ 是任意部分递归函数，则存在某个~$e$，使得每个 $x$ 都满足
+\[
+f(x) \simeq U(\umin{s}{T(e, x, s)})
+\]
+\end{thm}
+
+\begin{explain}
+范式定理的证明相当复杂，但基本思想很简单。每个部分递归函数都有一个
+\emph{指标}~$e$；直观地说，这是编码其程序或定义的数。若
+$f(x)\fdefined$，就能系统地记录这次计算，并把记录编码为某个数~$s$；
+只用 $x$ 与定义~$e$，便能以原始递归方式检验 $s$ 是否编码了~$f$ 在输入
+~$x$ 上的计算。因此，关系~$T$——“指标为~$e$ 的函数在输入~$x$ 上有一次
+计算，而 $s$ 编码了这次计算”——是原始递归的。给定计算的完整记录~$s$，
+该记录的“结果”就是 $f(x)$ 的值；这个值同样能以原始递归方式从~$s$ 得到。
+
+范式定理表明，定义任意部分递归函数只需要一次无界搜索。基本做法是遍历所有
+自然数，直到找到一个数，编码了指标为~$e$ 的函数在输入~$x$ 上的一次计算。
+可以把数~$e$ 用作部分递归函数的“名称”，并用 $\cfind{e}$ 表示由定理中
+等式定义的函数~$f$。注意，一个部分递归函数可以有不止一个指标；事实上，
+每个部分递归函数都有无穷多个指标。
+\end{explain}
+\end{document}
+

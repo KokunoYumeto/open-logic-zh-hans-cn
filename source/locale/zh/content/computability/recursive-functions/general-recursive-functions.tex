@@ -1,0 +1,32 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: general-recursive-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{rec}{gen}
+\olsection{一般递归函数}
+
+还有另一种得到全函数集合的方法。称全函数 $f(x,\vec z)$ 是\emph{正规}
+的，如果对于每个自然数向量 $\vec z$，都存在 $x$ 使
+$f(x,\vec z)=0$。换言之，正规函数（regular function）恰好是那些应用无界搜索之后会得到全
+函数的函数。可以采取保守做法，把无界搜索限制在正规函数上：
+
+\begin{defn}
+\ollabel{defn:general-recursive}
+\emph{一般递归函数}集是满足下列条件的、自然数上的各种有限元函数的最小
+集合：它包含零函数、后继函数和投影函数，并且对复合、原始递归以及施用于
+\emph{正规}函数的无界搜索封闭。
+\end{defn}
+
+显然，每个一般递归函数都是全函数。\olref{defn:general-recursive}与
+\olref[par]{defn:recursive-fn}的区别在于：后一个定义容许在构造过程中
+使用部分递归函数，只要求最终得到的函数是全函数。因此，“一般”一词是历史
+遗留的误称；表面上看，\olref{defn:general-recursive}反而比
+\olref[par]{defn:recursive-fn}\emph{更不}一般。所幸，这一区别只是表象：
+两个定义虽然不同，一般递归函数集与递归函数集却完全相同。
+
+\end{document}
+

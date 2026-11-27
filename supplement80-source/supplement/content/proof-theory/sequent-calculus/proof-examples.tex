@@ -1,0 +1,327 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: proof-examples
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+\typeout{OLSUP-UNIT OLP-ZH-0702}
+
+\olfileid[zh]{pt}{seq}{ex}
+
+\olsection{证明示例}
+
+要给出相继式的!!{proof}，通常适合从终相继式向上构造：选取其中一个
+!!a{formula}作为作用!!{formula}，在相继式上方写出相应规则的前提，再重复
+这一过程，直至到达公理。例如，设要证明相继式
+\[(!C \land !D) \lif !E \Sequent !C \lif (!D \lif !E)\]
+考虑 $!C\lif(!D\lif !E)$：它具有 $!A\lif !B$ 的形式，且出现在相继式
+右侧。把整个相继式与 \Log{G1c} 的 $\RightR{\lif}$ 规则匹配：
+\[\Axiom$ !A, \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A \lif !B $
+\DisplayProof\]
+可知应取 $\Gamma=\{(!C\land !D)\lif !E\}$、$\Delta=\emptyset$、
+$!A\ident !C$ 且 $!B\ident !D\lif !E$。因此，证明的最后一步推理可取为
+\[\Axiom$ !C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof\]
+重复这一思路，把 $!D\lif !E$ 作为作用公式，得到
+\[\Axiom$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof\]
+现在必须考察 $(!C\land !D)\lif !E$，并使用 \Log{G1c} 的
+$\LeftR{\lif}$ 规则：
+\[\Axiom$ \Gamma \fCenter \Delta, !A$
+\Axiom$ !B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$ !A \lif !B, \Gamma \fCenter \Delta$
+\DisplayProof\]
+由此得到
+\[\Axiom$!D, !C \fCenter !E, !C \land !D$
+\Axiom$!D, !C, !E \fCenter !E$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof\]
+在左侧最上方相继式中，以!!{formula} $!C\land !D$ 为主公式并应用
+$\RightR{\land}$，得到
+\[
+\Axiom$!D, !C \fCenter !E, !C$
+\Axiom$!D, !C \fCenter !E, !D$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!D, !C \fCenter !E, !C \land !D$
+\Axiom$!D, !C, !E \fCenter !E$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof
+\]
+到这里一切顺利。注意，上述步骤在 \Log{G3c} 中也成立，因为目前用到的
+规则在 \Log{G1c} 与~\Log{G3c} 中相同。所得!!a{proof}片段的每个顶端
+相继式都在左右两侧含有同一个!!{formula}，但它们还不完全是公理。
+
+在 \Log{G1c} 中，必须从形如 $!A\Sequent !A$ 的公理给出各顶端相继式的
+!!{proof}。利用弱化规则很容易做到。例如，最左端的顶端相继式
+$!D,!C\Sequent !E,!C$ 可如下!!{prove}：
+\[
+\Axiom$!C \fCenter !C$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !C$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !E, !C$
+\]
+合起来，得到 \Log{G1c} 中的如下!!a{proof}：
+\[
+\Axiom$!C \fCenter !C$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !C$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !E, !C$
+\Axiom$!D \fCenter !D$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !D$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !E, !D$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!D, !C \fCenter !E, !C \land !D$
+\Axiom$!E \fCenter !E$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!C, !E \fCenter !E$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C, !E \fCenter !E$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof
+\]
+这个证明的结构（特别是其高度）与!!{formula} $!C$、$!D$ 与~$!E$ 的具体
+内容无关。可以把上面!!{proof}中的这些符号替换为任意!!{formula}，结果
+仍是~\Log{G1c} 中的!!{proof}。这个 \Log{G1c} 证明是\emph{示意的}。
+
+\Log{G3c} 的公理是形如 $!A,\Gamma\Sequent\Delta,!A$ 的相继式，其中
+$!A$ 必须是原子式。因此，尽管 $!D,!C\Sequent !E,!C$ 看起来像
+\Log{G3c} 的公理（$\Gamma=\{!D\}$，$\Delta=\{!E\}$），只有当 $!C$
+确为原子式时，它才\emph{真正}是公理。仅当 $!C$、$!D$ 与 $!E$ 都是
+原子!!{formula}时，上述证明片段才是 \Log{G3c} 中的完整证明。
+
+严格说来，尚未证明
+\[\Log{G3c} \Proves (!C \land !D) \lif !E \fCenter !C \lif (!D \lif
+!E),\]
+但在实践中，这正是所需且所能完成的步骤。原因是，每个形如
+$!A,\Gamma\Sequent\Delta,!A$ 的相继式都在 \Log{G3c} 中可证，即使
+$!A$ 本身不是原子式。可对~$!A$ 的深度~$\depth{!A}$ 作归纳来证明这一点。
+
+\begin{defn}\ollabel{defn:depth}
+!!a{formula}~$!A$ 的\emph{深度}~$\depth{!A}$ 定义如下：
+\begin{enumerate}
+  \item 若 $!A$ 是原子式，则 $\depth{!A} = 0$。
+  \item 若 $!A \ident \lnot !B$、$!A \ident \lforall[x][!B]$ 或
+  $!A \ident \lexists[x][!B]$，则 $\depth{!A} = \depth{!B} + 1$。
+  \item 若 $!A \ident (!B \land !C)$、$!A \ident (!B \lor !C)$ 或
+  $!A \ident (!B \lif !C)$，则
+  $\depth{!A} = \max(\depth{!B},\depth{!C}) + 1$。
+\end{enumerate}
+\end{defn}
+
+不难证明，对任意项~$t$，都有 $\depth{!A(x)} = \depth{!A(t)}$。对我们而言，
+关键事实是：在任一规则中，主!!{formula}的深度总大于各作用!!{formula}的
+深度。例如：
+\begin{align*}
+\depth{P(x)} = \depth{P(a)} & = 0,\\
+\depth{\lforall[x][P(x)]} & = 1,\\
+\depth{(\lforall[x][P(x)] \lif P(a))} & = \max(1,0) + 1 = 2.
+\end{align*}
+据此，可对~$\depth{!A}$ 作归纳来证明一些结果，例如下述命题。
+
+\begin{prop}\ollabel{prop:G1c-axioms}
+对任意~$!A$，在 $\Log{G1c}$ 中都存在 $!A \Sequent !A$ 的!!a{proof}，
+且其中所有公理都是原子的。
+\end{prop}
+
+\begin{proof}
+  对~$\depth{!A}$ 作归纳。若 $\depth{!A}=0$，则 $!A$ 是原子式，而
+  $!A\Sequent !A$ 本身已经是~\Log{G1c} 中所需形式的!!{proof}。若
+  $\depth{!A}>0$，则 $!A$ 由深度更小的!!{formula}构成，例如
+  $!A\ident\lnot !B$、$!A\ident(!B\land !C)$ 或
+  $!A\ident\lforall[x][!B(x)]$。归纳假设是：对每个满足
+  $\depth{!D}<\depth{!A}$ 的 $!D$，都有
+  $\Log{G1c}\Proves !D\Sequent !D$，且只使用原子公理（atomic axiom）。
+
+  若 $!A\ident\lnot !B$，则 $\depth{!B}<\depth{!A}$。由归纳假设，
+  在 \Log{G1c} 中存在一个只使用原子公理的!!a{proof}~$\pi_1$，其结论为
+  $!B\Sequent !B$。可将它扩展为如下 $\lnot !B\Sequent\lnot !B$ 的
+  !!a{proof}：
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B \fCenter !B$
+  \RightLabel{\LeftR{\lnot}}
+  \UnaryInf$\lnot !B, !B \fCenter $
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\lnot !B \fCenter \lnot !B$
+  \DisplayProof
+\]
+
+  若 $!A\ident(!B\land !C)$，则 $\depth{!B}<\depth{!A}$ 且
+  $\depth{!C}<\depth{!A}$。由归纳假设，在 \Log{G1c} 中存在只使用
+  原子公理的!!{proof}~$\pi_1$ 与~$\pi_2$，分别证明
+  $!B\Sequent !B$ 与 $!C\Sequent !C$。可将它们扩展为如下
+  $!B\land !C\Sequent !B\land !C$ 的!!a{proof}：
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B, \fCenter !B$
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!B, !C, \fCenter !B$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !C\fCenter !B$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !B \land !C \fCenter !B$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!C, \fCenter !C$
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!B, !C, \fCenter !C$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !C \fCenter !C$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !B \land !C \fCenter !C$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$!B \land !C, !B \land !C \fCenter !B \land !C$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!B \land !C \fCenter !B \land !C$
+  \DisplayProof
+  \]
+
+  现在设 $!A\ident\lforall[x][!B(x)]$。取一个不在
+  $\lforall[x][!B(x)]$ 中出现的!!a{constant}~$c$。于是
+  $\depth{!B(c)}=\depth{!B(x)}<\depth{!A}$。由归纳假设，在
+  \Log{G1c} 中存在一个只使用原子公理的!!a{proof}~$\pi_1$，证明
+  $!B(c)\Sequent !B(c)$。可将它扩展为如下
+  $\lforall[x][!B(x)]\Sequent\lforall[x][!B(x)]$ 的!!a{proof}：
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B(c) \fCenter !B(c)$
+  \RightLabel{\LeftR{\lforall}}
+  \UnaryInf$\lforall[x][!B(x)] \fCenter !B(c)$
+  \RightLabel{\RightR{\lforall}}
+  \UnaryInf$\lforall[x][!B(x)] \fCenter \lforall[x][!B(x)]$
+  \DisplayProof
+\]
+
+  其余情形留作练习。
+\end{proof}
+
+\begin{prob}
+  补全 \olref{prop:G1c-axioms} 的证明，分别处理
+  $!A\ident(!B\lor !C)$、$!A\ident(!B\lif !C)$ 与
+  $!A\ident\lexists[x][!B(x)]$ 的情形。
+\end{prob}
+
+就此处的目的而言，在 $!A\ident\lnot !B$ 的情形中，也可以使用如下
+!!{proof}：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B \fCenter !B$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\fCenter !B, \lnot !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !B \fCenter \lnot !B$
+\DisplayProof
+\]
+不过，有些相继式系统不允许这种做法。直觉主义相继式演算 \Log{G1i} 与
+\Log{G1c} 类似，差别在于：每个相继式的右侧至多可有一个!!{formula}。
+若 $\Delta=\emptyset$，则第一个!!{proof}也是~\Log{G1i} 中的!!a{proof}，
+第二个却不是，因为其中一个相继式的右侧同时含有 $!B$ 与~$\lnot !B$。
+
+还要注意，即使在 \Log{G1c} 中，对于
+$!A\ident\lforall[x][!B(x)]$ 的情形，也不能把规则次序倒换。下列推导
+\emph{不是}!!a{proof}：
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B(c) \fCenter !B(c)$
+  \RightLabel{\RightR{\lforall}}
+  \UnaryInf$!B(c) \fCenter \lforall[x][!B(x)]$
+  \RightLabel{\LeftR{\lforall}}
+  \UnaryInf$\lforall[x][!B(x)] \fCenter \lforall[x][!B(x)]$
+  \DisplayProof
+\]
+因为它违反了~$\RightR{\lforall}$ 的特征变元条件。
+
+\begin{prop}\ollabel{prop:G3c-axioms}
+任意形如 $!A,\Gamma\Sequent\Delta,!A$ 的相继式（其中 $!A$
+\emph{未必}是原子式）都在~\Log{G3c} 中可证。
+\end{prop}
+
+\begin{proof}
+此证明与 \olref{prop:G1c-axioms} 的证明很相似，但须谨慎陈述归纳假设。
+$n=\depth{!A}=0$ 的情形仍然很容易。此时 $!A$ 是原子式，而
+$!A,\Gamma\Sequent\Delta,!A$ 是~\Log{G3c} 的公理。
+
+现设 $n>0$，并再次分情形讨论。归纳假设为：对每个满足
+$\depth{!D}<n$ 的 $!D$ 以及任意 $\Pi$ 与~$\Lambda$，都有
+$\Log{G3c}\Proves !D,\Pi\Sequent\Lambda,!D$。先处理
+$!A\ident(!B\land !C)$ 的情形。归纳假设要使用两次：第一次取
+$!D=!B$、$\Pi=!C,\Gamma$、$\Lambda=\Delta$，得到
+$!B,!C,\Gamma\Sequent\Delta,!B$ 的!!a{proof}~$\pi_1$；第二次取
+$!D=!C$、$\Pi=!B,\Gamma$、$\Lambda=\Delta$，得到
+$!B,!C,\Gamma\Sequent\Delta,!C$ 的!!a{proof}~$\pi_2$。于是
+$!B\land !C,\Gamma\Sequent\Delta,!B\land !C$ 的!!{proof}如下：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B, !C, \Gamma \fCenter \Delta, !B$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C, \Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!B, !C, \Gamma \fCenter \Delta, !C$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!B \land !C, \Gamma \fCenter \Delta, !B \land !C$
+\DisplayProof
+\]
+
+对于 $!A\ident\lforall[x][!B(x)]$，取一个不在
+$\lforall[x][!B(x)]$、$\Gamma$ 或~$\Delta$ 中出现的!!a{constant}~$c$。
+在归纳假设中取 $!D=!B(c)$、
+$\Pi=\lforall[x][!B(x)],\Gamma$ 与 $\Lambda=\Delta$，便得到
+$!B(c),\lforall[x][!B(x)],\Gamma\Sequent\Delta,!B(c)$ 的
+!!a{proof}~$\pi_1$，进而得到：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B(c), \lforall[x][!B(x)], \Gamma \fCenter \Delta, !B(c)$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!B(x)], \Gamma \fCenter \Delta, !B(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\lforall[x][!B(x)], \Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\DisplayProof
+\]
+由~$c$ 的选取方式，$\RightR{\lforall}$ 的特征变元条件得到满足。
+\end{proof}
+
+\begin{prob}
+  继续完成 \olref{prop:G3c-axioms} 的证明，分别处理
+  $!A\ident(!B\lif !C)$ 与 $!A\ident\lexists[x][!B(x)]$ 的情形。
+\end{prob}
+
+\end{document}

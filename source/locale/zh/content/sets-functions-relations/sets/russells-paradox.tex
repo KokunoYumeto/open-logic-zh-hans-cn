@@ -1,0 +1,76 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: russells-paradox
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+
+\begin{document}
+
+\olfileid[zh]{sfr}{set}{rus}
+\olsection{罗素悖论}
+
+外延性使我们可以用记号 $\Setabs{x}{\phi(x)}$ 表示满足~$\phi(x)$ 的所有
+$x$ 所成的那个集合。然而，外延性\emph{真正}保证的只有下面这一点：
+\emph{如果}存在一个集合，其元素恰好是所有满足性质~$\phi$ 的对象，
+\emph{那么}这样的集合只有一个。换言之，给定~$\phi$ 后，集合
+$\Setabs{x}{\phi(x)}$ \emph{只要存在就是唯一的}。
+
+但是，这个条件句至关重要！{}关键在于，并非每个性质都能用于\emph{概括成集}（comprehension）。
+也就是说，有些性质\emph{并不}定义集合。如果每个性质都能定义集合，
+我们就会遇到直接的矛盾。其中最著名的例子就是罗素悖论（Russell's paradox）。
+
+集合可以是其他集合的 !!{element}：例如，集合~$A$ 的幂集就是由集合组成的。
+因此，询问或研究一个集合是否为另一个集合的 !!{element} 是有意义的。
+一个集合能否属于自身？集合这一概念本身似乎并不排除这种情形。例如，
+如果\emph{所有}集合构成一个对象族，人们或许会以为可以把它们收集成一个集合，
+即所有集合所成的集合。它本身也是集合，因而会是所有集合所成集合的
+!!{element}。
+
+考虑“不把自身作为 !!{element}”这一性质，也就是\emph{不自属}（non-self-membered）这一性质时，
+罗素悖论就出现了。假设存在一个集合，它由所有不把自身作为 !!{element} 的
+集合组成，会发生什么？集合
+\[
+R = \Setabs{x}{x \notin x}
+\]
+存在吗？事实证明，我们可以证明它不存在。
+
+\begin{thm}[罗素悖论]\ollabel{thm:russells-paradox}
+	不存在集合 $R=\Setabs{x}{x\notin x}$。
+\end{thm}
+
+\begin{proof}
+如果 $R=\Setabs{x}{x\notin x}$ 存在，那么
+$R\in R$ 当且仅当 $R\notin R$，这构成矛盾。
+\end{proof}
+
+\begin{tagblock}{novice}
+\begin{explain}
+下面把这个证明放慢一些来看。如果 $R$ 存在，那么询问 $R\in R$ 是否成立是
+有意义的。先假设 $R\in R$。根据定义，$R$ 是所有不以自身为 !!{element} 的
+集合所成的集合。因此，若 $R\in R$，则 $R$ 本身并不具有定义~$R$ 所用的
+性质。但只有具有该性质的集合才属于~$R$，所以 $R$ 不可能是~$R$ 的
+!!{element}，即 $R\notin R$。可是 $R$ 不可能既是又不是~$R$ 的
+!!{element}，于是得到矛盾。
+
+既然假设 $R\in R$ 会导致矛盾，我们便有 $R\notin R$。然而，这同样会导致
+矛盾！{}因为若 $R\notin R$，那么 $R$ 本身确实具有定义~$R$ 所用的性质，
+所以它会像其他所有不自属集合一样成为~$R$ 的 !!{element}。同样，$R$ 不可能
+既不是又是~$R$ 的 !!{element}。
+\end{explain}
+\end{tagblock}
+
+\begin{digress}
+怎样建立一种不会陷入罗素悖论的集合论，也就是避免作出
+“$R=\Setabs{x}{x\notin x}$ 存在”这一\emph{不一致}的断言？为此，
+我们需要列出一组公理，用非常精确的条件说明集合何时存在（以及何时不存在）。
+	
+本章勾勒的集合论并没有做到这一点。它是\emph{真正朴素的}：这里只告诉你，
+集合服从外延性；还告诉你，在已有某些集合时，可以组成它们的并集、交集等。
+集合论可以发展得比这严格得多。\oliflabeldef{cumul:::part}{这种严格处理将留到
+第 \olref[cumul][][]{part} 部分。现在，我们仍将采用朴素方法，并小心避开
+矛盾。}{}
+\end{digress}
+
+
+\end{document}

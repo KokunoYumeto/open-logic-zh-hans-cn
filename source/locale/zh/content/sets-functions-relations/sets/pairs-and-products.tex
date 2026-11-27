@@ -1,0 +1,119 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: pairs-and-products
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{set}{pai}
+\olsection{有序对、元组与笛卡尔积}
+
+\begin{explain}
+由外延性可知，集合的元素没有次序。因此，要表示次序，就要使用\emph{有序对}（ordered pair）
+$\tuple{x,y}$。在无序对 $\{x,y\}$ 中，次序无关紧要：
+$\{x,y\}=\{y,x\}$。但在有序对中，次序很重要：若 $x\neq y$，则
+$\tuple{x,y}\neq\tuple{y,x}$。
+
+在集合论中应怎样理解有序对？关键是要保持以下观念：两个有序对相同，当且仅当
+它们的第一个分量相同，并且第二个分量也相同。也就是说，
+\[
+  \tuple{a,b}=\tuple{c,d}\text{ 当且仅当 }a=c\text{ 且 }b=d.
+\]
+在集合论中，可以采用维纳--库拉托夫斯基定义来定义有序对。
+\end{explain}
+
+\begin{defn}[有序对]\ollabel{wienerkuratowski}
+	$\tuple{a,b}=\{\{a\},\{a,b\}\}$。
+\end{defn}
+
+\begin{prob}
+	利用 \olref[sfr][set][pai]{wienerkuratowski}，证明：
+	$\tuple{a,b}=\tuple{c,d}$ 当且仅当 $a=c$ 且 $b=d$。
+\end{prob}
+
+\begin{explain}
+确定有序对的定义之后，就可以用它定义更多集合。例如，有时还需要由两个以上
+对象组成的有序序列，如\emph{三元组}（triple） $\tuple{x,y,z}$、\emph{四元组}（quadruple）
+$\tuple{x,y,z,u}$ 等。可以把三元组看作一种特殊的有序对，其第一个分量本身
+又是有序对：$\tuple{x,y,z}$ 就是 $\tuple{\tuple{x,y},z}$。四元组也一样：
+$\tuple{x,y,z,u}$ 就是 $\tuple{\tuple{\tuple{x,y},z},u}$，依此类推。
+一般地，我们称 $\tuple{x_1,\dots,x_n}$ 为\emph{有序 $n$ 元组}（tuple）。
+
+由有序对或其他有序 $n$ 元组组成的某些集合会很有用。
+\end{explain}
+
+\begin{defn}[笛卡尔积]
+给定集合 $A$ 和 $B$，它们的\emph{笛卡尔积}（Cartesian product） $A\times B$ 定义为
+\[
+  A\times B=\Setabs{\tuple{x,y}}{x\in A\text{ 且 }y\in B}.
+\]
+\end{defn}
+
+\begin{ex}
+若 $A=\{0,1\}$ 且 $B=\{1,a,b\}$，则它们的积为
+\[
+A\times B=\{\tuple{0,1},\tuple{0,a},\tuple{0,b},
+    \tuple{1,1},\tuple{1,a},\tuple{1,b}\}.
+\]
+\end{ex}
+
+\begin{ex}
+若 $A$ 是集合，则 $A$ 与自身的积 $A\times A$ 也记作~$A^2$。它是所有满足
+$x,y\in A$ 的有序对 $\tuple{x,y}$ 所成的集合。所有三元组
+$\tuple{x,y,z}$ 所成的集合是 $A^3$，依此类推。可以递归地定义：
+\begin{align*}
+  A^1&=A,\\
+  A^{k+1}&=A^k\times A.
+\end{align*}
+\end{ex}
+
+\begin{prob}
+列出 $\{1,2,3\}^3$ 的所有 !!{element}。
+\end{prob}
+
+\begin{prop}\ollabel{cardnmprod}
+若 $A$ 含有 $n$ 个 !!{element}，$B$ 含有 $m$ 个 !!{element}，则
+$A\times B$ 含有 $n\cdot m$ 个元素。
+\end{prop}
+
+\begin{proof}
+对于 $A$ 的每个 !!{element}~$x$，都有 $m$ 个形如
+$\tuple{x,y}\in A\times B$ 的 !!{element}。令
+$B_x=\Setabs{\tuple{x,y}}{y\in B}$。由于 $x_1\neq x_2$ 时总有
+$\tuple{x_1,y}\neq\tuple{x_2,y}$，所以 $B_{x_1}\cap B_{x_2}=\emptyset$。
+若 $A=\{x_1,\dots,x_n\}$，则
+$A\times B=B_{x_1}\cup\dots\cup B_{x_n}$，因而含有 $n\cdot m$ 个
+!!{element}。
+
+为直观说明这一点，把 $A\times B$ 的 !!{element} 排成如下方阵：
+\[
+\begin{array}{rcccc}
+  B_{x_1} = & \{\tuple{x_1, y_1} & \tuple{x_1, y_2} & \dots & \tuple{x_1, y_m}\}\\
+  B_{x_2} = & \{\tuple{x_2, y_1} & \tuple{x_2, y_2} & \dots & \tuple{x_2, y_m}\}\\
+  \vdots & & \vdots\\
+  B_{x_n} = & \{\tuple{x_n, y_1} & \tuple{x_n, y_2} & \dots & \tuple{x_n, y_m}\}
+\end{array}
+\]
+由于各 $x_i$ 互不相同，各 $y_j$ 也互不相同，方阵中任意两个有序对都不相同，
+而这样的有序对共有 $n\cdot m$ 个。
+\end{proof}
+
+\begin{prob}
+对~$k$ 作归纳，证明：对所有 $k\geq1$，若 $A$ 含有 $n$ 个 !!{element}，
+则 $A^k$ 含有 $n^k$ 个 !!{element}。
+\end{prob}
+
+\begin{ex}
+若 $A$ 是集合，则 $A$ 上的一个\emph{字}是由 $A$ 的 !!{element} 组成的任意
+序列。可以把一个序列看作由 $A$ 的 !!{element} 组成的 $n$ 元组。例如，若
+$A=\{a,b,c\}$，则序列“$bac$”可看作三元组~$\tuple{b,a,c}$。字，也就是
+符号序列，在计算机科学中至关重要。按约定，把 $A$ 的 !!{element} 视为长度
+为~$1$ 的序列，把 $\emptyset$ 视为长度为~$0$ 的序列。于是，$A$ 上\emph{所有}
+字所成的集合为
+\[
+A^*=\{\emptyset\}\cup A\cup A^2\cup A^3\cup\dots.
+\]
+\end{ex}
+
+\end{document}

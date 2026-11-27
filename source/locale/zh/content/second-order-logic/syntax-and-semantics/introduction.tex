@@ -1,0 +1,61 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sol}{syn}{int}
+
+\olsection{导论}
+
+在一阶逻辑中，我们把给定语言的非逻辑符号，也就是它的!!{constant}、
+!!{function}和!!{predicate}，同逻辑符号结合起来，用以表达关于一阶
+!!{structure}的内容。这是通过满足概念实现的；该概念把一个
+!!a{structure}~$\Struct{M}$、一个变元赋值~$s$ 与一个
+!!a{formula}~$!A$ 联系起来：$\Sat{M}{!A}[s]$ 成立，当且仅当按
+$\Struct{M}$ 解释~$!A$ 的!!{constant}、!!{function}和
+!!{predicate}，并按~$s$ 解释其自由变元之后，$!A$ 所表达的内容为真。
+!!{identity}~$\eq$ 的解释内置于~$\Sat{M}{!A}[s]$ 的定义，
+$\lforall$ 与~$\lexists$ 的解释也是如此。前者总被解释为结构
+!!{domain}~$\Domain{M}$ 上的恒等关系，而量词总被解释为遍历整个
+!!{domain}。
+但关键是，量化只允许遍历!!{domain}中的元素，所以量词后面只能跟对象
+!!{variable}（object variable）。
+
+在二阶逻辑中，语言与满足定义都得到扩充：加入自由和约束的函数变元（function variable）与谓词
+变元，并允许对它们量化。这些变元与!!{function}和!!{predicate}的关系，
+正如对象变元与!!{constant}的关系。它们在二阶逻辑项和!!{formula}的形成中
+发挥同样作用，对它们的量化也用类似方式处理。在\emph{标准}语义（standard semantics）中，二阶
+量词遍历相应类型的所有可能对象：函数变元遍历从~$\Domain{M}^n$ 到
+$\Domain{M}$ 的所有~$n$ 元函数，谓词变元遍历所有~$n$ 元关系。例如，
+\[
+\lforall[\Obj{v_0}][(\Obj{P^1_0}(\Obj{v_0}) \lor
+  \lnot\Obj{P^1_0}(\Obj{v_0}))]
+\]
+在一阶逻辑和二阶逻辑中都是公式；而在二阶逻辑中，还可以考虑
+\[
+\lforall[\Obj{V^1_0}][\lforall[\Obj{v_0}][(
+  \Obj{V^1_0}(\Obj{v_0}) \lor
+  \lnot\Obj{V^1_0}(\Obj{v_0}))]]
+\]
+以及
+\[
+\lexists[\Obj{V^1_0}][\lforall[\Obj{v_0}][(
+  \Obj{V^1_0}(\Obj{v_0}) \lor
+  \lnot\Obj{V^1_0}(\Obj{v_0}))]].
+\]
+由于后二者没有自由变元，它们是二阶逻辑的!!{sentence}。这里，
+$\Obj{V^1_0}$ 是一个一元二阶谓词变元。$\Obj{V^1_0}$ 可取的解释，与
+一元!!{predicate}~$\Obj{P^1_0}$ 可取的解释相同，也就是
+$\Domain{M}$ 的子集。因此，对它量化，就是说
+\[
+\lforall[\Obj{v_0}][(\Obj{V^1_0}(\Obj{v_0}) \lor
+  \lnot\Obj{V^1_0}(\Obj{v_0}))]
+\]
+在把~$\Domain{M}$ 的任意子集赋给~$\Obj{V^1_0}$ 时成立，或者至少对其中
+一个子集成立。由于每个集合对于给定对象总是非含即不含，上述两个句子在任意
+!!{structure}中都为真。
+
+\end{document}

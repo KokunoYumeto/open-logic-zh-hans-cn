@@ -1,0 +1,110 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: derivations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{seq}{der}}
+      {\olfileid[zh]{pl}{seq}{der}}
+
+\olsection{\usetoken{P}{derivation}}
+
+\begin{explain}
+我们已经说明了初始相继式的形式，也给出了推理规则。相继式演算中的
+!!{derivation}由这些内容归纳生成：每项!!{derivation}要么单独由一个初始相继式
+组成，要么由一项或两项!!{derivation}接续一次推理构成。
+\end{explain}
+
+\begin{defn}[$\Log{LK}$ !!{derivation}]
+相继式~$S$ 的\emph{$\Log{LK}$-!!{derivation}}是满足下列条件的有限相继式树：
+\begin{enumerate}
+\item 树最上端的相继式都是初始相继式。
+\item 树最下端的相继式是~$S$。
+\item 树中除 $S$ 外的每个相继式，都是某次正确应用推理规则的前提；该次应用的
+  结论在树中紧邻这个相继式的下方。
+\end{enumerate}
+此时称 $S$ 为该!!{derivation}的\emph{终相继式}\iftag{notFOL}{（end-sequent）}{}，并称 $S$
+\emph{在 $\Log{LK}$ 中!!{derivable}}（或称为 $\Log{LK}$-!!{derivable}）。
+\end{defn}
+
+\begin{ex}
+每个初始相继式本身都是一项!!{derivation}，例如 $!C \Sequent !C$。比如，对它应用
+$\LeftR{\Weakening}$ 规则，就可以得到一项新的!!{derivation}：
+\begin{prooftree}
+\Axiom$ \Gamma \fCenter \Delta $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !A, \Gamma \fCenter \Delta$
+\end{prooftree}
+不过，这条规则是一般性的：可以把规则中的 $!A$ 换成任意!!{sentence}，例如也可
+换成~$!D$。如果让前提与初始相继式 $!C \Sequent !C$ 匹配，那么 $\Gamma$ 和
+$\Delta$ 都恰为~$!C$，结论就是 $!D, !C \Sequent !C$。因此，下列树是一项
+!!{derivation}：
+\begin{prooftree}
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\end{prooftree}
+现在可以再应用一条规则，比如 $\LeftR{\Exchange}$；这条规则允许交换左侧的两个
+!!{sentence}。所以，下列树也是一项正确的!!{derivation}：
+\begin{prooftree}
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !C, !D \fCenter !C$
+\end{prooftree}
+这次应用的规则原本写作
+\begin{prooftree}
+\Axiom$ \Gamma, !A, !B, \Pi \fCenter \Delta $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ \Gamma, !B, !A, \Pi \fCenter \Delta,$
+\end{prooftree}
+其中 $\Gamma$ 和 $\Pi$ 都为空，$\Delta$ 是 $!C$，而 $!A$ 和 $!B$ 分别由
+$!D$ 和~$!C$ 充当。用几乎相同的方法还可看出
+\begin{prooftree}
+\Axiom$ !D \fCenter !D $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !C, !D \fCenter !D$
+\end{prooftree}
+是一项!!{derivation}。现在可以取这两项!!{derivation}，再用 $\RightR{\land}$
+把它们合并。这条规则是
+\begin{prooftree}
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$ \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ \Gamma \fCenter \Delta, !A \land !B $
+\end{prooftree}
+在本例中，两个前提必须与分别以它们为终相继式的!!{derivation}相匹配。这意味着
+$\Gamma$ 是 $!C, !D$，$\Delta$ 为空，$!A$ 是 $!C$，而 $!B$ 是 $!D$。因此，
+若这次推理正确，其结论就是 $!C, !D \Sequent !C \land !D$。
+\begin{prooftree}
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !C, !D \fCenter !C$
+\Axiom$ !D \fCenter !D $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !C, !D \fCenter !D$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ !C, !D \fCenter !C \land !D $
+\end{prooftree}
+当然，也可以调换两个前提；这时 $!A$ 是 $!D$，而 $!B$ 是~$!C$。
+\begin{prooftree}
+\Axiom$ !D \fCenter !D $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !C, !D \fCenter !D$
+\Axiom$ !C \fCenter !C $
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$ !D, !C \fCenter !C$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !C, !D \fCenter !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ !C, !D \fCenter !D \land !C $
+\end{prooftree}
+\end{ex}
+
+\end{document}

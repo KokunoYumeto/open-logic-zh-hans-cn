@@ -1,0 +1,139 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{spine}{recursion}
+\olsection{超限递归定理}
+
+首先必须确认 \olref[valpha]{defValphas} 确实给出了成功的定义。更一般地说，
+需要证明任何试图通过（超限）递归给出超限定义的做法都会成功。这正是本节的
+目标。
+
+\emph{警告：这部分材料比较棘手。}不过，总体要旨十分简单：超限归纳与替换
+原则共同保证了（若干版本的）超限递归是正当的。\footnote{提醒一下：除非
+另有明说，所有公式和项都可以带参数。}
+
+\begin{defn}
+	设 $\tau(x)$ 是项，$f$ 是函数，$\alpha$ 是序数。若
+	$\dom{f}=\alpha$ 且
+	$(\forall\beta\in\alpha)f(\beta)=\tau(\funrestrictionto{f}{\beta})$，
+	就称 $f$ 是 $\tau$ 的一个\emph{$\alpha$-逼近}。
+\end{defn}
+
+\begin{lem}[有界递归]\ollabel{transrecursionfun}
+对任意项 $\tau(x)$ 和任意序数 $\alpha$，$\tau$ 都有唯一的
+$\alpha$-逼近。
+\end{lem}
+\begin{proof}
+我们将证明：对任意 $\gamma\leq\alpha$，都存在唯一的 $\gamma$-逼近。
+
+先证明唯一性。分别设 $g$ 和 $h$ 是 $\gamma$-逼近与 $\delta$-逼近。对其
+自变量作超限归纳可知，对任意
+$\beta\in\dom{g}\cap\dom{h}=\gamma\cap\delta=\min(\gamma,\delta)$，
+都有 $g(\beta)=h(\beta)$。所以，只要这些逼近存在，它们就是唯一的，并在
+所有共同的自变量上取值相同。
+
+为证明存在性，现在对序数 $\delta\leq\alpha$ 运用简单超限归纳（simple transfinite induction）
+（\olref[ordinals][opps]{simpletransrecursion}）。
+
+空函数显然是一个 $\emptyset$-逼近。
+
+若 $g$ 是 $\gamma$-逼近，则
+$g\cup\{\tuple{\gamma,\tau(g)}\}$ 是 $\ordsucc{\gamma}$-逼近。
+
+若 $\gamma$ 是极限序数，并且对每个 $\delta<\gamma$，$g_\delta$ 都是一个
+$\delta$-逼近，则令 $g=\bigcup_{\delta\in\gamma}g_\delta$。由于各个
+$g_\delta$ 在所有共同的自变量上取值相同，$g$ 是函数。并且，若
+$\delta\in\gamma$，则
+$g(\delta)=g_{\ordsucc{\delta}}(\delta)
+=\tau(\funrestrictionto{g_{\ordsucc{\delta}}}{\delta})
+=\tau(\funrestrictionto{g}{\delta})$。
+
+超限归纳至此完成证明。
+\end{proof}
+
+若容许定义一个\emph{项}而不是函数，就可以去掉前一结果中的界
+$\alpha$。在下述结果的陈述和证明中，当 $\sigma$ 是项时，令
+$\funrestrictionto{\sigma}{\alpha}
+=\Setabs{\tuple{\beta,\sigma(\beta)}}{\beta\in\alpha}$。
+
+\begin{thm}[一般递归]\ollabel{transrecursionschema}
+对任意项 $\tau(x)$，都可以明确定义一个项 $\sigma(x)$，使得对任意序数
+~$\alpha$，
+$\sigma(\alpha)=\tau(\funrestrictionto{\sigma}{\alpha})$。
+\end{thm}
+
+\begin{proof}
+对每个 $\alpha$，由 \olref{transrecursionfun}，$\tau$ 都有唯一的
+$\alpha$-逼近 $f_\alpha$。把 $\sigma(\alpha)$ 定义为
+$f_{\ordsucc{\alpha}}(\alpha)$。于是：
+	\begin{align*}
+		\sigma(\alpha) &= 
+		f_{\ordsucc{\alpha}}(\alpha) \\&= 
+		\tau(\funrestrictionto{f_{\ordsucc{\alpha}}}{\alpha}) \\&= 
+		\tau(\Setabs{\tuple{\beta, f_{\ordsucc{\alpha}}(\beta)}}{\beta \in \alpha}) \\&= 
+		\tau(\Setabs{\tuple{\beta, f_{\ordsucc{\beta}}(\beta)}}{\beta \in \alpha})\\&=
+		\tau(\funrestrictionto{\sigma}{\alpha})
+	\end{align*}
+这里用到了 \olref{transrecursionfun} 中的事实：对所有 $\beta<\alpha$，
+$f_{\ordsucc{\beta}}(\beta)=f_{\ordsucc{\alpha}}(\beta)$。
+\end{proof}
+\noindent 
+注意，\olref{transrecursionschema} 是一个\emph{模式}。关键在于，不能期望
+$\sigma$ 定义一个函数，即某种\emph{集合}；否则 $\dom{\sigma}$ 就会是所有
+序数组成的集合，与 Burali--Forti 悖论（Burali--Forti paradox）
+（\olref[ordinals][basic]{buraliforti}）矛盾。
+
+不过，仍须证明 \olref{transrecursionschema} 证成了我们对 $V_\alpha$ 的定义。
+这一点未必立即显然，但在给出最后一个简单版本的超限递归以后就会清楚。
+
+\begin{thm}[简单递归]\ollabel{simplerecursionschema} 
+对任意项 $\tau(x)$、$\theta(x)$ 和任意集合 $A$，都可以明确定义一个项
+$\sigma(x)$，使得：
+\begin{align*}
+	\sigma(\emptyset) &= A\\
+	\sigma(\ordsucc{\alpha}) &= \tau(\sigma(\alpha)) &&
+		\text{对任意序数 }\alpha\\
+	\sigma(\alpha) &= \theta(\ran{\funrestrictionto{\sigma}{\alpha}})&&
+		\text{当 }\alpha\text{ 是极限序数时}
+\end{align*}
+\end{thm}
+
+\begin{proof}
+先如下定义一个项 $\xi(x)$：
+%t 若 $x$ 不是定义域为序数的函数，则 $\xi(x)=A$；
+%否则令：
+\[
+	\xi(x) = 
+	\begin{cases}
+			A &\text{若 $x$ 不是定义域为序数的函数，}\\
+			&\hspace{1em}\text{或 $\dom{x}=\emptyset$；否则：}\\
+			\tau(x(\alpha)) & \text{若 $\dom{x}=\ordsucc{\alpha}$}\\
+			\theta(\ran{x}) & \text{若 $\dom{x}$ 是极限序数}
+	\end{cases}
+\]
+由 \olref{transrecursionschema}，存在项 $\sigma(x)$，使得对每个序数 $\alpha$，
+$\sigma(\alpha)=\xi(\funrestrictionto{\sigma}{\alpha})$；而且
+$\funrestrictionto{\sigma}{\alpha}$ 是定义域为 $\alpha$ 的函数。运用简单
+超限归纳（\olref[ordinals][opps]{simpletransrecursion}），证明 $\sigma$ 具有
+所需性质。
+
+首先，$\sigma(\emptyset)=\xi(\emptyset)=A$。
+
+其次，
+$\sigma(\ordsucc{\alpha})
+=\xi(\funrestrictionto{\sigma}{\ordsucc{\alpha}})
+=\tau(\funrestrictionto{\sigma}{\ordsucc{\alpha}}(\alpha))
+=\tau(\sigma(\alpha))$。
+
+最后，当 $\alpha$ 是极限序数时，
+$\sigma(\alpha)=\xi(\funrestrictionto{\sigma}{\alpha})
+=\theta(\ran{\funrestrictionto{\sigma}{\alpha}})$。
+\end{proof}
+\noindent
+现在，为证成 \olref[valpha]{defValphas}，只须取
+$A=\emptyset$、$\tau(x)=\Pow{x}$ 和 $\theta(x)=\bigcup x$。至此终于证成了
+$V_\alpha$ 的定义！{}
+
+
+\end{document}

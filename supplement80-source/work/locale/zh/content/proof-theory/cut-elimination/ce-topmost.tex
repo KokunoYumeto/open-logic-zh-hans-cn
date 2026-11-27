@@ -1,0 +1,622 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: ce-topmost
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{cut}{top}
+
+\olsection{消去最上端切割}
+
+\begin{defn}
+考虑一个以 \CutCS{} 规则结束的!!a{proof}~$\pi$：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+并且其中不含其他 \CutCS{} 推理。$\pi$ 的\emph{切割高度}是
+$\cheight{\pi} = \pheight{\pi_1} + \pheight{\pi_2}$；
+$\pi$ 的\emph{切割秩}是 $\cutrank{\pi} = \depth{!A}$。
+\end{defn}
+
+\begin{lem}\ollabel{lem:cut-adm-G3c}
+\CutCS{} 规则在~\Log{G3c} 中是可容许的。换言之，如果 $\pi$ 是一个以唯一一次
+~\CutCS{} 结束、除此以外只使用~\Log{G3c} 规则的!!a{proof}，那么同一终相继式
+在~\Log{G3c} 中有一个!!a{proof}~$\pi'$。
+\end{lem}
+
+\begin{proof}
+对切割!!{height}和切割秩作双重归纳。!!{proof}~$\pi$ 的末尾为：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+
+归纳基础：$\cheight{\pi} = 0$ 且 $\cutrank{\pi} = 0$。因为
+$\cheight{\pi} = \pheight{\pi_1} + \pheight{\pi_2} = 0$，所以
+$\Gamma \Sequent \Delta, !A$ 和 $!A, \Gamma \Sequent \Delta$
+都是公理。分两种情形：(a)~$!A$ 在其中至少一个公理中不是主公式；或
+(b)~$!A$ 在两个公理中都是主公式。下面会说明，在两种情形下
+$\Gamma \Sequent \Delta$ 都必为公理（这里不需要归纳假设）。
+
+现在按照 $\pi_1$ 和 $\pi_2$ 是公理还是以推理结束，以及 $!A$
+在该推理中是否为主公式，区分若干可能情形。情形 A 和~B 覆盖归纳基础。
+在归纳步骤中，假设 $\cheight{\pi} > 0$ 或
+$\cutrank{\pi} > 0$（或二者都成立）。可以使用如下归纳假设：对于任何
+以唯一一次~\CutCS{} 结束的!!a{proof}，只要其切割秩
+$= \cutrank{\pi}$ 而切割!!{height} $< \cheight{\pi}$，或者其切割秩
+~$< \cutrank{\pi}$，就可以消去最后一次~\CutCS{}。当
+$\cheight{\pi} = 0$ 时，两个前提都是公理，由情形~A 和~B 覆盖；
+当 $\cheight{\pi} > 0$ 时，由情形 C--D 覆盖。
+
+\paragraph{情形 A：}
+某个~$!B$ 同时出现在 $\Gamma$ 和~$\Delta$ 中。
+于是 $\Gamma \Sequent \Delta$ 是公理（若~$!B$ 为原子公式），或者由
+\olref[seq][ex]{prop:G3c-axioms} 可知，它在不使用 \CutCS{} 的
+\Log{G3c} 中有一个!!a{proof}~$\pi'$。这覆盖了归纳基础的情形~(a)：
+如果在公理 $\Gamma \Sequent \Delta, !A$ 或
+$!A, \Gamma \Sequent \Delta$ 中，$!A$ 不是主公式，那么必有另一个原子公式
+~$!B$ 同时出现在 $\Gamma$ 和~$\Delta$ 中。它也覆盖如下归纳步骤：某个前提
+是公理，且其中的~$!A$ 不是主公式（即使另一个前提是某条规则的结论）。
+
+\paragraph{情形 B：} 两个前提都是公理，而且 $!A$ 是主公式，因而是原子公式。
+考察左前提 $\Gamma \Sequent \Delta, !A$。由于 $!A$ 是主公式，它必出现在
+$\Gamma$ 中（否则 $\Gamma \Sequent \Delta, !A$ 就不是公理）。类似地，
+$!A$ 必出现在 $\Delta$ 中，否则 $!A, \Gamma \Sequent \Delta$ 不是公理。
+因此，原子公式 $!A$ 同时出现在 $\Gamma$ 和 $\Delta$ 中，也就是说
+$\Gamma \Sequent \Delta$ 是公理。这覆盖了归纳基础的情形~(b)。
+
+\begin{center}
+情形 A 和 B 的另一种划分
+\end{center}
+
+\paragraph{情形 A：} 切割的一个前提是形如
+$!C, \Gamma' \Sequent \Delta', !C$ 的公理，其中~$!C$ 为原子公式。
+若~$!C$ 不是切割!!{formula}~$!A$，那么 $!C$ 必同时出现在 $\Gamma$
+和~$\Delta$ 中。此时 $\Gamma \Sequent \Delta$ 是公理，可以把它取作
+~$\pi'$。若 $!C \ident !A$ 是切割!!{formula}，则要么左前提是公理，
+此时 $!A \in \Gamma$ 且 $\Gamma = \Gamma', !A$；要么右前提是公理，
+此时 $!A \in \Delta$ 且 $\Delta = \Delta', !A$。在第一种情形中，
+$\pi_2$ 是 $!A, !A, \Gamma' \Sequent \Delta$ 的!!a{proof}，由
+\LeftR{\Contraction} 的可容许性
+（\olref[seq][inv]{prop:G3c-cont-adm}），可得到
+$\Gamma \Sequent \Delta$ 的!!a{proof}。在第二种情形中，$\pi_1$ 是
+$\Gamma \Sequent \Delta', !A, !A$ 的!!a{proof}，由
+\RightR{\Contraction} 的可容许性也可得到
+$\Gamma \Sequent \Delta$ 的!!a{proof}。
+
+\paragraph{情形 B：} 一个前提是形如
+~$\lfalse, \Gamma' \Sequent \Delta'$ 的公理。若左前提是这样的公理，则
+$\lfalse \in \Gamma$，所以 $\Gamma \Sequent \Delta$ 也是公理。若右前提
+是这样的公理，则要么 $\lfalse \in \Gamma$（此时
+$\Gamma \Sequent \Delta$ 仍是公理），要么 $!A \ident \lfalse$。
+在后一种情形中，$\pi_1$ 是
+$\Gamma \Sequent \Delta, \lfalse$ 的!!a{proof}。从~$\pi_1$
+中每个相继式的后件删去一份~$\lfalse$，即可把它变成
+~$\Gamma \Sequent \Delta$ 的!!a{proof}。（习题：对
+~$\pheight{\pi_1}$ 作归纳，验证这一点。）
+
+现在假设情形~A 和情形~B 均不适用。在其余情形中，
+$\cheight{\pi} > 0$，也就是说，至少一个前提是某次推理的结论。
+
+\paragraph{情形 C 和 D：切割换位。}
+情形~C 和~D 中的各种可能性都有一个共同模式。起初有一个以~\CutCS{}
+结束的!!a{proof}，其中一个前提由规则~$R$ 得到，而切割!!{formula}~$!A$
+不是~$R$ 的主公式（另一个!!{formula}~$!D$ 才是）。在这个!!a{proof}中，
+\CutCS{} 紧接在规则~$R$ 之后，其示意形式如下：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !D, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, \Gamma, \Pi \fCenter \Delta', \Lambda$
+\RightLabel{$R$}
+\UnaryInf$!A, \Gamma \fCenter \Delta', !D$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !D$
+\DisplayProof
+\]
+这只表示如下情形：$R$ 是单前提右规则，$!A$ 不是~$R$ 的主
+!!{formula}，而!!{formula}~$!D$ \emph{才是}主公式，并出现在 \CutCS{} 右前提的
+后件中。若~$!D$ 出现在前件中（即 $R$ 是左规则），或者出现在
+\CutCS{} 的左前提中，示意图当然会不同。$\Pi$ 和~$\Lambda$ 中的
+!!{formula}表示规则~$R$ 的作用!!{formula}。
+
+交换这一顺序，考察一个让~$R$ 紧接在~\CutCS{} 之后的!!a{proof}：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma, \Pi \fCenter \Delta', !D, \Lambda, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, \Gamma, \Pi \fCenter \Delta', !D, \Lambda$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta', !D, \Lambda$
+\RightLabel{$R$}
+\UnaryInf$\Gamma \fCenter \Delta', !D, !D$
+\DisplayProof
+\]
+分别对 $\pi_1$ 和 $\pi_3$ 使用保持!!{height}的弱化（height-preserving weakening），得到
+$\pi_1'$ 和 $\pi_3'$。
+
+由于交换了 \CutCS{} 和~$R$ 的顺序，这称为“把切割向上换位越过~$R$”。
+这样做会降低以 \CutCS{} 右前提结束的!!{proof}的高度，从而降低切割
+!!{height}。也就是说，可以认为以新 \CutCS{} 的两个前提结束的子
+!!{proof}，其!!{height}分别不大于 $\pi_1$ 和 $\pi_3$ 的高度，故切割
+!!{height}确实降低了（右侧少了一次推理）。此时可应用归纳假设，得知
+\CutCS{} 推理能够消去。最后，利用 \RightR{\Contraction} 的可容许性
+删去多出的一份~$!D$。
+
+\paragraph{情形 C：}
+$\pi_1$ 和 $\pi_2$ 中至少有一个以单前提规则~$R$ 结束，而且 $!A$
+在该规则中不是主公式。共有 18 种情形，取决于~$!A$ 是在 \CutCS{}
+的左前提还是右前提中不是主公式，以及~$R$ 是九条单前提规则中的哪一条
+（\LeftR{\lnot}、\RightR{\lnot}、\RightR{\lor}、\LeftR{\land}、
+\RightR{\lif} 以及四条量词规则）。这里只考察两个例子：$!A$ 在
+~$\pi_2$ 的最后一次推理中不是主公式，而 $\pi_2$ 分别以
+~\RightR{\lif} 或 \LeftR{\lexists} 结束。其余情形类似，留作习题。
+
+设 $\pi$ 的末尾为：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !B \lif !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, !B, \Gamma \fCenter \Delta', !C$
+\RightLabel{$\RightR{\lif}$}
+\UnaryInf$!A, \Gamma \fCenter \Delta', !B \lif !C$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \lif !C$
+\DisplayProof
+\]
+其中 $\Delta = \Delta', !B \lif !C$。对 $\pi_1$ 应用保持
+!!{height}的弱化（\olref[seq][adm]{prop:weak-G3c-adm}），得到
+$!B, \Gamma \fCenter \Delta', !B \lif !C, !C, !A$ 的
+!!a{proof}~$\pi_1'$（在左侧弱化加入~$!B$，在右侧弱化加入~$!C$）。
+类似地，对~$\pi_3$ 应用
+\olref[seq][adm]{prop:weak-G3c-adm}，在右侧弱化加入
+$!B \lif !C$，得到
+$!A, !B, \Gamma \fCenter \Delta', !B \lif !C, !C$ 的
+!!a{proof}~$\pi_3'$。归纳假设可用于
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta', !B \lif !C, !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, !B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\DisplayProof
+\]
+其中切割!!{formula}为~$!A$：这个!!a{proof}与~$\pi$ 的切割秩相同，
+但切割!!{height}更低。因此得到 \Log{G3c} 中不含 \CutCS{} 的
+!!a{proof}~$\pi_4$，其终相继式为
+$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$。应用
+$\RightR{\lif}$，得到
+$\Gamma \fCenter \Delta', !B \lif !C, !B \lif !C$ 的!!a{proof}：
+\[
+\AxiomC{}
+\RightLabel{$\pi_4$}
+\Deduce$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\RightLabel{$\RightR{\lif}$}
+\UnaryInf$\Gamma \fCenter \Delta', !B \lif !C, !B \lif !C$
+\DisplayProof
+\]
+再应用 \olref[seq][inv]{prop:G3c-cont-adm}（收缩的可容许性（admissibility of contraction）），便得到
+$\Gamma \Sequent \Delta$，即
+$\Gamma \fCenter \Delta', !B \lif !C$ 的!!a{proof}~$\pi'$。
+
+再设 $\pi$ 的末尾为：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\lexists[x][!B(x)], \Gamma' \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{$\LeftR{\lexists}$}
+\UnaryInf$!A, \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\DisplayProof
+\]
+再次对下列推导应用归纳假设：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1[!B(c) \Sequent {}]$}
+\Deduce$\lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta, !A$
+\AxiomC{}
+\LeftLabel{$\pi_3[\lexists[x][!B(x)] \Sequent {}]$}
+\Deduce$!A, \lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$\lexists[x][!B(x)], \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\DisplayProof
+\]
+注意，特征变元条件成立，因为~$\pi_2$ 中 \LeftR{\lexists}
+的特征变元条件保证 $c$ 不出现在
+$\lexists[x][!B(x)]$、$\Gamma'$ 或~$\Delta$ 中。最后应用
+\olref[seq][inv]{prop:G3c-cont-adm}。
+
+
+\paragraph{情形 D：}
+$\pi_1$ 和 $\pi_2$ 中至少有一个以双前提规则~$R$ 结束，而且 $!A$
+在该规则中不是主公式。共有 6 种情形。这里考察~$!A$ 在 $\pi_2$
+的最后一次推理中不是主公式，而 $\pi_2$ 以~\RightR{\land} 结束的情形；
+其余情形类似。
+
+设 $\pi$ 的末尾为：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B$
+\AxiomC{}
+\RightLabel{$\pi_4$}
+\Deduce$!A, \Gamma \fCenter \Delta', !C$
+\RightLabel{$\RightR{\land}$}
+\BinaryInf$!A, \Gamma \fCenter \Delta', !B \land !C$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+归纳假设可分别用于下列两个!!{proof}：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !B, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !B$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !B$
+\DisplayProof
+\]
+以及
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_4'$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !C$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !C$
+\DisplayProof
+\]
+这里，\Log{G3c} 的!!{proof}~$\pi_1'$ 和 $\pi_1''$ 是从~$\pi_1$
+通过保持!!{height}的弱化
+（\olref[seq][adm]{prop:weak-G3c-adm}）得到的（第一次在右侧加入~$!B$，
+第二次加入~$!C$）。!!{proof}~$\pi_3'$ 和~$\pi_4'$ 也分别从
+$\pi_3$ 和~$\pi_4$ 通过保持!!{height}的弱化得到（在右侧加入
+$!B \land !C$）。
+
+归纳假设给出 \Log{G3c} 中的!!{proof}~$\pi_5$ 和~$\pi_6$，其终相继式
+分别为 $\Gamma \fCenter \Delta', !B \land !C, !B$ 和
+$\Gamma \fCenter \Delta', !B \land !C, !C$。用规则
+~\RightR{\land} 把它们组合成
+$\Gamma \Sequent \Delta', !B \land !C, !B \land !C$ 的!!a{proof}：
+\[
+\AxiomC{}
+\RightLabel{$\pi_5$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !B$
+\AxiomC{}
+\RightLabel{$\pi_6$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !B \land !C$
+\DisplayProof
+\]
+再应用 \olref[seq][inv]{prop:G3c-cont-adm}（收缩的可容许性），便得到
+$\Gamma \Sequent \Delta$，即
+$\Gamma \fCenter \Delta', !B \land !C$ 的!!a{proof}。
+
+\paragraph{情形 E：切割约化。}
+最后一种情形是 $\pi_1$ 和 $\pi_2$ 都以某次推理结束，而且 $!A$
+在这两次推理中都是主公式。按照~$!A$ 的六种可能!!{main operator}，
+共有六种情形。
+
+在每种情形中，都把一次以~$!A$ 为切割!!{formula}的 \CutCS{}，
+变成一次或多次以~$!A$ 的子!!{formula}为切割公式的切割；这些子公式正是
+以~$!A$ 为主!!{formula}的推理中的作用!!{formula}。因此，这些情形通常称为
+切割推理的“约化”或“变换”。
+
+\begin{enumerate}
+\item 若 $!A \ident \lnot !B$，则 $\pi$ 的末尾为
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\Gamma \fCenter \Delta, \lnot !B$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !B, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+由归纳假设，可以从下列推导中消去 \CutCS{}：
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+
+\item
+若 $!A \ident (!B \lor !C)$，则 $\pi$ 的末尾为
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B, !C$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lor !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!B \lor !C, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+考察以下以 \CutCS{} 结束的!!{proof}：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B, !C$
+\AxiomC{}
+\RightLabel{$\pi_2'''$}
+\Deduce$!C, \Gamma \fCenter \Delta, !B$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta, !B$
+\DisplayProof
+\]
+其中 $\pi_2'''$ 由 $\pi_2''$ 通过保持!!{height}的弱化得到。由于
+$\depth{!C} < \depth{!B \lor !C}$，其切割秩
+$< \cutrank{\pi}$，所以归纳假设给出 \Log{G3c} 中
+$\Gamma \fCenter \Delta, !B$ 的!!a{proof}~$\pi_1''$。再考察以
+\CutCS{} 结束的!!{proof}
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+其切割秩 $= \depth{!B} < \depth{!B \lor !C}$，所以再次应用归纳假设，
+得到 $\Gamma \fCenter \Delta$ 的!!a{proof}~$\pi'$。
+
+\item $!A \ident (!B \land !C)$。留作习题。
+
+\item 若 $!A \ident (!B \lif !C)$，则 $\pi$ 的末尾为
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lif !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+下列以 \CutCS{} 结束的!!{proof}
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+的切割秩低于~$\pi$。归纳假设给出
+$!B, \Gamma \fCenter \Delta$ 的!!a{proof}~$\pi_1''$。
+再考察下列以 \CutCS{} 结束的!!{proof}：
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+其切割秩也小于~$\pi$ 的切割秩，所以归纳假设给出
+$\Gamma \fCenter \Delta$ 的 \Log{G3c}-!!{proof}~$\pi'$。
+
+\item 若 $!A \ident \lforall[x][!B(x)]$，则 $\pi$ 的末尾为
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B(t), \lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+由归纳假设，可以从下列推导中消去 \CutCS{}：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$!B(t), \Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B(t), \lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B(t), \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+其中 $\pi_1''$ 由 $\pi_1$（不是~$\pi_1'$！）通过保持!!{height}的弱化
+得到。（该!!a{proof}的切割秩相同，但切割!!{height}更低。）于是得到
+$!B(t), \Gamma \fCenter \Delta$ 的!!a{proof}~$\pi_2''$。
+
+!!{proof}~$\pi_1'$ 的终相继式是
+$\Gamma \Sequent \Delta, !B(c)$，其中~$c$ 是一次
+~\RightR{\lforall} 推理的特征变元。因此，$c$ 不出现在
+~$!B(x)$、$\Gamma$ 或~$\Delta$ 中。假设!!{proof}~$\pi$ 是正则的，
+所以~$c$ 只作为紧随其后的那次~\RightR{\lforall} 推理的特征变元，
+并且只出现在它上方；也就是说，$c$ 只出现在~$\pi_1'$ 中，而且不是
+~$\pi_1'$ 内某次推理的特征变元。由于 $c$ 不出现在~$\pi_2$ 中，它也
+不可能出现在~$t$ 中。由
+\olref[seq][qua]{lem:subst-regular}，!!{proof}
+~$\Subst{\pi_1'}{t}{c}$ 是
+$\Gamma \Sequent \Delta, !B(t)$ 的!!a{proof}。现在对下列!!{proof}
+应用归纳假设：
+\[
+\AxiomC{}
+\RightLabel{$\Subst{\pi_1'}{t}{c}$}
+\Deduce$\Gamma \fCenter \Delta, !B(t)$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!B(t), \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+（归纳假设适用，因为切割!!{formula}是~$!B(t)$，所以这个!!a{proof}
+的切割秩低于~$\pi$。）
+
+\item $!A \ident \lexists[x][!B(x)]$ 的情形留作习题。
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+验证 \olref{lem:cut-adm-G3c} 证明中情形~D 的如下子情形：
+$!A$ 在~$\pi_1$ 的最后一次推理中不是主公式，而该推理以
+~\LeftR{\lif} 结束。（注意：本习题的一部分是明确陈述需要证明什么，
+也就是在这种情形下~$\pi$ 具有什么形式。）
+\end{prob}
+
+\begin{prob}
+验证 \olref{lem:cut-adm-G3c} 证明中情形~D 的如下子情形：
+$!A$ 在~$\pi_1$ 的最后一次推理中不是主公式，而该推理以
+~\LeftR{\lforall} 结束。
+\end{prob}
+
+\begin{prob}
+验证 \olref{lem:cut-adm-G3c} 证明中情形~E 的如下子情形：
+$!A$ 在 $\pi_1$ 和 $\pi_2$ 的最后一次推理中都是主公式，且
+$!A \ident (!B \land !C)$。
+\end{prob}
+
+\begin{prob}
+验证 \olref{lem:cut-adm-G3c} 证明中情形~E 的如下子情形：
+$!A$ 在 $\pi_1$ 和 $\pi_2$ 的最后一次推理中都是主公式，且
+$!A \ident \lexists[x][!B(x)]$。
+\end{prob}
+
+注意，在情形~E 中，以 \CutCS{} 结束且应用归纳假设的对象，其切割
+!!{height}，也就是这个!!{proof}的切割高度，可能大于原推导的切割
+!!{height}。例如，在
+$!A \ident (!B \lif !C)$ 的情形中，把 $\pi$ 变换成一个含两次
+\CutCS{} 推理的!!a{proof}：
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_1''$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+$\pi_1'$ 与 $\pi_2''$ 之间的上方 \CutCS{}，其切割秩和切割
+!!{height}都低于~$\pi$。但是，对它应用归纳假设所得的
+!!{proof}~$\pi_1''$，其切割!!{height}不再必然低于~$\pi$。不过，
+下方 \CutCS{} 的切割!!{formula}是~$!B$，所以它的切割\emph{秩}
+仍低于~$\pi$ 的切割秩。
+
+\olref{lem:cut-adm-G3c} 说明，可以从!!a{proof}中消去一次最上端
+\CutCS{} 推理。把该引理依次用于以~\CutCS{} 结束的最上端子
+!!{proof}，便可从!!a{proof}中消去任意多次 \CutCS{} 推理。
+
+\begin{thm}\ollabel{thm:cut-elim-G3c-topmost} $\Log{G3c} + \CutCS$
+中的任意!!{proof}~$\pi$ 都可以变换为~\Log{G3c} 中的!!a{proof}。
+\end{thm}
+
+\begin{proof}
+  对~$\pi$ 中 \CutCS{} 推理的数目~$n$ 作归纳。若 $n=0$，则无需处理：
+  $\pi$ 已经是~\Log{G3c} 中的!!a{proof}。否则，考察以一次最上端
+  \CutCS{} 推理结束的子!!{proof}~$\pi'$。它只含一次 \CutCS{}，
+  且该规则就是最后一次推理。应用 \olref{lem:cut-adm-G3c}，把它变换为
+  不含 \CutCS{} 的推导~$\pi''$，并用~$\pi''$ 替换子!!{proof}~$\pi'$。
+  所得对象是一个只含 $n-1$ 次 \CutCS{} 推理的!!a{proof}，故可应用
+  归纳假设。
+\end{proof}
+
+\end{document}

@@ -1,0 +1,149 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: Semantic Notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{syn}{sem}
+\olsection{语义概念}
+
+\begin{explain}
+有了一阶语言!!{structure}的定义，就可以定义句子的一些基本语义性质以及
+句子之间的关系。其中最简单的是句子的\emph{有效性}。如果一个句子在每个
+!!{structure}中都得到满足，它就是有效的。换言之，无论怎样解释其中的
+非逻辑符号，有效句子都会得到满足。因此，有效句子也称为\emph{逻辑真理}：
+它们在任何!!{structure}中都为真，即都得到满足。所以它们的真只取决于其中
+出现的逻辑符号及其句法!!{structure}，而不取决于非逻辑符号或其解释。
+\end{explain}
+
+\begin{defn}[有效性]
+句子 $!A$ 是\emph{有效的}，记作 $\Entails !A$，当且仅当对每个
+!!{structure}~$\Struct M$ 都有 $\Sat{M}{!A}$。
+\end{defn}
+
+\begin{defn}[语义后承]
+句子集~$\Gamma$ \emph{语义后承}句子~$!A$，记作 $\Gamma \Entails !A$，
+当且仅当对于每个满足 $\Sat{M}{\Gamma}$ 的!!{structure}~$\Struct M$，
+都有 $\Sat{M}{!A}$。
+\end{defn}
+
+
+\begin{defn}[可满足性]
+如果存在!!{structure}~$\Struct M$ 使 $\Sat{M}{\Gamma}$，则句子集
+~$\Gamma$ 是\emph{可满足的}。如果 $\Gamma$ 不可满足，就称它为
+\emph{不可满足的}。
+\end{defn}
+
+\begin{prop}
+句子 $!A$ 有效，当且仅当对每个句子集~$\Gamma$ 都有
+$\Gamma \Entails !A$。
+\end{prop}
+
+\begin{proof}
+正向：设 $!A$ 有效，$\Gamma$ 是句子集。任取满足 $\Sat{M}{\Gamma}$ 的
+!!{structure}~$\Struct M$。由于 $!A$ 有效，$\Sat{M}{!A}$，故
+$\Gamma \Entails !A$。
+
+反向用逆否命题证明。设 $!A$ 无效，则存在!!{structure}~$\Struct M$ 使
+$\Sat/{M}{!A}$。取 $\Gamma = \{ \ltrue \}$。由于 $\ltrue$ 有效，
+$\Sat{M}{\Gamma}$。于是存在!!{structure}~$\Struct M$，使
+$\Sat{M}{\Gamma}$ 而 $\Sat/{M}{!A}$，故 $\Gamma$ 不语义后承 $!A$。
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:entails-unsat}
+$\Gamma \Entails !A$ 当且仅当 $\Gamma \cup \{\lnot !A\}$ 不可满足。
+\end{prop}
+
+\begin{proof}
+正向：假设 $\Gamma \Entails !A$。反设存在!!{structure}~$\Struct M$，使
+$\Sat{M}{\Gamma \cup \{ \lnot !A \}}$。由于 $\Sat{M}{\Gamma}$ 且
+$\Gamma \Entails !A$，有 $\Sat{M}{!A}$。另一方面，由
+$\Sat{M}{\Gamma\cup \{ \lnot !A \}}$ 可得 $\Sat{M}{\lnot !A}$，所以
+$\Sat{M}{!A}$ 与 $\Sat/{M}{!A}$ 同时成立，矛盾。因此不存在这样的
+!!{structure}~$\Struct M$，故 $\Gamma \cup \{ \lnot !A \}$ 不可满足。
+
+反向：假设 $\Gamma \cup \{ \lnot !A \}$ 不可满足。那么对于每个
+!!{structure}~$\Struct M$，或者 $\Sat/{M}{\Gamma}$，或者
+$\Sat{M}{!A}$。因此，对于每个满足 $\Sat{M}{\Gamma}$ 的!!{structure}
+~$\Struct M$，都有 $\Sat{M}{!A}$，故 $\Gamma \Entails !A$。
+\end{proof}
+
+\begin{prob}
+\begin{enumerate}
+\item 证明 $\Gamma \Entails \bot$ 当且仅当 $\Gamma$ 不可满足。
+\item 证明 $\Gamma \cup \{!A\} \Entails \bot$ 当且仅当
+  $\Gamma \Entails \lnot !A$。
+\item 假设 $c$ 不在 $!A$ 或 $\Gamma$ 中出现。证明
+  $\Gamma \Entails \lforall[x][!A]$ 当且仅当
+  $\Gamma \Entails \Subst{!A}{c}{x}$。
+\end{enumerate}
+\end{prob}
+
+\begin{prop}
+如果 $\Gamma \subseteq \Gamma'$ 且 $\Gamma \Entails !A$，那么
+$\Gamma' \Entails !A$。
+\end{prop}
+
+\begin{proof}
+假设 $\Gamma \subseteq \Gamma'$ 且 $\Gamma \Entails !A$。任取满足
+$\Sat{M}{\Gamma'}$ 的结构 $\Struct M$；于是 $\Sat{M}{\Gamma}$。由
+$\Gamma \Entails !A$，得到 $\Sat{M}{!A}$。因此，只要
+$\Sat{M}{\Gamma'}$，就有 $\Sat{M}{!A}$，故 $\Gamma' \Entails !A$。
+\end{proof}
+
+
+\begin{thm}[语义演绎定理]
+\ollabel{thm:sem-deduction}
+$\Gamma \cup \{!A\} \Entails !B$ 当且仅当
+$\Gamma \Entails !A \lif !B$。
+\end{thm}
+
+\begin{proof}
+正向：设 $\Gamma \cup \{ !A \} \Entails !B$，并任取满足
+$\Sat{M}{\Gamma}$ 的!!{structure}~$\Struct M$。如果 $\Sat{M}{!A}$，则
+$\Sat{M}{\Gamma \cup \{ !A \} }$；由于 $\Gamma \cup \{ !A \}$ 语义
+后承 $!B$，可得 $\Sat{M}{!B}$。因此 $\Sat{M}{!A \lif !B}$，故
+$\Gamma \Entails !A \lif !B$。
+
+反向：设 $\Gamma \Entails !A \lif !B$，并任取满足
+$\Sat{M}{\Gamma \cup \{ !A \}}$ 的!!{structure}~$\Struct M$。于是
+$\Sat{M}{\Gamma}$，从而 $\Sat{M}{!A \lif !B}$；又因 $\Sat{M}{!A}$，
+可得 $\Sat{M}{!B}$。因此，只要 $\Sat{M}{\Gamma \cup \{ !A \} }$，
+就有 $\Sat{M}{!B}$，故 $\Gamma \cup \{ !A \} \Entails !B$。
+\end{proof}
+
+\begin{prop}\ollabel{prop:quant-terms}
+  设 $\Struct{M}$ 是!!{structure}，$!A(x)$ 是只含一个自由变元~$x$ 的
+  !!{formula}，$t$ 是闭项。那么：
+  \begin{tagenumerate}{prvEx,prvAll}
+    \tagitem{prvEx}{$!A(t) \Entails \lexists[x][!A(x)]$}{}
+    \tagitem{prvAll}{$\lforall[x][!A(x)] \Entails !A(t)$}{}
+  \end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{tagenumerate}{prvEx,prvAll}
+    \tagitem{prvEx}{%
+      \iftag{probEx}{留作练习。}{假设 $\Sat{M}{!A(t)}$。取变元赋值 $s$，
+        使 $s(x) = \Value{t}{M}$。由于 $!A(t)$ 是!!{sentence}，
+        $\Sat{M}{!A(t)}[s]$。由 \olref[ext]{prop:ext-formulas}，
+        $\Sat{M}{!A(x)}[s]$。再由 \olref[ass]{prop:sat-quant}，
+        $\Sat{M}{\lexists[x][!A(x)]}$。}}{}
+    \tagitem{prvAll}{%
+      \iftag{probAll}{留作练习。}{假设
+        $\Sat{M}{\lforall[x][!A(x)]}$。取变元赋值 $s$，使
+        $s(x) = \Value{t}{M}$。由 \olref[ass]{prop:sat-quant}，
+        $\Sat{M}{!A(x)}[s]$。再由 \olref[ext]{prop:ext-formulas}，
+        $\Sat{M}{!A(t)}[s]$。由于 $!A(t)$ 是!!{sentence}，由
+        \olref[ass]{prop:sentence-sat-true} 得 $\Sat{M}{!A(t)}$。}}{}
+  \end{tagenumerate}
+\end{proof}
+
+\begin{probtag}{probEx,probAll}
+  补全 \olref[fol][syn][sem]{prop:quant-terms} 的证明。
+\end{probtag} 
+
+\end{document}

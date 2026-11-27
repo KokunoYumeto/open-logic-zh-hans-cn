@@ -1,0 +1,110 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: true-false
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cnt}{min}{tf}
+
+\olsection{反事实条件句的真与假}
+
+如果最接近的 $!A$-世界全都是 $!B$-世界，那么反事实条件句
+$!A\cif !B$ 就（非空泛地）为真，如 \olref{fig:true} 所示。
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.6,-1)}]{90}{1}{30}{4}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\caption{非空泛为真的反事实条件句}
+\ollabel{fig:true}
+\end{center}
+\end{figure}
+如果~$w$ 周围的球面系统根本没有容纳~$!A$ 的球面，反事实条件句在~$w$
+处也为真。在这种情形下，它是\emph{空泛地}为真的（见
+\olref{fig:vacuous}）。
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \proposition{0}{6.5}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.2,-1)}]{90}{1}{30}{4}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \spherepos{0}{7}{node {$\formula{A}$}}
+\end{tikzpicture}
+\caption{空泛为真的反事实条件句}
+\ollabel{fig:vacuous}
+\end{center}
+\end{figure}
+
+反事实条件句有两种为假的情形。第一种情形是：最接近的 $!A$-世界并非
+全都是 $!B$-世界，但其中有一些是 $!B$-世界。此时，同前件而以后件的否定
+为后件的条件句 $!A\cif\lnot !B$ 也为假（见 \olref{fig:false}）。
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.6,0)}]{90}{1}{30}{3}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\caption{为假的反事实条件句，其相反后件式也为假}
+\ollabel{fig:false}
+\end{center}
+\end{figure}
+第二种情形是：最接近的 $!A$-世界与 $!B$-世界完全没有重合。此时
+$!A\cif !B$ 为假；但所有最接近的 $!A$-世界都是 $\lnot !B$-世界，
+所以 $!A\cif\lnot !B$ 为真（见 \olref{fig:false-opposite}）。
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(-1,0)}]{90}{1}{30}{3}}
+  \path (-1,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\caption{为假的反事实条件句，其相反后件式为真}
+\ollabel{fig:false-opposite}
+\end{center}
+\end{figure}
+
+与严格蕴涵不同，反事实条件句可以是偶然的。考察
+\olref{fig:contingent} 中的球面模型。最接近~$u$ 的 $!A$-世界全都是
+$!B$-世界，所以 $\mSat{M}{!A\cif !B}[u]$。但最接近~$v$ 的 $!A$-世界
+中有些不是 $!B$-世界，所以 $\mSat/{M}{!A\cif !B}[v]$。
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.6]\small
+  \spheresystem{7}
+  \spheresystem[shift={(0:3.1)},dashed]{4}
+  \propositionintersect{45}{4}{40}{4.5}
+  \begin{scope}
+    \clip \propositionplot{45}{4}{40}{4.5} ;
+    \spherelayer[shift={(0:3.1)}]{3}
+  \end{scope}
+  \proposition[shift={(1.4,-.5)}]{90}{1}{35}{5}
+  \path (0,0) node {$u$};
+  \path (0:3.1) node {$v$};
+  \spherepos{35}{9}{node {$\formula{A}$}}
+  \spherepos{80}{9}{node {$\formula{B}$}}
+\end{tikzpicture}
+\end{center}
+\caption{偶然的反事实条件句}
+\ollabel{fig:contingent}
+\end{figure}
+\end{document}

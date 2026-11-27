@@ -1,0 +1,80 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: language-epistemic-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{aml}{el}{lan}
+
+\olsection{认知逻辑的语言}
+
+\begin{defn}
+设~$G$ 为主体符号集。多主体认知逻辑的基本语言包含：
+\begin{enumerate}
+  \tagitem{prvFalse}{表示!!{falsity}的命题常项~$\lfalse$。}{}
+  \tagitem{prvTrue}{表示!!{truth}的命题常项~$\ltrue$。}{}
+  \item 一个可数无限的!!{propositional variable}集：$\Obj
+    p_0$, $\Obj p_1$, $\Obj p_2$, \dots
+  \item 命题联结词：\startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$（否定）}{}%
+  \iftag{prvAnd}{\ycomma $\land$（合取）}{}%
+  \iftag{prvOr}{\ycomma $\lor$（析取）}{}%
+  \iftag{prvIf}{\ycomma $\lif$（!!{conditional}）}{}%
+  \iftag{prvIff}{\ycomma $\liff$（!!{biconditional}）}{}。
+  \item 知识算子（knowledge operator）~$\Knows_a$，其中~$a \in G$。
+\end{enumerate}
+\end{defn}
+
+如果只关心系统中一个主体的知识，就可以省去集合~$G$ 与具体主体的标记。
+此时只有基本算子~$\Knows$。
+
+\begin{defn}
+认知语言的\emph{!!^{formula}}归纳定义如下：
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$ 是原子!!{formula}。}{}
+
+\tagitem{prvTrue}{$\ltrue$ 是原子!!{formula}。}{}
+
+\item 每个命题变元~$\Obj p_i$ 都是（原子）!!{formula}。
+
+\tagitem{prvNot}{若~$!A$ 是!!a{formula}，则~$\lnot !A$ 也是
+  !!a{formula}。}{}
+
+\tagitem{prvAnd}{若~$!A$ 与~$!B$ 是!!{formula}，则~$(!A \land
+  !B)$ 是!!a{formula}。}{}
+
+\tagitem{prvOr}{若~$!A$ 与~$!B$ 是!!{formula}，则~$(!A \lor !B)$
+  是!!a{formula}。}{}
+
+\tagitem{prvIf}{若~$!A$ 与~$!B$ 是!!{formula}，则~$(!A \lif !B)$
+  是!!a{formula}。}{}
+
+\tagitem{prvIff}{若~$!A$ 与~$!B$ 是!!{formula}，则~$(!A \liff !B)$
+  是!!a{formula}。}{}
+
+\item 若~$!A$ 是!!a{formula}且~$a \in G$，则~$\Knows_a !A$ 是
+  !!a{formula}。
+
+\tagitem{limitClause}{除上述情形外，没有别的对象是!!a{formula}。}{}
+\end{enumerate}
+\end{defn}
+
+如果!!a{formula}~$!A$ 不含任何~$\Knows_a$（$a\in G$），就称它
+\emph{不含模态算子}。
+
+\begin{defn}
+  算子~$\Knows$ 用来表示个体知识；$\EKnows$ 通常读作“每个人都知道”，
+  表示群体知识（group knowledge）。当有限集~$G' \subseteq G$ 时，把~$\EKnows_{G'} !A$
+  定义为下式的缩写：
+  \[\bigwedge_{b \in G'} \Knows_b !A.\]
+\end{defn}
+
+还可以定义一种更强的知识，即主体群~$G$ 中的\emph{公共知识}（common knowledge）。一条信息在
+一群主体中成为公共知识，意味着无论怎样从该群体中依次选取主体，所有主体
+都知道其他主体知道、又知道其他主体知道，\dots 如此无穷延续。公共知识远强于
+群体知识；很容易构造关系模型，使某个!!a{formula}是群体知识，却不是公共知识。
+用~$\CKnows_G !A$ 表示“$!A$ 是群体~$G$ 的公共知识”。
+
+\end{document}

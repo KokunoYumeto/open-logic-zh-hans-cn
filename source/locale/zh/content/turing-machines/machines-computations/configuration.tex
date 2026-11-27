@@ -1,0 +1,90 @@
+% Part: computability
+% Chapter: machines-computations
+% Section: configuration
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{tur}{con}
+\olsection{配置与计算}
+
+\begin{explain}
+回想一下前面怎样逐步追踪偶数机的配置。由纸带、读写头和图灵机程序组成的假想
+装置，其实只是直观呈现图灵机计算的一种方式。在形式上，可以把图灵机在给定
+输入上的计算定义为一列\emph{配置}；而一个配置又由一列符号（对应于计算中某个
+时刻的纸带内容）、一个表示读写头位置的数和一个状态组成。借助这些概念，我们
+可以定义图灵机~$M$ 在给定输入上计算出什么。
+\end{explain}
+
+\begin{defn}[配置]
+图灵机~$M=\tuple{Q,\Sigma,q_0,\delta}$ 的一个\emph{配置}是三元组
+$\tuple{C,m,q}$，其中
+\begin{enumerate}
+\item $C\in\Sigma^*$ 是由~$\Sigma$ 中符号组成的有限序列；
+\item $m\in\Nat$ 且~$m<\len{C}$；
+\item $q\in Q$。
+\end{enumerate}
+直观地说，序列~$C$ 是纸带的内容（从最左方格起，一直到最后一个非空方格或
+此前访问过的方格为止的所有方格中的符号）；$m$ 是读写头正在扫描的方格编号
+（最左方格编号为~$0$）；$q$ 是机器的当前状态。
+\end{defn}
+
+\begin{explain}
+图灵机的可能输入是一列符号，通常是以某种方式编码一个数的符号列。图灵机的
+初始配置，就是我们让图灵机开始处理该输入时的配置：纸带上先有纸带端标记，
+紧随其后是在右侧方格上写出的输入；读写头扫描输入的最左方格（即左端标记右侧
+的方格）；装置处于指定的初始状态~$q_0$。
+\end{explain}
+
+\begin{defn}[初始配置]
+$M$ 对输入~$I\in\Sigma^*$ 的\emph{初始配置}是
+\[
+\tuple{\TMendtape \frown I \frown \TMblank, 1, q_0}.
+\]
+\end{defn}
+
+\begin{explain}
+符号~$\frown$ 表示\emph{连接}---输入字符串紧接在左端标记之后，末尾附加的空白
+方格保证即使输入为空，读写头所扫描的~$1$ 号方格仍属于有限配置。
+\end{explain}
+
+\begin{defn}
+若且唯若下列条件成立，我们称配置~$\tuple{C,m,q}$（依照~$M$）\emph{一步产生
+配置~$\tuple{C',m',q'}$}：
+\begin{enumerate}
+\item $C$ 的第~$m$ 个符号是~$\sigma$；
+\item $M$ 的指令集规定
+  $\delta(q,\sigma)=\tuple{q',\sigma',D}$；
+\item $C'$ 的第~$m$ 个符号是~$\sigma'$；
+\item
+\begin{enumerate}
+\item 若~$D=L$ 且~$m>0$，则~$m'=m-1$；若~$D=L$ 且~$m=0$，则~$m'=0$；或
+\item 若~$D=R$，则~$m'=m+1$；或
+\item 若~$D=N$，则~$m'=m$；
+\end{enumerate}
+\item 若~$m'=\len{C}$，则~$\len{C'}=\len{C}+1$，且~$C'$ 的第~$m'$ 个符号
+  是~$\TMblank$；否则~$\len{C'}=\len{C}$；
+\item 对所有满足~$i<\len{C}$ 且~$i\neq m$ 的~$i$，都有~$C'(i)=C(i)$。
+\end{enumerate}
+\end{defn}
+
+\begin{defn}\ollabel{defn:run-output}
+$M$ 在输入~$I$ 上的一个\emph{运行}，是一列有限或无限的~$M$ 的配置~$C_i$：
+$C_0$ 是~$M$ 对输入~$I$ 的初始配置，而且只要~$C_{i+1}$ 在该列中出现，
+$C_i$ 就一步产生~$C_{i+1}$。
+
+若该运行的末项是~$C_k=\tuple{C,m,q}$，$C$ 的第~$m$ 个符号为~$\sigma$，
+且~$\delta(q,\sigma)$ 没有定义，我们就说~$M$ \emph{在输入~$I$ 上运行~$k$
+步后停机}。在这种情况下，$M$ 对输入~$I$ 的\emph{输出}是~$O$；其中~$O$ 是
+一个不以~$\TMblank$ 结尾的符号串，并且对某个~$j\in\Nat$ 有
+$C=\TMendtape\concat O\concat\TMblank^j$。（$\TMblank^j$ 是由~$j$ 个
+$\TMblank$ 组成的序列。）
+\end{defn}
+
+\begin{explain}
+按照这个定义，$M$ 的输出~$O$ 总是以~$\TMblank$ 以外的符号结尾；如果在时刻
+$k$ 整条纸带除最左端的~$\TMendtape$ 外都填满~$\TMblank$，那么~$O$ 是空串。
+\end{explain}
+
+\end{document}

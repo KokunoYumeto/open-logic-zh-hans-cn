@@ -1,0 +1,51 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{nor}{int}
+
+\olsection{引言}
+
+如果你已经!!{prove}了条件式~$!A\lif !B$，便可能通过
+\Elim{\lif}，用它构成~$!B$ 的一个!!a{proof}。当然，这还需要
+$!A$ 的一个!!a{proof}~$\delta_1$。你已有的~$!A\lif !B$
+的!!{proof}很可能以~\Intro{\lif} 结尾：它把从未解除假设~$!A$
+得到~$!B$ 的一个!!a{proof}~$\delta_2$ 转换为~$!A\lif !B$
+的一个证明。若确实如此，最终的!!{proof}具有如下形式：
+\[
+\AxiomC{$\Discharge{!A}{x}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\AxiomC{}
+\RightLabel{$\delta_1$}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+你的策略复用了已有的东西（即~$!A\lif !B$ 的一个!!a{proof}），因而颇为
+高效；但所得!!{proof}本身并不高效。先引入~$!A\lif !B$，随即又将它消去，
+看来是一种绕行。应当有更直接的办法!!{prove}~$!B$。
+
+事实上，这种办法总是存在。像上面那样，由!!a{introduction}规则后紧接着
+!!a{elimination}规则所构成的“绕行”，总能从自然演绎!!{proof}中消除。
+这个过程称为\emph{正规化}（normalization），所得结果称为\emph{正规}!!{proof}
+（或称!!a{proof}\emph{处于正规形式}）。
+
+这个结果的证明与相继式演算中的切割消去定理一样，较为繁复，必须讨论许多
+情形。经典系统 \Log{N1c} 中的证明比直觉主义系统 \Log{N1i} 中更困难。
+切割消去表明，在相继式演算中使用 \Cut{} 规则并不能!!{prove}更多结果；
+同样，正规化表明，借助绕行并不能比避开绕行时证明更多结果。两者还有其他
+相似之处：正规!!{proof}可能远长于同一结果含绕行的最短!!{proof}；同样，
+相继式演算中含切割的!!{proof}可能远短于同一结果最短的无切!!{proof}。
+子!!{formula}性质也可由自然演绎的正规化推出，正如它可由相继式演算的
+切割消去推出一样；该性质断言，总能!!{prove}一个结果，而且仅使用该结果
+的子!!{formula}来构成这个!!{proof}。
+
+\end{document}

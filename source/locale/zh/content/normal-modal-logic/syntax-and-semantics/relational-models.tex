@@ -1,0 +1,54 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: relational-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{syn}{rel}
+
+\olsection{关系模型}
+
+正规模态逻辑语义的基本概念是\emph{关系模型}（relational model）。它由一组世界、联系这些世界的
+二元“可达关系”，以及一个赋值组成；该赋值确定每个!!{propositional variable}
+在哪些世界中算作“真”。
+
+\begin{defn}
+  基本模态语言的一个\emph{模型}是三元组
+  $\mModel{M}=\tuple{W,R,V}$，其中：
+  \begin{enumerate}
+  \item $W$ 是一个非空的“世界”集合；
+  \item $R$ 是~$W$ 上的二元可达关系；
+  \item $V$ 是一个函数，它把一个可能世界集合~$V(p)$ 赋给每个
+    !!{propositional variable}~$p$。
+  \end{enumerate}
+  当~$Rww'$ 成立时，称~$w'$ \emph{可从}~$w$\emph{ 到达}。
+  当~$w\in V(p)$ 时，称~$p$ \emph{在}~$w$\emph{ 为真}。
+\end{defn}
+
+关系语义的一大优点是可以用简单图示表示模型，例如
+\olref{fig:simple}。世界用节点表示；当且仅当有一条从~$w$ 指向~$w'$ 的箭头
+时，世界~$w'$ 可从~$w$ 到达。此外，若~$w\in V(p)$，就在节点（世界）上标
+$\mTrue{p}$，否则标~\mFalse{p}。\olref{fig:simple} 表示如下模型：
+$W=\{w_1,w_2,w_3\}$，
+$R=\{\tuple{w_1,w_2},\tuple{w_1,w_3}\}$，
+$V(p)=\{w_1,w_2\}$，且~$V(q)=\{w_2\}$。
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}}]{$w_1$}; 
+      \node[world] (w2) [label={[align=right]right:\mTrue{p}\\ \mTrue{q}},
+        above right=of w1]{$w_2$}; 
+      \node[world] (w3) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}},
+        below right=of w1] {$w_3$};
+      \draw[->] (w1) to (w2);
+      \draw[->] (w1) to (w3);
+    \end{tikzpicture}
+  \end{center}
+  \caption{一个简单模型。}
+  \ollabel{fig:simple}
+\end{figure}
+
+\end{document}

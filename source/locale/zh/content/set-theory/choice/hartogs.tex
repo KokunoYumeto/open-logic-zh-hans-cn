@@ -1,0 +1,81 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{choice}{hartogs}
+\olsection{可比性与哈托格斯引理}
+
+以上是有利的一面；不利的一面是：没有选择公理，事情会变得\emph{混乱}。
+为说明原因，先看 \cite{Hartogs1915} 给出的一个漂亮结果：
+
+\begin{lem}[\emph{在 $\ZF$ 中}]\ollabel{HartogsLemma}
+对任意集合 $A$，存在序数 $\alpha$ 使 $\cardnless{\alpha}{A}$。
+\end{lem}
+
+\begin{proof}
+若 $B\subseteq A$ 且 $R\subseteq B^2$，则由
+\olref[ord-arithmetic][using-addition]{rankcomputation}，
+$\tuple{B,R}\subseteq V_{\setrank{A}+4}$。因此由分离公理可考察：
+\[
+	C=\Setabs{\tuple{B,R}\in V_{\setrank{A}+5}}{B\subseteq A
+	\text{ 且 $\tuple{B,R}$ 是良序}}
+\]
+再用替换公理和
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} 形成集合：
+\[
+	\alpha=\Setabs{\ordtype{B,R}}{\tuple{B,R}\in C}.
+\]
+由 \olref[ordinals][basic]{corordtransitiveord}，$\alpha$ 是序数，因为它是
+由序数组成的传递集。具体地，若 $\gamma\in\beta\in\alpha$，则对某个
+$B\subseteq A$ 有 $\beta=\ordtype{B,R}$；于是由
+\olref[ordinals][iso]{wellordinitialsegment}，对某个 $b\in B$ 有
+$\gamma=\ordtype{B_b,R_b}$，所以 $\gamma\in\alpha$。
+
+反证。设有!!a{injection} $f\colon\alpha\to A$。令：
+\begin{align*}
+	B&=\ran{f}\\
+	R&=\Setabs{\tuple{f(\xi),f(\eta)}\in A\times A}{\xi\in\eta}.
+\end{align*}
+显然 $\alpha=\ordtype{B,R}$，且 $\tuple{B,R}\in C$。于是
+$\alpha\in\alpha$，矛盾。
+\end{proof}
+
+由此可以得到一个深刻结果：
+
+\begin{thm}[\emph{在 $\ZF$ 中}]
+下列命题等价：
+\begin{enumerate}
+	\item\ollabel{equivwo} 良序公理；
+	\item\ollabel{equivcompare} 对任意集合 $A,B$，要么
+	$\cardle{A}{B}$，要么 $\cardle{B}{A}$。
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+\emph{\olref{equivwo} $\Rightarrow$ \olref{equivcompare}.}
+固定 $A,B$。由 \olref{equivwo}，存在 $A$ 上的良序 $R$ 和 $B$ 上的良序
+$S$。由 \olref[ordinals][ordtype]{thmOrdinalRepresentation}，取序同构
+$f\colon\alpha\to A$ 和 $g\colon\beta\to B$。由
+\olref[sth][ordinals][basic]{ordinalsaresubsets}，要么
+$\alpha\subseteq\beta$，要么 $\beta\subseteq\alpha$。若
+$\alpha\subseteq\beta$，则
+$\comp{f^{-1}}{g}\colon A\to B$ 是!!a{injection}，故
+$\cardle{A}{B}$；若 $\beta\subseteq\alpha$，同理有
+$\cardle{B}{A}$。
+
+\emph{\olref{equivcompare} $\Rightarrow$ \olref{equivwo}.}
+固定 $A$。由 \olref{HartogsLemma}，存在序数 $\beta$ 使
+$\cardnless{\beta}{A}$。由 \olref{equivcompare}，只能有
+$\cardle{A}{\beta}$。所以存在!!{injection} $f\colon A\to\beta$；据此可
+良序化 $A$，只需定义
+$\Setabs{\tuple{a,b}\in A\times A}{f(a)\in f(b)}$。
+\end{proof}
+\noindent
+直接推论是：若良序公理失败，就会有一些集合在大小上\emph{确实不可比}。
+因此，若良序公理失败，超限基数算术将十分混乱。例如，对无限集 $A,B$，我们
+不得不放弃如下想法：若 $M$ 是 $A,B$ 中较大的一个，则
+$\cardeq{A\disjointsum B}{M}$ 且 $\cardeq{A\times B}{M}$（见
+\olref[card-arithmetic][simp]{cardplustimesmax}）。问题很简单：若连 $A$ 与
+$B$ 的大小都无法\emph{比较}，询问哪一个更大便没有意义。
+
+\end{document}

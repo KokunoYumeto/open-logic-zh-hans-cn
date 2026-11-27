@@ -1,0 +1,91 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: translations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{seq}{tr}
+
+\olsection{\Log{G1c} 与 \Log{G3c} 之间的转换}
+
+前面提到，\Log{G1c} 与 \Log{G3c} 对经典逻辑都是可靠且完全的；也就是说，
+它们各自恰好证明那些在每个!!{structure}中都为真的相继式。特别地，两者
+证明相同的相继式。现在可以不绕道借助可靠性与完全性定理，而只用证明论
+方法来证明这一事实。这样的证明给出从 \Log{G1c} 的!!{proof}到
+\Log{G3c} 的!!{proof}的\emph{变换}，以及反方向的变换。
+
+\begin{prop}
+若 $\Log{G1c}\Proves S$，则 $\Log{G3c}\Proves S$。
+\end{prop}
+
+\begin{proof}
+  证明：若 $\pi$ 是 \Log{G1c} 中的!!a{proof}，则在 \Log{G3c} 中存在
+  $S$ 的!!a{proof}~$\pi'$。对 $n=\pheight{\pi}$ 作归纳。
+
+  若 $n=0$，则 $\pi$ 是公理。公理 $\lfalse\Sequent\quad$ 也是
+  \Log{G3c} 的公理（取语境 $\Gamma$ 与~$\Delta$ 都为空）。对于任意而
+  不只原子的~$!A$，$!A\Sequent !A$ 并不是 \Log{G3c} 的公理；不过，
+  已在 \olref[ex]{prop:G3c-axioms} 中证明，所有这样的相继式在
+  \Log{G3c} 中都是!!{provable}的。
+  
+  若 $n>0$，则 $\pi$ 以规则~$R$ 结束。归纳假设保证，该规则的各前提在
+  \Log{G3c} 中都有!!{proof}；换言之，各直接子!!{proof}在 \Log{G3c}
+  中都有相应的转换。若规则~$R$ 也是 \Log{G3c} 的规则，就把它应用于各
+  前提转换后的!!{proof}。对于不是 \Log{G3c} 规则的那些规则，前面已经
+  证明它们至少是可容许的。因此，若~$R$ 为 $\LeftR{\land}$ 或
+  $\RightR{\lor}$，就应用 \olref[adm]{prop:lor-G3-adm}；若它是弱化规则，
+  就应用 \olref[adm]{prop:weak-G3c-adm}；若它是收缩规则，就应用
+  \olref[inv]{prop:G3c-cont-adm}。
+\end{proof}
+
+\begin{prop}
+若 $\Log{G3c}\Proves S$，则 $\Log{G1c}\Proves S$。
+\end{prop}
+
+\begin{proof}
+  再按!!{height}作归纳，其中~$\pi$ 是 $S$ 的!!a{proof}。\Log{G3c} 的每条
+  公理都可在 \Log{G1c} 中从一条公理出发，再数次应用
+  \LeftR{\Weakening} 与 \RightR{\Weakening} 规则而!!{prove}d：
+  \[
+  \Axiom$!C \fCenter !C$
+  \RightLabel{\LeftR{\Weakening}}
+  \Deduce$!C, \Gamma \fCenter !C$
+  \RightLabel{\RightR{\Weakening}}
+  \Deduce$!C, \Gamma \fCenter \Delta, !C$
+  \DisplayProof
+\qquad
+  \Axiom$\lfalse \fCenter$
+  \RightLabel{\LeftR{\Weakening}}
+  \Deduce$\lfalse, \Gamma \fCenter$
+  \RightLabel{\RightR{\Weakening}}
+  \Deduce$\lfalse, \Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  若 $\pi$ 以规则~$R$ 结束，则由归纳假设可得各前提在 \Log{G1c} 中的
+  !!{proof}，再把同一规则~$R$ 应用于这些!!{proof}。例外是
+  \LeftR{\land} 与 \RightR{\lor}，因为这两条规则在 \Log{G1c} 与
+  \Log{G3c} 中形式不同。\Log{G3c} 的版本可在 \Log{G1c} 中如下导出：
+  \[
+  \Axiom$!A, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!A \land !B, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!A \land !B, !A \land !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+\qquad
+  \Axiom$\Gamma \fCenter \Delta, !A, !B$
+  \RightLabel{\RightR{\lor}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B, !B$
+  \RightLabel{\RightR{\lor}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B, !A \lor !B$
+  \RightLabel{\RightR{\Contraction}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B$
+    \DisplayProof
+  \]
+\end{proof}
+
+\end{document}

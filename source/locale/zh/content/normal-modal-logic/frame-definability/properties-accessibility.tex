@@ -1,0 +1,170 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: properties-accessibility
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{frd}{acc}
+
+\olsection{可达关系的性质}
+
+许多模态!!{formula}恰好刻画可达关系的一些简单、甚至熟悉的性质。其中一个
+方向是：任何具有给定性质的模型都会使相应的!!{formula}及其所有代入实例
+为真。先考察五种经典的可达关系及其保证为真的公式。
+
+\begin{thm}\ollabel{thm:soundschemas}
+  设~$\mModel{M}=\tuple{W,R,V}$ 是一个模型。若~$R$ 具有
+  \olref{tab:five} 左栏所列的性质，则右栏相应!!{formula}的每个实例都在
+  $\mModel{M}$ 中为真。
+\end{thm}
+
+\begin{table}[t]
+    \begin{tabular}{| l || l |}
+      \hline
+      {\emph{若~$R$ 是……}} & {\emph{则……在~$\mModel{M}$ 中为真：}} \\
+      \hline \hline
+      \emph{串行的}: $\forall u \exists v Ruv$ & \hbox to.43\textwidth
+           {$\Box p \lif \Diamond p$ \hfill (\Ax{D})} \\
+      \hline
+      \emph{自反的}: $\forall w Rww$  
+      & \hbox to.43\textwidth
+          {$\Box p \lif p$ \hfill (\Ax{T})} \\
+      \hline
+      \emph{对称的}: &  \hbox to .43\textwidth
+           {$p \lif \Box\Diamond p$ \hfill (\Ax{B})} \\
+           $\forall u\forall v(Ruv \lif Rvu)$ & \\
+      \hline
+      \emph{传递的}: & \hbox to.43\textwidth
+           {$\Box p \lif \Box \Box p$ \hfill (\Ax{4})} \\
+      $\forall u \forall v \forall w ((Ruv \land Rvw) \lif Ruw)$ & \\
+      \hline 
+      \emph{欧几里得的}: & \hbox to .43\textwidth
+        {$\Diamond p \lif \Box\Diamond p$ \hfill (\Ax{5})} \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif Ruv)$ &\\
+      \hline
+    \end{tabular}
+    \caption{五个对应事实。}
+    \ollabel{tab:five}
+  \end{table} 
+
+
+\begin{proof}
+  先证明~\Ax{B} 的情形。要证明该模式在模型中为真，须证明它的所有实例都在
+  模型的所有世界处为真。任取~\Ax{B} 的一个实例
+  $!A\lif\Box\Diamond !A$ 和世界~$w\in W$。假设前件~$!A$ 在~$w$
+  处为真，并来证明~$\Box\Diamond !A$ 在~$w$ 处为真。为此须证明
+  $\Diamond !A$ 在每个可从~$w$ 到达的~$w'$ 处为真。对任意满足~$Rww'$
+  的~$w'$，由对称性假设还有~$Rw'w$（见~\olref{fig:Bsymm}）。由于
+  $\mSat{M}{!A}[w]$，故~$\mSat{M}{\Diamond !A}[w']$。又因~$w'$ 是任意
+  满足~$Rww'$ 的世界，所以~$\mSat{M}{\Box\Diamond !A}[w]$。
+
+  其余情形留作练习。
+\end{proof}
+
+\begin{prob}
+  补全~\olref[nml][frd][acc]{thm:soundschemas} 的证明。
+\end{prob}
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[modal]
+      \node[world] (w1) [label={below:$\mSat{{}}{\formula{A}}$\\
+          $\mSat{{}}{\Box\Diamond \formula{A}}$}] {$w$}; 
+      \node[world] (w2) [label=below:{$\mSat{{}}{\Diamond \formula{A}}$},
+        right=of w1] {$w'$}; 
+      \draw[->, bend left] (w1) to (w2); 
+      \draw[->, bend left] (w2) to (w1); 
+    \end{tikzpicture}
+  \end{center}
+\caption{利用对称性的论证。}
+\ollabel{fig:Bsymm}
+\end{figure}
+
+注意，\olref{thm:soundschemas} 中各蕴涵的反方向并不成立：即使一个模型使
+某个模式为真，也不能断定该模型的可达关系具有相应性质。就~\Ax{T} 与自反
+模型而言，很容易给出一个使~\Ax{T} 本身失败的模型：令~$W=\{w\}$、
+$R=\emptyset$ 且~$V(p)=\emptyset$。于是~$R$ 不自反，但
+$\mSat{M}{\Box p}[w]$ 且~$\mSat/{M}{p}[w]$。不过，这里只说明~\Ax{T}
+的一个实例在~$\mModel{M}$ 中失败；其他实例，例如
+$\Box\lnot p\lif\lnot p$，仍为真。要找出一个非自反的~$\mModel{M}$，却使
+\Ax{T} 的\emph{每个代入实例}都在~$\mModel{M}$ 中为真，会更困难。但这样的模型确实存在：
+
+\begin{prop}\ollabel{prop:reflexive}
+  设~$\mModel{M}=\tuple{W,R,V}$ 是一个模型，其中~$W=\{u,v\}$ 且
+  $R=\{\tuple{u,v},\tuple{v,u}\}$。再假设对每个~$p$ 都有
+  $u\in V(p)\Leftrightarrow v\in V(p)$。那么：
+  \begin{enumerate}
+  \item 对每个~$!A$，$\mSat{M}{!A}[u]$ 当且仅当
+    $\mSat{M}{!A}[v]$（对~$!A$ 作归纳）。
+  \item \Ax{T} 的每个实例都在~$\mModel{M}$ 中为真。
+  \end{enumerate}
+  由于~$\mModel{M}$ 不自反（事实上它是\emph{反自反的}），
+  \olref{thm:soundschemas} 对~\Ax{T} 的反方向不成立（对
+  \olref{thm:soundschemas} 中提到的
+  其他某些模式也可给出类似论证，但并非所有模式都如此）。
+\end{prop}
+
+\begin{prob}
+  证明~\olref[nml][frd][acc]{prop:reflexive} 中的断言。
+\end{prob}
+
+虽然我们将集中讨论五个经典!!{formula}~\Ax{D}、\Ax{T}、\Ax{B}、\Ax{4}
+和~\Ax{5}，\olref{tab:anotherfive} 还列出可达关系的另外几个性质。若从每个
+世界至多可到达一个世界，就称可达关系~$R$ 是部分函数性（partially functional）的；若从每个世界
+恰好可到达一个世界，就称它是函数性的。（因此，函数性关系（functional relation）恰好是既串行又
+部分函数性的关系。）之所以称为“函数性的”，是因为可达关系的作用类似于一个
+（部分）函数。若每当~$Ruv$ 时，都有某个~$w$ 位于~$u$ 与~$v$ “之间”，就称
+该关系弱稠密（weakly dense）。因此，从某种意义上说，弱稠密关系与传递关系方向相反：在传递
+关系中，只要能从~$u$ 经~$w$ 绕行到达~$v$，就能从~$u$ 直接到达~$v$；在弱
+稠密关系中，只要能从~$u$ 直接到达~$v$，也能经某个~$w$ 绕行到达~$v$。若从
+某个世界~$w$ 可到达~$u$ 与~$v$ 时，总存在同一个世界~$t$，使从~$u$ 与~$v$
+都可到达~$t$，就称该关系弱有向（weakly directed）；这一性质有时称为“菱形性质”或“合流性”（confluence）。
+
+\begin{table}[t]
+    \begin{tabular}{| p{.50\textwidth} || p{.43\textwidth} |}
+      \hline
+      {\emph{若~$R$ 是……}} & {\emph{则……在~$\mModel{M}$ 中为真：}} \\
+      \hline \hline
+      \emph{部分函数性的}: & 
+      \multirow{2}{*}{$\Diamond p \lif \Box p$} \\
+      $ \forall w \forall u \forall v ((Rwu \land Rwv) \lif u =v )$ & \\
+      \hline
+      \multirow{2}{*}{\emph{函数性的}: $\forall w \exists v \forall u(Rwu \liff \eq[u][v]) $} 
+      & \multirow{2}{*}{$\Diamond p \liff \Box p$} \\
+      & \\
+      \hline
+      \emph{弱稠密的}: &  \multirow{2}{*}{$\Box \Box p \lif
+        \Box p$} \\
+      $\forall u\forall v(Ruv \lif \exists w(Ruw \land Rwv))$ & \\
+      \hline
+      \emph{弱连通的}: &
+      \multirow{3}{*}{\hbox to.43\textwidth{$
+        \begin{array}{@{}l@{}}
+          \Box ((p \land \Box p) \lif q) \lor {} \\
+          \qquad \Box ((q \land \Box q) \lif p)
+        \end{array}$ \hfill (\Ax{L})}
+      } \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif {}$ &\\
+      \qquad $(Ruv \lor u=v \lor Rvu))$ & \\
+      \hline 
+      \emph{弱有向的}: & \multirow{3}{*}{\hbox to .43\textwidth
+        {$\Diamond\Box p \lif \Box\Diamond p$\hfill (\Ax{G})}} \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif {}$ & \\
+      \qquad $\exists t (Rut \land Rvt))$ & \\
+      \hline
+    \end{tabular}
+    \caption{另外五个对应事实。}
+    \ollabel{tab:anotherfive}
+  \end{table} 
+
+\begin{prob}
+  设~$\mModel{M}=\tuple{W,R,V}$ 是一个模型。证明：若~$R$ 满足
+  \olref[nml][frd][acc]{tab:anotherfive} 左栏的某个性质，则右栏相应公式的
+  每个实例都在~$\mModel{M}$ 中为真。
+\end{prob}
+
+
+
+\end{document}

@@ -1,0 +1,151 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: pr-relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{rec}{prr}
+\olsection{原始递归关系}
+
+
+\begin{defn}
+若关系 $R(\vec x)$ 的特征函数
+\[
+\Char{R}(\vec x) = \left\{
+  \begin{array}{ll}
+  1 & \mbox{若 $R(\vec x)$ 成立} \\
+  0 & \mbox{否则}
+  \end{array}
+\right.
+\]
+是原始递归的，就称 $R(\vec x)$ 是原始递归关系。
+\end{defn}
+
+换言之，所谓原始递归关系 $R(\vec x)$，就是形如
+$\Char{R}(\vec x)=1$ 的关系；其中 $\Char{R}$ 是原始递归函数，并在每个
+输入上返回 $1$ 或 $0$。例如，关系 $\fn{IsZero}(x)$ 当且仅当 $x=0$ 时
+成立；与它对应的函数 $\Char{\fn{IsZero}}$ 由以下原始递归定义：
+\begin{align*}
+\Char{\fn{IsZero}}(0) & = 1,\\
+\Char{\fn{IsZero}}(x+1) & = 0.
+\end{align*}
+
+显然，关系可以同其他原始递归函数复合。因此，下列关系也是原始递归的：
+\begin{enumerate}
+\item 等于关系 $x=y$，由 $\fn{IsZero}(\left|x-y\right|)$ 定义；
+\item 小于等于关系 $x\leq y$，由 $\fn{IsZero}(x\tsub y)$ 定义。
+\end{enumerate}
+
+
+\begin{prop}
+  原始递归关系集对布尔运算封闭。也就是说，若 $P(\vec x)$ 与
+  $Q(\vec x)$ 是原始递归的，则下列关系也是原始递归的：
+  \begin{enumerate}
+  \item $\lnot P(\vec x)$
+  \item $P(\vec x) \land Q(\vec x)$
+  \item $P(\vec x) \lor Q(\vec x)$
+  \item $P(\vec x) \lif Q(\vec x)$
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  设 $P(\vec x)$ 与 $Q(\vec x)$ 是原始递归的，即它们的特征函数
+  $\Char{P}$ 与 $\Char{Q}$ 是原始递归的。须证明 $\lnot P(\vec x)$ 等
+  关系的特征函数也是原始递归的。
+  \[
+  \Char{\lnot P}(\vec x) = \begin{cases}
+    0 & \text{若 $\Char{P}(\vec x)=1$}\\
+    1 & \text{否则}
+  \end{cases}
+  \]
+  可把 $\Char{\lnot P}(\vec x)$ 定义为 $1\tsub\Char{P}(\vec x)$。
+  \[
+  \Char{P \land Q}(\vec x) = \begin{cases}
+    1 & \text{若 $\Char{P}(\vec x)=\Char{Q}(\vec x)=1$}\\
+    0 & \text{否则}
+  \end{cases}
+  \]
+  可把 $\Char{P\land Q}(\vec x)$ 定义为
+  $\Char{P}(\vec x)\cdot\Char{Q}(\vec x)$，也可定义为
+  $\fn{min}(\Char{P}(\vec x),\Char{Q}(\vec x))$。类似地，
+  \begin{align*}
+    \Char{P \lor Q}(\vec x) & = \fn{max}(\Char{P}(\vec x), \Char{Q}(\vec x)) \text{，且}\\
+    \Char{P \lif Q}(\vec x) & = \fn{max}(1 \tsub
+  \Char{P}(\vec x), \Char{Q}(\vec x)).
+  \end{align*}
+\end{proof}
+
+\begin{prop}
+  原始递归关系集对有界量化封闭。也就是说，若 $R(\vec x,z)$ 是原始递归
+  关系，则下列关系也是原始递归的：
+  \begin{align*}
+    & \bforall{z < y}{R(\vec x, z)} \text{，且}\\
+    & \bexists{z < y}{R(\vec x, z)}.
+  \end{align*}
+  $\bforall{z<y}{R(\vec x,z)}$ 对 $\vec x$ 与 $y$ 成立，当且仅当
+  $R(\vec x,z)$ 对每个小于~$y$ 的~$z$ 成立；
+  $\bexists{z<y}{R(\vec x,z)}$ 的含义类似。
+\end{prop}
+
+\begin{proof}
+  按约定，$\bforall{z<0}{R(\vec x,z)}$ 为真（理由很简单：不存在小于
+  $0$ 的~$z$），而 $\bexists{z<0}{R(\vec x,z)}$ 为假。有界全称量词的
+  作用与有限积或反复取最小值相同。也就是说，若
+  $P(\vec x,y)\defiff\bforall{z<y}{R(\vec x,z)}$，则
+  $\Char{P}(\vec x,y)$ 可定义为
+  \begin{align*}
+    \Char{P}(\vec x, 0) & = 1\\
+    \Char{P}(\vec x, y+1) & =
+    \fn{min}(\Char{P}(\vec x, y), \Char{R}(\vec x, y)).
+  \end{align*}
+  类似地，有界存在量化可用 $\fn{max}$ 定义。也可利用等价式
+  $\bexists{z<y}{R(\vec x,z)}\liff
+  \lnot\bforall{z<y}{\lnot R(\vec x,z)}$，由有界全称量化定义它。注意，
+  例如，形如 $\bexists{x\leq y}{\dots x\dots}$ 的有界量词（bounded quantifier）等价于
+  $\bexists{x<y+1}{\dots x\dots}$。
+\end{proof}
+
+\begin{prob}
+  证明三元关系 $x\equiv y\mod n$（模~$n$ 同余）是原始递归的。
+\end{prob}
+
+另一个有用的原始递归函数是条件函数 $\fn{cond}(x,y,z)$，定义为
+\begin{align*}
+  \fn{cond}(x,y,z) & = \begin{cases}
+  y & \text{若 $x=0$} \\
+  z & \text{否则}.
+\end{cases}
+\intertext{它由下式递归定义}
+\fn{cond}(0,y,z) & = y,\\
+\fn{cond}(x+1,y,z) & = z.
+\end{align*}
+借助这个函数，可以证明由原始递归关系分情形定义的函数仍是原始递归的：
+
+\begin{prop}
+若 $g_0(\vec x)$、\dots、$g_m(\vec x)$ 是原始递归函数，而
+$R_0(\vec x)$、\dots、$R_{m-1}(\vec x)$ 是原始递归关系，则由下式定义
+的函数~$f$
+\[
+f(\vec x) = \begin{cases}
+    g_0(\vec x) & \text{若 $R_0(\vec{x})$ 成立} \\
+    g_1(\vec x) & \text{若 $R_1(\vec{x})$ 成立而 $R_0(\vec{x})$ 不成立} \\
+    \vdots & \\
+    g_{m-1}(\vec x) & \text{若 $R_{m-1}(\vec{x})$ 成立且此前条件均不成立}
+    \\
+    g_m(\vec x) & \mbox{否则}
+\end{cases}
+\]
+也是原始递归的。
+\end{prop}
+
+\begin{proof}
+  当 $m=1$ 时，这就是由下式定义的函数：
+  \[
+  f(\vec x) = \fn{cond}(\Char{\lnot R_0}(\vec x),g_0(\vec x),g_1(\vec
+  x)).
+  \]
+  当 $m>1$ 时，只须把这种形式的定义复合起来。
+\end{proof}
+\end{document}

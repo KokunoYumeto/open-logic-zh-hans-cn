@@ -1,0 +1,70 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: de-bruijn
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{syn}{deb}
+
+\olsection{de Bruijn 指标}
+
+$\alpha$-等价性十分自然，因为~$\alpha$-等价的项“意义相同”。事实上，可以为
+lambda 项给出一种语法，使它不再区分能够彼此~$\alpha$-变换的项。最著名的
+做法，是以变元的\emph{de Bruijn 指标}（de Bruijn index）取代变元。
+
+写~$\lambd[x][M]$ 时，我们明确说明~$x$ 是函数的参数，因而可以在~$M$ 中用
+$x$ 指称这个参数。在 de Bruijn 指标表示中，参数却没有名称；函数主体用一个
+数来指称参数，该数表示二者之间隔着多少层抽象。例如，考虑
+$\lambd[x][\lambd[y][y x]]$：外层抽象约束变元~$x$，内层抽象约束变元~$y$，
+子项~$y x$ 位于内层抽象的辖域内。$y$ 与约束它的~$\lambd[y]$ 之间没有抽象，
+$x$ 与约束它的~$\lambd[x]$ 之间则隔着一层抽象。因此，以~$0\,1$ 表示~$y x$，
+以~$\lambd[][\lambd[][01]]$ 表示整个项。
+
+\begin{defn}
+  de Bruijn 项归纳定义如下：
+  \begin{enumerate}
+  \item $n$，其中~$n$ 是任意自然数。
+  \item $PQ$，其中~$P,Q$ 都是 de Bruijn 项。
+  \item $\lambd[][N]$，其中~$N$ 是 de Bruijn 项。
+  \end{enumerate}
+\end{defn}
+
+从普通 lambda 项到 de Bruijn 指标项的形式化翻译如下。
+\begin{defn}
+  \begin{align*}
+    F_\Gamma(x) &= \Gamma(x) \\
+    F_\Gamma(PQ) &= F_\Gamma(P)F_\Gamma(Q) \\
+    F_\Gamma(\lambd[x][N]) &= \lambd[][F_{x,\Gamma}(N)]
+  \end{align*}
+  其中~$\Gamma$ 是一个从零开始编号的变元列表，$\Gamma(x)$ 表示变元~$x$
+  在~$\Gamma$ 中的位置。例如，若~$\Gamma$ 是~$x,y,z$，则~$\Gamma(x)$ 为
+  $0$，$\Gamma(z)$ 为~$2$。
+  
+  $x,\Gamma$ 表示把~$x$ 压入~$\Gamma$ 表头所得的列表；沿用上例的~$\Gamma$，
+  $w,\Gamma$ 就是~$w,x,y,z$。
+\end{defn}
+
+从 de Bruijn 项恢复标准 lambda 项的方法如下。
+
+\begin{defn}
+  \begin{align*}
+    G_\Gamma(n) &= \Gamma[n] \\
+    G_\Gamma(PQ) &= G_\Gamma(P) G_\Gamma(Q) \\
+    G_\Gamma(\lambd[][N]) &= \lambd[x][G_{x,\Gamma}(N)]
+  \end{align*}
+  其中~$\Gamma$ 仍是一个从零开始编号的变元列表，$\Gamma[n]$ 表示位于位置
+  $n$ 的变元。例如，若~$\Gamma$ 是~$x,y,z$，则~$\Gamma[1]$ 是~$y$。
+
+  最后一个等式中的变元~$x$ 可任取，但不能出现在~$\Gamma$ 中。
+\end{defn}
+
+下面给出一些结果而不加证明。
+
+\begin{prop}
+  若~$M\aconvone M'$，且~$\Gamma$ 是任意包含~$\FV{M}$ 的列表，则
+  $F_\Gamma(M)\eqs F_\Gamma(M')$。
+\end{prop}
+
+\end{document}

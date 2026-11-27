@@ -1,0 +1,58 @@
+% Part: sets-functions-relations
+% Chapter: infinite
+% Section: hilberts-hotel
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{infinite}{hilbert}
+\olsection{希尔伯特旅馆}
+
+自然数集显然是无限的。因此，如果我们不愿\emph{预先借用}自然数，那么第一步
+就必须用不需要提及自然数本身的术语刻画无限集。下面是一种巧妙的方法，由
+希尔伯特在 1924 年的一次讲演中提出。他请我们设想
+\begin{quote}
+[\ldots] 一家只有有限间客房的旅馆。每间客房都应当恰好住着一位客人。如果
+客人们现在以某种方式互换房间，[但] 每间客房仍至多住一人，那么就不会有
+客房空出来，旅馆主人也不能借此为一位新到的客人腾出位置 [\ldots
+\textparagraph \ldots]
+
+现在我们约定，这家旅馆有无限多间带编号的客房 $1$、$2$、$3$、$4$、$5$、
+\dots，每间都恰好住着一位客人。一有新客人到来，旅馆主人只须把每位原有
+客人移到编号比原来大一的房间，房间~$1$ 就会空出来，供新到的客人入住。
+	\begin{center}
+		\begin{tikzpicture}[scale = .75]
+		\foreach \x in {1, 2, 3, 4, 5, 6, 7, 8, 9}
+		{
+			\node (\x a) at (\x, 1) {\small{\x}};
+			\node (\x b) at (\x, 2) {\small{\x}};
+		}
+		\node (dotsa) at (10, 1) {\small{\ldots}};
+		\node (dotsb) at (10, 2) {\small{\ldots}};
+		\draw[->] (1b)--(2a);
+		\draw[->] (2b)--(3a);
+		\draw[->] (3b)--(4a);
+		\draw[->] (4b)--(5a);
+		\draw[->] (5b)--(6a);
+		\draw[->] (6b)--(7a);
+		\draw[->] (7b)--(8a);
+		\draw[->] (8b)--(9a);
+		\draw[->] (9b)--(dotsa);
+		\draw (1,1) circle (.4);
+		\end{tikzpicture}
+	\end{center}
+	（发表于 \citealt[730]{EwaldSieg2013}；英文原稿注明“由我们翻译”，此处据该
+	英文译文转译）
+\end{quote}
+关键在于希尔伯特旅馆（Hilbert's Hotel）有无限多间客房；我们可以把他的说明当作这一说法的
+定义。事实上，这正是戴德金采用的方法（当然，这里的叙述在年代上严重颠倒；
+戴德金的定义见 \citeyear{Dedekind1888}）：
+
+\begin{defn}\ollabel{defn:DedekindInfinite}
+集合 $A$ 称为\emph{戴德金无限}（Dedekind infinite），当且仅当存在从~$A$ 到~$A$ 的某个真子集的
+!!{injection}。也就是说，存在某个 $o \in A$ 和!!{injection}
+$f \colon A \to A$，使得 $o \notin \ran{f}$。
+\end{defn}
+
+\end{document}

@@ -1,0 +1,136 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{his}{set}{hilbertcurve}
+
+\olsection{附录：希尔伯特空间填充曲线}
+
+在 \olref[pathology]{sec} 中，我们提到：康托尔证明直线与正方形的点数完全
+相同（\olref[his][set][cantorplane]{thm:cantorplane}），由此促使皮亚诺
+追问是否存在填充空间的\emph{曲线}。他在1890年给出了肯定答案。本节略去部分
+严格细节，说明怎样构造经过微小修改的希尔伯特空间填充曲线。\footnote{更严格
+的说明见 \cite{Rose2010}。这里的修改是在下述曲线中加入红色部分；这样稍微
+容易验证曲线的连续性。}
+
+我们要把函数 $h$ 定义为函数序列 $h_1$, $h_2$, $h_3$, \dots\@ 的极限。
+先描述构造，再说明它填满空间，最后证明它确实是一条曲线。
+
+我们令 $h$ 的值域为单位正方形 $\unitsquare$。下面是对 $h$ 的第一次近似，
+即 $h_1$：
+\begin{center}
+	\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 40pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[oldiagcolorC, thick] (20pt, 0)--(20pt, 20pt);
+	\draw[oldiagcolorC, thick] (60pt, 0)--(60pt, 20pt);		
+	\begin{scope}[xshift=20pt, yshift=20pt]
+	\draw [black, thick, l-system={Hilbert curve, step=40pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+为了便于跟踪，我们在正方形上叠加一个 $2 \times 2$ 网格。可以把曲线想成从
+左下方小正方形出发，依次移动到左上、右上，最后到达右下。下面是构造的第二
+阶段，即 $h_2$：
+\begin{center}
+	\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 20pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[oldiagcolorC, thick] (0pt, 10pt)--(10pt, 10pt);
+	\draw[oldiagcolorC, thick] (70pt, 10pt)--(80pt, 10pt);
+	\draw[thick, oldiagcolorE] (10pt, 30pt)--(10pt, 50pt); 
+	\draw[thick, oldiagcolorE] (30pt, 50pt)--(50pt, 50pt); 
+	\draw[thick, oldiagcolorE] (70pt, 50pt)--(70pt, 30pt); \begin{scope}[xshift=10pt, yshift=30pt]
+	\draw [thick, rotate=270,black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=10pt, yshift=50pt]
+	\draw [thick, black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=50pt, yshift=50pt]
+	\draw [thick, black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=70pt, yshift=10pt]
+	\draw [thick, rotate=90,black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+不同颜色有助于说明 $h_2$ 的构造。先把 $h_1$ 中非 !!{colorC} 部分的缩小
+副本分别放入正方形的左下、左上、右上和右下区域（以黑色绘出），再用
+!!{colorE} 线段连接这四个图形，最后用 !!{colorC} 线段把所得图形连接到
+正方形边界。
+
+接着构造 $h_3$。正如 $h_2$ 由 $h_1$ 非红色部分的四个相连缩小副本构成，
+$h_3$ 也由 $h_2$ 非红色部分的四个缩小副本（以黑色绘出）构成；随后用
+!!{colorE} 线段把它们连接起来，最后再用 !!{colorC} 线段连接到正方形边界。
+\begin{center}
+	\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 10pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[thick, oldiagcolorC](5pt, 0pt)--(5pt, 5pt); 
+	\draw[thick, oldiagcolorC] (75pt, 0pt)--(75pt, 5pt); 
+	\draw[thick, oldiagcolorE] (75pt, 45pt)--(75pt, 35pt);
+	\draw[thick, oldiagcolorE] (5pt, 35pt)--(5pt, 45pt); 
+	\draw[thick, oldiagcolorE] (35pt, 45pt)--(45pt, 45pt); 
+	\draw[thick, oldiagcolorE] (75pt, 45pt)--(75pt, 35pt); \begin{scope}[xshift=5pt, yshift=35pt]
+	\draw [rotate=270, thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=5pt, yshift=45pt]
+	\draw [thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=45pt, yshift=45pt]
+	\draw [thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=75pt, yshift=5pt]
+	\draw [thick, rotate=90,black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+现在，怎样由 $h_n$ 定义 $h_{n+1}$ 的一般模式已经清楚了。最后，对这些相继
+函数 $h_1$, $h_2$, \dots\@ 逐点取极限，从而定义曲线 $h$ \emph{本身}。
+也就是说，对每个 $x \in \unitline$，令：
+\begin{align*}
+	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+\end{align*} 
+下面说明这条曲线填满空间。绘制曲线 $h_n$ 时，我们在 $\unitsquare$ 上叠加
+一个 $2^n \times 2^n$ 网格。由勾股定理，每个网格小正方形的对角线长度为：
+\[
+\sqrt{\left(\nicefrac{1}{2^{n}}\right)^2+\left(\nicefrac{1}{2^{n}}\right)^2} = 2^{(\frac{1}{2}-n)}
+\]
+而 $h_n$ 显然经过每个网格小正方形。因此，对任意
+$p\in\unitsquare$，都可在 $h_n$ 上选择一点 $h_n(x_n)$，使它与 $p$ 的距离
+\emph{至多}为 $2^{(\frac{1}{2}-n)}$。并且：
+\[
+\lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+\]
+下文的构造还说明 $h_n$ 一致收敛（uniform convergence）到 $h$，并且 $h$ 连续。因此
+$h(x_n)$ 与 $p$ 的距离也趋于 $0$。由于 $\unitline$ 紧致，序列 $(x_n)$
+有一个收敛子列；设其极限为 $x$。由 $h$ 的连续性，$h(x)=p$。所以
+$\unitsquare$ 中每一点都\emph{位于}曲线上，$h$ 的确填满空间！{}
+
+还须证明 $h$ 的确是一条\emph{曲线}。为此，先要定义这个概念。现代定义建立在
+若尔当1887年给出的定义之上（也就是第一条空间填充曲线问世前仅仅数年）：
+
+\begin{defn}
+曲线是从 $\unitline$ 到 $\Real^2$ 的连续映射。
+\end{defn}
+
+这个定义相当直观：曲线就是把一条标准线段连续映入平面 $\Real^2$ 的映射。
+我们的函数 $h$ 的确从 $\unitline$ 映到 $\Real^2$，所以只须证明 $h$ 连续。
+我们在 \olref[limits]{sec} 中用 $\epsilon$/$\delta$ 记号定义了连续性。
+用日常语言说，需要证明：\emph{给定任意 $x_0\in\unitline$ 和任意精度
+$\epsilon>0$，都能找到包含 $x_0$ 的开区间 $I$，使每个 $x\in I$ 都满足
+$h(x)$ 与 $h(x_0)$ 的距离小于 $\epsilon$。}
+
+每个 $h_n$ 都是分段线性的，因而连续。递归构造还给出一致收敛：从第 $n$
+阶段到第 $n+1$ 阶段，每个参数点只会在相应网格小正方形的尺度内移动；这些
+小正方形的直径按几何级数趋于零。因此，对任意 $\epsilon>0$，都存在 $N$，
+使得对每个 $x\in\unitline$，$h(x)$ 与 $h_N(x)$ 的距离小于
+$\epsilon/3$。
+
+现在固定 $x_0\in\unitline$。由于 $h_N$ 连续，存在一个包含 $x_0$ 的开区间
+$I$，使得只要 $x\in I$，$h_N(x)$ 与 $h_N(x_0)$ 的距离就小于
+$\epsilon/3$。由三角不等式，$h(x)$ 与 $h(x_0)$ 的距离小于
+$\epsilon/3+\epsilon/3+\epsilon/3=\epsilon$。这就证明了 $h$ 连续，
+所以 $h$ 的确是一条曲线。
+
+\end{document}

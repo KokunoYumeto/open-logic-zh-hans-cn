@@ -1,0 +1,75 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: extensions-of-q-not-decidable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{tcp}{cqn}
+
+\olsection{$\Th{Q}$ 的一致扩张不可判定}
+
+\begin{explain}
+回忆：如果一个理论对任何公式~$!A$ 都不同时证明~$!A$ 与~$\lnot !A$，
+就称它是\emph{一致的}。由于矛盾可以推出任何命题，不一致理论是平凡的：
+每个句子都可证。显然，$\omega$-一致的理论必定一致；但一致性是更弱的要求，
+也就是说，存在一致但不~$\omega$-一致的理论。把
+\olref[oqn]{thm:oconsis-q}中的假设弱化为通常的一致性，就得到下面更强的
+定理。
+\end{explain}
+
+\begin{lem}
+不存在“通用可计算关系”（universal computable relation）。确切地说，不存在满足如下性质的二元可计算关系
+$R(x,y)$：对每个一元可计算关系~$S(y)$，都存在某个~$k$，使得对每个
+$y$，$S(y)$ 为真当且仅当~$R(k,y)$ 为真。
+\end{lem}
+
+\begin{proof}
+反设~$R(x,y)$ 是通用可计算关系。令~$S(y)$ 为关系~$\lnot R(y,y)$。
+由于~$S(y)$ 可计算，存在某个~$k$，使~$S(y)$ 等价于~$R(k,y)$。
+但这样一来，$S(k)$ 就同时等价于~$R(k,k)$ 和~$\lnot R(k,k)$，矛盾。
+\end{proof}
+
+\begin{thm}
+设~$\Th{T}$ 是任意包含~$\Th{Q}$ 的一致理论。则~$\Th{T}$ 不可判定。
+\end{thm}
+
+\begin{proof}
+反设~$\Th{T}$ 是~$\Th{Q}$ 的一致、可判定扩张。下面利用~$\Th{T}$
+定义一个通用可计算关系，从而推出矛盾。
+
+规定~$R(x,y)$ 当且仅当下述条件成立：
+\begin{quote}
+$x$ 编码某个公式~$!D(u)$，并且~$\Th{T}$ 证明~$!D(\num y)$。
+\end{quote}
+由~$\Th{T}$ 可判定的假设，$R$ 可计算。下面证明~$R$ 是通用的。设
+$S(y)$ 是任意可计算关系。它在~$\Th{Q}$ 中由某个公式~$!D_S(u)$
+表示，因而也在~$\Th{T}$ 中由该公式表示。利用表示条件（representation clauses）和~$\Th{T}$ 的
+一致性，对每个~$n$ 有
+\begin{eqnarray*}
+S(n) & \lif & \Th{T} \Proves !D_S(\num n) \\
+& \lif & R(\Gn{!D_S(u)}, n)
+\end{eqnarray*}
+以及
+\begin{eqnarray*}
+\lnot S(n) & \lif & \Th{T} \Proves \lnot !D_S(\num n) \\
+& \lif & \Th{T} \Proves/ !D_S(\num n)
+  \quad \text{（因为~$\Th{T}$ 一致）} \\
+& \lif & \lnot R(\Gn{!D_S(u)}, n).
+\end{eqnarray*}
+也就是说，对每个~$y$，$S(y)$ 为真当且仅当
+$R(\Gn{!D_S(u)},y)$ 为真。因此~$R$ 是通用的，得到了所需矛盾。
+\end{proof}
+
+把“真算术”定义为理论~$\Setabs{!A}{\Sat{N}{!A}}$，也就是算术语言中
+在标准解释下为真的所有句子所成的集合。
+
+\begin{cor}
+真算术不可判定。
+\end{cor}
+
+%In Section~\olref{undefinability:truth:section} we will state a stronger
+%result, due to Tarski.
+
+\end{document}

@@ -1,0 +1,86 @@
+% Part: intuitionistic-logic
+% Chapter: semantics
+% Section: topological-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{int}{sem}{top}
+
+\olsection{拓扑语义}
+
+为直觉主义逻辑给出语义的另一种方法，是使用拓扑（topology）这一数学概念。
+
+\begin{defn}
+  设~$X$ 是集合。$X$ 上的一个\emph{拓扑}是满足下列性质的集合
+  $\Top{O} \subseteq \Pow{X}$。$\Top{O}$ 的!!{element}称为该拓扑的
+  \emph{开集}。集合~$X$ 连同~$\Top{O}$ 称为\emph{拓扑空间}。
+  \begin{enumerate}
+  \item 空集与整个空间都是开集：$\emptyset$、$X \in \Top{O}$。
+  \item 开集对有限交（finite intersection）封闭：如果~$U$、$V \in \Top{O}$，那么
+    $U \cap V \in \Top{O}$。
+  \item 开集对任意并（arbitrary union）封闭：如果对每个~$i \in I$ 都有~$U_i \in
+    \Top{O}$，那么~$\bigcup \Setabs{U_i}{i \in I} \in \Top{O}$。
+  \end{enumerate}
+\end{defn}
+
+如果从上下文可以确定开集族，可以用~$X$ 简称相应的拓扑空间；不过，只有在
+为~$X$ 指定了开集族以后，$X$ 才构成一个拓扑空间。拓扑本身仍是开集族
+$\Top{O}$。
+
+\begin{defn}
+  直觉主义命题逻辑的一个\emph{拓扑模型}（topological model）是三元组
+  $\mModel{X} = \tuple{X, \Top{O}, V}$，其中~$\Top{O}$ 是~$X$ 上的拓扑，
+  $V$ 是把~$\Top{O}$ 中的一个开集指派给每个命题变量的函数。
+
+  给定拓扑模型~$\mModel{X}$，可以按如下方式归纳定义~$\Prop{X}{!A}$：
+  \begin{enumerate}
+  \item $\Prop{X}{\lfalse} = \emptyset$
+  \item $\Prop{X}{p} = V(p)$
+  \item $\Prop{X}{!A \land !B} = \Prop{X}{!A} \cap \Prop{X}{!B}$
+  \item $\Prop{X}{!A \lor !B} = \Prop{X}{!A} \cup \Prop{X}{!B}$
+  \item $\Prop{X}{!A \lif !B} = \Interior{(X \setminus \Prop{X}{!A}) \cup
+    \Prop{X}{!B}}$
+  \end{enumerate}
+  这里，$\Interior{V}$ 表示集合~$V \subseteq X$ 的\emph{内部}，也就是
+  包含于~$V$ 的所有开集之并。换言之，
+  \[
+  \Interior{V} = \bigcup \Setabs{U}{U \subseteq V \text{ 且 } U \in \Top{O}}.
+  \]
+\end{defn}
+
+任何集合的内部总是开集，因为它是开集之并。因此，$\Prop{X}{!A}$ 总是开集。
+
+虽然拓扑语义高度抽象，仍有一些能说明其动机的理解方式。假设~$X$ 的
+!!{element}或“点”是能够评价陈述的点。$!A$ 为真的所有点组成的集合，就是
+$!A$ 所表达的命题。并非每个点集都可能是命题；只有~$\Top{O}$ 的
+!!{element}才是。$!A \Entails !B$ 当且仅当在~$!A$ 为真的每个点处
+$!B$ 都为真，也就是说，对所有~$X$ 都有
+$\Prop{X}{!A} \subseteq \Prop{X}{!B}$。荒谬陈述~$\lfalse$ 从不为真，
+所以~$\Prop{X}{\lfalse} = \emptyset$。
+
+为了使直觉主义有效律成立，$!B \land !C$、$!B \lor !C$ 与
+$!B \lif !C$ 所表达的命题，应当怎样同~$!B$ 和~$!C$ 所表达的命题相关？
+也就是说，要使~$!A \Proves !B$ 当且仅当
+$\Prop{X}{!A} \subseteq \Prop{X}{!B}$，应当怎样定义这些运算？
+对任意~$!A$ 都要求~$\lfalse \Proves !A$；由于对所有~$U$ 都有
+$\emptyset \subseteq U$，这一点得到满足。由于
+$!B \land !C \Proves !B$，要求
+$\Prop{X}{!B \land !C} \subseteq \Prop{X}{!B}$；同理，还要求
+$\Prop{X}{!B \land !C} \subseteq \Prop{X}{!C}$。同时满足
+$W \subseteq U$ 与~$W \subseteq V$ 的最大集合是~$U \cap V$。
+反过来，$!B \Proves !B \lor !C$ 且~$!C \Proves !B \lor !C$，所以要求
+$\Prop{X}{!B} \subseteq \Prop{X}{!B \lor !C}$ 且
+$\Prop{X}{!C} \subseteq \Prop{X}{!B \lor !C}$。满足
+$U \subseteq W$ 与~$V \subseteq W$ 的最小集合~$W$ 是~$U \cup V$。
+
+$\lif$ 的定义较为微妙：$!A \lif !B$ 表达这样一个最弱命题——它与~$!A$
+合在一起时蕴涵~$!B$。由~$(!A \lif !B) \land !A \Proves !B$ 可直接看出，
+$!A \lif !B$ 与~$!A$ 合在一起蕴涵~$!B$。因此，
+$\Prop{X}{!A \lif !B}$ 应当是满足
+$\Prop{X}{!A \lif !B} \cap \Prop{X}{!A}
+\subseteq \Prop{X}{!B}$ 的最大开集，由此便得到上面的定义。
+
+\end{document}
+

@@ -1,0 +1,102 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{req}{int}
+\olsection{导论}
+
+不完备性定理适用于能够表达并证明可计算函数基本事实的理论。下面将介绍一个
+满足这一要求且极为精简的理论，称为“$\Th{Q}$”（有时也依拉斐尔·罗宾逊
+（Raphael Robinson）之名，称为“罗宾逊~$Q$”）。我们将说明函数
+\emph{在~$\Th{Q}$ 中可表示}（representable）是什么意思，然后证明：
+\begin{quote}
+  一个函数在~$\Th{Q}$ 中可表示，当且仅当它可计算。
+\end{quote}
+这首先为可计算性提供了另一种模型。此外，我们还将把停机问题归约到集合
+$\Setabs{!A}{\Th{Q} \Proves !A}$，从而证明这个集合不可判定。本章结束时，
+我们还会得到远强于此的结果。
+
+$\Th{Q}$ 的语言就是算术语言；$\Th{Q}$ 由下列公理组成（它们与带
+!!{identity}的一阶逻辑的其他公理和规则配合使用）：
+\begin{align*}
+& \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]] \tag{$!Q_1$}\\
+& \lforall[x][\eq/[\Obj 0][x']] \tag{$!Q_2$}\\
+& \lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[x][y']])] \tag{$!Q_3$}\\
+& \lforall[x][\eq[(x + \Obj 0)][x]] \tag{$!Q_4$}\\
+& \lforall[x][\lforall[y][\eq[(x + y')][(x + y)']]] \tag{$!Q_5$}\\
+& \lforall[x][\eq[(x \times \Obj 0)][\Obj 0]] \tag{$!Q_6$}\\
+& \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]] \tag{$!Q_7$}\\
+& \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y]])]] \tag{$!Q_8$}
+\end{align*}
+对于每个自然数~$n$，把数码~$\num{n}$ 定义为项
+$\Obj{0}^{\prime\prime\ldots\prime}$，其中总共有~$n$ 个撇号。因此，
+$\num{0}$ 就是!!{constant}~$\Obj{0}$ 本身，$\num{1}$ 是~$\Obj{0}'$，
+$\num{2}$ 是~$\Obj{0}''$，依此类推。
+
+作为一个算术理论，$\Th{Q}$ \emph{极其}弱；例如，甚至无法证明
+$\lforall[x][\eq/[x][x']]$ 或
+$\lforall[x][\lforall[y][(x + y) = (y + x)]]$ 之类非常简单的事实。不过，
+我们将看到，$\Th{Q}$ 之所以如此有趣，很大程度上\emph{正因为}它如此之弱。
+事实上，它刚好强到足以使不完备性定理成立。$\Th{Q}$ 的另一项重要特点是它
+只有\emph{有限}多个公理。
+
+在~$\Th{Q}$ 中加入一个归纳模式，就得到一个更强的理论，称为
+\emph{皮亚诺算术}~$\Th{PA}$：
+\[
+(!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif \lforall[x][!A(x)]
+\]
+其中~$!A(x)$ 是任意公式。若~$!A(x)$ 除~$x$ 外还含有其他自由
+!!{variable}，就在前面加上全称量词，把它们全部约束起来（从而使归纳模式的
+相应实例成为!!a{sentence}）。例如，若~$!A(x,y)$ 还含有自由
+!!{variable}~$y$，则相应实例为
+\[
+\lforall[y][((!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif
+  \lforall[x][!A(x)])]
+\]
+借助归纳模式的实例，可以从~$\Th{PA}$ 的公理证明远多于从~$\Th{Q}$ 的公理
+所能证明的命题。事实上，要找出皮亚诺算术无法证明的关于自然数的“自然”陈述，
+颇须费一番功夫！{}
+
+\begin{defn}
+\ollabel{defn:representable-fn}
+  自然数上的函数~$f(x_0,\ldots,x_k)$ 称为\emph{在~$\Th{Q}$ 中可表示}，
+  如果存在公式~$!A_f(x_0,\dots,x_k,y)$，使得每当
+  $f(n_0,\dots,n_k)=m$ 时，$\Th{Q}$ 都证明
+\begin{enumerate}
+\item\ollabel{defn:rep:a} $!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})$
+\item\ollabel{defn:rep:b} $\lforall[y][(!A_f(\num{n_0}, \dots,
+\num{n_k}, y) \lif \num{m} = y)]$.
+\end{enumerate}
+\end{defn}
+
+该定义还有其他等价表述。例如，可以等价地要求~$\Th{Q}$ 证明
+$\lforall[y][(!A_f(\num{n_0}, \dots,
+\num{n_k}, y) \liff \eq[y][\num{m}])]$。
+
+\begin{thm}
+\ollabel{thm:representable-iff-comp}
+一个函数在~$\Th{Q}$ 中可表示，当且仅当它可计算。
+\end{thm}
+
+该定理的证明有两个方向。一旦完成语法的算术化，从左到右的方向相当直接；
+另一个方向则需要更多工作。基本思路是：选用“一般递归”（general recursion）来精确定义“可计算”，
+并证明每个一般递归函数都在~$\Th{Q}$ 中可表示。回想一下，如果一个函数可以
+由~$\Zero$、后继函数~$\Succ$ 和投影函数~$\Proj{n}{i}$ 出发，经过复合、
+原始递归和正规极小化（regular minimization）定义出来，它就是一般递归的。因此，要证明每个一般递归
+函数都在~$\Th{Q}$ 中可表示，可以先证明各基本函数可表示，再证明：只要若干
+函数可表示，由它们通过复合、原始递归和正规极小化定义出的函数也可表示。换言之，
+可以证明基本函数可表示，并且可表示函数类对复合、原始递归和正规极小化
+“封闭”。这便保证每个一般递归函数都可表示。
+
+然而，证明可表示函数类对原始递归封闭这一步相当困难。为了绕开它，我们先证明
+其实不需要原始递归：每个一般递归函数都能仅由基本函数通过复合与正规极小化
+定义出来。为此，我们证明原始递归实际上可以由某个特定的正规极小化实现。
+不过，要使这一方案成立，还须加入一些基本函数：加法、乘法，以及相等关系的
+特征函数~$\Char{=}$。这样，只要证明\emph{这些}基本函数全都在~$\Th{Q}$ 中
+可表示，并且可表示函数类对复合与正规极小化封闭，就能证明该定理。
+
+\end{document}

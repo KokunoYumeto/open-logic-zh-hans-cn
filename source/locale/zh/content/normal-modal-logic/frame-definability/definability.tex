@@ -1,0 +1,138 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{frd}{def}
+
+\olsection{框架可定义性}
+
+虽然~\olref[acc]{thm:soundschemas} 中各蕴涵的反方向对“模型”不成立，但把
+“模型”换成“框架”后便成立：对于~\olref[acc]{thm:soundschemas} 所讨论的性质，若!!a{formula}在一个
+\emph{框架}中有效，则该框架的可达关系确实具有相应性质。因此，所讨论的
+!!{formula}\emph{定义}了具有相应性质的框架类。
+
+\begin{defn}
+  若~$\mClass{F}$ 是一个框架类，并且恰好对所有
+  $\mModel{F}\in\mClass{F}$ 有~$\mModel{F}\Entails !A$，就称~$!A$
+  \emph{定义}~$\mClass{F}$。
+\end{defn}
+
+下面证明完整的框架可定义性（frame definability）结果。
+
+\begin{thm}\ollabel{thm:fullCorrespondence}
+若~\olref[acc]{tab:five} 右栏的!!{formula}在框架~$\mModel{F}$ 中有效，
+则~$\mModel{F}$ 具有左栏相应的性质。
+\end{thm}
+
+\begin{proof}
+  \begin{enumerate}
+  \item 设~\Ax{D} 在~$\mModel{F}=\tuple{W,R}$ 中有效，即
+    $\mModel{F}\Entails\Box p\lif\Diamond p$。任取模型
+    $\mModel{M}=\tuple{W,R,V}$；它基于~$\mModel{F}$。再任取~$w\in W$。须证明存在~$v$ 使
+    $Rwv$。反设不存在这样的~$v$，则对任意~$!A$（包括~$p$）都有
+    $\mSat{M}{\Box !A}[w]$ 且~$\mSat/{M}{\Diamond !A}[w]$。于是
+    $\mSat/{M}{\Box p\lif\Diamond p}[w]$，这与
+    $\mModel{F}\Entails\Box p\lif\Diamond p$ 矛盾。
+  \item 设~\Ax{T} 在~$\mModel{F}$ 中有效，即
+    $\mModel{F}\Entails\Box p\lif p$。任取世界~$w\in W$；须证明
+    $Rww$。定义~$V$，使~$u\in V(p)$ 当且仅当~$Rwu$（对异于~$p$ 的
+    $q$，$V(q)$ 任意，例如令~$V(q)=\emptyset$）。令
+    $\mModel{M}=\tuple{W,R,V}$。按构造，对每个满足~$Rwu$ 的~$u$ 都有
+    $\mSat{M}{p}[u]$，所以~$\mSat{M}{\Box p}[w]$。由假设，
+    $\Box p\lif p$ 在~$w$ 处为真，故~$\mSat{M}{p}[w]$；而按~$V$ 的
+    定义，这只有在~$Rww$ 时才可能。
+  \item 用逆否法。设~$\mModel{F}$ 不对称；证明~\Ax{B}，即
+    $p\lif\Box\Diamond p$，在~$\mModel{F}=\tuple{W,R}$ 中无效。
+    因为~$\mModel{F}$ 不对称，存在~$u,v\in W$，使~$Ruv$ 成立而~$Rvu$
+    不成立。定义~$V$，使~$w\in V(p)$ 当且仅当~$Rvw$ 不成立（其他值任意），
+    并令~$\mModel{M}=\tuple{W,R,V}$。按~$V$ 的定义，对所有满足~$Rvw$
+    不成立的~$w$ 都有~$\mSat{M}{p}[w]$；特别地，由~$Rvu$ 不成立可得
+    $\mSat{M}{p}[u]$。又因为~$Rvw$ 当且仅当~$w\notin V(p)$，不存在同时
+    满足~$Rvw$ 与~$\mSat{M}{p}[w]$ 的~$w$，所以
+    $\mSat/{M}{\Diamond p}[v]$。由~$Ruv$ 还有
+    $\mSat/{M}{\Box\Diamond p}[u]$。于是
+    $\mSat/{M}{p\lif\Box\Diamond p}[u]$，故~\Ax{B} 在~$\mModel{F}$
+    中无效。
+  \item 设~\Ax{4} 在~$\mModel{F}=\tuple{W,R}$ 中有效，即
+    $\mModel{F}\Entails\Box p\lif\Box\Box p$。任取满足~$Ruv$ 与~$Rvw$
+    的世界~$u,v,w\in W$；须证明~$Ruw$。定义~$V$，使~$z\in V(p)$
+    当且仅当~$Ruz$（其他值任意），并令~$\mModel{M}=\tuple{W,R,V}$。
+    按~$V$ 的定义，对所有满足~$Ruz$ 的~$z$ 都有~$\mSat{M}{p}[z]$，
+    所以~$\mSat{M}{\Box p}[u]$。由假设，\Ax{4} 即
+    $\Box p\lif\Box\Box p$ 在~$u$ 处为真，故
+    $\mSat{M}{\Box\Box p}[u]$。由~$Ruv$ 与~$Rvw$ 可得
+    $\mSat{M}{p}[w]$；按~$V$ 的定义，这只有在~$Ruw$ 时才可能，得证。
+  \item 仍用逆否法。设框架~$\mModel{F}=\tuple{W,R}$ 不是欧几里得（euclidean）的；
+    证明它使~\Ax{5} 失败，即
+    $\mModel{F}\Entails/\Diamond p\lif\Box\Diamond p$。设存在世界
+    $u,v,w\in W$，使~$Rwu$ 与~$Rwv$ 成立而~$Ruv$ 不成立。定义~$V$，
+    使对每个世界~$z$，$z\in V(p)$ 当且仅当~$Ruz$ \emph{不}成立。
+    令~$\mModel{M}=\tuple{W,R,V}$。由假设有~$\mSat{M}{p}[v]$，再由
+    $Rwv$ 得~$\mSat{M}{\Diamond p}[w]$。但是，不存在同时满足~$Ruy$ 与
+    $\mSat{M}{p}[y]$ 的世界~$y$，故~$\mSat/{M}{\Diamond p}[u]$。
+    由~$Rwu$ 可得~$\mSat/{M}{\Box\Diamond p}[w]$，所以~\Ax{5}，即
+    $\Diamond p\lif\Box\Diamond p$，在~$w$ 处失败。
+  \end{enumerate}
+\end{proof}
+
+可以看到，\Ax{D} 的证明与其他情形不同：其中完全没有用到赋值~$V$。事实上，
+我们证明了，若~$\mSat{M}{\Ax{D}}$，则~$\mModel{M}$ 串行。因此，\Ax{D}
+不仅定义串行框架类，还定义串行\emph{模型}类。
+
+\begin{cor}\ollabel{prop:D-serial}
+  任何使~\Ax{D} 为真的模型都是串行的。
+\end{cor}
+
+\begin{cor}
+\olref[acc]{tab:five} 右栏的每个!!{formula}都定义具有左栏相应性质的框架类。
+\end{cor}
+
+\begin{proof}
+  在~\olref[acc]{thm:soundschemas} 中已经证明：若模型具有左栏性质，则右栏的
+  !!{formula}在其中为真。因此，若框架~$\mModel{F}$ 具有左栏性质，则右栏
+  的!!{formula}在~$\mModel{F}$ 中有效。\olref{thm:fullCorrespondence}
+  又证明了反方向：若右栏的!!a{formula}在~$\mModel{F}$ 中有效，则
+  $\mModel{F}$ 具有左栏性质。
+\end{proof}
+
+\begin{prob}
+证明：若~\olref[nml][frd][acc]{tab:anotherfive} 右栏的!!{formula}在框架
+$\mModel{F}$ 中有效，则~$\mModel{F}$ 具有左栏相应性质。为此，考察一个
+\emph{不}满足左栏性质的框架，并定义适当的~$V$，使右栏的!!{formula}在
+某个世界处为假。
+\end{prob}
+
+\olref{thm:fullCorrespondence} 还表明这些性质可以组合。例如，若~\Ax{B}
+与~\Ax{4} 都在~$\mModel{F}$ 中有效，则该框架既对称又传递。许多重要的模态
+逻辑都可刻画为在所有结合某些框架性质的框架中有效的!!{formula}集；因而也可
+刻画为在使相应定义!!{formula}都有效的所有框架中有效的!!{formula}集。例如，经典
+系统~\Log{S4} 是在所有自反且传递的框架中有效的全部!!{formula}组成的集合，
+也就是在~\Ax{T} 与~\Ax{4} 都有效的所有框架中有效的公式集。\Log{S5} 是在
+所有自反、对称且欧几里得的框架中有效的全部公式组成的集合，也就是在
+\Ax{T}、\Ax{B} 与~\Ax{5} 都有效的所有框架中有效的公式集。
+
+一般而言，$R$ 的各性质之间的逻辑关系，对应于相应定义!!{formula}之间的关系。
+例如，每个自反关系都是串行的；因此，只要~\Ax{T} 在一个框架中有效，\Ax{D}
+也在其中有效。（注意，这一关系\emph{不是}语义蕴涵关系：并非只要
+$\mSat{M}{\Ax{T}}[w]$ 就有~$\mSat{M}{\Ax{D}}[w]$。）下面列出若干此类关系。
+
+\begin{prop}\ollabel{prop:relation-facts}
+  设~$R$ 是集合~$W$ 上的二元关系。那么：
+  \begin{enumerate}
+  \item 若~$R$ 自反，则它串行。
+  \item 若~$R$ 对称，则它传递当且仅当它是欧几里得的。
+  \item 若~$R$ 对称或为欧几里得的，则它弱有向（即具有“菱形性质”）。
+  \item 若~$R$ 为欧几里得的，则它弱连通（weakly connected）。
+  \item 若~$R$ 是函数性的，则它串行。
+  \end{enumerate}
+\end{prop}
+
+\begin{prob}
+  证明~\olref[nml][frd][def]{prop:relation-facts}。
+\end{prob}
+
+\end{document}

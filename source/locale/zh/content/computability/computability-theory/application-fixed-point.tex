@@ -1,0 +1,63 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: applications-fixed-point
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{apf}
+\olsection{不动点定理的应用}
+
+不动点定理实质上允许我们根据部分可计算函数自身的指标来定义它们。例如，
+可以找到指标 $e$，使得对每个 $y$，
+\[
+\cfind{e}(y)=e+y.
+\]
+又如，可以利用不动点定理的证明，设计一个用 Java 或 C++ 编写、能够输出
+自身的程序。
+
+回忆：若对每个 $e$，令 $W_e$ 为 $\cfind{e}$ 的定义域，则序列
+$W_0,W_1,W_2,\dots$ 枚举所有可计算枚举集合。其中有些集合可计算。
+可以问，是否存在一种算法，以数 $x$ 为输入，并在 $W_x$ 恰好可计算时，
+返回其特征函数的一个指标？答案是否定的：不存在这样的算法。
+
+\begin{thm}
+不存在具有下列性质的部分可计算函数 $f$：每当 $W_e$ 可计算时，$f(e)$
+都有定义，并且 $\cfind{f(e)}$ 是 $W_e$ 的特征函数。
+\end{thm}
+
+\begin{proof}
+任取部分可计算函数 $f$；我们将构造 $e$，使 $W_e$ 可计算，但 $f(e)$
+无定义，或者 $f(e)$ 有定义而 $\cfind{f(e)}$ 不是 $W_e$ 的特征函数。
+由不动点定理，可找到指标 $e$，使得
+\[
+\cfind{e}(y) \simeq
+\begin{cases}
+0 & \text{若 $y=0$、$f(e)\fdefined$ 且 $\cfind{f(e)}(0)\fdefined=0$} \\
+\fundefined & \text{否则。}
+\end{cases}
+\]
+也就是说，对下列函数应用不动点定理即可得到 $e$：
+\[
+g(x,y) \simeq
+\begin{cases}
+0 & \text{若 $y=0$、$f(x)\fdefined$ 且 $\cfind{f(x)}(0)\fdefined=0$} \\
+\fundefined & \text{否则。}
+\end{cases}
+\]
+非形式地可以如下看出 $g$ 部分可计算：在输入 $x,y$ 上，算法先检查 $y$
+是否等于~$0$。若相等，就计算 $f(x)$，再用通用机计算
+$\cfind{f(x)}(0)$。若最后这项计算停机并返回~$0$，算法就返回~$0$；
+否则算法不停机。
+
+现在注意：若 $f(e)$ 有定义且 $\cfind{f(e)}(0)$ 有定义并等于 $0$，则
+$\cfind{e}(y)$ 恰在 $y=0$ 时有定义，所以 $W_e=\{0\}$。但
+$\cfind{f(e)}(0)=0$，而 $\{0\}$ 的特征函数在 $0$ 处取值 $1$，故
+$\cfind{f(e)}$ 不是 $W_e$ 的特征函数。其余情形下 $W_e=\emptyset$：
+若 $f(e)$ 无定义，定理所要求的第一项性质已经失败；若 $f(e)$ 有定义，
+则 $\cfind{f(e)}(0)$ 无定义或取非零值，同样不是空集的特征函数在 $0$
+处应有的值~$0$。无论哪种情形，$f$ 都不具有定理中所述的性质。
+\end{proof}
+
+\end{document}

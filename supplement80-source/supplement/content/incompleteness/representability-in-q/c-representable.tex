@@ -1,0 +1,172 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: c-representable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+\typeout{OLSUP-UNIT OLP-ZH-0647}
+
+\olfileid[zh]{inc}{req}{cre}
+\olsection{\texorpdfstring{$C$ 中的函数在~$\Th{Q}$ 中可表示}{C 中的函数在 Q 中可表示}}
+
+必须证明~$C$ 中的每个函数都在~$\Th{Q}$ 中可表示。归根结底，需要说明如何
+为每个~$k$ 元函数~$f(x_0,\dots,x_{k-1})$（该函数属于~$C$）指派一个表示它的
+公式~$!A_f(x_0,\dots,x_{k-1},y)$。
+
+\begin{lem}
+给定自然数~$n$ 和~$m$，若~$n\neq m$，则
+$\Th{Q}\Proves \num n\neq\num m$。
+\end{lem}
+
+\begin{proof}
+对~$n$ 作归纳，证明对每个~$m$，若~$n\neq m$，则
+$\Th{Q}\Proves\eq/[\num n][\num m]$。
+
+在基础情形中，$n=0$。若~$m$ 不等于~$0$，则~$m=k+1$，其中~$k$ 是某个
+自然数。我们有公理~$\lforall[x][\eq/[0][x']]$。由量词公理，把~$x$
+替换为~$\num k$，可得~$\eq/[0][\num k']$；而~$\num k'$ 就是~$\num m$。
+
+在归纳步骤中，假设断言对~$n$ 成立，并考虑~$n+1$。任取自然数~$m$。
+有两种可能：$m=0$，或者对某个~$k$ 有~$m=k+1$。第一种情形由断言后继项
+不等于零的公理~2 处理。第二种情形中，设~$n+1\neq k+1$，
+于是~$n\neq k$。由关于~$n$ 的归纳假设，
+$\Th{Q}\Proves\eq/[\num n][\num k]$。另有公理
+$\lforall[x][\lforall[y][\eq[x'][y']\lif\eq[x][y]]]$。由量词公理可得
+$\eq[\num n'][\num k']\lif\eq[\num n][\num k]$。再由命题逻辑，在
+$\Th{Q}$ 中可推出
+$\eq/[\num n][\num k]\lif\eq/[\num n'][\num k']$。应用肯定前件式便得到
+$\eq/[\num n'][\num k']$。这正是所需结论，因为~$\num k'$ 就是
+$\num m$。
+\end{proof}
+
+请注意，该引理的断言并不强：本质上，它只是说~$\Th{Q}$ 能证明不同数码
+指称不同对象。例如，$\Th{Q}$ 能证明~$0''\neq0'''$。但要证明这一点普遍
+成立，仍须相当谨慎。还要注意，虽然我们使用了归纳法，但这是在~$\Th{Q}$
+\emph{之外}进行的归纳。
+
+我们将表示零函数、后继函数、加法、乘法、相等关系的特征函数以及投影函数。
+每一种情形下，适当的表示公式都很直接。例如，表示零函数的公式是
+\[
+y = 0,
+\]
+表示后继函数的公式是
+\[
+x_0' = y,
+\]
+而表示加法的公式是
+\[
+x_0 + x_1 = y.
+\]
+真正需要做的是证明~$\Th{Q}$ 能证明相应陈述。例如，要说上式表示加法，
+就必须证明：对每一对自然数~$m$ 和~$n$，$\Th{Q}$ 都能证明
+\[
+\eq[\num n + \num m][\num {n+m}]
+\]
+以及
+\[
+\lforall[y][(\eq[(\num n + \num m)][y] \lif \eq[y][\num {n+m}])].
+\]
+
+复合又如何处理？设~$h$ 由下式定义：
+\[
+h(x_0,\dots,x_{l-1}) = f(g_0(x_0,\dots,x_{l-1}), \dots,
+g_{k-1}(x_0,\dots,x_{l-1})).
+\]
+并且已经找到了公式~$!A_f,!A_{g_0},\dots,!A_{g_{k-1}}$，它们分别表示
+函数~$f,g_0,\dots,g_{k-1}$。于是可以定义一个公式~$!A_h$ 来表示~$h$：
+令~$!A_h(x_0,\dots,x_{l-1},y)$ 为
+\begin{multline*}
+  \lexists[z_0\dots][\lexists[z_{k-1}][(!A_{g_0}(x_0,\dots,x_{l-1},z_0) \land
+  \dots \land !A_{g_{k-1}}(x_0,\dots,x_{l-1},z_{k-1}) \land]]\\
+  \formula{A}_f(z_0,\dots,z_{k-1},y)).
+\end{multline*}
+
+最后考虑无界搜索。设~$g(x,\vec z)$ 是正规函数，并且在~$\Th{Q}$ 中可表示，
+比如由公式~$!A_g(x,\vec z,y)$ 表示。令~$f$ 由下式定义：
+$f(\vec z)=\mu x\;g(x,\vec z)$。我们希望找到一个公式
+$!A_f(\vec z,y)$ 来表示~$f$。下式是自然的选择：
+\[
+!A_f(\vec z,y) \ident !A_g(y,\vec z,0) \land \lforall[w][(w < y
+\lif \lnot !A_g(w,\vec z,0))].
+\]
+
+借助若干附加引理，可以证明这个选择确实有效。例如：
+
+\begin{lem}
+  对每个变元~$x$ 和每个自然数~$n$，$\Th{Q}$ 证明
+  $\eq[(x'+\num n)][(x+\num n)']$。
+\end{lem}
+
+仍值得指出，这比断言~$\Th{Q}$ 证明
+$\lforall[x][\lforall[y][(x'+y)=(x+y)']]$ 要弱；后一公式在标准自然数
+结构中为真，但该理论并不证明它。
+
+\begin{proof}
+仍照例对~$n$ 作归纳。在基础情形~$n=0$ 中，需要证明~$\Th{Q}$ 能证明
+$\eq[(x'+0)][(x+0)']$。而我们有：
+\begin{eqnarray*}
+& & \eq[(x' + 0)][x'] \quad \text{由公理 4} \\
+& & \eq[(x + 0)][x] \quad \text{由公理 4} \\
+& & \eq[(x+0)'][x'] \quad \text{由第 2 行} \\
+& & \eq[(x' + 0)][(x + 0)'] \quad \text{由第 1、3 行}
+\end{eqnarray*}
+在归纳步骤中，假设已经推出~$\eq[(x'+\num n)][(x+\num n)']$，
+这是~$\Th{Q}$ 中的推导。由于~$\num{n+1}$ 就是~$\num n'$，
+需要证明~$\Th{Q}$ 能证明~$\eq[(x'+\num n')][(x+\num n')']$。
+在~$\Th{Q}$ 中可以推出下列等式链：
+\begin{eqnarray*}
+(x' + \num n') & \eq & (x' + \num n)' \quad \text{公理 5} \\
+& \eq & (x + \num n)'' \quad \text{由归纳假设} \\
+& \eq & (x + \num n')' \quad \text{公理 5}
+\end{eqnarray*}
+\end{proof}
+
+\begin{lem}
+\begin{enumerate}
+\item $\Th{Q}$ 证明~$\lnot(x<\num 0)$。
+\item 对每个自然数~$n$，$\Th{Q}$ 证明
+\[
+x < \num {n+1} \lif (\eq[x][\num 0] \lor \dots \lor \eq[x][\num n]).
+\]
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+下面非形式化地证明第~1 项和第~2 项的一部分，也就是只提示如何构造形式
+!!{derivation}。
+
+对于第~1 项，根据~$<$ 的定义，需要证明
+$\lnot\lexists[y][\eq[(y'+x)][0]]$ 在~$\Th{Q}$ 中成立；利用一阶逻辑的
+公理和规则，这等价于
+$\lforall[y][\eq/[(y'+x)][0]]$。思路如下：设~$\eq[(y'+x)][0]$。
+若~$x$ 为零，则~$\eq[(y'+0)][0]$。但由~$\Th{Q}$ 的公理~4，
+$\eq[(y'+0)][y']$；由公理~2，$\eq/[y'][0]$，矛盾。因此
+$\lforall[y][\eq/[(y'+x)][0]]$。若~$x$ 不等于~$0$，则由公理~3，存在~$z$
+使~$\eq[x][z']$。于是~$\eq[(y'+z')][0]$。由公理~5，
+$\eq[(y'+z)'][0]$，这再次与公理~2 矛盾。
+
+对于第~2 项，对~$n$ 作归纳。这里只考虑基础情形~$n=0$。此时需要证明
+$x<\num 1\lif\eq[x][\num 0]$。设~$x<\num 1$。由~$<$ 的定义公理，
+$\lexists[y][\eq[(y'+x)][0']]$。设~$y$ 具有这一性质，即
+$\eq[y'+x][0']$。
+
+需要证明~$\eq[x][0]$。由公理~3，若~$x$ 不等于零，则它等于~$z'$，其中
+$z$ 是某个数。于是~$\eq[(y'+z')][0']$。由~$\Th{Q}$ 的公理~5，
+$\eq[(y'+z)'][0']$。由公理~1，$\eq[(y'+z)][0]$。但根据定义，这意味着
+$z<0$，与第~1 项矛盾。
+\end{proof}
+
+\begin{explain}
+我们已经说明，可计算函数类可以刻画为在~$\Th{Q}$ 中可表示的函数类。事实上，
+该证明更为一般。由可表示性的定义不难看出，任何扩张~$\Th{Q}$ 的理论
+（或任何能在其中解释~$\Th{Q}$ 的理论）都能表示可计算函数。反过来，在任何
+其证明概念可计算的!!{derivation}系统中，每个可表示函数都可计算。因此，
+例如，可计算函数类也可刻画为在皮亚诺算术中，甚至在
+Zermelo--Fraenkel 集合论中可表示的函数类。正如哥德尔所指出的，这多少有些
+出人意料。我们将看到，在可证性问题上，答案对所选理论极为敏感；粗略地说，
+公理越强，能证明的命题越多。但在相当广泛的公理理论中，可表示函数恰好就是
+可计算函数。
+\end{explain}
+
+\end{document}

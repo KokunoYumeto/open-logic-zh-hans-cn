@@ -1,0 +1,56 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: undecidability-and-axiomatizability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sol}{met}{nax}
+
+\olsection{二阶逻辑不可公理化}
+
+\begin{thm}
+\ollabel{thm:sol-undecidable}
+二阶逻辑不可判定。
+\end{thm}
+
+\begin{proof}
+一阶!!{sentence}在一阶逻辑中有效，当且仅当它在二阶逻辑中有效；而一阶逻辑
+不可判定。
+\end{proof}
+
+\begin{thm}
+\ollabel{cor:sol-not-axiomatizable}
+二阶逻辑不存在有效的、可靠且完备的!!{derivation}系统。
+\end{thm}
+
+\begin{proof}
+令~$!A$ 为算术语言中的!!a{sentence}。由~$\Th{PA^2}$ 的范畴性，
+$\Sat{N}{!A}$ 当且仅当~$\Th{PA^2}\Entails !A$。令~$!P$ 为
+$\Th{PA^2}$ 九条公理的合取。于是
+$\Th{PA^2}\Entails !A$ 当且仅当
+$\Entails !P\lif !A$，也就是对每个~$\Struct M$ 都有
+$\Sat{M}{!P\lif !A}$。
+
+把~$\Obj{0}$ 替换为~$z$，把~$\prime$ 替换为一元函数变元~$u$，
+分别把~$+$ 与~$\times$ 替换为二元函数变元~$u'$ 与~$u''$，
+再把~$<$ 替换为二元关系变元~$L$，并对这些变元全称量化，得到纯二阶
+!!{sentence}
+\[
+\lforall[z][\lforall[u][\lforall[u'][\lforall[u'']
+  [\lforall[L][(!P'\lif !A')]]]]].
+\]
+该句有效，当且仅当~$!P\lif !A$ 有效，当且仅当
+$\Th{PA^2}\Entails !A$，又当且仅当~$\Sat{N}{!A}$。
+
+因此，若二阶逻辑存在一个有效的、可靠且完备的证明系统，就能可计算地枚举其
+推导，并据上述变换得到可计算枚举
+$f\colon\Nat\to\Sent[L_A]$；其值恰好是~$\Struct{N}$ 中为真的
+!!{sentence}。这个函数在~$\Th{Q}$ 中由某个一阶公式~$!B_f(x,y)$
+表示。于是!!{formula}~$\lexists[x][!B_f(x,y)]$ 将定义
+$\Struct{N}$ 的全部真一阶!!{sentence}之集合，这与 Tarski 定理矛盾。
+\end{proof}
+
+\end{document}
+

@@ -1,0 +1,50 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{choice}{justifications}
+\olsection{关于选择公理的内在考量}
+
+更广泛的问题是：良序公理、选择公理，乃至所有集合在大小上的可比性——用哪
+一种表述都无关紧要——能否得到证成。
+
+下面尝试给出一种\emph{内在}证成。在 \olref[z][story]{sec} 中，我们引入了
+若干关于层级的原则，其中一条值得重述：
+\begin{enumerate}
+	\item[] \stagesacc. 对任意阶段 $S$，以及在阶段 $S$ \emph{以前}形成的
+	任意一些集合：在阶段 $S$ 会形成一个以这些集合为全部元素的集合；阶段
+	$S$ 不形成任何别的东西。
+\end{enumerate}
+事实上，许多作者都主张可以借助这条原则或类似原则来证成选择公理。下面简要
+说明这种思路。
+
+先从一个小结果开始；它给出选择公理的\emph{又一个}等价表述：
+
+\begin{thm}[在 $\ZF$ 中]\ollabel{choiceset}
+选择公理等价于下述原则：若 $A$ 的!!{element}两两不交且均非空，则存在某个
+$C$，使对每个 $x\in A$，$C\cap x$ 都是单元素集。（称这样的 $C$ 为
+$A$ 的\emph{选择集}（choice set）。）
+\end{thm}
+
+证明很直接，留给读者练习。
+
+\begin{prob}
+证明 \olref[sth][choice][justifications]{choiceset}。若遇到困难，可参见
+\cite[pp.~242--3]{Potter2004}。
+\end{prob}
+
+关键在于：$A$ 的选择集恰好可以作为 $A$ 的某个选择函数的值域。因此，要
+证成选择公理，只需尝试证成与它等价的选择集存在性；下面就这样做。
+
+设 $A$ 的!!{element}两两不交且均非空。由 \stageshier{}（见
+\olref[z][story]{sec}），$A$ 在某个阶段 $S$ 形成。注意，$\bigcup A$ 的
+所有!!{element}在阶段 $S$ 以前都已可用。由 \stagesacc{}，对在 $S$ 以前
+形成的\emph{任意}一些集合，都会形成一个以它们为全部元素的集合。换言之，
+早先可用集合的每一种\emph{可能集合}都会在 $S$ 存在。而我们当然\emph{可以}
+选取一些对象组成 $A$ 的选择集；这不过是 $\bigcup A$ 的某个非常特定的
+子集。因此，所需的某个选择集存在。
+
+这是一种\emph{非常}简略的、以内在理由证成选择公理的尝试。若要继续发展这
+一思路，可阅读波特（Potter）在 \citeyear[\S14.8]{Potter2004} 年给出的简洁论述。
+
+\end{document}

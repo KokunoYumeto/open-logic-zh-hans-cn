@@ -1,0 +1,68 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: modal-validity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{syn}{val}
+
+\olsection{有效性}
+
+\begin{explain}
+  在所有模型中都为真，也就是在每个模型的每个世界处都为真的!!^{formula}尤其
+  值得关注。只要~$\Box$ 与~$\Diamond$ 的解释是“正规的”——即由可能世界上的
+  某个可达关系生成——这些公式就表示不随具体解释而改变真值的模态命题。这样的
+  !!{formula}称为\emph{有效的}。例如，$\Box(p\land q)\lif\Box p$ 有效。
+  不过，有些!!{formula}按~$\Box$ 的真势解释看来似乎应当有效，例如
+  $\Box p\lif p$，实际上却并非有效。关系模型的趣味部分来自这样一个事实：
+  不同种类的可达关系可以刻画~$\Box$ 与~$\Diamond$ 的不同解释。这提示我们，
+  有效性不应只相对于\emph{所有}模型定义，还应相对于\emph{某一类}模型中的
+  所有模型定义。例如，$\Box p\lif p$ 在每个世界都可从自身到达的所有模型中
+  为真，也就是在~$R$ 自反的所有模型中为真。相对于模型类定义有效性后，可以
+  简洁地说：$\Box p\lif p$ 在自反模型类中有效。
+\end{explain}
+
+\begin{defn}
+  若!!^a{formula}~$!A$ 在模型类~$\mClass{C}$ 的每个模型中都为真
+  （即在~$\mClass{C}$ 中每个模型的每个世界处都为真），就称~$!A$
+  \emph{在}~$\mClass{C}$\emph{ 中有效}。若~$!A$ 在~$\mClass{C}$ 中有效，
+  记为~$\mClass{C}\Entails !A$；若~$!A$ 在\emph{所有}模型组成的类中有效，
+  记为~$\Entails !A$。
+\end{defn}
+
+\begin{prop}\ollabel{prop:subset-class}
+  若~$!A$ 在~$\mClass{C}$ 中有效，则它在每个子类
+  $\mClass{C}'\subseteq\mClass{C}$ 中也有效。
+\end{prop}
+
+\begin{prop}\ollabel{prop:Nec-rule}
+  若~$!A$ 有效，则~$\Box !A$ 也有效。
+\end{prop}
+
+\begin{proof}
+  假设~$\Entails !A$。为证明~$\Entails\Box !A$，任取模型
+  $\mModel{M}=\tuple{W,R,V}$ 与世界~$w\in W$。对每个满足~$Rww'$ 的
+  $w'$，由~$!A$ 的有效性有~$\mSat{M}{!A}[w']$，所以
+  $\mSat{M}{\Box !A}[w]$。由于~$\mModel{M}$ 与~$w$ 任意，故
+  $\Entails\Box !A$。
+\end{proof}
+
+\begin{prob}
+  证明下列公式有效：
+  \begin{enumerate}
+  \item $\Box p \lif \Box (q \lif p)$;
+  \item $\Box \lnot \lfalse$;
+  \item $\Box p \lif (\Box q \lif \Box p)$.
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  证明~$!A\lif\Box !A$ 在所有满足~$W=\{w\}$ 的模型
+  $\mModel{M}=\tuple{W,R,V}$ 组成的类~$\mClass{C}$ 中有效。类似地，证明
+  $!B\lif\Box !A$ 与~$\Diamond !A\lif !B$ 在所有满足
+  $R=\emptyset$ 的模型~$\mModel{M}=\tuple{W,R,V}$ 组成的类中有效。
+\end{prob}
+
+\end{document}

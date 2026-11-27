@@ -1,0 +1,83 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{his}{set}{pathology}
+\olsection{病态现象}
+
+然而事实表明，\emph{极限}的定义允许出现一些颇为“病态”的构造。
+
+大约在19世纪30年代，玻尔查诺发现了一个\emph{处处连续}却\emph{处处不可微}
+的函数。（遗憾的是，玻尔查诺从未发表这一结果；直到1872年，魏尔斯特拉斯
+独立发现同一思想后，数学家才首次接触到它。）\footnote{这一历史在维基百科
+关于\href{http://en.wikipedia.org/wiki/Weierstrass_function}{魏尔斯特拉斯
+函数}的条目脚注中有极其详尽的记载。} 姑且不作夸张，这个结果也相当令人
+惊讶。很容易找到像 $|x|$ 这样处处连续、但在某一个特定点不可微的函数；
+然而，处处连续却\emph{无处}可微的函数则完全是另一回事。试想一下要怎样画出
+这种函数：为了保证连续，画图时笔尖必须始终不离开纸面；为了保证处处不可微，
+笔尖又必须不断突然改变方向。
+
+更多“病态现象”接踵而至。1874年1月5日，康托尔写信给戴德金，提出如下问题：
+\begin{quote}
+能否在一个曲面（例如包含边界的正方形）与一条线（例如包含端点的直线）之间
+建立一一对应，使曲面的每一点都对应于线上的一点，反过来线上的每一点也都
+对应于曲面上的一点？
+
+就目前而言，我仍觉得这个问题的答案十分困难——尽管在这里，人们也会强烈地
+想回答\emph{不能}，以至于几乎会认为证明是多余的。
+[引自 \citealt{Gouvea2011}]
+\end{quote}
+但到1877年，康托尔证明自己先前的判断错了：一条线与一个正方形的点数完全
+相同。1877年6月29日，他在给戴德金的信中写道：
+“\emph{je le vois, mais je ne le crois pas}”，即“我看见了它，却不相信它”。
+在数学史的“通行叙事”中，这句话常被用来说明，这些新结果对当时的数学家而言
+是何等\emph{名副其实地难以置信}。（这组通信见 \citet{Gouvea2011}；我们
+将在 \olref[his][set][mythology]{sec} 中再次讨论。康托尔的证明梗概见
+\olref[his][set][cantorplane]{sec}。）
+
+受康托尔结果启发，皮亚诺开始思考能否把一条线\emph{连续地}映满一个平面。
+这样的映射会给出一条\emph{填充空间的曲线}。在 \citeyear{Peano1890}，
+皮亚诺确实构造了这种曲线。这个结果极其违反直觉：欧几里得曾把线定义为
+“无宽度的长度”（第一卷，定义2），而皮亚诺却表明，只要适当地把一条线卷曲，
+其长度便可以化为宽度。在 \citeyear{Hilbert1891}，希尔伯特描述了一条稍微
+更直观的空间填充曲线，并配图加以说明。该曲线按阶段构造；下面是前六个阶段：
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}[xshift=20pt, yshift=20pt]
+	\draw [oldiagcolorC, l-system={Hilbert curve, step=40pt, angle=90, axiom=L, order=1}] lindenmayer system;
+\end{scope}
+\begin{scope}[xshift=110pt, yshift=10pt]
+	\draw [oldiagcolorC, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=2}] lindenmayer system;
+\end{scope}
+\begin{scope}[xshift=205pt, yshift=5pt]
+	\draw [oldiagcolorC, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=3}] lindenmayer system;
+\end{scope}
+\begin{scope}[xshift=2.5pt, yshift=-97.5pt]
+	\draw [oldiagcolorC, l-system={Hilbert curve, step=5pt, angle=90, axiom=L, order=4}] lindenmayer system;
+\end{scope}
+\begin{scope}[xshift=101.25pt, yshift=-98.75pt]
+	\draw [oldiagcolorC, l-system={Hilbert curve, step=2.5pt, angle=90, axiom=L, order=5}] lindenmayer system;
+\end{scope}
+\begin{scope}[xshift=200.625pt, yshift=-99.375pt]
+	\draw [oldiagcolorC, l-system={Hilbert curve, step=1.25pt, angle=90, axiom=L, order=6}] lindenmayer system;
+\end{scope}
+\draw[gray] (0pt,0pt) rectangle (80pt, 80pt);
+\draw[gray] (100pt,0pt) rectangle (180pt, 80pt);
+\draw[gray] (200pt,0pt) rectangle (280pt, 80pt);
+\draw[gray] (0pt,-100pt) rectangle (80pt, -20pt);
+\draw[gray] (100pt,-100pt) rectangle (180pt, -20pt);
+\draw[gray] (200pt,-100pt) rectangle (280pt, -20pt);
+\end{tikzpicture}  
+\end{center}
+在极限处——此时极限概念已经有了严格定义——整个正方形都被 !!{colorC}
+实实在在地填满了。顺带一提，希尔伯特曲线处处连续却处处不可微；直观原因是，
+在无限极限中，函数每时每刻都突然改变方向。（我们将在
+\olref[his][set][hilbertcurve]{sec} 中更详细地概述希尔伯特的构造。）
+
+无论这是好是坏，人们把这些“病态的”几何构造视为怀疑几何直觉的理由。它们
+几乎成了新数学方法的\emph{宣传材料}，而这条道路最终通向集合论。在此学科
+后来建立的神话中，人们一再宣称这些结果既完全严格，又彻底令人震惊。于是，
+它们承担了双重功能：一方面警告人们不要依赖几何直觉，另一方面展示新思维
+方式的丰饶成果。
+
+\end{document}

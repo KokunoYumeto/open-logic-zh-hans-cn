@@ -1,0 +1,55 @@
+% Part: counterfactuals
+% Chapter: introduction
+% Section: counterfactuals
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cnt}{int}{cnt}
+
+\olsection{反事实条件句}
+
+英语中有一类十分常见而重要的“如果 \dots，那么 \dots”结构，它使用动词
+\emph{to be} 的过去虚拟式，即“如果情况是 \dots，那么情况就会是 \dots”。这类
+条件句的前件通常为假，也就是与事实相反，因而称为\emph{反事实条件句}（counterfactual conditional）；
+又因使用 \emph{to be} 的虚拟式，也称为\emph{虚拟式条件句}（subjunctive conditional）。它们不同于
+形如“如果情况是 \dots，那么情况就是 \dots”的\emph{直陈条件句}（indicative conditional）。反事实条件句
+与直陈条件句具有不同的真值条件。请看 Adams 的著名例子：
+\begin{quote}
+  如果不是 Oswald 杀死了 Kennedy，那么是另一个人杀的。
+  
+  如果当时不是 Oswald 杀死 Kennedy，那么当时会有另一个人杀死他。
+\end{quote}
+第一句是直陈条件句，第二句是反事实条件句。第一句显然为真：我们知道
+John F. Kennedy 总统是被\emph{某个人}杀死的；若那个人不是 Lee Harvey
+Oswald（这与 Warren 委员会报告相反），那么就是另一个人杀死了 Kennedy。
+第二句表达的内容不同。它声称，若 Oswald 当时没有杀死 Kennedy，也就是若
+Dallas 的枪击本来得以避免或未能得逞，那么此后的历史仍会以另一场暗杀成功
+的方式展开。它要为真，就必须有强大的势力合谋确保 JFK 死亡（许多 JFK
+阴谋论者正是这样认为的）。
+
+\emph{直陈}条件句能否由实质蕴涵正确刻画，仍是一个有争议的问题；尤其有
+争议的是，能否在仍把实质蕴涵视为英语直陈条件句真值条件的同时，“解释”
+实质蕴涵怪论。相比之下，反事实条件句不能由实质蕴涵正确符号化，这一点没有
+争议。原因很清楚：反事实条件句的前件虽通常为假，但并非所有前件为假的
+反事实条件句都为真。例如，若你相信 Warren 委员会报告，并认为不存在暗杀
+JFK 的阴谋，那么 Adams 的反事实条件句就是一个例子。
+
+反事实条件句在因果推理中起着重要作用：反事实条件句的一个典型用途就是表达
+因果关系。例如，划火柴会使它燃烧，可以说“如果划这根火柴，它就会燃烧”。
+实质蕴涵以及一般的直陈条件句无法表达这一点：“划这根火柴 $\lif$ 这根
+火柴燃烧”在火柴从未被划时为真，而不管火柴若被划会发生什么。更糟的是，
+“划这根火柴 $\lif$ 这根火柴变成一束花”在火柴从未被划时也为真；但火柴
+若真被划，当然不会变成一束花。
+
+反事实条件句究竟应采用何种逻辑，至今仍有争议。Stalnaker 与 Lewis 对
+反事实条件句提出了一种影响深远的分析。按照他们的看法，反事实条件句
+“如果~$S$，那么就会~$T$”为真，当且仅当在满足~$S$ 且最接近实际世界的
+反事实情境（“可能世界”）中~$T$ 为真。这称为“本体论”分析，因为它诉诸
+可能世界的本体论。另一些分析则使用条件概率（conditional probability）或信念修正（belief revision）理论。人们提出了
+大量不同的反事实逻辑。甚至不存在唯一的 Lewis--Stalnaker 反事实逻辑：
+尽管 Stalnaker 与 Lewis 都通过最接近的可能世界（closest possible world）提出了思路相似的解释，
+二人采用的不同假设仍导致不同的有效推论。
+
+\end{document}

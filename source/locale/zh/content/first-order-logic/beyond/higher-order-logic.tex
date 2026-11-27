@@ -1,0 +1,93 @@
+% Part: first-order-logic
+% Chapter: beyond
+% Section: higher-order-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{byd}{hol}
+
+\olsection{高阶逻辑}
+
+从一阶逻辑转向二阶逻辑，使我们能够在形式语言内部谈论一阶!!{domain}中的对象集。
+但为何止步于此？例如，三阶逻辑应当使我们能够处理对象集的集合，甚至可能处理
+同时含有对象与对象集的集合；四阶逻辑则使我们能够谈论这类对象的集合。你大概
+已经猜到，这个思想可以任意迭代。
+
+实际使用中，高阶逻辑往往用函数而非关系来表述。（在作出自然的对应之后，
+这种差别并不重要。）给定若干基本“类”$A$、$B$、$C$、~\dots（从现在起称为
+“类型”），可以通过下列规定构造新类型：
+\begin{quote}
+如果~$\sigma$ 与~$\tau$ 是有限类型，那么~$\sigma \to \tau$ 也是有限类型。
+\end{quote}
+可以把类型看成句法“标签”，用来给我们希望纳入!!{domain}的对象分类；
+$\sigma \to \tau$ 描述这样一类对象：它们是把~$\sigma$ 型对象映射为~$\tau$
+型对象的函数。例如，可以设置一个由“真”和“假”组成的真值类型~$\Omega$，
+以及一个自然数类型~$\Nat$。此时，$\Nat \to \Omega$ 型对象可以看作一元关系，
+或~$\Nat$ 的子集；$\Nat \to \Nat$ 型对象是从自然数到自然数的函数；而
+$(\Nat \to \Nat) \to \Nat$ 型对象则是“泛函”（functional），也就是以函数为输入、以数
+为输出的高阶函数。
+
+与二阶逻辑类似，可以把高阶逻辑看作一种多类逻辑，其中我们要考虑的每种对象
+类型都对应一个类。不过，通常从头定义高阶类型逻辑的句法更为清楚。例如，可以
+如下归纳定义有限类型集：
+\begin{enumerate}
+\item $\Nat$ 是有限类型。
+\item 如果~$\sigma$ 与~$\tau$ 是有限类型，那么~$\sigma \to \tau$ 也是。
+\item 如果~$\sigma$ 与~$\tau$ 是有限类型，那么~$\sigma \times \tau$ 也是。
+\end{enumerate}
+直观地说，$\Nat$ 表示自然数类型，$\sigma \to \tau$ 表示从~$\sigma$ 到
+$\tau$ 的函数类型，而~$\sigma \times \tau$ 表示对象对的类型，其中一个
+对象来自~$\sigma$，另一个来自~$\tau$。然后可以如下归纳定义项集：
+\begin{enumerate}
+\item 对每种类型~$\sigma$，都有一批~$\sigma$ 型变量~$x$、$y$、$z$、\dots。
+\item $\Obj 0$ 是~$\Nat$ 型项。
+\item $\Obj S$（后继）是~$\Nat \to \Nat$ 型项。
+\item 如果~$s$ 是~$\sigma$ 型项，$t$ 是
+  $\Nat \to (\sigma \to \sigma)$ 型项，那么~$\Obj{R}_{st}$ 是
+  $\Nat \to \sigma$ 型项。
+\item 如果~$s$ 是~$\tau \to \sigma$ 型项，$t$ 是~$\tau$ 型项，那么
+  $s(t)$ 是~$\sigma$ 型项。
+\item 如果~$s$ 是~$\sigma$ 型项，$x$ 是~$\tau$ 型变量，那么
+  $\lambd[x][s]$ 是~$\tau \to \sigma$ 型项。
+\item 如果~$s$ 是~$\sigma$ 型项，$t$ 是~$\tau$ 型项，那么
+  $\tuple{s, t}$ 是~$\sigma \times \tau$ 型项。
+\item 如果~$s$ 是~$\sigma \times \tau$ 型项，那么~$p_1(s)$ 是
+  $\sigma$ 型项，$p_2(s)$ 是~$\tau$ 型项。
+\end{enumerate}
+直观地说，$\Obj{R}_{st}$ 表示由下列递归方程（recursion equations）定义的函数：
+\begin{align*}
+\Obj{R}_{st}(0) & = s \\
+\Obj{R}_{st}(x+1) & = t(x, R_{st}(x)),
+\end{align*}
+$\tuple{s, t}$ 表示第一分量为~$s$、第二分量为~$t$ 的有序对；$p_1(s)$ 与
+$p_2(s)$ 分别表示~$s$ 的第一、第二分量（“投影”）。最后，$\lambd[x][s]$
+表示由下式定义的函数~$f$：
+\[
+f(x) = s
+\]
+这里~$x$ 是任意~$\sigma$ 型对象；因此，第（6）项给出了一种概括形式，使我们
+能够用项定义函数。!!^{formula}由同类型项之间的!!{identity}陈述~$\eq[s][t]$、
+通常的命题联结词以及高阶类型量化构成。随后，可以把系统的公理取为支配上述各项
+的基本方程，再加上含量词与!!{identity}的通常逻辑规则。
+
+如果用真值类型~$\Omega$ 扩充有限类型系统，还必须加入支配其用法的公理。
+事实上，只要处理得巧妙，甚至可以完全取消复杂!!{formula}，用~$\Omega$ 型项
+取而代之！于是证明系统也可相应修改。所得系统实质上就是阿隆佐·丘奇在
+20 世纪 30 年代提出的\emph{简单类型论}（simple theory of types）。
+
+与二阶逻辑一样，高阶类型语义也有不同版本可供选择。在完全版本中，
+$\sigma \to \tau$ 型变量在从~$\sigma$ 型对象到~$\tau$ 型对象的\emph{所有}
+函数组成的集合上取值。不出所料，这种语义太强，不可能有完备而有效的
+!!{derivation}系统。不过，也可以考虑一种较弱语义：其中每种类型~$\tau$
+对应一个元素集~$T_\tau$，!!a{structure}还包含适用于函数应用、投影等操作。
+只要妥善处理细节，就能为上述各类!!{derivation}系统得到完备性定理。
+
+高阶类型逻辑很有吸引力，因为它提供了一种框架，使我们能以自然方式嵌入大量
+数学：从~$\Nat$ 出发，可以定义实数、连续函数，等等。它在直觉主义逻辑的
+语境中尤其有吸引力，因为类型具有清楚的“构造性”解释。事实上，可以发展
+高阶类型语义的构造性版本（以直觉主义逻辑而非经典逻辑为基础）；这些版本能
+很好地阐明构造性解释，而且在许多方面比经典版本更有趣。
+
+\end{document}

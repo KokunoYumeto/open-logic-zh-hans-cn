@@ -1,0 +1,67 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: rules-and-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{seq}{rul}}
+      {\olfileid[zh]{pl}{seq}{rul}}
+
+\olsection{规则与\usetoken{P}{derivation}}
+
+下文中，令 $\Gamma, \Delta, \Pi, \Lambda$ 表示有限!!{sentence}序列。
+
+\begin{defn}[相继式]
+\emph{相继式}是如下形式的表达式：
+\[
+\Gamma \Sequent \Delta
+\]
+其中，$\Gamma$ 和 $\Delta$ 是语言 $\Lang L$ 的有限（可以为空）!!{sentence}
+序列。$\Gamma$ 称为\emph{前件}，$\Delta$ 称为\emph{后件}\iftag{notFOL}{（succedent）}{}。
+\end{defn}
+
+\begin{explain}
+相继式背后的直观想法是：如果前件中的所有!!{sentence}都成立，那么后件中至少
+有一个!!{sentence}成立。也就是说，若
+$\Gamma = \tuple{!A_1, \dots, !A_m}$ 且
+$\Delta = \tuple{!B_1, \dots, !B_n}$，则 $\Gamma \Sequent \Delta$ 成立
+当且仅当
+\[
+(!A_1 \land \cdots \land !A_m) \lif (!B_1 \lor \cdots \lor
+!B_n)
+\]
+成立。有两种特殊情形：$\Gamma$ 为空，或 $\Delta$ 为空。当 $\Gamma$ 为空，
+即 $m = 0$ 时，$\quad \Sequent \Delta$ 成立当且仅当
+$!B_1 \lor \dots \lor !B_n$ 成立。当 $\Delta$ 为空，即 $n = 0$ 时，
+$\Gamma \Sequent \quad$ 成立当且仅当
+$\lnot(!A_1 \land \dots \land !A_m)$ 成立。相继式有效，当且仅当与之对应的
+!!{sentence}有效。
+\end{explain}
+
+若 $\Gamma$ 是!!{sentence}序列，则用 $\Gamma, !A$ 表示把 $!A$ 添加到
+~$\Gamma$ 右端所得的序列（用 $!A, \Gamma$ 表示把 $!A$ 添加到~$\Gamma$
+左端所得的序列）。若 $\Delta$ 也是!!{sentence}序列，则 $\Gamma, \Delta$
+表示两个序列的连接。
+
+\begin{defn}[初始相继式]
+\emph{初始相继式}是
+\iftag{prvFalse,prvTrue}{具有下列形式之一的相继式：
+  \begin{enumerate}
+    \item $!A \Sequent !A$
+    \tagitem{prvTrue}{$\quad \Sequent \ltrue$}{}
+    \tagitem{prvFalse}{$\lfalse \Sequent \quad$}{}
+  \end{enumerate}}
+{形如 $!A \Sequent !A$ 的相继式。}这里，$!A$ 是语言中的任意!!{sentence}。
+\end{defn}
+
+相继式演算中的!!{derivation}是某些相继式树，其中最上端的相继式是初始相继式；
+若一个相继式位于另一个或两个相继式下方，它必须由某条推理规则正确得出。
+$\Log{LK}$ 的规则分为两大类：\emph{逻辑规则}和\emph{结构规则}\iftag{notFOL}{（structural rule）}{}。逻辑规则以
+下方相继式中含 $!A$ 和/或 $!B$ 的!!{sentence}的!!{main operator}\iftag{notFOL}{（main operator）}{}命名。每条
+规则都有两个版本：一个推出含该!!{operator}的!!{sentence}位于左侧的相继式，
+另一个推出该!!{sentence}位于右侧的相继式。
+
+\end{document}

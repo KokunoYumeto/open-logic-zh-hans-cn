@@ -1,0 +1,92 @@
+% Part: methods
+% Chapter: proofs
+% Section: example-2
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mth}{prf}{ex2}
+
+\olsection{另一个例子}
+
+\begin{prop}
+若 $A \subseteq C$，则 $A \cup (C \setminus A) = C$。
+\end{prop}
+
+\begin{proof}
+  假设 $A \subseteq C$。我们要证明 $A \cup (C \setminus A) = C$。
+  \begin{quote}
+    首先注意，这是一个条件陈述，其中隐含着全称量化：命题对所有集合 $A$
+    和 $C$ 成立。因此，$A$ 和 $C$ 是表示任意集合的变量。证明这种陈述时，
+    假设前件，再证明后件。
+
+    接着使用假设 $A \subseteq C$。展开 $\subseteq$ 的定义：该假设意味着
+    $A$ 的所有!!{element}也都是 $C$ 的!!{element}。把它写下来——这是整篇
+    证明都会使用的重要事实。
+  \end{quote}
+  按 $\subseteq$ 的定义，由于 $A \subseteq C$，所以对所有 $z$，若
+  $z \in A$，则 $z \in C$。
+  \begin{quote}
+    假设中给出的定义已经全部展开。现在转向结论。我们要证明
+    $A \cup (C \setminus A)=C$，所以采用与上一个例子相似的安排：证明
+    $A \cup (C \setminus A)$ 的每个!!{element}也都是 $C$ 的
+    !!a{element}；反过来，$C$ 的每个!!{element}也都是
+    $A \cup (C \setminus A)$ 的!!a{element}。可以缩写成
+    $A \cup (C \setminus A) \subseteq C$ 且
+    $C \subseteq A \cup (C \setminus A)$。（这里做的是展开定义的逆过程，
+    但这样使证明更容易阅读。）由于这是合取，两部分都必须证明。
+
+    要证明第一部分，即 $A \cup (C \setminus A)$ 的每个!!{element}也都是
+    $C$ 的!!a{element}，就为任意 $z$ 假设
+    $z \in A \cup (C \setminus A)$，再证明 $z \in C$。按 $\cup$ 的定义，
+    可以由 $z \in A \cup (C \setminus A)$ 推出 $z \in A$ 或
+    $z \in C \setminus A$。现在你应该逐渐熟悉这种做法了。
+  \end{quote}
+  $A \cup (C \setminus A) = C$ 当且仅当
+  $A \cup (C \setminus A) \subseteq C$ 且
+  $C \subseteq A \cup (C \setminus A)$。先证明
+  $A \cup (C \setminus A) \subseteq C$。令
+  $z \in A \cup (C \setminus A)$。于是或者 $z \in A$，或者
+  $z \in C \setminus A$。
+  \begin{quote}
+    现在有一个析取，而我们要由它证明 $z \in C$。采用分情况证明。
+  \end{quote}
+  情况 1：$z \in A$。因为对所有 $z$，若 $z \in A$ 则 $z \in C$，所以
+  $z \in C$。
+  \begin{quote}
+    这里使用了先前由命题假设 $A \subseteq C$ 得到的事实。第一种情况已经
+    完成，转向第二种情况 $z \in C \setminus A$。回想一下，
+    $C \setminus A$ 表示两个集合的\emph{差}，即 $C$ 的所有!!{element}中
+    那些不是 $A$ 的!!{element}的对象所成的集合。而 $C$ 中不属于 $A$ 的
+    任何!!{element}，尤其仍是
+    $C$ 的!!a{element}。
+  \end{quote}
+  情况 2：$z \in C \setminus A$。这意味着 $z \in C$ 且
+  $z \notin A$；特别地，$z \in C$。
+  \begin{quote}
+    很好，第一个方向已经证明。现在证明第二个方向
+    $C \subseteq A \cup (C \setminus A)$。所以假设 $z \in C$，再证明
+    $z \in A \cup (C \setminus A)$。
+  \end{quote}
+  现在令 $z \in C$。我们要证明 $z \in A$ 或 $z \in C \setminus A$。
+  \begin{quote}
+    因为 $A$ 的所有!!{element}也都是 $C$ 的!!{element}，而
+    $C \setminus A$ 是 $C$ 中那些作为!!{element}却不属于 $A$ 的对象所成
+    的集合，所以 $z$
+    要么属于 $A$，要么属于 $C \setminus A$。若你还不明白结论为何成立，
+    这句话可能显得不够清楚；最好逐步证明。可以使用一个无需证明的简单事实：
+    $z \in A$ 或 $z \notin A$。这叫作“排中律”：对任何陈述 $p$，或者 $p$
+    为真，或者其否定为真。（这里的 $p$ 是陈述 $z \in A$。）由于这是析取，
+    可以再次分情况证明。
+  \end{quote}
+  或者 $z \in A$，或者 $z \notin A$。在前一种情况下，
+  $z \in A \cup (C \setminus A)$。在后一种情况下，$z \in C$ 且
+  $z \notin A$，所以 $z \in C \setminus A$；于是仍有
+  $z \in A \cup (C \setminus A)$。
+  \begin{quote}
+    证明完成：我们已经说明 $A \cup (C \setminus A)=C$。
+  \end{quote}
+\end{proof}
+
+\end{document}

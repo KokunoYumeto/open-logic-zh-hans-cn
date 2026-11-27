@@ -1,0 +1,96 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: lindenbaums-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{com}{lin}
+
+\olsection{林登鲍姆引理}
+
+林登鲍姆引理说明，每个~$\Sigma$-一致!!{formula}集都包含于至少一个
+\emph{完备的}~$\Sigma$-一致集中。我们对典范模型的构造将表明：对于每个
+完备的~$\Sigma$-一致集~$\Delta$，典范模型中都有一个世界，在那里为真的
+!!{formula}恰好就是~$\Delta$ 中的那些。因此，林登鲍姆引理保证每个
+$\Sigma$-一致集都在典范模型的某个世界处为真。
+
+\begin{thm}[林登鲍姆引理]\ollabel{thm:lindenbaum}
+  若~$\Gamma$ 是~$\Sigma$-一致的，则存在一个扩张~$\Gamma$ 的完备
+  $\Sigma$-一致集~$\Delta$。
+\end{thm}
+
+\begin{proof}
+令~$!A_0$、$!A_1$、\dots{} 为该语言全部公式的一个穷尽列举（允许重复）。
+例如，先列出~$\Obj p_0$；在每个阶段~$n\ge 1$，列出所有长度为~$n$、且只使用
+$\Obj p_0$、\dots、$\Obj p_n$ 中变量的公式——这样的公式只有有限多个。
+我们对~$n$ 归纳定义!!{formula}集~$\Delta_n$，然后令
+$\Delta=\bigcup_n\Delta_n$。先置~$\Delta_0=\Gamma$。设~$\Delta_n$ 已经
+定义，再如下定义~$\Delta_{n+1}$：
+\[
+\Delta_{n+1} =
+\begin{cases}
+  \Delta_n \cup \{!A_n\}, & \text{若 $\Delta_n \cup \{ !A_n\}$
+    是 $\Sigma$-一致的；} \\
+  \Delta_n \cup \{ \lnot !A_n\}, & \text{否则。}
+\end{cases}
+\]
+现在令~$\Delta=\bigcup_{n=0}^\infty\Delta_n$。
+
+我们必须证明，这一定义确实给出具有所需性质的集合~$\Delta$；也就是说，
+$\Gamma\subseteq\Delta$，且~$\Delta$ 是完备的~$\Sigma$-一致集。
+
+显然~$\Gamma\subseteq\Delta$，因为按构造~$\Delta_0\subseteq\Delta$，且
+$\Delta_0=\Gamma$。事实上，对所有~$n$ 都有~$\Delta_n\subseteq\Delta$，
+因为~$\Delta$ 是所有~$\Delta_n$ 的并。（在构造的每一步，我们都向已经构造的
+集合加入一个!!{formula}，所以~$\Delta_n\subseteq\Delta_{n+1}$；又因
+$\subseteq$ 具有传递性，只要~$n\le m$，就有~$\Delta_n\subseteq\Delta_m$。）
+在构造的每个阶段，我们加入~$!A_n$ 或~$\lnot!A_n$；而每个!!{formula}都在
+所有~$!A_n$ 的列举中出现（至少一次）。因此，对于每个~$!A$，或者
+$!A\in\Delta$，或者~$\lnot!A\in\Delta$，故按定义~$\Delta$ 是完备的。
+
+最后还须证明~$\Delta$ 是~$\Sigma$-一致的。为此，我们证明：(a)~若
+$\Delta$ 是~$\Sigma$-不一致的，则某个~$\Delta_n$ 是~$\Sigma$-不一致的；
+(b)~所有~$\Delta_n$ 都是~$\Sigma$-一致的。
+
+设~$\Delta$ 是~$\Sigma$-不一致的。于是
+$\Delta\Proves[\Sigma]\lfalse$；也就是说，存在
+$!A_1$、\dots、$!A_k\in\Delta$，使得
+$\Sigma\Proves !A_1\lif(!A_2\lif\cdots(!A_k\lif\lfalse)\dots)$。
+由于~$\Delta=\bigcup_{n=0}^\infty\Delta_n$，对每个~$i$ 都存在~$n_i$，
+使~$!A_i\in\Delta_{n_i}$。令~$n$ 为这些数中最大的一个。因~$n_i\le n$，
+有~$\Delta_{n_i}\subseteq\Delta_n$，故所有~$!A_i$ 都属于同一个
+$\Delta_n$。这意味着~$\Delta_n\Proves[\Sigma]\lfalse$，即~$\Delta_n$
+是~$\Sigma$-不一致的。
+
+为证明每个~$\Delta_n$ 都是~$\Sigma$-一致的，对~$n$ 作简单归纳。
+$\Delta_0=\Gamma$，而我们已假设~$\Gamma$ 是~$\Sigma$-一致的，所以命题在
+$n=0$ 时成立。现在设命题在~$n$ 时成立，即~$\Delta_n$ 是
+$\Sigma$-一致的。若~$\Delta_n\cup\{!A_n\}$ 是~$\Sigma$-一致的，则
+$\Delta_{n+1}$ 就是这个集合；否则，$\Delta_{n+1}$ 是
+$\Delta_n\cup\{\lnot!A_n\}$。在第一种情况下，$\Delta_{n+1}$ 显然
+$\Sigma$-一致。而由
+\olref[prf][con]{prop:consistencyfacts}\olref[prf][con]{prop:consistencyfacts-c}，
+$\Delta_n\cup\{!A_n\}$ 与~$\Delta_n\cup\{\lnot!A_n\}$ 中至少有一个一致，
+所以在另一种情况下~$\Delta_{n+1}$ 也一致。
+\end{proof}
+
+\begin{cor}\ollabel{cor:provability-characterization}
+  $\Gamma\Proves[\Sigma]!A$ 当且仅当：对每个扩张~$\Gamma$ 的完备
+  $\Sigma$-一致集~$\Delta$，都有~$!A\in\Delta$。（这也包括
+  $\Gamma=\emptyset$ 的情形；此时我们得到模态系统~$\Sigma$ 的另一种刻画。）
+\end{cor}
+
+\begin{proof}
+  设~$\Gamma\Proves[\Sigma]!A$，并令~$\Delta$ 为任一扩张~$\Gamma$ 的
+  完备~$\Sigma$-一致集。若~$!A\notin\Delta$，则由极大性
+  $\lnot!A\in\Delta$；于是由单调性~$\Delta\Proves[\Sigma]!A$，
+  并由自反性~$\Delta\Proves[\Sigma]\lnot!A$，故~$\Delta$ 不一致。
+  反过来，若~$\Gamma\Proves/[\Sigma]!A$，则
+  $\Gamma\cup\{\lnot!A\}$ 是~$\Sigma$-一致的。由林登鲍姆引理，存在
+  一个扩张~$\Gamma\cup\{\lnot!A\}$ 的完备一致集~$\Delta$。由一致性，
+  $!A\notin\Delta$。
+\end{proof}
+
+\end{document}

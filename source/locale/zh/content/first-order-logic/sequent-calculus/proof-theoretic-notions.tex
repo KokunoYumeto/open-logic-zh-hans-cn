@@ -1,0 +1,154 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\begin{editorial}
+  本节汇集自然演绎中可证关系和一致性的定义。
+\end{editorial}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{seq}{ptn}}
+      {\olfileid[zh]{pl}{seq}{ptn}}
+
+\olsection{证明论概念}
+
+\begin{explain}
+正如我们已经定义了若干重要的语义概念（有效性、蕴涵、可满足性），现在要定义与
+之对应的\emph{证明论概念}。它们不是根据!!{structure}中!!{sentence}的满足关系
+来定义，而是根据某些相继式的!!{derivability}或!!{nonderivability}\iftag{notFOL}{（non-derivability）}{}来定义。这两
+类概念彼此吻合，是一项重要发现；这一事实正是\emph{可靠性定理}和\emph{完全性
+定理}的内容。
+\end{explain}
+
+\begin{defn}[定理]
+如果在~$\Log{LK}$ 中存在相继式 $\quad \Sequent !A$ 的!!{derivation}，就称
+!!{sentence}~$!A$ 为\emph{定理}。当 $!A$ 是定理时记作 $\Proves !A$，否则记作
+$\Proves/ !A$。
+\end{defn}
+
+\begin{defn}[!!^{derivability}]
+!!{sentence}~$!A$ \emph{可由}!!{sentence}集~$\Gamma$ \emph{!!{derive}}，记作
+$\Gamma \Proves !A$，当且仅当存在有限子集~$\Gamma_0 \subseteq \Gamma$，以及由
+$\Gamma_0$ 中各!!{sentence}组成的序列 $\Gamma_0'$，使得 $\Log{LK}$ !!{derive}
+$\Gamma_0' \Sequent !A$。若 $!A$ 不可由 $\Gamma$ !!{derive}，则记作
+$\Gamma \Proves/ !A$。
+\end{defn}
+
+由于有收缩、弱化和交换规则\iftag{notFOL}{（exchange rule）}{}，$\Gamma_0'$ 中!!{sentence}的顺序和数目并不重要：
+如果相继式 $\Gamma_0' \Sequent !A$ 可推导，那么对于任何与~$\Gamma_0'$ 含有相同
+!!{sentence}的 $\Gamma_0''$，相继式 $\Gamma_0'' \Sequent !A$ 也可推导。例如，若
+$\Gamma_0 = \{!B, !C\}$，则 $\Gamma_0' = \tuple{!B, !B, !C}$ 和
+$\Gamma_0'' = \tuple{!C, !C, !B}$ 都是只含~$\Gamma_0$ 中!!{sentence}的序列。
+含有其中一个序列的相继式可推导时，含有另一个的也可推导，例如：
+\begin{prooftree}
+  \AxiomC{}
+  \Deduce$!B, !B, !C \fCenter !A$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!B, !C \fCenter !A$
+  \RightLabel{\LeftR{\Exchange}}
+  \UnaryInf$!C, !B \fCenter !A$
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!C, !C, !B \fCenter !A$
+\end{prooftree}
+从现在起，若 $\Gamma_0$ 是有限!!{sentence}集，就用 $\Gamma_0 \Sequent !A$ 表示
+任何以前件为~$\Gamma_0$ 中!!{sentence}序列的相继式；必要时默认包含收缩、交换和
+弱化推理。
+
+\begin{defn}[一致性]
+!!{sentence}集~$\Gamma$ \emph{不一致}，当且仅当存在有限子集
+~$\Gamma_0 \subseteq \Gamma$，使得 $\Log{LK}$ !!{derive}
+$\Gamma_0 \Sequent \quad$。若 $\Gamma$ 并非不一致，也就是说，对每个有限
+$\Gamma_0 \subseteq \Gamma$，$\Log{LK}$ 都不能!!{derive}
+$\Gamma_0 \Sequent \quad$，则称它\emph{一致}。
+\end{defn}
+
+\begin{prop}[自反性]
+\ollabel{prop:reflexivity}
+若 $!A \in \Gamma$，则 $\Gamma \Proves !A$。
+\end{prop}
+
+\begin{proof}
+初始相继式 $!A \Sequent !A$ 可推导，并且 $\{!A\} \subseteq \Gamma$。
+\end{proof}
+  
+\begin{prop}[单调性]
+\ollabel{prop:monotonicity}
+若 $\Gamma \subseteq \Delta$ 且 $\Gamma \Proves !A$，则 $\Delta \Proves !A$。
+\end{prop}
+
+\begin{proof}
+假设 $\Gamma \Proves !A$，即存在有限集 $\Gamma_0 \subseteq \Gamma$，使得
+$\Gamma_0 \Sequent !A$ 可推导。由于 $\Gamma \subseteq \Delta$，$\Gamma_0$ 也是
+~$\Delta$ 的有限子集。因此，$\Gamma_0 \Sequent !A$ 的!!{derivation}也表明
+$\Delta \Proves !A$。
+\end{proof}
+
+\begin{prop}[传递性]
+\ollabel{prop:transitivity}
+若 $\Gamma \Proves !A$ 且 $\{!A\} \cup \Delta \Proves !B$，则
+$\Gamma \cup \Delta \Proves !B$。
+\end{prop}
+
+\begin{proof}
+若 $\Gamma \Proves !A$，则存在有限集 $\Gamma_0 \subseteq \Gamma$ 和
+$\Gamma_0 \Sequent !A$ 的!!{derivation}~$\pi_0$。若
+$\{!A\} \cup \Delta \Proves !B$，则对某个有限子集
+$\Delta_0 \subseteq \Delta$，存在 $!A, \Delta_0 \Sequent !B$ 的
+!!{derivation}~$\pi_1$。考察下列!!{derivation}：
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$\pi_0$}
+  \Deduce$\Gamma_0 \fCenter !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!A, \Delta_0 \fCenter !B$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma_0, \Delta_0 \fCenter !B$
+\end{prooftree}
+由于 $\Gamma_0 \cup \Delta_0 \subseteq \Gamma \cup \Delta$，这表明
+$\Gamma \cup \Delta \Proves !B$。
+\end{proof}
+
+特别地，这意味着：若 $\Gamma \Proves !A$ 且 $!A \Proves !B$，则
+$\Gamma \Proves !B$。还可推出：若 $!A_1, \dots, !A_n \Proves !B$，且对每个
+~$i$ 都有 $\Gamma \Proves !A_i$，则 $\Gamma \Proves !B$。
+
+\begin{prop}
+\ollabel{prop:incons}
+$\Gamma$ 不一致，当且仅当对每个!!{sentence}~$!A$ 都有
+$\Gamma \Proves {!A}$。
+\end{prop}
+
+\begin{proof}
+留作习题。
+\end{proof}
+
+\begin{prob}
+证明 \olref[fol][seq][ptn]{prop:incons}。
+\end{prob}
+
+\begin{prop}[紧致性]
+  \ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item 若 $\Gamma \Proves !A$，则存在有限子集 $\Gamma_0
+    \subseteq \Gamma$，使得 $\Gamma_0 \Proves !A$。
+  \item 若~$\Gamma$ 的每个有限子集都一致，则 $\Gamma$ 一致。
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item 若 $\Gamma \Proves !A$，则存在有限子集
+      $\Gamma_0 \subseteq \Gamma$，使相继式 $\Gamma_0 \Sequent !A$ 有一项
+      !!{derivation}。因此，$\Gamma_0 \Proves !A$。
+    \item 若 $\Gamma$ 不一致，则存在有限子集~$\Gamma_0 \subseteq \Gamma$，使得
+      $\Log{LK}$ !!{derive} $\Gamma_0 \Sequent \quad$。但这样一来，$\Gamma_0$
+      就是~$\Gamma$ 的一个不一致的有限子集。
+  \end{enumerate}
+\end{proof}
+
+\end{document}

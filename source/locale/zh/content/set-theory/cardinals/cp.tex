@@ -1,0 +1,34 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{cardinals}{cp}
+\olsection{康托尔原理}
+
+回想 \olref[ordinals][vn]{sec}。当时我们讨论良序集，并提出：若能有一些
+对象充当良序的代表，会很方便。基于这一想法，我们引入了序数，随后在
+\olref[ordinals][ordtype]{ordtypesworklikeyouwant} 中证明，它们确实具有
+我们所希望的性质，即：
+\[
+	\ordtype{A, <} = \ordtype{B, \lessdot} 
+	\text{ 当且仅当 } \tuple{A, <} \isomorphic \tuple{B, \lessdot}.
+\]
+再往前回想 \olref[sfr][siz][equ]{sec}。在那里，我们以朴素的方式引入了集合
+“大小”的概念。具体而言，我们说两个集合等势，记作 $\cardeq{A}{B}$，当且
+仅当存在!!a{bijection} $f\colon A\to B$。这一概念本质上比良序概念更简单：
+我们只关心!!{bijection}，不像序同构那样还要考察这些!!{bijection}是否
+“保持某种结构”。
+
+由此自然产生一个想法。正如我们引入某些对象——\emph{序数}——来表征良序，
+也可以引入某些对象——\emph{基数}——来表征大小。这正是本章的目标。
+
+在说明这些基数究竟是什么之前，先应给出它们应满足的一条原则。用
+$\card{X}$ 表示集合 $X$ 的基数，我们希望：
+\[
+	\card{A} = \card{B} \text{ 当且仅当 } \cardeq{A}{B}.
+\]
+我们把它称为\emph{康托尔原理}（Cantor's Principle），因为康托尔很可能是第一个清楚把握这一原则
+的人。（在 \olref[hp]{sec} 中，我们还会进一步说明它与\emph{休谟原理}（Hume's Principle）的
+关系。）因此，我们的目标是为每个 $X$ 定义 $\card{X}$，使康托尔原理成立。
+
+\end{document}

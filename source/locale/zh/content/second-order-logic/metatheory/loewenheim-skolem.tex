@@ -1,0 +1,54 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: loewenheim-skolem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sol}{met}{lst}
+
+\olsection{L\"owenheim--Skolem 定理对二阶逻辑失效}
+
+\begin{explain}
+（向下）L\"owenheim--Skolem 定理断言，每个具有无限模型的
+!!{sentence}集都有!!a{enumerable}模型。它同样是完备性定理的推论：
+完备性证明为任意一致!!{sentence}集生成一个模型，而且该模型
+!!{enumerable}。还有一条向上 L\"owenheim--Skolem 定理（upward Löwenheim--Skolem theorem），它保证：
+若一个!!{sentence}集有!!a{denumerable}模型，则它也有
+!!a{nonenumerable}模型。这两条定理对二阶逻辑都不成立。
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:sol-no-ls}
+L\"owenheim--Skolem 定理对二阶逻辑失效：存在这样的!!{sentence}，
+它有无限模型，却没有!!{enumerable}模型。
+\end{thm}
+
+\begin{proof}
+回忆，
+\[
+\fn{Count}\ident
+\lexists[z][\lexists[u][\lforall[X][((X(z)\land
+  \lforall[x][(X(x)\lif X(u(x)))])
+  \lif\lforall[x][X(x)])]]]
+\]
+在!!a{structure}~$\Struct{M}$ 中为真，当且仅当~$\Domain{M}$
+!!{enumerable}；所以~$\lnot\fn{Count}$ 在~$\Struct{M}$ 中为真，
+当且仅当~$\Domain{M}$ !!{nonenumerable}。这样的!!{structure}确实存在：
+取任意!!{nonenumerable}集为!!{domain}，例如~$\Pow{\Nat}$ 或~$\Real$。
+所以~$\lnot\fn{Count}$ 有无限模型，却没有!!{enumerable}模型。
+\end{proof}
+
+\begin{thm}
+存在这样的!!{sentence}：它有!!{denumerable}模型，却没有
+!!{nonenumerable}模型。
+\end{thm}
+
+\begin{proof}
+$\fn{Count}\land\fn{Inf}$ 在~$\Nat$ 中为真；但在任何
+!!{structure}~$\Struct{M}$ 中，只要~$\Domain{M}$ !!{nonenumerable}，
+它便不为真。
+\end{proof}
+
+\end{document}

@@ -1,0 +1,123 @@
+% open-logic-complete.tex
+% master file to produce a complete release version
+% without references, markup, etc.
+
+\documentclass[openany]{memoir}
+
+% Localization lives in locale/zh; upstream framework is two levels up.
+\newcommand*{\olpath}{../..}
+
+% For a localization, put this file in `locale/<langid>/`
+% Comment out the line above, and uncomment the following line
+% \newcommand*{\olpath}{../..}
+
+% For a localization, uncomment the following lines and replace
+% <langid> by the two-character language code and <language> by the
+% babel language name of your translation
+\newcommand*{\ollangid}{zh}
+\newcommand*{\ollanguage}{american}
+\newcommand*{\olclevereflanguage}{english}
+
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}[AutoFakeBold=2,AutoFakeSlant=.2]
+\setCJKsansfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold,AutoFakeSlant=.2]
+\setCJKmonofont{SimSun}
+
+\usepackage{mathpazo}
+\usepackage{helvet}
+\usepackage{courier}
+
+\input{\olpath/sty/open-logic.sty}
+
+\input{\olpath/sty/open-logic-defer.sty}
+
+% Screen-first mainland-Chinese edition layout.  Memoir's inherited book
+% typeblock was only about 340 pt wide on Letter paper and alternated around
+% an oversized binding gutter.  Use a centered 489.6 pt measure (roughly
+% 46--47 five-size Han characters) and a 676.8 pt vertical typeblock instead.
+% The resulting 21.6 mm side margins and 20.3 mm top/bottom margins follow the
+% dense but readable proportions used by modern Chinese scientific books.
+\setlrmarginsandblock{0.85in}{0.85in}{*}
+\setulmarginsandblock{0.8in}{0.8in}{*}
+\setlength{\headheight}{16pt}
+\checkandfixthelayout
+
+% Let the long English technical token break at its semantic hyphens rather
+% than protruding into the outer margin in Chinese paragraphs and footnotes.
+\renewcommand*{\stagescofin}{\emph{Stages-\allowbreak are-\allowbreak super-\allowbreak cofinal}}
+
+% Mainland Chinese scientific books commonly set body text at five-size
+% Song type (10.5 pt).  Use additional leading for dense mathematical prose
+% instead of inheriting the upstream English 10 pt / 12.6 pt measure.
+\makeatletter
+\renewcommand*{\normalsize}{%
+  \@setfontsize\normalsize{10.5pt}{15.5pt}%
+  \abovedisplayskip 10.5pt plus 2pt minus 5pt%
+  \abovedisplayshortskip \z@ plus 3pt%
+  \belowdisplayshortskip 6.5pt plus 3pt minus 3pt%
+  \belowdisplayskip \abovedisplayskip%
+  \let\@listi\@listI}
+\makeatother
+
+\includeenv{editorial}
+
+\problemsperchapter
+
+\let\cleardoublepage\clearpage
+
+\pagestyle{plain}
+
+\copypagestyle{zhheadings}{headings}
+\makeevenfoot{zhheadings}{\thepage}{}{\tiny\sffamily 大陆简体中文\enspace·\enspace 9620cc73f9c8}
+\makeoddfoot{zhheadings}{\tiny\sffamily 大陆简体中文\enspace·\enspace 9620cc73f9c8}{}{\thepage}
+
+\begin{document}
+
+\begin{titlingpage}
+\begin{center}
+\HUGE
+\selectfont\bfseries\sffamily
+\OLTname
+\vskip 3ex
+\normalfont\huge
+完整版本
+\ifdefined\ollangid
+  \quad（zh-Hans-CN）
+\fi
+\vskip 4ex
+\textbf{\href{http://openlogicproject.org/}{\OLPname}}
+\vskip 4ex
+\Large
+源代码提交：\texttt{9620cc73f9c8}\\
+\small 完整提交：\texttt{9620cc73f9c8e0ad003c514a5d3748f29611c4c0}
+
+\vskip 2ex
+\large 大陆简体中文 AI 译本（尚未经人工审校）
+
+\end{center}
+
+\vfill
+
+\ollicense
+
+\end{titlingpage}
+
+\pagestyle{zhheadings}
+% Activating memoir's copied headings style restores its English-order
+% chapter mark.  Reapply the locale order after the page style is active.
+\renewcommand*{\chaptermark}[1]{\markboth{第~\thechapter~章\quad #1}{}}
+
+\include{content/open-logic-about}
+
+\tableofcontents*
+
+\olimport[content]{content}
+
+\photocredits
+
+\nocite{Frege1953,Peter1967}
+\bibliographystyle{\olpath/bib/natbib-oup}
+\bibliography{\olpath/bib/open-logic}
+
+\end{document}
+

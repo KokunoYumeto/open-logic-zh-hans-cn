@@ -1,0 +1,36 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sol}{met}{int}
+
+\olsection{导论}
+
+一阶逻辑具有许多良好性质。我们知道它不可判定，但至少可以公理化：存在可靠且
+完备的一阶逻辑证明系统，也就是这些系统给出一个!!a{derivability}关系
+$\Proves$，使得对任意!!{sentence}集~$\Gamma$ 与!!{sentence}~$!A$，
+\[
+\Gamma\Entails !A\quad\text{当且仅当}\quad\Gamma\Proves !A.
+\]
+特别地，这意味着一阶逻辑的有效式是!!{computably
+  enumerable}的。存在可计算
+函数~$f\colon\Nat\to\Sent[L]$，其值恰好是~$\Lang{L}$ 的全部有效
+!!{sentence}。这是因为可以枚举!!{derivation}，再把其中只
+!!{derive}一个!!{sentence}的推导映到该!!{sentence}。二阶逻辑的表达能力
+强于一阶逻辑，因此捕捉其有效式一般也更加复杂。事实上，我们将证明二阶逻辑
+不仅不可判定，其有效式甚至不是!!{computably
+  enumerable}的。这意味着不存在
+有效的、可靠且完备的二阶逻辑证明系统；不过可靠但不完备的证明系统确实存在，
+而且是重要的研究对象。
+
+一阶逻辑还有两个性质：它具有紧致性，也就是若!!{sentence}集~$\Gamma$ 的
+每个有限子集都可满足，则~$\Gamma$ 本身可满足；并且
+L\"owenheim--Skolem 定理对它成立，也就是若~$\Gamma$ 有无限模型，则它有
+!!a{denumerable}模型。这两个结果对二阶逻辑都不成立。原因仍在于，二阶逻辑
+能够表达一阶逻辑无法表达的关于!!{domain}大小的事实。
+
+\end{document}

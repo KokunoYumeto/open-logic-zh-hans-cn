@@ -1,0 +1,71 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{ordinals}{ordtype}
+\olsection{作为序型的序数}
+
+有了替换原则，也就是说现在是在 $\ZFminus$ 中工作，我们终于可以证明一直
+追求的结果：
+
+\begin{thm}\ollabel{thmOrdinalRepresentation}
+每个良序都与唯一的序数同构。
+\end{thm}
+
+\begin{proof}
+设 $\tuple{A,<}$ 是良序。由 \olref[basic]{ordisoidentity}，它至多与一个
+序数同构。用反证法，假设 $\tuple{A,<}$ 不与\emph{任何}序数同构。先把
+“$\tuple{A,<}$ 变得尽可能小”。具体来说，若某个真初始段
+$\tuple{A_a,<_a}$ 不与任何序数同构，则具有这一性质的 $a\in A$ 中有最小者；
+此时令 $B=A_a$ 且 $\mathord{\lessdot}=\mathord{<_a}$。否则令 $B=A$ 且
+$\mathord{\lessdot}=\mathord{<}$。
+
+根据定义，$B$ 的每个真初始段都与某个序数同构，而且由上可知该序数唯一。
+因此由替换原则，下列集合存在并且是一个函数：
+\[
+	f = \Setabs{\tuple{\beta, b}}{b \in B\text{ 且 }\ordeq{\beta}{\tuple{B_b, \lessdot_b}}}
+\]
+为完成反证，我们将证明：对某个序数 $\alpha$，$f$ 是同构
+$\alpha\to B$。
+
+显然 $\ran{f}=B$。由 \olref[iso]{lemordsegments}，$f$ 保序；也就是说，
+$\gamma\in\beta$ 当且仅当 $f(\gamma)\lessdot f(\beta)$。为证明
+$\dom{f}$ 是序数，由 \olref[basic]{corordtransitiveord}，只须证明
+$\dom{f}$ 是传递的。固定 $\beta\in\dom{f}$；也就是说，对某个 $b$，有
+$\ordeq{\beta}{\tuple{B_b,\lessdot_b}}$。若 $\gamma\in\beta$，则由
+\olref[iso]{wellordinitialsegment}，$\gamma\in\dom{f}$；概括可得
+$\beta\subseteq\dom{f}$。
+\end{proof}
+
+这个结果使我们终于可以给出自 \olref[vn]{sec} 起就想给出的定义：
+
+\begin{defn}
+若 $\tuple{A,<}$ 是良序，则它的序型 $\ordtype{A,<}$ 是满足
+$\ordeq{\tuple{A,< }}{\alpha}$ 的唯一序数 $\alpha$。
+\end{defn}
+
+此外，这个定义给出两条很好的原则：
+
+\begin{cor}\ollabel{ordtypesworklikeyouwant}
+若 $\tuple{A,<}$ 与 $\tuple{B,\lessdot}$ 是良序，则：
+\begin{align*}
+	\ordtype{A, <} = \ordtype{B, \lessdot}&\text{ 当且仅当 }\ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}\\
+	\ordtype{A, <} \in \ordtype{B, \lessdot}&\text{ 当且仅当 }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ 对某个 }b \in B
+\end{align*}
+\end{cor}
+
+\begin{proof}
+第一个等式由 \olref[basic]{ordisoidentity} 成立。为证明第二项，令
+$\ordtype{A,<}=\alpha$ 且 $\ordtype{B,\lessdot}=\beta$，并令
+$f\colon\beta\to B$ 为相应同构。于是：
+\begin{align*}
+	\alpha \in \beta&\text{ 当且仅当 }\funrestrictionto{f}{\alpha} \colon \alpha \to B_{f(\alpha)}\text{ 是同构}\\
+	&\text{ 当且仅当 }\ordeq{\tuple{A, <}}{\tuple{B_{f(\alpha)}, \lessdot_{f(\alpha)}}}\\
+	&\text{ 当且仅当 }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ 对某个 $b \in B$}
+\end{align*}
+这里使用了 \olref[iso]{ordisounique}、
+\olref[iso]{wellordinitialsegment} 和
+\olref[basic]{ordissetofsmallerord}。
+\end{proof}
+
+\end{document}

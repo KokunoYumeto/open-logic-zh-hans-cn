@@ -1,0 +1,122 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: sequent-natural-deduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{int}{pty}{snd}
+
+\olsection{相继式自然演绎}
+
+若存在一个自然演绎!!{derivation}，其!!{undischarged}假设为 $\Gamma$、结论
+为 $!A$，则记作 $\Gamma \Sequent !A$；若 $\Gamma$ 为空，则记作
+$\Sequent !A$。
+
+以 $\Gamma, !A_1, \dots, !A_n$ 表示 $\Gamma \cup \{!A_1, \dots,
+!A_n\}$，并以 $\Gamma, \Delta$ 表示 $\Gamma \cup \Delta$。
+
+注意，若有 $\Gamma \Sequent !A \land !B$，也就是说存在一个以 $\Gamma$
+为!!{undischarged}假设、以 $!A \land !B$ 为终!!{formula}的!!a{derivation}，
+那么在底部应用 $\Elim{\land}$，便可得到一个具有相同!!{undischarged}假设
+且以 $!A$ 为结论的!!a{derivation}。换言之，若 $\Gamma \Sequent !A \land
+!B$，则 $\Gamma \Sequent !A$。
+\begin{prooftree}
+  \Axiom$\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}$}
+  \UnaryInf$\Gamma \fCenter !A$
+  \DisplayProof\qquad\bottomAlignProof
+  \Axiom$\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}$}
+  \UnaryInf$\Gamma \fCenter !B$
+\end{prooftree}
+标记 $\Elim{\land}$ 提示了它与自然演绎中同名规则的关系。
+
+类似地，设有 $\Gamma, !A \Sequent !B$，即存在一个以 $\Gamma, !A$ 为
+!!{undischarged}假设、以~$!B$ 为终!!{formula}的!!a{derivation}。应用
+$\Intro{\lif}$ 规则后，所得!!a{derivation}以 $\Gamma$ 为
+!!{undischarged}假设，以 $!A \lif !B$ 为终!!{formula}；也就是
+$\Gamma \Sequent !A \lif !B$。可以看到，这种写法把假设的!!{discharge}
+表达得更明确。
+\begin{prooftree}
+  \Axiom $\Gamma, !A \fCenter !B$
+  \RightLabel{$\Intro{\lif}$}
+  \UnaryInf $\Gamma \fCenter !A \lif !B$
+\end{prooftree}
+
+同样可由其他规则得出相应结论，具体如下：
+\begin{gather*}
+  \Axiom $\Gamma \fCenter !A$
+  \Axiom $\Delta \fCenter !B$
+  \RightLabel{$\Intro{\land}$}
+  \BinaryInf $\Gamma,\Delta \fCenter !A \land !B$
+  \DisplayProof\\
+  \Axiom $\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}_1$}
+  \UnaryInf $\Gamma \fCenter !A$
+  \DisplayProof
+  \qquad
+  \Axiom $\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}_2$}
+  \UnaryInf $\Gamma \fCenter !B$
+  \DisplayProof
+  \\
+  \Axiom $\Gamma \fCenter !A$
+  \RightLabel{$\Intro{\lor}_1$}
+  \UnaryInf $\Gamma \fCenter !A \lor !B$
+  \DisplayProof\qquad
+  \Axiom $\Gamma \fCenter !B$
+  \RightLabel{$\Intro{\lor}_2$}
+  \UnaryInf $\Gamma \fCenter !A \lor !B$
+  \DisplayProof\\
+  \Axiom $\Gamma \fCenter !A \lor !B$
+  \Axiom $\Delta, !A \fCenter !C$
+  \Axiom $\Delta', !B \fCenter !C$
+  \RightLabel{$\Elim{\lor}$}
+  \TrinaryInf $\Gamma, \Delta, \Delta' \fCenter !C$
+  \DisplayProof
+  \\
+  \Axiom $\Gamma, !A \fCenter !B$
+  \RightLabel{$\Intro{\lif}$}
+  \UnaryInf $\Gamma \fCenter !A \lif !B$
+  \DisplayProof
+  \qquad
+  \Axiom $\Delta \fCenter !A \lif !B$
+  \Axiom $\Gamma \fCenter !A$
+  \RightLabel{$\Elim{\lif}$}
+  \BinaryInf $\Gamma, \Delta \fCenter !B$
+  \DisplayProof
+  \\
+  \Axiom $\Gamma \fCenter \lfalse$
+  \RightLabel{$\FalseInt$}
+  \UnaryInf $\Gamma \fCenter !A$
+  \DisplayProof
+\end{gather*}
+
+任一假设本身就是从~$!A$ 得到 $!A$ 的!!a{derivation}，所以总有
+$!A \Sequent !A$。
+
+\begin{prooftree}
+  \AxiomC{$ $}
+  \UnaryInfC{$!A \fCenter !A$}
+\end{prooftree}
+
+这些规则合在一起，可视为一个刻画哪些自然演绎!!{derivation}存在的演算。
+它们也可视为自然演绎的一种记号变体：每一步不仅记录所!!{derive}的
+!!{formula}，还记录它由哪些!!{undischarged}假设!!{derive}而来。
+
+\begin{prooftree}
+  \Axiom$!A \fCenter !A$
+  \UnaryInf $!A \fCenter !A \lor (!A \lif \lfalse)$
+  \Axiom $!B \fCenter !B$
+  \BinaryInf$!A, !B \fCenter \lfalse$
+  \UnaryInf$!B \fCenter !A \lif \lfalse$
+  \UnaryInf$!B \fCenter !A \lor (!A \lif \lfalse)$
+  \Axiom$!B \fCenter !B$
+  \BinaryInf$!B \fCenter \lfalse$
+  \UnaryInf$\fCenter !B \lif \lfalse$
+\end{prooftree}
+其中 $!B$ 是 $(!A \lor (!A \lif \lfalse))\lif \lfalse$ 的缩写。
+
+\end{document}

@@ -1,0 +1,34 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{spine}{valpha}
+
+\olsection{把阶段定义为 $V_\alpha$}
+
+在 \olref[sth][ordinals][]{chap} 中，我们定义了良序与（von Neumann）序数。
+本章将用这些概念来刻画集合层级\emph{本身}。为此，回忆
+\olref[sth][ordinals][opps]{sec} 中定义的后继序数与极限序数。利用这些概念，
+作如下定义：
+
+\begin{defn}\ollabel{defValphas}
+	\begin{align*}
+	V_\emptyset &\defis \emptyset\\
+	V_{\ordsucc{\alpha}} &\defis \Pow{V_\alpha} & & 
+	\text{对任意序数 }\alpha\\
+	V_{\alpha} &\defis \bigcup_{\gamma < \alpha} V_\gamma & & 
+	\text{当 }\alpha\text{ 是极限序数时}
+\end{align*}
+\end{defn}
+\noindent
+这将是一个在序数上作\emph{超限递归}（transfinite recursion）的定义。应当把它同自然数上函数的递归
+定义作比较。\footnote{参见 \olref[sfr][infinite][dedekind]{sec} 中加法、
+乘法和乘方的定义。}处理自然数时，要定义基础情形与后继情形（successor case）；处理序数时，
+还必须说明\emph{极限}情形（limit case）下的行为。
+
+对 $V_\alpha$ 的这一定义将是一个重要里程碑。此前，我们用按\emph{阶段}形成
+集合的方式非形式地说明集合层级。实际上，$V_\alpha$ 恰好就是这些阶段。不过，
+重要的是，这给出了阶段的\emph{内部}刻画（internal characterization）：我们不是在提出该理论的某个可能
+\emph{模型}，而是在集合论\emph{内部}定义这些阶段。
+
+\end{document}

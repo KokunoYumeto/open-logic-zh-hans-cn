@@ -1,0 +1,52 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: q-is-ce
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{tcp}{qce}
+
+\olsection{$\Th{Q}$ 是\printtoken{S}{c.e.}完备的}
+
+\begin{thm}
+$\Th{Q}$ 是!!{c.e.}的，但不可判定。事实上，它是一个!!{c.e.}完备集。
+\end{thm}
+
+\begin{proof}
+不难看出~$\Th{Q}$ 是!!{c.e.}的，因为它正是所有满足下述条件的句子编码
+$y$ 所成的集合：存在~$\Th{Q}$ 中以~$y$ 为结论的证明编码~$x$。即
+\[
+Q = \Setabs{y}{\lexists[x][\Prf[\Th{Q}](x,y)]}.
+\]
+而~$\Prf[\Th{Q}](x,y)$ 是可计算的，事实上还是原始递归的；任何能写成
+上述形式的集合都是 c.e. 集。
+
+说它是 c.e.\ 完备集，等价于说~$K\leq_m Q$，其中
+$K=\Setabs{x}{!A_x(x)\downarrow}$。下面证明~$K$ 可归约到~$\Th{Q}$。
+Kleene 谓词~$T(e,x,s)$ 是原始递归的，所以它在~$\Th{Q}$ 中可表示；
+设表示公式为~$!A_T$。于是对每个~$x$，
+\begin{align*}
+x \in K & \lif \lexists[s][T(x,x,s)] \\
+& \lif \lexists[s][(\Th{Q} \Proves !A_T(\num x,\num x, \num s))]
+  \\
+& \lif \Th{Q} \Proves \lexists[s][!A_T(\num x, \num x, s)].
+\end{align*}
+反过来，设
+$\Th{Q}\Proves\lexists[s][!A_T(\num x,\num x,s)]$。$\Th{Q}$ 的八条
+公理在~$\Struct{N}$ 中为真，所以~$\Th{Q}$ 的定理也都在该标准模型中
+为真；因此存在自然数~$n$，使
+$!A_T(\num x,\num x,\num n)$ 在~$\Struct{N}$ 中为真。若
+$T(x,x,n)$ 为假，则由于~$!A_T$ 表示~$T$，
+$\Th{Q}\Proves\lnot !A_T(\num x,\num x,\num n)$；由同一可靠性事实，
+该否定式也会在~$\Struct{N}$ 中为真，矛盾。所以~$T(x,x,n)$ 必为真，
+从而~$!A_x(x)\downarrow$。
+
+总之，对每个~$x$，$x\in K$ 当且仅当~$\Th{Q}$ 证明
+$\lexists[s][!A_T(\num x,\num x,s)]$。因此，把~$x$ 映到句子
+$\lexists[s][!A_T(\num x,\num x,s)]$ 的编码的函数~$f$，就是从~$K$
+到~$\Th{Q}$ 的归约。
+\end{proof}
+
+\end{document}

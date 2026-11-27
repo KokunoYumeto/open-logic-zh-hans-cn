@@ -1,0 +1,262 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: rules-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+\typeout{OLSUP-UNIT OLP-ZH-0668}
+
+\olfileid[zh]{pt}{nat}{rp}
+
+\olsection{规则与\usetoken{P}{proof}}
+
+我们先给出若干定义，并固定一些术语。
+
+考察 \Log{N1c} 与~\Log{N1i} 中涉及 $!A \lif !B$ 的两条规则。
+\[
+\bottomAlignProof
+\AxiomC{$\Discharge{!A}{x}$}
+\shortDeduce
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\DisplayProof
+\qquad
+\bottomAlignProof
+\AxiomC{$!A \lif !B$}
+\AxiomC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+\Elim{\lif} 规则相当直观。横线上方的!!{formula}称为\emph{前提}。
+左侧的!!{formula}~$!A \lif !B$ 是\emph{主公式}。每条!!{elimination}
+规则都有一个这样的前提，而且总在最左侧；它称为该推理的\emph{大前提}（major premise）。
+若还有其他前提（本例即如此），则称为\emph{小前提}（minor premise）。!!{introduction}
+规则的前提也称为大前提。横线下方的!!{formula}称为\emph{结论}。
+
+\Intro{\lif} 规则只有一个前提，而这里的结论就是主公式~$!A \lif !B$。
+所有!!{introduction}规则都具有这一特征：结论是主公式，其主算子正是被
+“引入”的算子。
+
+记号 $\Discharge{!A}{x}$ 的含义如下。在一个!!a{proof}中，
+\Intro{\lif} 推理以!!a{formula}~$!B$ 为前提。以~$!B$ 结尾的
+子!!{proof}有若干初始!!{formula}，它们称为\emph{假设}。从一个或多个
+形如~$!A$ 的假设得到~$!B$ 的!!a{proof}，就是表明 $!A$ 蕴涵~$!B$
+的!!a{proof}。应用 \Intro{\lif} 规则后，我们得到~$!A \lif !B$，而
+该结论不再依赖假设~$!A$。为表示这一点，在包含该 \Intro{\lif} 推理的
+!!{proof}中，形如~$!A$ 的相应假设被\emph{解除}，也称被\emph{封闭}。
+规则规定可以解除哪些假设。对于结论为 $!A \lif !B$ 的
+\Intro{\lif}，可以解除的是形如~$!A$、即与条件式前件相同的假设。
+有时必须指出哪条规则解除了哪些假设；解除标签~$x$ 正是为此而设。
+要紧的是，能够解除假设的规则并\emph{不必}解除所需形式的\emph{所有}
+假设，甚至可以一个也不解除。例如，下面的推导是正确的，尽管第一次
+\Intro{\lif} 没有解除任何假设：
+\[
+\AxiomC{$\Discharge{!A}{y}$}
+\RightLabel{\Intro{\lif}}
+\UnaryInfC{$!B \lif !A$}
+\DischargeRule{\Intro{\lif}}{y}
+\UnaryInfC{$!A \lif (!B \lif !A)$}
+\DisplayProof
+\]
+当一条规则没有解除任何假设时，我们就省略解除标签（如上所示）。
+
+在下面的!!{proof}中，
+\[
+\AxiomC{$\Discharge{!A}{x}$}
+\AxiomC{$\Discharge{!A}{y}$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!A \land !A$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!A$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !A$}
+\DischargeRule{\Intro{\lif}}{y}
+\UnaryInfC{$!A \lif (!A \lif !A)$}
+\DisplayProof
+\]
+第一次 \Intro{\lif} 推理解除了左侧假设~$!A^x$，第二次则解除了右侧
+假设~$!A^y$。也就是说，所有带标签~$x$ 的假设均由带标签~$x$ 的
+\Intro{\lif} 解除，所有带标签~$y$ 的假设均由带标签~$y$ 的那一次解除。
+为使这种记法成立，带有同一标签的所有假设还必须是同一个!!{formula}。
+
+量词规则稍微复杂一些。例如，\Log{N1i} 中关于~$\lexists$ 的规则为：
+\[
+\bottomAlignProof
+\AxiomC{$!A(t)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!A(x)]$}
+\DisplayProof
+\qquad
+\bottomAlignProof
+\AxiomC{$\lexists[x][!A(x)]$} 
+\AxiomC{$\Discharge{!A(c)}{x}$}
+\shortDeduce
+\DeduceC{$!B$}
+\DischargeRule{\Elim{\lexists}}{x}
+\BinaryInfC{$!B$} \DisplayProof 
+\bottomAlignProof
+\]
+在 \Intro{\lexists} 规则中，前提为~$!A(t)$，其中 $t$ 是一个闭项，即
+不含变元的项。若存在某个!!{formula}~$!A$、某个变元~$x$ 和某个闭项~$t$，
+使结论为 $\lexists[x][!A]$、前提为~$\Subst{!A}{t}{x}$，则该推理是正确的，
+也就是说，它符合模式规则 \Intro{\lexists}。\Elim{\lexists} 允许我们解除
+形如~$!A(c)$ 的假设：对每一次这样的推理，都有某个!!{constant}~$c$，
+可以解除形如 $\Subst{!A}{c}{x}$ 的假设。同一次推理所解除的假设必须全部
+使用同一个~$c$。这个常项称为该 \Elim{\lexists} 推理的\emph{特征变元}。
+只有在 $c$ 不出现在除所解除的~$!A(c)$ 之外的任何未解除假设中、也不出现
+在~$!B$ 或~$!A$ 中时，该推理才是正确的。这称为\emph{特征变元条件}。
+
+\Log{N1c} 与~\Log{N1i} 中的!!{proof}是由公理和推理规则归纳生成的有限
+!!{formula}树。每个叶节点都是假设，并且可以带解除标签；其他每个
+!!{formula}都由它正上方的!!{formula}按照系统的一条推理规则得到。
+对于一条给定推理，若其上方作为假设的某个!!{formula}出现尚未被位于该
+出现与这条推理之间的推理解除，就称该出现（在这条推理处）\emph{未解除}
+（或\emph{开放}）。
+
+\begin{defn}\ollabel{defn:proof}
+\Log{N1c} 与~\Log{N1i} 中的\emph{!!{proof}}是按下列方式归纳定义的有限
+!!{formula}树：
+\begin{enumerate}
+  \item\ollabel{defn:prf:assumption} 每个带解除标签（例如 $x$ 或 $y$）的
+  !!{formula}，单独就构成一个!!a{proof}。在只含一个!!{formula}的
+  !!a{proof}中，该!!{formula}算作一个未解除假设。
+  \item\ollabel{defn:prf:one-prem} 设 $R$ 是一条具有一、二或三个前提
+  $!A_1$、$!A_2$、$!A_3$ 和结论~$!A$ 的规则，并且
+  $\delta_1$、$\delta_2$、$\delta_3$ 分别是以 $!A_1$、$!A_2$、$!A_3$
+  结尾的!!{proof}。那么相应地，
+  \[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \RightLabel{$R$}
+  \UnaryInfC{$!A$}
+  \DisplayProof
+\qquad
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \RightLabel{$R$}
+  \BinaryInfC{$!A$}
+  \DisplayProof
+\qquad
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \DeduceC{$!A_3$}
+  \RightLabel{$R$}
+  \TrinaryInfC{$!A$}
+  \DisplayProof
+  \]
+  都构成一个!!a{proof}，但须满足：这些!!{proof}中的假设标签彼此相容
+  （任意两个不同的!!{formula}都不带同一个解除标签），并且所示推理确实是
+  对~$R$ 的正确应用。
+  \item 新!!{proof}顶端的!!{formula}出现，若原本是
+  $\delta_1$、$\delta_2$ 或~$\delta_3$ 的未解除假设，且没有被本规则解除，
+  就算作新!!{proof}的\emph{未解除假设}。若规则带标签~$x$（或 $x\,y$），
+  则对 \Intro{\lif} 与~\Intro{\lnot}，被解除的是~$\delta_1$ 中所有带
+  标签~$x$ 的未解除假设；对 \Elim{\lexists}，是~$\delta_2$ 中所有带
+  标签~$x$ 的未解除假设；对 \Elim{\lor}，是~$\delta_2$ 中所有带标签~$x$
+  的未解除假设以及~$\delta_3$ 中所有带标签~$y$ 的未解除假设。
+\end{enumerate}
+\end{defn}
+
+在归纳构造一个!!a{proof}时所用的!!{proof}称为它的\emph{子!!{proof}}。
+以某次推理的各个前提结尾的子!!{proof}，称为该推理的\emph{直接子!!{proof}}。
+\Log{N1c} 与 \Log{N1i} 的规则见\olref{tab:N1}。
+
+\subfile{rules-N1}
+
+\begin{defn}
+!!a{proof}~$\delta$ 的\emph{!!{height}}~$\pheight{\delta}$ 归纳定义如下。
+\begin{enumerate}
+  \item 若 $\delta$ 只含一个假设，则 $\pheight{\delta}=0$。
+  \item 若 $\delta$ 以一条单前提推理结尾，其直接子!!{proof}为~$\delta_1$，
+  则 $\pheight{\delta}=\pheight{\delta_1}+1$。
+  \item 若 $\delta$ 以一条双前提推理结尾，其直接子!!{proof}为~$\delta_1$
+  与~$\delta_2$，则 $\pheight{\delta}=
+  \max(\pheight{\delta_1},\pheight{\delta_2})+1$。
+  \item 若 $\delta$ 以 \Elim{\lor} 结尾，其直接子!!{proof}为~$\delta_1$、
+  $\delta_2$ 与~$\delta_3$，则 $\pheight{\delta}=
+  \max(\pheight{\delta_1},\pheight{\delta_2},\pheight{\delta_3})+1$。
+\end{enumerate}
+若相继式~$S$ 有一个高度不超过~$n$ 的!!a{proof}，则记作 $\Proves[n] S$。
+\end{defn}
+
+\begin{ex}
+在 \Log{N1i} 中，任何!!{formula}都以自身为未解除假设而构成一个
+!!a{proof}。因此，
+\[
+!A \land !B^x
+\]
+是一个!!a{proof}~$\delta_1$，其高度为~$0$。从 $\delta_1$ 分别应用
+\Elim{\land} 的两种形式，可得到两个!!{proof}~$\delta_2$ 与~$\delta_3$：
+\[
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\qquad
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!A$}
+\DisplayProof
+\]
+$\delta_2$ 与~$\delta_3$ 的最后一次推理具有同一个直接子!!{proof}，即
+以 $!A \land !B$ 为公式的同一个单节点推导。两个!!{proof}都把
+$!A\land !B$ 的相应出现保留为未解除假设。于是
+$\pheight{\delta_2}=\pheight{\delta_3}=1$。
+
+规则 \Intro{\land} 要求形如 $!B$ 与 $!A$ 的两个前提，以得到形如
+$!B \land !A$ 的结论。因此，下面构成一个!!a{proof}~$\delta_4$：
+\[
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!B$}
+\LeftSubproofLabel{$\delta_2$}
+\AxiomC{$!A \land !B^x$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!A$}
+\RightSubproofLabel{$\delta_3$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !A$}
+\DisplayProof
+\]
+其高度为 $\pheight{\delta_4}=\max(\pheight{\delta_2},
+\pheight{\delta_3})+1=\max(1,1)+1=2$。它含有两个作为假设的
+$!A \land !B$ 出现，二者都尚未解除。
+
+最后应用 \Intro{\lif}，得到~$\delta_5$：
+\[
+\AxiomC{$\Discharge{!A \land !B}{x}$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!B$}
+\LeftSubproofLabel{$\delta_2$}
+\AxiomC{$\Discharge{!A \land !B}{x}$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!A$}
+\RightSubproofLabel{$\delta_3$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !A$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$(!A \land !B) \lif (!B \land !A)$}
+\DisplayProof
+\]
+其高度为 $\pheight{\delta_4}+1=3$。这次 \Intro{\lif} 推理解除了所有
+带标签~$x$、形如 $!A \land !B$ 的假设出现，也就是直接子推导中
+先前未解除的两个假设。由于它们是 $\delta_5$ 的全部假设，该推导不再有
+未解除假设，因而是其终!!{formula}
+$(!A \land !B) \lif (!B \land !A)$ 的一个!!a{proof}。
+\end{ex}
+
+\end{document}

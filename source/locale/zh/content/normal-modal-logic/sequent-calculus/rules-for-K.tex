@@ -1,0 +1,127 @@
+% Part: normal-modal-logic
+% Chapter: sequent-calculus
+% Section: rules-for-K
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{seq}{rul}
+
+\olsection{$\Log{K}$ 的规则}
+
+普通命题联结词的规则与通常的相继式演算~$\Log{LK}$ 相同。公理也相同：
+每个形如 $!A\Sequent !A$ 的相继式都算作公理。
+
+对模态算子\iftag{prvBox}{\iftag{prvDiamond}{~$\Box$ 与}{~$\Box$}}{}%
+\iftag{prvDiamond}{~$\Diamond$}{}，还加入下列规则：
+\[
+  \iftag{prvBox}{\iftag{prvDiamond}{% <> and [] primitive
+    \Axiom$\Gamma \fCenter \Delta, !A$
+    \RightLabel{$\Box$}
+    \UnaryInf$\Box\Gamma \fCenter \Diamond\Delta, \Box!A$
+    \DisplayProof  
+    \qquad
+    \Axiom$!A, \Gamma \fCenter \Delta$
+    \RightLabel{$\Diamond$}
+    \UnaryInf$\Diamond!A, \Box\Gamma \fCenter \Diamond\Delta$
+    \DisplayProof
+}{% only Box primitive
+\Axiom$\Gamma \fCenter !A$
+\RightLabel{$\Box$}
+\UnaryInf$\Box\Gamma \fCenter \Box!A$
+\DisplayProof
+}}{% only <> primitive
+  \Axiom$!A \fCenter \Delta$
+  \RightLabel{$\Diamond$}
+  \UnaryInf$\Diamond!A \fCenter \Diamond\Delta$
+  \DisplayProof
+}
+\]
+这里，\iftag{prvBox}{$\Box\Gamma$ 表示在~$\Gamma$ 的每个!!{formula}
+前加上~$\Box$ 所得的!!{formula}序列\iftag{prvDiamond}{；}{。}}{}%
+\iftag{prvDiamond}{$\Diamond\Delta$ 表示在~$\Delta$ 的每个!!{formula}
+前加上~$\Diamond$ 所得的!!{formula}序列。}{}%
+\iftag{notprvDiamond}{$\Box$ 规则前提的右侧至多只能含有一个
+!!{formula}~$!A$。}{}%
+\iftag{notprvBox}{$\Diamond$ 规则前提的左侧至多只能含有一个
+!!{formula}~$!A$。}{}%
+\iftag{prvBox}{$\Gamma$\iftag{prvDiamond}{ 与~}{}}{}%
+\iftag{prvDiamond}{$\Delta$}{} 可以为空；此时，结论相继式中相应的
+\iftag{prvBox}{$\Box\Gamma$\iftag{prvDiamond}{ 与~}{}}{}%
+\iftag{prvDiamond}{$\Diamond\Delta$}{} 部分也为空。
+
+把\iftag{prvBox}{右侧所加的~$\Box$\iftag{prvDiamond}{ 以及}{}}{}%
+\iftag{prvDiamond}{左侧所加的~$\Diamond$}{} 限制在单个
+!!{formula}~$!A$ 上是必要的。若允许
+\iftag{prvBox}{给右侧任意多个!!{formula}加上~$\Box$%
+\iftag{prvDiamond}{，或者}{}}{}%
+\iftag{prvDiamond}{给左侧任意多个!!{formula}加上~$\Diamond$}{}，
+我们就能!!{derive}：
+  \[
+    \iftag{prvBox}{
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\RightR{\lnot}}
+      \UnaryInf$\fCenter !A, \lnot !A$
+      \RightLabel{$\Box*$}
+      \UnaryInf$\fCenter \Box!A, \Box\lnot !A$
+      \doubleLine
+      \RightLabel{\RightR{\lor}}
+      \UnaryInf$\fCenter \Box!A \lor \Box \lnot !A$
+      \DisplayProof}{}
+    \iftag{notprvBox,notprvDiamond}{}{\qquad}
+    \iftag{prvDiamond}{
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\LeftR{\lnot}}
+      \UnaryInf$\lnot !A, !A \fCenter$
+      \RightLabel{$\Diamond*$}
+      \UnaryInf$\Diamond\lnot !A,\Diamond!A \fCenter $
+      \RightLabel{\RightR{\lnot}}
+      \UnaryInf$\Diamond!A \fCenter \lnot\Diamond\lnot !A$
+      \RightLabel{\RightR{\lif}}
+      \UnaryInf$ \fCenter \Diamond!A \lif \lnot\Diamond\lnot !A$
+      \DisplayProof}{}
+  \]
+但这里所列的\iftag{prvBox}{$\Box!A\lor\Box\lnot !A$%
+\iftag{prvDiamond}{ 与 $\Diamond!A\lif\lnot\Diamond\lnot !A$}{}}%
+{\iftag{prvDiamond}{$\Diamond!A\lif\lnot\Diamond\lnot !A$}{}}
+并非~$\Log{K}$ 的有效式。
+
+若允许前提在~$!A$ 之外还含有侧!!{formula}（side formula），并允许
+\iftag{prvBox}{$\Box$ 规则只给右侧的~$!A$ 加上~$\Box$%
+\iftag{prvDiamond}{，或者允许}{}}{}%
+\iftag{prvDiamond}{$\Diamond$ 规则只给左侧的~$!A$ 加上~$\Diamond$}{}
+（而不处理侧!!{formula}），我们就能!!{derive}：
+\[
+  \iftag{prvBox}{
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$\fCenter !A, \lnot !A$
+    \RightLabel{\RightR{\Exchange}}
+    \UnaryInf$\fCenter \lnot !A, !A$
+    \RightLabel{$\Box*$}
+    \UnaryInf$\fCenter \lnot!A, \Box !A$
+    \doubleLine
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$\fCenter \lnot!A \lor \Box !A$
+    \DisplayProof}{}
+  \iftag{notprvBox,notprvDiamond}{}{\qquad}
+  \iftag{prvDiamond}{
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, !A \fCenter$
+    \RightLabel{$\Diamond*$}
+    \UnaryInf$\Diamond\lnot !A, !A \fCenter $
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$!A \fCenter \lnot\Diamond\lnot !A$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$ \fCenter !A \lif \lnot\Diamond\lnot !A$
+    \DisplayProof}{}
+\]
+但这里所列的\iftag{prvBox}{$\lnot!A\lor\Box !A$（它等价于
+$!A\lif\Box!A$）\iftag{prvDiamond}{ 与
+$!A\lif\lnot\Diamond\lnot !A$}{}}%
+{\iftag{prvDiamond}{$!A\lif\lnot\Diamond\lnot !A$}{}}
+并非~$\Log{K}$ 的有效式。
+
+\end{document}

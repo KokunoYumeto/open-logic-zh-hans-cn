@@ -1,0 +1,125 @@
+% Part: turing-machines
+% Chapter: undecidability
+% Section: enumerating-tms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{tur}{und}{enu}
+\olsection{枚举图灵机}
+
+\begin{explain}
+可以证明，在只相差状态与符号重命名的机器视为等同这一意义下，所有图灵机构成的
+集合是!!{enumerable}的。这源于每台图灵机都可以有限地描述。状态集和纸带字母表
+都是有限集。转移函数是从~$Q\times\Sigma$ 到
+$Q\times\Sigma\times\{\TMleft,\TMright,\TMstay\}$ 的部分函数，因此也可以通过
+列出它在有限多个有定义的自变量对上的值来刻画。
+
+上述说法大体正确，但有一个微妙之处。图灵机的定义并未限制状态集和纸带字母表
+可以包含什么!!{element}。所以严格说来，对每个实数，都存在一台把该实数用作
+状态的图灵机。然而，哪些对象充当状态和字母表符号，并不影响图灵机的
+\emph{行为}。考虑\olref{fig:variants}中的两台图灵机。
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (B)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A);
+\end{tikzpicture}\\
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+  semithick]
+\tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+\node[initial,state]         (A)              {$s$};
+\node[state]         (B) [right of=A] {$h$};
+
+\path (A) edge [bend left] node {\TMtrans{A}{A}{\TMright}} (B)
+(B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (B)
+edge [bend left] node {\TMtrans{A}{A}{\TMright}} (A);
+\end{tikzpicture}
+\end{center}
+\caption{\emph{偶数机}的两个变体}
+\ollabel{fig:variants}
+\end{figure}
+这两个图分别对应两台机器：$M$ 的纸带字母表为
+$\Sigma=\{\TMendtape,\TMblank,\TMstroke\}$，状态集为~$\{q_0,q_1\}$；$M'$ 的
+字母表为~$\Sigma'=\{\TMendtape,\TMblank,A\}$，状态集为~$\{s,h\}$。除此以外，
+二者的指令完全相同：当且仅当~$n$ 为偶数时，$M$ 才对由~$n$ 个~$\TMstroke$
+组成的序列停机；同样，当且仅当~$n$ 为偶数时，$M'$ 才对由~$n$ 个~$A$ 组成的
+序列停机。我们所做的只是把~$\TMstroke$ 改名为~$A$，把~$q_0$ 改名为~$s$，
+再把~$q_1$ 改名为~$h$。这个例子可以推广：只要一台图灵机能够通过这种符号和
+状态的重命名由另一台得到，就可以把二者看成同一台机器。事实上，可以直接用
+正整数充当图灵机的符号和状态：用~$1$ 代替~$\sigma_0$，用~$2$ 代替
+$\sigma_1$，等等；让~$\TMendtape$ 为~$1$，$\TMblank$ 为~$2$，等等。这样一来，
+\emph{偶数机}就变成\olref{fig:standard-even}所示的机器。
+\begin{figure}
+\[\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+  semithick]
+\tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+\node[initial,state]         (A)              {$1$};
+\node[state]         (B) [right of=A] {$2$};
+
+\path (A) edge [bend left] node {\TMtrans{3}{3}{\TMright}} (B)
+(B) edge [loop above] node {\TMtrans{2}{2}{\TMright}} (B)
+edge [bend left] node {\TMtrans{3}{3}{\TMright}} (A);
+\end{tikzpicture}
+\]
+\caption{标准\emph{偶数机}}
+\ollabel{fig:standard-even}
+\end{figure}
+可以把状态和符号都是正整数的图灵机称为\emph{标准}图灵机（standard Turing machine），并从现在起只考虑
+标准图灵机。\footnote{“标准图灵机”这个术语本身并不是标准术语。}
+
+我们的目标是证明图灵机在上述重命名意义下是!!{enumerable}的。考虑到前面的
+讨论，只需证明标准图灵机集合是!!{enumerable}的。给定一台标准图灵机
+$M=\tuple{Q,\Sigma,q_0,\delta}$，怎样用一个有限的正整数串描述它？先列出状态
+个数、各个状态、符号个数、各个符号和初始状态。（记住，由于~$M$ 是标准图灵机，
+这些全都是正整数。）那么~$\delta$ 呢？可能的自变量集，即所有二元组
+$\tuple{q,\sigma}$，是有限的，因为~$Q$ 和~$\Sigma$ 都有限。因此，$\delta$ 中的
+信息就是所有五元组~$\tuple{q,\sigma,q',\sigma',d}$ 组成的有限表，其中
+$\delta(q,\sigma)=\tuple{q',\sigma',D}$，而~$d$ 是编码方向~$D$ 的数（例如，
+用~$1$ 编码~$\TMleft$，用~$2$ 编码~$\TMright$，用~$3$ 编码~$\TMstay$）。
+
+这样，每台标准图灵机都能用一个有限的正整数表描述，也就是用序列
+$s_M\in(\PosInt)^*$ 描述。例如，标准\emph{偶数机}由下列序列编码：
+\[
+2, \underbrace{1, 2}_Q, 3, \overbrace{1, 2, 3}^\Sigma, 1, \underbrace{1, 3, 2, 3, 2}_{\delta(1,3) = \tuple{2,3,R}}, 
+\overbrace{2, 2, 2, 2, 2}^{\delta(2,2) = \tuple{2,2,R}},
+\underbrace{2, 3, 1, 3, 2}_{\delta(2,3) = \tuple{1,3,R}}.
+\]
+\end{explain}
+
+\begin{thm}
+存在从~$\Nat$ 到~$\Nat$ 的非图灵可计算函数。
+\end{thm}
+
+\begin{proof}
+我们知道，由正整数组成的所有有限序列的集合~$(\PosInt)^*$ 是!!{enumerable}的
+（\cref{sfr:siz:zigzag:prob:posint-star}）。标准图灵机的描述集是
+$(\PosInt)^*$ 的子集，因而也是可枚举的。每个从~$\Nat$ 到~$\Nat$ 的图灵可计算
+函数都由某台（事实上由许多台）图灵机计算。把机器的状态和符号重命名为正整数
+（特别地，把~$\TMendtape$ 改名为~$1$，把~$\TMblank$ 改名为~$2$，把
+$\TMstroke$ 改名为~$3$），就能看出每个图灵可计算函数都由一台标准图灵机计算。
+所以，从~$\Nat$ 到~$\Nat$ 的所有图灵可计算函数组成的集合也是可枚举的。
+
+另一方面，从~$\Nat$ 到~$\Nat$ 的所有函数组成的集合不是!!{enumerable}的
+（\cref{sfr:siz:red:prob:nat-nat}）。如果每个函数都能由某台图灵机计算，那么列出
+所有计算这些函数的图灵机描述，就能枚举所有函数。因此，有些函数不是图灵可
+计算的。
+\end{proof}
+
+\begin{prob}
+  你能否想出一种描述图灵机的办法，而不必明确列出状态和字母表符号？可以自行
+  定义另一种“标准”图灵机，但要说明为什么每台图灵机都能由新意义下的某台
+  “标准”图灵机模拟。
+\end{prob}
+
+\end{document}

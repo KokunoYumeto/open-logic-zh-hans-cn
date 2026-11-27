@@ -1,0 +1,40 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mvl}{syn}{fml}
+
+\olsection{\usetoken{P}{formula}}
+
+\begin{defn}[公式]
+\ollabel{defn:formulas}
+命题语言~$\Lang L$ 的\emph{!!{formula}}集合~$\Frm[L]$ 归纳定义如下：
+\begin{enumerate}
+\item 每个!!{propositional variable}~$\Obj p_i$ 都是原子!!{formula}。
+\item $\Lang L$ 中的每个 $0$ 元联结词（命题常项）都是原子!!{formula}。
+\item 若 $\star$ 是~$\Lang L$ 中元数~$n>0$ 的联结词，且 $!A_1$、
+  \dots、$!A_n$ 都是!!{formula}，则 $\star(!A_1,\dots,!A_n)$ 是
+  !!a{formula}。
+\tagitem{limitClause}{除此以外，没有任何表达式是!!a{formula}。}{}
+\end{enumerate}
+若 $\star$ 是一元联结词，我们常把 $\star(!A_1)$ 简写为~$\star !A_1$。
+若 $\star$ 是二元联结词，我们常把 $\star(!A_1,!A_2)$ 写作
+$(!A_1\star !A_2)$。
+\end{defn}
+
+与通常一样，我们常常默认省略最外层的括号。
+
+\begin{ex}
+  在标准语言~$\Lang{L_0}$ 中，$\Obj p_1\lif(\Obj p_1\land
+  \lnot\Obj p_2)$ 是一个公式。在积逻辑的语言中，它写作
+  $\Obj p_1\lif(\Obj p_1\odot\lnot\Obj p_2)$。若在语言中加入一元
+  联结词~$\triangle$，还会有诸如
+  $\triangle(\Obj p_1\land\Obj p_2)\lif
+  (\triangle\Obj p_1\land\triangle\Obj p_2)$ 这样的公式。
+\end{ex}
+
+\end{document}

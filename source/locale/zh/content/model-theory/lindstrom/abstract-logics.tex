@@ -1,0 +1,125 @@
+% Part: model-theory
+% Chapter: lindstrom
+% Section: abstract-logics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mod}{lin}{alg}
+\olsection{抽象逻辑}
+
+\begin{defn}
+\emph{抽象逻辑}（abstract logic）是一个序对 $\tuple{L, \models_L}$。其中，$L$ 是一个
+函数，它给每个!!{language}~$\Lang{L}$ 指派一个!!{sentence}集
+$L(\Lang{L})$；$\models_L$ 则是!!{language}~$\Lang{L}$ 的!!{structure}与
+$L(\Lang{L})$ 的!!{element}之间的关系。特别地，
+$\tuple{F, \models}$ 就是通常的一阶逻辑：$F$ 给!!{language}
+$\Lang{L}$ 指派由 $\Lang{L}$ 中符号构成的一阶!!{sentence}集，
+$\models$ 是一阶逻辑的满足关系。
+\end{defn}
+
+注意，对给定的!!{language}，这里仍采用与一阶逻辑相同的!!{structure}
+概念；但我们不预设!!{sentence}必须按通常方式由 $\Lang{L}$ 的基本符号
+构成，也不预设关系~$\models_L$ 必须像一阶逻辑那样递归定义。这个完全
+一般的定义因而也涵盖下列情形：$\tuple{L,\models_L}$ 的!!{sentence}
+可以含有无限长的合取或析取、$\lexists$ 与 $\lforall$ 之外的量词
+（例如“有无穷多个~$x$ 使得 \dots”），甚至无限长的量词前缀（prefix）。为强调
+$L(\Lang{L})$ 中的“!!{sentence}”未必是通常的一阶!!{sentence}，本章用
+!!{variable} $!E$、$!F$、~\dots 在它们上取值，并把 $!A$、$!B$、~\dots
+保留给通常的一阶!!{formula}。
+
+\begin{defn}
+用 $\Mod(L){!E}$ 表示类
+$\Setabs{\Struct{M}}{\Struct{M} \models_L !E}$。若须明确写出
+!!{language}，就记作 $\Mod[L](L){!E}$。$\Lang{L}$ 的两个
+!!{structure} $\Struct{M}$ 与 $\Struct{N}$ 在
+$\tuple{L, \models_L}$ 中\emph{初等等价}，记作
+$\Struct{M} \elemequiv[L] \Struct{N}$，是指 $L(\Lang{L})$ 中恰有相同的
+!!{sentence}在二者中为真。
+\end{defn}
+
+\begin{defn}
+对于!!{language}~$\Lang{L}$，若抽象逻辑 $\tuple{L,\models_L}$ 满足下列
+性质，就称它是\emph{正规}的：
+\begin{enumerate}
+\item （\emph{$L$-单调性}）对!!{language} $\Lang{L}$ 与
+  $\Lang{L}'$，若 $\Lang{L} \subseteq \Lang{L}'$，则
+  $L(\Lang{L}) \subseteq L(\Lang{L}')$。
+\item （\emph{扩张性质}（expansion property））对每个 $!E \in L(\Lang{L})$，存在
+  $\Lang{L}$ 的一个\emph{有限}子集 $\Lang{L}'$，使关系
+  $\Struct{M} \models_L !E$ 只依赖于 $\Struct{M}$ 对
+  $\Lang{L}'$ 的约化。也就是说，若 $\Struct{M}$ 与 $\Struct{N}$ 对
+  $\Lang{L}'$ 的约化相同，则 $\Struct{M} \models_L !E$ 当且仅当
+  $\Struct{N} \models_L !E$。
+\item （\emph{同构性质}（isomorphism property））若 $\Struct{M} \models_L !E$ 且
+  $\Struct{M} \simeq \Struct{N}$，则也有
+  $\Struct{N} \models_L !E$。
+\item （\emph{重命名性质}（renaming property））关系 $\models_L$ 在重命名下保持不变。具体地，
+  设!!{language} $\Lang{L}'$ 由 $\Lang{L}$ 如下得到：把每个符号~$P$
+  换成同元数的符号~$P'$，把每个常元~$c$ 换成彼此不同的常元~$c'$。
+  则对每个!!{structure}~$\Struct{M}$ 和!!{sentence}~$!E$，
+  $\Struct{M} \models_L !E$ 当且仅当
+  $\Struct{M}' \models_L !E'$；其中 $\Struct{M}'$ 是与
+  $\Struct{M}$ 对应的 $\Lang{L}'$-!!{structure}，而
+  $!E' \in L(\Lang{L}')$ 是 $!E$ 重命名后所得的句子。
+\item （\emph{布尔性质}（Boolean property））抽象逻辑 $\tuple{L,\models_L}$ 对布尔联结词
+  封闭：对每个 $!E \in L(\Lang{L})$，存在
+  $!F \in L(\Lang{L})$，使得 $\Struct{M} \models_L !F$ 当且仅当
+  $\Struct{M} \not\models_L !E$；对每个 $!E$ 与 $!F$，存在 $!G$，
+  使得 $\Mod(L){!G} = \Mod(L){!E} \cap \Mod(L){!F}$。原子
+  !!{formula}和其他联结词也类似处理。
+\item （\emph{量词性质}（quantifier property））对 $\Lang{L}$ 中的每个常元~$c$ 和
+  $!E \in L(\Lang{L})$，存在 $!F \in L(\Lang{L})$，使得
+  \[
+  \Mod[L'](L){!F} = \Setabs{\Struct{M}}{\Expan{M}{a} \in
+  \Mod[L](L){!E} \text{ 对某个 } a \in \Domain{M}},
+  \]
+  其中 $\Lang{L}' = \Lang{L} \setminus \{c\}$，而
+  $\Expan{M}{a}$ 是 $\Struct{M}$ 到 $\Lang{L}$ 的扩张，并把~$a$
+  指派给~$c$。
+\item （\emph{相对化性质}（relativization property））给定!!a{sentence}
+  $!E \in L(\Lang{L})$，以及不在 $\Lang{L}$ 中的符号 $R$、$c_1$、
+  \dots、$c_n$，存在!!a{sentence}
+  $!F \in L(\Lang{L} \cup \{R,c_1,\ldots,c_n\})$，称为 $!E$ 对
+  $\Atom{R}{x, c_1, \dots c_n}$ 的\emph{相对化}，使得对每个
+  !!{structure}~$\Struct{M}$，
+  \[
+  \Expan{M}{X, b_1, \ldots, b_n} \models_L !F \text{ 当且仅当 }
+  \Struct{N} \models_L !E,
+  \]
+  其中 $\Struct{N}$ 是 $\Struct{M}$ 的子结构，其!!{domain}为
+  $\Domain{N} = \Setabs{a\in \Domain{M}}{\Assign{R}{M}(a, b_1, \dots, b_n)}$
+  （见 \olref[bas][sub]{rem:substructure}）；
+  $\Expan{M}{X, b_1, \ldots,b_n}$ 是 $\Struct{M}$ 的扩张，分别用
+  $X$、$b_1$、\dots、$b_n$ 解释 $R$、$c_1$、\dots、$c_n$，其中
+  $X \subseteq M^{n+1}$。
+\end{enumerate}
+\end{defn}
+ 
+\begin{defn}
+给定两个抽象逻辑 $\tuple{L_1, \models_{L_1}}$ 与
+$\tuple{L_2, \models_{L_2}}$。若对每个!!{language}~$\Lang{L}$ 和
+!!{sentence} $!E \in L_1(\Lang{L})$，都存在!!a{sentence}
+$!F \in L_2(\Lang{L})$，使得
+$\Mod[L](L_1){!E} = \Mod[L](L_2){!F}$，就称后者的\emph{表达力不弱于}（at least as expressive as）
+前者，记作 $\tuple{L_1, \models_{L_1}} \leq
+\tuple{L_2, \models_{L_2}}$。若 $\tuple{L_1,\models_{L_1}} \leq
+\tuple{L_2,\models_{L_2}}$ 且 $\tuple{L_2,\models_{L_2}} \leq
+\tuple{L_1,\models_{L_1}}$，就称这两个逻辑\emph{等价}。
+\end{defn}
+
+\begin{rem}
+  一阶逻辑，即抽象逻辑 $\tuple{F, \models}$，是正规的。对一阶逻辑而言，
+  上述性质大多直接成立。这里只指出：扩张性质归结为外延性；把
+  !!a{sentence}~$!E$ 对 $\Atom{R}{x, c_1, \dots, c_n}$ 相对化，
+  只须把每个!!{subformula} $\lforall[x][!F]$ 替换成
+  $\lforall[x][(\Atom{R}{x, c_1, \dots, c_n} \lif \ !F)]$。此外，
+  若 $\tuple{L, \models_L}$ 正规，则
+  $\tuple{F, \models} \leq \tuple{L, \models_{L}}$；这可对一阶
+  !!{formula}作归纳证明。因此，不失一般性，可以假定每个一阶
+  !!{sentence}都属于每个正规逻辑。
+\end{rem}
+
+\end{document}
+

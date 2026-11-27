@@ -1,0 +1,120 @@
+% Part: first-order-logic 
+% Chapter: axiomatic-deduction 
+% Section: deduction-theorem
+
+% verification of properties of provability needed for maximally 
+% consistent sets in the completeness chapter.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{axd}{ded}}
+      {\olfileid[zh]{pl}{axd}{ded}}
+
+\olsection{演绎定理}
+
+如前所见，在公理系统中给出!!{derivation}很繁琐，而且!!{derivation}可能很难找到。
+通常无需实际写出很长的!!{formula}列表，而是利用若干简单结果来论证相应
+!!{derivation}存在。我们已经证明了三个这样的结果：
+\olref[ptn]{prop:reflexivity} 表明，一旦知道 $!A \in \Gamma$，总可断言
+$\Gamma \Proves !A$。\olref[ptn]{prop:monotonicity} 表明，若
+$\Gamma \Proves !A$，则还有 $\Gamma \cup \{!B\} \Proves !A$。
+\olref[ptn]{prop:transitivity} 则推出：若 $\Gamma \Proves !A$ 且
+$!A \Proves !B$，则 $\Gamma \Proves !B$。下面是另一个简单结果，即肯定前件式的
+“元”版本：
+
+\begin{prop}
+  \ollabel{prop:mp} 若 $\Gamma \Proves !A$ 且 $\Gamma \Proves !A \lif
+  !B$，则 $\Gamma \Proves !B$。
+\end{prop}
+
+\begin{proof}
+  有 $\{!A, !A \lif !B\} \Proves !B$：
+  \begin{derivation}
+    1. & $!A$ & 假设\\
+    2. & $!A \lif !B$ & 假设\\
+    3. & $!B$ & 1, 2, MP
+  \end{derivation}
+  由 \olref[ptn]{prop:transitivity}，$\Gamma \Proves !B$。
+\end{proof}
+
+这里要使用的最重要结果是演绎定理\iftag{notFOL}{（deduction theorem）}{}：
+
+\begin{thm}[演绎定理]
+\ollabel{thm:deduction-thm} $\Gamma \cup \{!A\} \Proves !B$，当且仅当
+$\Gamma \Proves !A \lif !B$。
+\end{thm}
+
+\begin{proof}
+“若”方向是直接的。若 $\Gamma \Proves !A \lif !B$，则由
+\olref[ptn]{prop:monotonicity} 还有
+$\Gamma \cup \{!A\} \Proves !A \lif !B$。又由
+\olref[ptn]{prop:reflexivity}，$\Gamma \cup \{!A\} \Proves !A$。因此，由
+\olref{prop:mp}，$\Gamma \cup \{!A\} \Proves !B$。
+
+对“仅若”方向，按从 $\Gamma \cup \{!A\}$ 出发的 $!B$ 的!!{derivation}长度作归纳。
+
+在归纳基中，证明对每项长度为~$1$ 的!!{derivation}结论成立。从
+$\Gamma \cup \{!A\}$ 出发、长度为~$1$ 的~$!B$ 的!!^a{derivation}只由 $!B$
+自身组成；若它正确，则 $!B$ 或者属于 $\Gamma \cup \{!A\}$，或者是一条公理。
+若 $!B \in \Gamma$ 或 $!B$ 是公理，则 $\Gamma \Proves !B$。由
+\olref[prp]{ax:lif1} 还有 $\Gamma \Proves !B \lif (!A \lif !B)$，再由
+\olref{prop:mp} 得 $\Gamma \Proves !A \lif !B$。若 $!B \in \{!A\}$，则最后的
+!!{sentence}~$!A \lif !B$ 就是 $!A \lif !A$；我们已在
+\olref[pro]{ex:identity} 中!!{derive}了它，故 $\Gamma \Proves !A \lif !B$。
+
+在归纳步骤中，设从 $\Gamma \cup \{!A\}$ 出发的~$!B$ 的!!a{derivation}，其最后
+一步~$!B$ 由肯定前件式得到论证。（若它不是由肯定前件式得到论证，则
+$!B \in \Gamma$、$!B \ident !A$，或 $!B$ 是公理，此时应用归纳基中的同一论证。）
+于是，对某个!!{formula}~$!C$，该!!{derivation}前面有 $!C \lif !B$ 和 $!C$ 两步；
+也就是说，$\Gamma \cup \{!A\} \Proves !C \lif !B$ 且
+$\Gamma \cup \{!A\} \Proves !C$。相应的!!{derivation}都更短，故归纳假设适用于
+二者。于是同时有：
+\begin{align*}
+  & \Gamma \Proves !A \lif (!C \lif !B); \\
+  & \Gamma \Proves !A \lif !C.
+\end{align*}
+此外，由 \olref[prp]{ax:lif2}，还有
+\[
+\Gamma \Proves (!A \lif (!C \lif !B)) \lif
+((!A\lif !C)  \lif (!A \lif !B)),
+\]
+应用两次 \olref{prop:mp} 即得所需的 $\Gamma \Proves !A \lif !B$。
+\end{proof}
+
+注意，选择 \olref[prp]{ax:lif1} 和 \olref[prp]{ax:lif2} 正是为了使演绎定理成立。
+
+下面列出关于!!{derivability}的一些有用事实，留作习题。
+
+\begin{prop}
+  \ollabel{prop:derivfacts}
+\begin{enumerate}
+\item $\Proves (!A \lif !B) \lif ((!B \lif !C)
+  \lif (!A \lif !C))$；\ollabel{derivfacts:a}
+\item 若 $\Gamma \cup \{ \lnot !A\}
+  \Proves \lnot !B$，则 $\Gamma \cup \{ !B\} \Proves
+  !A$（逆否\iftag{notFOL}{（contraposition）}{}）；\ollabel{derivfacts:b}
+\item  $\{ !A, \lnot!A\} \Proves
+    !B$（从假推出任意式\iftag{notFOL}{（ex falso）}{}，即爆炸律）；\ollabel{derivfacts:c}
+\item  $\{ \lnot\lnot!A\} \Proves
+  !A$（双重否定消去）；\ollabel{derivfacts:d}
+\item 若 $\Gamma \Proves \lnot\lnot!A$，则 $\Gamma \Proves
+  !A$；\ollabel{derivfacts:e}
+\end{enumerate}
+\end{prop}
+
+\tagprob{FOL}
+\begin{prob}
+  证明 \olref[fol][axd][ded]{prop:derivfacts}。
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+  证明 \olref[pl][axd][ded]{prop:derivfacts}。
+\end{prob}
+\tagendprob
+
+\end{document}

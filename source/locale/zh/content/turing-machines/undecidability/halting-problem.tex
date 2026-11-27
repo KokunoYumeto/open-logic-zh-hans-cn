@@ -1,0 +1,124 @@
+% Part: computability
+% Chapter: machines-computations
+% Section: halting-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{tur}{und}{hal}
+\olsection{停机问题}
+
+\begin{explain}
+假设已经固定了图灵机描述的某种枚举。于是每台图灵机都得到一个\emph{指标}：
+也就是它在图灵机描述枚举~$M_1,M_2,M_3,\dots$ 中的位置。
+
+我们知道必定存在非图灵可计算函数：图灵机描述集---因而图灵机在重命名意义下
+的集合---是!!{enumerable}的，但从~$\Nat$ 到~$\Nat$ 的所有函数组成的集合不是
+可枚举的。我们还能找出不可计算函数的具体例子，停机函数就是其中之一。
+\end{explain}
+
+\begin{defn}[停机函数]
+\emph{停机函数}~$h$ 定义为
+\[
+h(e,n) =
+\begin{cases}
+  \text{0} & \text{若机器~$M_e$ 对输入~$n$ 不停机}, \\
+  \text{1} & \text{若机器~$M_e$ 对输入~$n$ 停机}.
+\end{cases}
+\]
+\end{defn}
+
+\begin{defn}[停机问题]
+\emph{停机问题}是这样一个问题：对任意~$e,n$，判定图灵机~$M_e$ 是否会对由
+$n$ 笔组成的输入停机。
+\end{defn}
+
+\begin{explain}
+我们通过证明相关函数~$s$ 不是图灵可计算的，来证明~$h$ 不是图灵可计算的。
+这个证明依赖两个事实：凡能由图灵机计算的东西，都能由规范图灵机计算
+（\olref[mac][dis]{sec}）；两台图灵机可以连接起来形成一台机器
+（\olref[mac][cmb]{sec}）。
+\end{explain}
+
+\begin{defn} 函数~$s$ 定义为
+\[
+s(e) =
+\begin{cases}
+  \text{0} & \text{若机器~$M_e$ 对输入~$e$ 不停机}, \\
+  \text{1} & \text{若机器~$M_e$ 对输入~$e$ 停机}.
+\end{cases}
+\]
+\end{defn}
+
+\begin{lem}
+函数~$s$ 不是图灵可计算的。
+\end{lem}
+
+\begin{proof}
+反设函数~$s$ 是图灵可计算的。于是存在一台计算~$s$ 的图灵机~$S$。不失一般性，
+可以假设~$S$ 停机时扫描第一个方格（也就是说，$S$ 是规范的）。把这台机器
+“接到”另一台机器~$J$ 上：如果~$J$ 以输入~$0$ 启动，它就停机（也就是在初始
+状态下扫描纸带端符号右侧方格时读到~$\TMblank$，便停机）；否则它会不断向右
+游走，永不停机。连接~$S$ 与~$J$ 所得的机器~$S\frown J$ 是一台图灵机，所以
+对某个~$e$，它就是~$M_e$（即出现在枚举中的某处）。以~$e$ 个~$\TMstroke$ 为
+输入启动~$M_e$。只有两种可能：$M_e$ 停机，或者~$M_e$ 不停机。
+\begin{enumerate}
+\item 假设~$M_e$ 对由~$e$ 个~$\TMstroke$ 组成的输入停机。那么~$s(e)=1$。
+  所以~$S$ 以~$e$ 为输入启动后停机，并在纸带上输出一个~$\TMstroke$。于是~$J$
+  启动时纸带上有一个~$\TMstroke$；在这种情况下，$J$ 不停机。但~$M_e$ 就是
+  $S\frown J$，所以它应当恰好先做~$S$ 所做的事，再做~$J$ 所做的事（也就是
+  在本情形中不断向右游走，永不停机）。因此，$M_e$ 不可能对由~$e$ 个
+  $\TMstroke$ 组成的输入停机。
+
+\item 现在假设~$M_e$ 对由~$e$ 个~$\TMstroke$ 组成的输入不停机。那么~$s(e)=0$；
+  $S$ 以~$e$ 为输入启动后，会以空白纸带停机。$J$ 以空白纸带启动后立即停机。
+  同样，$M_e$ 先做~$S$ 所做的事，再做~$J$ 所做的事，所以~$M_e$ 必定对由
+  $e$ 个~$\TMstroke$ 组成的输入停机。
+\end{enumerate}
+两种情形都与各自的假设矛盾。这说明图灵机~$S$ 不可能存在，故~$s$ 不是图灵
+可计算的。
+\end{proof}
+
+\begin{thm}[停机问题的不可解性]
+\ollabel{thm:halting-problem} 停机问题不可解，也就是说，函数~$h$ 不是图灵可
+计算的。
+\end{thm}
+
+\begin{proof}
+假设~$h$ 是图灵可计算的，比如由图灵机~$H$ 计算。可以利用~$H$ 构造一台计算
+$s$ 的图灵机：先复制输入（两份输入由一个~$\TMblank$ 分隔），再移回开头并运行
+$H$。显然可以构造完成前一项工作的机器（见
+\cref{tur:mac:dis:prob:copier}）；如果~$H$ 存在，就能把它“接到”这样的复制机
+上，得到一台新机器，判定~$M_e$ 是否对输入~$e$ 停机，也就是计算~$s$。但我们
+已经证明，这样的机器不可能存在。因此，$h$ 也不是图灵可计算的。
+\end{proof}
+
+\begin{prob}
+三停机（3-Halt）问题要求给出一个判定过程，判断任意选取的图灵机在纸带其余部分
+为空白、输入为三个~$\TMstroke$ 时是否停机。证明三停机问题不可解。
+\end{prob}
+
+\begin{prob}
+证明：如果对满足~$e\neq n$ 的图灵机--输入对~$M_e,n$，停机问题可解，那么对
+$e=n$ 的情形，停机问题也可解。
+\end{prob}
+
+\begin{prob}
+我们已经证明，当输入为一个数~$e$，并通过所有图灵机的枚举用它标识图灵机
+$M_e$ 时，停机问题不可解。如果改为允许直接输入\olref[tur][und][enu]{sec}中的
+图灵机描述，情形会怎样？是否可能存在一台判定停机问题、但以图灵机描述而非
+指标为输入的图灵机？说明理由。
+\end{prob}
+
+\begin{prob} 证明下列\emph{部分}函数~$s'$ 是图灵可计算的：
+  \[
+  s'(e) =
+  \begin{cases}
+    \text{1} & \text{若机器~$M_e$ 对输入~$e$ 停机},\\
+    \text{没有定义} & \text{若机器~$M_e$ 对输入~$e$ 不停机}.
+  \end{cases}
+  \]
+\end{prob}
+
+\end{document}

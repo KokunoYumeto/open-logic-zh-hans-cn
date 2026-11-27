@@ -1,0 +1,194 @@
+% Part: model-theory
+% Chapter: model-theory
+% Section: nonstandard-arithmetic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+\typeout{OLSUP-UNIT OLP-ZH-0653}
+
+\olfileid[zh]{mod}{bas}{nsa}
+\section{算术的非标准模型}
+
+\begin{defn}
+设~$\Lang{L_N}$ 是算术的!!{language}，它包含一个!!{constant}~$\Obj{0}$、
+一个二元!!{predicate}~$<$、一个一元!!{function}~$\prime$，以及两个二元
+!!{function}~$+$ 与~$\times$。
+\begin{enumerate}
+\item 算术的\emph{标准模型}是~$\Lang{L_N}$ 的!!{structure}~$\Struct{N}$；
+  其中 $\Nat = \{ 0, 1, 2, \dots\}$，$\Obj{0}$ 解释为~$0$，$<$ 解释为
+  $\Nat$ 上的小于关系，而 $\prime$、$+$ 与~$\times$ 分别解释为~$\Nat$
+  上的后继、加法与乘法。
+\item \emph{真算术}是理论~$\Theory{N}$。
+\end{enumerate}
+\end{defn}
+
+在~$\Lang{L_N}$ 中工作时，把形如~$\Obj{0}^{\prime\dots\prime}$ 的每个项
+简写为~$\num{n}$，其中后继函数在~$\Obj{0}$ 上应用了~$n$ 次。
+
+\begin{defn}
+$\Lang{L_N}$ 的!!{structure}~$\Struct{M}$ 是\emph{标准的}，当且仅当
+$\Struct{N} \iso \Struct{M}$。
+\end{defn}
+
+\begin{thm}\ollabel{thm:non-std}
+真算术存在非标准的!!{enumerable}模型。
+\end{thm}
+
+\begin{proof}
+扩张~$\Lang{L_N}$，引入一个新的!!{constant}~$c$，并考察理论
+\[
+\Theory{N} \cup \Setabs{\num{n} < c}{n \in \Nat}.
+\]
+该理论有限可满足，所以由紧致性定理，它有一个模型~$\Struct{M}$；再由向下
+L\"owenheim--Skolem 定理（downward Löwenheim--Skolem theorem），可取~$\Struct{M}$ 为!!{enumerable}。以下仍用
+$\Struct{M}$ 表示它到~$\Lang{L_N}$ 的约化，并保留扩张中~$c$ 的解释。设
+$\Domain{M}$ 是~$\Struct{M}$ 的论域。令~$\Struct{M}$ 对
+$\Lang{L_N}$ 的非逻辑符号作如下解释：
+$\mathbf{z} = \Assign{\Obj{0}}{M} \in \Domain{M}$，
+${\prec} = \Assign{<}{M} \subseteq \Domain{M}^2$，
+$* = \Assign{\prime}{M} \colon \Domain{M} \to \Domain{M}$，以及
+$\oplus = \Assign{+}{M}, \otimes = \Assign{\times}{M} \colon
+\Domain{M}^2 \to \Domain{M}$。对每个 $x \in \Domain{M}$，把对~$x$
+应用~$*$ 所得的~$\Domain{M}$ 元素记作~$x^*$。
+
+现在，若~$h$ 是~$\Struct{N}$ 与~$\Struct{M}$ 之间的同构，则存在
+$n \in \Nat$，使得 $h(n) = \Assign{c}{M}$。取~$\Struct{N}$ 中满足
+$s(x) = n$ 的任意赋值~$s$。于是
+$\Sat{N}{\eq[\num{n}][x]}[s]$；根据 \OLMainRef{iso} 的证明，还有
+$\Sat{M}{\eq[\num{n}][x]}[h \circ s]$，所以
+$\Assign{c}{M} = \mathbf{z}^{*\cdots *}$（其中~$*$ 迭代~$n$ 次）。但由假设
+$\Sat{M}{\num{n} < c}$，这会使~$\Assign{c}{M}$ 严格小于自身，与
+$\prec$ 的反自反性矛盾。因此~$\Struct{M}$ 非标准。
+\end{proof}
+
+\begin{prob}
+集合~$X$ 上的关系~$R$ 是\emph{良基的}，当且仅当~$R$ 中不存在无限下降链（descending chain）；
+也就是说，不存在 $X$ 中的 $x_0$、$x_1$、$x_2$、~\dots，使得
+$\dots x_2Rx_1Rx_0$。假设 Zermelo--Fraenkel 集合论~$ZF$ 一致，证明
+$ZF$ 存在非良基模型（non-well-founded model）；也就是说，存在模型~$\mathfrak{M}$，其中
+$\dots x_2 \in x_1 \in x_0$。
+\end{prob}
+
+由于 \olref{thm:non-std} 中的非标准模型~$\Struct{M}$ 与标准模型初等等价，
+可以推出~$\Struct{M}$ 的若干性质。本节余下部分将完成这项工作，从而精确刻画
+$\Theory{N}$ 的!!{enumerable}非标准模型。
+
+\begin{enumerate}
+\item $\Domain{M}$ 中没有元素在~$\prec$ 下小于自身：句子
+  $\lforall[x][\lnot x < x]$ 在~$\Struct{N}$ 中为真，因而也在
+  $\Struct{M}$ 中为真。
+\item 类似地可知，$\prec$ 是~$\Domain{M}$ 上的\emph{严格线性序}；也就是说，
+  它是~$\Domain{M}$ 上全的、反自反且传递的关系。
+\item 元素~$\mathbf{z}$ 是~$\Domain{M}$ 中按~$\prec$ 的最小元素。
+\item $\Domain{M}$ 的每个元素在~$\prec$ 下都小于它的~$*$-后继，而 $x^*$ 是
+  $\Domain{M}$ 中按~$\prec$ 严格大于~$x$ 的最小元素。
+\item $\Struct{M}$ 含有一个（关于~$\prec$ 的）初始段，它同构于~$\Nat$：
+  $\mathbf{z}, \mathbf{z}^*, \mathbf{z}^{**}, \dots$。我们称它为
+  $\Domain{M}$ 的\emph{标准部分}。$\Domain{M}$ 的其他元素都称为
+  \emph{非标准的}。$\Domain{M}$ 中必有非标准元素，否则
+  \olref{thm:non-std} 的证明中的函数~$h$ 就是同构。我们用
+  $n, m, \dots$ 表示遍历~$\Struct{M}$ 标准部分的!!{variable}。
+\item 每个非标准元素都大于每个标准元素。这是因为，对每个 $n \in \Nat$，
+  \[
+  \Sat{N}{\lforall[z][(\lnot(\eq[z][\Obj{0}] \lor
+  \dots \lor \eq[z][\num{n}]) \lif \num{n} < z)]},
+  \]
+  因此，若 $z \in \Domain{M}$ 不同于所有标准元素，它就必须\emph{大于}所有标准元素。
+\item $\Domain{M}$ 中除~$\mathbf{z}$ 外的每个元素，都是
+  $\Domain{M}$ 中某个唯一元素的~$*$-后继；把这个元素记作~$^*x$。若
+  $x = y^*$，则只要 $x$、$y$ 中有一个标准，二者就都标准；只要有一个
+  非标准，二者就都非标准。
+\item 在~$\Domain{M}$ 上定义等价关系~$\approx$：$x \approx y$ 当且仅当
+  对某个\emph{标准的}~$n$，有 $x \oplus n = y$ 或 $y \oplus n =x$。
+  换言之，$x \approx y$ 当且仅当~$x$ 与~$y$ 相距有限。若~$n$ 与~$m$
+  都标准，则 $n \approx m$。把~$x$ 的\emph{区块}定义为等价类
+  $[x] = \Setabs{y}{x \approx y}$。
+\item 假设 $x \prec y$ 且 $x \not\approx y$。由于
+  $\Sat{N}{\lforall[x][\lforall[y][(x < y \lif (x' < y \lor x' =
+      y))]]}$，有 $x^* \prec y$ 或 $x^* = y$。后一种情形不可能，因为它
+  蕴涵 $x \approx y$；所以 $x^* \prec y$。类似地，若 $x \prec y$ 且
+  $x \not\approx y$，则 $x \prec {^*y}$。因此，当 $x \prec y$ 且
+  $x \not\approx y$ 时，每个满足 $w \approx x$ 的~$w$ 都严格小于每个满足
+  $v \approx y$ 的~$v$。相应地，每个非标准区块~$[x]$ 都形成双向无限链
+  \[
+  \cdots \prec  {^{**}x} \prec {^*}x \prec x \prec x^* \prec x^{**}
+  \prec \cdots
+  \]
+  称为~$Z$-链，因为它具有整数的序型。
+\item 可以把~$\prec$ 序提升到区块上：对不同区块，若 $x \prec y$，则
+  $x$ 的区块小于~$y$ 的区块。含有非标准元素的区块称为\emph{非标准的}。
+  标准区块是最小区块。
+\item 不存在最小的非标准区块：若~$y$ 非标准，则存在同样非标准的
+  $x \prec y$，使得 $x \not\approx y$。证明如下。在标准模型
+  $\Struct{N}$ 中，每个数都可被~$2$ 除，余数可能为~$1$；也就是说，
+  $\Sat{N}{\lforall[y][\lexists[x][(y = x + x \lor y = x + x +
+        \Obj{0}')]]}$。由初等等价性，对每个 $y \in \Domain{M}$，存在
+  $x \in \Domain{M}$，使得 $x \oplus x = y$ 或
+  $x \oplus x \oplus \mathbf{z}^*= y$。若~$x$ 标准，则~$y$ 也标准；故
+  $x$ 非标准。又因为非标准的~$x$ 不是~$\mathbf{z}$，算术序的相应性质给出
+  $x \prec y$。此外，$x$ 与~$y$ 属于不同区块，即 $x \not\approx y$。
+  为此，反设二者属于同一区块；由于 $x \prec y$，就有
+  $x \oplus n = y$，其中~$n$ 标准。若 $y = x \oplus x$，则
+  $x \oplus n = x \oplus x$，由加法消去律得到 $x = n$（该消去律在
+  $\Struct{N}$ 中成立，因而也在~$\Struct{M}$ 中成立），这会使~$x$
+  成为标准元素。$y = x \oplus x \oplus \mathbf{z}^*$ 时同理。
+\item 由类似论证，不存在最大的区块。
+\item 区块的序是稠密的：若~$[x]$ 小于~$[y]$（其中
+  $x \not\approx y$），则存在一个与二者都不同的区块~$[z]$ 位于其间。
+  假设 $x \prec y$。同前，$x \oplus y$ 可被~$2$ 除（可能有余数），所以
+  存在 $u \in \Domain{M}$，使得 $x \oplus y = u \oplus u$ 或
+  $x \oplus y = u \oplus u \oplus \mathbf{z}^*$。元素~$u$ 是~$x$ 与~$y$
+  的平均数，因而位于二者之间。假设 $x \oplus y = u \oplus u$（另一种情形
+  类似）。若 $u \approx x$，则对某个标准的~$n$，
+  \[
+  x \oplus y = x \oplus n \oplus x \oplus n,
+  \]
+  所以 $y = x \oplus n \oplus n$，于是会有 $x \approx y$，与假设矛盾。
+  因此 $u \not\approx x$。类似论证给出 $u \not\approx y$。
+\end{enumerate}
+因此，非标准区块像有理数一样排列：它们构成无端点的!!a{enumerable}稠密线性序。
+由此可知，对真算术的任意两个!!{enumerable}非标准模型~$\Struct{M}_1$ 与
+$\Struct{M}_2$，把它们约化到只含 $<$ 与~$=$ 的语言，所得约化结构彼此同构。
+事实上，可以如下定义同构~$h$：$\Struct{M}_1$ 与~$\Struct{M}_2$ 的标准部分
+都同构于标准模型~$\Struct{N}$，因而彼此同构。组成非标准部分的区块本身都像
+有理数一样排列，因此由 \OLMainRef{dlo} 可知其区块序同构；选定各对应
+区块中的任意元素相互匹配，再规定~$\Struct{M}_1$ 中~$x$ 的后继映到
+$\Struct{M}_2$ 中~$x$ 的像的后继，就可以把区块之间的同构扩张为区块
+\emph{内部}的同构。注意，这\emph{并不}推出~$\mathfrak{M}_1$ 与~$\mathfrak{M}_2$
+在完整算术语言中同构（事实上，同构总是相对于一个语言符号表而言），因为可以在
+$\Domain{M_1}$ 与~$\Domain{M_2}$ 上以非同构的方式定义加法与乘法。（这也可由
+Vaught 的一个著名定理推出：完备理论的可数模型数目不可能恰好为~$2$。）
+
+\begin{prob}
+证明算术的非标准模型中不可能存在最大的区块。
+\end{prob}
+
+\begin{prob} 
+设~$\Lang{L}$ 是一阶!!{language}，除~$\eq$ 外只含!!{predicate}~$<$，并令
+$\Struct{N} = (\Nat, <)$。$\Struct{N}$ 的所有有限或余有限子集都可定义。
+证明这些是~$\Struct{N}$ \emph{仅有的}可定义子集。
+ 
+（提示：先令~$\Obj{prc}(x,y)$ 为~$\Lang{L}$-公式，简写“$x$ 是~$y$ 的
+直接前驱”：
+\[
+x<y \land \lnot \lexists[z][(x<z \land z < y)].
+\]
+现在，$\Struct{N}$ 的每个可定义子集都对应于~$\Lang{L}$ 中的一个公式
+$!A(x)$。对任意这样的~$!A$，考察句子~$!D$：
+\[
+\lexists[x][\lforall[y][\lforall[z][((x<y \land x<z \land \Obj{prc}(y,z)
+  \land !A(y)) \lif !A(z))]]].
+\]
+证明：$\Sat{N}{!D}$ 当且仅当由~$!A$ 定义的~$\Struct{N}$ 子集有限或余有限。
+
+现令~$\Struct{M}$ 为与~$\Struct{N}$ 初等等价的非标准模型。若
+$a \in \Domain{M}$ 非标准，任取大于~$a$ 的
+$b, c \in \Domain{M}$，并令~$b$ 是~$c$ 的直接前驱。则
+$\Domain{M}$ 上的序结构存在自同构~$h$，使得 $h(b)=c$（为什么？）。
+因此，若~$b$ 满足~$!A$，则~$c$ 也满足~$!A$（为什么？）。由此可知
+$!D$ 在~$\Struct{M}$ 中为真，因而也在~$\Struct{N}$ 中为真。但这就蕴涵
+由~$!A$ 定义的~$\Struct{N}$ 子集有限或余有限。）
+\end{prob}
+
+\end{document}

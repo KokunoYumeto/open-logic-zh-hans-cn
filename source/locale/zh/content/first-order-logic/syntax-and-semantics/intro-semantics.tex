@@ -1,0 +1,37 @@
+% Part: first-order-logic
+% Chapter: semantics
+% Section: intro-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{syn}{its}
+
+\olsection{导言}
+
+为表达式赋予意义属于语义学的范畴。语义学的核心概念是!!{structure}中的
+满足。!!{structure}为语言的基本构件赋予意义：!!{domain}是一个由对象组成的
+非空集合。量词解释为在这个论域上取值；!!{constant}被指派为论域中的元素，
+!!{function}被指派为从!!{domain}到其自身的函数，!!{predicate}被指派为
+!!{domain}上的关系。!!{domain}连同对基本词汇的指派构成一个!!{structure}。
+!!{variable}可以出现在!!{formula}中；为了给出语义，我们还必须把
+!!{domain}中的!!{element}指派给这些变元——这就是变元赋值。最后，满足关系
+把上述成分联系起来。相对于!!{variable}赋值~$s$，!!{formula}可以在
+!!{structure}~$\Struct{M}$ 中得到满足，记作 $\Sat{M}{!A}[s]$。这一关系同样
+按照~$!A$ 的结构归纳定义：例如，利用逻辑联结词的真值表，根据 $!A$ 与
+~$!B$ 是否得到满足来定义 $(!A \land !B)$ 的满足。随后可以证明：如果
+!!{formula}~$!A$ 是!!{sentence}，即不含自由变元，那么!!{variable}赋值便
+无关紧要；因此可以直接谈论!!{sentence}在!!{structure}中是否得到满足。
+
+以!!{sentence}的满足关系 $\Sat{M}{!A}$ 为基础，我们可以进一步定义有效性、
+语义后承和可满足性这些基本语义概念。若每个!!{structure}都满足某个
+!!{sentence}，则它是有效的，记作 $\Entails !A$。若每个满足~$\Gamma$ 中
+所有!!{sentence}的!!{structure}也都满足~$!A$，则称!!{sentence}~$!A$ 是
+!!{sentence}集~$\Gamma$ 的语义后承，记作 $\Gamma \Entails !A$。如果存在
+某个!!{structure}同时满足一个!!{sentence}集中的所有!!{sentence}，则该集
+是可满足的。由于!!{formula}是归纳定义的，而满足关系又按照!!{formula}的
+结构归纳定义，所以我们可以用归纳法证明语义的性质，并建立这些语义概念
+之间的联系。
+
+\end{document}

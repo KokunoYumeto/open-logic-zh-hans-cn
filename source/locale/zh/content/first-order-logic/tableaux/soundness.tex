@@ -1,0 +1,209 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: soundness.tex
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{tab}{sou}}
+      {\olfileid[zh]{pl}{tab}{sou}}
+      
+\olsection{可靠性}
+
+\begin{explain}
+若一个!!{derivation}系统（例如语义树）不能!!{derive}实际上并不成立的结论，就称
+它\emph{可靠}。因此，可靠性是!!{derivation}系统的一种安全保证。依所考察的
+证明论性质而定，我们希望知道，例如：
+\begin{enumerate}
+\item 每个可!!{derive}的~$!A$ 都\iftag{FOL}{有效}{是重言式}；
+\item 若一个!!{sentence}可从另一些句子!!{derive}，它也是那些句子的后承；
+\item 若一个!!{sentence}集不一致，则它不可满足。
+\end{enumerate}
+这些是!!{derivation}系统的重要性质。若其中任何一项不成立，该系统就有缺陷——
+它会!!{derive}过多结论。因此，建立!!{derivation}系统的可靠性至关重要。
+
+由于这些证明论性质都通过某类闭合!!{tableau}来定义，证明上述 (1)--(3) 必须先证明
+闭合!!{tableau}的某些语义性质。我们先定义!!{signed formula}在结构中得到满足的
+含义，再证明：若一棵!!{tableau}闭合，则没有结构能满足它的全部假设。由此即可把
+(1)--(3) 推为推论。
+\end{explain}
+
+\begin{defn}
+\iftag{FOL}{!!^a{structure}}{!!^a{valuation}}~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
+\emph{满足}!!{signed formula} $\sFmla{\True}{!A}$，当且仅当
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$；它满足
+$\sFmla{\False}{!A}$，当且仅当
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$。$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
+满足!!{signed formula}集~$\Gamma$，当且仅当它满足每个
+$\sFmla{S}{!A} \in \Gamma$。若存在满足~$\Gamma$ 的
+\iftag{FOL}{!!a{structure}}{!!a{valuation}}，就称 $\Gamma$ \emph{可满足}；否则称
+它\emph{不可满足}。
+\end{defn}
+
+\begin{thm}[可靠性]
+  \ollabel{thm:tableau-soundness}
+  若 $\Gamma$ 有一棵闭合!!{tableau}，则 $\Gamma$ 不可满足。
+\end{thm}
+
+\begin{proof}
+称!!{tableau}的一个分支\emph{可满足}，当且仅当该分支上的!!{signed formula}集
+可满足；若一棵!!{tableau}至少含有一个可满足分支\iftag{notFOL}{（satisfiable branch）}{}，就称它可满足。
+
+我们证明：对一棵可满足!!{tableau}应用任一推理规则加以扩展，所得!!{tableau}仍然
+可满足。这样即可证明定理：任何闭合!!{tableau}都是从仅由~$\Gamma$ 中假设组成的
+!!{tableau}出发，经应用推理规则而得。因此，若 $\Gamma$ 可满足，它的任何
+!!{tableau}都可满足。然而，闭合!!{tableau}显然不可满足：每个分支都同时含有
+$\sFmla{\True}{!A}$ 和 $\sFmla{\False}{!A}$，而任何结构都不可能既满足又不满足
+~$!A$。
+
+设有一棵可满足!!{tableau}，即它至少含有一个可满足分支。应用推理规则，或者在一个
+分支上添加!!{signed formula}，或者把一个分支一分为二。若!!{tableau}有一个
+可满足分支未被本次规则应用所扩展，则它在扩展后的!!{tableau}中仍是可满足分支，
+所以扩展后的树仍可满足。因此，只需考察规则应用于可满足分支的情形。
+
+令 $\Gamma$ 为该分支上的!!{signed formula}集，令
+$\sFmla{S}{!A} \in \Gamma$ 为规则所应用的!!{signed formula}。若规则不产生
+分支，就要证明扩展后的分支，即 $\Gamma$ 连同规则结论，仍然可满足。若规则产生
+分支，就要证明所得两个分支中至少一个可满足。
+  
+先考察不产生分支的各种推理。
+\begin{enumerate}
+\item 对 $\sFmla{\True}{\lnot !B} \in \Gamma$ 应用
+  $\TRule{\True}{\lnot}$ 扩展该分支。扩展后的分支含有!!{signed formula}集
+  $\Gamma \cup \{\sFmla{\False}{!B}\}$。设
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$，特别有
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !B}$。因此
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$；也就是说，
+  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ 满足
+  $\sFmla{\False}{!B}$。
+\item 对 $\sFmla{\False}{\lnot !B} \in \Gamma$ 应用
+  $\TRule{\False}{\lnot}$ 扩展该分支：留作习题。
+\item 对 $\sFmla{\True}{!B \land !C} \in \Gamma$ 应用
+  $\TRule{\True}{\land}$ 扩展该分支，得到两个新的!!{signed formula}：
+  $\sFmla{\True}{!B}$ 和 $\sFmla{\True}{!C}$。设
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$，特别有
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B \land !C}$。于是
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ 且
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$。这意味着
+  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ 同时满足
+  $\sFmla{\True}{!B}$ 和 $\sFmla{\True}{!C}$。
+\item 对 $\sFmla{\False}{!B \lor !C} \in \Gamma$ 应用
+  $\TRule{\False}{\lor}$ 扩展该分支：留作习题。
+\item 对 $\sFmla{\False}{!B \lif !C} \in \Gamma$ 应用
+  $\TRule{\False}{\lif}$ 扩展该分支。由此在分支上得到两个新的
+  !!{signed formula}：$\sFmla{\True}{!B}$ 和 $\sFmla{\False}{!C}$。设
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$，特别有
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B \lif !C}$。于是
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ 且
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$。这意味着
+  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ 同时满足
+  $\sFmla{\True}{!B}$ 和 $\sFmla{\False}{!C}$。
+
+\iftag{FOL}{%
+\item 对 $\sFmla{\True}{\lforall[x][!A(x)]} \in \Gamma$ 应用
+  $\TRule{\True}{\lforall}$ 扩展该分支。由此在分支上得到新的!!{signed formula}
+  ~$\sFmla{\True}{!A(t)}$。设 $\Sat{M}{\Gamma}$，特别有
+  $\Sat{M}{\lforall[x][!A(x)]}$。由
+  \olref[syn][sem]{prop:quant-terms}，$\Sat{M}{!A(t)}$。所以 $\Struct{M}$ 满足
+  $\sFmla{\True}{!A(t)}$。
+
+\item 对 $\sFmla{\False}{\lforall[x][!A(x)]} \in \Gamma$ 应用
+  $\TRule{\False}{\lforall}$ 扩展该分支。由此得到新的!!{signed formula}
+  ~$\sFmla{\False}{!A(a)}$，其中 $a$ 是不出现在~$\Gamma$ 中的!!{constant}。
+  由于 $\Gamma$ 可满足，存在 $\Struct{M}$，使 $\Sat{M}{\Gamma}$；特别有
+  $\Sat/{M}{\lforall[x][!A(x)]}$。需要证明
+  $\Gamma \cup \{\sFmla{\False}{!A(a)}\}$ 可满足。为此如下定义合适的
+  ~ $\Struct{M'}$。
+
+  由 \olref[syn][ass]{prop:sat-quant}，$\Sat/{M}{\lforall[x][!A(x)]}$
+  当且仅当对某个 $s$ 有 $\Sat/{M}{!A(x)}[s]$。令 $\Struct{M'}$ 除
+  $\Assign{a}{M'} = s(x)$ 外与 $\Struct{M}$ 完全相同。由于 $a$ 不出现在
+  ~ $\Gamma$ 中，由 \olref[syn][ext]{cor:extensionality-sent}，对任意
+  $\sFmla{\True}{!C} \in \Gamma$ 都有 $\Sat{M'}{!C}$，而对任意
+  $\sFmla{\False}{!C} \in \Gamma$ 都有 $\Sat/{M'}{!C}$。
+
+  由 \olref[syn][ext]{prop:extensionality}，$\Sat/{M'}{!A(x)}[s]$。由
+  \olref[syn][ext]{prop:ext-formulas}，$\Sat/{M'}{!A(a)}[s]$。由于 $!A(a)$
+  是!!{sentence}，由 \olref[syn][ass]{prop:sentence-sat-true}，
+  $\Sat/{M'}{!A(a)}$；也就是说，$\Struct{M'}$ 满足
+  $\sFmla{\False}{!A(a)}$。
+\item 对 $\sFmla{\True}{\lexists[x][!B(x)]} \in \Gamma$ 应用
+  $\TRule{\True}{\lexists}$ 扩展该分支：留作习题。
+\item 对 $\sFmla{\False}{\lexists[x][!B(x)]} \in \Gamma$ 应用
+  $\TRule{\False}{\lexists}$ 扩展该分支：留作习题。}{}
+\end{enumerate}
+现在考察产生分支的各种推理。
+\begin{enumerate}
+\item 对 $\sFmla{\False}{!B \land !C} \in \Gamma$ 应用
+  $\TRule{\False}{\land}$ 扩展该分支。由此得到两个分支：左分支经过
+  $\sFmla{\False}{!B}$ 延伸，右分支经过 $\sFmla{\False}{!C}$ 延伸。设
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$，特别有
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B \land !C}$。于是
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$ 或
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$。在前一种情形，
+  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ 满足 $\sFmla{\False}{!B}$，
+  即满足左分支上的公式；在后一种情形，它满足 $\sFmla{\False}{!C}$，即满足
+  右分支上的公式。
+\item 对 $\sFmla{\True}{!B \lor !C} \in \Gamma$ 应用
+  $\TRule{\True}{\lor}$ 扩展该分支：留作习题。
+\item 对 $\sFmla{\True}{!B \lif !C} \in \Gamma$ 应用
+  $\TRule{\True}{\lif}$ 扩展该分支：留作习题。
+\item 使用 \Cut{} 扩展该分支。由此得到两个分支：一个含有
+  $\sFmla{\True}{!B}$，另一个含有 $\sFmla{\False}{!B}$。由于
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$，且
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$ 或
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$ 二者必居其一，故
+  $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ 满足左、右分支之一。
+\end{enumerate}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+补全 \olref[fol][tab][sou]{thm:tableau-soundness} 的证明。
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+补全 \olref[pl][tab][sou]{thm:tableau-soundness} 的证明。
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+若 $\Proves !A$，则 $!A$ \iftag{FOL}{有效}{是重言式}。
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:entailment-soundness}
+若 $\Gamma \Proves !A$，则 $\Gamma \Entails !A$。
+\end{cor}
+
+\begin{proof}
+  若 $\Gamma \Proves !A$，则对某些 $!B_1$, \dots, $!B_n \in \Gamma$，集合
+  $\{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots,
+  \sFmla{\True}{!B_n}\}$ 有一棵闭合!!{tableau}。由
+  \olref{thm:tableau-soundness}，每个
+  \iftag{FOL}{!!{structure}}{!!{valuation}}~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
+  或使某个 $!B_i$ 为假，或使 $!A$ 为真。因此，若
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$，则也有
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+若 $\Gamma$ 可满足，则它一致。
+\end{cor}
+
+\begin{proof}
+证明其逆否命题。设 $\Gamma$ 不一致。则存在
+$!B_1$, \dots, $!B_n \in \Gamma$，使
+$\{\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}$ 有一棵闭合
+!!{tableau}。由 \olref{thm:tableau-soundness}，不存在
+$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ 能使所有 $i=1$, \dots,~$n$ 都满足
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B_i}$。所以 $\Gamma$ 不可满足。
+\end{proof}
+
+\end{document}

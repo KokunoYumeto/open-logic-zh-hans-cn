@@ -1,5 +1,7 @@
 # 可重复构建
 
+源文件也已解压在本仓库中：主读本在 `source/`（在 `source/locale/zh` 中构建），补充读本在 `supplement80-source/`（在 `supplement80-source/supplement/` 中构建）。The sources are also unpacked in this repository: `source/` and `supplement80-source/`.
+
 单卷阅读器由两份分别构建的 PDF 无损合订：
 
 - 主读本：744 页，642 个单元，SHA-256 `7110ACF6CD9FB3508D37F12842711546D286C18962CD2B20DACDF046AC2B595B`。

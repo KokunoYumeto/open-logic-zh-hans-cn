@@ -1,0 +1,124 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: fixed-point-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{inp}{fix}
+
+\olsection{不动点引理}
+
+\begin{explain}
+不动点引理断言：只要~$\Th{T}$ 扩张~$\Th{Q}$，对任意
+!!{formula}~$!B(x)$，都存在!!a{sentence}~$!A$，使
+$\Th{T}\Proves !A\liff !B(\gn{!A})$。在说谎者句子的情形中，我们希望
+$!A$ 在~$\Th{T}$ 中可证地等价于“$\gn{!A}$ 为假”，也就是断言
+$\Gn{!A}$ 是某个假!!{sentence}的哥德尔数。为了理解证明思路，可以把它
+同 Quine 对~$!A$ 的非形式化释义作比较：
+“‘前置自身引文则产生假话’前置自身引文则产生假话。”先取一个表达式，再把
+该表达式自身的引文放到它前面，由此构成一个句子；这个操作可以称为对该表达式
+作\emph{对角化}，所得结果称为它的对角化。因此，“前置自身引文则产生假话”
+的对角化就是“‘前置自身引文则产生假话’前置自身引文则产生假话。”注意，
+Quine 的说谎者句子不是“产生假话”的对角化，而是“前置自身引文则产生假话”
+的对角化。所以，为了得到说谎者句子而被对角化的那个性质，本身就涉及对角化。
+
+在算术语言中，对只有一个自由变元的!!a{formula}构造引文的做法是：计算它的
+哥德尔数，再把该哥德尔数的标准数码代入自由变元。$!E(x)$ 的对角化是
+$!E(\num n)$，其中~$n=\Gn{!E(x)}$。（从现在起，把
+$\num{\Gn{!E(x)}}$ 简写为~$\gn{!E(x)}$。）因此，若~$!B(x)$ 表示
+“是一个假话”，那么“前置自身引文则产生假话”就是“把自身对角化的哥德尔数
+作为自变量时产生假话”。假如有一个符号~$\Obj{diag}$ 表示函数
+$\fn{diag}(n)$，后者计算哥德尔数为~$n$ 的!!{formula}之对角化的哥德尔数，
+就可以把~$!E(x)$ 写成~$!B(\Obj{diag}(x))$。Quine 的说谎者句子便是它的
+对角化，即~$!E(\gn{!E(x)})$，也就是
+$!B(\Obj{diag}(\gn{!B(\Obj{diag}(x))}))$。当然，此时~$!B(x)$ 可以是
+任意其他性质，同一构造仍然有效。证明不完备性定理时，取~$!B(x)$ 为
+“$x$ 在~$\Th{T}$ 中不是!!{derivable}的”。于是~$!E(x)$ 表示
+“把自身对角化的哥德尔数作为自变量时，产生一个!!a{sentence}，该句在
+$\Th{T}$ 中不是!!{derivable}的”。
+
+为了在~$\Th{T}$ 中把这一思路形式化，需要形式化~$\fn{diag}$。函数
+$\fn{diag}(n)$ 是可计算的，事实上还是原始递归的：若~$n$ 是公式
+$!E(x)$ 的哥德尔数，则~$\fn{diag}(n)$ 返回
+$!E(\gn{!E(x)})$ 的哥德尔数。（回忆，$\gn{!E(x)}$ 是~$!E(x)$ 的
+哥德尔数所对应的标准数码，即~$\num{\Gn{!E(x)}}$。）若~$\Obj{diag}$
+是~$\Th{T}$ 中表示函数~$\fn{diag}$ 的函数符号，就可以取
+\[
+!A\ident !B(\Obj{diag}(\gn{!B(\Obj{diag}(x))})).
+\]
+注意
+\begin{align*}
+\fn{diag}(\Gn{!B(\Obj{diag}(x))}) & =
+\Gn{!B(\Obj{diag}(\gn{!B(\Obj{diag}(x))}))} \\
+& = \Gn{!A}.
+\end{align*}
+假设~$\Th{T}$ 能!!{derive}
+\[
+\eq[\Obj{diag}(\gn{!B(\Obj{diag}(x))})][\gn{!A}],
+\]
+它就能!!{derive}
+$!B(\Obj{diag}(\gn{!B(\Obj{diag}(x))}))\liff !B(\gn{!A})$。
+而左边按定义正是~$!A$。
+
+当然，一般而言~$\Obj{diag}$ 并不是~$\Th{T}$ 的函数符号，更不是
+$\Th{Q}$ 的函数符号。不过，由于~$\fn{diag}$ 可计算，它在~$\Th{Q}$ 中
+可由某个公式~$!D_{\fn{diag}}(x,y)$ \emph{表示}。所以，不写
+$!B(\Obj{diag}(x))$，而写
+$\lexists[y][(!D_{\fn{diag}}(x,y)\land !B(y))]$。除此之外，上面勾勒的
+证明仍然成立；事实上，在~$\Th{Q}$ 中就已经成立。
+\end{explain}
+
+\begin{lem}
+\ollabel{lem:fixed-point} 设~$!B(x)$ 是仅有一个自由变元~$x$ 的任意
+公式。则存在句子~$!A$，使
+$\Th{Q}\Proves !A\liff !B(\gn{!A})$。
+\end{lem}
+
+\begin{proof}
+给定~$!B(x)$，令~$!E(x)$ 为公式
+$\lexists[y][(!D_{\fn{diag}}(x,y)\land !B(y))]$，并令~$!A$ 为它的
+对角化，也就是公式~$!E(\gn{!E(x)})$。
+
+由于~$!D_{\fn{diag}}$ 表示~$\fn{diag}$，并且
+$\fn{diag}(\Gn{!E(x)})=\Gn{!A}$，$\Th{Q}$ 能!!{derive}
+\begin{align}
+  & !D_{\fn{diag}}(\gn{!E(x)}, \gn{!A}) \ollabel{repdiag1} \\
+  & \lforall[y][(!D_{\fn{diag}}(\gn{!E(x)},y) \lif
+  \eq[y][\gn{!A}])]. \ollabel{repdiag2}
+\end{align}
+下面证明~$\Th{Q}\Proves !A\liff !B(\gn{!A})$。这里只使用逻辑和
+$\Th{Q}$ 中!!{derivable}的事实，作非形式化论证。
+
+先设~$!A$，即~$!E(\gn{!E(x)})$。回到~$!E(x)$ 的定义可知，
+$!E(\gn{!E(x)})$ 正是
+\[
+\lexists[y][(!D_{\fn{diag}}(\gn{!E(x)},y) \land !B(y))].
+\]
+取这样的~$y$。由~$!D_{\fn{diag}}(\gn{!E(x)},y)$ 和
+\olref{repdiag2}，得到~$\eq[y][\gn{!A}]$；所以由~$!B(y)$ 得
+$!B(\gn{!A})$。
+
+再设~$!B(\gn{!A})$。由\olref{repdiag1}，
+\begin{align*}
+& !D_{\fn{diag}}(\gn{!E(x)}, \gn{!A}) \land !B(\gn{!A}).
+\intertext{因此}
+& \lexists[y][(!D_{\fn{diag}}(\gn{!E(x)},y) \land !B(y))].
+\end{align*}
+而这正是~$!E(\gn{!E(x)})$，也就是~$!A$。
+\end{proof}
+
+\begin{digress}
+应把这个证明同可计算性理论中的不动点引理证明作比较。这里要用自身定义一个
+\emph{陈述}，那里则要用自身定义一个\emph{函数}；除这一差别外，两者实际
+采用同一个思路。
+\end{digress}
+
+\begin{prob}
+若!!^a{formula}~$!A(x)$ 满足：对所有!!{sentence}~$!B$ 都有
+$\Th{Q}\Proves !B\liff !A(\gn{!B})$，就称它为一个\emph{真定义}。
+利用不动点引理证明：任何!!{formula}都不是真定义。
+\end{prob}
+
+\end{document}

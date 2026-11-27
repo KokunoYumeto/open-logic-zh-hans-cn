@@ -1,0 +1,152 @@
+% Part: intuitionistic-logic
+% Chapter: soundness-completeness
+% Section: soundness-nd
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{int}{sc}{snd}
+
+\olsection{自然演绎的可靠性}
+
+现在证明自然演绎相对于关系语义的可靠性；也就是说，如果!!a{formula}可由一组
+假设!!{derivable}，那么这组假设蕴涵该!!{formula}。
+
+\begin{thm}[可靠性]
+  \ollabel{thm:soundness}
+  如果~$\Gamma \Proves !A$，那么~$\Gamma \Entails !A$。
+\end{thm}
+
+\begin{proof}
+  证明：如果~$\Gamma \Proves !A$，那么~$\Gamma \Entails !A$。
+  对从~$\Gamma$ 得到~$!A$ 的!!{derivation}作归纳。
+  
+  \begin{enumerate}
+  \item 如果!!{derivation}只由假设~$!A$ 构成，就有~$!A \Proves !A$，
+    而需要证明~$!A \Entails !A$。假设~$\mSat{M}{!A}[w]$；那么当然仍有
+    $\mSat{M}{!A}[w]$。
+
+  \item !!{derivation}以~$\Intro{\land}$ 结束：
+    \iftag{probAnd}{练习。}{两个前提的!!{derivation}分别从
+      !!{undischarged}假设~$\Gamma$ 得到~$!B$，以及从
+      !!{undischarged}假设~$\Delta$ 得到~$!C$；所以
+      $\Gamma \Proves !B$ 且~$\Delta \Proves !C$。由归纳假设，
+      $\Gamma \Entails !B$ 且~$\Delta \Entails !C$。整个
+      !!{derivation}的!!{undischarged}假设是~$\Gamma$ 与~$\Delta$
+      合在一起，故须证明~$\Gamma \cup \Delta \Entails !B \land !C$。
+      假设~$\mSat{M}{\Gamma \cup \Delta}[w]$，便有
+      $\mSat{M}{\Gamma}[w]$。由~$\Gamma \Entails !B$ 得
+      $\mSat{M}{!B}[w]$。同理，$\mSat{M}{!C}[w]$。因此
+      $\mSat{M}{!B \land !C}[w]$。}
+
+  \item !!{derivation}以~$\Elim{\land}$ 结束：
+    \iftag{probAnd}{练习。}{前提~$!B \land !C$ 的!!{derivation}从
+      !!{undischarged}假设~$\Gamma$ 出发，所以
+      $\Gamma \Proves !B \land !C$。由归纳假设，
+      $\Gamma \Entails !B \land !C$。需要证明~$\Gamma \Entails !B$。
+      假设~$\mSat{M}{\Gamma}[w]$。由~$\Gamma \Entails !B \land !C$
+      得~$\mSat{M}{!B \land !C}[w]$，从而~$\mSat{M}{!B}[w]$。
+      如果~$\Elim\land$ 的结论是~$!C$，同理可得
+      $\Gamma \Entails !C$。}
+
+  \item !!{derivation}以~$\Intro{\lor}$ 结束：
+    \iftag{probOr}{练习。}{假设前提是~$!B$，且以~$!B$ 结束的
+      !!{derivation}的!!{undischarged}假设为~$\Gamma$。于是
+      $\Gamma \Proves !B$，由归纳假设~$\Gamma \Entails !B$。需要证明
+      $\Gamma \Entails !B \lor !C$。假设~$\mSat{M}{\Gamma}[w]$。
+      由~$\Gamma \Entails !B$ 得~$\mSat{M}{!B}[w]$，从而
+      $\mSat{M}{!B \lor !C}[w]$。如果前提是~$!C$，同理先得
+      $\Gamma \Entails !C$，再得~$\mSat{M}{!B \lor !C}[w]$，故仍有
+      $\Gamma \Entails !B \lor !C$。}
+    
+  \item !!{derivation}以~$\Elim{\lor}$ 结束：
+    \iftag{probOr}{练习。}{以三个前提结束的!!{derivation}分别是：
+      从!!{undischarged}假设~$\Gamma$ 得到~$!B \lor !C$；
+      从!!{undischarged}假设~$\Delta_1 \cup \{!B\}$ 得到~$!D$；
+      从!!{undischarged}假设~$\Delta_2 \cup \{!C\}$ 得到~$!D$。
+      因而
+      $\Gamma \Proves !B \lor !C$、
+      $\Delta_1 \cup \{!B\} \Proves !D$，以及
+      $\Delta_2 \cup \{!C\} \Proves !D$。由归纳假设，
+      $\Gamma \Entails !B \lor !C$、
+      $\Delta_1 \cup \{!B\} \Entails !D$，以及
+      $\Delta_2 \cup \{!C\} \Entails !D$。需要证明
+      $\Gamma \cup \Delta_1 \cup \Delta_2 \Entails !D$。
+
+    假设~$\mSat{M}{\Gamma \cup \Delta_1 \cup \Delta_2}[w]$。于是
+    $\mSat{M}{\Gamma}[w]$；由~$\Gamma \Entails !B \lor !C$ 得
+    $\mSat{M}{!B \lor !C}[w]$。按照~$\mSat{M}{}$ 的定义，
+    $\mSat{M}{!B}[w]$ 或~$\mSat{M}{!C}[w]$。分类讨论：
+    (a)~$\mSat{M}{!B}[w]$。于是
+    $\mSat{M}{\Delta_1 \cup \{!B\}}[w]$。由
+    $\Delta_1 \cup \{!B\} \Entails !D$ 得~$\mSat{M}{!D}[w]$。
+    (b)~$\mSat{M}{!C}[w]$。于是
+    $\mSat{M}{\Delta_2 \cup \{!C\}}[w]$。由
+    $\Delta_2 \cup \{!C\} \Entails !D$ 得~$\mSat{M}{!D}[w]$。
+    所以两种情形下都有~$\mSat{M}{!D}[w]$，正是所需。}
+
+  \item !!{derivation}以~$\Intro{\lif}$ 结束，结论为~$!B\lif !C$。
+    前提为~$!C$，而以此前提结束的!!{derivation}含有
+    !!{undischarged}假设~$\Gamma \cup \{!B\}$。因此
+    $\Gamma \cup \{!B\} \Proves !C$；由归纳假设，
+    $\Gamma \cup \{!B\} \Entails !C$。需要证明
+    $\Gamma \Entails !B \lif !C$。
+
+    假设~$\mSat{M}{\Gamma}[w]$。需要证明：对每个满足~$Rww'$ 的~$w'$，
+    如果~$\mSat{M}{!B}[w']$，那么~$\mSat{M}{!C}[w']$。故假设
+    $Rww'$ 且~$\mSat{M}{!B}[w']$。由
+    \olref[sem][rel]{prop:true-monotonic}，$\mSat{M}{\Gamma}[w']$。
+    再由~$\Gamma \cup \{!B\} \Entails !C$ 得
+    $\mSat{M}{!C}[w']$，正是所需。
+
+  \item !!{derivation}以~$\Elim{\lif}$ 结束，结论为~$!C$。两个前提是
+    $!B \lif !C$ 与~$!B$，其!!{derivation}分别从!!{undischarged}假设
+    $\Gamma$、$\Delta$ 出发。因此~$\Gamma \Proves !B \lif !C$ 且
+    $\Delta \Proves !B$。由归纳假设，
+    $\Gamma \Entails !B \lif !C$ 且~$\Delta \Entails !B$。需要证明
+    $\Gamma \cup \Delta \Entails !C$。
+
+    假设~$\mSat{M}{\Gamma \cup \Delta}[w]$。由
+    $\mSat{M}{\Gamma}[w]$ 与~$\Gamma \Entails !B \lif !C$ 得
+    $\mSat{M}{!B \lif !C}[w]$。按照定义，这意味着对每个满足~$Rww'$
+    的~$w'$，如果~$\mSat{M}{!B}[w']$，就有~$\mSat{M}{!C}[w']$。
+    由于~$R$ 自反，$w$ 是满足~$Rww'$ 的~$w'$ 之一；所以如果
+    $\mSat{M}{!B}[w]$，就有~$\mSat{M}{!C}[w]$。又由
+    $\mSat{M}{\Delta}[w]$ 与~$\Delta \Entails !B$ 得
+    $\mSat{M}{!B}[w]$。因此~$\mSat{M}{!C}[w]$，正是所需。
+
+  \item !!{derivation}以~$\FalseInt$ 结束，结论为~$!A$。前提是
+    $\lfalse$，而此前提的!!{derivation}含有的!!{undischarged}假设为
+    $\Gamma$。于是~$\Gamma \Proves \lfalse$；由归纳假设，
+    $\Gamma \Entails \lfalse$。需要证明~$\Gamma \Entails !A$。
+
+    使用反证法。如果~$\Gamma \Entails/ !A$，就存在模型~$\mModel{M}$
+    和世界~$w$，使得~$\mSat{M}{\Gamma}[w]$ 且
+    $\mSat/{M}{!A}[w]$。由~$\Gamma \Entails \lfalse$ 得
+    $\mSat{M}{\lfalse}[w]$。但这是不可能的，因为按定义
+    $\mSat/{M}{\lfalse}[w]$。所以~$\Gamma \Entails !A$。
+  \item !!{derivation}以~$\Intro\lnot$ 结束：练习。
+  \item !!{derivation}以~$\Elim\lnot$ 结束：练习。
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  完成~\olref[int][sc][snd]{thm:soundness} 的证明。在~$\Intro\lnot$ 与
+  $\Elim\lnot$ 两种情形中，使用
+  \olref[int][sem][rel]{defn:true-at-w} 中
+  $\mSat{M}{\lnot !A}[w]$ 的定义；也就是说，不要把~$\lnot !A$ 当作由
+  $!A \lif \lfalse$ 定义出来的。
+\end{prob}
+
+\begin{prob}
+  证明下列!!{formula}在直觉主义逻辑中不可!!{derivable}：
+  \begin{enumerate}
+    \item $(!A \lif !B) \lor (!B \lif !A)$
+    \item $(\lnot\lnot !A \lif !A) \lif (!A \lor \lnot !A)$
+    \item $(!A \lif !B \lor !C) \lif \bigl((!A \lif !B)\lor(!A \lif !C)\bigr)$
+  \end{enumerate}
+\end{prob}
+
+\end{document}
+

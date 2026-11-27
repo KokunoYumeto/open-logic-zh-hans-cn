@@ -1,0 +1,35 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: partial-recursive-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{ldf}{par}
+\olsection{部分递归函数是\usetoken{S}{lambda definable}的}
+
+部分递归函数是从基本函数出发，通过复合、原始递归与无界极小化所得的函数。
+它们与一般递归函数的区别在于：无界搜索所用的函数不要求正规。去掉正规性要求
+以后，通过极小化定义的函数可能在某些输入处无定义。
+
+乍看之下，证明所有（全）一般递归函数都是~!!{lambda definable}的方法似乎也能
+证明所有部分递归函数都是~!!{lambda definable}。例如，若项~$F$ 与~$G$ 分别
+!!{lambda define}~$f$ 与~$g$，则~$f$ 与~$g$ 的复合可由
+$\lambd[x][F(Gx)]$ !!{lambda defined}。但是，当这些函数为部分函数时，这种
+做法会遇到问题。若~$g(x)$ 无定义，即~$Gx$ 没有范式，那么在许多情况下
+$F(Gx)$ 也没有范式，这正是我们想要的结果。可是，取
+$F=\lambd[x][\lambd[y][y]]$：归约可以先收缩最外层可约式，直接丢弃参数
+$Gx$，而不必先把~$Gx$ 归约到范式。因此，即使~$Gx$ 没有范式，
+$F(Gx)$ 仍有范式~$\lambd[y][y]$。
+
+这个问题并非无法克服。确有办法~!!{lambda define} 所有部分递归函数，并让无
+定义的值由没有范式的项表示。不过，这些办法比我们处理一般递归函数时所用的
+方法更复杂，也不那么直观。这里仅记下定理而略去证明：
+
+\begin{thm}
+  所有部分递归函数都是~!!{lambda definable}。
+\end{thm}
+
+\end{document}
+

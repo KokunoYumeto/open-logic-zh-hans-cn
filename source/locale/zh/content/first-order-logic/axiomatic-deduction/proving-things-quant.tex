@@ -1,0 +1,36 @@
+% Part: first-order-logic 
+% Chapter: axiomatic-deduction 
+% Section: proving-things-quant
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{axd}{prq}
+
+\olsection{含量词的\usetoken{P}{derivation}}
+
+\begin{ex}
+给出 $(\lforall[x][!A(x)] \land \lforall[y][!B(y)]) \lif
+\lforall[x][(!A(x) \land !B(x))]$ 的!!a{derivation}。
+
+首先注意，
+\begin{align*}
+  (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[x][!A(x)]\\
+  \intertext{是 \olref[prp]{ax:land1} 的一个实例，而}
+  \lforall[x][!A(x)] & \lif !A(a) \\
+  \intertext{是 \olref[qua]{ax:q1} 的一个实例。因此，由 \olref[pro]{prop:chain} 可知}
+  (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif !A(a) \\
+  \intertext{可!!{derive}。同样，由于}
+  (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[y][!B(y)] \qquad\text{且}\\
+    \lforall[y][!B(y)] & \lif !B(a)\\
+    \intertext{分别是 \olref[prp]{ax:land2} 和 \olref[qua]{ax:q1} 的实例，故}
+    (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif !B(a)\\
+    \intertext{由 \olref[pro]{prop:chain} 可推导。再使用 \olref[prp]{ax:land3} 的适当实例并应用两次~\MP，可得}
+    (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif (!A(a) \land !B(a))\\
+    \intertext{可推导。现在应用 \QR{}，得到}
+(\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[x][(!A(x) \land !B(x))].
+\end{align*}
+\end{ex}
+
+\end{document}

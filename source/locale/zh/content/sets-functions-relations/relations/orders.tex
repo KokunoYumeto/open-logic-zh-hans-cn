@@ -1,0 +1,144 @@
+% Part: sets-functions-relations
+% Chapter: relations
+% Section: orders
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{rel}{ord}
+\olsection{序}
+
+\begin{explain}
+在许多比较中，我们会说某些对象在某方面“小于”“等于”或“大于”另一些对象。
+这些比较涉及\emph{序}关系。不过，序关系有不同种类。例如，有些序要求任意两个
+对象都可比较，有些则不要求；有些包含恒等情形（如~$\le$），有些排除恒等情形
+（如~$<$）。因此，建立一套分类会很有帮助。
+\end{explain}
+
+\begin{defn}[预序]
+既自反又传递的关系称为\emph{预序}（preorder）。
+\end{defn}
+
+\begin{defn}[偏序]
+同时又反对称的预序称为\emph{偏序}（partial order）。
+\end{defn}
+
+\begin{defn}[线序]\ollabel{def:linearorder}
+同时又连通的偏序称为\emph{全序}（total order）或\emph{线序}（linear order）。
+\end{defn}
+
+\begin{ex}
+每个线序都是偏序，每个偏序都是预序，但反过来都不成立。$A$ 上的全关系是
+预序，因为它自反且传递。但是，若 $A$ 含有不止一个 !!{element}，全关系就不
+反对称，因而不是偏序。
+\end{ex}
+
+\begin{ex}
+考虑~$\Bin^*$ 上的\emph{长度不超过}关系 $\preccurlyeq$：
+$x\preccurlyeq y$ 当且仅当 $\len{x}\le\len{y}$。这是预序（自反且传递），
+甚至还是连通的，但它不是偏序，因为它不反对称。例如，
+$01\preccurlyeq 10$ 且 $10\preccurlyeq 01$，但 $01\neq 10$。
+\end{ex}
+
+\begin{ex}
+集合族上的关系 $\subseteq$ 是一个重要的偏序。一般而言，它不是线序：若
+$a\neq b$，考察
+$\Pow{\{a,b\}}=\{\emptyset,\{a\},\{b\},\{a,b\}\}$，就会发现
+$\{a\}\nsubseteq\{b\}$、$\{a\}\neq\{b\}$，并且
+$\{b\}\nsubseteq\{a\}$。
+\end{ex}
+
+\begin{ex}
+\emph{整除}关系给出了一个不是线序的偏序。对整数 $n$ 和~$m$，记 $n\mid m$
+表示 $n$ 整除 $m$，也就是当且仅当存在整数~$k$ 使 $m=kn$。在~$\Nat$ 上，
+整除关系是偏序，但不是线序；例如，$2\nmid 3$ 且 $3\nmid 2$。若把整除看作
+$\Int$ 上的关系，它就只是预序，因为它不反对称：$1\mid -1$ 且
+$-1\mid 1$，但 $1\neq -1$。
+\end{ex}
+
+\begin{ex}
+序列集合~$A^*$ 上的\emph{延伸}关系（extension relation）定义如下：$s\sqsubseteq s'$ 当且仅当
+$s=\emptyseq$（空序列（empty sequence）），或 $s=s'$，或
+$s=\tuple{s_1,\dots,s_n}$ 且
+$s'=\tuple{s_1,\dots,s_n,s_{n+1},\dots,s_m}$。若 $s\sqsubseteq s'$，
+也称 $s$ 是~$s'$ 的一个\emph{初始段}（initial segment）。$A^*$ 上的延伸关系是偏序，但不是
+线序。例如，若 $a\neq b$，则 $ab\not\sqsubseteq ba$ 且
+$ba\not\sqsubseteq ab$。
+\end{ex}
+
+\begin{defn}[严格序]
+反自反、非对称且传递的关系称为\emph{严格序}。
+\end{defn}
+
+\begin{defn}[严格线序]\ollabel{def:strictlinearorder}
+同时又连通的严格序称为\emph{严格全序}或\emph{严格线序}（strict linear order）。
+\end{defn}
+
+\begin{ex}
+$\le$ 是与严格线序~$<$ 对应的线序。$\subseteq$ 是与严格序~$\subsetneq$
+对应的偏序。
+\end{ex}
+
+把对角线 $\Id{A}$，也就是所有有序对~$\tuple{x,x}$，加入 $A$ 上任意严格序
+$R$，就能得到一个偏序。（这称为~$R$ 的\emph{自反闭包}（reflexive closure）。）反过来，从偏序中
+去掉~$\Id{A}$ 就能得到严格序。下面两个结果把这一点精确化。
+
+\begin{prop}\ollabel{prop:stricttopartial}
+若 $R$ 是~$A$ 上的严格序，则 $R^+=R\cup\Id{A}$ 是偏序。此外，若 $R$
+是严格线序，则 $R^+$ 是线序。
+\end{prop}
+
+\begin{proof}
+设 $R$ 是严格序，即 $R\subseteq A^2$，并且 $R$ 反自反、非对称且传递。
+令 $R^+=R\cup\Id{A}$。需要证明 $R^+$ 自反、反对称且传递。
+
+$R^+$ 显然自反，因为对所有 $x\in A$，都有
+$\tuple{x,x}\in\Id{A}\subseteq R^+$。
+
+为证明 $R^+$ 反对称，用反证法（proof by contradiction）假设 $R^+xy$ 和 $R^+yx$ 成立，但
+$x\neq y$。由于 $\tuple{x,y}\in R\cup\Id{A}$，而
+$\tuple{x,y}\notin\Id{A}$，必有 $\tuple{x,y}\in R$，即 $Rxy$。类似地，
+有~$Ryx$。这与 $R$ 非对称的假设矛盾。
+
+为证明传递性，假设 $R^+xy$ 和 $R^+yz$ 成立。若
+$\tuple{x,y}\in R$ 且 $\tuple{y,z}\in R$，则由~$R$ 的传递性可得
+$\tuple{x,z}\in R$。否则，或者 $\tuple{x,y}\in\Id{A}$，即 $x=y$；
+或者 $\tuple{y,z}\in\Id{A}$，即 $y=z$。在第一种情形中，根据假设有
+$R^+yz$，再由 $x=y$ 得 $R^+xz$。第二种情形类似。无论哪种情形都有
+$R^+xz$，所以 $R^+$ 也传递。
+
+再看“此外”部分。假设 $R$ 还连通。那么对所有 $x\neq y$，都有 $Rxy$
+或~$Ryx$，即 $\tuple{x,y}\in R$ 或 $\tuple{y,x}\in R$。由于
+$R\subseteq R^+$，这一性质对 $R^+$ 仍成立，所以 $R^+$ 也连通。
+\end{proof}
+
+\begin{prop}\ollabel{prop:partialtostrict}
+若 $R$ 是~$A$ 上的偏序，则 $R^-=R\setminus\Id{A}$ 是严格序。此外，若
+$R$ 是线序，则 $R^-$ 是严格线序。
+\end{prop}
+
+\begin{proof}
+留作习题。
+\end{proof}
+
+\begin{prob}
+证明 \olref[sfr][rel][ord]{prop:partialtostrict}。
+\end{prob}
+
+下面的简单结果说明严格线序满足一种类似外延性的性质。
+
+\begin{prop}\ollabel{prop:extensionality-strictlinearorders}
+若 $<$ 是 $A$ 上的严格线序，则
+\[
+  (\forall a, b \in A)((\forall x \in A)(x < a \liff x < b) \lif a = b).
+\]
+\end{prop}
+
+\begin{proof}
+假设 $(\forall x\in A)(x<a\liff x<b)$。若 $a<b$，则 $a<a$，这与 $<$
+反自反矛盾；因此 $a\nless b$。完全类似地，$b\nless a$。由于 $<$ 连通，
+所以 $a=b$。
+\end{proof}
+
+\end{document}

@@ -1,0 +1,212 @@
+{
+  "schema": "openlogic-supplement-build-repairs/v1",
+  "policy": "Frozen English and inherited Chinese masters remain unchanged. These source-addressed repairs apply only to the separate supplement overlay and must ship with its evidence.",
+  "replacements": [
+    {
+      "id": "OLSUP-R001",
+      "path": "content/sets-functions-relations/inductive-defs-proofs/introduction.tex",
+      "source_sha256": "0A3327920DB03385BCAE0062435654FD82227D5E622E87F4194628DE4FDBDDDA",
+      "target_sha256": "CBB499E60CAF558875759314A261B529FCD2B58E7C6DF75AB90F1009B16DDD3D",
+      "old": "!!^a",
+      "new": "!A",
+      "count": 16,
+      "evidence": "Source and target use this malformed sequence as a formula metavariable paired with !B. open-logic-tokenize.sty interprets !!^a as capitalized article syntax requiring a text-token argument; it consumes the following math delimiter and aborts at target line 80. !A is the ordinary formula metavariable notation. All sixteen loci represent the same metavariable.",
+      "confidence": "high; explicit source-token repair, not a prose translation change"
+    },
+    {
+      "id": "OLSUP-R002",
+      "path": "content/second-order-logic/syntax-and-semantics/language-of-sol.tex",
+      "source_sha256": "B334D1A0DECDC9DED917DC1B9B5E49DFAFC14C67949233C912F7B19B432121D8",
+      "target_sha256": "BA65C0D91A6EAAB1CB5ADFA989F6754526AE3593B29196C4B7386D49E9AFCAE4",
+      "old": "!!{sentences}",
+      "new": "!!{sentence}",
+      "count": 1,
+      "evidence": "The configured canonical key is sentence; sentences is undefined in the tokenizer. Chinese token forms have no plural suffix. The plural meaning is preserved by the Chinese paragraph.",
+      "confidence": "high"
+    },
+    {
+      "id": "OLSUP-R003",
+      "path": "content/first-order-logic/completeness/maximally-consistent-sets.tex",
+      "source_sha256": "C369885C6575D5106D042C4DA0ECA79B3BECE0E49DCAF1E165D27691343CA82C",
+      "target_sha256": "8DE5814C58C371524DDCCC306751307E95557E49866BAB3FCDCADAD44B2F1480",
+      "old": "\\tagrefs{prfSC/{fol:seq:prv:prop:provability-contr},prfND/{fol:ntd:prv:prop:provability-contr}}",
+      "new": "\\olref[fol][axd][prv]{prop:provability-contr}",
+      "count": 1,
+      "evidence": "Bind to the identical provability property explicitly stated in this supplement's preceding axiomatic-deduction unit, read and compared directly. Original tagrefs omits prfAX and produces an empty reference in the axiomatic context; other proof-system labels also have known namespace drift. This is a disclosed supplement-specific reference adaptation, not an upstream source mutation.",
+      "confidence": "high"
+    },
+    {
+      "id": "OLSUP-R004",
+      "path": "content/first-order-logic/completeness/maximally-consistent-sets.tex",
+      "source_sha256": "C369885C6575D5106D042C4DA0ECA79B3BECE0E49DCAF1E165D27691343CA82C",
+      "target_sha256": "8DE5814C58C371524DDCCC306751307E95557E49866BAB3FCDCADAD44B2F1480",
+      "old": "\\tagrefs{prfSC/{fol:seq:prv:prop:provability-exhaustive},prfND/{fol:ntd:prv:prop:provability-exhaustive}}",
+      "new": "\\olref[fol][axd][prv]{prop:provability-exhaustive}",
+      "count": 1,
+      "evidence": "Bind to the identical provability property explicitly stated in this supplement's preceding axiomatic-deduction unit, read and compared directly. Original tagrefs omits prfAX and produces an empty reference in the axiomatic context; other proof-system labels also have known namespace drift. This is a disclosed supplement-specific reference adaptation, not an upstream source mutation.",
+      "confidence": "high"
+    },
+    {
+      "id": "OLSUP-R005",
+      "path": "content/first-order-logic/completeness/maximally-consistent-sets.tex",
+      "source_sha256": "C369885C6575D5106D042C4DA0ECA79B3BECE0E49DCAF1E165D27691343CA82C",
+      "target_sha256": "8DE5814C58C371524DDCCC306751307E95557E49866BAB3FCDCADAD44B2F1480",
+      "old": "\\tagrefs{prfSC/{fol:seq:prv:prop:provability-land-left},prfND/{fol:ntd:prv:prop:provability-land-left}}",
+      "new": "\\olref[fol][axd][prv]{prop:provability-land-left}",
+      "count": 1,
+      "evidence": "Bind to the identical provability property explicitly stated in this supplement's preceding axiomatic-deduction unit, read and compared directly. Original tagrefs omits prfAX and produces an empty reference in the axiomatic context; other proof-system labels also have known namespace drift. This is a disclosed supplement-specific reference adaptation, not an upstream source mutation.",
+      "confidence": "high"
+    },
+    {
+      "id": "OLSUP-R006",
+      "path": "content/first-order-logic/completeness/maximally-consistent-sets.tex",
+      "source_sha256": "C369885C6575D5106D042C4DA0ECA79B3BECE0E49DCAF1E165D27691343CA82C",
+      "target_sha256": "8DE5814C58C371524DDCCC306751307E95557E49866BAB3FCDCADAD44B2F1480",
+      "old": "\\tagrefs{prfSC/{fol:seq:prv:prop:provability-land-right},prfND/{fol:ntd:prv:prop:provability-land-right}}",
+      "new": "\\olref[fol][axd][prv]{prop:provability-land-right}",
+      "count": 1,
+      "evidence": "Bind to the identical provability property explicitly stated in this supplement's preceding axiomatic-deduction unit, read and compared directly. Original tagrefs omits prfAX and produces an empty reference in the axiomatic context; other proof-system labels also have known namespace drift. This is a disclosed supplement-specific reference adaptation, not an upstream source mutation.",
+      "confidence": "high"
+    },
+    {
+      "id": "OLSUP-R007",
+      "path": "content/first-order-logic/completeness/maximally-consistent-sets.tex",
+      "source_sha256": "C369885C6575D5106D042C4DA0ECA79B3BECE0E49DCAF1E165D27691343CA82C",
+      "target_sha256": "8DE5814C58C371524DDCCC306751307E95557E49866BAB3FCDCADAD44B2F1480",
+      "old": "\\tagrefs{prfSC/{fol:seq:prv:prop:provability-lor-left},prfND/{fol:ntd:prv:prop:provability-lor-left}}",
+      "new": "\\olref[fol][axd][prv]{prop:provability-lor-left}",
+      "count": 1,
+      "evidence": "Bind to the identical provability property explicitly stated in this supplement's preceding axiomatic-deduction unit, read and compared directly. Original tagrefs omits prfAX and produces an empty reference in the axiomatic context; other proof-system labels also have known namespace drift. This is a disclosed supplement-specific reference adaptation, not an upstream source mutation.",
+      "confidence": "high"
+    },
+    {
+      "id": "OLSUP-R008",
+      "path": "content/first-order-logic/completeness/maximally-consistent-sets.tex",
+      "source_sha256": "C369885C6575D5106D042C4DA0ECA79B3BECE0E49DCAF1E165D27691343CA82C",
+      "target_sha256": "8DE5814C58C371524DDCCC306751307E95557E49866BAB3FCDCADAD44B2F1480",
+      "old": "\\tagrefs{prfSC/{fol:seq:prv:prop:provability-lor-right},prfND/{fol:ntd:prv:prop:provability-lor-right}}",
+      "new": "\\olref[fol][axd][prv]{prop:provability-lor-right}",
+      "count": 1,
+      "evidence": "Bind to the identical provability property explicitly stated in this supplement's preceding axiomatic-deduction unit, read and compared directly. Original tagrefs omits prfAX and produces an empty reference in the axiomatic context; other proof-system labels also have known namespace drift. This is a disclosed supplement-specific reference adaptation, not an upstream source mutation.",
+      "confidence": "high"
+    },
+    {
+      "id": "OLSUP-R009",
+      "path": "content/first-order-logic/completeness/maximally-consistent-sets.tex",
+      "source_sha256": "C369885C6575D5106D042C4DA0ECA79B3BECE0E49DCAF1E165D27691343CA82C",
+      "target_sha256": "8DE5814C58C371524DDCCC306751307E95557E49866BAB3FCDCADAD44B2F1480",
+      "old": "\\tagrefs{prfSC/{fol:seq:prv:prop:provability-mp},prfND/{fol:ntd:prv:prop:provability-mp}}",
+      "new": "\\olref[fol][axd][prv]{prop:provability-mp}",
+      "count": 1,
+      "evidence": "Bind to the identical provability property explicitly stated in this supplement's preceding axiomatic-deduction unit, read and compared directly. Original tagrefs omits prfAX and produces an empty reference in the axiomatic context; other proof-system labels also have known namespace drift. This is a disclosed supplement-specific reference adaptation, not an upstream source mutation.",
+      "confidence": "high"
+    },
+    {
+      "id": "OLSUP-R010",
+      "path": "content/first-order-logic/completeness/maximally-consistent-sets.tex",
+      "source_sha256": "C369885C6575D5106D042C4DA0ECA79B3BECE0E49DCAF1E165D27691343CA82C",
+      "target_sha256": "8DE5814C58C371524DDCCC306751307E95557E49866BAB3FCDCADAD44B2F1480",
+      "old": "\\tagrefs{prfSC/{fol:seq:prv:prop:provability-lif},prfND/{fol:ntd:prv:prop:provability-lif}}",
+      "new": "\\olref[fol][axd][prv]{prop:provability-lif}",
+      "count": 2,
+      "evidence": "Bind to the identical provability property explicitly stated in this supplement's preceding axiomatic-deduction unit, read and compared directly. Original tagrefs omits prfAX and produces an empty reference in the axiomatic context; other proof-system labels also have known namespace drift. This is a disclosed supplement-specific reference adaptation, not an upstream source mutation.",
+      "confidence": "high"
+    },
+    {
+      "id": "OLSUP-R011",
+      "path": "content/model-theory/basics/nonstandard-arithmetic.tex",
+      "source_sha256": "DD7B887E3D6DE8666302D81E5049E5DE34C22701B3FBCC2AD33CB2F29A0B8948",
+      "target_sha256": "92F520C110864D6BEBA05CA6C01C023E0418466ACF5E4CB2F1C551C6E6735229",
+      "old": "\\olref[iso]{thm:isom}",
+      "new": "\\OLMainRef{iso}",
+      "count": 1,
+      "evidence": "The exact corresponding source theorem and current main PDF were read. Main PDF SHA D1A7B35482973E6AEAF7FACFEB54E27870B407F069685B5309CD8BA04BF97F35: iso=Theorem25.9 physical286, dlo=Theorem25.26 physical290, sem=Proposition7.20 physical89. External links target this immutable release.",
+      "confidence": "high"
+    },
+    {
+      "id": "OLSUP-R012",
+      "path": "content/model-theory/basics/nonstandard-arithmetic.tex",
+      "source_sha256": "DD7B887E3D6DE8666302D81E5049E5DE34C22701B3FBCC2AD33CB2F29A0B8948",
+      "target_sha256": "92F520C110864D6BEBA05CA6C01C023E0418466ACF5E4CB2F1C551C6E6735229",
+      "old": "\\olref[dlo]{thm:cantorQ}",
+      "new": "\\OLMainRef{dlo}",
+      "count": 1,
+      "evidence": "The exact corresponding source theorem and current main PDF were read. Main PDF SHA D1A7B35482973E6AEAF7FACFEB54E27870B407F069685B5309CD8BA04BF97F35: iso=Theorem25.9 physical286, dlo=Theorem25.26 physical290, sem=Proposition7.20 physical89. External links target this immutable release.",
+      "confidence": "high"
+    },
+    {
+      "id": "OLSUP-R013",
+      "path": "content/propositional-logic/syntax-and-semantics/completeness.tex",
+      "source_sha256": "15C4D35CCD3A79AE4E165CA8C5195D8190A81E7FFF32CF12FDD8279A35D2336C",
+      "target_sha256": "FCD32215C1F6EB60006A8FC22E39F804F327EACD043EDD3C61005C42ED3CD4A5",
+      "old": "\\olref[axd]{prop:phi}",
+      "new": "\\olref[fol][axd][prv]{prop:provability-exhaustive}的命题逻辑情形",
+      "count": 2,
+      "evidence": "The intended exhaustion/inconsistency equivalence was read in the supplement's axiomatic-deduction properties. Explicitly identify its propositional-logic specialization; do not fabricate absent PL labels.",
+      "confidence": "high"
+    },
+    {
+      "id": "OLSUP-R014",
+      "path": "content/propositional-logic/syntax-and-semantics/completeness.tex",
+      "source_sha256": "15C4D35CCD3A79AE4E165CA8C5195D8190A81E7FFF32CF12FDD8279A35D2336C",
+      "target_sha256": "FCD32215C1F6EB60006A8FC22E39F804F327EACD043EDD3C61005C42ED3CD4A5",
+      "old": "\\olref[axd]{prop:prov-incons}",
+      "new": "\\olref[fol][axd][prv]{prop:provability}的命题逻辑情形",
+      "count": 1,
+      "evidence": "The intended exhaustion/inconsistency equivalence was read in the supplement's axiomatic-deduction properties. Explicitly identify its propositional-logic specialization; do not fabricate absent PL labels.",
+      "confidence": "high"
+    },
+    {
+      "id": "OLSUP-R015",
+      "path": "content/propositional-logic/syntax-and-semantics/soundness.tex",
+      "source_sha256": "E76BCB10A0A5AE28FFD1905CB127834D29995B886ED7FAA87468449E41D84F12",
+      "target_sha256": "018CD99344A16DA60E875602E9395130A58C9AB2222F6D3AD4947B5F2E5F6DE2",
+      "old": "\\olref[sem]{prop:semanticalfacts}",
+      "new": "\\OLMainRef{sem}",
+      "count": 1,
+      "evidence": "The exact corresponding source theorem and current main PDF were read. Main PDF SHA D1A7B35482973E6AEAF7FACFEB54E27870B407F069685B5309CD8BA04BF97F35: iso=Theorem25.9 physical286, dlo=Theorem25.26 physical290, sem=Proposition7.20 physical89. External links target this immutable release.",
+      "confidence": "high"
+    },
+    {
+      "id": "OLSUP-R016",
+      "path": "content/first-order-logic/axiomatic-deduction/provability.tex",
+      "source_sha256": "CE39569C807BDBE83A1D43638F94AF123C5551E2C01487E7B38EF4C373D89022",
+      "target_sha256": "32F005B8A2621A8B5447213C509CE0F36F23D200F2BC1D398B3A4702EE7334FE",
+      "old": "\\tagitem{prvOr}{}{",
+      "new": "\\tagitem{defOr}{}{",
+      "count": 2,
+      "evidence": "Frozen English proof items provability-lor-left/right use defOr, while the inherited Chinese uses prvOr. The latter suppresses both proof items when primitive disjunction is selected. Restore the exact English selection key; mathematical text unchanged.",
+      "confidence": "high; proven locale selection-key drift"
+    },
+    {
+      "id": "OLSUP-R017",
+      "path": "content/first-order-logic/axiomatic-deduction/provability.tex",
+      "source_sha256": "CE39569C807BDBE83A1D43638F94AF123C5551E2C01487E7B38EF4C373D89022",
+      "target_sha256": "32F005B8A2621A8B5447213C509CE0F36F23D200F2BC1D398B3A4702EE7334FE",
+      "old": "\\tagitem{prvAnd}{}{",
+      "new": "\\tagitem{defAnd}{}{",
+      "count": 2,
+      "evidence": "Frozen English proof items provability-land-left/right use defAnd, while inherited Chinese uses prvAnd. Restore the English key so both existing proof items render; mathematical text unchanged.",
+      "confidence": "high; proven locale selection-key drift"
+    },
+    {
+      "id": "OLSUP-R018",
+      "path": "content/first-order-logic/axiomatic-deduction/provability.tex",
+      "source_sha256": "CE39569C807BDBE83A1D43638F94AF123C5551E2C01487E7B38EF4C373D89022",
+      "target_sha256": "32F005B8A2621A8B5447213C509CE0F36F23D200F2BC1D398B3A4702EE7334FE",
+      "old": "\\tagitem{prvIf}{}{",
+      "new": "\\tagitem{defIf}{}{",
+      "count": 2,
+      "evidence": "Frozen English proof items provability-mp/lif use defIf, while inherited Chinese uses prvIf. Restore the English key so both existing proof items render; mathematical text unchanged.",
+      "confidence": "high; proven locale selection-key drift"
+    }
+  ],
+  "driver_decisions": [
+    "Keep probOr/probAnd/probIf false so every supplied connective-property proof is rendered, not replaced by an exercise placeholder. Six Chinese proof-tag drifts prvOr/prvAnd/prvIf are restored to the source defOr/defAnd/defIf in R016-R018. Explicit prob/probtag exercises remain inline.",
+    "Render problems inline using the original prob environment; orphan supplement units do not all execute OLEndChapterHook, so inherited deferred-per-chapter plumbing can lose their problems.",
+    "No bibliographic citation commands were emitted by the complete first TeX pass. Skip BibTeX when the live AUX contains no citation command; omit an empty bibliography.",
+    "Use explicit Times New Roman/Arial/Courier New for Latin text, SimSun 10.5pt/15.5pt for body Chinese; preserve the existing mathpazo mathematical fonts.",
+    "The lambda chapter heading uses math lambda plus a Unicode PDF-string alternative, eliminating the missing text-font glyph.",
+    "The generated photo-credit stream is empty. Omit the empty photo-credit chapter instead of publishing a heading-only final page; inherited author/editor credits and the license stay intact."
+  ]
+}

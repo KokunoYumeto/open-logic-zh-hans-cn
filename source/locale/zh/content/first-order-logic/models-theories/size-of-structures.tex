@@ -1,0 +1,67 @@
+% Part: first-order-logic
+% Chapter: models-theories
+% Section: size-of-structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{mat}{siz}
+
+\olsection{表达\printtoken{P}{structure}的大小}
+
+\begin{explain}
+即使不使用语言的非逻辑符号，也能表达结构的某些性质。例如，有些!!{sentence}
+在!!a{structure}中为真，当且仅当该!!{structure}的!!{domain}至少、至多或
+恰好含有某个给定数量~$n$ 的!!{element}。
+\end{explain}
+
+\begin{prop}
+下列!!{sentence}
+\begin{multline*}
+  !A_{\ge n} \ident \lexists[x_1][\lexists[x_2][\dots\lexists[x_n][{}]]]\\
+  \begin{aligned}
+  (\eq/[x_1][x_2] \land {}
+  \eq/[x_1][x_3] \land \eq/[x_1][x_4] \land \dots \land \eq/[x_1][x_n] \land {}\\
+\eq/[x_2][x_3] \land \eq/[x_2][x_4] \land \dots \land {} \eq/[x_2][x_n] \land {} \\
+\vdots\\
+\eq/[x_{n-1}][x_n])
+\end{aligned}
+\end{multline*}
+在!!a{structure}~$\Struct M$ 中为真，当且仅当~$\Domain M$ 至少含有
+$n$ 个!!{element}。因此，$\Sat{M}{\lnot !A_{\ge n+1}}$ 当且仅当
+$\Domain M$ 至多含有~$n$ 个!!{element}。
+
+\end{prop}
+
+\begin{prop}
+下列!!{sentence}
+\begin{multline*}
+!A_{= n} \ident \lexists[x_1][\lexists[x_2][\dots\lexists[x_n][{}]]] \\
+\begin{aligned}
+  (\eq/[x_1][x_2] \land {}
+  \eq/[x_1][x_3] \land \eq/[x_1][x_4] \land \dots \land \eq/[x_1][x_n] \land {}\\
+\eq/[x_2][x_3] \land \eq/[x_2][x_4] \land \dots \land {} \eq/[x_2][x_n] \land {} \\
+\vdots\\
+\eq/[x_{n-1}][x_n] \land {} \\
+\lforall[y][(\eq[y][x_1] \lor \dots \lor \eq[y][x_n]]))
+\end{aligned}
+\end{multline*}
+在!!a{structure}~$\Struct M$ 中为真，当且仅当~$\Domain M$ 恰好含有
+$n$ 个!!{element}。
+\end{prop}
+
+\begin{prop}
+一个!!{structure}是无限的，当且仅当它是下列集合的模型：
+\[
+\{!A_{\ge 1}, !A_{\ge 2}, !A_{\ge 3}, \dots \}.
+\]
+\end{prop}
+
+不存在一个纯逻辑句子，它在~$\Struct M$ 中为真，当且仅当~$\Domain M$
+是无限的。不过，可以给出一些含有非逻辑!!{predicate}的!!{sentence}，它们只
+具有无限模型（尽管并不是每个无限!!{structure}都是它们的模型）。结构为有限
+结构（finite structure）的性质以及结构为!!{nonenumerable}结构（non-enumerable structure）的性质，甚至不能用一个无限
+!!{sentence}集表达。这些事实是紧致性定理与勒文海姆--斯科伦定理的推论。
+
+\end{document}

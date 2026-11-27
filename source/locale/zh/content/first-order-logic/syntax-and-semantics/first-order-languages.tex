@@ -1,0 +1,136 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: first-order-languages
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{syn}{fol}
+
+\olsection{一阶语言}
+
+
+一阶逻辑的表达式由一套基本词汇构成，其中包括\emph{!!{variable}}、
+\emph{!!{constant}}、\emph{!!{predicate}}，有时还包括
+\emph{!!{function}}。这些符号与逻辑联结词、量词以及括号和逗号等标点符号
+共同构成\emph{项}和\emph{!!{formula}}。
+
+\begin{explain}
+非正式地说，!!{predicate}是性质和关系的名称，!!{constant}是个体对象的
+名称，!!{function}是映射的名称。除!!{identity}（identity predicate）~$\eq$ 外，这些符号都是
+\emph{非逻辑符号}（non-logical symbol），合在一起构成一种语言。任何一阶语言~$\Lang L$ 都由其
+非逻辑符号确定。在最一般的情形下，$\Lang L$ 的每一类符号都有无穷多个。
+\end{explain}
+
+一般而言，我们在一阶逻辑中使用下列符号：
+
+\begin{enumerate}
+\item 逻辑符号
+\begin{enumerate}
+\item 逻辑联结词：
+  \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$（否定）}{}%
+  \iftag{prvAnd}{\ycomma $\land$（合取）}{}%
+  \iftag{prvOr}{\ycomma $\lor$（析取）}{}%
+  \iftag{prvIf}{\ycomma $\lif$（!!{conditional}）}{}%
+  \iftag{prvIff}{\ycomma $\liff$（!!{biconditional}）}{}%
+  \iftag{prvAll}{\ycomma $\lforall$（全称量词）}{}%
+  \iftag{prvEx}{\ycomma $\lexists$（存在量词）}{}。
+\tagitem{prvFalse}{表示!!{falsity}的命题常元~$\lfalse$。}{}
+\tagitem{prvTrue}{表示!!{truth}的命题常元~$\ltrue$。}{}
+\item 二元!!{identity}~$\eq$。
+\item !!{variable}的一个!!{denumerable}集：$\Obj v_0$、$\Obj v_1$、$\Obj
+  v_2$、\dots
+\end{enumerate}
+\item 构成一阶逻辑\emph{标准语言}的非逻辑符号
+\begin{enumerate}
+\item $n$ 元!!{predicate}的一个!!{denumerable}集（对每个 $n>0$）：$\Obj
+  A^n_0$、$\Obj A^n_1$、$\Obj A^n_2$、\dots
+\item !!{constant}的一个!!{denumerable}集：$\Obj c_0$、$\Obj c_1$、$\Obj
+  c_2$、\dots。
+\item $n$ 元!!{function}的一个!!{denumerable}集（对每个 $n>0$）：
+  $\Obj f^n_0$、$\Obj f^n_1$、$\Obj f^n_2$、\dots
+\end{enumerate}
+\item 标点符号：左括号、右括号和逗号。
+\end{enumerate}
+
+我们的多数定义和结果都将针对完整的一阶逻辑标准语言来表述。不过，视具体
+应用而定，也可以把语言限制为只含少数!!{predicate}、!!{constant}和
+!!{function}。
+
+\begin{ex}
+算术语言~$\Lang L_A$ 含有一个二元!!{predicate}~$<$、一个
+!!{constant}~$\Obj 0$、一个一元!!{function}~$\prime$，以及两个二元
+!!{function}~$+$ 和~$\times$。
+\end{ex}
+
+\begin{ex}
+集合论语言~$\Lang L_Z$ 只含一个二元!!{predicate}~$\in$。
+\end{ex}
+
+\begin{ex}
+序语言~$\Lang L_\le$ 只含二元!!{predicate}~$\le$。
+\end{ex}
+
+再次说明，这些只是约定：严格说来，它们都只是别名。例如，$<$、$\in$ 和
+$\le$ 是 $\Obj A^2_0$ 的别名，$\Obj 0$ 是 $\Obj c_0$ 的别名，$\prime$
+是 $\Obj f^1_0$ 的别名，$+$ 是 $\Obj f^2_0$ 的别名，$\times$ 是
+$\Obj f^2_1$ 的别名。
+
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{%
+除上面引入的原始联结词和
+\iftag{notprvEx,notprvAll}{量词}{量词}外，我们还使用下列\emph{定义符号}：
+\startycommalist
+  \iftag{defNot}{\ycomma $\lnot$（否定）}{}%
+  \iftag{defAnd}{\ycomma $\land$（合取）}{}%
+  \iftag{defOr}{\ycomma $\lor$（析取）}{}%
+  \iftag{defIf}{\ycomma $\lif$（!!{conditional}）}{}%
+  \iftag{defIff}{\ycomma $\liff$（!!{biconditional}）}{}%
+  \iftag{defAll}{\ycomma $\lforall$（全称量词）}{}%
+  \iftag{defEx}{\ycomma $\lexists$（存在量词）}{}%
+  \iftag{defFalse}{\ycomma !!{falsity}~$\lfalse$}{}%
+  \iftag{defTrue}{\ycomma !!{truth}~$\ltrue$}}{}.
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+\begin{explain}
+定义符号并非正式属于该语言，而是作为非正式缩写引入：如果只使用原始符号，
+有些公式会变得很长，定义符号可以把它们缩短。这显然是一个好处。不过，更大
+的好处是证明也会变短。若一个符号是原始符号，就必须在证明中单独处理；所以
+原始符号越多，证明就越长。
+\end{explain}
+\end{tagblock}
+
+% Alternate symbols
+
+\begin{intro}
+你可能熟悉不同于上文的术语和符号。逻辑学教材（以及教师）常用
+$\sim$、$\neg$ 或~!\ 表示“否定”，用 $\wedge$、$\cdot$ 或 $\&$
+表示“合取”。“条件式”或“蕴涵”常用 $\rightarrow$、$\Rightarrow$ 和
+$\supset$ 表示。
+\iftag{prvIff,defIff}{“双条件式”“双向蕴涵”或“（实质）等价”可用
+$\leftrightarrow$、
+  $\Leftrightarrow$ 和 $\equiv$ 表示。}{}
+\iftag{prvFalse,defFalse}{$\lfalse$ 符号也称为“假”“假命题”“荒谬”（absurdity）或
+“底”。}{}
+\iftag{prvTrue,defTrue}{$\ltrue$ 符号也称为“真”“真命题”或“顶”。}{}
+
+按惯例，拉丁字母表开头的小写字母（如 $a$、$b$、$c$）表示!!{constant}
+（有时称为名称），字母表末尾的小写字母（如 $x$、$y$、$z$）表示
+!!{variable}。量词与!!{variable}（如 $x$）结合；全称量词的不同记法包括
+$\forall x$、$(\forall x)$、$(x)$、$\Pi x$、$\bigwedge_x$，存在量词的不同
+记法包括 $\exists x$、$(\exists x)$、$(Ex)$、$\Sigma x$、$\bigvee_x$。
+\end{intro}
+
+\begin{explain}
+我们可以把所有命题!!{operator}和两个量词都当作语言的原始符号；也可以选取
+较少的原始符号，而把其他!!{operator}作为定义符号。布尔算子的“真值函数
+完备”集合包括 $\{ \lnot, \lor \}$、$\{ \lnot, \land \}$ 和 $\{ \lnot,
+\lif\}$；其中任一集合配上任一量词，就能得到表达能力完备的一阶语言。
+
+你也许还熟悉另外两个!!{operator}：谢费尔竖线~$|$（以亨利·谢费尔命名）和
+皮尔士箭头~$\downarrow$（又称奎因匕首）。按通常方式分别把它们解释为
+“与非”和“或非”（NOR）时，这两个算子各自都是真值函数完备的。
+\end{explain}
+
+\end{document}

@@ -1,0 +1,37 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{replacement}{ref}
+\olsection{替换原则与反射}
+
+最后一种证成替换原则的尝试要借助 \stagesinex，并从一项深刻而优美的结果
+出发：\footnote{提醒一下：除非另有明确说明，所有公式都可以带参数。}
+%In this, I will use overlining, such as $x_1, \ldots, x_n$, to
+%abbreviate ``$x_1, \ldots, x_n$'': 
+\begin{thm}[反射模式]\ollabel{reflectionschema}
+对任意公式 $\phi$：
+\[
+\forall \alpha \exists \beta > \alpha (\forall x_1 \ldots, x_n \in
+V_\beta)(\phi(x_1, \ldots, x_n) \liff \phi^{V_\beta}(x_1, \ldots, x_n))
+\]
+\end{thm}
+\noindent 
+与 \olref[sth][replacement][strength]{formularelativization} 中一样，
+$\phi^{V_\beta}$ 是把 $\phi$ 的每个量词都限制到集合~$V_\beta$ 后所得的公式。
+所以，直观地说，反射原理断言：若 $\phi$ 在整个层级中为真，那么 $\phi$
+在该层级任意高处都能找到的\emph{初始段}中为真。
+
+\citet{Montague1961} 和 \citet{Levy1960} 证明，以~$\Z$ 为基础，（经过恰当
+表述的）替换原则与反射原理等价；加入其中任何一个都会得到~$\ZF$。（这些
+结果将在 \olref[sth][replacement][refproofs]{sec} 中证明。）鉴于这一等价
+关系，可以尝试借助 \stagesinex{} 如下证成反射原理和替换原则：由
+\stagesinex，层级应当非常、非常高；事实上，它高到我们对它所能说的任何
+事情都不足以界定其高度。可以把这理解为：若任意句子~$\phi$ 在整个层级中
+为真，那么它在该层级任意高处都能找到的初始段中为真。这正是反射原理。
+
+这同样像是一项真正有希望的、为替换原则提供内在证成的尝试。但关于它要说的
+内容太多，无法在此展开。它是否成功，只能由你自己判断。\footnote{不过，
+你或许愿意接着阅读 \citet[95--100]{Incurvati2020}。}
+
+\end{document}

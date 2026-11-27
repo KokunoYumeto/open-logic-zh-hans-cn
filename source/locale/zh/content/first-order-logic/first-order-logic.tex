@@ -1,0 +1,53 @@
+% Part: first-order logic
+
+\documentclass[../../include/open-logic-part]{subfiles}
+
+\begin{document}
+
+\olpart{fol}{一阶逻辑}
+
+\begin{editorial}
+  本编讲述一阶逻辑的元理论，直至完备性。目前它不依赖对命题逻辑的
+  单独处理；所有结论均在此证明。若 ``FOL'' 标签为假，源文件便会排除
+  有关量词的材料（并把 ``!!{structure}'' 换为 ``!!{valuation}''、
+  把 $\Struct{M}$ 换为 $\pAssign{v}$，等等）。事实上，命题逻辑一编的
+  大部分材料就是关闭 ``FOL'' 标签后的一阶逻辑材料。
+
+  若同时收入命题逻辑一编，就会产生大量重复。不过，计划中的改进是让
+  本编能够考虑命题逻辑一编已经收入的材料：排除已经讲过的内容，并通过
+  引用命题逻辑一编相应位置来缩短证明。
+\end{editorial}
+
+\olimport[introduction]{introduction}
+
+\olimport[syntax-and-semantics]{syntax}
+
+\olimport[syntax-and-semantics]{semantics}
+
+\olimport[models-theories]{models-theories}
+
+\olimport[proof-systems]{proof-systems}
+
+\iftag{prfSC}{%
+  \olimport[sequent-calculus]{sequent-calculus}
+}{}
+
+\iftag{prfND}{%
+  \olimport[natural-deduction]{natural-deduction}
+}{}
+
+\iftag{prfTab}{%
+  \olimport[tableaux]{tableaux}
+}{}
+
+\iftag{prfAX}{%
+  \olimport[axiomatic-deduction]{axiomatic-deduction}
+}{}
+
+\olimport[completeness]{completeness}
+
+\olimport[beyond]{beyond}
+
+\OLEndPartHook
+
+\end{document}

@@ -1,0 +1,84 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: well-behaved-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{tur}{mac}{dis}
+\olsection{规范图灵机}
+
+\begin{explain}
+在第\olref[hal]{sec}节中，我们考察了具有唯一指定停机状态（designated single halting state）~$h$ 的图灵机---这类
+机器只要停机，就一定在状态~$h$ 停机。从这个意义上说，具有唯一停机状态的机器
+比一般图灵机更“规范”。我们还可以对图灵机的行为施加其他限制。例如，我们并
+未禁止图灵机擦除~$0$ 号方格上的纸带端标记，也未禁止它试图从~$0$ 号方格向左
+移动。（我们的定义规定，此时读写头只是留在~$0$ 号方格；另一些定义则规定机器
+停机。）有时还希望能够假设，图灵机只要停机，就会在~$1$ 号方格上停机。
+\end{explain}
+
+\begin{defn}\ollabel{defn:disciplined}
+当且仅当下列条件成立时，称图灵机~$M$ 是\emph{规范的}：
+\begin{enumerate}
+    \item 它有唯一指定的停机状态~$h$；
+    \item 它只要停机，就在扫描~$1$ 号方格时停机；
+    \item 它从不擦除~$0$ 号方格上的~$\TMendtape$ 符号；
+    \item 它从不试图由~$0$ 号方格向左移动。
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+我们已经讨论过，任何图灵机都能改造成行为相同但具有指定停机状态的机器。只需
+增加一个新状态~$h$，并对原转移函数~$\delta$ 没有定义的每个二元组
+$\tuple{q,\sigma}$ 增加指令
+$\delta(q,\sigma)=\tuple{h,\sigma,N}$ 即可。虽然证明颇为繁琐，但任何图灵机
+$M$ 确实都可以改造成一台规范图灵机（disciplined Turing machine）~$M'$，二者对相同输入停机，并产生相同输出。
+例如，如果图灵机停机时不在~$1$ 号方格，可以增加若干指令，让读写头一直向左
+移动，直到找到纸带端标记，再向右移动一个方格，然后停机。至于其余条件怎样
+处理，留给读者思考。
+\end{explain}
+
+\begin{ex}
+    在\olref{fig:adder-disc}中，我们把\olref[una]{ex:adder}中的加法机改造成一台
+    规范图灵机。
+    \begin{figure}\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (H) [left of=D] {$h$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+           edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+        (B) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+        edge node {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (H);
+\end{tikzpicture}
+\]\caption{一台规范加法机}
+\ollabel{fig:adder-disc}
+\end{figure}
+\end{ex}
+
+\begin{prop}\ollabel{prop:disciplined} 对每台图灵机~$M$，都有一台规范图灵机~$M'$，
+使得：若~$M$ 以输出~$O$ 停机，则~$M'$ 也以输出~$O$ 停机；若~$M$ 不停机，
+则~$M'$ 也不停机。特别地，任何能由图灵机计算的函数
+$f\colon\Nat^n\to\Nat$，也能由一台规范图灵机计算。
+\end{prop}
+
+\begin{prob}\label{tur:mac:dis:prob:disc-succ}
+给出一台计算~$f(x)=x+1$ 的规范图灵机。
+\end{prob}
+
+\begin{prob}\label{tur:mac:dis:prob:copier}
+找出一台规范图灵机，使它以~$\TMstroke^n$ 为输入启动时，产生输出
+$\TMstroke^n\concat\TMblank\concat\TMstroke^n$。
+\end{prob}
+
+\end{document}

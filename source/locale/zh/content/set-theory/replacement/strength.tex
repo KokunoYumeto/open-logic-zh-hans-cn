@@ -1,0 +1,48 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{replacement}{strength}
+\olsection{替换原则的强度}
+
+先从关于替换原则强度的一项简单观察说起：若不超出~$\Z$，我们就无法证明
+任何大于或等于 $\omega+\omega$ 的 von Neumann 序数存在。
+
+理由大致如下。在~$\ZF$ 中考察集合 $V_{\omega+\omega}$。这个集合可以充当
+~$\Z$ 的一个\emph{模型}的论域。为说明这一点，先引入公式\emph{相对化}（formula relativization）的
+记号：
+\begin{defn}\ollabel{formularelativization}
+	对任意集合 $M$ 和任意公式 $\phi$，令 $\phi^M$ 表示把 $\phi$ 的所有量词
+	都限制到 $M$ 后所得的公式。也就是说，把“$\lexists[x]$”替换为
+	“$(\lexists[x \in M])$”，把“$\lforall[x]$”替换为
+	“$(\lforall[x \in M])$”。
+\end{defn}\noindent
+可以证明，对~$\Z$ 的每一条公理 $\phi$，都有
+$\ZF\vdash\phi^{V_{\omega+\omega}}$。但由
+\olref[spine][rank]{ordsetrankalpha}，$\omega+\omega$
+并\emph{不属于} $V_{\omega+\omega}$。所以，不存在 $\omega+\omega$ 与
+~$\Z$ 是相容的。
+
+这就是为什么我们在 \olref[ordinals][replacement]{sec} 中说，没有替换原则
+便不能证明 \olref[ordinals][ordtype]{thmOrdinalRepresentation}。因为在~$\Z$
+中很容易明确定义一个良序，直观上它\emph{应当}具有序型 $\omega+\omega$。
+事实上，我们在 \olref[ordinals][idea]{sec} 中已经给出一个非形式例子：在
+自然数上定义如下次序：
+\begin{align*}
+	n \lessdot m \text{ 当且仅当 }&\text{$n<m$ 且 $m-n$ 为偶数，}\\
+	& \text{或者 $n$ 为偶数且 $m$ 为奇数。}
+\end{align*}
+但若 $\omega+\omega$ 不存在，这个良序就不与任何序数同构。所以~$\Z$
+\emph{不能}证明 \olref[ordinals][ordtype]{thmOrdinalRepresentation}。
+
+反过来说：替换原则使我们能够证明 $\omega+\omega$ 存在，因而也必然能够
+证明 $V_{\omega+\omega}$ 存在。而且不止于此。对于我们能够定义的
+\emph{任何}良序，\olref[ordinals][ordtype]{thmOrdinalRepresentation} 都告诉
+我们，存在某个与该良序同构的 $\alpha$，从而 $V_\alpha$ 存在。因此，替换
+原则以一种直接的方式保证集合层级必定\emph{非常高}。
+
+接下来几节以及 \olref[card-arithmetic][fix]{sec} 会让我们更清楚地看到，替换
+原则究竟迫使这个层级达到\emph{多高}。眼下的简单要点是：替换原则确实
+\emph{需要}证成！
+
+\end{document}

@@ -1,0 +1,149 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{ntd}{ptn}}
+      {\olfileid[zh]{pl}{ntd}{ptn}}
+
+\olsection{证明论概念}
+
+\begin{editorial}
+本节汇集自然演绎中可推导关系与一致性的定义。
+\end{editorial}
+
+\begin{explain}
+正如我们已经定义了若干重要的语义概念（有效性、蕴涵、可满足性），现在定义
+相应的\emph{证明论概念}。这些概念并非诉诸!!{structure}中!!{sentence}的满足关系，
+而是诉诸某些!!{sentence}从另一些句子的!!{derivability}或!!{nonderivability}。
+这些概念彼此吻合是一项重要发现；\emph{可靠性定理}和\emph{完备性定理}表达的
+正是这种吻合。
+\end{explain}
+
+
+\begin{defn}[定理]
+若在自然演绎中存在一个得到!!{sentence}~$!A$ 的!!{derivation}，且其中所有假设均已
+!!{discharged}，则称 $!A$ 为\emph{定理}。若 $!A$ 是定理，写作 $\Proves !A$；
+否则写作 $\Proves/ !A$。
+\end{defn}
+
+\begin{defn}[!!^{derivability}]
+若存在一个结论为~$!A$ 的!!{derivation}，其中每个假设或者已!!{discharged}，
+或者属于!!{sentence}集合~$\Gamma$，则称!!{sentence} $!A$
+\emph{可从}~$\Gamma$ !!{derivable}，写作 $\Gamma \Proves !A$。
+若 $!A$ 不可从 $\Gamma$ !!{derivable}，写作 $\Gamma \Proves/ !A$。
+\end{defn}
+
+\begin{defn}[一致性]
+!!{sentence}集合~$\Gamma$ \emph{不一致}，当且仅当 $\Gamma \Proves \lfalse$。
+若 $\Gamma$ 并非不一致，即 $\Gamma \Proves/ \lfalse$，则称它\emph{一致}。
+\end{defn}
+
+\begin{prop}[自反性]
+\ollabel{prop:reflexivity}
+若 $!A \in \Gamma$，则 $\Gamma \Proves !A$。
+\end{prop}
+
+\begin{proof}
+假设 $!A$ 本身就是~$!A$ 的一个!!{derivation}，其中每个!!{undischarged}假设
+（即 $!A$）都属于~$\Gamma$。
+\end{proof}
+  
+
+\begin{prop}[单调性]
+\ollabel{prop:monotonicity}
+若 $\Gamma \subseteq \Delta$ 且 $\Gamma \Proves !A$，则 $\Delta \Proves !A$。
+\end{prop}
+
+\begin{proof}
+任何从 $\Gamma$ 得到 $!A$ 的!!{derivation}，也都是从~$\Delta$ 得到 $!A$ 的
+!!{derivation}。
+\end{proof}
+
+\begin{prop}[传递性]
+\ollabel{prop:transitivity}
+若 $\Gamma \Proves !A$ 且 $\{!A\} \cup \Delta \Proves !B$，则
+$\Gamma \cup \Delta \Proves !B$。
+\end{prop}
+
+\begin{proof}
+若 $\Gamma \Proves !A$，则存在~$!A$ 的一个!!{derivation}~$\delta_0$，其所有
+!!{undischarged}假设都属于~$\Gamma$。若 $\{!A\} \cup \Delta \Proves !B$，
+则存在~$!B$ 的一个!!{derivation}~$\delta_1$，其所有!!{undischarged}假设都属于
+$\{!A\} \cup \Delta$。现在考察：
+\begin{prooftree}
+  \AxiomC{$\Delta, \Discharge{!A}{1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!B$}
+  \DischargeRule{\Intro{\lif}}{1}
+  \UnaryInfC{$!A \lif !B$}
+  \AxiomC{$\Gamma$}
+  \RightLabel{$\delta_0$}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim{\lif}}
+  \BinaryInfC{$!B$}
+\end{prooftree}
+此时所有!!{undischarged}假设都属于 $\Gamma \cup \Delta$，所以
+$\Gamma \cup \Delta \Proves !B$。
+\end{proof}
+
+当 $\Gamma = \{!A_1, !A_2, \ldots, !A_k\}$ 是有限集时，可用简化记号
+$!A_1,!A_2,\ldots,!A_k \Proves !B$ 表示 $\Gamma \Proves !B$；特别地，
+$!A \Proves !B$ 表示 $\{!A\} \Proves !B$。
+
+注意，若 $\Gamma \Proves !A$ 且 $!A \Proves !B$，则 $\Gamma \Proves !B$。
+还可推出：若 $!A_1,\dots,!A_n \Proves !B$，且对每个~$i$ 都有
+$\Gamma \Proves !A_i$，则 $\Gamma \Proves !B$。
+
+\begin{prop}
+\ollabel{prop:incons}
+下列条件等价：
+    \begin{enumerate}
+      \item \( \Gamma \) 不一致；
+      \item 对每个!!{sentence}~\( {!A} \)，都有 \( \Gamma \Proves {!A} \)；
+      \item 对某个!!{sentence}~\( {!A} \)，有 \( \Gamma \Proves {!A} \) 且
+        \( \Gamma \Proves \lnot {!A} \)。
+    \end{enumerate}
+\end{prop}
+
+\begin{proof}
+留作习题。
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+证明 \olref[fol][ntd][ptn]{prop:incons}。
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+证明 \olref[pl][ntd][ptn]{prop:incons}。
+\end{prob}
+\tagendprob
+
+\begin{prop}[紧致性]
+  \ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item 若 $\Gamma \Proves !A$，则存在有限子集 $\Gamma_0 \subseteq \Gamma$，
+    使得 $\Gamma_0 \Proves !A$；
+  \item 若~$\Gamma$ 的每个有限子集都一致，则 $\Gamma$ 一致。
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item 若 $\Gamma \Proves !A$，则存在从~$\Gamma$ 得到~$!A$ 的一个
+      !!{derivation}~$\delta$。令 $\Gamma_0$ 为~$\delta$ 的!!{undischarged}假设集。
+      由于任何!!{derivation}都是有限的，$\Gamma_0$ 只能包含有限多个!!{sentence}。
+      因此，$\delta$ 是从有限集~$\Gamma_0 \subseteq \Gamma$ 得到~$!A$ 的
+      一个!!{derivation}。
+    \item 这是 (1) 在特殊情形 $!A \ident \lfalse$ 下的逆否命题。
+  \end{enumerate}
+\end{proof}
+
+\end{document}

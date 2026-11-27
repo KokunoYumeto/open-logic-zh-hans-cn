@@ -1,0 +1,102 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{ord-arithmetic}{mult}
+
+\olsection{序数乘法}
+
+现在转向序数乘法（ordinal multiplication）；处理方式与序数加法很相似。假设要把 $\alpha$ 乘以
+~$\beta$。可以设想一个宽为 $\alpha$、高为 $\beta$ 的矩形网格；沿一行
+走完，再走下一行，\ldots，直到遍历整个网格，所得结果就是 $\alpha$ 与
+$\beta$ 的积。换言之，把 $\beta$ 中的\emph{每个}元素都替换为 $\alpha$
+的一个副本，便得到二者之积。
+
+为把这个想法形式化，只须在 $\alpha$ 与 $\beta$ 的笛卡尔积上使用逆字典序：
+
+\begin{defn}
+对任意序数 $\alpha,\beta$，它们的积为
+$\alpha\ordtimes\beta=\ordtype{\alpha\times\beta,\rlexless}$。
+\end{defn}
+\noindent
+还须再次确认这是良定义：
+
+\begin{lem}\ollabel{ordtimeslessiswo}
+对任意序数 $\alpha,\beta$，
+$\tuple{\alpha\times\beta,\rlexless}$ 都是良序。
+\end{lem}
+
+\begin{proof}
+证明与 \olref[add]{ordsumlessiswo} 完全相同。
+\end{proof}
+\noindent
+不难证明，乘法具有如下表现：
+
+\begin{lem}\ollabel{ordtimesrecursion}
+对任意序数 $\alpha,\beta$：
+\begin{align*}
+	\alpha \ordtimes 0 &= 0\\
+	\alpha \ordtimes (\beta \ordplus 1) &= 
+		(\alpha \ordtimes \beta) \ordplus \alpha\\
+	\alpha  \ordtimes \beta &= 
+		\supstrict_{\delta < \beta}(\alpha \ordtimes \delta) && 
+		\text{当 $\beta$ 是极限序数时。}
+\end{align*}
+\end{lem}
+
+\begin{proof}
+留作练习。
+\end{proof}
+
+事实上，与加法情形一样，也可以通过这些递归方程来定义序数乘法，而不提供
+直接定义。同样，乘法的某些性质也很熟悉：
+
+\begin{lem}\ollabel{ordinalmultiplicationisnice}
+若 $\alpha,\beta,\gamma$ 都是序数，则：
+\begin{enumerate}
+	\item\ollabel{ordtimes1} 若 $\alpha\neq0$ 且 $\beta<\gamma$，则
+	$\alpha\ordtimes\beta<\alpha\ordtimes\gamma$；
+	\item\ollabel{ordtimes2} 若 $\alpha\neq0$ 且
+	$\alpha\ordtimes\beta=\alpha\ordtimes\gamma$，则 $\beta=\gamma$；
+	\item\ollabel{ordtimes3}  $\alpha \ordtimes (\beta \ordtimes
+	\gamma) = (\alpha \ordtimes \beta) \ordtimes \gamma$；
+	\item\ollabel{ordtimes4} 若 $\alpha\leq\beta$，则
+	$\alpha\ordtimes\gamma\leq\beta\ordtimes\gamma$；
+	\item\ollabel{ordtimes5}  $\alpha \ordtimes (\beta \ordplus
+	\gamma) = (\alpha \ordtimes \beta )\ordplus (\alpha\ordtimes
+	\gamma)$。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+留作练习。
+\end{proof}
+
+还可以尽情证明（或查阅）其他结果。不过，鉴于
+\olref[ord-arithmetic][add]{ordsumnotcommute}，下面的结论不应令人惊讶：
+
+\begin{prop}
+序数乘法不满足交换律：
+$2\ordtimes\omega=\omega<\omega\ordtimes2$。
+\end{prop}
+
+\begin{proof}
+$2\ordtimes\omega=\supstrict_{n<\omega}(2\ordtimes n)
+=\omega\in\supstrict_{n<\omega}(\omega\ordplus n)
+=\omega\ordplus\omega=\omega\ordtimes2$。
+\end{proof}
+\noindent 
+这里的直观理由同样很直接。计算 $2\ordtimes\omega$ 时，要把每个自然数替换
+为两个对象。若只是在自然数之间插入所有“半数”，也会得到相同的序型；也
+就是考察 $\Setabs{\nicefrac{n}{2}}{n\in\omega}$ 上的自然次序。这样一来，
+其序型显然与 $\omega$ 本身相同。但计算 $\omega\ordtimes2$ 时，是把
+$\omega$ 的两个副本前后相接。
+
+\begin{prob}
+证明
+\olref[sth][ord-arithmetic][mult]{ordtimeslessiswo},
+\olref[sth][ord-arithmetic][mult]{ordtimesrecursion}，以及
+\olref[sth][ord-arithmetic][mult]{ordinalmultiplicationisnice}。
+\end{prob}
+
+\end{document}

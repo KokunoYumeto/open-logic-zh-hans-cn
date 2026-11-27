@@ -1,0 +1,183 @@
+% Part: turing-machines
+% Chapter: undecidability
+% Section: representing-tms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{tur}{und}{rep}
+\olsection{用一阶逻辑表示图灵机}
+
+\begin{explain}
+为了用一阶逻辑的!!a{sentence}表示图灵机及其行为，必须定义一种合适的语言。
+这种语言由两部分组成：一部分是描述机器配置的!!{predicate}，另一部分是给执行
+步骤（“时刻”）和纸带位置编号的表达式。
+
+我们引入两类!!{predicate}，它们都是二元的：对每个状态~$q$，引入
+!!a{predicate}~$\Obj Q_q$；对每个纸带符号~$\sigma$，引入!!a{predicate}
+$\Obj S_\sigma$。前一类使我们能够描述~$M$ 的状态和读写头位置，后一类使我们
+能够描述纸带内容。
+
+为了表示读写头位置和已经执行的步骤数，需要一种表示数的办法。为此采用
+!!a{constant}~$\Obj 0$ 和一元后继函数~$\prime$。按照约定，$\prime$ 写在其
+自变量\emph{之后}，并省略括号。
+
+对每个数~$n$，都有一个典范项~$\num{n}$，即表示~$\Lang L_M$ 中~$n$ 的
+\emph{数码}（numeral）。$\num{0}$ 是~$\Obj 0$，$\num{1}$ 是~$\Obj 0'$，$\num{2}$ 是
+$\Obj 0''$，依此类推。更形式地：
+\begin{align*}
+\num{0} & = \Obj 0 \\
+\num{n+1} &= \num{n}'
+\end{align*}
+项~$\num{0}$，即~$\Obj 0$，既指称纸带最左端的位置，也指称第一次执行步骤之前
+的时刻（初始配置）。项~$\num{1}$，即~$\Obj 0'$，既指称最左方格右侧的方格，
+也指称第一次执行步骤之后的时刻，依此类推。
+
+我们还引入!!a{predicate}~$<$，它既表示纸带位置的次序（此时意为“在左边”），
+也表示执行步骤的次序（此时意为“在之前”）。
+
+语言准备好以后，就列出~$!T(M,w)$ 的“公理”，即合在一起描述~$M$ 以~$w$ 为
+输入运行时行为的各个!!{sentence}。其中有对~$\Obj 0$、$\prime$ 和~$<$ 施加
+条件的!!{sentence}，描述输入配置的!!{sentence}，以及描述~$M$ 执行某条特定
+指令后所得配置的!!{sentence}。
+\end{explain}
+
+\begin{defn}
+  \ollabel{defn:tm-descr}
+给定图灵机~$M=\tuple{Q,\Sigma,q_0,\delta}$，语言~$\Lang L_M$ 由下列符号组成：
+\begin{enumerate}
+\item 对每个状态~$q\in Q$，一个二元!!{predicate}~$\Obj Q_q(x,y)$。直观地说，
+  $\Obj Q_q(\num{m},\num{n})$ 表示“经过~$n$ 步后，$M$ 处于状态~$q$，并扫描
+  第~$m$ 个方格”；
+\item 对每个符号~$\sigma\in\Sigma$，一个二元!!{predicate}
+  $\Obj S_\sigma(x,y)$。直观地说，$\Obj S_\sigma(\num{m},\num{n})$ 表示
+  “经过~$n$ 步后，第~$m$ 个方格含有符号~$\sigma$”；
+\item 一个!!{constant}~$\Obj 0$；
+\item 一个一元!!{function}~$\prime$；
+\item 一个二元!!{predicate}~$<$。
+\end{enumerate}
+\end{defn}
+
+描述图灵机~$M$ 对输入~$w=\sigma_{i_1}\dots\sigma_{i_k}$ 运行情况的
+!!{sentence}如下：
+\begin{enumerate}
+\item 描述数和~$<$ 的公理：
+\begin{enumerate}
+\item 一个断言每个数都小于其后继的!!^a{sentence}：
+\[
+\lforall[x][x < x']
+\]
+\item 一个保证~$<$ 具有传递性的!!^a{sentence}：
+\[
+\lforall[x][\lforall[y][\lforall[z][
+      ((x < y \land y < z) \lif x < z)]]]
+\]
+\end{enumerate}
+\item 描述输入配置的公理：
+\begin{enumerate}
+\item 经过~$0$ 步时---即机器启动之前---$M$ 处于初始状态~$q_0$，扫描~$1$ 号
+方格：
+\[
+\Obj Q_{q_0}(\num{1}, \num{0})
+\]
+\item 开头~$k+1$ 个方格依次含有符号~$\TMendtape$、$\sigma_{i_1}$、\dots、
+$\sigma_{i_k}$：
+\[
+\Obj S_\TMendtape(\num{0}, \num{0}) \land
+\Obj S_{\sigma_{i_1}}(\num{1}, \num{0}) \land
+\dots \land
+\Obj S_{\sigma_{i_k}}(\num{k}, \num{0})
+\]
+\item 纸带其余部分为空白：
+\[
+\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{0}))]
+\]
+\end{enumerate}
+\item 描述从一个配置到下一配置的转移公理（transition axiom）：
+
+在下文中，令~$!A(x,y)$ 为所有下列形式的!!{formula}的合取：
+\[
+\lforall[z][
+  (((z < x \lor x < z) \land \Obj S_\sigma(z, y))
+  \lif \Obj S_\sigma(z, y'))]
+\]
+其中~$\sigma\in\Sigma$。用~$!A(\num{m},\num{n})$ 表示：“除~$m$ 号方格
+以外，经过~$n+1$ 步后的纸带与经过~$n$ 步后的纸带相同。”
+\begin{enumerate}
+\item \ollabel{rep-right} 对每条指令
+$\delta(q_i,\sigma)=\tuple{q_j,\sigma',\TMright}$，取下列!!{sentence}：
+\begin{align*}
+& \lforall[x][\lforall[y][(
+   (\Obj Q_{q_i}(x, y) \land \Obj S_{\sigma}(x, y)) \lif {}]] \\
+&\qquad   (\Obj Q_{q_j}(x', y') \land \Obj S_{\sigma'}(x, y') \land
+!A(x, y)))
+\end{align*}
+它断言：如果经过~$y$ 步后，机器处于状态~$q_i$，扫描含有符号~$\sigma$ 的
+$x$ 号方格，那么经过~$y+1$ 步后，机器扫描~$x+1$ 号方格，处于状态~$q_j$；
+$x$ 号方格现在含有~$\sigma'$，而~$x$ 号以外的每个方格所含符号都与经过~$y$
+步后相同。
+
+\item \ollabel{rep-left} 对每条指令
+$\delta(q_i,\sigma)=\tuple{q_j,\sigma',\TMleft}$，取下列!!{sentence}：
+\begin{align*}
+& \lforall[x][\lforall[y][
+    ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
+& \qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x', y') \land
+!A(x', y))) \land {}\\
+& \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+    y)) \lif {}]\\
+& \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},
+  y') \land !A(\num{0}, y)))
+\end{align*}
+花一点时间想想它怎样工作：现在起点不是“若扫描~$x$ 号方格\dots”，而是“若扫描
+$x+1$ 号方格\dots”。向左移动意味着下一步机器扫描~$x$ 号方格，但写入发生在
+$x+1$ 号方格。之所以这样处理，是因为语言中没有减法或前驱函数。
+
+注意，形如~$x+1$ 的数是~$1,2,\dots$；因此上述公式没有涵盖机器扫描~$0$ 号方格
+却应当向左移动的情形（它当然无法向左移动，只会留在原处）。第二个合取处理这个
+特殊情形：它断言，如果经过~$y$ 步后，机器在状态~$q_i$ 下扫描~$0$ 号方格，
+且~$0$ 号方格含有符号~$\sigma$，那么经过~$y+1$ 步后，机器仍扫描~$0$ 号方格，
+现在处于状态~$q_j$，$0$ 号方格上的符号为~$\sigma'$，而其他方格所含符号都与
+经过~$y$ 步后相同。
+\item \ollabel{rep-stay} 对每条指令
+$\delta(q_i,\sigma)=\tuple{q_j,\sigma',\TMstay}$，取下列!!{sentence}：
+\begin{align*}
+& \lforall[x][\lforall[y][(
+   (\Obj Q_{q_i}(x, y) \land \Obj S_{\sigma}(x, y)) \lif {}]] \\
+&\qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x, y') \land
+!A(x, y)))
+\end{align*}
+\end{enumerate}
+\end{enumerate}
+令~$!T(M,w)$ 为上面针对图灵机~$M$ 和输入~$w$ 给出的所有!!{sentence}的合取。
+
+为了表达~$M$ 最终停机，必须找出一个断言“经过某个步数后，转移函数没有定义”
+的!!{sentence}。令~$X$ 为所有满足~$\delta(q,\sigma)$ 没有定义的二元组
+$\tuple{q,\sigma}$ 组成的集合。再令~$!E(M,w)$ 为!!{sentence}
+\[
+\lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
+      X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]
+\]
+
+如果使用具有指定停机状态~$h$ 的图灵机，表达会更简单：此时用下列!!{sentence}
+作为~$!E(M,w)$：
+\[
+\lexists[x][\lexists[y][\Obj Q_h(x, y)]]
+\]
+它表达机器最终停机。
+
+\begin{prop}
+\ollabel{prop:mlessk}
+若~$m<k$，则~$!T(M,w)\Entails\num{m}<\num{k}$。
+\end{prop}
+
+\begin{proof}
+留作练习。
+\end{proof}
+
+\begin{prob}
+证明\olref[tur][und][rep]{prop:mlessk}。（提示：对~$k-m$ 作归纳。）
+\end{prob}
+
+\end{document}

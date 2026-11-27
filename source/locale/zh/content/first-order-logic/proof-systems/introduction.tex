@@ -1,0 +1,72 @@
+% Part: first-order-logic
+% Chapter: proof-systems
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{prf}{int}}
+      {\olfileid[zh]{pl}{prf}{int}}
+
+\olsection{引言}
+
+逻辑通常既有语义，也有!!{derivation}系统。语义涉及真、可满足性、有效性\iftag{notFOL}{（validity）}{}和
+蕴涵等概念。!!{derivation}系统的目的，是提供一种纯句法方法来确立蕴涵与
+有效性。所谓纯句法，是指这种系统中的!!{derivation}是有限的句法对象，通常
+是!!{sentence}或!!{formula}的序列（或其他有限排列）。良好的!!{derivation}
+系统具有这样的性质：任何给定的!!{sentence}或!!{formula}序列\iftag{notFOL}{（formula sequence）}{}或排列，都可以
+用机械方式验证是否“正确”。
+
+一阶逻辑最简单（而且在历史上最早）的!!{derivation}系统是\emph{公理式的}。
+在这种系统中，一个!!{formula}序列算作!!{derivation}，当且仅当其中的每个
+!!{formula}要么属于一组固定的“公理”，要么由序列中位于它之前的!!{formula}
+通过固定的若干条“推理规则”\iftag{notFOL}{（inference rule）}{}之一得出。我们可以用机械方式验证一个!!{formula}
+是否为公理，以及它是否由其他!!{formula}依某条推理规则正确得出。公理式
+!!{derivation}系统很容易描述，在元理论上也容易处理；但其中的!!{derivation}
+难以阅读和理解，也难以构造。
+
+人们还发展了其他!!{derivation}系统，目的是使!!{derivation}更容易构造，或使
+已经完成的!!{derivation}更容易理解。例如自然演绎\iftag{notFOL}{（natural deduction）}{}、真值树（也称语义树\iftag{notFOL}{（tableau）}{}证明）
+以及相继式演算\iftag{notFOL}{（sequent calculus）}{}。有些!!{derivation}系统在设计时尤其考虑了机械化；例如，归结法\iftag{notFOL}{（resolution）}{}
+很容易在软件中实现（但其!!{derivation}基本无法理解）。其他!!{derivation}
+系统大多把!!{derivation}表示成!!{formula}树，而不是序列。这样便更容易看出
+!!{derivation}的哪些部分依赖于哪些其他部分。
+
+因此，对于一阶逻辑之类的给定逻辑，不同的!!{derivation}系统会以不同方式说明
+!!{sentence}成为\emph{定理}是什么意思，以及!!{sentence}从另一些句子
+!!{derivable}\iftag{notFOL}{（derivable）}{}是什么意思。不论采用何种方式（公理式!!{derivation}、自然演绎、
+相继式\iftag{notFOL}{（sequent）}{}!!{derivation}、真值树或归结反驳），我们都希望这些关系与有效性和蕴涵
+这两个语义概念相吻合。用 $\Proves !A$ 表示“$!A$ 是定理”，用
+“$\Gamma \Proves !A$”表示“$!A$ 可从~$\Gamma$ !!{derivable}”。无论
+$\Proves$ 如何定义，我们都希望它与 $\Entails$ 相吻合，即：
+\begin{enumerate}
+\item $\Proves !A$ 当且仅当 $\Entails !A$；
+\item $\Gamma \Proves !A$ 当且仅当 $\Gamma \Entails !A$。
+\end{enumerate}
+上述两个命题的“仅当”方向称为\emph{可靠性}\iftag{notFOL}{（soundness）}{}。若!!{derivability}\iftag{notFOL}{（derivability）}{}能够保证蕴涵
+（或有效性），就称!!{derivation}系统是可靠的。任何合格的!!{derivation}
+系统都必须可靠；不可靠的!!{derivation}系统毫无用处。毕竟，!!{derivation}
+的全部目的就在于从句法上保证有效性或蕴涵。我们将证明所介绍的各个
+!!{derivation}系统的可靠性。
+
+反过来的“如果”方向也很重要，称为\emph{完备性}。完备\iftag{notFOL}{（complete）}{}的!!{derivation}系统
+足够强：只要 $!A$ 有效\iftag{notFOL}{（valid）}{}，就能表明 $!A$ 是定理；只要
+$\Gamma \Entails !A$，就有 $\Gamma \Proves !A$。完备性较难确立，而且有些
+逻辑没有完备的!!{derivation}系统。一阶逻辑则有。库尔特·哥德尔（Kurt
+G\"odel）在其 1929 年的博士论文中首次证明了一阶逻辑某个!!{derivation}
+系统的完备性。
+
+另一个与!!{derivation}系统相关的概念是\emph{一致性}\iftag{notFOL}{（consistency）}{}。如果任意!!{sentence}
+都能从一个!!{sentence}集合推导出来，就称该集合不一致；否则称其一致。不一致性\iftag{notFOL}{（inconsistency）}{}
+是不可满足性的句法对应物：与不可满足的集合一样，不一致的!!{sentence}集合
+不能构成良好的理论，它们存在根本缺陷。一致的!!{sentence}集合未必为真或有用，
+但至少达到了逻辑上有用的最低门槛。在不同的!!{derivation}系统中，
+!!{sentence}集合的一致性可能有不同的具体定义；但与~$\Proves$ 一样，我们希望
+一致性同它的语义对应物---可满足性---相吻合。我们希望始终有：$\Gamma$ 一致
+当且仅当它可满足。这里，“仅当”方向相当于完备性（一致性保证可满足性），
+“如果”方向相当于可靠性（可满足性保证一致性）。事实上，对于经典一阶逻辑，
+可靠性和完备性的这两种表述彼此等价。
+
+\end{document}

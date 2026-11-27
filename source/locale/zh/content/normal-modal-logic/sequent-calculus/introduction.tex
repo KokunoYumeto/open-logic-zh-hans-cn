@@ -1,0 +1,47 @@
+% Part: normal-modal-logic
+% Chapter: sequent-calculus
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{seq}{int}
+
+\olsection{引言}
+
+命题逻辑的相继式演算可以通过增加处理
+\iftag{prvBox}{$\Box$\iftag{prvDiamond}{ 与~}{}}{}%
+\iftag{prvDiamond}{$\Diamond$}{} 的规则来扩展。例如，$\Log{K}$ 的演算由
+\Log{LK} 加上下列规则得到：
+\[
+  \iftag{prvBox}{\iftag{prvDiamond}{% <> and [] primitive
+    \Axiom$\Gamma \fCenter \Delta, !A$
+    \RightLabel{$\Box$}
+    \UnaryInf$\Box\Gamma \fCenter \Diamond\Delta, \Box!A$
+    \DisplayProof  
+    \qquad
+    \Axiom$!A, \Gamma \fCenter \Delta$
+    \RightLabel{$\Diamond$}
+    \UnaryInf$\Diamond!A, \Box\Gamma \fCenter \Diamond\Delta$
+    \DisplayProof
+}{% only Box primitive
+\Axiom$\Gamma \fCenter !A$
+\RightLabel{$\Box$}
+\UnaryInf$\Box\Gamma \fCenter \Box!A$
+\DisplayProof
+}}{% only <> primitive
+  \Axiom$!A \fCenter \Delta$
+  \RightLabel{$\Diamond$}
+  \UnaryInf$\Diamond!A \fCenter \Diamond\Delta$
+  \DisplayProof
+}
+\]
+对~$\Log{K}$ 的扩张，还须再加入相应规则。
+
+并非每个模态逻辑都有这种相继式演算。即使是语义上很简单的~$\Log{S5}$
+（它甚至可以不用可达关系来定义），目前也没有已知的、从~$\Log{LK}$
+增添规则所得且在不用~\Cut 规则时仍然完备的相继式演算。不过，$\Log{S5}$
+确实有一种无切且完备的\emph{超相继式}（hypersequent）演算。
+
+\end{document}

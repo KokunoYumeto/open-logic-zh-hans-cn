@@ -1,0 +1,157 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: inverses
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{fun}{inv}
+\olsection{函数的逆}
+
+\begin{explain}
+我们把函数看作映射，因此一个自然的问题是映射能否“反向”。例如，后继函数
+$f(x) = x + 1$ 可以反向，因为函数 $g(y) = y - 1$ 会“撤销”$f$ 的作用。
+
+但必须谨慎。虽然~$g$ 的这一定义给出了函数 $\Int \to \Int$，却没有给出
+\emph{函数} $\Nat \to \Nat$，因为 $g(0) \notin \Nat$。所以，即使在简单情形下，
+一个函数能否反向也并不显然；答案可能取决于定义域和陪域。
+
+函数的逆这一概念使上述想法更加精确。
+\end{explain}
+
+\begin{defn}
+函数 $g \colon B \to A$ 称为函数 $f \colon A \to B$ 的\emph{逆}，如果
+$f(g(y)) = y$ 且 $g(f(x)) = x$ 对所有 $x \in A$ 和 $y \in B$ 成立。
+\end{defn}
+
+若 $f$ 有逆~$g$，常用 $f^{-1}$ 代替~$g$。
+
+\begin{explain}
+现在来确定函数何时有逆。$f\colon A \to B$ 的一个自然逆函数（inverse function）候选是如下
+“定义”的 $g\colon B \to A$：
+\[
+g(y) = \text{“那个”$x$，它满足 $f(x) = y$。}
+\]
+“定义”以及“那个”上的引号表明，这并非总是一个真正的定义。要使它规定一个
+函数，必须有且仅有一个~$x$ 满足 $f(x) = y$，也就是说~$g$ 的输出必须唯一
+确定。此外，还必须为每个 $y \in B$ 规定输出。若有 $x_1$ 和 $x_2 \in A$
+满足 $x_1 \neq x_2$ 但 $f(x_1) = f(x_2)$，那么 $g(y)$ 就不是唯一确定的，
+其中 $y = f(x_1) = f(x_2)$。若根本不存在~$x$ 使
+$f(x) = y$，则 $g(y)$ 完全没有定义。换言之，要使 $g$ 得到定义，$f$ 必须
+同时为 !!{injective} 和 !!{surjective}。
+
+把问题分成两部分。给定函数~$f\colon A \to B$，何时存在函数
+$g\colon B \to A$ 使 $g(f(x)) = x$？这样的 $g$ 会“撤销”$f$ 的作用，称为
+~$f$ 的\emph{左逆}（left inverse）。其次，何时存在函数 $h\colon B \to A$ 使
+$f(h(y)) = y$？这样的 $h$ 称为~$f$ 的\emph{右逆}（right inverse），因为 $f$ 会“撤销”$h$
+的作用。
+\end{explain}
+
+\begin{prop}
+若 $f\colon A \to B$ 是 !!{injective}，则存在一个\emph{左逆}
+$g\colon B \to A$；它是~$f$ 的左逆，并且 $g(f(x)) = x$ 对所有 $x \in A$
+成立。
+\end{prop}
+
+\begin{proof}
+假设 $f\colon A \to B$ 是 !!{injective}。任取 $y \in B$。若
+$y \in \ran{f}$，则有 $x \in A$ 使 $f(x) = y$。因为 $f$ 是
+!!{injective}，这样的~$x \in A$ 只有一个。于是可以定义 $g(y) = x$，也就是
+说，$g(y)$ 是“那个”$x \in A$，它满足 $f(x) = y$。若
+$y \notin \ran{f}$，可以把它映射到任意~$a \in A$。因此，选取一个
+$a \in A$，并如下定义 $g\colon B \to A$：
+\[
+g(y) = \begin{cases}
+    x & \text{若 $f(x) = y$}\\
+    a & \text{若 $y \notin \ran{f}$。}
+\end{cases}
+\]
+它对所有 $y \in B$ 都有定义，因为对每个这样的 $y \in \ran{f}$，恰有一个
+$x \in A$ 满足 $f(x) = y$。根据定义，若 $y = f(x)$，则 $g(y) = x$，即
+$g(f(x)) = x$。
+\end{proof}
+
+\begin{prob}
+证明：若 $f\colon A \to B$ 有左逆~$g$，则 $f$ 是 !!{injective}。
+\end{prob}
+
+\begin{prop}
+    若 $f\colon A \to B$ 是 !!{surjective}，则存在一个\emph{右逆}
+    $h\colon B \to A$；它是~$f$ 的右逆，并且 $f(h(y)) = y$ 对所有~$y \in B$
+    成立。
+\end{prop}
+
+\begin{proof}
+假设 $f\colon A \to B$ 是 !!{surjective}。任取 $y \in B$。因为 $f$ 是
+!!{surjective}，所以有 $x_y \in A$ 使 $f(x_y) = y$。于是可以定义
+$h(y) = x_y$；也就是说，对每个 $y \in B$，选取某个 $x \in A$ 使
+$f(x) = y$。由于 $f$ 是 !!{surjective}，总有至少一个可供选择。\footnote{因为
+$f$ 是 !!{surjective}，所以对每个~$y \in B$，集合
+$\Setabs{x}{f(x) = y}$ 都非空。$h$ 的定义要求从每个这样的集合中选取一个
+$x$。总能完成这些选择其实并不显然；这里把进行这些选择的可能性直接假设为
+一条公理。换言之，该命题假设了所谓的选择公理（axiom of choice）；这个问题将在后文
+\oliflabeldef{sth:choice::chap}{于\olref[sth][choice][]{chap} 中重新讨论}{略过}。
+不过，在许多具体情形下，例如 $A = \Nat$、它为有限集，或 $f$ 是
+!!{bijective} 时，并不需要选择公理。（特别地，当 $f$ 是 !!{bijective} 时，
+对每个 $y \in B$，集合 $\Setabs{x}{f(x) = y}$ 恰有一个 !!{element}，因而
+没有选择可做。）}
+根据定义，若 $x = h(y)$，则 $f(x) = y$；也就是说，对任意 $y \in B$，都有
+$f(h(y)) = y$。
+\end{proof}
+
+\begin{prob}
+证明：若 $f\colon A \to B$ 有右逆~$h$，则 $f$ 是 !!{surjective}。
+\end{prob}
+
+\begin{explain}
+  结合前面证明中的思想可知，每个 !!{bijection} 都有逆；也就是说，存在同一个
+  函数同时作为~$f$ 的左逆和右逆。
+\end{explain}
+
+\begin{prop}\ollabel{prop:bijection-inverse}
+若 $f\colon A \to B$ 是 !!{bijective}，则存在函数
+$f^{-1}\colon B \to A$，使得对所有 $x \in A$ 都有
+$f^{-1}(f(x)) = x$，并且对所有 $y \in B$ 都有 $f(f^{-1}(y)) = y$。
+\end{prop}
+
+\begin{proof}
+留作习题。
+\end{proof}
+
+\begin{prob}
+证明\olref[sfr][fun][inv]{prop:bijection-inverse}。需要定义~$f^{-1}$，证明它
+是函数，并证明它是~$f$ 的逆；也就是说，$f^{-1}(f(x)) = x$ 且
+$f(f^{-1}(y)) = y$ 对所有 $x \in A$ 和 $y \in B$ 成立。
+\end{prob}
+
+\begin{explain}
+还有一种稍微更一般的提取逆的方法。我们在\olref[kin]{sec} 中看到，每个函数
+$f$ 都诱导一个 !!{surjection} $f' \colon A \to \ran{f}$，其定义为：令
+$f'(x) = f(x)$ 对所有 $x \in A$ 成立。显然，若 $f$ 是 !!{injective}，则 $f'$ 是
+!!{bijective}，所以根据\olref{prop:bijection-inverse}，它有唯一的逆。稍微
+滥用记号时，我们有时把 $f'$ 的逆简称为“$f$ 的逆”。
+\end{explain}
+
+\begin{prop}\ollabel{prop:left-right}%
+  证明：若 $f\colon A \to B$ 有左逆~$g$ 和右逆~$h$，则 $h = g$。
+\end{prop}
+
+\begin{proof}
+  留作习题。
+\end{proof}
+
+\begin{prob}
+  证明\olref[sfr][fun][inv]{prop:left-right}。
+\end{prob}
+
+\begin{prop}\ollabel{prop:inverse-unique}
+每个函数~$f$ 至多有一个逆。
+\end{prop}
+
+\begin{proof}
+  假设 $g$ 和 $h$ 都是~$f$ 的逆。那么，$g$ 是~$f$ 的左逆，而 $h$ 是其右逆。
+  根据\olref{prop:left-right}，$g = h$。
+\end{proof}
+
+\end{document}

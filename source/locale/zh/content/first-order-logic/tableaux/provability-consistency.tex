@@ -1,0 +1,129 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{tab}{prv}}
+      {\olfileid[zh]{pl}{tab}{prv}}
+
+\olsection{\usetoken{S}{derivability}与一致性}
+
+现在建立!!{derivability}关系的若干性质。它们本身就值得关注，而且每一项都会在
+完备性定理的证明中发挥作用。
+
+\begin{prop}\ollabel{prop:provability-contr}
+  若 $\Gamma \Proves !A$ 且 $\Gamma \cup \{!A\}$ 不一致，则 $\Gamma$ 不一致。
+\end{prop}
+
+\begin{proof}
+存在有限集 $\Gamma_0 = \{!B_1, \dots, !B_n\}$ 和 $\Gamma_1
+  =\{!C_1, \dots, !C_m\} \subseteq \Gamma$，使得
+  \begin{align*}
+    \{\sFmla{\False}{!A}, &
+    \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \\
+    \{\sFmla{\True}{!A}, &
+    \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_m}\}
+  \end{align*}
+  都有闭合!!{tableau}。对 $!A$ 使用 \Cut{} 规则，可以把二者合并成一棵闭合
+  !!{tableau}，从而表明 $\Gamma_0 \cup \Gamma_1$ 不一致。由于
+  $\Gamma_0 \subseteq \Gamma$ 且 $\Gamma_1 \subseteq \Gamma$，故
+  $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$，所以 $\Gamma$ 不一致。
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$，当且仅当 $\Gamma \cup \{\lnot !A\}$ 不一致。
+\end{prop}
+
+\begin{proof}
+先设 $\Gamma \Proves !A$，即下列集合有一棵闭合!!{tableau}：
+\[
+\{\sFmla{\False}{!A},
+\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+\]
+使用 $\TRule{\True}{\lnot}$ 规则，可以把它变成下列集合的一棵闭合!!{tableau}：
+\[
+\{\sFmla{\True}{\lnot !A},
+\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}.
+\]
+
+反之，若后一集合有一棵闭合!!{tableau}，则删除对第一个假设
+~$\sFmla{\True}{\lnot !A}$ 应用 \TRule{\True}{\lnot} 所产生的每个公式以及该
+假设本身，再添加假设 $\sFmla{\False}{!A}$，即可把它变成前一集合的一棵闭合
+!!{tableau}。若旧树中的某个分支由于含有对
+$\sFmla{\True}{\lnot !A}$ 应用 \TRule{\True}{\lnot} 的结论，即
+$\sFmla{\False}{!A}$，而闭合，则新!!{tableau}中的对应分支也闭合。若旧树中的
+某个分支由于同时含有假设 $\sFmla{\True}{\lnot !A}$ 和
+$\sFmla{\False}{\lnot !A}$ 而闭合，则对 $\sFmla{\False}{\lnot !A}$ 应用
+$\TRule{\False}{\lnot}$ 得到 $\sFmla{\True}{!A}$，即可使它闭合；因为我们已经
+把 $\sFmla{\False}{!A}$ 加作假设。
+\end{proof}
+
+\begin{prob}
+证明 $\Gamma \Proves \lnot !A$，当且仅当 $\Gamma \cup \{!A\}$ 不一致。
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  若 $\Gamma \Proves !A$ 且 $\lnot !A \in \Gamma$，则 $\Gamma$ 不一致。
+\end{prop}
+
+\begin{proof}
+  设 $\Gamma \Proves !A$ 且 $\lnot !A \in \Gamma$。则存在
+  $!B_1$, \dots, $!B_n \in \Gamma$，使得
+  \[
+  \{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+  \]
+  有一棵闭合语义树。把假设 \sFmla{\False}{!A} 替换为
+  \sFmla{\True}{\lnot !A}，并在所有假设之后插入对
+  \sFmla{\True}{\lnot !A} 应用 \TRule{\True}{\lnot} 的结论。旧!!{tableau}中
+  任何以第~$1$ 行为理由的!!{sentence}，现在都可改以第~$n+1$ 行为理由。因此，若
+  旧!!{tableau}闭合，新树也闭合。由于全部假设都属于~$\Gamma$，这表明
+  $\Gamma$ 不一致。
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  若 $\Gamma \cup \{!A\}$ 和 $\Gamma \cup \{\lnot !A\}$ 都不一致，则
+  $\Gamma$ 不一致。
+\end{prop}
+
+\begin{proof}
+  若存在 $!B_1$, \dots, $!B_n \in \Gamma$ 和 $!C_1$, \dots,
+  $!C_m \in \Gamma$，使得
+  \begin{align*}
+    \{\sFmla{\True}{!A}, &
+    \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \text{以及}\\
+    \{\sFmla{\True}{\lnot !A}, &
+    \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_m}\}
+  \end{align*}
+  都有闭合!!{tableau}，则可以构造一棵合并的!!{tableau}来表明 $\Gamma$ 不一致：
+  取 $\sFmla{\True}{!B_1}$、\dots、$\sFmla{\True}{!B_n}$ 以及
+  $\sFmla{\True}{!C_1}$、\dots、$\sFmla{\True}{!C_m}$ 为假设，然后应用
+  \Cut{} 规则。这会产生两个分支：一个以 $\sFmla{\True}{!A}$ 开始，另一个以
+  $\sFmla{\False}{!A}$ 开始。
+  
+  在左侧，接上第一棵!!{tableau}位于其假设下方的部分。由于第一棵!!{tableau}的
+  每个假设（包括 $\sFmla{\True}{!A}$）仍然可用，所以这里每次规则应用依旧正确。
+  因而 $\sFmla{\True}{!A}$ 下方的每个分支都闭合。
+  
+  在右侧，接上第二棵!!{tableau}位于其假设下方的部分，但删去对
+  $\sFmla{\True}{\lnot !A}$ 应用~$\TRule{\True}{\lnot}$ 所产生的结果。对
+  $\sFmla{\True}{\lnot !A}$ 应用 $\TRule{\True}{\lnot}$ 的结论是
+  $\sFmla{\False}{!A}$；它仍然可用，因为它正是合并!!{tableau}右侧 \Cut{} 规则
+  的结论。
+
+  若第二棵语义树中的某个分支因同时含有假设
+  $\sFmla{\True}{\lnot !A}$（它不再是合并!!{tableau}中的假设）和
+  $\sFmla{\False}{\lnot !A}$ 而闭合，则可对后者应用
+  $\TRule{\False}{\lnot}$ 得到 $\sFmla{\True}{!A}$。此时合并!!{tableau}中的
+  对应分支也闭合，因为它含有 \Cut{} 规则的右侧结论
+  $\sFmla{\False}{!A}$。若第二棵!!{tableau}中的分支因其他理由闭合，则合并树中
+  的对应分支也闭合，因为旧第二棵!!{tableau}分支上除
+  $\sFmla{\True}{\lnot !A}$ 外的每个!!{signed formula}，也都出现在合并
+  !!{tableau}的对应分支上。
+  \end{proof}
+
+\end{document}

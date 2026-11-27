@@ -1,0 +1,84 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: logics-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{prf}{prf}
+
+\olsection{\usetoken{P}{derivation}与模态系统}
+
+我们先定义正规模态逻辑中的!!a{derivation}。粗略地说，!!a{derivation}
+是一个!!{formula}序列，其中每个!!{element}或者是若干\emph{公理}之一
+（的代入实例），或者由先前的!!{element}依少数几条推理规则之一推出。
+对正规模态逻辑，重言式\iftag{prvDiamond}{、\Ax{K} 与~\Dual{}}{与~\Ax{K}}
+的所有实例都算作公理。由此得到模态系统~$\Log{K}$，即最小正规模态逻辑。
+不过，我们也可以加入额外公理而得到其他系统。所用规则始终是肯定前件式
+~\MP{} 和必然化~\Nec。
+
+\begin{defn}
+  给定模态系统~$\Log{K} !A_1 \dots !A_n$ 与!!a{formula}~$!B$。当且仅当
+  存在!!{formula}~$!C_1$、\dots、$!C_k$，使~$!C_k=!B$，并且每个
+  $!C_i$ 或者是重言式实例，或者是~$\Ax{K}$、
+  \iftag{prvDiamond}{$\Dual$、}{}$!A_1$、\dots、$!A_n$ 之一的实例，
+  或者由先前的!!{formula}依规则~\MP{} 或~\Nec{} 推出，我们就说~$!B$
+  在~$\Log{K} !A_1 \dots !A_n$ 中\emph{!!{derivable}}，记作
+  $\Log{K} !A_1 \dots !A_n \Proves !B$。
+\end{defn}
+
+下述命题使我们可以通过给出~$!B$ 的一个~$\Sigma$-!!{derivation}来证明
+$!B\in\Sigma$。
+
+\begin{prop}
+  $\Log{K} !A_1 \dots !A_n = \Setabs{!B}{\Log{K} !A_1 \dots !A_n \Proves !B}$.
+\end{prop}
+
+\begin{proof}
+  我们对!!{derivation}的长度作归纳，证明
+  $\Setabs{!B}{\Log{K} !A_1 \dots !A_n \Proves !B} \subseteq
+  \Log{K} !A_1 \dots !A_n$.
+
+  若~$!B$ 的!!{derivation}长度为~$1$，它只含一个!!{formula}。该公式不可能
+  由先前的公式依~\MP{} 或~\Nec{} 推出，因而必为重言式实例、\Ax{K}
+  的实例、\iftag{prvDiamond}{$\Dual$ 的实例，}{}或~$!A_1$、\dots、$!A_n$
+  之一的实例。$\Log{K}!A_1\dots!A_n$ 也包含这些公式，所以
+  $!B \in \Log{K}!A_1 \dots !A_n$。
+
+  若~$!B$ 的!!{derivation}长度大于~$1$，则除此之外，$!B$ 还可能由该
+  !!{derivation}中不是末行的!!{formula}依~\MP{} 或~\Nec{} 得到。若
+  $!B$ 由~$!C$ 与~$!C\lif !B$ 依~\MP{} 推出，则由归纳假设，
+  $!C, !C\lif !B\in\Log{K}!A_1\dots !A_n$。每个模态逻辑都对肯定
+  前件式封闭，所以~$!B\in\Log{K}!A_1\dots !A_n$。若~$!B\equiv\Box !C$
+  由~$!C$ 依~\Nec{} 推出，则由归纳假设~$!C\in\Log{K}!A_1\dots !A_n$。
+  每个正规模态逻辑都对~\Nec{} 封闭，故~$!B\in\Log{K}!A_1\dots!A_n$。
+
+  为证明反向包含关系，只需说明
+  $\Sigma=\Setabs{!B}{\Log{K}!A_1\dots !A_n\Proves !B}$
+  是包含~$!A_1$、\dots、$!A_n$ 全部实例的正规模态逻辑，并注意到按定义
+  $\Log{K}!A_1\dots!A_n$ 是这样的逻辑中最小的一个。
+  \begin{enumerate}
+    \item 每个重言式~$!B$ 都是一个重言式实例，故
+      $\Log{K}!A_1\dots!A_n\Proves !B$；所以~$\Sigma$ 包含所有重言式。
+    \item 若~$\Log{K}!A_1\dots!A_n \Proves !C$ 且
+      $\Log{K}!A_1\dots!A_n \Proves !C \lif !B$，则
+      $\Log{K}!A_1\dots!A_n \Proves !B$：把~$!C$ 的!!{derivation}与
+      $!C\lif !B$ 的!!{derivation}接在一起，再添上~$!B$ 一行；末行由
+      \MP{} 说明。因此~$\Sigma$ 对肯定前件式封闭。
+    \item 若~$!B$ 有一个!!a{derivation}，则~$!B$ 的每个代入实例也有
+      !!a{derivation}：把该代入施于!!{derivation}中的每个!!{formula}即可。
+      （练习：对!!{derivation}长度作归纳，证明所得序列仍是正确的
+      !!{derivation}。）所以~$\Sigma$ 对一致代入封闭。（至此已经证明
+      $\Sigma$ 满足模态逻辑的全部条件。）
+    \item 有~$\Log{K}!A_1\dots!A_n \Proves \Ax{K}$，所以
+      $\Ax{K}\in\Sigma$。
+    \tagitem{prvDiamond}{有
+      $\Log{K}!A_1\dots!A_n \Proves \Dual$，所以~$\Dual \in \Sigma$。}{}
+    \item 若~$\Log{K}!A_1\dots!A_n \Proves !C$，则附加的一行
+      $\Box !C$ 可由~\Nec{} 说明。因此~$\Sigma$ 对~\Nec{} 封闭，从而
+      $\Sigma$ 是正规的。
+  \end{enumerate}
+\end{proof}
+
+\end{document}

@@ -1,0 +1,551 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: interpolation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+\typeout{OLSUP-UNIT OLP-ZH-0658}
+
+\olfileid[zh]{pt}{cut}{itp}
+
+\olsection{Maehara 引理与 Craig 插值定理}
+
+William Craig 提出的插值定理断言：若 $!A \Entails !B$，则存在
+!!a{sentence}~$!C$（称为\emph{插值式}），使得 $!A \Entails !C$ 且
+$!C \Entails !B$。重要的是，可以选取~$!C$，使其中出现的每个
+!!{constant}和!!{predicate}都同时出现在~$!A$ 与~$!B$ 中。（这里假设
+不涉及!!{function}。）若没有这一限制，$!A$ 和~$!B$ 本身都可以平凡地
+充当插值式。
+
+插值定理对经典一阶逻辑成立，并被称为一阶逻辑中最后发现的“重要性质”。
+它在模型论和自动推理中有重要应用。它最初的动机与应用来自科学哲学，因为
+它可用于研究一个理论能否由哪些基本概念来公理化。它还蕴涵 Beth
+可定义性定理；后者断言，一个理论若能隐式定义某个概念，就能显式定义它。
+
+同数理逻辑中的许多结果一样，插值定理既可用模型论方法证明，也可用证明论
+方法证明。证明论方法的优点在于，它不仅说明插值式存在，还给出一个算法：
+从证明 $!A \Entails !B$ 的!!a{proof}（例如 \Log{G3c} 中
+$!A \Sequent !B$ 的!!a{proof}）计算出插值式。
+
+令 $\Lang L(!A)$ 表示~$!A$ 中所有!!{constant}和!!{predicate}组成的
+集合，并令 $\Lang L(\Gamma) = \bigcup \Setabs{\Lang L(!A)}{!A \in
+\Gamma}$。本节始终只讨论!!{formula}，并假设其中不含!!{function}。
+
+\begin{thm}[Craig 插值定理]\ollabel{thm:interpolation}
+设~$!A$ 与~$!B$ 的!!{language}分别为 $\Lang L(!A)$ 与
+$\Lang L(!B)$。若 $\Log{G3c} \Proves !A \Sequent !B$，则存在
+!!a{formula}~$!C$，其!!{language}满足 $\Lang L(!C) \subseteq \Lang
+L(!A) \cap \Lang L(!B)$，并且 $\Log{G3c} \Proves !A \Sequent !C$
+且 $\Log{G3c} \Proves !C \Sequent !B$。
+\end{thm}
+
+为了利用 \Log{G3c} 中!!{proof}的结构，我们证明插值定理的一个推广。
+设想把每个相继式的前件与后件分别拆成两部分。记号
+$\maeh{\Gamma_1}{\Gamma_2} \Sequent
+\maeh{\Delta_1}{\Delta_2}$ 表示 $\Gamma_1$ 与~$\Delta_1$ 属于第一部分，
+$\Gamma_2$ 与~$\Delta_2$ 属于第二部分。插值定理将由下列引理立即推出。
+
+\begin{lem}[Maehara 引理]\ollabel{lem:maehara} 若 $\Log{G3c}
+\Proves \maeh{\Gamma_1}{\Gamma_2} \Sequent \maeh{\Delta_1}{\Delta_2}$，
+则存在!!a{formula}~$!C$，其!!{language}满足 $\Lang L(!C)
+\subseteq \Lang L(\Gamma_1,
+\Delta_1) \cap \Lang L(\Gamma_2, \Delta_2)$，并且 $\Log{G3c}
+\Proves \Gamma_1 \Sequent \Delta_1, !C$ 且 $\Log{G3c} \Proves !C,
+\Gamma_2 \Sequent \Delta_2$。
+\end{lem}
+
+\begin{proof}
+  设 $\pi \Proves \maeh{\Gamma_1}{\Gamma_2} \Sequent
+  \maeh{\Delta_1}{\Delta_2}$。对 $n=\pheight{\pi}$ 作归纳来证明该结论。
+
+  若 $n=0$，则 $\maeh{\Gamma_1}{\Gamma_2} \Sequent
+  \maeh{\Delta_1}{\Delta_2}$ 是公理，并且某个原子
+  !!{formula}~$!A$ 同时出现在 $\Gamma_1, \Gamma_2$ 与
+  $\Delta_1, \Delta_2$ 中。按照~$!A$ 在左侧属于第一部分还是第二部分，
+  以及在右侧属于第一部分还是第二部分，共分四种情形。
+  \begin{enumerate}
+    \item $!A \in \Gamma_1$ 且 $!A \in \Delta_1$。我们需要找到~$!C$，
+    使 $\Gamma_1 \Sequent \Delta_1, !C$ 与 $!C, \Gamma_2
+    \Sequent \Delta_2$ 都!!{provable}。由于~$!A$ 同时出现在第一式的左右
+    两侧，无论怎样选~$!C$，第一式都是公理。为了保证第二式!!{provable}，
+    可令 $!C \ident \lfalse$。
+    \item $!A \in \Gamma_1$ 且 $!A \in \Delta_2$。此时 $\Gamma_1
+    \Sequent \Delta_1, !A$ 与 $!A, \Gamma_2 \Sequent \Delta_2$ 都是
+    公理，故可取 $!C \ident !A$。
+    \item $!A \in \Gamma_2$ 且 $!A \in \Delta_1$。此时 $!A, \Gamma_1
+    \Sequent \Delta_1$ 与 $\Gamma_2 \Sequent \Delta_2, !A$ 虽然都是
+    公理，但~$!A$ 位于所需相继式的错误一侧，所以~$!A$ 不是插值式。不过，
+    利用 $\RightR{\lnot}$ 和 $\LeftR{\lnot}$，可以!!{prove}
+    $\Gamma_1 \Sequent \Delta_1, \lnot!A$ 与
+    $\lnot !A, \Gamma_2 \Sequent \Delta_2$。
+    \item $!A \in \Gamma_2$ 且 $!A \in \Delta_2$。留作习题。
+  \end{enumerate}
+  若 $\maeh{\Gamma_1}{\Gamma_2} \Sequent
+  \maeh{\Delta_1}{\Delta_2}$ 因 $\lfalse \in \Gamma_1$ 或
+  $\lfalse \in \Gamma_2$ 而成为公理，相应情形也留作习题。
+
+  若 $n>0$，则~$\pi$ 以一次逻辑推理结束。需要按照所用规则以及主公式
+  属于哪一部分来分类讨论。每种情形都可使用归纳假设：只要
+  $\pheight{\pi_1} < n$，无论怎样把~$\pi_1$ 的终相继式分成两部分，
+  本引理都对!!{proof}~$\pi_1$ 成立。下面考察若干具体情形。
+  \begin{enumerate}
+    \item $\pi$ 以 $\RightR{\lnot}$ 结束，主公式为~$\lnot !A$。
+    按照 $\lnot !A$ 属于第一部分还是第二部分，$\pi$ 的末尾分别为
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{!A, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lnot !A}{\Delta_2}$
+    \DisplayProof
+    \]
+    或
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{!A, \Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, \lnot !A}$
+    \DisplayProof
+    \]
+    注意，若主!!{formula}~$\lnot !A$ 属于第一部分，我们也把前提中的
+    作用!!{formula}~$!A$ 分到第一部分。这一分法由我们选择。若把作用公式
+    分到另一部分，归纳假设仍然适用，但那样将无法找到插值式（试着验证）。
+
+    先考察 $\lnot !A$ 属于第一部分的情形。由归纳假设，$\pi_1$ 的
+    终相继式有插值式；也就是说，存在!!a{formula}~$!C_1$，使得
+    \begin{align*}
+    \formula{A}, \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{且} &
+    \formula{C}_1, \Gamma_2 & \Sequent \Delta_2
+    \intertext{都可证。我们需要!!a{formula}~$!C$，使下列两式都
+    !!{provable}：}
+    \Gamma_1 & \Sequent \Delta_1, \lnot !A, !C &&\text{且} &
+    \formula{C}, \Gamma_2 & \Sequent \Delta_2
+    \end{align*}
+    显然只需取 $!C \ident !C_1$：归纳假设已经说明右边的相继式
+    !!{provable}，而对归纳假设给出的左边相继式应用~$\RightR{\lnot}$，
+    即得所需左式。归纳假设还给出
+    $\Lang L(!C_1) \subseteq \Lang L(!A, \Gamma_1,
+    \Delta_1) \cap \Lang L(\Gamma_2, \Delta_2)$。由于 $\Lang L(\lnot
+    !A) = \Lang L(!A)$ 且 $\Lang L(!C) = \Lang L(!C_1)$，可得
+    $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1, \lnot !A)
+    \cap \Lang L(\Gamma_2, \Delta_2)$。
+
+    第二种情形略有不同：$\lnot !A$ 属于第二部分。我们也把前提中的作用
+    !!{formula}分到第二部分，并应用归纳假设，得到
+    \begin{align*}
+    \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{且} &
+    \formula{C}_1, !A, \Gamma_2 & \Sequent \Delta_2
+    \intertext{都可证。再对其中第二式应用 $\RightR{\lnot}$，便得到下列
+    相继式的!!{proof}：}
+    \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{且} &
+    \formula{C}_1, \Gamma_2 & \Sequent \Delta_2, \lnot !A
+    \end{align*}
+    若 $!C_1$ 为插值式，这恰好又是我们所需的两个!!{provable}相继式；故仍令
+    $!C \ident !C_1$。同前可得 $\Lang L(!C_1) \subseteq
+    \Lang L(\Gamma_1, \Delta_1) \cap \Lang L(\Gamma_2,
+    \Delta_2, \lnot !A)$。
+    \item $\pi$ 以 $\RightR{\lif}$ 结束，主!!{formula}为~$!A
+    \lif !B$。按照 $!A \lif !B$ 属于第一部分还是第二部分，仍分两种情形。
+    !!{proof}~$\pi$ 的末尾分别为
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{!A, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, !B}{\Delta_2}$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, !A \lif !B}{\Delta_2}$
+    \DisplayProof
+    \]
+    或
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{!A, \Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, !B}$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, !A \lif !B}$
+    \DisplayProof
+    \]
+    我们再次把前提中的作用!!{formula}分到结论中主!!{formula}所属的同一
+    部分。在第一种情形中，应用归纳假设，得到下列相继式的!!{proof}：
+    \begin{align*}
+    \formula{A}, \Gamma_1 & \Sequent \Delta_1, !B, !C_1 &&\text{且} & \formula{C}_1, \Gamma_2 & \Sequent \Delta_2
+    \intertext{左边的相继式正好可以作为 $\RightR{\lif}$ 的前提。因此，
+    下列相继式!!{provable}：}
+    \Gamma_1 & \Sequent \Delta_1, !A \lif !B, !C_1 &&\text{且} & \formula{C}_1, \Gamma_2 & \Sequent \Delta_2
+    \end{align*}
+    这说明 $!C_1$ 也是~$\pi$ 的终相继式的插值式，故仍可取
+    $!C \ident !C_1$。
+    
+    另一种情形的处理相同。
+    \item $\pi$ 以 $\LeftR{\lif}$ 结束，主!!{formula}为~$!A
+    \lif !B$。若 $!A \lif !B$ 属于第一部分，则!!{proof}~$\pi$ 的末尾为
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, !A}{\Delta_2}$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\maeh{!B, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \BinaryInf$\maeh{!A \lif !B, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \DisplayProof
+    \]
+    此时归纳假设给出四个!!{provable}相继式：前两个对应左前提的插值式~$!C_1$，
+    后两个对应第二个前提的插值式~$!C_2$：
+    \begin{align*}
+    \Gamma_1 & \Sequent \Delta_1, !A, !C_1 &&\text{(1)} &
+    \formula{C}_1, \Gamma_2 & \Sequent \Delta_2 && \text{(2)}\\
+    \formula{B}, \Gamma_1 & \Sequent \Delta_1, !C_2 &&\text{(3)} &
+    \formula{C}_2, \Gamma_2 & \Sequent \Delta_2 && \text{(4)}
+    \end{align*}
+    对 (1) 应用弱化并在右侧加入~$!C_2$，对 (3) 应用弱化并在右侧加入
+    $!C_1$，则 (1) 与 (3) 可作为~\LeftR{\lif} 的前提：
+    \[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter \Delta_1, !A, !C_1, !C_2$
+    \AxiomC{}
+    \Deduce$!B, \Gamma_1 \fCenter \Delta_1, !C_1, !C_2$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma_1 \fCenter \Delta_1, !C_1, !C_2$
+    \DisplayProof
+    \]
+    再应用 $\RightR{\lor}$，得到相继式
+    \[
+    !A \lif !B, \Gamma_1 \fCenter \Delta_1, !C_1 \lor !C_2
+    \]
+    这表明在此情形中可以把 $!C_1 \lor !C_2$ 作为插值式。事实上，从剩下的
+    (2) 与~(4) 可以!!{prove}另一个所需相继式：
+    \[
+    \AxiomC{}
+    \Deduce$!C_1, \Gamma_2 \fCenter \Delta_2$
+    \AxiomC{}
+    \Deduce$!C_2, \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lor}}
+    \BinaryInf$!C_1 \lor !C_2, \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    还需验证 $!C_1 \lor !C_2$ 属于正确的语言。归纳假设给出
+    \begin{align*}
+    \Lang L(!C_1) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A) \cap \Lang L(\Gamma_2, \Delta_2) &\text{且}\\
+    \Lang L(!C_2) & \subseteq
+    \Lang L(!B, \Gamma_1, \Delta_1) \cap \Lang L(\Gamma_2, \Delta_2)
+    \intertext{由于}
+    \Lang L(!A) & \subseteq \Lang L(!A \lif !B) &\text{且}\\
+    \Lang L(!B) & \subseteq \Lang L(!A \lif !B)
+    \intertext{可同时得到}
+    \Lang L(!C_1) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A \lif !B) \cap \Lang L(\Gamma_2, \Delta_2) &\text{且}\\
+    \Lang L(!C_2) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A \lif !B) \cap \Lang L(\Gamma_2, \Delta_2)
+    \intertext{因而 $\Lang L (!C_1 \lor !C_2) = {}$}
+    \Lang L(!C_1) \cup \Lang L(!C_2) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A \lif !B) \cap \Lang L(\Gamma_2, \Delta_2),
+    \end{align*}
+    正是所需结论。
+
+    若 $!A \lif !B$ 属于第二部分，情形有所不同，但处理方式类似。归纳假设
+    再次给出四个!!{provable}相继式：
+    \begin{align*}
+    \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{(1)} &
+    \formula{C}_1, \Gamma_2 & \Sequent \Delta_2, !A && \text{(2)}\\
+    \Gamma_1 & \Sequent \Delta_1, !C_2 &&\text{(3)} &
+    \formula{C}_2, !B, \Gamma_2 & \Sequent \Delta_2 && \text{(4)}
+    \end{align*}
+    现在，对 (2) 与 (4) 分别加入若干弱化的!!{formula}后，它们可作为
+    ~\LeftR{\lif} 的前提：
+    \[
+    \AxiomC{}
+    \Deduce$!C_1, !C_2, \Gamma_2 \fCenter \Delta_2, !A$
+    \AxiomC{}
+    \Deduce$!B, !C_1, !C_2, \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, !C_1, !C_2, \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    我们仍要把它化为一个只含由 $!C_1$ 与~$!C_2$ 组成的单一!!{formula}的
+    相继式；但这次该公式应位于前件中，因为现在处理的是第二部分。应用
+    $\LeftR{\land}$ 即可；应取 $!C \ident (!C_1 \land !C_2)$ 为插值式。
+    恰好可用剩余相继式 (1) 与 (3) !!{prove}另一部分所需的相继式：
+    \[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter \Delta_1, !C_1$
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter \Delta_1, !C_2$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma_1 \fCenter \Delta_1, !C_1 \land !C_2$
+    \DisplayProof
+    \]
+    同前可得 $\Lang L(!C_1 \land !C_2) \subseteq \Lang
+    L(\Gamma_1, \Delta_1) \cap \Lang L(\Gamma_2, \Delta_2, !A \lif
+    !B)$。
+
+    \item $\pi$ 以 $\RightR{\lforall}$ 结束，主!!{formula}为
+    ~$\lforall[x][!A(x)]$：
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+    \maeh{\Delta_1, !A(c)}{\Delta_2}$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lforall[x][!A(x)]}{\Delta_2}$
+    \DisplayProof
+    \]
+    或
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, !A(c)}$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, \lforall[x][!A(x)]}$
+    \DisplayProof
+    \]
+    在第一种情形中，归纳假设给出
+    $\Gamma_1 \Sequent \Delta_1, !A(c), !C_1$ 与 $!C_1, \Gamma_2
+    \Sequent \Delta_2$ 的!!{proof}。对第一式应用 $\RightR{\lforall}$，
+    得到 $\Gamma_1 \Sequent \Delta_1, \lforall[x][!A(x)], !C_1$。
+    （特征变元条件成立，因为~$\pi$ 末尾的 \RightR{\lforall} 已满足该
+    条件。）因此，只要
+    $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1,
+    \lforall[x][!A(x)]) \cap \Lang L(\Gamma_2, \Delta_2)$，$!C_1$ 就是
+    插值式。归纳假设给出 $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1,
+    \Delta_1, !A(c)) \cap \Lang L(\Gamma_2, \Delta_2)$。因而需要确认
+    $c$ 能否出现在~$!C_1$ 中。答案是否定的：若~$c$ 出现在~$!C_1$ 中，
+    则除了确有 $c \in \Lang L(\Gamma_1, \Delta_1, !A(c))$ 外，还必须有
+    $c \in \Lang L(\Gamma_2, \Delta_2)$。但这样~$c$ 就会出现在~$\pi$
+    的 $\RightR{\lforall}$ 推理结论中，违反特征变元条件。
+    
+    另一种情形类似。
+
+    \item $\pi$ 以 $\RightR{\lexists}$ 结束，主!!{formula}为
+    ~$\lexists[x][!A(x)]$。仍分两种情形。这里只考察
+    $\lexists[x][!A(x)]$ 属于第一部分的情形，另一种留作习题。
+
+    在第一种情形中，$\pi$ 的末尾为
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lexists[x][!A(x)], !A(t)}{\Delta_2}$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lexists[x][!A(x)]}{\Delta_2}$
+    \DisplayProof
+    \]
+    归纳假设给出 $\Gamma_1 \Sequent
+    \Delta_1, \lexists[x][!A(x)], !A(t), !C_1$ 与 $!C_1, \Gamma_2
+    \Sequent \Delta_2$ 的!!{proof}。对第一式应用 $\RightR{\lexists}$，
+    得到 $\Gamma_1 \Sequent \Delta_1, \lexists[x][!A(x)], !C_1$。
+    因此，只要 $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1,
+    \lexists[x][!A(x)]) \cap \Lang L(\Gamma_2, \Delta_2)$，$!C_1$ 就又是
+    插值式。这里归纳假设给出 $\Lang L(!C_1)
+    \subseteq \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)], !A(t))
+    \cap \Lang L(\Gamma_2, \Delta_2)$。回忆我们假设不含!!{function}，
+    所以项~$t$ 只能是变元或!!a{constant}。若~$t$ 是变元，
+    它不计入 $\Lang L$ 所记录的非逻辑词汇，因而没有语言条件问题。只需再
+    考察~$t$ 是常项的情形，记作 $t \ident b$。若
+    $b \notin \Lang L(!C_1)$，或
+    $b \in \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)]) \cap
+    \Lang L(\Gamma_2, \Delta_2)$，便没有问题：可取~$!C_1$ 为插值式。
+    但若 $b \in \Lang L(!C_1)$ 且 $b \notin \Lang L(\Gamma_1,
+    \Delta_1, \lexists[x][!A(x)]) \cap \Lang L(\Gamma_2, \Delta_2)$，
+    应怎么办？先把~$!C_1$ 中每个~$b$ 都替换为!!a{variable}~$y$；于是可写成
+    $!C_1 \ident \Subst{!C_1'}{b}{y}$，其中~$!C_1'$ 不含~$b$。此外，
+    或者 $b \notin \Lang L(\Gamma_1, \Delta_1,
+    \lexists[x][!A(x)])$，或者 $b \notin \Lang L(\Gamma_2, \Delta_2)$。
+    在前一种情形取 $!C \ident \lforall[y][!C_1'(y)]$，在后一种情形取
+    $!C \ident \lexists[y][!C_1'(y)]$。在第一种情形中，有：
+    \[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], !A(b), !C_1'(b)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\Gamma_1 \fCenter \Delta_1, \lexists[x][!A(x)], !C_1'(b)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], \lforall[y][!C_1'(y)]$
+    \DisplayProof
+    \]
+    以及
+    \[
+    \AxiomC{}
+    \Deduce$!C_1'(b), \lforall[y][!C_1'(y)], \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[y][!C_1'(y)], \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    顶端相继式的!!{proof}来自归纳假设（第二个推导还在前件中加入
+    $\lforall[y][!C_1'(y)]$，使用弱化的可容许性）。第一个!!{proof}中
+    \RightR{\lforall} 的特征变元条件成立，因为
+    $b \notin \Lang L(\Gamma_1, \Delta_1,
+    \lexists[x][!A(x)])$，而~$!C_1'$ 按定义不含~$b$。
+    
+    在第二种情形中，由归纳假设并使用加入
+    ~$\lexists[y][!C_1'(y)]$ 的弱化可容许性，可得：
+    \[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], !A(b), \lexists[y][!C_1'(y)], !C_1'(b)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], \lexists[y][!C_1'(y)], !C_1'(b)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], \lexists[y][!C_1'(y)]$
+    \DisplayProof
+    \]
+    以及
+    \[
+    \AxiomC{}
+    \Deduce$!C_1'(b), \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lexists}}
+    \UnaryInf$\lexists[y][!C_1'(y)], \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    第二个!!{proof}中 \LeftR{\lexists} 的特征变元条件成立，因为
+    $b \notin \Lang L(\Gamma_2, \Delta_2)$，而~$!C_1'$ 按定义不含~$b$。
+  \end{enumerate}
+  其余情形类似，留作习题。
+\end{proof}
+
+\begin{prob}
+设有联结词 $\lnand$，其规则为
+\[
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$\Gamma \fCenter \Delta, !B$
+\RightLabel{\LeftR{\lnand}}
+\BinaryInf$!A \lnand !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\quad
+\Axiom$!A, !B, \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\lnand}}
+\UnaryInf$\Gamma \fCenter \Delta, !A \lnand !B$
+\DisplayProof
+\]
+完成 \olref{lem:maehara} 证明中~$\pi$ 以这两条规则之一结束的情形，
+由此证明 Maehara 引理（Maehara's lemma）仍然成立。
+\end{prob}
+
+既已证明 Maehara 引理，现在可用它证明 Craig 插值定理。
+
+\begin{proof}[\olref{thm:interpolation} 的证明]
+  设 $!A \Sequent !B$ !!{provable}。对
+  $\maeh{!A}{\ } \Sequent \maeh{\ }{!B}$ 应用
+  \olref{lem:maehara}，得到插值式~$!C$。于是
+  $\Proves !A \Sequent !C$ 且 $\Proves !C \Sequent !B$。
+\end{proof}
+
+设 $\Gamma$ 是一个理论（!!{sentence}集），属于!!a{language}
+~$\Lang L$，而 $\Lang L$ 含有一个 $n$ 元!!{predicate}~$R$。称~$\Gamma$
+\emph{隐式定义}~$R$，当且仅当
+\begin{align*}
+\Gamma, \Gamma'
+& \Entails \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff
+R'(x_1, \dots, x_n))]],
+\intertext{其中 $\Gamma'$ 是把~$\Gamma$ 中所有~$R$ 都替换为
+$R' \notin \Lang L$ 所得的理论。称~$\Gamma$ \emph{显式定义}~$R$，
+当且仅当存在不含~$R$ 的~$!A(x_1, \dots, x_n)$，使得}
+\Gamma &\Entails
+\lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff !A(x_1,
+\dots, x_n))]].
+\end{align*}
+显然，若~$\Gamma$ 显式定义~$R$，它也隐式定义~$R$。逆命题并不显然，
+但仍然成立：
+
+\begin{lem}[Beth 可定义性定理]
+  若 $\Gamma$ 隐式定义~$R$，则它也显式定义~$R$。
+\end{lem}
+
+\begin{proof}
+  设 $\Gamma$ 隐式定义~$R$。令 $R'$、$\Gamma'$ 如上，并令
+  $\Lang L' = (\Lang L \setminus \{R\}) \cup \{R'\}$。由假设及
+  ~\Log{G3c} 对经典一阶逻辑的完备性，下列相继式可证：
+  \begin{align*}
+    \Gamma, \Gamma' & 
+    \Sequent \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) 
+    \liff R'(x_1, \dots, x_n))]]
+  \intertext{取不出现在~$\Gamma$ 中的!!{constant}
+  $c_1$, \dots,~$c_n$。由可逆性引理得到}
+    \Gamma, \Gamma', R(c_1,\dots,c_n) & \Sequent  R'(c_1, \dots, c_n)
+  \intertext{对下式应用 Maehara 引理：}
+    \maeh{\Gamma, R(c_1,\dots,c_n)}{\Gamma'} & \Sequent
+      \maeh{\ }{R'(c_1, \dots, c_n)}
+  \intertext{得到插值式~$!A(c_1, \dots, c_n)$，使得}
+    \Gamma, R(c_1,\dots,c_n) & \Sequent !A(c_1, \dots, c_n) \\
+    \formula{A}(c_1, \dots, c_n), \Gamma' & \Sequent R'(c_1, \dots, c_n)
+  \intertext{都有!!{proof}。Maehara 引理给出的准确语言界是
+  $\Lang L(!A) \subseteq
+  (\Lang L(\Gamma) \setminus \{R\}) \cup \{c_1,\dots,c_n\}$。
+  因而~$!A$ 不含~$R$；把其中的新常项 $c_i$ 一致改写为自由变元~$x_i$，
+  即得所需公式~$!A(x_1,\dots,x_n)$。再把第二个相继式的!!{proof}中
+  每个~$R'$ 都替换为~$R$，得到下式的!!a{proof}：}
+    \formula{A}(c_1, \dots, c_n), \Gamma & \Sequent R(c_1, \dots, c_n)
+  \end{align*}
+  对这两个方向分别应用 \RightR{\lif}，再用 \RightR{\land} 合成
+  $\liff$，最后依次应用 \RightR{\lforall}，得到下式的!!a{proof}：
+  \[
+    \Gamma \Sequent \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff !A(x_1, \dots, x_n))]].
+  \]
+  这说明 $!A(x_1, \dots, x_n)$ 在~$\Gamma$ 中显式定义~$R$。
+\end{proof}
+
+与插值定理等价的第三个结果（也同样可由 Maehara 引理证明）如下：设
+$\Gamma$ 是公共语言（common language） $\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$ 中的
+完备理论，并且两个一致理论~$\Gamma_1$、$\Gamma_2$ 都包含~$\Gamma$，则
+$\Gamma_1 \cup \Gamma_2$ 一致。
+
+回忆，这里的理论完备是指：对上述公共语言中的每个!!{sentence}~$!A$，都有
+$\Gamma \Proves !A$ 或 $\Gamma \Proves \lnot !A$。由于~$\Gamma_1$
+和~$\Gamma_2$ 是~$\Gamma$ 的一致扩张，$\Gamma$ 本身必定一致。因此，
+对 $\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$ 中的!!a{sentence}~$!A$，
+不可能同时有 $\Gamma_1 \Entails !A$ 与 $\Gamma_2 \Entails \lnot !A$。
+事实上，反设存在这样的~$!A$。由~$\Gamma$ 的完备性，或者
+$\Gamma \Entails !A$，或者 $\Gamma \Entails \lnot !A$。后一种情形会因
+$\Gamma \subseteq \Gamma_1$ 而推出 $\Gamma_1 \Entails \lnot !A$，这与
+$\Gamma_1 \Entails !A$ 及~$\Gamma_1$ 的一致性矛盾。故必有
+$\Gamma \Entails !A$。再由 $\Gamma \subseteq \Gamma_2$ 得
+$\Gamma_2 \Entails !A$，这又与 $\Gamma_2 \Entails \lnot !A$ 及
+~$\Gamma_2$ 的一致性矛盾。
+
+证明所需的恰是：不存在!!a{sentence}~$!A$，它属于公共!!{language}
+$\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$，并同时满足
+$\Gamma_1 \Entails !A$ 与 $\Gamma_2 \Entails \lnot !A$。下面用
+Maehara 引理给出证明论证明。
+
+\begin{thm}[Robinson 联合一致性定理]
+设 $\Gamma_1$、$\Gamma_2$ 是一致理论，并且不存在公共!!{language}
+$\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$ 中的~$!A$，使
+$\Gamma_1 \Entails !A$ 与 $\Gamma_2 \Entails \lnot !A$ 同时成立。
+则 $\Gamma_1 \cup \Gamma_2$ 一致。
+\end{thm}
+
+\begin{proof}
+  反设 $\Gamma_1 \cup \Gamma_2$ 不一致。则相继式
+  $\Gamma_1, \Gamma_2 \Sequent \ $ 有!!a{proof}。对
+  $\maeh{\Gamma_1}{\Gamma_2} \Sequent \maeh{\ }{\ }$ 应用 Maehara
+  引理，得到!!a{sentence}~$!A$，它属于公共!!{language}
+  $\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$，
+  使得 $\Proves \Gamma_1 \Sequent !A$ 且
+  $\Proves !A, \Gamma_2 \Sequent \quad$。由后一式得到
+  $\Proves \Gamma_2 \Sequent \lnot !A$，但假设排除了这样的
+  !!{sentence}。
+\end{proof}
+
+以上论证默认为理论 $\Gamma$、$\Gamma_1$、$\Gamma_2$ 有限。由紧致性，
+这些结果对无限理论也成立。
+
+\end{document}

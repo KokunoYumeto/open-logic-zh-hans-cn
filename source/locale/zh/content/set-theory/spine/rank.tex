@@ -1,0 +1,128 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{spine}{rank}
+\olsection{秩}
+
+现在，我们已经把阶段定义为 $V_\alpha$，并且知道每个集合都是某个阶段的
+子集，因而可以定义集合的\emph{秩}。直观上，$A$ 的秩就是 $A$ 最初形成的
+时刻。更准确地说：
+
+\begin{defn}\ollabel{defnsetrank}
+对每个集合 $A$，$\setrank{A}$ 是满足 $A\subseteq V_\alpha$ 的最小序数
+$\alpha$。
+\end{defn}
+\begin{prop}\ollabel{ranksexist}
+	对任意 $A$，$\setrank{A}$ 都存在。
+\end{prop}
+\begin{proof}
+	留作练习。
+\end{proof}
+\begin{prob}
+	证明 \olref[sth][spine][rank]{ranksexist}。	
+\end{prob}
+\noindent 
+秩的良序性使我们能够证明一些重要结果：
+\begin{prop}\ollabel{valphalowerrank}
+对任意序数 $\alpha$，
+$V_\alpha=\Setabs{x}{\setrank{x}\in\alpha}$。
+\end{prop}
+
+\begin{proof}
+若 $\setrank{x}\in\alpha$，则
+$x\subseteq V_{\setrank{x}}\in V_\alpha$；由于 $V_\alpha$ 是幂闭的，多次
+运用 \olref[Valphabasic]{Valphabasicprops} 可得 $x\in V_\alpha$。反过来，
+若 $x\in V_\alpha$，则 $x\subseteq V_\alpha$，所以
+$\setrank{x}\leq\alpha$。一个简单超限归纳表明，对每个集合 $x$，
+$x\notin V_{\setrank{x}}$；因此 $\setrank{x}\neq\alpha$，由三歧律可得
+$\setrank{x}\in\alpha$。
+\end{proof}
+\begin{prob}
+	补全 \olref[sth][spine][rank]{valphalowerrank} 中提到的简单超限归纳。
+\end{prob}
+
+\begin{prop}\ollabel{rankmemberslower}
+若 $B\in A$，则 $\setrank{B}\in\setrank{A}$。
+\end{prop}
+
+\begin{proof}
+由 \olref{valphalowerrank}，
+$A\subseteq V_{\setrank{A}}
+=\Setabs{x}{\setrank{x}\in\setrank{A}}$。
+\end{proof}
+\noindent
+利用这一事实，可以得到一种通过归纳证明\emph{所有集合}都具有某性质的结果：
+
+\begin{thm}[$\in$-归纳模式] 
+对任意公式 $\phi$：
+\[
+	\forall A((\forall x \in A)\phi(x) \lif \phi(A)) \lif \forall A \phi(A).
+\]
+\end{thm}
+
+\begin{proof}
+证明逆否命题。假设 $\lnot\forall A\phi(A)$。由超限归纳
+（\olref[ordinals][basic]{ordinductionschema}），可以取秩最小的一个不满足
+$\phi$ 的对象；也就是说，存在某个 $A$，使得 $\lnot\phi(A)$，并且
+$\forall x(\setrank{x}\in\setrank{A}\lif\phi(x))$。若 $x\in A$，则由
+\olref{rankmemberslower}，$\setrank{x}\in\setrank{A}$，故 $\phi(x)$。
+于是 $(\forall x\in A)\phi(x)\land\lnot\phi(A)$，这正表明该条件句的前件
+不成立。
+\end{proof}\noindent 下面以非形式方式解释这一有力结果。若一个集合的每个
+!!{element}都满足 $\phi$ 时，该集合本身也满足 $\phi$，就称 $\phi$ 是
+\emph{遗传的}。于是 $\in$-归纳告诉我们：若 $\phi$ 是遗传的，则每个集合都
+满足 $\phi$。
+
+为暂时结束关于秩的讨论，下面证明几个先前已经几次预示过的结论。
+
+\begin{prop}\ollabel{ranksupstrict}
+$\setrank{A}=\supstrict_{x\in A}\setrank{x}$。
+\end{prop}
+
+\begin{proof}
+令 $\alpha=\supstrict_{x\in A}\setrank{x}$。由
+\olref{rankmemberslower}，$\alpha\leq\setrank{A}$。但若 $x\in A$，则
+$\setrank{x}\in\alpha$，所以由 \olref{valphalowerrank}，
+$x\in V_\alpha$；从而 $A\subseteq V_\alpha$，即
+$\setrank{A}\leq\alpha$。因此 $\setrank{A}=\alpha$。
+\end{proof}
+
+\begin{cor}\ollabel{ordsetrankalpha}
+对任意序数 $\alpha$，$\setrank{\alpha}=\alpha$。
+\end{cor}
+
+\begin{proof}
+作超限归纳，假设对所有 $\beta\in\alpha$ 都有
+$\setrank{\beta}=\beta$。于是由 \olref{ranksupstrict}，
+$\setrank{\alpha}=\supstrict_{\beta\in\alpha}\setrank{\beta}
+=\supstrict_{\beta\in\alpha}\beta=\alpha$。
+%	先注意，对任意 $\beta\in\alpha$，$\setrank{\alpha}\neq\beta$。
+%	否则由 \olref{rankmemberslower}，就会有
+%	$\beta=\setrank{\beta}\in\setrank{\alpha}=\beta$，即
+%	$\beta\in\beta$，矛盾。
+%
+%	再注意 $\alpha\subseteq V_\alpha$。由
+%	\olref[sth][ordinals][basic]{ordissetofsmallerord}，
+%	$\alpha=\Setabs{\beta}{\beta\in\alpha}$。若 $\beta\in\alpha$，则
+%	$\beta\subseteq V_{\setrank{\beta}}=V_\beta\in V_\alpha$；所以两次
+%	运用 \olref[sth][spine][Valphabasic]{Valphabasicprops}，可得
+%	$\beta\in V_\alpha$。
+\end{proof}
+
+最后，快速证明 \olref[foundation]{sec} 末尾所承诺的结果：$\ZFminus$ 证明
+条件句 $\emph{正则性}\Rightarrow\emph{基础公理}$。（注意，秩的概念和
+\olref{rankmemberslower} 在这个证明中可以使用，因为正如本节开头所说，
+它们可以在 $\ZFminus+\text{正则性}$ 中给出。）
+
+\begin{prop}[在 $\ZFminus+\text{正则性}$ 中工作]\ollabel{zfminusregularityfoundation}
+基础公理成立。
+\end{prop}
+
+\begin{proof}
+固定 $A\neq\emptyset$，并取 $A$ 中秩最小的某个 $B$。若 $c\in B$，则由
+\olref{rankmemberslower}，$\setrank{c}\in\setrank{B}$；所以由 $B$ 的选择，
+$c\notin A$。因此 $A\cap B=\emptyset$。
+\end{proof}
+
+\end{document}

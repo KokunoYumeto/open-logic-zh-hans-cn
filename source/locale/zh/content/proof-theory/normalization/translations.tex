@@ -1,0 +1,312 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: translations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{nor}{tr}
+
+\olsection{正规 \Log{N2i}-\usetoken{P}{proof}与 \Log{G2i} 之间的转换}
+
+\Log{N2i} 中的!!^{proof}可以转换为 \Log{G2i} 中的!!{proof}，反之亦然。
+首先，把无切割的 \Log{G2i}-!!{proof}转换所得的 \Log{N2i}-!!{proof}
+是正规的。
+
+为陈述这一结果，需要先引入少量术语，以便更容易地联系 \Log{N2i} 与
+\Log{G2i} 中相继式的前件。若对每个!!{formula}~$!A$，带标号
+!!{formula}集合~$\Gamma'$ 中形如 $x:!A$ 的!!{element}数不大于无标号
+!!{formula}多重集~$\Gamma$ 中~$!A$ 的重数，就称~$\Gamma'$
+\emph{对应于}~$\Gamma$。
+
+\begin{cor}
+若 $\Log{G2i} \Proves \Gamma \Sequent \Delta$，则存在一个对应于
+$\Gamma$ 的带标号!!{formula}集合~$\Gamma'$，以及一个
+$\Gamma' \Sequent !C$ 的正规 \Log{N2i}-!!{proof}~$\delta$。这里，
+对每个!!{formula}~$!A$，$\Gamma'$ 中形如 $x:!A$ 的!!{element}数不大于
+$\Gamma$ 中~$!A$ 的重数（即~$!A$ 的出现次数）；当~$\Delta$ 为空时
+$!C\ident\lfalse$，而当 $\Delta=\{!A\}$ 时 $!C\ident !A$。
+\end{cor}
+
+\begin{proof}
+考察\olref[nat][tgi]{prop:G2i-to-N2i}的证明即可：转换只在!!{proof}末端
+添加!!{introduction}规则，只在!!{proof}上端添加!!{elimination}规则，
+因而绝不会在!!a{elimination}规则上方引入!!a{introduction}规则。
+\end{proof}
+
+不过，\olref[nat][tgi]{prop:G2i-to-N2i}中给出的 \Cut{} 规则转换可能会在
+\Log{N2i}-!!{proof}~$\delta$ 中产生切割。若一个 \Log{G2i}-!!{proof}
+以~\Cut{} 结尾，其两个直接子!!{proof}~$\pi_1$ 与~$\pi_2$ 分别证明
+$\Gamma_1 \Sequent !A$ 与 $!A,\Gamma_2 \Sequent \Delta_2$，则把
+$\pi_1$ 的转换~$\delta_1$ 嫁接到~$\pi_2$ 的转换~$\delta_2$ 中出现的
+公理 $x:!A \Sequent !A$ 上。若~$\delta_1$ 以主!!{formula}为~$!A$ 的
+!!a{introduction}规则结尾，而~$\delta_2$ 中的公理
+$x:!A \Sequent !A$ 又是某!!a{elimination}规则的大前提，就会在~$\delta$
+中产生切割。
+
+也可以把 \Log{N2i} 中的!!{proof}转换为 \Log{G2i} 中的!!{proof}。
+在\olref[nat][tni]{prop:N2-to-G2}的证明中，转换 \Elim{\land}、
+\Elim{\lif}、\Elim{\lnot} 与 \Elim{\lforall} 会在所得
+\Log{G2i}-!!{proof}中产生~\Cut{} 推理。然而，若作为起点的
+\Log{N2i}-!!{proof}是正规的，就可以避免这些切割。
+
+设~$\delta$ 是一个 \Log{N2i}-!!{proof}。若其中相继式出现的列表
+$S_1,\dots,S_n$ 满足：$S_1$ 是公理，并且每当~$S_i$ 是一次推理的大前提
+时，$S_{i+1}$ 就是该推理的结论，则称该列表为~$\delta$ 的一个
+\emph{分支}。换言之，一个分支从公理开始，沿~$\delta$ 中的相继式向下
+追踪，但在!!{elimination}规则的次前提处停止。若~$S_n$ 是终相继式，
+就称该分支为~$\delta$ 的一个\emph{主分支}（main branch）。每个!!{proof}~$\delta$
+至少有一个主分支，因为每条规则都至少有一个大前提（只有
+\Intro{\land} 有两个大前提）。
+
+\begin{prop}\ollabel{prop:normal-N2i-to-G2i}
+若~$\delta$ 是 $\Gamma \Sequent !A$ 的正规 $\Log{N2c}$ 或
+$\Log{N2i}$-!!{proof}，则存在一个（无切割的）$\Log{G2c}$-!!{proof}
+（相应地，$\Log{G2i}$-!!{proof}）~$\pi$，证明
+$\Gamma' \Sequent \Delta$。这里，$\Gamma'$ 是从~$\Gamma$ 中去掉标号
+所得的!!{formula}多重集；若~$!A$ 不是~$\lfalse$，则
+$\Delta=\{!A\}$，若 $!A\ident\lfalse$，则 $\Delta=\emptyset$。
+\end{prop}
+
+\begin{proof}
+这次对 $\Gamma \Sequent !A$ 的!!{proof}~$\delta$ 中的推理数作归纳。
+若~$\delta$ 中没有推理，则它是公理 $x:!A \Sequent !A$。当~$!A$
+不是~$\lfalse$ 时，$\pi$ 是相应公理 $!A \Sequent !A$；当
+$!A\ident\lfalse$ 时，$\pi$ 是公理 $\lfalse \Sequent \ $。
+
+若~$\delta$ 以推理规则结尾，则分类讨论：
+\begin{enumerate}
+  \item 若~$R$ 是!!a{introduction}规则或~\FalseInt，则转换与
+  \olref[nat][tni]{prop:N2-to-G2}的证明完全相同，并且不需要~\Cut。
+
+  现在设~$\delta$ 的最后一条规则~$R$ 是!!a{elimination}规则。先作如下
+  观察：
+  \begin{enumerate}
+    \item $\delta$ 的主分支不经过任何!!{introduction}规则，否则该主分支
+    上就会有!!a{introduction}规则或~\FalseInt{} 后接
+    !!a{elimination}规则，从而~$\delta$ 不正规。
+    \item 由于~$\delta$ 的主分支上没有!!{introduction}规则，主分支只有
+    一个。（只有 \Intro{\land} 有两个大前提，因此多个主分支必须经过
+    一条 \Intro{\land} 规则的前提。）
+    \item 若主分支包含 \Elim{\lor} 或 \Elim{\lexists} 的大前提，则
+    这样的规则只有一条，而且它就是最后一条规则~$R$。（否则主分支上会
+    有一条 \Elim{\lor} 或 \Elim{\lexists}，其结论又是某
+    !!a{elimination}规则的大前提；此时可以施行置换转换，故该证明并不
+    正规。）
+    \item 除 \Elim{\lor} 与 \Elim{\lexists} 外，!!{elimination}规则
+    都不解除假设，也就是说，它们不改变相继式的左语境。\Elim{\lor} 与
+    \Elim{\lexists} 只解除次前提上方的假设，因而只改变其次前提的左
+    语境。换言之，若~$\delta$ 的主分支上一个相继式~$S_i$ 的语境为
+    $\Gamma_1$，而~$S_{i+1}$ 是以~$S_i$ 为大前提之推理的结论，则
+    $S_{i+1}$ 的语境~$\Gamma_1'$ 满足
+    $\Gamma_1'\supseteq\Gamma_1$。
+    \item 因而，若 $x:!C \Sequent !C$ 是主分支最上端的相继式~$S_1$，
+    就有 $x:!C\in\Gamma$。
+  \end{enumerate}
+  下面按~$!C$ 的形式分类讨论。由于主分支中的每个~$S_i$ 都是某
+  !!a{elimination}规则的大前提，这一点也适用于
+  $x:!C \Sequent !C$。
+
+  \item 设 $!C\ident !D\land !E$。则~$\delta$ 具有如下形式：
+  \[
+  \Axiom$x:!D \land !E \fCenter !D \land !E$
+  \RightLabel{\Elim{\land}[1]}
+  \UnaryInf$x:!D \land !E \fCenter !D$
+  \Deduce$x:!D \land !E, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \]
+  主分支从 $x:!D\land !E \Sequent !D$ 开始的部分既不经过
+  \Intro{\lif} 或 \Intro{\lnot} 的前提，也不经过 \Elim{\lor} 或
+  \Elim{\lexists} 的次前提。因此，其语境中的!!{formula}
+  $x:!D\land !E$ 沿主分支保持不变；这说明终相继式的语境必定包含
+  $x:!D\land !E$。此外，把以 \Elim{\land} 结尾的子!!{proof}替换为
+  $x:!D \Sequent !D$，并把主分支上每个相继式语境中的
+  $x:!D\land !E$ 替换为~$x:!D$，即可把!!{proof}~$\delta$ 变为
+  !!{proof}~$\delta_1$；也就是把
+  \[
+  \bottomAlignProof
+  \Axiom$x:!D \land !E \fCenter !D \land !E$
+  \RightLabel{\Elim{\land}[1]}
+  \UnaryInf$x:!D \land !E \fCenter !D$
+  \Deduce$x:!D \land !E, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \quad\text{变为}\quad
+  \bottomAlignProof
+  \Axiom$x:!D \fCenter !D$
+  \Deduce$x:!D, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \]
+  $\delta_1$ 的推理数比~$\delta$ 少~$1$，故归纳假设适用于
+  $\delta_1$。
+
+  由归纳假设，存在一个 \Log{G2i}-!!{proof}~$\pi_1$，证明
+  $!D,\Gamma_1' \Sequent \Delta$。应用 \LeftR{\land}，得到!!{proof}
+  $\pi$：
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter \Delta$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter \Delta$
+  \DisplayProof
+  \]
+  特别地，若 $!A\ident\lfalse$，则 $\Delta$ 为空，同一构造就是
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter $
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter $
+  \DisplayProof
+  \]
+  无须也不得用右弱化把~$\lfalse$ 添入后件。
+
+  \item 若 $!C\ident !D\lor !E$，则它必为 \Elim{\lor} 的大前提，
+  而该推理必为主分支上的最后一条推理~$R$。换言之，$\delta$ 具有如下
+  形式：
+  \[
+  \Axiom$x:!D \lor !E \fCenter !D \lor !E$
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$y:!D, \Gamma_1 \fCenter!A$
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \Deduce$z:!E, \Gamma_2 \fCenter !A$
+  \RightLabel{\Elim{\lor}}
+  \TrinaryInf$x:!D \lor !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  归纳假设适用于!!{proof}~$\delta_1$ 与~$\delta_2$。若相应的假设实际
+  出现在次前提的语境中，便得到证明
+  $!D,\Gamma_1' \Sequent \Delta$ 与
+  $!E,\Gamma_2' \Sequent \Delta$ 的 \Log{G2i}-!!{proof}
+  $\pi_1$ 与~$\pi_2$。应用 \LeftR{\lor} 即得~$\pi$：
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter \Delta$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter \Delta$
+  \RightLabel{\LeftR{\lor}}
+  \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter \Delta$
+  \DisplayProof
+  \]
+  若 \Elim{\lor} 没有解除~$y:!D$ 或~$z:!E$（即相应公式未出现在次
+  前提的语境中），就在有关归纳证明上应用 \LeftR{\Weakening}。若
+  $!A\ident\lfalse$，则保持空后件，不应用右弱化。例如，当两个假设都
+  未实际解除且~$!A\ident\lfalse$ 时，构造为
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter $
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!D, \Gamma_1' \fCenter $
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma_2' \fCenter $
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!E, \Gamma_2' \fCenter $
+  \RightLabel{\LeftR{\lor}}
+  \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter $
+  \DisplayProof
+  \]
+
+  \item 设 $!C\ident !D\lif !E$。则~$\delta$ 具有如下形式：
+  \[
+  \Axiom$x:!D \lif !E \fCenter !D \lif !E$
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma_1 \fCenter!D$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$x:!D \lif !E, \Gamma_1 \fCenter !E$
+  \RightLabel{$\delta_2$}
+  \Deduce$x:!D \lif !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  注意，主分支从 $x:!D\lif !E,\Gamma_1 \Sequent !E$ 开始的部分既不
+  经过 \Intro{\lif} 或 \Intro{\lnot} 的前提，也不经过
+  \Elim{\lor} 或 \Elim{\lexists} 的次前提。因此，其语境中的
+  !!{formula} $x:!D\lif !E,\Gamma_1$ 沿主分支保持不变；这说明终相继式
+  的语境必定包含 $x:!D\lif !E,\Gamma_1$。此外，把以
+  \Elim{\lif} 结尾的子!!{proof}替换为 $x:!E \Sequent !E$，并把
+  主分支上每个相继式语境中的 $x:!D\lif !E,\Gamma_1$ 替换为~$x:!E$，
+  即可把!!{proof}片段~$\delta_2$ 变为正确的!!{proof}~$\delta_2'$；
+  也就是把
+  \[
+  \bottomAlignProof
+  \Axiom$x:!D \lif !E, \Gamma_1 \fCenter !E$
+  \RightLabel{$\delta_2$}
+  \Deduce$x:!D \lif !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \quad\text{变为}\quad
+  \bottomAlignProof
+  \Axiom$x:!E \fCenter !E$
+  \RightLabel{$\delta_2'$}
+  \Deduce$x:!E, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  归纳假设适用于~$\delta_1$ 与~$\delta_2'$：$\delta$ 的推理数等于
+  $\delta_1$ 与~$\delta_2$ 的推理数之和再加~$1$，最后的~$1$ 对应主分支
+  起点的 \Elim{\lif} 推理。（若该推理同时也是~$\delta$ 的最后一条
+  推理~$R$，则~$\delta_2$ 含~$0$ 条推理。）
+
+  由归纳假设，存在 \Log{G2i}-!!{proof}~$\pi_1$ 与~$\pi_2$，分别证明
+  $\Gamma_1' \Sequent !D$ 与
+  $!E,\Gamma_2' \Sequent \Delta$。若~$!D$ 不是~$\lfalse$，直接应用
+  \LeftR{\lif} 得到!!{proof}~$\pi$：
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter !D$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter \Delta$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter \Delta$
+  \DisplayProof
+  \]
+  若 $!D\ident\lfalse$，则~$\pi_1$ 以空后件结尾，需应用一次
+  \RightR{\Weakening} 添入~$!D$，以便施行蕴涵左规则。若
+  $!A\ident\lfalse$，则~$\pi_2$ 与最终证明都保持空后件，不应用右
+  弱化。例如，当两者均为~$\lfalse$ 时，构造为
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$\Gamma_1' \fCenter !D$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter $
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter $
+  \DisplayProof
+  \]
+
+\end{enumerate}
+其余情形用同样方法处理，留作练习。
+\end{proof}
+
+\begin{cor}
+正规 \Log{N1i}-!!{proof}中出现的每个!!{formula}，都是终!!{formula}
+或某个未解除假设的子!!{formula}；正规 \Log{N2i}-!!{proof}中出现的每个
+!!{formula}，都是其终相继式中某个!!{formula}的子!!{formula}。
+\end{cor}
+
+\begin{proof}
+  由\olref{prop:normal-N2i-to-G2i}，每个正规 \Log{N2i}-!!{proof}都能
+  转换为无切割的 \Log{G2i}-!!{proof}。考察上面的转换可见，原
+  \Log{N2i}-!!{proof}中出现的每个!!{formula}也出现在所得
+  \Log{G2i}-!!{proof}中。\Log{G2i} 没有 \Cut{} 规则，因而具有
+  子!!{formula}性质。这证明了 \Log{N2i} 的情形。
+
+  对于 \Log{N1i}，先采用前文给出的保持公式的
+  \Log{N1i} 到 \Log{N2i} 对应转换：它只把未解除假设记录为带标号语境，
+  并逐条保留推理规则，故保持正规性。再应用刚证明的 \Log{N2i} 情形；
+  终相继式左侧的公式恰来自未解除假设，右侧公式则是原终!!{formula}，
+  所以得到所述结论。
+\end{proof}
+
+\end{document}

@@ -1,0 +1,61 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: complete-ce-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{cce}
+\olsection{可计算枚举完全集}
+
+\begin{defn}
+称集合 $A$ 是一个（关于多一归约的）\emph{!!{computably enumerable}
+完全集}，若
+\begin{enumerate}
+\item $A$ 可计算枚举，并且
+\item 对任意其他可计算枚举集合 $B$，都有 $B\leq_m A$。
+\end{enumerate}
+\end{defn}
+
+换言之，可计算枚举完全集（complete computably enumerable set）是所有可计算枚举集合中“最难”的集合。借助它们，
+可以回答关于\emph{任意}可计算枚举集合的问题。
+
+\begin{thm}
+$K$、$K_0$ 与 $K_1$ 都是可计算枚举完全集。
+\end{thm}
+
+\begin{proof}
+为说明 $K_0$ 完全，任取可计算枚举集合 $B$。则存在某个指标 $e$，使得
+\[
+B=W_e=\Setabs{x}{\cfind{e}(x)\fdefined}.
+\]
+令 $f(x)=\tuple{e,x}$。则对每个自然数 $x$，$x\in B$ 当且仅当
+$f(x)\in K_0$。换言之，$f$ 把 $B$ 归约到~$K_0$。
+
+为说明 $K_1$ 完全，注意在 \olref[k1]{prop:k1} 的证明中，我们已经把
+$K_0$ 归约到 $K_1$。因此，由 \olref[ppr]{prop:trans-red}，任意可计算
+枚举集合也都能归约到~$K_1$。
+
+同一个构造也把 $K_0$ 归约到 $K$：该构造给出的 $g(w)$ 是一个忽略自身
+输入、转而模拟由~$w$ 编码的计算的程序指标。因此
+\[
+w\in K_0 \quad\text{当且仅当}\quad
+\cfind{g(w)}(g(w))\fdefined \quad\text{当且仅当}\quad g(w)\in K.
+\]
+由 $K_0$ 的完全性和归约的传递性，$K$ 也完全。
+\end{proof}
+
+\begin{prob}
+给出一个从 $K$ 到 $K_0$ 的归约。
+\end{prob}
+
+\begin{digress}
+这样看来，我们迄今考察的可计算枚举集合例子要么可计算，要么完全。这应当
+显得很奇怪！{} 是否存在既不可计算又不完全的可计算枚举集合？答案是肯定
+的，但直到 20 世纪 50 年代中期，Friedberg 与 Muchnik 才分别独立地证明
+了这一点。
+\end{digress}
+
+\end{document}
+

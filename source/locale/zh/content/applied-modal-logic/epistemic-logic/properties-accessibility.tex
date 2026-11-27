@@ -1,0 +1,64 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: properties-accessibility
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{aml}{el}{acc}
+
+\olsection{可达关系与认知原理}
+
+根据已经掌握的正规模态逻辑框架对应知识，我们可以考察特征!!{formula}在认知
+解释下呈现何种形式。前文已经指出，认知逻辑通常在 S5 中解释。下面考察各种
+认知原理如何表示，以及它们如何对应不同的框架条件。
+
+回顾正规模态逻辑：不同的模态!!{formula}刻画可达关系的不同性质。下表选出
+其中几项，并列出相应的认知原理。
+
+\begin{table}[t]
+    \begin{tabular}{| p{.48\textwidth} || p{.48\textwidth} |}
+      \hline
+      {\emph{若~$R$ 是……}} & {\emph{则下式在~$\mModel{M}$ 中为真：}} \\
+      \hline \hline
+        
+      & $\Knows (p \lif q) \lif (\Knows p \lif \Knows q)$ 
+      \hfill \newline{（封闭性）} \\
+      \hline
+      \emph{自反的}：$\forall w Rww$  
+      & $\Knows p \lif p$ \hfill \newline{（真实性）} \\
+      \hline
+      \emph{传递的}：\newline
+      $\forall u \forall v \forall w ((Ruv \land Rvw) \lif Ruw)$ & 
+      $\Knows p \lif \Knows \Knows p$ \hfill 
+           \newline{（正内省）} \\
+      \hline 
+      \emph{欧几里得的}：\newline
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif Ruv)$ &  
+      $\lnot \Knows p \lif \Knows \neg \Knows p$ \hfill 
+        \newline{（负内省）} \\
+      \hline
+    \end{tabular}
+    \caption{四条认知原理。}
+    \ollabel{tab:four}
+  \end{table} 
+
+真实性（veridicality）对应公理~$T$，通常被视为这些原理中最少争议的一条，因为它表示：
+若一个!!a{formula}为人所知，它就必须为真。封闭性以及正内省（positive introspection）和负内省（negative introspection）则更有
+争议。
+
+封闭性对应公理~$K$，表示主体的知识对蕴涵封闭。它在某些情形下似乎合理。
+例如，我可能知道：如果我在维多利亚，那么我就在温哥华岛上。排除某些奇特
+的怀疑论场景，我确实知道自己在维多利亚；这也应当表明我知道自己在温哥华
+岛上。因此在这个例子中，知识的逻辑封闭性显得相当直观。另一方面，我们并
+不总会想清楚自身知识的全部后果，所以它在其他情形下可能产生不那么直观的
+结果。
+
+正内省有时称为 KK 原理（KK principle），可以表述为：若我知道某事，那么我知道自己知道它；
+它是公理~4 的认知对应物。相应地，负内省可以表述为：若我\emph{不知道}某事，
+那么我知道自己不知道它；它对应公理~5。二者似乎都有相当普通的反例，例如，
+我事实上知道某事，却不确定自己究竟知不知道它。
+
+
+\end{document}

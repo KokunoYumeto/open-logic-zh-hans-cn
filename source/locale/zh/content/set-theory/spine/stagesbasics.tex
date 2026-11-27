@@ -1,0 +1,99 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{spine}{Valphabasic}
+\olsection{阶段的基本性质}
+
+为了显示 $V_\alpha$ 定义在基础上的重要性，下面给出它们的几个基本结果。
+先作一个定义：\footnote{“potent”没有通行术语；本文根据其性质译作“幂闭”。
+英文名称沿用 \citet{ButtonLT1} 的用法。}
+\begin{defn}
+	集合 $A$ 是\emph{幂闭的}，当且仅当
+	$\forall x((\exists y\in A)x\subseteq y\lif x\in A)$。
+\end{defn}
+\begin{lem}\ollabel{Valphabasicprops}
+对每个序数 $\alpha$：
+\begin{enumerate}
+	\item\ollabel{Valphatrans} $V_\alpha$ 是传递的。
+	\item\ollabel{Valphapotent} $V_\alpha$ 是幂闭的。
+	\item\ollabel{Valphacum} 若 $\gamma\in\alpha$，则
+	$V_\gamma\in V_\alpha$（因而由 \olref{Valphatrans}，还有
+	$V_\gamma\subseteq V_\alpha$）。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+作（同时）超限归纳。归纳时，假设每个序数 $\beta<\alpha$ 都满足
+\olref{Valphatrans}--\olref{Valphacum}。
+
+$\alpha=\emptyset$ 的情形显然。
+
+假设 $\alpha=\ordsucc{\beta}$。为证明 \olref{Valphacum}，若
+$\gamma\in\alpha$，则由归纳假设（在 $\gamma=\beta$ 时则显然）有
+$V_\gamma\subseteq V_\beta$，所以
+$V_\gamma\in\Pow{V_\beta}=V_\alpha$。为证明 \olref{Valphapotent}，
+假设 $A\subseteq B\in V_\alpha$；也就是说，
+$A\subseteq B\subseteq V_\beta$。于是 $A\subseteq V_\beta$，故
+$A\in V_\alpha$。为证明 \olref{Valphatrans}，注意若
+$x\in A\in V_\alpha$，则 $A\subseteq V_\beta$，所以 $x\in V_\beta$；
+由归纳假设，$V_\beta$ 是传递的，故 $x\subseteq V_\beta$，从而
+$x\in V_\alpha$。
+
+假设 $\alpha$ 是极限序数。为证明 \olref{Valphacum}，若
+$\gamma\in\alpha$，则
+$\gamma\in\ordsucc{\gamma}\in\alpha$；所以由归纳假设，
+$V_\gamma\in V_{\ordsucc{\gamma}}$，进而
+$V_\gamma\in\bigcup_{\beta\in\alpha}V_\beta=V_\alpha$。为证明
+\olref{Valphatrans} 和 \olref{Valphapotent}，只须注意：传递集的并仍是
+传递的，幂闭集（potent set）的并仍是幂闭的。
+\end{proof}
+
+\begin{lem}\ollabel{Valphanotref}
+对每个序数 $\alpha$，$V_\alpha\notin V_\alpha$。
+\end{lem}
+
+\begin{proof}
+作超限归纳。显然 $V_\emptyset\notin V_\emptyset$。
+
+若 $V_{\ordsucc{\alpha}}\in V_{\ordsucc{\alpha}}=\Pow{V_\alpha}$，
+则 $V_{\ordsucc{\alpha}}\subseteq V_\alpha$；而由
+\olref{Valphabasicprops}，$V_\alpha\in V_{\ordsucc{\alpha}}$，故
+$V_\alpha\in V_\alpha$。取逆否命题：若
+$V_\alpha\notin V_\alpha$，则
+$V_{\ordsucc{\alpha}}\notin V_{\ordsucc{\alpha}}$。
+
+若 $\alpha$ 是极限序数，且
+$V_\alpha\in V_\alpha=\bigcup_{\beta\in\alpha}V_\beta$，则对某个
+$\beta\in\alpha$ 有 $V_\alpha\in V_\beta$；但此时还有
+$V_\beta\in V_\alpha$，所以两次运用 \olref{Valphabasicprops} 可得
+$V_\beta\in V_\beta$。取逆否命题，若对所有 $\beta\in\alpha$ 都有
+$V_\beta\notin V_\beta$，则 $V_\alpha\notin V_\alpha$。
+\end{proof}
+
+\begin{cor}
+对任意序数 $\alpha,\beta$，$\alpha\in\beta$ 当且仅当
+$V_\alpha\in V_\beta$。
+\end{cor}
+
+\begin{proof}
+\Olref{Valphabasicprops} 给出一个方向。反过来，假设
+$V_\alpha\in V_\beta$。由 \olref{Valphanotref}，$\alpha\neq\beta$；
+而且 $\beta\notin\alpha$，否则就会有 $V_\beta\in V_\alpha$，进而两次
+运用 \olref{Valphabasicprops} 得到 $V_\beta\in V_\beta$，与
+\olref{Valphanotref} 矛盾。所以由三歧律，$\alpha\in\beta$。
+\end{proof}
+\noindent
+以上结果使我们可以把每个 $V_\alpha$ 看作层级的第 $\alpha$ 个阶段。理由如下。
+
+当然，可以把 $V_\alpha$ 看成在一种\emph{迭代}过程中形成的，因为序数记录了
+迭代的概念。此外，若一个阶段先于另一个阶段形成；也就是说，若
+$V_\beta\in V_\alpha$，亦即 $\beta\in\alpha$，那么形成过程就是
+\emph{累积的}，因为 $V_\beta\subseteq V_\alpha$。最后，我们确实形成了
+此前任一阶段上可用集合的\emph{一切}可能汇集，因为每个后继阶段
+$V_{\ordsucc{\alpha}}$ 都是其前驱 $V_\alpha$ 的幂集。
+
+简言之，有了 $\ZFminus$，在阐明集合的累积迭代层级方面，我们已经
+\emph{几乎}完成了。（当然，仍须证成替换原则。）
+
+\end{document}

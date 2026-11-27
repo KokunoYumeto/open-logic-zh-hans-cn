@@ -1,0 +1,190 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{com}{ide}
+\olsection{等同}
+
+\begin{explain}
+上一节给出的项模型构造足以对不含~$\eq$ 的集合~$\Gamma$ 建立一阶逻辑的
+完备性。项模型满足~$\Gamma^*$ 中每个不含~$\eq$ 的 $!A$（从而满足
+$\Gamma$ 中所有 $!A$）。但若出现~$\eq$，这一构造便不再适用。原因是
+$\Gamma^*$ 可能含有!!a{sentence}~$\eq[t][t']$，而在项模型中，任一项的值
+就是该项本身。因此，若 $t$ 与 $t'$ 是不同的项，它们在项模型中的值——分别
+为 $t$ 与 $t'$——也不同，于是 $\eq[t][t']$ 为假。可以通过称为“取商”（factoring）的
+构造来解决这个问题。
+\end{explain}
+
+\begin{defn}
+  设 $\Gamma^*$ 是~$\Lang L$ 中一致且!!{complete}的句子集。在~$\Lang L$
+  的闭项集上定义关系 $\approx$ 如下：
+  \[
+  t \approx t' \text{\quad 当且仅当 \quad} \eq[t][t'] \in \Gamma^*
+  \]
+\end{defn}
+
+\begin{prop}
+\ollabel{prop:approx-equiv}
+关系 $\approx$ 具有如下性质：
+\begin{enumerate}
+\item $\approx$ 自反。
+\item $\approx$ 对称。
+\item $\approx$ 传递。
+\item 若 $t \approx t'$，$f$ 是!!a{function}，且 $t_1$、\dots、
+  $t_{i-1}$、$t_{i+1}$、\dots、$t_n$ 是闭项，则
+\[
+\Atom{f}{t_1,\dots, t_{i-1}, t, t_{i+1}, \dots, t_n} \approx
+\Atom{f}{t_1,\dots, t_{i-1}, t', t_{i+1}, \dots, t_n}.
+\]
+\item 若 $t \approx t'$，$R$ 是!!a{predicate}，且 $t_1$、\dots、
+  $t_{i-1}$、$t_{i+1}$、\dots、$t_n$ 是闭项，则
+\begin{multline*}
+\Atom{R}{t_1,\dots, t_{i-1}, t, t_{i+1}, \dots, t_n} \in \Gamma^* \text{ 当且仅当 } \\
+\Atom{R}{t_1,\dots, t_{i-1}, t', t_{i+1}, \dots, t_n} \in \Gamma^*.
+\end{multline*}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+由于 $\Gamma^*$ 一致且!!{complete}，$\eq[t][t'] \in \Gamma^*$ 当且仅当
+$\Gamma^* \Proves \eq[t][t']$。因此只需证明：
+\begin{enumerate}
+\item 对所有闭项~$t$，$\Gamma^* \Proves \eq[t][t]$。
+\item 若 $\Gamma^* \Proves \eq[t][t']$，则 $\Gamma^* \Proves \eq[t'][t]$。
+\item 若 $\Gamma^* \Proves \eq[t][t']$ 且 $\Gamma^* \Proves
+  \eq[t'][t'']$，则 $\Gamma^* \Proves \eq[t][t'']$。
+\item 若 $\Gamma^* \Proves \eq[t][t']$，则
+\[
+\Gamma^* \Proves
+\eq[\Atom{f}{t_1,\dots,t_{i-1},t,t_{i+1},\dots,t_n}][\Atom{f}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}]
+\]
+对每个 $n$ 元!!{function}~$f$ 以及闭项 $t_1$、\dots、$t_{i-1}$、
+$t_{i+1}$、\dots、$t_n$ 均成立。
+\item 若 $\Gamma^* \Proves \eq[t][t']$ 且
+$\Gamma^* \Proves \Atom{R}{t_1,\dots,t_{i-1},t,t_{i+1},\dots,t_n}$，
+则
+\[\Gamma^* \Proves \Atom{R}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}\]
+对每个 $n$ 元!!{predicate}~$R$ 以及闭项 $t_1$、\dots、$t_{i-1}$、
+$t_{i+1}$、\dots、$t_n$ 均成立。
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+补全~\olref[fol][com][ide]{prop:approx-equiv} 的证明。
+\end{prob}
+
+\begin{defn}
+设 $\Gamma^*$ 是语言~$\Lang L$ 中一致且!!{complete}的集合，$t$ 是闭项，
+而 $\approx$ 如前一定义所述。则
+\[
+\equivrep{t}{\approx} = \Setabs{t'}{t'\in \Trm[L], t \approx t'}
+\]
+且 $\equivclass{\Trm[L]}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in \Trm[L]}$。
+\end{defn}
+
+\begin{defn}
+\ollabel{defn:term-model-factor}
+令 $\Struct M = \Struct M(\Gamma^*)$ 为
+\olref[mod]{defn:termmodel} 中 $\Gamma^*$ 的项模型。则
+$\Struct{\equivclass{M}{\approx}}$ 是如下!!{structure}：
+\begin{enumerate}
+\item $\Domain{\equivclass{M}{\approx}} = \equivclass{\Trm[L]}{\approx}$.
+\item $\Assign{c}{\equivclass{M}{\approx}} = \equivrep{c}{\approx}$
+\item $\Assign{f}{\equivclass{M}{\approx}}(\equivrep{t_1}{\approx}, \dots,
+  \equivrep{t_n}{\approx}) = \equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx}$
+\item $\tuple{\equivrep{t_1}{\approx}, \dots, \equivrep{t_n}{\approx}} \in
+  \Assign{R}{\equivclass{M}{\approx}}$ 当且仅当
+  $\Sat{M}{\Atom{R}{t_1,\dots, t_n}}$，即当且仅当 $\Atom{R}{t_1,\dots,
+  t_n} \in \Gamma^*$.
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+注意，我们以 $\equivrep{t}{\approx}$ 指称
+$\equivclass{\Trm[L]}{\approx}$ 的元素，即通过\emph{代表元}（representative）
+$t \in \equivrep{t}{\approx}$ 来定义
+$\Assign{f}{\equivclass{M}{\approx}}$ 与
+$\Assign{R}{\equivclass{M}{\approx}}$。必须保证这些定义不依赖代表元的选择：
+若另一选择~$t'$ 确定同一等价类
+（$\equivrep{t}{\approx} = \equivrep{t'}{\approx}$），定义应给出同一结果。
+例如，若 $R$ 是一元!!{predicate}，定义的最后一款说
+$\equivrep{t}{\approx} \in \Assign{R}{\equivclass{M}{\approx}}$ 当且仅当
+$\Sat{M}{\Atom{R}{t}}$。若另一项~$t'$ 满足 $t \approx t'$，但
+$\Sat/{M}{\Atom{R}{t'}}$ 不成立，则定义会要求
+$\equivrep{t'}{\approx} \notin \Assign{R}{\equivclass{M}{\approx}}$。
+然而 $t \approx t'$ 蕴涵
+$\equivrep{t}{\approx} = \equivrep{t'}{\approx}$，同一等价类不可能既属于又不属于
+$\Assign{R}{\equivclass{M}{\approx}}$。\olref{prop:approx-equiv}
+保证这种情况不会发生。
+\end{explain}
+
+\begin{prop}
+$\Struct{\equivclass{M}{\approx}}$ 定义良好。也就是说，若
+$t_1$、\dots、$t_n$、$t_1'$、\dots、$t_n'$ 都是闭项，且
+$t_i \approx t_i'$，则
+\begin{enumerate}
+\item $\equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx} =
+    \equivrep{\Atom{f}{t_1',\dots, t_n'}}{\approx}$，即
+  \[
+  \Atom{f}{t_1,\dots, t_n} \approx \Atom{f}{t_1',\dots, t_n'}
+  \]
+  ；且
+\item $\Sat{M}{\Atom{R}{t_1,\dots, t_n}}$ 当且仅当
+  $\Sat{M}{\Atom{R}{t_1',\dots, t_n'}}$，即
+  \[
+    \Atom{R}{t_1,\dots, t_n} \in \Gamma^* \text{ 当且仅当 }
+    \Atom{R}{t_1',\dots, t_n'} \in \Gamma^*.
+  \]
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+由 \olref{prop:approx-equiv} 对~$n$ 归纳即得。
+\end{proof}
+
+与项模型的情形相同，在证明真值引理之前还需要以下引理。
+
+\begin{lem} 
+\ollabel{lem:val-in-termmodel-factored} 令 $\Struct M = \Struct M
+ (\Gamma^*)$，则 $\Value{t}{\equivclass{M}{\approx}} = \equivrep{t}
+ {\approx}$。
+\end{lem}
+\begin{proof} 
+证明与 \olref[mod]{lem:val-in-termmodel} 类似。
+\end{proof}
+
+\begin{prob}
+补全~\olref[fol][com][ide]{lem:val-in-termmodel-factored} 的证明。
+\end{prob}
+
+\begin{lem}
+\ollabel{lem:truth}
+对所有句子~$!A$，$\Sat{\equivclass{M}{\approx}}{!A}$ 当且仅当
+$!A \in \Gamma^*$。
+\end{lem}
+
+\begin{proof}
+与 \olref[mod]{lem:truth} 的证明相同，对~$!A$ 作归纳。唯一需要额外处理的
+情形是 $!A \ident \eq[t][t']$。
+\begin{align*}
+\Sat{\equivclass{M}{\approx}}{\eq[t][t']} & \text{ 当且仅当 } \equivrep{t}{\approx} = \equivrep{t'}{\approx}
+\text{（由 $\Struct{\equivclass{M}{\approx}}$ 的定义）}\\
+& \text{ 当且仅当 } t \approx t' \text{（由 $\equivrep{t}{\approx}$ 的定义）}\\
+& \text{ 当且仅当 } \eq[t][t'] \in \Gamma^* \text{（由 $\approx$ 的定义）。}
+\end{align*}
+\end{proof}
+
+\begin{digress}
+注意，$\Struct{M(\Gamma^*)}$ 总是!!{enumerable}且无限，而
+$\Struct{\equivclass{M}{\approx}}$ 可能有限，因为等价类
+$\equivrep{t}{\approx}$ 可能只有有限多个。这正合乎预期：$\Gamma$ 可能含有
+要求任何使其为真的!!{structure}均为有限结构的!!{sentence}。例如，
+$\lforall[x][\lforall[y][x = y]]$ 是一致的!!{sentence}，但只有!!{domain}
+恰含一个!!{element}的!!{structure}才能满足它。
+\end{digress}
+
+\end{document}

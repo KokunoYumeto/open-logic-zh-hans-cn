@@ -1,0 +1,72 @@
+% Part: sets-functions-relations
+% Chapter: relations
+% Section: equivalence-relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{rel}{eqv}
+
+\olsection{等价关系}
+
+集合上的恒等关系具有自反性（reflexivity）、对称性和传递性（transitivity）。同时具有这三种性质的关系~$R$
+十分常见。
+
+\begin{defn}[等价关系]
+自反、对称且传递的关系 $R\subseteq A^2$ 称为\emph{等价关系}。若~$Rxy$，
+则称 $A$ 的 !!{element} $x$ 和 $y$ \emph{关于 $R$ 等价}。
+\end{defn}
+
+等价关系引出了\emph{等价类}（equivalence class）的概念。一个等价关系把论域划分成若干不同的块。
+同一块中的所有对象彼此相关，不同块中的对象则互不相关。有时，直接讨论这些
+块会更方便。为此，引入下面的定义。
+
+\begin{defn}\ollabel{def:equivalenceclass}
+设 $R\subseteq A^2$ 是等价关系。对每个 $x\in A$，$x$ 在~$A$ 中的
+\emph{等价类}是集合 $\equivrep{x}{R}=\Setabs{y\in A}{Rxy}$。$A$ 关于~$R$
+的\emph{商集}（quotient set）是
+$\equivclass{A}{R}=\Setabs{\equivrep{x}{R}}{x\in A}$，也就是所有这些等价类
+组成的集合。
+\end{defn}
+
+下面的结果说明等价类的定义是恰当的，因为它证明等价类确实构成~$A$ 的一个
+划分。
+
+\begin{prop}
+若 $R\subseteq A^2$ 是等价关系，则 $Rxy$ 当且仅当
+$\equivrep{x}{R}=\equivrep{y}{R}$。
+\end{prop}
+
+\begin{proof}
+先证从左到右。假设 $Rxy$，并取 $z\in\equivrep{x}{R}$。由定义有 $Rxz$。
+由于 $R$ 是等价关系，所以 $Ryz$。（详细地说，由 $Rxy$ 以及~$R$ 的对称性
+得到 $Ryx$；再由 $Rxz$ 以及~$R$ 的传递性得到~$Ryz$。）因此
+$z\in\equivrep{y}{R}$。一般地，
+$\equivrep{x}{R}\subseteq\equivrep{y}{R}$。完全类似地，
+$\equivrep{y}{R}\subseteq\equivrep{x}{R}$。由外延性，
+$\equivrep{x}{R}=\equivrep{y}{R}$。
+
+再证从右到左。假设 $\equivrep{x}{R}=\equivrep{y}{R}$。由于 $R$ 自反，
+$Ryy$，所以 $y\in\equivrep{y}{R}$。根据假设
+$\equivrep{x}{R}=\equivrep{y}{R}$，也有 $y\in\equivrep{x}{R}$。因此 $Rxy$。
+\end{proof}
+
+\begin{ex}
+模运算（modular arithmetic）给出了一个很好的等价关系实例。对任意 $a$、$b$ 和
+$n\in\PosInt$，规定 $a\equiv_n b$ 当且仅当 $a$ 除以~$n$ 与 $b$ 除以~$n$
+所得余数相同。（用符号稍加改写：$a\equiv_n b$ 当且仅当存在
+$k\in\Int$，使 $a-b=kn$。）对任意~$n$，$\equiv_n$ 都是等价关系。
+$\equiv_n$ 恰好生成 $n$ 个不同的等价类；也就是说，
+$\equivclass{\Nat}{\equiv_n}$ 含有 $n$ 个 !!{element}。它们依次是：能被 $n$
+整除而没有余数的数所成的集合，即 $\equivrep{0}{\equiv_n}$；除以 $n$ 余~$1$
+的数所成的集合，即 $\equivrep{1}{\equiv_n}$；\ldots；以及除以~$n$ 余
+$n-1$ 的数所成的集合，即~$\equivrep{n-1}{\equiv_n}$。
+\end{ex}
+
+\begin{prob}
+证明：对任意 $n\in\PosInt$，$\equiv_n$ 都是等价关系，并且
+$\equivclass{\Nat}{\equiv_n}$ 恰好含有 $n$ 个元素。
+\end{prob}
+
+\end{document}

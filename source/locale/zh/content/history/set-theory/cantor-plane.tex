@@ -1,0 +1,69 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{his}{set}{cantorplane}
+\olsection{康托尔论直线与平面}
+
+施罗德--伯恩斯坦定理证明过程中的若干情形，与我们在
+\olref[his][set][pathology]{sec} 中讨论的历史有关。回想一下，康托尔于
+1877年证明，正方形上的点与它一条边上的点恰好一样多。下面介绍他最初尝试的
+证明。
+
+令 $\unitline$ 为单位线段，即点集 $[0,1]$；令 $\unitsquare$ 为单位正方形，
+即点集 $\unitline \times \unitline$。用这些记号，康托尔证明了
+$\cardeq{\unitline}{\unitsquare}$。他写给戴德金的一封短信实质上包含如下
+论证。
+
+\begin{thm}\ollabel{thm:cantorplane}
+$\cardeq{\unitline}{\unitsquare}$
+\end{thm}
+
+\begin{proof}[证明：第一部分。] 
+固定 $a, b \in \unitline$。把它们写成二进制形式，得到由 $0$ 和 $1$ 组成
+的无限序列 $a_1$, $a_2$, \dots 以及 $b_1$, $b_2$, \dots，使得：
+\begin{align*}
+a &= 0.a_1a_2a_3a_4\dots\\
+b &= 0.b_1b_2b_3b_4\dots
+\intertext{现在考虑如下函数 $f \colon \unitsquare \to \unitline$：} 
+f(a, b) & = 0.a_1b_1a_2b_2a_3b_3a_4b_4\dots
+\end{align*}
+于是 $f$ 是!!a{injection}，因为若 $f(a, b) = f(c,d)$，则对所有
+$n \in \Nat$ 都有 $a_n=c_n$ 且 $b_n=d_n$，从而 $a=c$ 且 $b=d$。
+\end{proof}
+
+遗憾的是，正如戴德金向康托尔指出的，这还没有回答最初的问题。考虑
+$0.\dot{1}\dot{0} = 0.1010101010\ldots$。若要它等于 $f(a,b)$，就需要：
+\begin{align*}
+a&= 0.\dot{1}\dot{1} = 0.111111\ldots\\
+b&= 0
+\end{align*}
+但 $a = 0.\dot{1}\dot{1} = 1$。因此，当我们说“把 $a$ 和 $b$ 写成二进制
+形式”时，必须选择使用\emph{哪一种}表示；而且，由于 $f$ 必须是一个
+\emph{函数}，两种可能表示中只能固定使用\emph{一种}。例如，若采用有限表示，
+把 $a$ 写成“$1.000\ldots$”，就不存在任何序对 $\tuple{a,b}$ 使
+$f(a,b)=0.\dot{1}\dot{0}$。
+
+总之，戴德金指出，由于某些数存在循环二进制展开，康托尔的函数 $f$ 是
+!!a{injection}，但\emph{不是}!!a{surjection}。因此，康托尔只证明了
+$\cardle{\unitsquare}{\unitline}$，而\emph{没有}证明
+$\cardeq{\unitsquare}{\unitline}$。
+
+康托尔几乎立即给戴德金回信，实质上建议如下补全证明：
+
+\begin{proof}[证明：补全。] 
+我们已经证明 $\cardle{\unitsquare}{\unitline}$。另一方面，显然存在从
+$\unitline$ 到 $\unitsquare$ 的!!a{injection}：只要把线段平放在正方形的一条
+边上即可。因此
+$\cardle{\unitline}{\unitsquare}$ 且
+$\cardle{\unitsquare}{\unitline}$。由施罗德--伯恩斯坦定理
+(\olref[sfr][siz][sb]{thm:schroder-bernstein}),
+$\cardeq{\unitline}{\unitsquare}$.
+\end{proof}
+
+当然，康托尔当时不能用这种方式完成最后一步，因为施罗德--伯恩斯坦定理尚未
+得到证明。事实上，康托尔后来虽把它表述为一般猜想，但直到1897年才出现令人
+满意的证明。（因此，1877年晚些时候，康托尔又为
+\olref{thm:cantorplane} 给出了另一个不经施罗德--伯恩斯坦定理的证明。）
+
+\end{document}

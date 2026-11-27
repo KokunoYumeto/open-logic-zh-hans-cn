@@ -1,0 +1,57 @@
+% Part: first-order-logic
+% Chapter: models-theories
+% Section: expressing-props-of-structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{mat}{exs}
+
+\olsection{表达\printtoken{P}{structure}的性质}
+
+\begin{explain}
+表达函数与关系所应满足的条件，或者更一般地，表达某个结构中的函数与关系
+满足这些条件，往往既有用又重要。例如，对于一种语言，我们希望能够区分
+这样两类!!{structure}：一类“刻画”了我们希望各个!!{predicate}所具有的
+“含义”，另一类则没有。当然，我们完全可以自由指定哪些!!{structure}是
+“预期的”。例如，可以规定!!{predicate}~$\le$ 的解释必须是一个序关系；
+也可以规定我们只关心~$\Lang L$ 的那些解释，其中论域由集合组成，而
+$\Obj \in$ 被解释为“是……的!!a{element}”关系。但我们能否用这种语言的
+!!{sentence}来做到这一点？换言之，关于!!a{structure}~$\Struct M$ 的哪些
+条件，能够由~$\Struct M$ 的语言中的一个!!{sentence}（或一个!!{sentence}集）
+表达？有些条件是无法表达的。例如，$\Lang L_A$ 中不存在这样一个句子：
+它仅在满足 $\Domain M = \Nat$ 的!!a{structure}~$\Struct M$ 中为真。我们
+无法表达“论域只含自然数”。不过，!!{structure}的某些“结构性质”或许可以
+表达。!!{structure}的哪些性质能由!!{sentence}表达？换一种说法，哪些
+!!{structure}类能够描述为使某个!!{sentence}（或某个!!{sentence}集）
+为真的那些结构？
+\end{explain}
+
+\begin{defn}[集合的模型]
+设~$\Gamma$ 是语言~$\Lang L$ 中的一个!!{sentence}集。如果对每个
+$!A \in \Gamma$ 都有 $\Sat{M}{!A}$，就称!!a{structure}~$\Struct M$
+\emph{是~$\Gamma$ 的模型}。
+\end{defn}
+
+\begin{ex}
+句子~$\lforall[x][x \le x]$ 在~$\Struct M$ 中为真，当且仅当
+$\Assign{\le}{M}$ 是自反关系。句子
+$\lforall[x][\lforall[y][((x \le y \land y \le x) \lif x = y)]]$
+在~$\Struct M$ 中为真，当且仅当 $\Assign{\le}{M}$ 是反对称关系。句子
+$\lforall[x][\lforall[y][\lforall[z][((x \le y \land y \le z)
+      \lif x \le z)]]]$ 在~$\Struct M$ 中为真，当且仅当
+$\Assign{\le}{M}$ 是传递关系。因此，下列集合的模型
+\begin{align*}
+\{\quad &\lforall[x][x \le x], \\
+   & \lforall[x][\lforall[y][((x \le y \land y \le
+    x) \lif x = y)]], \\
+   &\lforall[x][\lforall[y][\lforall[z][((x \le y
+      \land y \le z) \lif x \le z)]]] \quad \}
+\end{align*}
+恰好是所有使~$\Assign{\le}{M}$ 自反、反对称且传递，亦即构成偏序的结构。
+因此，我们可以把这些句子作为
+\emph{偏序的一阶理论}的公理。
+\end{ex}
+
+\end{document}

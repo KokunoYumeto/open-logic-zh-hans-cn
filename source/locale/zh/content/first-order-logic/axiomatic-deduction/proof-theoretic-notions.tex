@@ -1,0 +1,122 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{axd}{ptn}}
+      {\olfileid[zh]{pl}{axd}{ptn}}
+
+\olsection{证明论概念}
+
+\begin{explain}
+正如我们已经定义了若干重要的语义概念（\iftag{FOL}{有效性}{重言性}、蕴涵、可满足
+性），现在来定义相应的\emph{证明论概念}。这些概念并不诉诸!!{sentence}在
+!!{structure}中的满足关系，而诉诸某些公式的!!{derivability}或
+!!{nonderivability}。一个重要发现是，这两类概念彼此重合；这正是\emph{可靠性}与
+\emph{完备性定理}的内容。
+\end{explain}
+
+\begin{defn}[!!^{derivability}]
+若存在从~$\Gamma$ 出发、以~$!A$ 结束的!!a{derivation}，就称!!^a{formula}~$!A$
+可从 $\Gamma$ \emph{!!{derive}}，记作 $\Gamma \Proves !A$。
+\end{defn}
+
+\begin{defn}[定理]
+若存在从空集出发的 $!A$ 的!!a{derivation}，就称!!^a{formula}~$!A$ 为
+\emph{定理}。若 $!A$ 是定理，记作 $\Proves !A$；否则记作 $\Proves/ !A$。
+\end{defn}
+
+\begin{defn}[一致性]
+!!{formula}集 $\Gamma$ \emph{一致}，当且仅当 $\Gamma\Proves/ \lfalse$；否则它
+\emph{不一致}。
+\end{defn}
+
+\begin{prop}[自反性]
+\ollabel{prop:reflexivity}
+若 $!A \in \Gamma$，则 $\Gamma \Proves !A$。
+\end{prop}
+
+\begin{proof}
+  !!{formula}~$!A$ 本身就是从~$\Gamma$ 出发的~$!A$ 的!!a{derivation}。
+\end{proof}
+
+\begin{prop}[单调性]
+\ollabel{prop:monotonicity}
+若 $\Gamma \subseteq \Delta$ 且 $\Gamma \Proves !A$，则 $\Delta \Proves !A$。
+\end{prop}
+
+\begin{proof}
+从 $\Gamma$ 出发的 $!A$ 的任何!!{derivation}也是从~$\Delta$ 出发的 $!A$ 的
+!!a{derivation}。
+\end{proof}
+
+\begin{prop}[传递性]
+\ollabel{prop:transitivity}
+若 $\Gamma \Proves !A$ 且 $\{!A\} \cup \Delta \Proves !B$，则
+$\Gamma \cup \Delta \Proves !B$。
+\end{prop}
+
+\begin{proof}
+  设 $\{!A\} \cup \Delta \Proves !B$。于是存在从~$\{!A\} \cup \Delta$ 出发的
+  !!a{derivation} $!B_1$, \dots, $!B_l = !B$。这项!!{derivation}中有些步骤之所以
+  正确，是因为相应规则引用了前面的一行~$!B_i = !A$。由假设，存在从~$\Gamma$
+  出发的~$!A$ 的!!a{derivation}，即~$!A_1$, \dots, $!A_k = !A$，其中每个 $!A_i$
+  或者是公理，或者是~$\Gamma$ 的!!a{element}，或者依某条推理规则是正确步骤。
+  现在考察序列
+  \[
+  !A_1, \dots, !A_k = !A, !B_1, \dots, !B_l = !B.
+  \]
+  这是从 $\Gamma \cup \Delta$ 出发的~$!B$ 的正确!!{derivation}，因为每个
+  $B_i = !A$ 现在都由使~$!A_k = !A$ 成立的同一条规则得到论证。
+\end{proof}
+
+特别地，这意味着：若 $\Gamma \Proves !A$ 且 $!A \Proves !B$，则
+$\Gamma \Proves !B$。还可推出：若 $!A_1, \dots, !A_n \Proves !B$，并且对每个
+~$i$ 都有 $\Gamma \Proves !A_i$，则 $\Gamma \Proves !B$。
+
+\begin{prop}
+\ollabel{prop:incons}
+$\Gamma$ 不一致，当且仅当对每个~$!A$ 都有 $\Gamma \Proves !A$。
+\end{prop}
+
+\begin{proof}
+留作习题。
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+证明 \olref[fol][axd][ptn]{prop:incons}。
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+证明 \olref[pl][axd][ptn]{prop:incons}。
+\end{prob}
+\tagendprob
+
+\begin{prop}[紧致性]
+\ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item 若 $\Gamma \Proves !A$，则存在有限子集 $\Gamma_0 \subseteq \Gamma$，使
+    $\Gamma_0 \Proves !A$。
+  \item 若~$\Gamma$ 的每个有限子集都一致，则 $\Gamma$ 一致。
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item 若 $\Gamma \Proves !A$，则存在!!{formula}的有限序列 $!A_1$,
+      \dots,~$!A_n$，使 $!A \ident !A_n$，且每个 $!A_i$ 或者是逻辑公理，或者是
+      ~$\Gamma$ 的!!a{element}，或者由肯定前件式从前面的!!{formula}推出。令
+      $\Gamma_0$ 由那些属于~$\Gamma$ 的 $!A_i$ 构成。于是该!!{derivation}同样是从
+      ~$\Gamma_0$ 出发的!!a{derivation}，故 $\Gamma_0 \Proves !A$。
+    \item 这是~(1) 在特殊情形 $!A \ident \lfalse$ 下的逆否命题。
+\end{enumerate}
+\end{proof}
+
+\end{document}

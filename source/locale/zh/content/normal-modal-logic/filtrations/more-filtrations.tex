@@ -1,0 +1,131 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: more-filtrations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{fil}{acc}
+
+\olsection{过滤与可达关系的性质}
+
+如前所述，全关系、串行、自反模型的过滤总仍分别是全关系、串行、自反的。
+但对称模型或传递模型的过滤不一定仍分别对称或传递。不过，在某些情形下，
+可以用适当方式定义过滤，使这些性质得以保留。为此，我们仿照最粗过滤的
+定义，但在~$R^*$ 的定义中加入额外条件。设~$\Gamma$ 对子!!{formula}
+封闭。考察 \olref{tab:Cn-filtrations} 中模型
+$\mModel{M}=\tuple{W,R,V}$ 的世界~$u$、$v$ 之间的关系
+$C_i(u,v)$。可以根据这些条件的组合来定义~$R^*[u][v]$。例如，若规定
+$R^*[u][v]$ 当且仅当 $C_1(u,v)$ 成立，所得恰为最粗过滤。若规定
+$R^*[u][v]$ 当且仅当 $C_1(u,v)$ 与 $C_2(u,v)$ 都成立，就得到另一
+过滤。它比最粗过滤“更细”，因为满足 $C_1(u,v)$ 与 $C_2(u,v)$ 的
+世界对少于只满足~$C_1(u,v)$ 的世界对。
+
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{|ll|}
+    \hline
+    \multirow{2}{*}{$C_1(u,v)$：}
+    \iftag{prvBox}{&
+      若 $\Box!A\in\Gamma$ 且 $\mSat{M}{\Box!A}[u]$，
+      则 $\mSat{M}{!A}[v]$；\iftag{prvDiamond}{并且}{}\\}{}
+    \iftag{prvDiamond}{&
+      若 $\Diamond!A\in\Gamma$ 且 $\mSat{M}{!A}[v]$，
+      则 $\mSat{M}{\Diamond!A}[u]$；\\}{}
+    \hline
+    \multirow{2}{*}{$C_2(u,v)$：} 
+    \iftag{prvBox}{&
+      若 $\Box!A\in\Gamma$ 且 $\mSat{M}{\Box!A}[v]$，
+      则 $\mSat{M}{!A}[u]$；\iftag{prvDiamond}{并且}{}\\}{}
+    \iftag{prvDiamond}{&
+      若 $\Diamond!A\in\Gamma$ 且 $\mSat{M}{!A}[u]$，
+      则 $\mSat{M}{\Diamond!A}[v]$；\\}{}
+    \hline
+    \multirow{2}{*}{$C_3(u,v)$：}
+    \iftag{prvBox}{&
+      若 $\Box!A\in\Gamma$ 且 $\mSat{M}{\Box!A}[u]$，
+      则 $\mSat{M}{\Box!A}[v]$；\iftag{prvDiamond}{并且}{}\\}{}
+    \iftag{prvDiamond}{&
+      若 $\Diamond!A\in\Gamma$ 且 $\mSat{M}{\Diamond!A}[v]$，
+      则 $\mSat{M}{\Diamond!A}[u]$；\\}{}
+    \hline
+    \multirow{2}{*}{$C_4(u,v)$：}
+    \iftag{prvBox}{&
+      若 $\Box!A\in\Gamma$ 且 $\mSat{M}{\Box!A}[v]$，
+      则 $\mSat{M}{\Box!A}[u]$；\iftag{prvDiamond}{并且}{}\\}{}
+    \iftag{prvDiamond}{&
+      若 $\Diamond!A\in\Gamma$ 且 $\mSat{M}{\Diamond!A}[u]$，
+      则 $\mSat{M}{\Diamond!A}[v]$；\\}{}
+    \hline
+    \end{tabular}
+  \caption{用于定义过滤的可能世界条件。}
+  \ollabel{tab:Cn-filtrations}
+\end{table}
+
+\begin{thm}\ollabel{thm:more-filtrations}
+  设 $\mModel{M}=\tuple{W,R,V}$ 是一个模型，$\Gamma$ 对子
+  !!{formula}封闭，并按 \olref[fil]{defn:filtration} 定义
+  $W^*$ 和~$V^*$。则：
+  \begin{enumerate}
+  \item 设 $R^*[u][v]$ 当且仅当
+    $C_1(u,v)\land C_2(u,v)$。则~$R^*$ 是对称的；若
+    $\mModel{M}$ 对称，则
+    $\mModel{M^*}=\tuple{W^*,R^*,V^*}$ 是一个过滤。
+  \item 设 $R^*[u][v]$ 当且仅当
+    $C_1(u,v)\land C_3(u,v)$。则~$R^*$ 是传递的；若
+    $\mModel{M}$ 传递，则
+    $\mModel{M^*}=\tuple{W^*,R^*,V^*}$ 是一个过滤。
+  \item 设 $R^*[u][v]$ 当且仅当
+    $C_1(u,v)\land C_2(u,v)\land C_3(u,v)\land C_4(u,v)$。
+    则~$R^*$ 既对称又传递；若~$\mModel{M}$ 既对称又传递，则
+    $\mModel{M^*}=\tuple{W^*,R^*,V^*}$ 是一个过滤。
+  \item 设 $R^*[u][v]$ 当且仅当
+    $C_1(u,v)\land C_3(u,v)\land C_4(u,v)$。则~$R^*$ 既传递
+    又欧几里得；若~$\mModel{M}$ 既传递又欧几里得，则
+    $\mModel{M^*}=\tuple{W^*,R^*,V^*}$ 是一个过滤。
+  \end{enumerate}
+\end{thm}
+
+\begin{proof}
+  \begin{enumerate}
+    \item $R^*$ 的对称性立即成立，因为
+      $C_1(u,v)\Leftrightarrow C_2(v,u)$ 且
+      $C_2(u,v)\Leftrightarrow C_1(v,u)$。所以只须证明：若
+      $\mModel{M}$ 对称，则~$\mModel{M^*}$ 是通过~$\Gamma$ 的一个
+      过滤。条件~$C_1(u,v)$ 保证
+      \iftag{prvBox}{%
+        \iftag{prvDiamond}{%
+          \olref[fil]{defn:filtration-R2} 与
+          \olref[fil]{defn:filtration-R3} 这两个
+          \olref[fil]{defn:filtration} 条件}{%
+          \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R2}}}{%
+        \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R3}}
+      成立。因此只须检验
+      \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R1}，
+      即 $Ruv$ 蕴涵 $R^*[u][v]$。
+
+      设 $Ruv$。为证明 $R^*[u][v]$，须证 $C_1(u,v)$ 与
+      $C_2(u,v)$。先证~$C_1$：\iftag{prvBox}{若
+        $\Box!A\in\Gamma$ 且 $\mSat{M}{\Box!A}[u]$，则由~$Ruv$
+        还有 $\mSat{M}{!A}[v]$。\iftag{prvDiamond}{类似地，}{}}{}%
+      \iftag{prvDiamond}{若 $\Diamond!A\in\Gamma$ 且
+        $\mSat{M}{!A}[v]$，则由~$Ruv$，
+        $\mSat{M}{\Diamond!A}[u]$。}{}再证~$C_2$：%
+      \iftag{prvBox}{若 $\Box!A\in\Gamma$ 且
+        $\mSat{M}{\Box!A}[v]$，则由对称性，$Ruv$ 蕴涵~$Rvu$，
+        所以 $\mSat{M}{!A}[u]$。\iftag{prvDiamond}{类似地，}{}}{}%
+      \iftag{prvDiamond}{若 $\Diamond!A\in\Gamma$ 且
+        $\mSat{M}{!A}[u]$，则由对称性所得~$Rvu$，
+        $\mSat{M}{\Diamond!A}[v]$。}{}
+    \item 习题。
+    \item 习题。
+    \item 习题。
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  完成 \olref[nml][fil][acc]{thm:more-filtrations} 的证明。
+\end{prob}
+
+\end{document}

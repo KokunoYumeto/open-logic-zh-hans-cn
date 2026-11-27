@@ -1,0 +1,148 @@
+% Part: lambda-calculus
+% Chapter: church-rosser
+% Section: parallel-beta-reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{cr}{pb}
+
+\olsection{并行 $\beta$-归约}
+
+下面引入\emph{并行 $\beta$-归约}，并证明它具有 Church--Rosser 性质。
+
+\begin{defn}[并行 $\beta$-归约，$\bredpar$] \ollabel{defn:bredpar}
+  项的并行~$\beta$-归约（$\bredpar$）归纳定义如下：
+  \begin{enumerate}
+    \item \ollabel{defn:bredpar1} $x \bredpar x$.
+    \item \ollabel{defn:bredpar2} 若~$N \bredpar N'$，则~$\lambd[x][N] \bredpar
+      \lambd[x][N']$.
+    \item \ollabel{defn:bredpar3} 若~$P \bredpar P'$ 且~$Q \bredpar Q'$，则~$PQ \bredpar
+      P'Q'$.
+    \item \ollabel{defn:bredpar4} 若~$N \bredpar N'$ 且~$Q \bredpar Q'$，则
+      $(\lambd[x][N])Q \bredpar \Subst{N'}{Q'}{x}$.
+  \end{enumerate}
+\end{defn}
+
+并行~$\beta$-归约允许一步归约一项中的任意多个可约式。它与~$\beta$-归约的
+区别在于：只能收缩原项中已经出现的可约式，不能在同一步中继续收缩并行
+$\beta$-归约新产生的可约式。例如，项~$(\lambd[f][fx])(\lambd[y][y])$
+只能并行~$\beta$-归约到自身或~$(\lambd[y][y])x$，不能在同一步中继续归约到
+$x$；虽然它确实~$\beta$-归约到~$x$，但最后这个可约式是在一步并行
+$\beta$-归约之后才产生的。不过，再作一步并行~$\beta$-归约就会得到~$x$。
+
+\begin{thm}\ollabel{thm:refl}
+  $M \bredpar M$.
+\end{thm}
+
+\begin{proof}
+  留作练习。
+\end{proof}
+
+\begin{prob}
+  证明\olref[lam][cr][pb]{thm:refl}。
+\end{prob}
+
+\begin{defn}[$\beta$-完全展开]\ollabel{defn:bcd}
+  $M$ 的\emph{$\beta$-完全展开}~$\bcd{M}$ 归纳定义如下：
+  \begin{align}
+    \bcd{x} &= x \ollabel{defn:bcd1} \\
+    \bcd{(\lambd[x][N])} &= \lambd[x][\bcd{N}] \ollabel{defn:bcd2}\\
+    \bcd{(PQ)} &= \bcd{P}\bcd{Q} && \text{若 $P$ 不是 $\lambd$-抽象式} 
+    \ollabel{defn:bcd3} \\
+    \bcd{((\lambd[x][N])Q)} &= \Subst{\bcd{N}}{\bcd{Q}}{x} \ollabel{defn:bcd4}
+  \end{align}
+\end{defn}
+
+顾名思义，一项的~$\beta$-完全展开就是一次“完全的并行归约”。作并行
+$\beta$-归约时，仍可以选择不收缩某个可约式；作完全展开时则没有选择，必须把
+原项中的可约式全部收缩。因此，$(\lambd[f][fx])(\lambd[y][y])$ 的完全展开
+是~$(\lambd[y][y])x$，而不是它自身。
+
+\begin{editorial}
+  这个定义有个问题：我们尚未介绍如何递归地定义（$\lambd$-）项上的函数。以后
+  将修订。
+\end{editorial}
+
+\begin{lem}\ollabel{lem:comp}
+  若~$M \bredpar M'$ 且~$R \bredpar R'$，则~$\Subst{M}{R}{y}
+  \bredpar \Subst{M'}{R'}{y}$.
+\end{lem}
+
+\begin{proof}
+  对~$M \bredpar M'$ 的!!{derivation}进行归纳。
+  \begin{enumerate}
+    \item 最后一步是\olref{defn:bredpar1}：留作练习。
+    \item 最后一步是\olref{defn:bredpar2}：此时~$M$ 是
+      $\lambd[x][N]$，$M'$ 是~$\lambd[x][N']$，其中~$N \bredpar N'$。
+      要证明
+      $\Subst{(\lambd[x][N])}{R}{y} \bredpar
+      \Subst{(\lambd[x][N'])}{R'}{y}$，即
+      $\lambd[x][\Subst{N}{R}{y}] \bredpar
+      \lambd[x][\Subst{N'}{R'}{y}]$。由归纳假设和
+      \olref{defn:bredpar2}立即可得。
+    \item 最后一步是\olref{defn:bredpar3}：留作练习。
+    \item 最后一步是\olref{defn:bredpar4}：$M$ 是
+      $(\lambd[x][N])Q$，$M'$ 是~$\Subst{N'}{Q'}{x}$。要证明
+      $\Subst{((\lambd[x][N])Q)}{R}{y} \bredpar
+      \Subst{\Subst{N'}{Q'}{x}}{R'}{y}$，即
+      $(\lambd[x][\Subst{N}{R}{y}])\Subst{Q}{R}{y} \bredpar
+      \Subst{\Subst{N'}{R'}{y}}{\Subst{Q'}{R'}{y}}{x}$。由归纳假设和
+      \olref{defn:bredpar4}可得。
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  完成\olref[lam][cr][pb]{lem:comp}的证明。
+\end{prob}
+
+\begin{lem}\ollabel{lem:cont}
+  若~$M \bredpar M'$，则~$M' \bredpar \bcd{M}$。
+\end{lem}
+\begin{proof}
+  对~$M \bredpar M'$ 的!!{derivation}进行归纳。
+  \begin{enumerate}
+    \item 最后一条规则是\olref{defn:bredpar1}：留作练习。
+    \item 最后一条规则是\olref{defn:bredpar2}：$M$ 是
+      $\lambd[x][N]$，$M'$ 是~$\lambd[x][N']$，且~$N \bredpar N'$。
+      要证明~$\lambd[x][N'] \bredpar \bcd{(\lambd[x][N])}$；由
+      \olref{defn:bcd2}，即要证明~$\lambd[x][N'] \bredpar
+      \lambd[x][\bcd{N}]$。由归纳假设和\olref{defn:bredpar2}可得。
+    \item 最后一条规则是\olref{defn:bredpar3}：$M$ 是~$PQ$，$M'$ 是
+      $P'Q'$；其中~$P \bredpar P'$ 且~$Q \bredpar Q'$。由归纳假设，
+      $P' \bredpar \bcd{P}$ 且~$Q' \bredpar \bcd{Q}$。
+      \begin{enumerate}
+        \item 若~$P$ 是某个~$\lambd[x][N]$，则~$P'$ 必为某个
+          $\lambd[x][N']$，其中~$N \bredpar N'$。由归纳假设，
+          $N' \bredpar \bcd{N}$ 且~$Q' \bredpar \bcd{Q}$。于是由
+          \olref{defn:bredpar4}，$(\lambd[x][N'])Q' \bredpar
+          \Subst{\bcd{N}}{\bcd{Q}}{x}$。
+        \item 若~$P$ 不是~$\lambd$-抽象式，则由\olref{defn:bredpar3}，
+          $P'Q' \bredpar \bcd{P}\bcd{Q}$；再由\olref{defn:bcd3}，右端
+          就是~$\bcd{PQ}$。
+      \end{enumerate}
+    \item 最后一条规则是\olref{defn:bredpar4}：$M$ 是
+      $(\lambd[x][N])Q$，$M'$ 是~$\Subst{N'}{Q'}{x}$；其中
+      $N \bredpar N'$ 且~$Q \bredpar Q'$。由归纳假设，
+      $N' \bredpar \bcd{N}$ 且~$Q' \bredpar \bcd{Q}$。由
+      \olref{lem:comp}，有~$\Subst{N'}{Q'}{x} \bredpar
+      \Subst{\bcd{N}}{\bcd{Q}}{x}$，而其右端恰为
+      $\bcd{((\lambd[x][N])Q)}$。
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  完成\olref[lam][cr][pb]{lem:cont}的证明。
+\end{prob}
+
+\begin{thm}\ollabel{thm:cr}
+  $\bredpar$ 具有 Church--Rosser 性质。
+\end{thm}
+
+\begin{proof}
+  由\olref{lem:cont}立即可得。
+\end{proof}
+
+\end{document}
+

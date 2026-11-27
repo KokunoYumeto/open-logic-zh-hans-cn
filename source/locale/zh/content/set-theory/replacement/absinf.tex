@@ -1,0 +1,86 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{replacement}{absinf}
+\olsection{替换原则与“绝对无穷”}
+
+现在把 \limofsize{} 放在一边，转而考察另一类（内在）证成替换原则的尝试；
+这类尝试确实认真对待集合在阶段中形成这一想法。
+
+最初勾勒迭代过程时，我们提出了几条原则来说明每个阶段会发生什么，即
+\stageshier、\stagesord{} 和 \stagesacc。后来又加入几条涉及阶段数目的原则：
+\stagessucc{} 告诉我们，集合形成过程永不终止；\stagesinf{} 则告诉我们，
+这个过程会经历一个无穷阶段。
+
+可以合理地认为，后两条原则来自某条更广泛的原则，例如：
+\begin{enumerate}
+	\item[] \stagesinex. 阶段的数目是绝对无穷（absolute infinity）的；这个层级已经达到一切可能的
+	高度。
+\end{enumerate}
+显然，这是一条非形式原则。但即使它不是集合的累积迭代观念直接\emph{蕴涵}
+的，也无疑显得与这一观念\emph{协调}。至少，与 \limofsize{} 不同，它保留了
+集合逐阶段形成这一想法。
+
+现在希望借助 \stagesinex{} 证成替换原则。下面看看怎样做到这一点。
+
+在 \olref[ordinals][idea]{sec} 中已经看到，很容易构造一个（按其本意）应当
+与 $\omega+\omega$ 同构的良序。换言之，我们很容易设想一个逐阶段进行、
+其序型（按其本意）为 $\omega+\omega$ 的迭代过程。因此，若已经接受
+\stagesinex，就无疑应当接受层级至少有第 $\omega+\omega$ 个阶段，即
+$V_{\omega+\omega}$，因为这个层级显然\emph{能够}延续到那么远。
+
+这个想法可以推广为：对于任意良序，构造迭代层级的过程至少应当推进得与该
+良序一样远。只须把 \olref[ordinals][ordtype]{thmOrdinalRepresentation}
+当作一条\emph{公理}，就能保证这一点。它会告诉我们，每个良序都与某个
+von Neumann 序数同构。由于每个 von Neumann 序数都等于自己的秩，
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} 进而告诉我们：只要能在
+集合论中描述一个良序，集合构造的迭代过程就必须越过该良序。
+
+这个想法无疑像是 \stagesinex{} 的一项推论。遗憾的是，如果目标是从中导出
+替换原则，就会遇到一个简单的技术障碍：替换原则严格强于
+\olref[ordinals][ordtype]{thmOrdinalRepresentation}。（这一点由
+\citet[\S13.2]{Potter2004} 指出；我们将在
+\olref[sth][replacement][finiteaxiomatizability]{sec} 中证明。）
+
+因此，如果要以一种足以推出替换原则的方式理解 \stagesinex，它就不能
+\emph{仅仅}声称层级越过任何良序，而必须提出更强的主张。为此，
+\cite{Shoenfield:AST} 对这一想法提出了一个非常自然的强化：任何集合都不与
+该层级\emph{共尾}。\footnote{G\"odel 似乎提出过类似想法；见
+\citet[p.~223]{Potter2004}。关于 G\"odel 和 \citeauthor{Shoenfield:AST}
+的讨论，见 \citet[90--5]{Incurvati2020}。}稍加展开：若 $\tau$ 是一个把集合
+送到层级中各阶段的映射，那么任何集合 $A$ 在 $\tau$ 下的像都不能穷尽这个
+层级。换言之（以模式方式表述）：
+\begin{enumerate}
+	\item[] \stagescofin. 若 $A$ 是集合，并且对每个 $x\in A$，$\tau(x)$
+	都是一个阶段，则存在一个晚于所有这些 $\tau(x)$ 的阶段。
+\end{enumerate}
+显然，$\ZF$ 能证明 \stagescofin{} 的一种恰当形式化。反过来，也可以非形式地
+论证 \stagescofin{} 证成了替换原则。\footnote{要用 \stagescofin{} 的某种
+形式化来证明替换原则会困难得多，因为单凭~$\Z$ 还不足以定义各阶段，所以
+并不清楚应当怎样形式化 \stagescofin。一种办法是在~$\LT$ 的某个扩张中
+工作，见 \olref[sth][replacement][extrinsic]{sec}。}假设
+$(\forall x\in A)\lexists![y][\phi(x,y)]$。对每个 $x\in A$，令 $\sigma(x)$
+为满足 $\phi(x,y)$ 的那个 $y$，并令 $\tau(x)$ 为 $\sigma(x)$ 最初形成的
+阶段。由 \stagescofin，存在阶段 $V$，使得
+$(\forall x\in A)\tau(x)\in V$。由于每个 $\tau(x)\in V$ 且
+$\sigma(x)\subseteq\tau(x)$，由阶段的幂闭性（potency）可得 $\sigma(x)\in V$；再由
+分离原则可得
+$\Setabs{y\in V}{(\exists x\in A)\sigma(x)=y}
+=\Setabs{y}{(\exists x\in A)\phi(x,y)}$。
+
+\begin{prob}
+	在 $\ZF$ 中形式化 \stagescofin{}。
+\end{prob}
+
+所以，\stagescofin{} 支持替换原则。而 \stagesinex{} 至少看来很可能支持
+\stagescofin。假设 \stagescofin{} 失效，那么层级便与某个集合~$A$ 共尾；
+也就是说，存在映射 $\tau$，使得对任意阶段~$S$，都有某个 $x\in A$ 满足
+$S\in\tau(x)$。这样，我们确实有办法把握层级所谓的“绝对无穷”：$\tau$
+作用于 $A$ 所得的值域把它\emph{穷尽}了。这会削弱层级“绝对无穷”这一想法。
+取其逆否命题：\stagesinex{} 蕴涵 \stagescofin，而后者又证成替换原则。
+
+这确实是一项很有希望的、为替换原则提供内在证成的尝试。但它最终是否成功，
+只能留给你自己判断。
+
+\end{document}

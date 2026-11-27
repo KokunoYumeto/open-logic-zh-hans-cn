@@ -1,0 +1,146 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{card-arithmetic}{fix}
+\olsection{$\aleph$-不动点}
+
+在 \olref[spine][]{chap} 中，我们提出替换原则需要证成，因为它迫使层级变得
+相当高。学过一些基数算术后，现在可以略加说明这个层级究竟有多高。
+
+显然，$0<\aleph_0$、$1<\aleph_1$、$2<\aleph_2\ldots$；事实上，每走
+一步，大小之差只会变得\emph{更大}。因此很容易猜想，对每个序数 $\kappa$
+都有 $\kappa<\aleph_\kappa$。
+
+但在 $\ZFC$ 中，这个猜想是\emph{错误的}。事实上，可以证明存在
+\emph{$\aleph$-不动点}，即满足 $\kappa=\aleph_\kappa$ 的基数 $\kappa$。
+
+\begin{prop}\ollabel{alephfixed}
+存在一个 $\aleph$-不动点。
+\end{prop}
+
+\begin{proof}
+用递归定义：
+\begin{align*}
+	\kappa_0 &= 0\\
+	\kappa_{n+1} &= \aleph_{\kappa_n}\\
+	\kappa&= \bigcup_{n < \omega}\kappa_n
+\end{align*}
+由 \olref[cardinals][classing]{unioncardinalscardinal}，$\kappa$ 是基数。
+而且：
+\[
+	\kappa= \bigcup_{n < \omega} \kappa_{n+1} = 
+	\bigcup_{n < \omega}\aleph_{\kappa_n} = 
+	\bigcup_{\alpha < \kappa}\aleph_\alpha = \aleph_\kappa
+\]
+%	按构造，$\kappa$ 是大于每个 $\kappa_n$ 的最小基数。所以
+%	$\aleph_\kappa$ 是大于每个 $\aleph_{\kappa_n}$ 的最小基数，因而大于
+%	每个 $\kappa_{n+1}$。另一方面，$\kappa$ 也是大于每个
+%	$\kappa_{n+1}=\aleph_{\kappa_n}$ 的最小基数。因此
+%	$\kappa=\aleph_\kappa$。
+\end{proof}
+
+布洛斯（Boolos）曾专门写过一篇文章，讨论我们刚构造的这个 $\aleph$-不动点。他在
+文章开头指出 $\kappa$ 的存在后说道：
+\begin{quote}
+	[对那些此前从未接触过集合论的人来说，$\kappa$ 是]一个\emph{相当大的}
+	数；在我看来，它大到足以使人怀疑任何包含“至少存在 $\kappa$ 个对象”
+	这一断言的理论是否为真。
+	\citep[p.~257]{Boolos2000}
+\end{quote}
+他最终以如下问题结束文章：
+\begin{quote}
+	[我们是否]怀疑：无论故事开头的情形如何，到达如今这一步时，轮子已经
+	空转，我们听到的已经不再是对任何实际情形的描述？
+	\citep[p.~268]{Boolos2000}
+\end{quote}
+如果我们确实已经超出了“任何实际情形”，那么责任应直接归于替换原则，因为
+正是这条公理使上述证明得以成立。如此看来，布洛斯恐怕需要重新审视他数十年
+前所作的断言，即替换原则“没有不良”后果（见
+\olref[replacement][extrinsic]{sec}）。
+
+但是，$\kappa$ 的存在真有那么糟吗？这里可以考虑罗素（Russell）的
+\emph{特里斯特拉姆·香迪（Tristram Shandy）悖论}。特里斯特拉姆·香迪用日记记录自己的一生，但他
+需要整整一年才能记录一天。每过一年，他就落后得更多：一年后只记录了一天，
+还有已经度过的 364 天未记录；两年后只记录了两天，还有 728 天未记录；
+三年后只记录了三天，还有 1092 天未记录，依此类推。\footnote{这里忽略
+闰年。}不过，若香迪\emph{永生}，他终究能记录每一天，因为他会在一生
+中的第 $n$ 年记录第 $n$ 天。因此，“在时间的尽头”，香迪会拥有一部
+完整的日记。
+
+那么，这与如下想法究竟有何根本区别：在到达 $\kappa$ 以前，$\alpha$ 总是
+小于 $\aleph_\alpha$——而且差距越来越令人绝望——但到 $\kappa$ 时终于追上，
+于是 $\kappa=\aleph_\kappa$？
+
+暂且搁置这个问题，并假定接受 $\ZFC$。最后再看一些不动点构造。下面三个结果
+从直观上表明：存在一个非平凡的点，使层级的“宽度”等于其“高度”：
+
+\begin{prop}\ollabel{bethfixed}
+存在一个 $\beth$-不动点，即存在 $\kappa$ 使
+$\kappa=\beth_\kappa$。
+\end{prop}
+
+\begin{proof}
+与 \olref{alephfixed} 相同，只需用“$\beth$”代替“$\aleph$”。
+\end{proof}
+
+\begin{prop}\ollabel{stagesize}
+$\card{V_{\omega+\alpha}}=\beth_\alpha$。若
+$\omega\ordtimes\omega\leq\alpha$，则
+$\card{V_\alpha}=\beth_\alpha$。
+\end{prop}
+
+\begin{proof}
+第一条由简单的超限归纳得到。第二条成立，是因为若
+$\omega\ordtimes\omega\leq\alpha$，则
+$\omega\ordplus\alpha=\alpha$。为证明这一点，使用
+\olref[ord-arithmetic][]{chap} 中的序数算术事实。首先注意：
+$\omega\ordtimes\omega=\omega\ordtimes(1\ordplus\omega)=
+(\omega\ordtimes1)\ordplus(\omega\ordtimes\omega)=
+\omega\ordplus(\omega\ordtimes\omega)$。现在，若
+$\omega\ordtimes\omega\leq\alpha$，即对某个 $\beta$ 有
+$\alpha=(\omega\ordtimes\omega)\ordplus\beta$，则
+$\omega\ordplus\alpha=\omega\ordplus((\omega\ordtimes\omega)
+\ordplus\beta)=(\omega\ordplus(\omega\ordtimes\omega))\ordplus\beta
+=(\omega\ordtimes\omega)\ordplus\beta=\alpha$。
+\end{proof}
+
+\begin{cor}
+存在 $\kappa$ 使 $\card{V_\kappa}=\kappa$。
+\end{cor}
+
+\begin{proof}
+取 \olref{bethfixed} 给出的 $\beth$-不动点 $\kappa$。显然
+$\omega\ordtimes\omega<\kappa$。所以由 \olref{stagesize}，
+$\card{V_\kappa}=\beth_\kappa=\kappa$。
+\end{proof}
+
+在 $V_\kappa$ 之下的阶段数，与 $V_\kappa$ 的!!{element}数一样多。因此，
+直观上说，$V_\kappa$ 的宽度与高度相同。这很像特里斯特拉姆·香迪的故事：
+从一个阶段进入下一阶段时，我们取\emph{幂集}，使层级每一步都变得\emph{大}
+得多。但“最终”，即在阶段 $\kappa$，层级的宽度追上了高度。
+
+可以问：\emph{层级的宽度多常与高度相同？}答案是：\emph{有多少序数，就有
+多少次。}不过，这需要一些说明。
+
+如下定义项 $\tau$。对任意 $A$，令：
+\begin{align*}
+	\tau_0(A) & \defis \cardsucc{\card{A}}\\
+	\tau_{n+1}(A) & \defis \beth_{\tau_n(A)}\\
+	\tau(A) & \defis \bigcup_{n < \omega}\tau_n(A)
+\intertext{与 \olref{bethfixed} 相同，对任意 $A$，$\tau(A)$ 都是
+$\beth$-不动点；而由起始子句，$\card{A}<\tau(A)$。现在考察如下递归定义：}
+	W_0 &\defis 0\\
+	W_{\alpha + 1} & \defis \tau(W_\alpha)\\
+	W_\alpha & \defis \bigcup_{\beta < \alpha} W_\beta
+	\text{，当 $\alpha$ 是极限序数时。}
+\end{align*}
+该构造对所有序数都有定义。每个 $W_\alpha$ 都是基数；后继步骤严格增大，
+极限步骤取此前值的并。因此 $W$ 是!!a{injection}（严格说是单射类函数）：
+在 $0$ 处保留 $W_0=0$，每个非零值则是 $\beth$-不动点。后继值直接由
+$\tau$ 的性质给出；在非零极限步骤，$\beth$ 的连续性保证所得并集仍是
+$\beth$-不动点。于是，与前面完全相同，对每个 $\alpha$，
+$V_{W_\alpha}$ 的宽度都与高度相同；当 $\alpha=0$ 时，这只是
+$\card{V_0}=0$。
+
+\end{document}

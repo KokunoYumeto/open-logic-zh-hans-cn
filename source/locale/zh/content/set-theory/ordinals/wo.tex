@@ -1,0 +1,63 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{ordinals}{wo}
+\olsection{良序}
+
+基本概念如下：
+
+\begin{defn}
+关系 $<$ \emph{良序化} $A$，当且仅当它满足下列两个条件：
+\begin{enumerate}
+	\item $<$ 是连通的；也就是说，对所有 $a,b\in A$，或者 $a<b$，
+	或者 $a=b$，或者 $b<a$；
+	\item $A$ 的每个非空子集都有一个关于 $<$ 的极小!!{element}（minimal element）；也就是说，
+	若 $\emptyset\neq X\subseteq A$，则
+	$(\exists m\in X)(\forall z\in X)z\nless m$。
+\end{enumerate}
+\end{defn}
+
+不难看出，刚才考察的三个例子确实都是良序关系（well-ordering relation）。
+
+\begin{prob}
+\Olref[sth][ordinals][idea]{sec} 给出了自然数上的三种示例次序。检验每一种
+都是良序。
+\end{prob}
+
+下面是关于良序的一些初等但极其重要的观察。
+
+\begin{prop}\ollabel{wo:strictorder}
+若 $<$ 良序化 $A$，则 $A$ 的每个非空子集都有唯一的 $<$-最小元，并且
+$<$ 是反自反、非对称且传递的。
+\end{prop}
+
+\begin{proof}
+若 $X$ 是 $A$ 的非空子集，它有一个关于 $<$ 的极小!!{element} $m$；即
+$(\forall z\in X)z\nless m$。由于 $<$ 连通，
+$(\forall z\in X)m\leq z$。所以 $m$ 是 $X$ 的 $<$-最小!!{element}。
+
+为证明反自反性，固定 $a\in A$；$\{a\}$ 的 $<$-最小!!{element}是 $a$，故
+$a\nless a$。为证明传递性，设 $a<b<c$。若 $a\nless c$，由连通性只能有
+$a=c$ 或 $c<a$；无论哪一种，$\{a,b,c\}$ 都没有关于 $<$ 的极小!!{element}，矛盾。
+所以 $a<c$。非对称性由反自反性和传递性推出。
+\end{proof}
+
+\begin{prop}\ollabel{propwoinduction}
+若 $<$ 良序化 $A$，则对任意公式 $\phi(x)$：
+\[
+	\text{若 }(\forall a \in A)((\forall b < a)\phi(b) \lif 
+		\phi(a))\text{，则 }(\forall a \in A)\phi(a).
+\]
+\end{prop}
+
+\begin{proof}
+证明逆否命题。假设 $\lnot(\forall a\in A)\phi(a)$；也就是说，
+$X=\Setabs{x\in A}{\lnot\phi(x)}\neq\emptyset$。那么 $X$ 有一个关于 $<$
+的极小!!{element} $a$。所以 $(\forall b<a)\phi(b)$，但
+$\lnot\phi(a)$。\end{proof}\noindent 最后这条性质应当使你想起自然数上的
+强归纳原理：若 $(\forall n\in\omega)((\forall m<n)\phi(m)\lif\phi(n))$，
+则 $(\forall n\in\omega)\phi(n)$。这条性质使良序成为一个十分\emph{稳健}的
+概念。\footnote{提醒一下：除非另有明说，所有公式都可以带参数。}
+
+\end{document}

@@ -1,0 +1,176 @@
+% Part: methods
+% Chapter: proofs
+% Section: proof-by-contradiction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mth}{prf}{con}
+
+\olsection{反证法}
+
+首先，反证法是一种用于证明否定主张的推理模式。假设你要说明某个主张 $p$
+为\emph{假}，也就是要证明 $\lnot p$。最有希望的策略是：（a）假设 $p$ 为真；
+（b）说明该假设会导致某个已知为假的东西。“已知为假之物”可能是与 $p$ 本身
+冲突——相矛盾——的结果，也可能与正在讨论的总体主张中的另一个假设冲突。
+
+例如，证明“若 $q$，则 $\lnot p$”需要假设 $q$ 为真，再由此证明
+$\lnot p$。若用反证法证明 $\lnot p$，就还要在 $q$ 之外假设 $p$。若能由
+$p$ 证明 $\lnot q$，便说明假设 $p$ 导致了与另一个假设 $q$ 相矛盾的东西，
+因为 $q$ 与 $\lnot q$ 不可能都真。当然，在推出矛盾的证明中，还必须使用
+其他推理模式，并展开定义。来看一个例子。
+
+\begin{prop}
+  若 $A \subseteq B$ 且 $B = \emptyset$，则 $A$ 没有!!{element}。
+\end{prop}
+
+\begin{proof}
+  假设 $A \subseteq B$ 且 $B = \emptyset$。我们要证明 $A$ 没有
+  !!{element}。
+  \begin{quote}
+    这是条件主张，所以假设前件，并要证明后件。后件是：$A$ 没有
+    !!{element}。说得更明确些：不存在 $x \in A$。
+  \end{quote}
+  $A$ 没有!!{element}，当且仅当不存在满足 $x \in A$ 的 $x$。
+  \begin{quote}
+    因此，我们已经确定真正要证明的是一个否定主张 $\lnot p$，即不存在
+    $x \in A$。要使用反证法，就必须假设相应的肯定主张 $p$，也就是存在
+    $x \in A$，再由它推出矛盾。书写时，可以用“反证，假设”或更简短的
+    “否则，假设”来表明正在使用反证法，然后写出假设 $p$。
+  \end{quote}
+  反设：存在 $x \in A$。
+  \begin{quote}
+    这是现在用来推出矛盾的新假设。此外还有两个假设：$A \subseteq B$ 和
+    $B = \emptyset$。第一个假设给出 $x \in B$：
+  \end{quote}
+  因为 $A \subseteq B$，所以 $x \in B$。
+  \begin{quote}
+    但由于 $B = \emptyset$，$B$ 的每个!!{element}（例如 $x$）也必须是
+    $\emptyset$ 的!!a{element}。
+  \end{quote}
+  因为 $B = \emptyset$，所以 $x \in \emptyset$。这产生矛盾，因为按定义
+  $\emptyset$ 没有!!{element}。
+  \begin{quote}
+    这已经完成了证明：我们由设置的假设得到所需的矛盾，因此这些假设不可能
+    全都为真。前两个假设（$A \subseteq B$ 和 $B = \emptyset$）并无争议，
+    所以为假的必定是最后引入的假设（存在 $x \in A$）。若想写得更完整，
+    可以明确说出这一步。
+  \end{quote}
+  因此，存在 $x \in A$ 的假设必定为假；所以由反证法，$A$ 没有
+  !!{element}。
+\end{proof}
+
+每个肯定主张都平凡地等价于一个否定主张：$p$ 当且仅当 $\lnot\lnot p$。
+所以，反证法也能“间接”建立肯定主张：要证明 $p$，把它看作否定主张
+$\lnot\lnot p$。若能由 $\lnot p$ 推出矛盾，就用反证法建立了
+$\lnot\lnot p$，从而得到 $p$。
+
+上一个例子的目标是否定主张，即 $A$ 没有!!{element}；因此，为反证而作的
+假设（存在 $x \in A$）是肯定主张。它给了我们一个可以继续使用的对象，
+即假设中的 $x \in A$；我们不断对它推理，直至得到 $x \in \emptyset$。
+
+间接证明肯定主张时，为反证而作的假设则是否定的。不过，往往可以很容易地把
+肯定主张改写成否定主张，也可以反过来。若前一个证明的后件不是否定形式
+“$A$ 没有!!{element}”，而是“$A = \emptyset$”，证明本质上仍然相同。
+（按 $=$ 的定义，“$A = \emptyset$”是一个一般主张，因为它展开为“$A$ 的
+每个!!{element}都是 $\emptyset$ 的!!{element}，反之亦然”。）但很容易看出，
+它等价于否定主张“不存在 $x \in A$”。
+
+因此，有时把 $\lnot p$ 当作假设，比直接证明 $p$ 更容易。即使直接证明同样
+简单甚至更简单（如下列例子），有些人仍喜欢间接进行。若双重否定使你困惑，
+就把某个主张的反证看成从该主张的\emph{相反主张}推出矛盾。因此，$\lnot p$
+的反证是由假设 $p$ 推出矛盾；而 $p$ 的反证则是由 $\lnot p$ 推出矛盾。
+
+\begin{prop}
+$A \subseteq A \cup B$。
+\end{prop}
+
+\begin{proof}
+  我们要证明 $A \subseteq A \cup B$。
+  \begin{quote}
+    表面上这是肯定主张：每个 $x \in A$ 也属于 $A \cup B$。其否定是：
+    有某个 $x \in A$ 不属于 $A \cup B$。所以，可以假设这个否定主张并说明
+    它导致矛盾，从而间接证明原主张。
+  \end{quote}
+  反设 $A \nsubseteq A \cup B$。
+  \begin{quote}
+    $A \subseteq A \cup B$ 的定义是：每个 $x \in A$ 也属于
+    $A \cup B$。要理解 $A \nsubseteq A \cup B$ 的含义，必须对展开后的定义
+    作一点基本逻辑变换：“每个 $x \in A$ 也都属于 $A \cup B$”为假，
+    当且仅当有\emph{某个} $x \in A$ 不属于 $A \cup B$。（这里要格外小心：
+    很多学生的反证尝试失败，正是因为错误分析了“所有 $A$ 都是 $B$”这类主张
+    的否定。）换言之，$A \nsubseteq A \cup B$ 当且仅当存在 $x$，使得
+    $x \in A$ 且 $x \notin A \cup B$。以后就很容易了。
+  \end{quote}
+  所以存在 $x \in A$，使得 $x \notin A \cup B$。按 $\cup$ 的定义，
+  $x \in A \cup B$ 当且仅当 $x \in A$ 或 $x \in B$。由于 $x \in A$，
+  可得 $x \in A \cup B$。这与假设 $x \notin A \cup B$ 矛盾。
+\end{proof}
+
+\begin{prob}
+用\emph{间接方法}证明 $A \cap B \subseteq A$。
+\end{prob}
+
+\begin{prop}
+若 $A \subseteq B$ 且 $B \subseteq C$，则 $A \subseteq C$。
+\end{prop}
+
+\begin{proof}
+  假设 $A \subseteq B$ 且 $B \subseteq C$。我们要证明 $A \subseteq C$。
+  \begin{quote}
+    采用间接方法：假设待证结论的否定。
+  \end{quote}
+  反设 $A \nsubseteq C$。
+  \begin{quote}
+    与前面一样，$A \nsubseteq C$ 当且仅当并非每个 $x \in A$ 也都属于
+    $C$；也就是有某个 $x \in A$ 不属于 $C$。不用担心，练习以后，展开这种
+    否定就不再需要费力思考了。
+  \end{quote}
+  换言之，存在 $x$，使得 $x \in A$ 且 $x \notin C$。
+  \begin{quote}
+    现在可以用它得到矛盾。当然，还要使用另外两个假设。
+  \end{quote}
+  由于 $A \subseteq B$，所以 $x \in B$。由于 $B \subseteq C$，所以
+  $x \in C$。但这与 $x \notin C$ 矛盾。
+\end{proof}
+
+\begin{prop}
+若 $A \cup B = A \cap B$，则 $A = B$。
+\end{prop}
+
+\begin{proof}
+  假设 $A \cup B = A \cap B$。我们要证明 $A = B$。
+  \begin{quote}
+    开头现在已经很熟悉了：
+  \end{quote}
+  反证，假设 $A \neq B$。
+  \begin{quote}
+    反证假设是 $A \neq B$。由于 $A = B$ 当且仅当
+    $A \subseteq B$ 且 $B \subseteq A$，所以 $A \neq B$ 当且仅当
+    $A \nsubseteq B$ \emph{或} $B \nsubseteq A$。（注意处理否定时小心是
+    多么重要！）要从这个析取推出矛盾，就分情况证明，并在每种情况下都推出
+    矛盾。
+  \end{quote}
+  $A \neq B$ 当且仅当 $A \nsubseteq B$ 或 $B \nsubseteq A$。分情况讨论。
+  \begin{quote}
+    第一种情况假设 $A \nsubseteq B$，也就是对某个 $x$ 有 $x \in A$ 但
+    $x \notin B$。$A \cap B$ 定义为 $A$ 与 $B$ 共有的!!{element}所成的
+    集合，所以一个对象若不属于其中一个集合，就不属于它们的交。$A \cup B$
+    是 $A$ 与 $B$ 合在一起，所以属于任一集合的对象也属于并集。由此得到
+    $x \in A \cup B$ 但 $x \notin A \cap B$，因而
+    $A \cap B \neq A \cup B$。
+  \end{quote}
+
+  情况 1：$A \nsubseteq B$。于是存在 $x$，使得 $x \in A$ 但
+  $x \notin B$。由于 $x \notin B$，所以 $x \notin A \cap B$；由于
+  $x \in A$，所以 $x \in A \cup B$。因此
+  $A \cap B \neq A \cup B$，与假设 $A \cap B = A \cup B$ 矛盾。
+
+  情况 2：$B \nsubseteq A$。于是存在 $y$，使得 $y \in B$ 但
+  $y \notin A$。与前面一样，$y \in A \cup B$ 但
+  $y \notin A \cap B$，所以 $A \cap B \neq A \cup B$，再次与
+  $A \cap B = A \cup B$ 矛盾。
+\end{proof}
+
+\end{document}

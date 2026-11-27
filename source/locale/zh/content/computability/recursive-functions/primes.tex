@@ -1,0 +1,68 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: primes
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{rec}{pri}
+\olsection{素数}
+
+有界量化与有界极小化（minimization）提供了大量工具，可用来证明自然出现的函数和关系是
+原始递归的。例如，考虑“$x$ 整除 $y$”这一关系，记作 $x\mid y$。若
+$y$ 除以~$x$ 没有余数，即 $y$ 是 $x$ 的整数倍，就有 $x\mid y$。（若
+不成立，即 $y$ 除以 $x$ 的余数大于~$0$，就写作 $x\nmid y$。）换言之，
+$x\mid y$ 当且仅当存在~$z$ 使 $x\cdot z=y$。这样的~$z$ 若存在，显然
+满足 $z\leq y$。所以，$x\mid y$ 当且仅当存在 $z\leq y$ 使
+$x\cdot z=y$。由等于关系与乘法通过有界存在量化，可把 $x\mid y$ 定义为
+\[
+x \mid y \defiff \bexists{z \leq y}{(x \cdot z) = y}.
+\]
+由此证明了 $x\mid y$ 是原始递归的。
+
+若自然数~$x$ 既不是 $0$ 也不是 $1$，并且只有 $1$ 与自身能整除它，就称
+$x$ 是\emph{素数}。换言之，只要 $y\mid x$，就有 $y=1$ 或 $y=x$。检验
+$x$ 是否为素数时，只须对所有 $y\leq x$ 检验 $y\mid x$，因为 $y>x$
+时自动有 $y\nmid x$。所以，当且仅当 $x$ 为素数时成立的关系
+$\fn{Prime}(x)$ 可定义为
+\[
+\fn{Prime}(x) \defiff x \geq 2 \land \bforall{y \leq x}{(y \mid x \lif y
+  = 1 \lor y = x)}
+\]
+因而是原始递归的。
+
+素数依次为 $2$、$3$、$5$、$7$、$11$ 等。考虑函数 $p(x)$，它返回这个
+序列中的第 $x$ 个素数；即 $p(0)=2$、$p(1)=3$、$p(2)=5$ 等。（为方便
+起见，常把 $p(x)$ 写作 $p_x$，例如 $p_0=2$、$p_1=3$ 等。）
+
+若有函数 $\fn{nextPrime}(x)$ 返回大于~$x$ 的第一个素数，就很容易用原始
+递归定义~$p$：
+\begin{align*}
+  p(0) & = 2\\
+  p(x+1) & = \fn{nextPrime}(p(x))
+\end{align*}
+由于 $\fn{nextPrime}(x)$ 是满足 $y>x$ 且为素数的最小~$y$，很容易通过
+无界搜索计算它。不过，借助 Euclid 的一个结果，也可用有界极小化定义它：
+$x$ 与 $\fact{x}+1$ 之间总有一个素数。
+\[
+  \fn{nextPrime}(x) =
+  \bmin{y \leq \fact{x}+1}{(y > x \land \fn{Prime}(y))}.
+\]
+这说明 $\fn{nextPrime}(x)$，从而 $p(x)$，不仅可计算，而且是原始递归的。
+
+（若想了解证明，这里给出 Euclid 定理的一个简证。当 $x<2$ 时结论显然；
+以下设 $x\geq2$。令 $p_n$ 为不大于~$x$ 的最大素数，并考虑所有不大于
+$x$ 的素数之积 $p=p_0\cdot p_1\cdot\dots\cdot p_n$。要么 $p+1$ 是
+素数，要么 $x$ 与 $p+1$ 之间有素数。为什么？设 $p+1$ 不是素数，则
+存在素数 $q\mid p+1$，且 $q<p+1$。没有任何不大于~$x$ 的素数整除
+$p+1$。（依~$p$ 的定义，每个 $p_i\le x$ 都整除~$p$，即余数为~$0$；
+所以 $p+1$ 除以每个 $p_i\le x$ 的余数都是~$1$，从而
+$p_i\nmid p+1$。）因此，$q$ 是满足 $x<q<p+1$ 的素数。又因
+$p\le\fact{x}$，故存在素数大于~$x$ 且不大于 $\fact{x}+1$。）
+
+\begin{prob}
+使用有界极小化定义整数除法 $d(x,y)$。
+\end{prob}
+
+\end{document}

@@ -1,0 +1,178 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{cardinals}{classing}
+\olsection{有限、\usetoken{S}{enumerable}与\usetoken{S}{nonenumerable}}
+
+既然已经引入基数，值得花一点时间讨论基数的不同种类，具体说就是有限、
+!!{enumerable}和!!{nonenumerable}基数。
+
+前两个结果表明，有限基数（finite cardinal）恰好就是有限序数；我们曾在
+\olref[z][infinity-again]{defnomega} 中把有限序数定义为\emph{自然数}：
+
+\begin{prop}\ollabel{finitecardisoequal}
+设 $n,m\in\omega$。则 $n=m$ 当且仅当 $\cardeq{n}{m}$。
+\end{prop}
+
+\begin{proof}
+\emph{从左向右}显然。为证明\emph{从右向左}，假设
+$\cardeq{n}{m}$ 但 $n\neq m$。由三歧律，$n\in m$ 或 $m\in n$；不失
+一般性，设 $n\in m$。于是 $n\subsetneq m$，且存在!!a{bijection}
+$f\colon m\to n$，所以 $m$ 是戴德金无限的，这与
+\olref[z][infinity-again]{naturalnumbersarentinfinite} 矛盾。
+\end{proof}
+
+\begin{cor}\ollabel{naturalsarecardinals}
+若 $n\in\omega$，则 $n$ 是基数。
+\end{cor}
+
+\begin{proof}
+立即可得。
+\end{proof}
+\noindent
+由此还可推出：关于一个基数何谓“有限”或“无限”，几种合理理解彼此等价：
+\begin{thm}\ollabel{generalinfinitycharacter}对任意集合 $A$，下列命题等价：
+\begin{enumerate}
+	\item\ollabel{card:notinomega} $\card{A}\notin\omega$，即 $A$ 不是
+	有限集（等价地，$A$ 的基数不是自然数）；
+	\item\ollabel{card:omegaplus} $\omega \leq \card{A}$;
+	\item\ollabel{card:infinite} $A$ 是戴德金无限的。
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+由 \olref[ord-arithmetic][using-addition]{ordinfinitycharacter}、
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} 和
+\olref{naturalsarecardinals}。
+\end{proof}
+
+这使我们可以为此前在 \olref[sfr][][]{part} 中较为非正式地使用的几个概念
+给出如下\emph{定义}：
+
+\begin{defn}\ollabel{defnfinite}
+称 $A$ 是\emph{有限的}，当且仅当 $\card{A}$ 是自然数，即
+$\card{A}\in\omega$；否则称 $A$ 是\emph{无限的}。
+\end{defn}
+\noindent 
+但要注意，这一定义是在 $\ZFC$ 背景下提出的。毕竟，我们需要良序公理来保证
+每个集合都有基数。事实上，没有良序公理时，可能存在既非有限、也非戴德金
+无限的集合。我们将在 \olref[choice][]{chap} 中回到这类问题。目前仍继续
+依赖良序公理。
+
+下面从有限基数转向无限基数。先看两个基本事实：
+
+\begin{cor}\ollabel{omegaisacardinal}
+$\omega$ 是最小的无限基数。
+\end{cor}
+
+\begin{proof}
+$\omega$ 是基数：$\omega$ 是戴德金无限的；若对某个 $n\in\omega$ 有
+$\cardeq{\omega}{n}$，则 $n$ 也会是戴德金无限的，这与
+\olref[z][infinity-again]{naturalnumbersarentinfinite} 矛盾。于是按定义，
+$\omega$ 是最小的无限基数。
+\end{proof}
+
+\begin{cor}
+每个无限基数都是极限序数。
+\end{cor}
+
+\begin{proof}
+反设无限基数 $\alpha$ 是后继序数，即对某个 $\beta$ 有
+$\alpha=\beta\ordplus1$。若 $\beta$ 有限，则其后继 $\alpha$ 也有限，矛盾；
+故 $\beta$ 无限。于是由
+\olref[ord-arithmetic][using-addition]{ordinfinitycharacter}，
+$\cardeq{\beta}{\beta\ordplus1}$。再由
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}，
+$\card{\beta}=\card{\beta\ordplus1}=\card{\alpha}$。而按基数定义，
+$\card{\beta}\leq\beta<\alpha$；故 $\card{\alpha}<\alpha$，所以
+$\alpha\neq\card{\alpha}$，这与 $\alpha$ 是基数矛盾。
+\end{proof}
+
+早在 \olref[sfr][siz][enm-alt]{defn:enumerable} 中，我们就指出，可以区分
+!!{enumerable}与!!{nonenumerable}无限集。该定义自然导出：
+
+\begin{prop}
+$A$ 是!!{enumerable}的，当且仅当 $\card{A}\leq\omega$；$A$ 是
+!!{nonenumerable}的，当且仅当 $\omega<\card{A}$。
+\end{prop}
+
+\begin{proof}
+由三歧律，这两个断言等价，因此只需证明 $A$ 是!!{enumerable}的当且仅当
+$\card{A}\leq\omega$。\emph{从右向左}：若
+$\card{A}\leq\omega$，则由
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} 和
+\olref{omegaisacardinal}，$\cardle{A}{\omega}$。\emph{从左向右}：设 $A$
+是!!{enumerable}的；由 \olref[sfr][siz][enm-alt]{defn:enumerable}，有三种
+可能情形：
+\begin{enumerate}
+	\item 若 $A=\emptyset$，则由 \olref{naturalsarecardinals} 和
+	\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}，
+	$\card{A}=0\in\omega$；
+	\item 若对某个 $n\in\omega$ 有 $\cardeq{n}{A}$，则由
+	\olref{naturalsarecardinals} 和
+	\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}，
+	$\card{A}=n\in\omega$；
+	\item 若 $\cardeq{\omega}{A}$，则由 \olref{omegaisacardinal}，
+	$\card{A}=\omega$。
+\end{enumerate}
+所以在所有情形中，$\card{A}\leq\omega$。
+\end{proof}
+\noindent
+事实上，$\omega$ 具有特殊地位。尽管可数序数有许多个：
+
+\begin{cor}
+$\omega$ 是唯一!!{enumerable}的无限基数。
+\end{cor}
+
+\begin{proof}
+设 $\cardfont{a}$ 是!!a{enumerable}无限基数。由于 $\cardfont{a}$ 无限，
+$\omega\leq\cardfont{a}$。又因 $\cardfont{a}$ 是!!a{enumerable}基数，
+$\cardfont{a}=\card{\cardfont{a}}\leq\omega$。由三歧律，
+$\cardfont{a}=\omega$。\end{proof}
+
+当然，基数有无限多个。于是或许会问：\emph{基数究竟有多少个？}下面的结果
+表明，这个问题本身需要重新斟酌。
+
+\begin{prop}\ollabel{unioncardinalscardinal}
+若 $X$ 的每个元素都是基数，则 $\bigcup X$ 是基数。
+\end{prop}
+
+\begin{proof}
+容易验证 $\bigcup X$ 是序数。任取 $\alpha\in\bigcup X$；则对某个基数
+$\cardfont{b}$，有 $\alpha\in\cardfont{b}\in X$。由于 $\cardfont{b}$
+是基数，$\cardless{\alpha}{\cardfont{b}}$。又因
+$\cardfont{b}\subseteq\bigcup X$，有
+$\cardle{\cardfont{b}}{\bigcup X}$，故
+$\cardneq{\alpha}{\bigcup X}$。对任意 $\alpha\in\bigcup X$ 均如此，
+所以 $\bigcup X$ 是基数。
+\end{proof} 
+
+\begin{thm}\ollabel{lem:NoLargestCardinal}
+不存在最大的基数。
+\end{thm}
+
+\begin{proof}
+对任意基数 $\cardfont{a}$，康托尔定理
+（\olref[sfr][siz][car]{thm:cantor}）和
+\olref[cardinals][cardsasords]{lem:CardinalsExist} 蕴涵
+$\cardfont{a}<\card{\Pow{\cardfont{a}}}$。
+\end{proof}
+
+\begin{thm}
+所有基数组成的集合不存在。
+\end{thm}
+
+\begin{proof}
+反证。假设
+$C=\Setabs{\cardfont{a}}{\cardfont{a}\text{ 是基数}}$。由
+\olref{unioncardinalscardinal}，$\bigcup C$ 是基数；再由
+\olref{lem:NoLargestCardinal}，存在基数
+$\cardfont{b}>\bigcup C$。按定义 $\cardfont{b}\in C$，所以
+$\cardfont{b}\subseteq\bigcup C$，从而
+$\cardfont{b}\leq\bigcup C$，矛盾。
+\end{proof}
+
+应把这一结果与罗素悖论和 Burali--Forti 悖论加以比较。
+
+\end{document}

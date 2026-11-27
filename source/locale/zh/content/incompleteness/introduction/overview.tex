@@ -1,0 +1,69 @@
+% Part: incompleteness
+% Chapter: introduction
+% Section: overview
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{int}{ovr}
+
+\olsection{不完备性结果概述}
+
+希尔伯特期望数学能够在某个!!{axiomatizable}理论（axiomatizable theory）中形式化，而且可以证明这个理论是
+!!{complete}且!!{decidable}的。此外，他还打算用非常弱的“有穷”手段证明这个理论的
+一致性，从而为经典数学抵御直觉主义的挑战。哥德尔的不完备性定理表明，这些目标是
+无法实现的。
+
+哥德尔第一不完备性定理表明，罗素与怀特海的\emph{《数学原理》}的一个版本不是
+!!{complete}的。但这个证明实际上非常一般，适用于各种各样的理论。这意味着，问题
+并不只在于\emph{《数学原理》}没能完整地刻画数学，而在于\emph{没有任何}可接受的
+理论能做到这一点。人们花了一段时间，才分离出足以使不完备性定理适用的理论特征，
+并把哥德尔的证明加以推广，使它只依赖于这些特征。不过，现在我们已经能够针对
+算术语言~$\Lang L_A$ 中的理论，陈述第一不完备性定理的一个非常一般的版本。
+
+\begin{thm}
+如果~$\Gamma$ 是~$\Lang L_A$ 中一致且!!{axiomatizable}的理论，并且!!{represents}
+所有可计算函数和!!{decidable}关系，那么~$\Gamma$ 不是!!{complete}的。
+\end{thm}
+
+说~$\Gamma$ 不是!!{complete}的，就是说至少有一个!!{sentence}~$!A$，使得
+$\Gamma \Proves/ !A$ 并且~$\Gamma \Proves/ \lnot !A$。这样的!!a{sentence}称为
+（相对于~$\Gamma$ 的）\emph{独立句}（independent sentence）。事实上，我们可以相当快地证明独立句必定存在。
+但哥德尔对这一定理的证明之所以有力，在于它给出了这种独立!!{sentence}的一个
+\emph{具体例子}。这个巧妙的构造产生一个!!a{sentence}~$!G_\Gamma$，称为~$\Gamma$
+的\emph{哥德尔句}（Gödel sentence）；它不可证，因为在~$\Gamma$ 中，$!G_\Gamma$ 等价于“$!G_\Gamma$
+在~$\Gamma$ 中不可证”这一断言。而且，这个证明是\emph{构造性地}做到这一点的：给定
+$\Gamma$ 的一个公理化以及对!!{derivation}系统的描述，它给出了一种实际写出
+$!G_\Gamma$ 的方法。
+
+哥德尔证明中的构造要求我们找到一种办法，在~$\Lang L_A$ 中表达~$\Lang L_A$ 自身的
+项和!!{formula}的性质以及其上的运算。这些性质包括“$!A$ 是!!a{sentence}”“$\delta$
+是~$!A$ 的!!a{derivation}”这样的性质，运算则包括~$\Subst{!A}{t}{x}$ 这样的运算。
+这种办法必须做到：（a）通过把符号及其序列（项、!!{formula}、!!{derivation}等正是
+这样的序列）“编码”为自然数（这正是~$\Lang L_A$ 所能谈论的对象），来表达这些性质
+和关系；（b）以适当的方式做到这一点，使得~$\Gamma$ 能证明相关的事实，因此我们
+必须证明，这些性质由自然数的!!{decidable}性质来编码，而这些运算对应于自然数上的
+可计算函数。这称为“语法的算术化”（arithmetization of syntax）。
+
+不过，在研究如何把语法算术化之前，我们先考察~$\Gamma$“足够强”这一条件，也就是
+$\Gamma$ !!{represents}所有可计算函数和!!{decidable}关系。这要求我们给出“可计算”
+的精确定义。这可以通过多种方式做到，例如借助图灵机模型，或者把可计算函数定义为
+能由某种通用编程语言中的程序计算的函数。然而，由于我们的目标是在算术语言
+$\Lang L_A$ 的理论中!!{represents}这些函数和关系，最好选用一个只针对数值函数的
+简单可计算性定义，这就是\emph{递归函数}的概念。因此，我们先讨论递归函数，然后
+证明~$\Th{Q}$ 已经!!{represents}所有递归函数和递归关系。这将使我们能够把不完备性
+定理应用于~$\Th{Q}$ 和~$\Th{PA}$ 这样的具体理论，因为届时我们已经确立了它们是
+“足够强”的理论的例子。
+
+语法的算术化最终得到一个!!a{formula}~$\OProv[\Gamma](x)$，它借助把!!{formula}
+编码为数，表达从~$\Gamma$ 的公理出发的可证性（provability）。具体而言，如果~$!A$ 的编码是数~$n$，
+并且~$\Gamma \Proves !A$，那么~$\Gamma \Proves \Prov[\Gamma](\num{n})$。$\Gamma$
+的这个“可证性谓词”（provability predicate）还使我们能够在某种意义上把~$\Gamma$ 的一致性表达为~$\Lang L_A$
+的一个!!a{sentence}：令~$\Gamma$ 的“一致性陈述”为!!{sentence}
+$\lnot \Prov[\Gamma](\num{n})$，其中~$n$ 取为某个矛盾（例如~$\lfalse$）的编码。
+第二不完备性定理断言，一致的!!{axiomatizable}理论也不能证明它们自己的一致性陈述。
+这个定理所要求的条件比“理论表示所有可计算函数和!!{decidable}关系”稍微严格一些，
+但我们将证明~$\Th{PA}$ 满足这些条件。
+
+\end{document}

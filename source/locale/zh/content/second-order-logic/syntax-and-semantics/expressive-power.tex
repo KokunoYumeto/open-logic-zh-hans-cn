@@ -1,0 +1,89 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: expressive-power
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sol}{syn}{exp}
+\olsection{表达能力}
+
+\begin{explain}
+对二阶变元的量化，使这种语言的表达能力相较于一阶逻辑大幅增强。二阶存在量化
+使我们能够说：存在具有某些性质的函数或关系。在一阶逻辑中，要表达这一点，
+唯一办法是为此指定一个非逻辑符号，也就是!!a{function}或!!{predicate}。
+二阶全称量化则使我们能够说：!!{domain}的所有子集、其上的所有关系，或者从
+!!{domain}出发的所有函数，都具有某种性质。在一阶逻辑中，我们只能说，
+语言中某个非逻辑符号所指派的那个子集、关系或函数具有某种性质。而在说具有
+某种性质的子集、关系或函数存在，或者它们全都具有该性质时，我们还可以用
+二阶量化来规定这一性质本身。这使我们能够定义一阶逻辑中不可定义的关系，
+并表达一阶逻辑中不可表达的论域性质。
+\end{explain}
+
+\begin{defn}
+若~$\Struct{M}$ 是语言~$\Lang{L}$ 的!!a{structure}，则关系
+$R\subseteq\Domain{M}^2$ 在~$\Lang{L}$ 中\emph{可定义}，当且仅当
+存在仅有变元~$x,y$ 自由的!!{formula}~$!A_R(x,y)$，使得
+$R(a,b)$ 成立，也就是~$\tuple{a,b}\in R$，当且仅当在
+$s(x)=a,s(y)=b$ 时有~$\Sat{M}{!A_R(x,y)}[s]$。
+\end{defn}
+
+\begin{ex}
+在一阶逻辑中，可以用公式~$\eq[x][y]$ 定义恒等关系
+\[
+\Id{\Domain{M}}
+ =\Setabs{\tuple{a,a}}{a\in\Domain{M}}.
+\]
+在二阶逻辑中，即使\emph{不用~$\eq$}也能定义该关系。若~$a,b$ 是
+$\Domain{M}$ 中同一个!!{element}，那么它们属于~$\Domain{M}$ 的完全
+相同的那些子集，因而是完全相同那些子集的!!{element}；集合又由其
+!!{element}决定。反之，若~$a,b$ 不同，它们就不会成为完全相同那些子集的
+!!{element}；例如，当~$a\neq b$ 时，
+$a\in\{a\}$ 而~$b\notin\{a\}$。所以，“成为~$\Domain{M}$ 的完全相同
+那些子集的!!{element}”这一关系对~$a,b$ 成立，当且仅当~$a=b$。由于二阶逻辑可以
+量化遍历~$\Domain{M}$ 的所有子集，该关系可以用二阶逻辑表达。因此，下列
+!!{formula}定义~$\Id{\Domain{M}}$：
+\[
+\lforall[X][(X(x)\liff X(y))].
+\]
+\end{ex}
+
+\begin{prob}
+证明~$\lforall[X][(X(x)\lif X(y))]$ 定义~$\Id{\Domain{M}}$。
+注意这里是~$\lif$，不是~$\liff$。
+\end{prob}
+
+\begin{ex}
+若~$R$ 是二元!!{predicate}，则~$\Assign{R}{M}$ 是~$\Domain{M}$ 上的
+二元关系。为了简便，虽然可能稍显混淆，下面既用~$R$ 表示这个
+!!{predicate}，也用它表示关系~$\Assign{R}{M}$ 本身。$R$ 的
+\emph{传递闭包}~$R^*$ 是如下关系：$R^*(a,b)$ 成立，当且仅当存在
+$c_1,\dots,c_k$，使
+\[
+R(a,c_1),R(c_1,c_2),\dots,R(c_k,b)
+\]
+均成立。这里包括没有中间点的情形，即直接有~$R(a,b)$；因此
+$R(a,b)$ 蕴涵~$R^*(a,b)$，从而~$R\subseteq R^*$。事实上，$R^*$ 是
+包含~$R$ 的最小传递关系。在二阶逻辑中，可以用下式表达“$X$ 是包含~$R$
+的传递关系”：
+\begin{multline*}
+!B_R(X)\ident
+\lforall[x][\lforall[y][(R(x,y)\lif X(x,y))]]\land{}\\
+\lforall[x][\lforall[y][\lforall[z][((X(x,y)\land X(y,z))
+  \lif X(x,z))]]].
+\end{multline*}
+第一个合取项说~$R\subseteq X$，第二个合取项说~$X$ 具有传递性。
+
+说~$X$ 是这样的最小关系，就是说~$X$ 本身包含在每个包含~$R$ 的传递关系
+之中。因此，可以用下列!!{formula}定义~$R$ 的传递闭包：
+\[
+R^*(X)\ident !B_R(X)\land
+\lforall[Y][(!B_R(Y)\lif
+  \lforall[x][\lforall[y][(X(x,y)\lif Y(x,y))]])].
+\]
+有~$\Sat{M}{R^*(X)}[s]$ 当且仅当~$s(X)=R^*$。$R$ 的传递闭包不能用
+一阶逻辑表达。
+\end{ex}
+
+\end{document}

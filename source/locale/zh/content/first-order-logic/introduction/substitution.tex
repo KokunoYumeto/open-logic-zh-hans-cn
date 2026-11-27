@@ -1,0 +1,37 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{int}{sub}
+
+\olsection{代入}
+
+下面用一个例子说明各部分如何相互联系，以及句法和语义的发展如何为后面
+更深入的研究奠定基础。我们的!!{derivation}系统应当允许!!{derive}
+$\Atom{\Obj P}{\Obj a}$，其前提为
+$\lforall[\Obj v_0][\Atom{\Obj P}]{\Obj v_0}$。也许还想把它直接表述为一条推理规则。然而要做到
+这一点，必须能以最一般的方式陈述它：不仅适用于 $\Obj P$、$\Obj a$ 和
+$\Obj v_0$，还适用于任意!!{formula}~$!A$、项~$t$ 与!!{variable}~$x$。
+（回忆!!{constant}是项；此外还会考虑由!!{constant}和!!{function}构成的
+更复杂项。）因此我们希望能够说：“每当已经!!{derive}出
+$\lforall[x][!A(x)]$，就有理由推出~$!A(t)$——即去掉 $\lforall[x]$ 并把
+~$x$ 换成~$t$ 所得的结果。”但“把 $x$ 换成~$t$”究竟是什么意思？
+$!A(x)$ 与~$!A(t)$ 有什么关系？这样做总是可行吗？
+
+为使之精确，我们定义\emph{代入}（substitution）运算。代入其实颇为棘手，因为不能简单地
+把所有~$x$ 在~$!A$ 中都换成~$t$，而且并非任意~$t$ 都可代入任意~$x$。
+我们仍用归纳定义来处理。完成后，把 $!A(t)$ 规定为从
+$\lforall[x][!A(x)]$ 推出的结论，这条推理规则就有了精确定义。此外，还能证明它是一条良好推理规则，即
+$\lforall[x][!A(x)]$ 语义蕴涵~$!A(t)$。但为此还必须证明一个乍看之下可能
+让人问“为什么要做这件事”的结论：$\lforall[x][!A(x)]$ 语义蕴涵~$!A(t)$
+所依赖的事实是，$\Sat{M}{!A(t)}$ 是否成立只取决于项~$t$ 的值。也就是说，
+若~$m$ 是~$\Domain{M}$ 中由~$t$ 所指的!!{element}，则
+$\Sat{M}{!A(t)}[s]$ 当且仅当
+$\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$。即使 $t$ 含有!!{variable}，这一结论
+仍成立，但必须谨慎地准确表述它。
+
+\end{document}

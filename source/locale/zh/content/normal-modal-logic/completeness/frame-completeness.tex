@@ -1,0 +1,225 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: frame-completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{com}{fra}
+
+\olsection{框架完备性}
+
+只要证明给定逻辑的典范模型具有相应的框架性质，就可以把~\Log{K} 的完备性
+定理推广到其他模态系统。
+
+\begin{thm}\ollabel{thm:completeframeprops}
+  若正规模态逻辑~$\Sigma$ 含有\olref{tab:correspondencetable}左栏中的某个
+  !!{formula}，则~$\Sigma$ 的典范模型具有右栏中相应的性质。
+\end{thm}
+
+\begin{table}[htp]
+  \centering
+    \begin{tabular}{| l || l |}
+      \hline
+      \emph{若 $\Sigma$ 含有……} & \emph{……则 $\Sigma$ 的典范模型是：} \\
+      \hline \hline
+      \Ax{D}:\;\; $\Box!A \lif \Diamond !A$ & \quad 串行的； \\
+      \hline
+      \Ax{T}:\;\; $\Box!A \lif !A$ &\quad 自反的；\\
+      \hline
+      \Ax{B}: \;\;$!A \lif \Box\Diamond!A$ &\quad 对称的； \\
+      \hline
+      \Ax{4}: \;\; $\Box!A \lif \Box\Box!A$ & \quad 传递的； \\
+      \hline 
+      \Ax{5}: \;\; $\Diamond !A \lif \Box\Diamond!A$& \quad 欧几里得的。\\
+      \hline
+    \end{tabular}
+    \caption{基本对应事实。}
+    \ollabel{tab:correspondencetable}
+\end{table}
+
+\begin{proof}
+  逐一考察这些情形。
+
+  设~$\Sigma$ 含有~\Ax{D}，并令~$\Delta\in W^\Sigma$；我们须证明存在
+  $\Delta'$ 使~$R^\Sigma\Delta\Delta'$。只需证明
+  $\Box^{-1}\Delta$ 是~$\Sigma$-一致的，因为这样一来，由林登鲍姆引理，
+  就存在一个完备的~$\Sigma$-一致集~$\Delta'\supseteq\Box^{-1}\Delta$；
+  再由~$R^\Sigma$ 的定义\iftag{prvBox}{}{以及
+  \olref[mod]{lem:box-iff-diamond}}，便有~$R^\Sigma\Delta\Delta'$。
+  反设~$\Box^{-1}\Delta$ \emph{不是}~$\Sigma$-一致的，即
+  $\Box^{-1}\Delta\Proves[\Sigma]\lfalse$。由\olref[mod]{lem:box2}，
+  $\Delta\Proves[\Sigma]\Box\lfalse$；又因~$\Sigma$ 含有~\Ax{D}，
+  也有~$\Delta\Proves[\Sigma]\Diamond\lfalse$。但是~$\Sigma$ 正规，
+  所以~$\Sigma\Proves\lnot\Diamond\lfalse$
+  （\olref[prf][nor]{prop:notDiamondBot}），进而也有
+  $\Delta\Proves[\Sigma]\lnot\Diamond\lfalse$；这与~$\Delta$ 的一致性
+  矛盾。
+
+  现在设~$\Sigma$ 含有~\Ax{T}，并令~$\Delta\in W^\Sigma$。我们要证明
+  $R^\Sigma\Delta\Delta$，即\iftag{prvBox}{}{由
+  \olref[mod]{lem:box-iff-diamond}，}要证明
+  $\Box^{-1}\Delta\subseteq\Delta$。但若~$\Box!A\in\Delta$，则由
+  \Ax{T} 也有~$!A\in\Delta$，正如所需。
+
+  现在设~$\Sigma$ 含有~\Ax{B}，并设对
+  $\Delta,\Delta'\in W^\Sigma$ 有~$R^\Sigma\Delta\Delta'$。我们须证明
+  $R^\Sigma\Delta'\Delta$，即\iftag{prvBox}{要证明
+    $\Box^{-1}\Delta'\subseteq\Delta$。由
+    \olref[mod]{lem:box-iff-diamond}，这等价于}{}证明
+  $\Diamond\Delta\subseteq\Delta'$。设~$!A\in\Delta$。由~\Ax{B}，
+  也有~$\Box\Diamond!A\in\Delta$。由假设
+  $R^\Sigma\Delta\Delta'$\iftag{prvBox}{}{以及
+    \olref[mod]{lem:box-iff-diamond}}，有
+  $\Box^{-1}\Delta\subseteq\Delta'$，故~$\Diamond!A\in\Delta'$，
+  正如所需。
+
+  现在设~$\Sigma$ 含有~\Ax{4}，并设
+  $R^\Sigma\Delta_1\Delta_2$ 且~$R^\Sigma\Delta_2\Delta_3$。我们须证明
+  $R^\Sigma\Delta_1\Delta_3$。由假设\iftag{prvBox}{}{以及
+    \olref[mod]{lem:box-iff-diamond}}，有
+  $\Box^{-1}\Delta_1\subseteq\Delta_2$ 和
+  $\Box^{-1}\Delta_2\subseteq\Delta_3$。要证明
+  $R^\Sigma\Delta_1\Delta_3$，只需证明
+  $\Box^{-1}\Delta_1\subseteq\Delta_3$。令
+  $!B\in\Box^{-1}\Delta_1$，即~$\Box!B\in\Delta_1$。由~\Ax{4}，
+  也有~$\Box\Box!B\in\Delta_1$；再两次使用假设，先得到
+  $\Box!B\in\Delta_2$，再得到~$!B\in\Delta_3$，正如所需。
+
+  现在设~$\Sigma$ 含有~\Ax{5}，并设
+  $R^\Sigma\Delta_1\Delta_2$ 且~$R^\Sigma\Delta_1\Delta_3$。我们须证明
+  $R^\Sigma\Delta_2\Delta_3$。第一个假设给出
+  $\Box^{-1}\Delta_1\subseteq\Delta_2$\iftag{prvBox}{}{，这是由
+    \olref[mod]{lem:box-iff-diamond}得到的}；第二个假设等价于
+  $\Diamond\Delta_3\subseteq\Delta_1$\iftag{prvBox}{，这是由
+    \olref[mod]{lem:box-iff-diamond}得到的}{}。要证明
+  $R^\Sigma\Delta_2\Delta_3$，\iftag{prvBox}{由
+    \olref[mod]{lem:box-iff-diamond}，只需}{我们须}证明
+  $\Diamond\Delta_3\subseteq\Delta_2$。令
+  $\Diamond!A\in\Diamond\Delta_3$，即~$!A\in\Delta_3$。由第二个假设，
+  $\Diamond!A\in\Delta_1$；再由~\Ax{5}，
+  $\Box\Diamond!A\in\Delta_1$。现在第一个假设给出
+  $\Diamond!A\in\Delta_2$，正如所需。
+\end{proof}
+
+作为推论，我们得到若干系统的完备性结果。例如，已知
+$\Log{S5}=\Log{KT5}=\Log{KTB4}$ 相对于所有自反且欧几里得模型组成的类
+是完备的；这个类也就是所有自反、对称且传递模型组成的类。
+
+\begin{thm}\ollabel{thm:generaldet}
+  分别令~$\mClass{C}_\Ax{D}$、$\mClass{C}_\Ax{T}$、
+  $\mClass{C}_\Ax{B}$、$\mClass{C}_\Ax{4}$ 和~$\mClass{C}_\Ax{5}$
+  为所有串行、自反、对称、传递和欧几里得模型组成的类。那么，对
+  \Ax{D}、\Ax{T}、\Ax{B}、\Ax{4} 和~\Ax{5} 中任意若干模式
+  $!A_1$、\dots、$!A_n$，系统~$\Log{K}!A_1\dots!A_n$ 由模型类
+  $\mClass{C}=\mClass{C}_{!A_1}\cap\dots\cap\mClass{C}_{!A_n}$
+  刻画。
+\end{thm}
+
+\begin{prop}
+  设~$\Sigma$ 为正规模态逻辑。则：
+  \begin{enumerate}
+  \item\ollabel{prop:anotherfive-a}%
+    若~$\Sigma$ 含有模式~$\Diamond!A\lif\Box!A$，则~$\Sigma$ 的典范
+    模型是部分函数性的。
+  \item 若~$\Sigma$ 含有模式~$\Diamond!A\liff\Box!A$，则~$\Sigma$ 的
+    典范模型是函数性的。
+  \item 若~$\Sigma$ 含有模式~$\Box\Box!A\lif\Box!A$，则~$\Sigma$ 的
+    典范模型是弱稠密的。
+  \end{enumerate}
+（这些框架性质的定义见\olref[frd][acc]{tab:anotherfive}。）
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item 设~$\Sigma$ 含有模式~$\Diamond!A\lif\Box!A$。为证明
+    $R^\Sigma$ 是部分函数性的，须证明：对任意
+    $\Delta_1,\Delta_2,\Delta_3\in W^\Sigma$，若
+    $R^\Sigma\Delta_1\Delta_2$ 且~$R^\Sigma\Delta_1\Delta_3$，则
+    $\Delta_2=\Delta_3$。由~$R^\Sigma\Delta_1\Delta_2$ 有
+    $\Box^{-1}\Delta_1\subseteq\Delta_2$；由
+    $R^\Sigma\Delta_1\Delta_3$ 也有
+    $\Box^{-1}\Delta_1\subseteq\Delta_3$\iftag{prvBox}{}{，两者都由
+      \olref[mod]{lem:box-iff-diamond}得到}。若能证明
+    $\Delta_2\subseteq\Delta_3$ 和~$\Delta_3\subseteq\Delta_2$，就有
+    $\Delta_2=\Delta_3$。为证第一个包含，令~$!A\in\Delta_2$；则
+    $\Diamond!A\in\Delta_1$，再由该模式和~$\Delta_1$ 的演绎封闭性，
+    也有~$\Box!A\in\Delta_1$；于是由
+    $R^\Sigma\Delta_1\Delta_3$ 得~$!A\in\Delta_3$。另一个包含同理。
+
+  \item 这立即由第~\olref{prop:anotherfive-a}部分和
+    \olref{thm:completeframeprops}中的串行性证明得到。
+
+  \item 设~$\Sigma$ 含有模式~$\Box\Box!A\lif\Box!A$。为证明
+    $R^\Sigma$ 弱稠密，令~$R^\Sigma\Delta_1\Delta_2$。我们须证明存在一个
+    完备的~$\Sigma$-一致集~$\Delta_3$，使
+    $R^\Sigma\Delta_1\Delta_3$ 且~$R^\Sigma\Delta_3\Delta_2$。令
+    \[
+    \Gamma = \Box^{-1}\Delta_1 \cup \Diamond\Delta_2.
+    \]
+    只需证明~$\Gamma$ 是~$\Sigma$-一致的，因为这样一来，由林登鲍姆引理，
+    它可以扩张成一个完备的~$\Sigma$-一致集~$\Delta_3$，并满足
+    $\Box^{-1}\Delta_1\subseteq\Delta_3$ 且
+    $\Diamond\Delta_2\subseteq\Delta_3$；也就是说，
+    $R^\Sigma\Delta_1\Delta_3$\iftag{prvBox}{}{（由
+      \olref[mod]{lem:box-iff-diamond}）}且
+    $R^\Sigma\Delta_3\Delta_2$\iftag{prvBox}{（由
+      \olref[mod]{lem:box-iff-diamond}）}{}。
+
+    反设~$\Gamma$ 不一致。则存在!!{formula}
+    $\Box!A_1$、\dots、$\Box!A_n\in\Delta_1$ 和
+    $!B_1$、\dots、$!B_m\in\Delta_2$，使得
+    \[
+    !A_1,\dots,!A_n,\Diamond!B_1,\dots,\Diamond!B_m
+    \Proves[\Sigma]\lfalse.
+    \]
+    因~$\Box\ltrue\in\Delta_1$ 且~$\ltrue\in\Delta_2$，必要时可用
+    $\ltrue$ 补足有限前提表，故可取~$n,m\geq1$。由于在每个正规
+    模态逻辑中，
+    $\Diamond(!B_1\land\dots\land!B_m)\lif
+    (\Diamond!B_1\land\dots\land\Diamond!B_m)$ 都是!!{derivable}的，
+    可作如下推导，并最终与~$\Delta_2$ 的一致性矛盾：
+    \begin{align*}
+      {!A_1}, \dots, !A_n, & \Diamond!B_1, \dots,
+      \Diamond!B_m \Proves[\Sigma] \lfalse \\
+      {!A_1}, \dots,!A_n & \Proves[\Sigma] (\Diamond!B_1 \land
+      \dots \land \Diamond!B_m) \lif \lfalse\\
+      & \qquad\text{由演绎定理}\\
+      & \qquad\text{\olref[prf][prp]{prop:derivabilityfacts}\olref[prf][prp]{prop:derivabilityfacts-deduction} 以及 \Taut} \\
+      {!A_1}, \dots,!A_n & \Proves[\Sigma]
+      \Diamond(!B_1 \land
+      \dots \land !B_m) \lif \lfalse\\
+      & \qquad \text{因为 $\Sigma$ 正规} \\
+      {!A_1}, \dots,!A_n & \Proves[\Sigma]
+      \lnot\Diamond (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{由 \PL} \\
+      {!A_1}, \dots,!A_n & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{以 $\Box\lnot$ 表示 $\lnot\Diamond$} \\
+      \Box!A_1, \dots,\Box!A_n
+      & \Proves[\Sigma] \Box\Box \lnot (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{由 \olref[mod]{lem:box1}} \\
+      \Box!A_1, \dots,\Box!A_n
+      & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      &\qquad\text{由模式 $\Box\Box!A\lif\Box!A$} \\
+      \Delta_1 & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      &\qquad\text{由单调性，\olref[prf][prp]{prop:derivabilityfacts}\olref[prf][prp]{prop:derivabilityfacts-monotonicity}} \\
+      & \Box\lnot (!B_1 \land \dots \land !B_m) \in \Delta_1\\
+      &\qquad\text{由演绎封闭性；} \\
+      & \lnot (!B_1 \land \dots \land !B_m) \in \Delta_2\\
+      &\qquad \text{因为 } R^\Sigma \Delta_1\Delta_2.
+    \end{align*}
+    另一方面，$!B_1,\dots,!B_m\in\Delta_2$，所以由演绎封闭性
+    $!B_1\land\dots\land!B_m\in\Delta_2$。这与上式一起使~$\Delta_2$
+    不一致，矛盾。
+  \end{enumerate}
+\end{proof}
+
+根据这些例子，人们或许会以为每个模态逻辑系统~$\Sigma$ 都是\emph{完备的}：
+也就是说，凡是在每个使~$\Sigma$ 的所有定理都有效的框架中有效的公式，
+$\Sigma$ 都能证明。遗憾的是，许多系统在这个意义下并不完备。
+
+\end{document}

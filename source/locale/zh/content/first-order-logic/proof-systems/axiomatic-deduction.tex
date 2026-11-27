@@ -1,0 +1,72 @@
+% Part: first-order-logic
+% Chapter: proof-systems
+% Section: axiomatic-deduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{prf}{axd}}
+      {\olfileid[zh]{pl}{prf}{axd}}
+
+\olsection{公理式\usetoken{P}{derivation}}
+
+公理式!!{derivation}是历史最悠久、结构最简单的逻辑!!{derivation}系统。它的
+!!{derivation}就是!!{sentence}序列。如果一个!!{sentence}序列中的每个
+!!{sentence}~$!A$ 都满足下列条件之一，该序列就算作正确的!!{derivation}：
+\begin{enumerate}
+\item $!A$ 是公理；或
+\item $!A$ 是给定!!{sentence}集合~$\Gamma$ 的!!{element}；或
+\item $!A$ 由某条推理规则得到论证。
+\end{enumerate}
+要成为公理，$!A$ 必须具有若干固定!!{sentence}模式\iftag{notFOL}{（schema）}{}之一的形式。有很多组公理
+模式\iftag{notFOL}{（axiom schema）}{}都能为一阶逻辑给出令人满意（可靠且完备）的!!{derivation}系统。有些公理
+模式按其所管辖的联结词组织；例如，模式
+\[
+!A \lif (!B \lif !A) \qquad !B \lif (!B \lor !C) \qquad (!B \land !C) \lif !B
+\]
+是分别管辖 $\lif$、$\lor$ 和~$\land$ 的常见公理。有些公理系统\iftag{notFOL}{（axiom system）}{}力求把公理数量
+降到最低。取决于哪些联结词被选作原始联结词，甚至可以找到只含一条公理的公理
+系统。
+
+推理规则是一条条件陈述，它给出!!{derivation}中的!!{sentence}得到论证的
+充分条件。肯定前件式\iftag{notFOL}{（modus ponens）}{}是一条很常见的推理规则：它说，若 $!A$ 和 $!A \lif
+!B$ 已得到论证，则 $!B$ 也得到论证。这意味着，若!!{derivation}中的一行含
+!!{sentence}~$!B$，只要 $!A$ 和 $!A \lif !B$（其中 $!A$ 是某个
+!!{sentence}）都在该!!{derivation}中先于~$!B$ 出现，这一行就得到论证。
+
+基于公理式!!{derivation}的 $\Proves$ 关系定义如下：$\Gamma \Proves !A$ 当且仅当
+存在一个以!!{sentence}~$!A$ 为最后一个公式的!!{derivation}（而 $\Gamma$
+取为该!!{derivation}中由上述第~(2) 条得到论证的!!{sentence}集合）。如果~$!A$
+有一个其中~$\Gamma$ 为空的!!{derivation}，则~$!A$ 是定理；也就是说，
+!!{derivation}中的每个!!{sentence}都由第~(1) 条或第~(3) 条得到论证。例如，
+下面的!!{derivation}表明 $\Proves
+!A \lif (!B \lif (!B \lor !A))$：
+\begin{derivation}
+  1. & $!B \lif (!B \lor !A)$ \\
+  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\
+  3. & $!A  \lif (!B \lif (!B \lor !A))$
+\end{derivation}
+第~1 行的!!{sentence}具有公理 $!A \lif (!A
+\lor !B)$ 的形式（其中 $!A$ 与
+$!B$ 的角色互换）。第~2 行的句子具有公理 $!A \lif (!B \lif !A)$ 的形式。
+因此，这两行都得到论证。第~3 行由肯定前件式得到论证：若将它简写为 $!D$，
+则第~2 行具有 $!C \lif !D$ 的形式，其中 $!C$ 是
+$!B \lif (!B \lor !A)$，也就是第~1 行。
+
+若 $\Gamma \Proves \lfalse$，则集合~$\Gamma$ 不一致。完备的公理系统还会证明，
+对任意~$!A$ 都有 $\lfalse \lif !A$；因此，若~$\Gamma$ 不一致，则对任意~$!A$
+都有 $\Gamma \Proves !A$。
+
+逻辑的公理式!!{derivation}系统最早由戈特洛布·弗雷格（Gottlob Frege）在其
+1879 年的\emph{《概念文字》}（\emph{Begriffsschrift}）中给出。因此，这部著作
+常被视为现代逻辑的第一部作品。阿尔弗雷德·诺思·怀特海（Alfred North
+Whitehead）和伯特兰·罗素（Bertrand Russell）的\emph{《数学原理》}
+（\emph{Principia Mathematica}），以及大卫·希尔伯特（David Hilbert）及其
+学生在 20 世纪 20 年代的工作，使这类系统臻于完善。因此，它们常被称为“弗雷格
+系统”或“希尔伯特系统”。它们用途广泛，因为通常很容易为一种逻辑找到公理系统。
+又由于其中的!!{derivation}结构非常简单，而且只有一两条推理规则，证明关于它们的
+命题也相对容易。不过，这些系统在实践中很难使用，也就是说，很难找到并写出证明。
+
+\end{document}

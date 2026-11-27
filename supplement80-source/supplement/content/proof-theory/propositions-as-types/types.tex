@@ -1,0 +1,97 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: types
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+\typeout{OLSUP-UNIT OLP-ZH-0697}
+
+\olfileid[zh]{int}{pty}{typ}
+
+\olsection{类型}
+
+单凭 $(MN)$ 这样的证明项，并不能唯一确定它所对应的证明。这是因为自由变量
+（即公理的证明项）没有指明相应公理中的!!{formula}。不过，一旦在
+语境~$\Gamma$ 中指明这些公式，证明\emph{便会}唯一确定。
+
+\begin{defn}
+证明项~$N$ 的一个\emph{语境}是集合 $\Gamma$，使得对~$N$ 的每个自由变量
+$x$，$\Gamma$ 恰含有一个形如 $x:!A$ 的对。
+\end{defn}
+
+注意，该定义并不要求 $\Gamma$ \emph{只}为~$N$ 的自由变量含有形如 $x:!A$
+的对。因此，例如 $\Gamma=\{x:!A,y:!B,z:!C\}$ 是 $\pair{x}{y}$ 的一个
+语境。
+
+\begin{defn}\ollabel{defn:type}
+  设 $\Gamma$ 是~$N$ 的语境。$N$（相对于~$\Gamma$）的\emph{类型}
+  归纳定义如下：
+  \begin{enumerate}
+  \item $x$ 的类型为 $!A$，当且仅当 $x:!A \in \Gamma$。
+  \item 若 $N$ 相对于 $x:!A,\Gamma$ 的类型为~$!B$，则
+    $\lambd[\typeof{x}{!A}][N]$ 的类型为 $!A \lif !B$。
+  \item 若 $N$ 的类型为 $!A \lif !B$，且 $M$ 的类型为~$!A$，则 $(NM)$
+    的类型为~$!B$。
+  \item 若 $N$ 的类型为 $!A$，且 $M$ 的类型为~$!B$，则 $\pair{N}{M}$
+    的类型为 $!A \land !B$。
+  \item 若 $N$ 的类型为~$!A_1 \land !A_2$，则 $\proj{i}{N}$ 的类型为
+    $!A_i$。
+  \item 若 $N$ 的类型为 $!A$，则 $\inj[!B]{i}{N}$ 在 $i=1$ 时的类型为
+    $!A \lor !B$，在 $i=2$ 时的类型为 $!B \lor !A$。
+  \item 若 $M$ 的类型为 $!A \lor !B$，$N_1$ 相对于 $x:!A,\Gamma$ 的类型
+    为 $!C$，而 $N_2$ 相对于 $y:!B,\Gamma$ 的类型为~$!C$，则
+    $\dcase{M}{x}{N_1}{y}{N_2}$ 的类型为~$!C$。
+  \item 若 $N$ 的类型为~$\lfalse$，则 $\abort{!A}{N}$ 的类型为~$!A$。
+  \end{enumerate}
+\end{defn}
+
+\begin{prop}
+每个证明项~$N$ 相对于它的任一语境~$\Gamma$ 都恰有一个类型。
+\end{prop}
+
+\begin{proof}
+  对~$N$ 作归纳。
+\end{proof}
+
+若 $N$ 相对于 $\Gamma$ 的类型为~$!A$，则记 $\Gamma \Sequent N:!A$。
+\olref{defn:type} 中各条规定应当很熟悉：它们正是 \Log{tN2ip} 的规则，
+仅有一个细微区别，即语境~$\Gamma$ 始终相同。可将该定义编成一个演算
+\Log{tN3ip}，其规则见 \olref{tab:tN3ip}。
+
+\subfile{rules-tN3}
+
+证明项是某种 lambda 演算中的项，即
+\emph{带积类型、和类型及空类型的有类型 lambda 演算}中的项。经典
+lambda 演算中的项只由变量、\emph{lambda 抽象}~$\lambd[x][N]$ 与应用
+$(MN)$ 构成，并没有有类型 lambda 抽象
+$\lambd[\typeof{x}{!A}][N]$ 所带的类型~$!A$ 标注。lambda 演算是一种
+图灵完备的计算模型（即每个偏可计算函数都能由其中一个项表示）。由证明项
+和类型规则给出的 lambda 演算版本是一种受限计算模型，但基本思想相同。
+限制来自类型指派（type assignment）：只有\emph{类型良好}的项（well-typed term），即相对于某个语境~$\Gamma$
+具有类型的证明项，才是合法项。例如，$\lambd[x][(xx)]$ 是经典无类型
+lambda 演算中的合法项，但对任何~$!A$，
+$\lambd[\typeof{x}{!A}][(xx)]$ 都不是类型良好的。这是因为，要使 $(xx)$
+具有类型，类型规则会要求第一个~$x$ 的类型为 $!A \lif !B$，第二个~$x$
+的类型为~$!A$；而这是不可能的，因为 $!A$ 是 $!A \lif !B$ 的真
+子!!{formula}。
+
+直观上，可把类型理解为该类型之项所指称事物的种类。因此，类型为
+$!A \land !B$ 的项选出一个有序对，其第一分量类型为~$!A$，第二分量类型
+为~$!B$；也就是积~$!A \times !B$ 的!!a{element}。类型为 $!A \lif !B$
+的项，是从类型为~$!A$ 的事物到类型为~$!B$ 的事物的函数。类型为
+$!A \lor !B$ 的项，要么是类型为~$!A$ 的某物，要么是类型为~$!B$ 的某物，
+并额外携带它属于哪一种的信息。这类似于集合 $!A$ 与 $!B$ 的不交并：
+$\{\tuple{i,x}:i=1\mathrel{\text{或}}2,\ x\in !A\mathrel{\text{若}}i=1,\
+x\in !B\mathrel{\text{若}}i=2\}$。类型 $\lfalse$ 是空集；也就是说，具有
+该类型的项不可能指称任何事物。由于自然演绎（包括 \Log{tN3ip}）是一致的，
+除非存在未解除假设，否则不存在~$\lfalse$ 的!!{proof}；因此，不存在类型为
+$\lfalse$ 的闭证明项（closed proof term，即没有自由变量的项）。
+
+只要有类型 lambda 演算的算子所作用的项指称某些给定种类的事物，该算子
+产生的项就会直观地指称正确种类的事物。例如，“若 $N_1:!A$ 且 $N_2:!B$，
+则 $\pair{N_1}{N_2}:!A \land !B$”表示：若 $N_1$ 指称类型为~$!A$ 的某物，
+$N_2$ 指称类型为~$!B$ 的某物，则 $\pair{N_1}{N_2}$ 指称类型为
+$!A \land !B$ 的某物。
+
+\end{document}

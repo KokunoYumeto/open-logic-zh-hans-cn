@@ -1,0 +1,74 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: public-announcement-logic-lang
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{aml}{el}{pal}
+
+\olsection{公共宣告逻辑}
+
+动态认知逻辑使我们能够表示主体的知识如何随时间或新信息的获得而变化。其中
+许多系统用信息\emph{事件}（informational event）或\emph{更新}（update）来表示知识变化。最基本的更新是公共
+宣告：某个公式被如实宣告，所有主体共同见证这一事件。为此，把语言扩展如下。
+
+\begin{defn}
+设~$G$ 为主体符号集。带公共宣告的多主体认知逻辑基本语言包含：
+\begin{enumerate}
+  \tagitem{prvFalse}{表示!!{falsity}的命题常项~$\lfalse$。}{}
+  \tagitem{prvTrue}{表示!!{truth}的命题常项~$\ltrue$。}{}
+  \item 一个可数无限的!!{propositional variable}集：$\Obj
+    p_0$, $\Obj p_1$, $\Obj p_2$, \dots
+  \item 命题联结词：\startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$（否定）}{}%
+  \iftag{prvAnd}{\ycomma $\land$（合取）}{}%
+  \iftag{prvOr}{\ycomma $\lor$（析取）}{}%
+  \iftag{prvIf}{\ycomma $\lif$（!!{conditional}）}{}%
+  \iftag{prvIff}{\ycomma $\liff$（!!{biconditional}）}{}。
+  \item 知识算子~$\Knows_a$，其中~$a \in G$。
+  \item 公共宣告算子~$[!B]$，其中~$!B$ 是!!a{formula}。
+\end{enumerate}
+\end{defn}
+
+公共宣告算子的作用方式与框算子相同，因而语言归纳定义如下：
+
+\begin{defn}
+  认知语言的\emph{!!^{formula}}归纳定义如下：
+  \begin{enumerate}
+  \tagitem{prvFalse}{$\lfalse$ 是原子!!{formula}。}{}
+
+  \tagitem{prvTrue}{$\ltrue$ 是原子!!{formula}。}{}
+
+  \item 每个命题变元~$\Obj p_i$ 都是（原子）!!{formula}。
+
+  \tagitem{prvNot}{若~$!A$ 是!!a{formula}，则~$\lnot !A$ 也是
+  !!a{formula}。}{}
+
+  \tagitem{prvAnd}{若~$!A$ 与~$!B$ 是!!{formula}，则~$(!A \land
+  !B)$ 是!!a{formula}。}{}
+
+  \tagitem{prvOr}{若~$!A$ 与~$!B$ 是!!{formula}，则~$(!A \lor !B)$
+  是!!a{formula}。}{}
+
+  \tagitem{prvIf}{若~$!A$ 与~$!B$ 是!!{formula}，则~$(!A \lif !B)$
+  是!!a{formula}。}{}
+
+  \tagitem{prvIff}{若~$!A$ 与~$!B$ 是!!{formula}，则~$(!A \liff !B)$
+  是!!a{formula}。}{}
+
+  \item 若~$!A$ 是!!a{formula}且~$a \in G$，则~$\Knows_a !A$ 是
+  !!a{formula}。
+  
+  \item 若~$!A$ 与~$!B$ 是!!{formula}，则~$[!A] !B$ 是!!a{formula}。
+
+  \tagitem{limitClause}{除上述情形外，没有别的对象是!!a{formula}。}{}
+\end{enumerate}
+\end{defn}
+
+!!{formula}~$[!A] !B$ 的预期读法是：“如实宣告~$!A$ 之后，$!B$ 成立。”
+在公共宣告的语境中，有时还需要讨论公共知识，因此语言也可以包含公共知识
+算子~$\CKnows_G !A$。
+
+\end{document}

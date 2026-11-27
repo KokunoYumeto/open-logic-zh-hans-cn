@@ -1,0 +1,194 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: proofs-in-ax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{art}{pax}
+\olsection{公理化\usetoken{P}{derivation}}
+
+\begin{explain}
+要把公理化!!{derivation}算术化，就必须用数表示!!{derivation}。由于这种
+!!{derivation}不过是!!{formula}序列，显然可以把每个!!{derivation}编码为
+其中各!!{formula}编码（formula code）所成序列的编码。
+\end{explain}
+
+\begin{defn}
+若~$\delta$ 是由!!{formula}~$!A_1$, \dots,~$!A_n$ 组成的公理化
+!!{derivation}，则~$\Gn{\delta}$ 为
+\[
+\tuple{\Gn{!A_1}, \dots, \Gn{!A_n}}.
+\]
+\end{defn}
+
+\begin{ex}
+  考虑如下非常简单的!!{derivation}：
+  \begin{derivation}
+  1. & $!B \lif (!B \lor !A)$ \\
+  2. & $(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))$\\
+  3. & $!A  \lif (!B \lif (!B \lor !A))$
+  \end{derivation}
+  这个!!{derivation}的哥德尔数是
+  \begin{align*}
+  \openTuple\, 
+    & \Gn{!B \lif (!B \lor !A)}, \\
+    &\Gn{(!B \lif (!B \lor !A)) \lif (!A  \lif (!B \lif (!B \lor !A)))},\\
+    & \Gn{!A  \lif (!B \lif (!B \lor !A))} \,\closeTuple.
+  \end{align*}
+\end{ex}
+
+\begin{explain}
+确定!!{derivation}的表示后，还必须证明能够以原始递归方式操作这种
+!!{derivation}，并同样表达其基本性质与关系。有些运算很简单：例如，给定
+!!a{derivation}的哥德尔数~$d$，$(d)_{\len{d}-1}$ 就给出其终
+!!{formula}的哥德尔数。另一些运算则困难得多；下面至少概述如何完成。目标是
+证明，关系“$\delta$ 是由~$\Gamma$ 出发得到~$!A$ 的!!a{derivation}”关于
+$\delta$ 与~$!A$ 的哥德尔数是原始递归的。
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:followsby}
+下列关系都是原始递归的：
+\begin{enumerate}
+\item $!A$ 是公理；
+\item $\delta$ 中第~$i$ 行由肯定前件式得到；
+\item $\delta$ 中第~$i$ 行由~\QR{} 得到；
+\item $\delta$ 是正确的!!{derivation}。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+必须证明，!!{formula}的哥德尔数与!!{derivation}的哥德尔数之间相应的关系
+是原始递归的。
+\begin{enumerate}
+\item 我们已经给定一张公理模式表；当~$!A$ 具有其中某个模式规定的形式时，
+  $!A$ 就是公理。由于模式表有限，只须证明：对于每个公理模式，可以用原始递归
+  的方式检验~$!A$ 是否具有该形式。例如，考虑公理模式
+  \[
+  !B \lif (!C \lif !B).
+  \]
+  若存在!!{formula}~$!B$ 和~$!C$，依次拼接“$($”、$!B$、“$\lif$”、
+  “$($”、$!C$、“$\lif$”、$!B$ 与“$))$”后得到~$!A$，则~$!A$ 是这个
+  公理模式的实例。我们可以检验~$!A$ 的哥德尔数~$n$ 是否具有相应性质：序列
+  拼接是原始递归的；而且当该关系成立时，$!B$ 与~$!C$ 都是~$!A$ 的子
+  !!{formula}，故二者的哥德尔数都必小于~$!A$ 的哥德尔数。因此可定义：
+  \begin{multline*}
+  \fn{IsAx}_{!B \lif (!C \lif !B)}(n) \defiff \bexists{b< n}{
+    \bexists{c < n}{(\fn{Sent}(b) \land \fn{Sent}(c) \land {}}}\\ n =
+  \Gn{(} \concat b \concat \Gn{\lif} \concat \Gn{(} \concat c \concat
+  \Gn{\lif} \concat b \concat \Gn{))}).
+  \end{multline*}
+  对每个公理模式都作出这样的定义后，取这些关系的析取，就定义了性质
+  $\fn{IsAx}(n)$，即“$n$ 是某条公理的哥德尔数”。
+\item 当且仅当存在~$j,k<i$，使得第~$j$ 行的!!{sentence}是某个
+  公式~$!A$，第~$k$ 行的句子是~$!A \lif !B$，而第~$i$ 行的句子
+  是~$!B$ 时，$\delta$ 中第~$i$ 行由肯定前件式得到。
+  \begin{multline*}
+    \fn{MP}(d, i) \defiff \bexists{j < i}{\bexists{k < i}{}}\\
+    (d)_k = \Gn{(} \concat (d)_j
+      \concat \Gn{\lif} \concat (d)_i \concat \Gn{)}
+  \end{multline*}
+  有界量化、拼接与~$=$ 都是原始递归的，所以这一定义给出一个原始递归关系。
+\item 若~$\delta$ 中某一行形如~$!B \lif \lforall[x][!A(x)]$，此前某行是
+  $!B \lif !A(c)$（其中~$c$ 为某个!!{constant}），且~$c$ 不出现在
+  $!B$ 或~$!A(x)$ 中，则该行由~\QR{} 得到。也就是说：
+  \begin{enumerate}
+  \item 存在!!a{sentence}~$!B$；
+  \item 存在以~$x$ 为唯一自由变量的!!a{formula}~$!A(x)$；
+  \item 第~$i$ 行是~$!B \lif \lforall[x][!A(x)]$；
+  \item 存在某个常元~$c$，使得某一行~$j<i$ 是
+    $!B \lif \Subst{!A}{c}{x}$；
+  \item $c$ 不出现在~$!B$ 或~$!A(x)$ 中。
+  \end{enumerate}
+  这些条件全都可以用原始递归的方式检验，因为~$!B$、$!A(x)$ 与~$x$ 的
+  哥德尔数小于第~$i$ 行公式的哥德尔数，而~$c$ 的哥德尔数小于第~$j$ 行
+  公式的哥德尔数：
+  \begin{multline*}
+    \fn{QR}_1(d, i) \defiff \bexists{j<i}{\bexists{b < (d)_i}{\bexists{x <
+        (d)_i}{\bexists{a < (d)_i}{\bexists{c < (d)_j}{(}}}}}
+    \\ \fn{Var}(x) \land \fn{Const}(c) \land {} \\
+    \fn{Frm}(a) \land \fn{Sent}(b) \land {} \\
+    (d)_i = \Gn{(} \concat
+    b \concat \Gn{\lif} \concat \Gn{\lforall} \concat x \concat a
+    \concat \Gn{)} \land {}\\
+    (d)_j = \Gn{(} \concat b \concat
+    \Gn{\lif} \concat \fn{Subst}(a,c,x) \concat \Gn{)} \land {}\\
+    \fn{Sent}(\fn{Subst}(a,c,x)) \land {}
+    \bforall{k < \len{b}}{(b)_k \neq (c)_0} \land {}
+    \bforall{k < \len{a}}{(a)_k \neq (c)_0})
+  \end{multline*}
+  这里假定~$c$ 与~$x$ 分别是作为项看待的常元与变量的哥德尔数（而不是相应
+  符号的编码）。通过检验~$\Subst{!A(x)}{c}{x}$ 是否为!!a{sentence}，可以
+  检验~$x$ 是否为~$!A(x)$ 的唯一自由变量；要求~$!B$ 与~$!A(x)$ 中每个符号
+  都不同于~$c$ 的符号编码~$(c)_0$，则保证~$c$ 不出现在这两个表达式中。
+
+  \QR{} 的另一种形式留作练习。
+\item 当且仅当~$d$ 中每一行都是公理，或由肯定前件式或~\QR{} 得到时，
+  $d$ 才是正确!!{derivation}的哥德尔数。因此：
+  \[
+  \fn{Deriv}(d) \defiff 0<\len{d} \land
+  \bforall{i < \len{d}}{(\fn{IsAx}((d)_i) \lor
+    \fn{MP}(d,i) \lor \fn{QR}(d, i))}
+  \]
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+仿照\olref[inc][art][pax]{prop:followsby}定义下列关系：
+\begin{enumerate}
+\item $\fn{IsAx}_{!A \lif (!B \lif (!A \land !B))}(n)$,
+\item $\fn{IsAx}_{\lforall[x][!A(x)] \lif !A(t)}(n)$,
+\item $\fn{QR}_{2}(d, i)$（对应于~\QR{} 的另一种形式）。
+\end{enumerate}
+\end{prob}
+
+\begin{prop}
+设~$\Gamma$ 是一个由!!{sentence}组成的原始递归集合。则表达“$x$ 是由
+$\Gamma$ 出发得到~$!A$ 的!!a{derivation}~$\delta$ 的编码，且~$y$ 是
+$!A$ 的哥德尔数”的关系~$\Prf[\Gamma](x,y)$ 是原始递归的。
+\end{prop}
+
+\begin{proof}
+设原始递归谓词~$R_\Gamma(y)$ 表示“$y\in\Gamma$”。必须证明关系
+$\Prf[\Gamma](x,y)$ 是原始递归的；它成立，当且仅当~$y$ 是某个
+!!a{sentence}~$!A$ 的哥德尔数，而~$x$ 是由~$\Gamma$ 出发得到~$!A$ 的
+!!a{derivation}的编码。
+
+由上一命题，性质~$\fn{Deriv}(x)$ 是原始递归的；它成立，当且仅当~$x$ 是
+某个正确!!{derivation}~$\delta$ 的编码。然而，该定义没有把“属于~$\Gamma$”
+作为该!!{derivation}中证明行的另一种理由。用原始递归方式检验某一行是否由
+~\QR{} 得到时，我们
+也没有计入“常元~$c$ 不得出现在~$\Gamma$ 中”这一要求。可以修改定义，使其直接
+计入~$\Gamma$；但使用~$\fn{Deriv}$ 和演绎定理更加简便。$\Gamma \Proves !A$
+当且仅当存在~$\Gamma$ 中的某个有限!!{sentence}表~$!B_1$, \dots,~$!B_n$，
+使得~$\{!B_1,\dots,!B_n\}\Proves !A$。由演绎定理，这又当且仅当
+$\Proves (!B_1 \lif (!B_2 \lif \cdots (!B_n \lif !A)\cdots))$。可以用
+原始递归方式检验哥德尔数为~$z$ 的!!a{sentence}是否具有这种形式。因此，
+我们不把~$x$ 看作\emph{由~$\Gamma$ 出发}得到哥德尔数为~$y$ 的
+!!{sentence}之!!a{derivation}的哥德尔数，而把它看作从~$\emptyset$ 出发
+得到上述形式之嵌套条件句的!!a{derivation}的哥德尔数。
+
+首先，给定一个!!{sentence}序列，可以用原始递归方式构成条件句：以这些句子
+为前件，以给定!!{sentence}为后件：
+\begin{align*}
+  \fn{hCond}(s, y, 0) & = y \\
+  \fn{hCond}(s, y, n+1) & = \Gn{(} \concat (s)_{n} \concat \Gn{\lif}
+  \concat \fn{hCond}(s, y, n) \concat \Gn{)}\\
+  \fn{Cond}(s, y) & = \fn{hCond}(s, y, \len{s})\\
+  \intertext{于是可如下定义~$\Prf[\Gamma](x,y)$：}
+  \Prf[\Gamma](x, y) & \defiff \bexists{s < \fn{sequenceBound}(x,x)}{(} \\
+  &\qquad \fn{Sent}(y) \land 0<\len{x} \land {} \\
+  &\qquad (x)_{\len{x}-1} = \fn{Cond}(s,y) \land {} \\
+  &\qquad\bforall{i<\len{s}}{R_\Gamma((s)_i)} \land {} \\
+  &\qquad\fn{Deriv}(x)).
+\end{align*}
+这里的递归依次把~$(s)_0,(s)_1,\dots$ 置于最外层，所以所得前件的顺序与
+$s$ 中的顺序相反；有限前提表的顺序不影响上述演绎定理论证。$s$ 的界来自
+如下事实：每个~$(s)_i$ 都是该!!{derivation}最后一行的子!!{formula}的
+哥德尔数，因而小于~$(x)_{\len{x}-1}$。属于~$\Gamma$ 的前件~$!B$ 的数目，
+也就是~$s$ 的长度，小于~$x$ 最后一行的长度。
+\end{proof}
+
+\end{document}

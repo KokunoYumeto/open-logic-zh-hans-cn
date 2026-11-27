@@ -1,0 +1,274 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{ntd}{sou}}
+      {\olfileid[zh]{pl}{ntd}{sou}}
+      
+\olsection{可靠性}
+
+\begin{explain}
+若一个!!{derivation}系统（例如自然演绎）不能!!{derive}实际上并不成立的结论，
+就称它\emph{可靠}。因此，可靠性是!!{derivation}系统的一种安全保证。依所考察的
+证明论性质而定，我们例如希望知道：
+\begin{enumerate}
+\item 每个!!{derivable}的!!{sentence}都是\iftag{FOL}{有效的}{重言式}；
+\item 若一个!!{sentence}可从另一些句子!!{derivable}，它也是这些句子的语义后承；
+\item 若一个!!{sentence}集合不一致，它就不可满足。
+\end{enumerate}
+这些是!!{derivation}系统的重要性质。若其中任何一项不成立，该!!{derivation}系统
+就有缺陷——它会!!{derive}过多结论。因此，建立!!{derivation}系统的可靠性至关重要。
+\end{explain}
+
+\begin{thm}[可靠性]
+\ollabel{thm:soundness}
+若 $!A$ 可从!!{undischarged}假设 $\Gamma$ !!{derivable}，则
+$\Gamma \Entails !A$。
+\end{thm}
+
+\begin{proof}
+令 $\delta$ 为 $!A$ 的一个!!{derivation}。对~$\delta$ 中的推理次数作归纳。
+
+归纳基是推理次数为~$0$ 的情形。此时 $\delta$ 仅由一个!!{sentence}~$!A$ 组成，
+也就是一个假设。该假设是!!{undischarged}的，因为假设只能由推理!!{discharged}，
+而这里没有推理。因此，任何满足该推导全部!!{undischarged}假设的
+\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
+也满足~$!A$。
+
+现作归纳步骤\iftag{notFOL}{（inductive step）}{}。设 $\delta$ 含有~$n$ 次推理。最底端推理的前提由若干子
+!!{derivation} !!{derive}，其中每一个所含推理都少于~$n$ 次。归纳假设为：最底端
+推理的各前提，都由以该前提结束的子!!{derivation}之!!{undischarged}假设所蕴涵。
+我们要证明结论~$!A$ 由整个推导的!!{undischarged}假设所蕴涵。
+
+按最底端推理的类型分类。先考察只有一个前提的各种推理。
+
+\begin{enumerate}
+\item 设最后一次推理是 \Intro{\lnot}。!!{derivation}具有如下形式：
+  \begin{prooftree}
+    \AxiomC{$\Gamma, \Discharge{!A}{n}$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$\lfalse$}
+    \DischargeRule{\Intro{\lnot}}{n}
+    \UnaryInfC{$\lnot !A$}
+  \end{prooftree}
+  由归纳假设，$\lfalse$ 由~$\delta_1$ 的!!{undischarged}假设
+  $\Gamma \cup \{!A\}$ 所蕴涵。任取
+  \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}。
+  要证明：若 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$，则
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !A}$。反设
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$，但
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$，即
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$。于是
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma \cup \{!A\}}$，与归纳假设矛盾。
+  故 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !A}$。
+
+\item 最后一次推理是 \Elim{\land}。它有两个变体：可从前提 $!A \land !B$
+  推出 $!A$ 或 $!B$。考察第一种情形。!!{derivation}~$\delta$ 如下：
+  \begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A \land !B$}
+    \RightLabel{\Elim{\land}}
+    \UnaryInfC{$!A$}
+  \end{prooftree}
+  由归纳假设，$!A \land !B$ 由~$\delta_1$ 的!!{undischarged}假设~$\Gamma$
+  所蕴涵。任取\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}。
+  要证明：若 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$，则
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$。设
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$。由归纳假设
+  $\Gamma \Entails !A \land !B$，有
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$。根据定义，后者当且仅当
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ 且
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$。（从 $!A \land !B$ 推出 $!B$
+  的情形类似。）
+  
+\item 最后一次推理是 \Intro{\lor}。它有两个变体：可从前提~$!A$ 或前提~$!B$
+  推出 $!A \lor !B$。考察第一种情形。!!{derivation}具有如下形式：
+  \begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A$}
+    \RightLabel{\Intro{\lor}}
+    \UnaryInfC{$!A \lor !B$}
+  \end{prooftree}
+  由归纳假设，$!A$ 由~$\delta_1$ 的!!{undischarged}假设~$\Gamma$ 所蕴涵。
+  任取\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}。
+  要证明：若 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$，则
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$。设
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$；由归纳假设
+  $\Gamma \Entails !A$，有 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$，
+  因而 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$。（从~$!B$ 推出
+  $!A \lor !B$ 的情形类似。）
+  
+\item 最后一次推理是 \Intro{\lif}。$!A \lif !B$ 从一个假设为~$!A$、结论为
+  ~$!B$ 的子推导推出，即：
+  \begin{prooftree}
+    \AxiomC{$\Gamma, \Discharge{!A}{n}$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!B$}
+    \DischargeRule{\Intro{\lif}}{n}
+    \UnaryInfC{$!A \lif !B$}
+  \end{prooftree}
+  由归纳假设，$!B$ 由~$\delta_1$ 的!!{undischarged}假设所蕴涵，即
+  $\Gamma \cup \{!A\} \Entails !B$。任取
+  \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}。
+  由于 $!A$ 在最后一次推理中被解除，~$\delta$ 的!!{undischarged}假设恰为
+  $\Gamma$。所以要证明 $\Gamma \Entails !A \lif !B$。反设存在
+  \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}，使
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$，但
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$。于是
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ 且
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$。但由归纳假设，$!B$ 是
+  $\Gamma \cup \{!A\}$ 的后承，即
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$，矛盾。因此
+  $\Gamma \Entails !A \lif !B$。
+
+\item 最后一次推理是 \FalseInt。此时 $\delta$ 结束于
+  \begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$\lfalse$}
+    \RightLabel{\FalseInt}
+    \UnaryInfC{$!A$}
+  \end{prooftree}
+  由归纳假设，$\Gamma \Entails \lfalse$。要证明 $\Gamma \Entails !A$。
+  否则，对某个~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ 有
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ 且
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$。但恒有
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$，这意味着
+  $\Gamma \Entails/ \lfalse$，与归纳假设矛盾。
+
+\item 最后一次推理是 \FalseCl：留作习题。
+
+\iftag{FOL}{
+\item 最后一次推理是 \Intro{\lforall}。此时 $\delta$ 具有如下形式：
+  \begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A(a)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x)]$}
+  \end{prooftree}
+  由归纳假设，前提 $!A(a)$ 是!!{undischarged}假设 $\Gamma$ 的后承。任取满足
+  $\Sat{M}{\Gamma}$ 的结构~$\Struct{M}$。要证明
+  $\Sat{M}{\lforall[x][!A(x)]}$。由于 $\lforall[x][!A(x)]$ 是一个!!{sentence}，
+  这等价于证明对每个变元指派~$s$ 都有 $\Sat{M}{!A(x)}[s]$
+  （\olref[syn][ass]{prop:sat-quant}）。由于 $\Gamma$ 全由句子组成，依
+  \olref[syn][sat]{defn:satisfaction}，对所有 $!B \in \Gamma$ 都有
+  $\Sat{M}{!B}[s]$。令 $\Struct{M'}$ 除 $\Assign{a}{M'} = s(x)$ 外与
+  $\Struct{M}$ 相同。由于 $a$ 不出现在~$\Gamma$ 中，依
+  \olref[syn][ext]{cor:extensionality-sent} 有 $\Sat{M'}{\Gamma}$。
+  又因 $\Gamma \Entails !A(a)$，有 $\Sat{M'}{!A(a)}$。由于 $!A(a)$ 是一个
+  !!{sentence}，依 \olref[syn][ass]{prop:sentence-sat-true} 有
+  $\Sat{M'}{!A(a)}[s]$。依 \olref[syn][ext]{prop:ext-formulas}，
+  $\Sat{M'}{!A(x)}[s]$ 当且仅当 $\Sat{M'}{!A(a)}$（回忆 $!A(a)$ 就是
+  $\Subst{!A(x)}{a}{x}$）。故 $\Sat{M'}{!A(x)}[s]$。由于 $a$ 不出现在
+  ~$!A(x)$ 中，依 \olref[syn][ext]{prop:extensionality} 有
+  $\Sat{M}{!A(x)}[s]$。而 $s$ 是任取的，所以
+  $\Sat{M}{\lforall[x][!A(x)]}$。
+  
+\item 最后一次推理是 \Intro{\lexists}：留作习题。
+
+\item 最后一次推理是 \Elim{\forall}：留作习题。
+}{}
+\end{enumerate}
+
+现在考察有多个前提的各种推理：
+\Elim{\lor}、\Intro{\land}、\iftag{FOL}{\Elim{\lif} 和
+  \Elim{\lexists}}{\Elim{\lif}}。
+\begin{enumerate}
+
+\item 最后一次推理是 \Intro{\land}。从前提 $!A$ 和 $!B$ 推出
+  $!A \land !B$，且 $\delta$ 具有如下形式：
+  \begin{prooftree}
+    \AxiomC{$\Gamma_1$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A$}
+    \AxiomC{$\Gamma_2$}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!B$}
+    \RightLabel{\Intro{\land}}
+    \BinaryInfC{$!A \land !B$}
+  \end{prooftree}
+  由归纳假设，$!A$ 由~$\delta_1$ 的!!{undischarged}假设~$\Gamma_1$ 所蕴涵，
+  $!B$ 由~$\delta_2$ 的!!{undischarged}假设~$\Gamma_2$ 所蕴涵。~$\delta$ 的
+  !!{undischarged}假设是 $\Gamma_1 \cup \Gamma_2$，所以要证明
+  $\Gamma_1 \cup \Gamma_2 \Entails !A \land !B$。任取满足
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$ 的
+  \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}。
+  由于 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1}$ 且
+  $\Gamma_1 \Entails !A$，有 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$；
+  同理由 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_2}$ 和
+  $\Gamma_2 \Entails !B$ 得 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$。
+  合起来有 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$。
+  
+\item 最后一次推理是 \Elim{\lor}：留作习题。
+
+\item 最后一次推理是 \Elim{\lif}。从前提 $!A \lif !B$ 和~$!A$ 推出 $!B$。
+  !!{derivation}~$\delta$ 如下：
+  \begin{prooftree}
+    \AxiomC{$\Gamma_1$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A \lif !B$}
+    \AxiomC{$\Gamma_2$}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!A$}
+    \RightLabel{\Elim{\lif}}
+    \BinaryInfC{$!B$}
+  \end{prooftree}
+  由归纳假设，$!A \lif !B$ 由~$\delta_1$ 的!!{undischarged}假设~$\Gamma_1$
+  所蕴涵，$!A$ 由~$\delta_2$ 的!!{undischarged}假设~$\Gamma_2$ 所蕴涵。
+  任取\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}。
+  要证明：若 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$，
+  则 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$。设前者成立。由
+  $\Gamma_1 \Entails !A \lif !B$，有
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$；由
+  $\Gamma_2 \Entails !A$，有 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$。
+  因而 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$（否则将有
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$，与前式矛盾）。
+
+\item 最后一次推理是 \Elim{\lnot}：留作习题。
+  
+\tagitem{FOL}{最后一次推理是 \Elim{\lexists}：留作习题。}{}
+\end{enumerate}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+补全 \olref[fol][ntd][sou]{thm:soundness} 的证明。
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+补全 \olref[pl][ntd][sou]{thm:soundness} 的证明。
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+若 $\Proves !A$，则 $!A$ 是\iftag{FOL}{有效的}{重言式}。
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+若 $\Gamma$ 可满足，则它一致。
+\end{cor}
+
+\begin{proof}
+证明其逆否命题。设 $\Gamma$ 不一致。则 $\Gamma \Proves \lfalse$，也就是说，
+存在一个从~$\Gamma$ 中!!{undischarged}假设得到 $\lfalse$ 的!!{derivation}。
+由 \olref{thm:soundness}，任何满足 $\Gamma$ 的
+\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
+都必须满足 $\lfalse$。由于对每个
+\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$},
+都有 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$，所以没有任何
+\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} 能满足 $\Gamma$，即 $\Gamma$ 不可满足。
+\end{proof}
+
+\end{document}

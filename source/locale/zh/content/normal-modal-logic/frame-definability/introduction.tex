@@ -1,0 +1,46 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{frd}{int}
+
+\olsection{导论}
+
+模态逻辑学家关心的一个问题，是可达关系与具有该可达关系的模型中某些
+!!{formula}之真之间的联系。例如，设可达关系是自反的，即对每个
+$w\in W$ 都有~$Rww$；换言之，每个世界都可从自身到达。这意味着，当
+$\Box !A$ 在世界~$w$ 处为真时，$w$ 自身也属于那些可达世界，所以~$!A$
+必须在~$w$ 处为真。因此，若模型~$\mModel{M}$ 的可达关系~$R$ 自反，则无论
+取哪个世界~$w$ 和哪个公式~$!A$，$\Box !A\lif !A$ 都在那里为真（换言之，
+模式~$\Box p\lif p$ 及其所有代入实例都在~$\mModel{M}$ 中为真）。
+
+不过，反过来并不成立。例如，不能由~$\Box p\lif p$ 在~$\mModel{M}$ 中为真
+推出~$R$ 自反。很容易找到一个非自反模型~$\mModel{M}$，使
+$\Box p\lif p$ 在所有世界处为真：取只有一个世界~$w$ 的模型，令~$w$ 不可
+从自身到达，但令~$w\in V(p)$。适当选择~$p$ 的真值，就能使
+$\Box !A\lif !A$ 在一个非自反模型中为真。
+
+解决办法是把变元赋值~$V$ 从条件中排除。若要求无论哪些世界属于~$V(p)$，
+$\Box p\lif p$ 都在~$\mModel{M}$ 的所有世界处为真，那么~$R$ 必须自反。
+因为在任何非自反模型中，至少有一个世界~$w$ 满足~$Rww$ 不成立。若令
+$V(p)=W\setminus\{w\}$，则~$p$ 在~$w$ 以外的所有世界处为真，因而在所有
+可从~$w$ 到达的世界处为真（$w$ 保证不可从自身到达，而~$w$ 是~$p$ 唯一
+为假的世界）。另一方面，$p$ 在~$w$ 处为假，所以~$\Box p\lif p$ 在~$w$
+处为假。
+
+这提示我们为不带赋值的模型结构引入一种记号，并称之为\emph{框架}（frame）。框架
+$\mModel{F}$ 就是二元组~$\tuple{W,R}$，由一个世界集合和其上的可达关系组成。
+于是，每个模型~$\tuple{W,R,V}$ 都\emph{基于}框架~$\tuple{W,R}$。反过来，
+一个框架确定基于它的模型类；一个框架类则确定基于该类中某个框架的所有模型
+组成的类。由此可把!!a{formula}\emph{在框架中有效}（valid in a frame）定义为：对每个基于
+$\mModel{F}$ 的模型~$\mModel{M}$ 都有~$\mSat{M}{!A}$，并记为
+$\mModel{F}\Entails !A$。
+
+使用这一记号，可以在!!{formula}与框架类之间建立对应关系。例如，
+$\mModel{F}\Entails\Box p\lif p$ 当且仅当~$\mModel{F}$ 自反。
+
+\end{document}

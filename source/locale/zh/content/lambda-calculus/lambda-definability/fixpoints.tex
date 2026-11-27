@@ -1,0 +1,157 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: fixpoints
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{ldf}{fp}
+
+\olsection{不动点}
+
+假设我们想用递归定义阶乘函数，所得项~$\fn{Fac}$ 应具有如下性质：
+\[
+\fn{Fac} \ident \lambd[n][\fn{IsZero}\, n\, \num 1 (\fn{Mult}\, n (\fn{Fac}(\fn{Pred} \, n)))]
+\]
+也就是说，当~$n=0$ 时，$n$ 的阶乘为~$1$；否则，它等于~$n$ 乘以~$n-1$
+的阶乘。当然，我们不能用这种方式定义项~$\fn{Fac}$，因为等式右边出现了
+$\fn{Fac}$ 自身。lambda 演算不包含这种涉及自指的递归定义。例如，定义
+\[
+\fn{Mult} \ident \lambd[ab][b (\fn{Add}\, a) \num0]
+\]
+时，右边只含有已经定义过的项，例如~$\fn{Add}$。总可以用~$\fn{Add}$ 的
+定义项替换它，从而把~$\fn{Mult}$ 写成纯 lambda 项。若~$\fn{Add}$ 本身还
+含有已定义的项（例如~$\fn{Add}'$），就继续这一过程，最终仍能得到纯 lambda
+项。
+
+但对上面~$\fn{Fac}$ 这样的递归定义，情况并非如此。若用~$\fn{Fac}$ 自身的
+定义替换右边出现的~$\fn{Fac}$，便得到
+\begin{align*}
+  \fn{Fac} \ident{}& \lambd[n][\fn{IsZero}\, n\, \num{1}\,
+  (\fn{Mult}\, n
+  ((\lambd[n][\fn{IsZero} \, n \, \num 1\, (\fn{Mult}\, n\, (\fn{Fac}
+    (\fn{Pred}\, n)))]) (\fn{Pred}\, n)))]
+\end{align*}
+而右边的~$\fn{Fac}$ 依然没有消失。显然，若重复这一过程，定义只会不断变长，
+永远得不到纯 lambda 项。因此，用这种方式定义阶乘（或更一般的递归函数）并不
+可行。
+
+不过，这个递归定义确实提供了一些信息：若项~$f$ 表示阶乘函数，那么项
+\[
+\fn{Fac}' \ident \lambd[g][\lambd[n][\fn{IsZero} \, n \, \num 1\, (\fn{Mult} \, n\, (g (\fn{Pred} n)))]]
+\]
+应用于~$f$ 后，即~$\fn{Fac}'\,f$，同样表示阶乘函数。换言之，把
+$\fn{Fac}'$ 看成一个接受函数并返回函数的函数；只要~$f$ 是阶乘函数，
+$\fn{Fac}'\,f$ 的值就是~$f$。满足
+$\fn{Fac}'\,f\equal[\beta]f$ 的函数~$f$ 称为~$\fn{Fac}'$ 的一个
+\emph{不动点}。所以，阶乘函数是~$\fn{Fac}'$ 的不动点。
+
+lambda 演算中存在能为给定项计算不动点的项；利用它们，就能把~$\fn{Fac}'$
+这样的项转化为阶乘函数的定义。
+
+\begin{defn}
+  \ollabel{defn:Turing-Y}
+  \emph{Y 组合子}是如下项：
+  \[
+  Y \ident (\lambd[ux][x(uux)])(\lambd[ux][x(uux)]).
+  \]
+\end{defn}
+
+\begin{thm}
+  对任意项~$g$，$Y$ 都满足~$Yg\red g(Yg)$。因此，$Yg$ 总是~$g$ 的
+  不动点。
+\end{thm}
+
+\begin{proof}
+  用~$U$ 简记~$(\lambd[ux][x(uux)])$，于是~$Y\ident UU$。那么
+  \begin{align*}
+    Y g &\ident (\lambd[ux][x(uux)])U\,g \\
+    &\red (\lambd[x][x(UUx)])g\\
+    & \red g(UUg) \ident g(Yg).
+  \end{align*}
+  因为~$g(Yg)$ 与~$Yg$ 都归约到~$g(Yg)$，所以
+  $g(Yg)\equal[\beta]Yg$，从而~$Yg$ 是~$g$ 的不动点。
+\end{proof}
+
+当然，$Yg$ 是可约式，因而归约可以无限继续：
+\begin{align*}
+  Y g &\red g (Y g) \\
+    &\red g (g (Y g)) \\
+    &\red g(g (g (Y g)))\\
+    &\ldots
+\end{align*}
+因此，可以把~$Yg$ 看成~$g$ 对自身应用了无穷多次。再对它应用一次~$g$，
+可以说并没有增加任何东西：在已经把~$g$ 应用了无穷多次之后再应用~$g$，
+仍然只是把~$g$ 应用了无穷多次。
+
+注意，上面从~$Yg$ 出发的~$\beta$-归约序列是无限的。因此，若把~$Yg$ 应用
+于某个项，即考虑~$(Yg)N$，该项同样会归约到无穷多个不同的项：
+$(g(Yg))N$、$(g(g(Yg)))N$、\dots。尽管如此，仍可能存在\emph{另一个}
+归约序列终止于某个范式。
+
+以阶乘为例。把~$\fn{Fac}$ 定义为~$Y\,\fn{Fac}'$（也就是~$\fn{Fac}'$ 的
+一个不动点）。于是
+\begin{align*}
+  \fn{Fac}\,\num 3
+  &\red Y\, \fn{Fac}' \, \num 3 \\
+  &\red \fn{Fac}' (Y \,\fn{Fac}') \, \num 3 \\
+  &\ident (\lambd[x][\lambd[n][\fn{IsZero} \, n\, \num 1\,
+      (\fn{Mult}\, n\, (x (\fn{Pred}\, n)))]]) \, \fn{Fac} \, \num 3\\
+  & \red \fn{IsZero} \, \num 3\, \num 1\,
+      (\fn{Mult}\, \num 3\, (\fn{Fac} (\fn{Pred}\, \num 3))) \\
+  &\red  \fn{Mult}\, \num 3 \, (\fn{Fac} \, \num 2).
+  \intertext{类似地，}
+  \fn{Fac}\,\num 2
+  &\red  \fn{Mult}\, \num 2 \, (\fn{Fac} \, \num 1) \\
+  \fn{Fac}\,\num 1
+  &\red  \fn{Mult}\, \num 1 \, (\fn{Fac} \, \num 0)
+  \intertext{但是}
+  \fn{Fac}\,\num 0
+  &\red \fn{Fac}' (Y \,\fn{Fac}') \, \num 0 \\
+  &\ident (\lambd[x][\lambd[n][\fn{IsZero} \, n\, \num 1\,
+      (\fn{Mult}\, n\, (x (\fn{Pred}\, n)))]]) \, \fn{Fac} \, \num 0\\
+  & \red \fn{IsZero} \, \num 0\, \num 1\,
+      (\fn{Mult}\, \num 0\, (\fn{Fac} (\fn{Pred}\, \num 0)))\\
+  &\red \num 1.
+  \intertext{合起来便有}
+  \fn{Fac}\,\num 3
+  &\red  \fn{Mult}\, \num 3 \,
+  (\fn{Mult} \, \num 2\, (\fn{Mult} \, \num 1\, \num 1)).
+\end{align*}
+
+对~$\fn{Fac}'$ 成立的做法也适用于任意递归定义。设有递归方程
+\begin{align*}
+g\,x_1\dots x_n & \equal[\beta] N
+\intertext{其中~$N$ 可以含有~$g$ 与~$x_1,\dots,x_n$。总可以构造项
+$G\ident(Y\lambd[g][\lambd[x_1\dots x_n][N]])$，使得}
+G\,x_1 \dots x_n & \equal[\beta] \Subst{N}{G}{g}.
+\intertext{这是因为，由不动点定理，}
+G \ident (Y \lambd[g][\lambd[x_1\dots x_n][N]]) & \red \lambd[g][\lambd[x_1\dots x_n][N]](Y \lambd[g][\lambd[x_1\dots x_n][N]])\\
+& \ident (\lambd[g][\lambd[x_1\dots x_n][N]])\,G
+\intertext{从而}
+G\,x_1 \dots x_n 
+& \red (\lambd[g][\lambd[x_1\dots x_n][N]])\,G\,x_1\dots x_n\\
+& \red (\lambd[x_1\dots x_n][\Subst{N}{G}{g}])\,x_1\dots x_n\\
+  & \red \Subst{N}{G}{g}.
+\end{align*}
+
+\olref{defn:Turing-Y} 中的~$Y$ 组合子源于 Alan Turing。Alonzo Church
+提出过另一个版本，我们把它记作~$Y_C$：
+\[
+Y_C \ident \lambd[g][(\lambd[x][g(xx)])(\lambd[x][g(xx)])].
+\]
+Church 的组合子比 Turing 的稍弱：$Y_Cg\equal[\beta]g(Y_Cg)$，但并非
+$Y_Cg\bred g(Y_Cg)$。令~$V$ 为项~$\lambd[x][g(xx)]$，于是
+$Y_C\ident\lambd[g][VV]$。那么
+\begin{align*}
+  VV & \ident (\lambd[x][g(xx)])V \red g(VV)
+  \text{，从而}\\
+  Y_C g & \ident (\lambd[g][VV])g \red VV \red g(VV), \text{而另一方面}\\
+  g(Y_C g) & \ident g((\lambd[g][VV])g) \red g(VV).
+\end{align*}
+换言之，$Y_Cg$ 与~$g(Y_Cg)$ 都归约到公共项~$g(VV)$；所以
+$Y_Cg\equal[\beta]g(Y_Cg)$。这对许多应用已经足够。
+
+\end{document}
+

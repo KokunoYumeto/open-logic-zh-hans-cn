@@ -1,0 +1,179 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: kleene
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mvl}{thr}{skl}
+
+\olsection{Kleene 逻辑}
+
+Stephen Kleene 引入了两种三值逻辑，其动机来自把真值理解为计算过程的结果：
+一个过程可能返回~$\True$ 或~$\False$，也可能无法终止。在后一种情形中，
+相应真值未定义，以~$\Undef$ 表示。
+
+为了计算命题~$!A$ 的否定，可以先计算~$!A$ 的值，再返回相反的结果。若
+$!A$ 的计算不终止，整个过程也不终止；因此，$\Undef$ 的否定仍是~$\Undef$。
+
+计算合取~$!A\land !B$ 有两种办法。一种办法是先计算~$!A$，再计算~$!B$；
+若两者结果都是~$\True$，就返回~$\True$，否则返回~$\False$。若其中任一
+计算不终止，整个过程也不终止。因此，按这种办法，只要一个合取支未定义，
+整个合取式也未定义。析取式的情形相同。
+
+不过，若能并行求值~$!A$ 与~$!B$，就可以做得更好。若两个过程之一终止并
+返回~$\False$，就可以停止，因为合取式必为假。因此，即使另一个合取支未定义，
+只要有一个合取支为假，合取式仍为假。类似地，并行计算析取式时，只要两个析取支
+之一的过程返回真，就可以停止，因为析取式必为真。这样，即使一个成分未定义，
+仍可能知道复合命题的结果。按这种解释，也可以把~$\Undef$ 读作“未知”，而非
+“未定义”。
+
+这两种解释分别产生 Kleene 强逻辑（strong Kleene logic）和 Kleene 弱逻辑（weak Kleene logic）。条件联结词定义为与
+$\lnot !A\lor !B$ 等值。
+
+\begin{defn}
+\emph{Kleene 强逻辑}~$\LogKs$ 由下列矩阵定义：
+\begin{enumerate}
+  \item 由~$\lnot$、$\land$、$\lor$ 和~$\lif$ 组成的无常项命题语言。
+  \item 真值集合~$V=\{\True,\Undef,\False\}$。
+  \item $\True$ 是唯一的指定真值，即~$V^+=\{\True\}$。
+  \item 真值函数由下表给出：
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\False$\\ 
+      $\False$ & $\False$ & $\False$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\True$ & $\True$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$  \\ 
+      $\False$ & $\True$ & $\True$ & $\True$ 
+    \end{tabular}
+  \end{center} 
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+\emph{Kleene 弱逻辑}~$\LogKw$ 由下列矩阵定义：
+\begin{enumerate}
+  \item 由~$\lnot$、$\land$、$\lor$ 和~$\lif$ 组成的无常项命题语言。
+  \item 真值集合~$V=\{\True,\Undef,\False\}$。
+  \item $\True$ 是唯一的指定真值，即~$V^+=\{\True\}$。
+  \item 真值函数由下表给出：
+  \begin{center}
+    \begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$\\ 
+      $\False$ & $\False$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+    \begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\True$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+    \begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$  \\ 
+      $\False$ & $\True$ & $\Undef$ & $\True$ 
+    \end{tabular}
+  \end{center} 
+\end{enumerate}
+\end{defn}
+
+\begin{prop}
+  $\LogKs$ 和~$\LogKw$ 都没有重言式。
+\end{prop}
+
+\begin{proof}
+  令每个!!{propositional variable}~$p$ 都满足
+  $\pAssign{v}(p)=\Undef$。对公式作归纳可知，任意公式~$!A$ 在两个逻辑中
+  都有真值~$\pValue{v}(!A)=\Undef$，因为
+  \[
+    \tf{\lnot}(\Undef) = \tf{\lor}(\Undef, \Undef) = \tf{\land}(\Undef,
+  \Undef) = \tf{\lif}(\Undef, \Undef) = \Undef
+  \]
+  在两个逻辑中都成立。由于对~$\LogKs$ 和~$\LogKw$ 都有
+  $\Undef\notin V^+$，故在这一!!{valuation}下，$!A$ 的真值不被指定。
+\end{proof}
+
+虽然 Kleene 强逻辑和弱逻辑都没有重言式，但二者都有非平凡的语义后承关系。
+
+\begin{prob}
+  下列哪些关系在 (a)~Kleene 强逻辑和 (b)~Kleene 弱逻辑中成立？分别给出
+  真值表。
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $p \land q \Entails p$
+    \item $p \Entails p \land p$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+Dmitry Bochvar 把~$\Undef$ 解释为“无意义”，并规定悖论句取值~$\Undef$，
+试图借此解决说谎者悖论等悖论。他引入的逻辑实质上是用若干额外联结词扩充的
+Kleene 弱逻辑，其中两个联结词是“外部否定”和“未定义”算子：
+\begin{center}
+  \begin{tabular}{c|c} 
+    $\tf{\sim}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\True$ 
+  \end{tabular}
+\quad
+  \begin{tabular}{c|c} 
+    $\tf{+}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\False$ 
+  \end{tabular}
+\end{center}
+
+\begin{prob}
+  能否在 Bochvar 逻辑中用~$\lnot$ 与~$+$ 定义~$\sim$？也就是说，找出一个
+  只含!!{propositional variable}~$p$、不含~$\sim$，而且总与
+  $\mathord{\sim}p$ 取相同真值的!!{formula}。用真值表说明答案。
+\end{prob}
+
+
+\end{document}

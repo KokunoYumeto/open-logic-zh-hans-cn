@@ -1,0 +1,87 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: functions-relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+
+\begin{document}
+
+\olfileid[zh]{sfr}{fun}{rel}
+
+\olsection{作为关系的函数}
+
+\begin{explain} 
+把~$A$ 的 !!{element} 映射到~$B$ 的 !!{element} 的函数，显然定义了 $A$
+与~$B$ 之间的一个关系，即在 $x$ 与 $y$ 之间成立、且其成立当且仅当
+$f(x) = y$ 的关系。
+事实上，例如在希望约化数学的基本构件时，甚至可以把函数~$f$ 与这个关系，
+也就是与一个有序对集合，\emph{等同}起来。于是产生一个问题：哪些关系能以这种
+方式定义函数？
+\end{explain}
+
+\begin{defn}[函数的图] 设 $f\colon A \to B$ 是函数。
+$f$ 的\emph{图}是如下定义的关系 $R_f \subseteq A \times B$：
+\[
+R_f = \Setabs{\tuple{x,y}}{f(x) = y}.
+\]
+\end{defn}
+
+\begin{explain}
+根据外延性，函数的图（graph of a function）是唯一确定的。此外，集合的外延性立即证明了隐含的函数
+外延性原理：若 $f$ 与~$g$ 具有相同的定义域和陪域，并且它们在所有自变量处
+取值相同，那么二者相等。
+
+类似地，若一个关系具有“函数性”（functional），它就是某个函数的图。
+\end{explain}
+
+\begin{prop}\ollabel{prop:graph-function}
+设 $R \subseteq A \times B$ 满足：
+\begin{enumerate}
+\item 若 $Rxy$ 且 $Rxz$，则 $y = z$；并且
+\item 对每个 $x \in A$，都有某个 $y \in B$ 使 $\tuple{x,
+y} \in R$。
+\end{enumerate}
+那么 $R$ 是函数 $f\colon A \to B$ 的图，这个函数由如下条件定义：
+$f(x) = y$ 当且仅当 $Rxy$。
+\end{prop}
+
+\begin{proof}
+假设有一个 $y$ 使 $Rxy$。如果另有 $z \neq y$ 使 $Rxz$，就会违反对~$R$
+的条件。因此，只要存在 $y$ 使 $Rxy$，这个 $y$ 就是唯一的，所以 $f$
+是良定义的（well-defined）。显然，$R_f = R$。
+\end{proof}
+
+\begin{explain}
+每个函数 $f\colon A \to B$ 都有一个图，即 $A \times B$ 上由
+$f(x) = y$ 定义的关系。反过来，每个满足\olref{prop:graph-function} 中所列
+性质的关系~$R \subseteq A \times B$，都是某个函数~$f \colon A \to B$
+的图。由于函数与其图之间联系紧密，可以直接把函数看作它的图。换言之，函数
+可以与某些关系，也就是某些元组集合等同起来。
+\oliflabeldef{sfr:rel:ref:sec}{不过，这种“等同”的精神与
+\olref[sfr][rel][ref]{sec} 中相同：它不是关于函数之形而上学本性的断言，
+而只是指出把函数\emph{作为}某些集合来处理很方便。}{ }现在可以像对关系施行
+运算那样，对函数施行类似的运算（见\olref[sfr][rel][ops]{sec}）。具体来说：
+\end{explain}
+
+\begin{defn}\ollabel{defn:funimage}
+设 $f \colon A \to B$ 是函数，且 $C\subseteq A$。
+
+$f$ 在~$C$ 上的\emph{限制}是函数~$\funrestrictionto{f}{C}\colon C \to B$，
+它由 $(\funrestrictionto{f}{C})(x) = f(x)$ 定义，其中 $x \in C$。
+换言之，$\funrestrictionto{f}{C} = \Setabs{\tuple{x, y} \in R_f}{x \in
+C}$。
+
+$f$ 对~$C$ 的\emph{作用}是 $\funimage{f}{C} =
+\Setabs{f(x)}{x \in C}$。也称它为~$C$ 在~$f$ 下的\emph{像}。
+\end{defn}
+
+\begin{explain}
+由这些定义可知，$\ran{f} = \funimage{f}{\dom{f}}$ 对任意函数~$f$ 都成立。
+\oliflabeldef{sfr:rel:ops:sec}{根据\olref[sfr][rel][ops]{sec} 中的定义以及
+我们把函数与关系等同的做法，这些概念正如预期。不过，另外两种运算，即取逆
+和相对积，还需要更详细的说明。我们将在\olref[inv]{sec} 和
+\olref[cmp]{sec} 中说明。}{}
+\end{explain}
+
+\end{document}

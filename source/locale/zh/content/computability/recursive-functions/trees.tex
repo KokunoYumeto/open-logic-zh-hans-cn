@@ -1,0 +1,66 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: trees
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{rec}{tre}
+\olsection{树}
+
+有时把树表示成自然数很有用，正如可以用数表示序列，并用序列编码上的
+原始递归关系与函数表示序列的性质和运算一样。这里将借助序列及其编码来
+完成这种表示。一棵树可以只是单个节点（可以带标记），也可以是一个节点
+（同样可以带标记）连接着若干棵子树。这个节点称为树的\emph{根}，与它
+相连的子树称为树的\emph{直接子树}（immediate subtree）。
+
+以递归方式把树编码为序列 $\tuple{k,d_1,\dots,d_k}$，其中 $k$ 是直接
+子树的数目，$d_1,\dots,~d_k$ 是这些直接子树的编码。若节点带有标记，
+可把标记放在直接子树之后。因此，只含一个标记为~$l$ 的节点的树，其编码
+为 $\tuple{0,l}$；而一棵树若由标记为~$l_1$ 的根连接两个分别标记为
+$l_2$、$l_3$ 的单节点树构成，则其编码为
+$\tuple{2,\tuple{0,l_2},\tuple{0,l_3},l_1}$。
+
+\begin{prop}
+  \ollabel{prop:subtreeseq}
+  函数 $\fn{SubtreeSeq}(t)$ 返回一个序列的编码，该序列的各元素是编码
+  为~$t$ 的树的所有子树的编码；这个函数是原始递归的。
+\end{prop}
+
+\begin{proof}
+  先注意，$\fn{ISubtrees}(t)=\fn{subseq}(t,1,(t)_0)$ 是原始递归的，
+  并返回树~$t$ 的各直接子树的编码。现在定义辅助函数
+  $\fn{hSubtreeSeq}(t,n)$，用来计算与根的距离至多为 $n$ 的所有子树所成
+  的序列。与根的距离至多为 $0$ 的子树序列只含~$t$ 本身。为了从距离至多
+  为 $n$ 的子树序列得到距离至多为 $n+1$ 的子树序列，把前一序列同其中
+  每棵子树的所有直接子树所成的序列拼接起来。
+
+  为列出后一个序列，注意：若 $f(x)$ 是返回序列编码的原始递归函数，则
+  拼接 $s$ 的前 $k$ 个元素对应的各个 $f$ 值所得的函数 $g_f(s,k)$ 也是
+  原始递归的：
+    \begin{align*}
+      g_f(s,0) & = \emptyseq\\
+      g_f(s,k+1) & = g_f(s,k) \concat f((s)_k).
+    \end{align*}
+    例如，若 $s$ 是树的序列，则
+    $h(s)=g_{\fn{ISubtrees}}(s,\len{s})$ 给出~$s$ 中各树的全部直接子树
+    所成的序列。可借此如下定义 $\fn{hSubtreeSeq}$：
+    \begin{align*}
+      \fn{hSubtreeSeq}(t,0) & = \tuple{t} \\
+      \fn{hSubtreeSeq}(t,n+1) & = \fn{hSubtreeSeq}(t,n) \concat
+      h(\fn{hSubtreeSeq}(t,n)).
+    \end{align*}
+    编码为~$t$ 的树中，子树所在的最大层数，也就是根与叶节点之间的最大
+    距离，以编码~$t$ 为界。因此，编码为~$t$ 的树的所有子树编码所成的
+    序列由 $\fn{hSubtreeSeq}(t,t)$ 给出。
+\end{proof}
+
+\begin{prob}
+  \olref[cmp][rec][tre]{prop:subtreeseq}的证明中对
+  $\fn{hSubtreeSeq}$ 的定义通常会产生重复项。给出另一种定义，保证每棵
+  子树的编码在所得列表中只出现一次。
+\end{prob}
+
+\end{document}
+

@@ -1,0 +1,64 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: russells-paradox
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{rus}
+\olsection{与 Russell 悖论的比较}
+
+把本节的论证与 Russell 悖论进行比较和对照，会很有启发：
+\begin{enumerate}
+\item Russell 悖论：令 $S=\Setabs{x}{x\notin x}$。于是 $S\in S$ 当且
+  仅当 $S\notin S$，矛盾。
+
+  \emph{结论：}不存在这样的集合~$S$。假设“所有集合所成的集合”存在，与
+  集合论的其他公理不相容。
+
+\item Russell 悖论的一种变形：设 $F$ 是从所有函数所成的“集合”到
+  $\{0,1\}$ 的“函数”，定义为
+  \[
+  F(f) =
+  \begin{cases}
+    1 & \text{若 $f$ 属于自身的定义域，且 $f(f)=0$} \\
+    0 & \text{否则}
+  \end{cases}
+  \]
+  类似论证表明 $F(F)=0$ 当且仅当 $F(F)=1$，矛盾。
+
+  \emph{结论：}$F$ 不是函数。“所有函数所成的集合”过于庞大，不能成为
+  一个函数的定义域。
+
+\item 对角化论证：设 $f_0,f_1,\dots$ 是部分可计算函数的枚举，并定义
+  $G\colon\Nat\to\{0,1\}$ 为
+  \[
+  G(x) =
+  \begin{cases}
+    1 & \text{若 $f_x(x)\fdefined$ 且 $f_x(x)=0$} \\
+    0 & \text{否则}
+  \end{cases}
+  \]
+  若 $G$ 可计算，则它等于某个函数 $f_k$。但这时 $G(k)=1$ 当且仅当
+  $G(k)=0$，矛盾。
+
+  \emph{结论：}$G$ 不可计算。注意，按照集合论公理，$G$ 仍然是函数；
+  这里没有悖论，只是澄清了函数类之间的界限。
+\end{enumerate}
+
+部分函数、可计算函数、部分可计算函数等说法容易令人混淆。从 $\Nat$ 到
+$\Nat$ 的所有部分函数构成一个庞大的对象类。其中有些是全函数，有些是
+部分可计算的，有些兼具这两种性质，还有些两者皆非。要记住，单说“函数”
+时，默认指全函数。因此有以下四类：
+\begin{enumerate}
+\item 可计算函数；
+\item 不是全函数的部分可计算函数；
+\item 不可计算的函数；
+\item 既非全函数也非部分可计算的部分函数。
+\end{enumerate}
+为了理清这些类别，可以画一个大正方形表示从 $\Nat$ 到 $\Nat$ 的所有部分
+函数，再标出两个相交的区域，分别表示全函数与部分可计算函数。尝试在图中
+所得的每个区域里描述一个对象，是一道很好的练习。
+
+\end{document}

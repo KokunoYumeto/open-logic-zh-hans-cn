@@ -1,0 +1,101 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{spine}{foundation}
+
+\olsection{基础公理}
+
+我们只是\emph{几乎}完成了，而还没有\emph{完全}完成，因为 $\ZFminus$ 中
+没有任何内容保证\emph{每个}集合都属于某个 $V_\alpha$；也就是说，没有保证
+每个集合都在某个阶段形成。
+
+从一个相当直接的数学意义上说，我们并不\emph{在意}层级之外是否还有集合。
+（如果有，完全可以忽略它们。）但我们用“每个集合都在某个阶段形成”这一想法
+来说明集合\emph{概念}的动机（见 \olref[z][story]{sec} 中的
+\stageshier{}）。所以，我们要排除集合落在层级之外的可能性。为此，必须加入
+一条新公理，以保证每个集合都出现在层级中的某处。
+
+既然 $V_\alpha$ 就是各个阶段，似乎可以直接考虑加入下列公理：
+
+\begin{defish}
+\emph{正则性（regularity）。}$\forall A\exists\alpha\,A\subseteq V_\alpha$
+\end{defish}
+
+这是一种完全合理的做法。不过，出于下一节将说明的理由，我们改为采用另一条
+公理：
+
+\begin{axiom}[基础公理]
+$(\forall A\neq\emptyset)(\exists B\in A)A\cap B=\emptyset$。
+\end{axiom}
+
+经过一些工作，可以在 $\ZFminus$ 中证明基础公理蕴涵正则性：
+\begin{defn}
+对每个集合 $A$，令：
+\begin{align*}
+	\text{cl}_0(A) &= A,\\
+	\text{cl}_{n+1}(A) &= \bigcup \text{cl}_n(A),\\
+	\text{trcl}(A) &= \bigcup_{n < \omega} \text{cl}_{n}(A).
+\end{align*}
+称 $\text{trcl}(A)$ 为 $A$ 的\emph{传递闭包}。
+\end{defn}
+\noindent
+“传递闭包”这个名称十分贴切：
+\begin{prop}\ollabel{subsetoftrcl}
+$A\subseteq\trcl{A}$，且 $\trcl{A}$ 是传递集。
+\end{prop}
+
+\begin{proof}
+显然 $A=\text{cl}_0(A)\subseteq\text{trcl}(A)$。若
+$x\in b\in\trcl{A}$，则对某个 $n$，有 $b\in\text{cl}_n(A)$；所以
+$x\in\text{cl}_{n+1}(A)\subseteq\text{trcl}(A)$。
+\end{proof}
+
+\begin{lem}\ollabel{lem:TransitiveWellFounded}
+若 $A$ 是传递集，则存在某个 $\alpha$，使 $A\subseteq V_\alpha$。
+\end{lem}
+
+\begin{proof}
+回忆 \olref[ordinals][opps]{defsupstrict} 中“$\supstrict(X)$”的定义，定义
+下列两个集合：
+\begin{align*}
+	D  &= \Setabs{x \in A}{\forall \delta\ x \nsubseteq V_\delta}\\
+	\alpha &= \supstrict\Setabs{\delta}{(\exists x \in A)
+	(x \subseteq V_\delta \land (\forall \gamma \in \delta)x \nsubseteq V_\gamma)}
+\end{align*}
+假设 $D=\emptyset$。若 $x\in A$，则存在某个 $\delta$，使
+$x\subseteq V_\delta$；由序数的良序性，可以令 $\delta$ 为其中最小者，于是
+$(\forall\gamma\in\delta)x\nsubseteq V_\gamma$。因此
+$\delta\in\alpha$，再由 \olref[spine][Valphabasic]{Valphabasicprops}，
+$x\in V_\alpha$。所以 $A\subseteq V_\alpha$，正合所需。
+
+因此只须证明 $D=\emptyset$。用反证法，假设并非如此。由基础公理，存在某个
+$B\in D\subseteq A$，使 $D\cap B=\emptyset$。若 $x\in B$，则因 $A$ 是
+传递的，有 $x\in A$；又因 $x\notin D$，可得
+$\exists\delta\ x\subseteq V_\delta$。现在令
+\[
+	\beta = \supstrict\Setabs{\delta}{(\exists x \in B)(x \subseteq V_\delta \land (\forall \gamma < \delta)x \nsubseteq V_\gamma)}.
+\]
+同前可得 $B\subseteq V_\beta$，这与 $B\in D$ 矛盾。
+\end{proof}
+
+\begin{thm}\ollabel{zfentailsregularity}
+正则性成立。
+\end{thm}
+
+\begin{proof}
+固定 $A$。由 \olref{subsetoftrcl}，$A\subseteq\trcl{A}$，且
+$\trcl{A}$ 是传递的。因此由 \olref{lem:TransitiveWellFounded}，存在某个
+$\alpha$，使 $A\subseteq\trcl{A}\subseteq V_\alpha$。
+\end{proof}
+
+这些结果表明，$\ZFminus$ 证明条件句
+$\emph{基础公理}\Rightarrow\emph{正则性}$。在
+\olref[spine][rank]{zfminusregularityfoundation} 中，我们将证明
+$\ZFminus$ 也证明
+$\emph{正则性}\Rightarrow\emph{基础公理}$。因此，相对于
+$\ZFminus$，基础公理与正则性\emph{等价}。这意味着，在给定 $\ZFminus$ 的
+前提下，可以通过基础公理与正则性的等价来证成基础公理；而正则性又可以直接
+根据 \stageshier{} 得到证成。
+
+\end{document}

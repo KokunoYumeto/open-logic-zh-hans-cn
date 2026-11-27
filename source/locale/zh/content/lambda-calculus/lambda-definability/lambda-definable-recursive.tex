@@ -1,0 +1,40 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: lambda-definable-recursive
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{dfl}{ldr}
+\olsection{\usetoken{S}{lambda definable}函数是递归的}
+
+不仅所有部分递归函数都是~!!{lambda definable}；其逆命题也成立。也就是说，
+所有~!!{lambda definable}函数都是部分递归函数。
+
+\begin{thm}
+  \ollabel{thm:lambda-computable} 若部分函数~$f$ 是~!!{lambda definable}，
+  则它是部分递归函数。
+\end{thm}
+
+\begin{proof}
+  我们只给出证明梗概。首先，将~$\lambd$-项算术化，也就是使用通常的素数幂
+  序列编码，系统地为~$\lambd$-项指派 Gödel 数。然后定义部分递归函数
+  $\fn{normalize}(t)$：它以 lambda 项的 Gödel 数~$t$ 为参数；若该项有范式，
+  就返回范式的 Gödel 数，否则无定义。再定义两个部分递归函数
+  $\fn{toChurch}$ 与~$\fn{fromChurch}$，分别把自然数映到相应 Church 数码的
+  Gödel 数，以及把这种 Gödel 数映回自然数。
+
+  利用这些递归函数，可以把~$f$ 定义成部分递归函数。设~$\lambd$-项~$F$
+  !!{lambda define}~$f$。为了计算~$f(n_1,\dots,n_k)$，先用
+  $\fn{toChurch}(n_i)$ 得到各个相应 Church 数码的 Gödel 数，再把它们接在
+  $\Gn{F}$ 后面，得到项~$F\num{n_1}\dots\num{n_k}$ 的 Gödel 数。随后对这个
+  Gödel 数应用~$\fn{normalize}$。若~$f(n_1,\dots,n_k)$ 有定义，则
+  $F\num{n_1}\dots\num{n_k}$ 有范式，而且由定义该范式必为 Church 数码；
+  否则它没有范式，因而
+  \[\fn{normalize}(\Gn{F\num{n_1}\dots\num{n_k}})\]
+  无定义。最后，仅在归一化（normalization）成功后，才把~$\fn{fromChurch}$ 应用于所得范式的
+  Gödel 数。
+\end{proof}
+
+\end{document}

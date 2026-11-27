@@ -1,0 +1,131 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: formation-sequences
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pl}{syn}{fseq}
+
+\olsection{形成序列}
+
+用归纳定义来定义!!{formula}，并相应地用归纳法证明!!{formula}的性质，是一种
+优雅而高效的方法。不过，从更为自下而上、逐步推进的角度考察!!{formula}的
+构造也很有用。这里我们借助\emph{形成序列}（formation sequence）这一概念来这样做。
+
+\begin{defn}[公式的形成序列]
+\ollabel{defn:fseq-frm}
+由符号串组成的有限序列 $\tuple{!A_0,\dotsc,!A_n}$（其中各符号来自
+语言~$\Lang L_0$）称为 $!A$ 的一个\emph{形成序列}，如果
+$!A \ident !A_n$，并且对每个 $i \leq n$，$!A_i$ 要么是原子公式，
+要么存在 $j,k < i$，使下列情形之一成立：
+\begin{enumerate}
+    \tagitem{prvNot}{$!A_i \ident \lnot !A_j$.}{}%
+    \tagitem{prvAnd}{$!A_i \ident (!A_j \land !A_k)$.}{}%
+    \tagitem{prvOr}{$!A_i \ident (!A_j \lor !A_k)$.}{}%
+    \tagitem{prvIf}{$!A_i \ident (!A_j \lif !A_k)$.}{}%
+    \tagitem{prvIff}{$!A_i \ident (!A_j \liff !A_k)$.}{}%
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+\[
+\tuple{
+    \Obj p_0,
+    \Obj p_1,
+    (\Obj p_1 \land \Obj p_0),
+    \lnot (\Obj p_1 \land \Obj p_0)
+}
+\]
+是 $\lnot (\Obj p_1 \land \Obj p_0)$ 的一个形成序列；下列序列也是：
+\[
+\tuple{
+    \Obj p_0,
+    \Obj p_1,
+    \Obj p_0,
+    (\Obj p_1 \land \Obj p_0),
+    (\Obj p_0 \lif \Obj p_1),
+    \lnot (\Obj p_1 \land \Obj p_0)
+}.
+\]
+%
+从第二个例子可以看出，形成序列可能含有“冗余项”，即重复的或对构造没有
+贡献的公式。
+\end{ex}
+
+\begin{prop}
+\ollabel{prop:formed}
+每个!!{formula}~$!A$ 在~$\Frm[L_0]$ 中都有一个形成序列。
+\end{prop}
+
+\begin{proof}
+设 $!A$ 是原子的。那么序列~$\tuple{!A}$ 是 $!A$ 的一个形成序列。
+%
+再设 $!B$ 和~$!C$ 分别有形成序列 $\tuple{!B_0,\dotsc,!B_n}$ 和
+$\tuple{!C_0,\dotsc,!C_m}$。
+%
+\begin{enumerate}
+  \tagitem{prvNot}{若 $!A \ident \lnot !B$，则
+      $\tuple{!B_0,\dotsc,!B_n,\lnot !B_n}$ 是 $!A$ 的一个形成序列。}{}
+  \tagitem{prvAnd}{若 $!A \ident (!B \land !C)$，则
+      $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \land !C_m)}$
+      是 $!A$ 的一个形成序列。}{}
+  \tagitem{prvOr}{若 $!A \ident (!B \lor !C)$，则
+      $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lor !C_m)}$
+      是 $!A$ 的一个形成序列。}{}
+  \tagitem{prvIf}{若 $!A \ident (!B \lif !C)$，则
+      $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lif !C_m)}$
+      是 $!A$ 的一个形成序列。}{}
+  \tagitem{prvIff}{若 $!A \ident (!B \liff !C)$，则
+      $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \liff !C_m)}$
+      是 $!A$ 的一个形成序列。}{}
+\end{enumerate}
+由!!{formula}归纳（formula induction）原理，每个!!{formula}都有一个形成序列。
+\end{proof}
+
+我们还可以证明其逆命题。这一点很重要，因为它表明我们定义公式的两种方式
+等价：二者给出相同的结果。它还意味着，我们可以对形成序列的长度使用普通
+归纳法来证明关于公式的定理。
+
+\begin{lem}
+\ollabel{lem:fseq-init}
+设 $\tuple{!A_0,\dotsc,!A_n}$ 是 $!A_n$ 的一个形成序列，并且
+$k \leq n$。那么 $\tuple{!A_0,\dotsc,!A_k}$ 是 $!A_k$ 的一个形成序列。
+\end{lem}
+
+\begin{proof}
+留作习题。
+\end{proof}
+
+\begin{thm}
+\ollabel{thm:fseq-frm-equiv}
+$\Frm[L_0]$ 是语言~$\Lang L_0$ 中所有具有形成序列的符号串所成的集合。
+\end{thm}
+
+\begin{proof}
+令 $F$ 为语言~$\Lang L_0$ 中所有具有形成序列的符号串所成的集合。
+我们已经在\olref[pl][syn][fseq]{prop:formed}中看到
+$\Frm[L_0] \subseteq F$，现在来证明反向包含关系。
+
+设 $!A$ 有形成序列 $\tuple{!A_0,\dotsc,!A_n}$。我们证明
+$!A \in \Frm[L_0]$，所用方法是对~$n$ 作强归纳。归纳假设是：每个具有长度为 $m < n$ 的形成序列
+的符号串都属于~$\Frm[L_0]$。由形成序列的定义，$!A_n$ 要么是原子的，
+要么必定存在 $j,k < n$，使下列情形之一成立：
+\begin{enumerate}
+    \tagitem{prvNot}{$!A_n \ident \lnot !A_j$.}{}%
+    \tagitem{prvAnd}{$!A_n \ident (!A_j \land !A_k)$.}{}%
+    \tagitem{prvOr}{$!A_n \ident (!A_j \lor !A_k)$.}{}%
+    \tagitem{prvIf}{$!A_n \ident (!A_j \lif !A_k)$.}{}%
+    \tagitem{prvIff}{$!A_n \ident (!A_j \liff !A_k)$.}{}%
+\end{enumerate}
+现在分类讨论。若 $!A_n$ 是原子的，则 $!A_n \in \Frm[L_0]$。反之，设
+$!A \equiv (!A_j \land !A_k)$。由\olref[pl][syn][fseq]{lem:fseq-init}，
+$\tuple{!A_0,\dotsc,!A_j}$ 和 $\tuple{!A_0,\dotsc,!A_k}$ 分别是
+$!A_j$ 和~$!A_k$ 的形成序列。由于它们都是 $!A$ 的形成序列的真起始
+子序列（proper initial subsequence），二者的长度都小于~$n$。因此，由归纳假设，$!A_j$ 和~$!A_k$
+都属于~$\Frm[L_0]$；再由!!{formula}的定义，$(!A_j \land !A_k)$ 也是
+公式。其余情形可用同样的推理得到。
+\end{proof}
+
+\end{document}

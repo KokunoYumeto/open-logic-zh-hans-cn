@@ -1,0 +1,96 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: proving-things-quant
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{seq}{prq}
+
+\olsection{含量词的\usetoken{P}{derivation}}
+
+\begin{ex}
+给出相继式 $\lexists[x][\lnot !A(x)] \Sequent
+\lnot \lforall[x][!A(x)]$ 的一项 $\Log{LK}$-!!{derivation}。
+
+处理量词时，必须确保不违反特征变元条件；为此，有时需要调整某些推理的实施顺序。
+一般来说，先处理受特征变元条件约束的规则会有帮助（它们在完成后的证明中位于较
+下方）。此外，最好向前预判初始相继式可能是什么形式。在本例中，它必须类似于
+$!A(a) \Sequent !A(a)$。这意味着，在“逆向”应用量词规则时，$\lforall$ 规则和
+$\lexists$ 规则都必须选取同一个项——记为 $a$。如果为两条规则选取不同的项，
+最终就会得到类似 $!A(a) \Sequent !A(b)$ 的相继式；它当然不可推导。
+
+照例先写出
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lexists[x][\lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree}
+这里可以应用 \LeftR{\exists} 规则，也可以应用 \RightR{\lnot} 规则。由于
+\LeftR{\exists} 受特征变元条件约束，宜早不宜迟，所以先应用它。
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][\lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree}
+反向应用 \LeftR{\lnot} 和 \RightR{\lnot} 规则，得到
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lforall[x][!A(x)] \fCenter !A(a)$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A(a), \lforall[x][!A(x)] \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\lforall[x][!A(x)], \lnot !A(a) \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x] !A(x)$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x] \lnot !A(x) \fCenter \lnot \lforall[x] !A(x)$
+\end{prooftree}
+此时唯一的选择是应用 \LeftR{\forall} 规则。这条规则不受特征变元条件约束，因而
+没有问题。别忘了，我们要设法得到形如 $!A(a) \Sequent !A(a)$ 的初始相继式；
+所以应用该规则时，应当选择 $a$ 作为 $!A$ 的变元项。
+\begin{prooftree}
+\Axiom$!A(a) \fCenter !A(a)$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!A(x)] \fCenter !A(a)$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A(a), \lforall[x][!A(x)] \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\lforall[x][!A(x)], \lnot !A(a) \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][ \lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree}
+到这里务必再次检查没有违反特征变元条件，处理量词时尤其如此。所应用的规则中，
+只有 \LeftR{\exists} 受特征变元条件约束，而特征变元~$a$ 并未出现在其下方相继式
+（即终相继式）中，所以这是一项正确的!!{derivation}。
+\end{ex}
+
+\begin{prob}
+给出下列相继式的!!{derivation}：
+\begin{enumerate}
+\item $\Sequent (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) \lif
+\lforall[z][(!A(z) \land !B(z))]$.
+\item $\Sequent (\lexists[x][!A(x)] \lor \lexists[y][!B(y)]) \lif
+\lexists[z][(!A(z) \lor !B(z))]$.
+\item $\lforall[x][(!A(x) \lif !B)] \Sequent \lexists[y][!A(y)] \lif !B$.
+\item $\lforall[x][\lnot !A(x)] \Sequent \lnot\lexists[x][!A(x)]$.
+\item $\Sequent \lnot\lexists[x][!A(x)] \lif \lforall[x][\lnot !A(x)]$.
+\item $\Sequent \lnot\lexists[x][\lforall[y][((!A(x,y) \lif \lnot
+!A(y,y)) \land (\lnot !A(y,y) \lif !A(x,y)))]]$.
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+给出下列相继式的!!{derivation}：
+\begin{enumerate}
+\item $\Sequent \lnot\lforall[x][!A(x)] \lif \lexists[x][\lnot!A(x)]$.
+\item $(\lforall[x][!A(x)] \lif !B) \Sequent \lexists[y][(!A(y) \lif !B)]$.
+\item $\Sequent \lexists[x][(!A(x) \lif \lforall[y][!A(y)])]$.
+\end{enumerate}
+（这些题都需要使用 $\RightR{\Contraction}$~规则。）
+\end{prob}
+
+\end{document}

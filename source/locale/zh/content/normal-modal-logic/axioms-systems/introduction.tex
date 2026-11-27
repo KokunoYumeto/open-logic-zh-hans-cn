@@ -1,0 +1,78 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{prf}{int}
+
+\olsection{导论}
+
+我们已经用模态模型给出了基本模态语言的语义，并有了!!a{formula}为
+有效式的概念——即它在所有模型的所有世界处都为真；也有了相对于某个
+模型类或框架类有效的概念——即它在该类所有模型的所有世界处为真，或在
+基于该框架的所有模型中为真。逻辑通常把这种对有效性的语义刻画同证明论
+中的!!{derivability}概念联系起来。我们的目标是为某个系统定义一种
+!!{derivability}概念，使!!a{formula}可推导当且仅当它有效。
+
+最简单且在历史上最早的!!{derivation}系统，是所谓的希尔伯特型系统或
+公理化!!{derivation}系统。许多模态逻辑的希尔伯特型!!{derivation}系统（Hilbert-type derivation system）
+相对容易构造；作为元理论研究的对象，它们也很简单（例如便于证明可靠性
+与完备性）。不过，用它们实际证明!!{formula}，要比用自然演绎系统困难
+得多。
+
+在希尔伯特型!!{derivation}系统中，一个!!a{formula}的!!a{derivation}
+是一列!!{formula}：从若干公理出发，经由少数几条推理规则，最终得到所考察
+的!!{formula}。由于我们希望!!{derivation}系统与语义相吻合，就必须保证
+可推导公式在所有模型中都为真（或者在所有使全部公理为真的模型中都为真）。
+我们先分离出模态逻辑为满足这一要求所必需的一些性质，由此得到“正规”
+模态逻辑。对正规模态逻辑，只需假定两条推理规则：肯定前件式与必然化（necessitation）。
+公理包括重言式的所有代入实例，并且依所讨论的模态逻辑而定，还包括若干
+模态公理。即使我们只关心全部模型组成的类，也必须把~$\Ax{K}$
+\iftag{notprvDiamond}{}{ 与~$\Ax{Dual}$} 的所有代入实例列为公理。仅凭这些
+就生成最小正规模态逻辑~$\Log K$。
+
+\begin{defn}
+\emph{肯定前件式}规则是如下推理模式：
+\begin{prooftree}
+\AxiomC{$!A$}
+\AxiomC{$!A \lif !B$}
+\RightLabel{\MP}
+\BinaryInfC{$!B$}
+\end{prooftree}
+当且仅当~$!C \ident !A \lif !B$ 时，我们说!!a{formula}~$!B$ 由
+!!{formula}~$!A$、$!C$ 依肯定前件式\emph{推出}。
+\end{defn}
+
+\begin{defn}
+\emph{必然化}规则是如下推理模式：
+\begin{prooftree}
+\AxiomC{$!A$}
+\RightLabel{\Nec}
+\UnaryInfC{$\Box !A$}
+\end{prooftree}
+当且仅当~$!B \ident \Box !A$ 时，我们说!!{formula}~$!B$ 由
+!!{formula}~$!A$ 依必然化推出。
+\end{defn}
+
+\begin{defn}
+由公理集~$\Sigma$ 出发的一个\emph{!!{derivation}}，是一个!!{formula}序列
+$!B_1$、$!B_2$、\dots、$!B_n$，其中每个~$!B_i$ 都是下列之一：
+\begin{enumerate}
+\item 某个重言式的代入实例；
+\item $\Sigma$ 中某个!!a{formula}的代入实例；
+\item 由两个满足 $j,k<i$ 的!!{formula}~$!B_j$、$!B_k$ 依肯定前件式
+  推出；
+\item 由某个满足 $j<i$ 的!!a{formula}~$!B_j$ 依必然化推出。
+\end{enumerate}
+若存在这样的!!a{derivation}，且~$!B_n \ident !A$，就称~$!A$
+\emph{可由~$\Sigma$ 推导}，记作~$\Sigma \Proves !A$。
+\end{defn}
+
+按照这一定义，可以证明可推导公式的集合构成一个正规模态逻辑，而且每个
+可推导的!!{formula}在所有使全部公理为真的模型中都为真。!!{derivation}
+的这一性质称为\emph{可靠性}。其逆命题——\emph{完备性}——则更难证明。
+
+\end{document}

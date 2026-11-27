@@ -1,0 +1,93 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: Structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{syn}{str}
+
+\olsection{一阶语言的\printtoken{P}{structure}}
+
+\begin{explain}
+一阶语言本身是\emph{未经解释的}：其中的!!{constant}、!!{function}和
+!!{predicate}并没有任何特定意义。我们通过指定一个\emph{!!{structure}}
+来赋予它们意义。结构指定\emph{论域}，即!!{constant}所指称、!!{function}
+在其上运算以及量词在其上取值的对象。此外，它还指定哪些!!{constant}指称
+哪些对象、!!{function}如何把对象映到对象，以及!!{predicate}适用于哪些
+对象。!!{structure}是逻辑中各种\emph{语义}概念的基础，例如后承、有效性
+和可满足性。在文献中，它们也分别称为“结构”“解释”（interpretation）或“模型”。
+\end{explain}
+
+\begin{defn}[!!{structure}]
+一阶逻辑语言 $\Lang{L}$ 的\emph{!!{structure}}~$\Struct M$ 由下列成分组成：
+\begin{enumerate}
+\item \emph{论域：}一个非空集合 $\Domain M$；
+\item \emph{!!{constant}的解释：}对于 $\Lang{L}$ 的每个!!{constant}~$c$，
+  指定一个!!{element} $\Assign{c}{M} \in \Domain M$；
+\item \emph{!!{predicate}的解释：}对于 $\Lang{L}$ 的每个 $n$ 元
+  !!{predicate}~$R$（$\eq$ 除外），指定一个 $n$ 元关系
+  $\Assign{R}{M} \subseteq \Domain{M}^n$；
+\item \emph{!!{function}的解释：}对于 $\Lang{L}$ 的每个 $n$ 元
+  !!{function}~$f$，指定一个 $n$ 元函数 $\Assign{f}{M}
+  \colon \Domain{M}^n \to \Domain{M}$。
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+算术语言的!!{structure}~$\Struct M$ 由下列成分组成：一个集合；作为
+!!{constant}~$\Obj 0$ 之解释的元素 $\Assign{\Obj 0}{M} \in \Domain M$；
+一个一元函数 $\Assign{\Obj \prime}{M} \colon \Domain{M} \to \Domain M$；
+两个二元函数 $\Assign{\Obj +}{M}$ 与 $\Assign{\Obj \times}{M}$，二者都是
+$\Domain{M}^2 \to \Domain M$；以及一个二元关系
+$\Assign{\Obj <}{M} \subseteq \Domain{M}^2$。
+
+这种结构的一个显然例子如下：
+\begin{enumerate}
+\item $\Domain N = \Nat$
+\item $\Assign{\Obj 0}{N} = 0$
+\item 对所有 $n \in \Nat$，$\Assign{\Obj \prime}{N}(n) = n + 1$
+\item 对所有 $n, m \in \Nat$，$\Assign{\Obj +}{N}(n, m) = n + m$
+\item 对所有 $n, m \in \Nat$，$\Assign{\Obj \times}{N}(n, m) = n\cdot m$
+\item $\Assign{\Obj <}{N} = \Setabs{\tuple{n, m}}{n \in \Nat, m \in
+  \Nat, n < m}$
+\end{enumerate}
+如此定义的 $\Lang L_A$ 结构~$\Struct N$ 称为\emph{算术的标准模型}（standard model of arithmetic），因为它
+完全按照通常的预期解释~$\Lang L_A$ 的非逻辑常元符号。
+
+不过，$\Lang L_A$ 还可以有许多别的!!{structure}。例如，可以用整数集
+~$\Int$ 取代~$\Nat$ 作为论域，并相应地定义 $\Obj 0$、$\Obj \prime$、
+$\Obj +$、$\Obj \times$、$\Obj <$ 的解释。我们甚至还可以为~$\Lang L_A$
+定义与数毫无关系的结构。
+\end{ex}
+
+\begin{ex}
+集合论语言~$\Lang L_Z$ 的结构~$\Struct M$ 只需要一个集合和一个二元关系。
+因此，严格说来，人员集合连同“$x$ 比 $y$ 年长”这一关系可以作为
+$\Lang L_Z$ 的!!{structure}；$\Nat$ 连同对 $n, m \in \Nat$ 定义的关系
+$n \ge m$ 也可以。
+
+$\Lang L_Z$ 有一个格外有趣的!!{structure}：其论域的!!{element}本身就是
+集合，而 $\Obj \in$ 的解释正是“$x$ 是~$y$ 的!!{element}”这一关系。这就是
+\emph{遗传有限集}的!!{structure}~$\Struct{{HF}}$：
+\begin{enumerate}
+\item $\Domain{{{HF}}} = \emptyset \cup \Pow{\emptyset} \cup
+  \Pow{\Pow{\emptyset}} \cup \Pow{\Pow{\Pow{\emptyset}}} \cup \dots$;
+\item $\Assign{\Obj \in}{{{HF}}} = \Setabs{\tuple{x, y}}{x, y \in
+  \Domain{{{HF}}}, x \in y}$.
+\end{enumerate}
+\end{ex}
+
+\begin{digress}
+关于何种对象算作!!{structure}的约定会影响我们的逻辑。例如，在量化句子的
+满足（或真）的通常定义下，排除空论域这一选择保证
+$\lexists[x][(!A(x) \lor \lnot !A(x))]$ 有效，即它是一条逻辑真理（logical truth）。又如，
+规定所有!!{constant}都必须指称论域中的对象，便保证存在概括（existential generalization）是一种可靠的
+推理模式：由 $!A(a)$ 推出 $\lexists[x][!A(x)]$。如果允许名称指称论域外的
+对象，或者根本没有所指，我们就走向了\emph{自由逻辑}；在这种逻辑中，存在
+概括需要一个额外前提：由 $!A(a)$ 与 $\lexists[x][\eq[x][a]]$ 推出
+$\lexists[x][!A(x)]$。
+\end{digress}
+
+\end{document}

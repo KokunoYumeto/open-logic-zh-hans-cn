@@ -1,0 +1,112 @@
+% Part: incompleteness
+% Chapter: introduction
+% Section: decidability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{int}{dec}
+
+\olsection{不可判定性与不完备性}
+
+哥德尔对不完备性定理的证明需要语法的算术化。但即使不借助它，仅仅假定一个理论
+!!{represents}所有!!{decidable}关系，我们也能得到一些漂亮的结果。证明采用
+对角化论证，类似于停机问题不可判定性的证明。
+
+\begin{thm}
+如果~$\Gamma$ 是一个一致的理论，并且!!{represents}每个!!{decidable}关系，那么
+$\Gamma$ 不是!!{decidable}的。
+\end{thm}
+
+\begin{proof}
+假设~$\Gamma$ 是!!{decidable}的。我们来证明：如果~$\Gamma$ !!{represents}每个
+!!{decidable}关系，那么它一定是不一致的。
+
+!!^{decidable}性质（一元关系）由只有一个自由变元的!!{formula}表示。令
+$!A_0(x)$、$!A_1(x)$、\dots{} 是所有这类!!{formula}的一个可计算枚举。现在考虑
+下面的集合~$D \subseteq \Nat$：
+\[
+D = \Setabs{n}{\Gamma \Proves \lnot !A_n(\num{n})}
+\]
+集合~$D$ 是!!{decidable}的，因为要检验~$n \in D$ 是否成立，我们可以先计算
+$!A_n(x)$，再由它计算~$\lnot !A_n(\num{n})$。显然，用项~$\num{n}$ 替换~$!A_n(x)$
+中~$x$ 的每个自由出现，并在~$!A_n(\num{n})$ 前面加上~$\lnot$，都是机械的操作。
+按假设，$\Gamma$ 是!!{decidable}的，所以我们可以检验
+$\lnot !A_n(\num{n}) \in \Gamma$ 是否成立。如果成立，则~$n \in D$；如果不成立，
+则~$n \notin D$。所以~$D$ 同样是!!{decidable}的。
+
+由于~$\Gamma$ !!{represents}所有!!{decidable}性质，它也!!{represents}~$D$。而在
+$\Gamma$ 中!!{represents}~$D$ 的!!{formula}都在~$!A_0(x)$、$!A_1(x)$、\dots{}
+之中。因此，令~$d$ 是一个使~$!A_d(x)$ 在~$\Gamma$ 中!!{represents}~$D$ 的数。
+如果~$d \notin D$，那么由于~$!A_d(x)$ !!{represents}~$D$，有
+$\Gamma \Proves \lnot !A_d(\num{d})$。但这意味着~$d$ 满足~$D$ 的定义条件，所以
+$d \in D$。这与~$d \notin D$ 矛盾。所以，由反证法，$d \in D$。
+
+由于~$d \in D$，根据~$D$ 的定义，$\Gamma \Proves \lnot !A_d(\num{d})$。另一方面，
+由于~$!A_d(x)$ 在~$\Gamma$ 中!!{represents}~$D$，又有
+$\Gamma \Proves !A_d(\num{d})$。因此，$\Gamma$ 是不一致的。
+\end{proof}
+
+\begin{explain}
+上一定理表明，任何!!{represents}所有!!{decidable}关系的一致理论都不可能是
+!!{decidable}的。我们将证明~$\Th{Q}$ 确实!!{represents}所有!!{decidable}关系；这
+意味着所有包含~$\Th{Q}$ 的理论，例如~$\Th{PA}$ 和~$\Th{TA}$，也都如此，因而也都
+不是!!{decidable}的。（由于这些理论在标准模型中都为真，它们都是一致的。）
+
+我们还可以利用这一结果得到第一不完备性定理的一个弱版本。任何!!{axiomatizable}
+且!!{complete}的理论都是!!{decidable}的。于是，一致的、!!{axiomatizable}的并且
+!!{represents}所有!!{decidable}性质的理论不可能是!!{complete}的。
+\end{explain}
+
+\begin{thm}
+如果~$\Gamma$ 是!!{axiomatizable}且!!{complete}的，那么它是!!{decidable}的。
+\end{thm}
+
+\begin{proof}
+任何不一致的理论都是!!{decidable}的，因为不一致的理论包含所有!!{sentence}，所以
+“$!A \in \Gamma$ 吗？”这个问题的答案总是“是”，也就是说，这个问题可以判定。
+
+所以设~$\Gamma$ 是一致的，并且是!!{axiomatizable}和!!{complete}的。由于~$\Gamma$
+是!!{axiomatizable}的，它是!!{computably enumerable}的。这是因为我们可以用一个
+可计算函数枚举从~$\Gamma$ 的公理出发的所有正确的!!{derivation}。从一个正确的
+!!{derivation}可以计算出它所!!{derive}的!!{sentence}，所以合起来就有一个可计算
+函数，它枚举~$\Gamma$ 的全部定理。由于~$\Gamma$ 一致且!!{complete}，
+!!{sentence}~$!A$ 是~$\Gamma$ 的定理，当且仅当~$\lnot !A$ 不是~$\Gamma$ 的定理。
+因此，我们可以按如下方式判定~$!A \in \Gamma$ 是否成立：枚举~$\Gamma$ 的全部定理。
+当~$!A$ 出现在这个清单上时，我们就知道~$\Gamma \Proves !A$；当~$\lnot !A$ 出现在
+这个清单上时，我们就知道~$\Gamma \Proves/ !A$。由于~$\Gamma$ 是!!{complete}的，
+这两种情形中终究有一种会出现，所以这个程序终究会给出答案。
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:incompleteness}
+如果~$\Gamma$ 是一致的、!!{axiomatizable}的，并且!!{represents}每个!!{decidable}
+性质，那么它不是!!{complete}的。
+\end{cor}
+
+\begin{proof}
+如果~$\Gamma$ 是!!{complete}的，那么由于它是!!{axiomatizable}且一致的，根据上一
+定理，它就是!!{decidable}的。但由于~$\Gamma$ !!{represents}每个!!{decidable}性质，
+根据第一个定理，它不是!!{decidable}的。
+\end{proof}
+
+\begin{prob}
+证明~$\Th{TA} = \Setabs{!A}{\Sat{N}{!A}}$ 不是!!{axiomatizable}的。可以假定
+$\Th{TA}$ 表示所有可判定性质。
+\end{prob}
+
+一旦我们确立了例如~$\Th{Q}$ !!{represents}所有!!{decidable}性质，上述推论就告诉
+我们~$\Th{Q}$ 必定是不完备的。然而，推论的证明并没有给出一个独立!!{sentence}的
+例子；它只表明这样的!!a{sentence}必定存在。要得到例子，就必须把语法算术化，并
+遵循哥德尔最初的证明思路。当然，我们还必须证明第一个断言，即~$\Th{Q}$ 确实
+!!{represents}所有!!{decidable}性质。
+
+应当指出，并不是每个\emph{值得关注的}理论都是不完备的或不可判定的。有许多理论
+强到足以描述有意义的数学事实，却不满足哥德尔结果的条件。例如，
+$\Th{Pres} = \Setabs{!A \in \Lang{L_{A^+}}}{\Sat{N}{!A}}$，即去掉~$\times$ 的
+算术语言中在标准模型里为真的全部!!{sentence}之集，既是完备的，又是可判定的。
+这个理论称为普雷斯堡算术（Presburger arithmetic），它能证明所有只用~$\Obj{0}$、$\prime$ 和~$+$ 就能表述的
+关于自然数的真理。
+
+\end{document}

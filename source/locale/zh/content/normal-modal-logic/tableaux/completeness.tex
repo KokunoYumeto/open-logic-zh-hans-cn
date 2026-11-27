@@ -1,0 +1,208 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{tab}{cpl}
+
+\olsection{\Log{K} 的完备性}
+
+\begin{explain}
+  为证明!!{tableau}方法完备，必须证明：只要不存在闭合!!{tableau}来表明
+  $\Gamma\Proves !A$，就有 $\Gamma\Entails/ !A$，即存在反模型。然而，
+  “不存在闭合!!{tableau}”意味着我们尝试构造它的每种方式都无法闭合。
+  关键在于：若每种方式都无法闭合，则某种特定的、\emph{系统且穷尽的}方式
+  也无法闭合；而只要闭合!!{tableau}存在，这种方式本应使树闭合。这一棵树的
+  开放分支中会包含定义反模型所需的全部信息。由其中一个开放分支得到的
+  反模型，以该分支上使用的全部前缀为世界；!!a{propositional variable}~$p$
+  在~$\sigma$ 处为真，当且仅当分支上出现
+  $\sFmla{\True}{p}[\sigma]$。
+\end{explain}
+
+\begin{defn}
+  若!!a{tableau}的一个分支每当含有可应用规则的前缀!!{formula}
+  $\sFmla{S}{!A}[\sigma]$ 时，还满足下列条件，就称该分支\emph{完备}：
+  \begin{enumerate}
+    \item 对命题叠加规则（stacking rule），分支含有该规则相应的全部前缀结论!!{formula}；
+    \item 对命题分支规则（branching rule），分支含有相应结论!!{formula}中的至少一个；
+    \item 对要求新前缀的模态规则，分支含有至少一个可能的结论；
+    \item 对要求已用前缀（used prefix）的模态规则，分支对其上出现的每个相应前缀都含有结论。
+  \end{enumerate}
+\end{defn}
+
+\begin{explain}
+例如，完备分支（complete branch）只要含有
+$\sFmla{\True}{!B\land !C}[\sigma]$，就同时含有
+$\sFmla{\True}{!B}[\sigma]$ 与
+$\sFmla{\True}{!C}[\sigma]$。只要含有
+$\sFmla{\True}{!B\lor !C}[\sigma]$，就至少含有
+$\sFmla{\True}{!B}[\sigma]$ 与
+$\sFmla{\True}{!C}[\sigma]$ 中的一个。若含有
+\iftag{prvBox}{$\sFmla{\False}{\Box !B}[\sigma]$}
+{$\sFmla{\True}{\Diamond !B}[\sigma]$}，则对至少一个~$n$，它还含有
+\iftag{prvBox}{$\sFmla{\False}{!B}[\sigma.n]$}
+{$\sFmla{\True}{!B}[\sigma.n]$}。只要含有
+\iftag{prvBox}{$\sFmla{\True}{\Box !B}[\sigma]$}
+{$\sFmla{\False}{\Diamond !B}[\sigma]$}，则对分支上每个已用的
+$\sigma.n$，它还含有
+\iftag{prvBox}{$\sFmla{\True}{!B}[\sigma.n]$}
+{$\sFmla{\False}{!B}[\sigma.n]$}。
+\end{explain}
+
+\begin{prop}\ollabel{prop:complete-tableau}
+  每个有限的~$\Gamma$ 都有一棵每个分支均完备的!!{tableau}。
+\end{prop}
+
+\begin{proof}
+  考察~$\Gamma$ 的某棵!!{tableau}中的一个开放分支。该分支上可应用规则的
+  前缀!!{formula}只有有限多个。按某个固定次序（例如自上而下），对其中尚未
+  满足条件 (1)--(4) 的每个前缀!!{formula}，应用可用于它的规则来扩展分支。
+  某些情形会产生分支；对所得各分支，在其末端依次处理其余前缀!!{formula}。
+  由于前缀公式数有限，且分支上已用前缀数有限，这一步骤最终得到若干（可能
+  很多）扩展原分支的分支。对每个所得分支重复该步骤。由构造所得极限树的
+  每个分支都是完备的。
+\end{proof}
+
+\begin{thm}[完备性]
+  \ollabel{thm:tableau-completeness}
+  若 $\Gamma$ 没有闭合!!{tableau}，则 $\Gamma$ 可满足。
+\end{thm}
+
+\begin{proof}
+由该命题，$\Gamma$ 有一棵每个分支都完备的!!{tableau}。由于 $\Gamma$
+没有闭合!!{tableau}，这棵树至少有一个既开放又完备的分支。令 $\Delta$ 为
+该分支上的前缀!!{formula}集，$P(\Delta)$ 为其中出现的前缀集。
+
+定义模型
+$\mModel{M(\Delta)}=\tuple{P(\Delta),R,V}$：它的世界是~$\Delta$ 中出现的
+前缀，可达关系规定为
+\[
+R\sigma\sigma' \quad \text{当且仅当} \quad
+\sigma'=\sigma.n \quad \text{对某个 }n
+\]
+并规定
+\[
+V(p) = \Setabs{\sigma}{\sFmla{\True}{p}[\sigma] \in \Delta}.
+\]
+对~$!A$ 作归纳，证明：若
+$\sFmla{\True}{!A}[\sigma]\in\Delta$，则
+$\mSat{M(\Delta)}{!A}[\sigma]$；若
+$\sFmla{\False}{!A}[\sigma]\in\Delta$，则
+$\mSat/{M(\Delta)}{!A}[\sigma]$。
+
+\begin{enumerate}
+  \item \indcase{!A}{p}{若
+    $\sFmla{\True}{\indfrm}[\sigma]\in\Delta$，则依~$V$ 的定义，
+    $\sigma\in V(p)$，故
+    $\mSat{M(\Delta)}{\indfrm}[\sigma]$。
+
+    若 $\sFmla{\False}{\indfrm}[\sigma]\in\Delta$，则
+    $\sFmla{\True}{\indfrm}[\sigma]\notin\Delta$，否则该分支将闭合。
+    因此 $\sigma\notin V(p)$，从而
+    $\mSat/{M(\Delta)}{\indfrm}[\sigma]$。}
+  \item \indcase{!A}{\lnot !B}{\iftag{probNot}{习题。}{若
+      $\sFmla{\True}{\indfrm}[\sigma]\in\Delta$，则因分支完备，
+      $\sFmla{\False}{!B}[\sigma]\in\Delta$。由归纳假设，
+      $\mSat/{M(\Delta)}{!B}[\sigma]$，故
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$。
+
+      若 $\sFmla{\False}{\indfrm}[\sigma]\in\Delta$，则因分支完备，
+      $\sFmla{\True}{!B}[\sigma]\in\Delta$。由归纳假设，
+      $\mSat{M(\Delta)}{!B}[\sigma]$，故
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$。}}
+  \item \indcase{!A}{!B \land !C}{\iftag{probAnd}{习题。}{若
+      $\sFmla{\True}{\indfrm}[\sigma]\in\Delta$，则因分支完备，
+      $\sFmla{\True}{!B}[\sigma]\in\Delta$ 且
+      $\sFmla{\True}{!C}[\sigma]\in\Delta$。由归纳假设，
+      $\mSat{M(\Delta)}{!B}[\sigma]$ 且
+      $\mSat{M(\Delta)}{!C}[\sigma]$。因此
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$。
+
+      若 $\sFmla{\False}{\indfrm}[\sigma]\in\Delta$，则因分支完备，
+      $\sFmla{\False}{!B}[\sigma]\in\Delta$ 或
+      $\sFmla{\False}{!C}[\sigma]\in\Delta$。由归纳假设，
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ 或
+      $\mSat/{M(\Delta)}{!C}[\sigma]$。因此
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$。}}
+  \item \indcase{!A}{!B \lor !C}{\iftag{probOr}{习题。}{若
+      $\sFmla{\True}{\indfrm}[\sigma]\in\Delta$，则因分支完备，
+      $\sFmla{\True}{!B}[\sigma]\in\Delta$ 或
+      $\sFmla{\True}{!C}[\sigma]\in\Delta$。由归纳假设，
+      $\mSat{M(\Delta)}{!B}[\sigma]$ 或
+      $\mSat{M(\Delta)}{!C}[\sigma]$。因此
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$。
+
+      若 $\sFmla{\False}{\indfrm}[\sigma]\in\Delta$，则因分支完备，
+      $\sFmla{\False}{!B}[\sigma]\in\Delta$ 且
+      $\sFmla{\False}{!C}[\sigma]\in\Delta$。由归纳假设，
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ 且
+      $\mSat/{M(\Delta)}{!C}[\sigma]$。因此
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$。}}
+  \item \indcase{!A}{!B \lif !C}{\iftag{probIf}{习题。}{若
+      $\sFmla{\True}{\indfrm}[\sigma]\in\Delta$，则因分支完备，
+      $\sFmla{\False}{!B}[\sigma]\in\Delta$ 或
+      $\sFmla{\True}{!C}[\sigma]\in\Delta$。由归纳假设，
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ 或
+      $\mSat{M(\Delta)}{!C}[\sigma]$。因此
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$。
+
+      若 $\sFmla{\False}{\indfrm}[\sigma]\in\Delta$，则因分支完备，
+      $\sFmla{\True}{!B}[\sigma]\in\Delta$ 且
+      $\sFmla{\False}{!C}[\sigma]\in\Delta$。由归纳假设，
+      $\mSat{M(\Delta)}{!B}[\sigma]$ 且
+      $\mSat/{M(\Delta)}{!C}[\sigma]$。因此
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$。}}
+  \item \indcase{!A}{\Box !B}{\iftag{probBox}{习题。}{若
+      $\sFmla{\True}{\indfrm}[\sigma]\in\Delta$，则因分支完备，
+      对分支上每个已用的~$\sigma.n$，都有
+      $\sFmla{\True}{!B}[\sigma.n]\in\Delta$；也就是说，对每个满足
+      $R\sigma\sigma'$ 的~$\sigma'\in P(\Delta)$ 都如此。由归纳假设，
+      对每个满足 $R\sigma\sigma'$ 的~$\sigma'$，都有
+      $\mSat{M(\Delta)}{!B}[\sigma']$。因此
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$。
+
+      若 $\sFmla{\False}{\indfrm}[\sigma]\in\Delta$，则因分支完备，
+      对某个~$\sigma.n$，有
+      $\sFmla{\False}{!B}[\sigma.n]\in\Delta$。由归纳假设，
+      $\mSat/{M(\Delta)}{!B}[\sigma.n]$。由于
+      $R\sigma(\sigma.n)$，存在~$\sigma'$ 使得
+      $R\sigma\sigma'$ 且 $\mSat/{M(\Delta)}{!B}[\sigma']$。因此
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$。}}
+  \item \indcase{!A}{\Diamond !B}{\iftag{probDiamond}{习题。}{若
+      $\sFmla{\True}{\indfrm}[\sigma]\in\Delta$，则因分支完备，
+      对某个~$\sigma.n$，有
+      $\sFmla{\True}{!B}[\sigma.n]\in\Delta$。由归纳假设，
+      $\mSat{M(\Delta)}{!B}[\sigma.n]$。由于
+      $R\sigma(\sigma.n)$，存在~$\sigma'$ 使得
+      $R\sigma\sigma'$ 且 $\mSat{M(\Delta)}{!B}[\sigma']$。因此
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$。
+
+      若 $\sFmla{\False}{\indfrm}[\sigma]\in\Delta$，则因分支完备，
+      对分支上每个已用的~$\sigma.n$，都有
+      $\sFmla{\False}{!B}[\sigma.n]\in\Delta$；也就是说，对每个满足
+      $R\sigma\sigma'$ 的~$\sigma'\in P(\Delta)$ 都如此。由归纳假设，
+      对每个满足 $R\sigma\sigma'$ 的~$\sigma'$，都有
+      $\mSat/{M(\Delta)}{!B}[\sigma']$。因此
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$。}}
+\end{enumerate}
+由于 $\Gamma\subseteq\Delta$，故 $\mSat{M(\Delta)}{\Gamma}$。
+\end{proof}
+
+\begin{prob}
+补全 \olref[nml][tab][cpl]{thm:tableau-completeness} 的证明。
+\end{prob}
+
+\begin{cor}
+\ollabel{cor:entailment-completeness}
+若 $\Gamma\Entails !A$，则 $\Gamma\Proves !A$。
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:weak-completeness}
+若~$!A$ 在所有模型中都为真，则 $\Proves !A$。
+\end{cor}
+
+\end{document}

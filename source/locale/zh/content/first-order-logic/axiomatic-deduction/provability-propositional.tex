@@ -1,0 +1,79 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: provability-propositional
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{axd}{ppr}}
+      {\olfileid[zh]{pl}{axd}{ppr}}
+
+\olsection{\usetoken{S}{derivability}与命题联结词}
+
+\begin{explain}
+  下面证明，公理化演绎的!!{derivability}关系~$\Proves$ 足以确立涉及命题联结词的
+  一些基本事实，例如 $!A \land !B \Proves !A$ 以及
+  $!A, !A \lif !B \Proves !B$（肯定前件式）。完备性定理的证明需要这些事实。
+\end{explain}
+
+\begin{prop}\ollabel{prop:provability-land}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-land-left} $!A \land !B \Proves !A$ 和
+    $!A \land !B \Proves !B$ 都成立。
+  \item \ollabel{prop:provability-land-right} $!A, !B \Proves !A \land !B$.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item 由 \olref[prp]{ax:land1} 和 \olref[prp]{ax:land2}，再应用肯定前件式。
+  \item 由 \olref[prp]{ax:land3}，再应用两次肯定前件式。
+  \end{enumerate}
+\end{proof}
+
+
+\begin{prop}\ollabel{prop:provability-lor}
+  \begin{enumerate}
+  \item $!A \lor !B, \lnot !A, \lnot !B$ 不一致。
+  \item $!A \Proves !A \lor !B$ 和 $!B \Proves !A \lor !B$ 都成立。
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item 由 \olref[prp]{ax:lnot1} 得
+    $\Proves \lnot !A \lif (!A \lif \lfalse)$ 和
+    $\Proves \lnot !B \lif (!B \lif \lfalse)$。故由演绎定理，
+    $\{\lnot !A\} \Proves !A \lif \lfalse$ 且
+    $\{\lnot !B\} \Proves !B \lif \lfalse$。由
+    \olref[prp]{ax:lor3} 得
+    $\{\lnot !A, \lnot !B\} \Proves (!A \lor !B) \lif \lfalse$。再由演绎定理，
+    $\{!A \lor !B, \lnot !A, \lnot !B\} \Proves \lfalse$。
+  \item 由 \olref[prp]{ax:lor1} 和 \olref[prp]{ax:lor2}，再应用肯定前件式。
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-lif}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-lif-left}  $!A, !A \lif !B \Proves !B$.
+  \item \ollabel{prop:provability-lif-right}
+    $\lnot !A \Proves !A \lif !B$ 和 $!B \Proves !A \lif !B$ 都成立。
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item 可作如下!!{derivation}：
+    \begin{derivation}
+      1. & $!A$ & \Hyp\\
+      2. & $!A \lif !B$ & \Hyp\\
+      3. & $!B$ & 1, 2, \MP
+    \end{derivation}
+    
+  \item 分别由 \olref[prp]{ax:lnot2}、\olref[prp]{ax:lif1} 以及演绎定理得到。
+  \end{enumerate}
+\end{proof}
+
+\end{document}

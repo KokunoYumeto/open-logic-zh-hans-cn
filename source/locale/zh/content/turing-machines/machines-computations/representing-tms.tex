@@ -1,0 +1,249 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: representing-tms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{tur}{mac}{rep}
+\olsection{图灵机的表示}
+
+\begin{explain}
+图灵机可以用\emph{状态图}（state diagram）直观表示。状态图由箭头连接的状态结点组成。顾名思义，
+每个状态结点表示机器的一个状态；每条箭头表示从该状态可以执行的一条指令，
+指令的具体内容写在相应箭头的上方或下方。考虑下面这台机器：它只有两个内部
+状态~$q_0$ 和~$q_1$，以及一条指令：
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]   (A)              {$q_0$};
+  \node[state]   (B) [right of=A] {$q_1$};
+
+  \path (A) edge  node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (B);
+\end{tikzpicture}
+\]
+回想一下，图灵机有一个读写头和一条写有输入的纸带。这条指令可以读作：
+\emph{若在状态~$q_0$ 下读到~$\TMblank$，就写入~$\TMstroke$，向右移动，并转入
+状态~$q_1$}。这等价于转移函数把~$\tuple{q_0,\TMblank}$ 映到
+$\tuple{q_1,\TMstroke,\TMright}$。
+\end{explain}
+
+\begin{ex}
+\emph{偶数机}：在纸带上的所有~$\TMstroke$ 都位于第一个~$\TMblank$ 之前这一
+假设下，当且仅当纸带上~$\TMstroke$ 的个数为偶数时，下面这台图灵机停机。
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (B)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A);
+\end{tikzpicture}
+\]
+
+这个状态图对应于如下转移函数：
+\begin{align*}
+\delta(q_0, \TMstroke) & = \tuple{q_1, \TMstroke, \TMright},\\
+\delta(q_1, \TMstroke) & = \tuple{q_0, \TMstroke, \TMright},\\
+\delta(q_1, \TMblank)  & = \tuple{q_1, \TMblank, \TMright}
+\end{align*}
+\end{ex}
+
+\begin{explain}
+上面的机器只在输入含有偶数个~$\TMstroke$ 时停机；否则，机器（在理论上）会
+无限运行下去。对于任意机器和输入，都可以逐步追踪机器的\emph{配置}，以确定
+输出。稍后我们会给出配置的形式定义。眼下可以直观地把配置看成一系列图示，
+它们展示机器运行过程中各个时刻的状态。配置给出纸带内容、机器状态和读写头
+的位置。
+
+先来追踪偶数机以四个~$\TMstroke$ 为输入启动时的各个配置。此时我们预期机器
+会停机。随后再以三个~$\TMstroke$ 为输入运行这台机器；在后一种情形中，机器将
+永远运行。
+
+机器从状态~$q_0$ 开始，扫描最左边的~$\TMstroke$。机器的初始配置可以表示为：
+\[
+\TMendtape \TMstroke_0 \TMstroke \TMstroke \TMstroke \TMblank \ldots
+\]
+这个配置很直观。可以看到，机器从状态~$q_0$ 开始，扫描最左边的
+$\TMstroke$；第一个~$\TMstroke$ 上状态名的下标表示了这一点。此时适用的指令是
+$\delta(q_0,\TMstroke)=\tuple{q_1,\TMstroke,\TMright}$，所以机器在纸带上向右
+移动并转入状态~$q_1$。
+\[
+\TMendtape \TMstroke \TMstroke_1 \TMstroke \TMstroke \TMblank \ldots
+\]
+由于机器现在处于状态~$q_1$ 并扫描一个~$\TMstroke$，我们必须“遵循”指令
+$\delta(q_1,\TMstroke)=\tuple{q_0,\TMstroke,\TMright}$。所得配置为
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke_0 \TMstroke \TMblank \ldots
+\]
+机器继续运行时，规则再按相同次序应用，得到下面两个配置：
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke \TMstroke_1 \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke \TMstroke \TMblank_0 \ldots
+\]
+机器现在处于状态~$q_0$，扫描一个~$\TMblank$。从转移图很容易看出，此时没有
+可执行的指令，因此机器已经停机。这意味着输入已被接受。
+
+接着假设以三个~$\TMstroke$ 为输入启动机器。由于执行的是同样的指令，开头几
+个配置与刚才相似，只有纸带输入略有不同：
+\[
+\TMendtape \TMstroke_0 \TMstroke \TMstroke \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke_1 \TMstroke \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke_0 \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke \TMblank_1 \ldots
+\]
+机器现在已经越过所有~$\TMstroke$，在状态~$q_1$ 下读取~$\TMblank$。如图所示，
+有一条形如
+$\delta(q_1,\TMblank)=\tuple{q_1,\TMblank,\TMright}$ 的指令。由于纸带向右无限
+地填满~$\TMblank$，机器会\emph{永远}继续执行这条指令，始终处于状态~$q_1$，
+并向右移动得越来越远。机器永不停机，因而不接受这个输入。
+\end{explain}
+
+\begin{explain}
+必须注意，并非所有机器都会停机。若停机意味着机器用尽了可执行的指令，那么
+只要保证每个状态对每个符号都有一条出箭头，就能构造出一台永不停机的机器。
+例如，可以给偶数机增加一条在~$q_0$ 扫描~$\TMblank$ 时执行的指令，使它无限
+运行。
+\end{explain}
+
+\begin{ex}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+
+  \path
+  (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+      edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (A)
+  (B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (B)
+      edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A);
+\end{tikzpicture}
+\]
+\end{ex}
+
+\begin{explain}
+机器表（machine table）是表示图灵机的另一种方式。机器表在~$x$ 轴上列出纸带字母表（tape alphabet），在~$y$ 轴
+上列出机器状态集。表内每个状态与符号相交的位置写着指令的其余部分---新状态、
+新符号和移动方向。机器表便于判断机器在哪个状态、遇到哪个符号时停机。表中
+每一处空格都是机器可能停机的点。状态图和指令集（instruction set）未必能让人立即看出停机点，
+而在机器表中，只要找到空格就能迅速识别所有停机点。
+\end{explain}
+
+\begin{ex}
+偶数机的机器表如下：
+\[
+\centering
+\begin{tabular}{lllll}
+\cline{2-4}
+\multicolumn{1}{l|}{}      & \multicolumn{1}{c|}{$\TMblank$}
+& \multicolumn{1}{c|}{$\TMstroke$}     & \multicolumn{1}{c|}{$\TMendtape$}   &  \\ \cline{1-4}
+\multicolumn{1}{|l|}{$q_0$} & \multicolumn{1}{l|}{}
+& \multicolumn{1}{l|}{\TMtrans{\TMstroke}{q_1}{\TMright}} &
+\multicolumn{1}{l|}{\phantom{\TMtrans{\TMstroke}{q_1}{\TMright}}} &  \\ \cline{1-4}
+\multicolumn{1}{|l|}{$q_1$} & \multicolumn{1}{l|}{\TMtrans{\TMblank}{q_1}{\TMright}}
+& \multicolumn{1}{l|}{\TMtrans{\TMstroke}{q_0}{\TMright}} &
+\multicolumn{1}{l|}{\phantom{\TMtrans{\TMstroke}{q_1}{\TMright}}} &  \\ \cline{1-4}
+\end{tabular}
+\]
+可以看到，机器在状态~$q_0$ 下扫描~$\TMblank$ 时停机。
+\end{ex}
+
+\begin{explain}
+到目前为止，我们只考虑了读取并接受输入的机器。然而，图灵机既能读也能写。
+这类机器的一个例子（当然还有许许多多其他例子）是\emph{倍增机}。若纸带上有
+一段由~$n$ 个~$\TMstroke$ 组成的输入，倍增机启动后会输出一段由~$2n$ 个
+$\TMstroke$ 组成的符号串。
+\end{explain}
+
+\begin{ex}
+  \ollabel{ex:doubler} 在构造倍增机之前，必须先想出解决问题的\emph{策略}。
+  由于机器（按我们给出的形式）无法记住已经读过多少个~$\TMstroke$，我们需要
+  一种办法来跟踪纸带上的所有~$\TMstroke$。一种做法是用一个~$\TMblank$ 把输出
+  与输入分隔开。机器可以擦去输入中的第一个~$\TMstroke$，越过输入的其余部分，
+  留下一个~$\TMblank$，再写入两个新的~$\TMstroke$。随后机器返回，找到输入中的
+  第二个~$\TMstroke$，也把它加倍。输入中的每一个~$\TMstroke$，都会对应输出中
+  的两个~$\TMstroke$。机器一边运行一边擦去输入，便能保证既不漏掉任何
+  $\TMstroke$，也不会把同一个~$\TMstroke$ 加倍两次。整个输入擦除后，纸带上
+  会留下~$2n$ 个~$\TMstroke$。所得图灵机的状态图见\olref{fig:doubler}。
+  \begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (1)              {$q_0$};
+  \node[state]         (2) [right of=1] {$q_1$};
+  \node[state]         (3) [right of=2] {$q_2$};
+  \node[state]         (4) [below of=3] {$q_3$};
+  \node[state]         (5) [left of=4]  {$q_4$};
+  \node[state]         (6) [left of=5]  {$q_5$};
+
+  \path (1) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMright}} (2)
+    (2) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (2)
+      edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (3)
+    (3) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (3)
+        edge node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (4)
+    (4) edge [loop below] node {\TMtrans{\TMblank}{\TMstroke}{\TMleft}} (4)
+        edge node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+    (5) edge [loop below]  node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (6)
+    (6) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (6)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (1);
+\end{tikzpicture}
+\]
+\caption{倍增机}
+\ollabel{fig:doubler}
+\end{figure}
+\end{ex}
+
+\begin{prob}
+任选一个输入，逐步写出\olref[tur][mac][rep]{ex:doubler}中倍增机的各个配置。
+\end{prob}
+
+\begin{prob}
+设计一台字母表为~$\{\TMendtape,\TMblank,A,B\}$ 的图灵机：对任何由~$A$ 和~$B$
+组成、其中~$A$ 的个数等于~$B$ 的个数且所有~$A$ 都位于所有~$B$ 之前的字符串，
+机器都接受它，即停机；若~$A$ 的个数不等于~$B$ 的个数，或者并非所有~$A$ 都
+位于所有~$B$ 之前，机器就拒绝它，即不停机。（例如，机器应接受~$AABB$ 和
+$AAABBB$，但拒绝~$AAB$ 和~$AABBAABB$。）
+\end{prob}
+
+\begin{prob}
+设计一台字母表为~$\{\TMendtape,\TMblank,A,B\}$ 的图灵机：它以任意由~$A$ 和~$B$
+组成的字符串~$\alpha$ 为输入，将其复制，产生形如~$\alpha\alpha$ 的输出。
+（例如，输入~$ABBA$ 应产生输出~$ABBAABBA$。）
+\end{prob}
+
+\begin{prob}
+\emph{按字母顺序吗？} 设计一台字母表为~$\{\TMendtape,\TMblank,A,B\}$ 的图灵机：
+给定由~$A$ 和~$B$ 组成的有限序列后，它检查是否所有~$A$ 都出现在所有~$B$ 的
+左边。机器应把输入字符串保留在纸带上；如果字符串“按字母顺序”，就停机，
+否则永远循环。
+\end{prob}
+
+\begin{prob}
+\emph{排序机：}设计一台字母表为~$\{\TMendtape,\TMblank,A,B\}$ 的图灵机：它以
+由~$A$ 和~$B$ 组成的有限序列为输入，并重新排列这些符号，使所有~$A$ 都位于
+所有~$B$ 的左边。（例如，序列~$BABAA$ 应变为~$AAABB$，序列~$ABBABB$ 应变为
+$AABBBB$。）
+\end{prob}
+
+\end{document}

@@ -1,0 +1,65 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{choice}{tarskiscott}
+\olsection{塔斯基--斯科特技巧}
+
+在 \olref[cardinals][cardsasords]{defcardinalasordinal} 中，我们把基数定义为
+序数。为此，我们假定了良序公理。这样做没有别的理由，只因为这是“行业
+标准”。
+
+因此，在讨论围绕良序公理的哲学问题之前，必须先说明：我们\emph{可以}偏离
+行业标准，在\emph{不}假定良序公理的情况下发展基数理论。我们仍可使用
+\olref[sfr][siz][]{chap} 中的 $\cardeq{A}{B}$、$\cardle{A}{B}$ 和
+$\cardless{A}{B}$；只需换用一个新的\emph{基数}概念。
+
+一个朴素想法是尝试把 $A$ 的基数定义为：
+\[
+	\Setabs{x}{\cardeq{A}{x}}.
+\]
+不妨把它与 \olref[cardinals][hp]{sec} 最后一部分所勾勒的弗雷格定义
+$\# x Fx$ 比较。由于那里提到的原因，这一定义行不通。任意单元素集都与
+$\{\emptyset\}$ 等势；但层级的每个后继阶段都会形成新的单元素集（只需取
+上一阶段的单元素集）。所以 $\Setabs{x}{\cardeq{A}{x}}$ 不存在，因为它
+不可能有秩。
+
+为绕开这个问题，我们采用塔斯基和斯科特提出的技巧：\footnote{提醒一下：
+除非另有明确说明，所有公式都可以含参数。}
+
+\begin{defn}[塔斯基--斯科特]
+对任意公式 $\phi(x)$，令 $[x:\phi(x)]$ 表示所有满足 $\phi(x)$ 且具有
+可能的最小秩的 $x$ 所组成的集合（若没有任何 $x$ 满足 $\phi$，则令它为
+$\emptyset$）。
+\end{defn}
+
+需要核实该定义是正当的。在 $\ZF$ 中，
+\olref[spine][foundation]{zfentailsregularity} 保证每个 $x$ 都有
+$\setrank{x}$。若确有实体满足 $\phi$，令 $\alpha$ 为满足
+$(\exists x\subseteq V_\alpha)\phi(x)$ 的最小序数。于是对每个
+$\beta\in\alpha$，都有
+$(\forall x\subseteq V_\beta)\lnot\phi(x)$。再由分离公理，把
+$[x:\phi(x)]$ 定义为
+$\Setabs{x\in V_{\alpha+1}}{\phi(x)}$ 即可。
+
+塔斯基--斯科特技巧（Tarski--Scott trick）既已得到证成，便可用它定义一种基数概念：
+
+\begin{defn}
+$A$ 的 \textsc{ts}-基数是
+$\text{tsc}(A)=[x:\cardeq{A}{x}]$。
+\end{defn}
+
+\textsc{ts}-基数的定义不使用良序公理。不过，即使没有该公理，也能证明
+\emph{\textsc{ts}-基数}与
+\olref[cardinals][cardsasords]{defcardinalasordinal} 中定义的
+\emph{基数}颇为相似。例如，把
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} 和
+\olref[card-arithmetic][opps]{lem:SizePowerset2Exp} 改写成
+\textsc{ts}-基数的语言后，其证明在不假定良序公理的 $\ZF$ 中仍然成立。
+
+顺便指出，也可以用塔斯基--斯科特技巧发展序数理论。若
+$\tuple{A,<}$ 是良序，令
+$\text{tso}(A,<)=[\tuple{X,R}:\ordeq{\tuple{A,<}}{\tuple{X,R}}]$。
+关于这种基数与序数的处理方式，详见 \citet[chs.~9--12]{Potter2004}。
+
+\end{document}

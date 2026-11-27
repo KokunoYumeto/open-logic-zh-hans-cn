@@ -1,0 +1,34 @@
+% Part: many-valued-logic
+% Chapter: infinite-valued-logics
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mvl}{inf}{int}
+
+\olsection{导论}
+
+一个矩阵的真值数目不必有限。由无穷多个真值组成的一个自然选择，是~$0$ 与
+$1$ 之间的有理数集合
+$V_\infty=[0,1]\cap\Rat$，即
+\begin{align*}
+V_\infty
+  &=\Setabs{\frac{n}{m}}{n,m\in\Nat,\ 0<m,\ \text{且 }n\le m}.
+\intertext{考察这个无限真值集时，常常也要考察它的子集}
+V_m
+  &=\Setabs{\frac{n}{m-1}}{n\in\Nat\text{ 且 }n<m}.
+\intertext{例如，$V_5$ 是由五个等距真值组成的集合}
+V_5 & = \{0, \frac{1}{4}, \frac{1}{2}, \frac{3}{4}, 1\}.
+\end{align*}
+在以这些真值集为基础的逻辑中，通常只指定~$1$，即~$V^+=\{1\}$。
+换言之，让~$1$ 扮演绝对真的角色，让~$0$ 扮演绝对假的角色；但
+!!{formula}可以取~$V$ 中任意一个中间值。
+
+也可以考察由~$0$ 与~$1$ 之间所有\emph{实数}组成的集合
+$V_{[0,1]}=[0,1]$，或者~$[0,1]$ 的其他无限子集。采用这类真值集的逻辑
+通常称为\emph{模糊逻辑}。
+
+
+\end{document}

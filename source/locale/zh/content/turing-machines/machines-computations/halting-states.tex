@@ -1,0 +1,67 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: halting-states
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{tur}{mac}{hal}
+\olsection{停机状态}
+
+\begin{explain}
+尽管我们把机器定义为仅在没有指令可执行时停机，常见的图灵机表示却设有一个
+专门的\emph{停机状态}~$h$，其中~$h\in Q$。
+
+停机状态背后的想法很简单：机器完成运行时（它已经可以接受该输入，或者已经
+写完输出），就转入状态~$h$ 并在那里停机。有些机器设有两个停机状态，一个表示
+接受输入，另一个表示拒绝输入。
+\end{explain}
+
+\begin{ex}\emph{停机状态}。
+为说明这个概念，先对偶数机作一点修改。与其让机器在输入为偶数时于状态~$q_0$
+停机，不如增加一条指令，把机器送入停机状态。
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial, state]         (A)                     {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below of=A] {$h$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (B)
+        edge node {\TMtrans{\TMblank}{\TMblank}{N}} (C)
+        (B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{R}} (B)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (A);
+\end{tikzpicture}
+\]
+
+还可以进一步扩展这个例子。机器判定输入为奇数时原本永不停机。我们可以用一条
+转入\emph{拒绝}状态~$r$ 的指令取代循环指令，从而给机器加入拒绝状态。
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)                     {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below of=A] {$h$};
+  \node[state]         (D) [below of=B] {$r$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (B)
+        edge node {\TMtrans{\TMblank}{\TMblank}{N}} (C)
+        (B) edge node {\TMtrans{\TMblank}{\TMblank}{N}} (D)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (A);
+\end{tikzpicture}
+\]
+\end{ex}
+
+\begin{explain}
+在这样的情形中，增加一个专门的停机状态会有好处，因为它明确表示机器何时接受
+或拒绝某个输入。但必须注意，加入专门的停机状态不会增加任何计算能力。同样，
+不那么形式化的停机概念也有自身的优点。本章迄今采用的停机定义，使\emph{停机
+问题}的证明直观而易于展示。因此，我们继续使用原来的定义。
+\end{explain}
+
+\end{document}

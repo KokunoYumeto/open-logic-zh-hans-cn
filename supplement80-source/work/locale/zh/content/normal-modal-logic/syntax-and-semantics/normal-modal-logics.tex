@@ -1,0 +1,56 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: normal-modal-logics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{syn}{nor}
+
+\olsection{正规模态逻辑}
+
+模态逻辑可以看作任何性质适当良好的!!{formula}集。有些模态逻辑格外值得关注：
+它们既有有趣的解释和应用，更重要的是，其理论已经得到充分理解。它们就是所谓的
+正规模态逻辑。
+
+\begin{defn}\ollabel{defn:modal-logic}
+\emph{模态逻辑}~$\Log L$ 是基本模态语言中满足下列条件的!!{formula}集：
+\begin{enumerate}
+\item 包含所有命题重言式；
+\item 对一致代换（uniform substitution）封闭；
+\item 对肯定前件式封闭；也就是说，只要 $!A$ 与 $(!A \lif
+  !B) \in \Log L$，就还有 $!B \in \Log L$。
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+以下是一些满足该定义、因而算作模态逻辑的!!{formula}集，尽管它们确实不太有趣：
+\begin{enumerate}
+\item 所有重言式组成的集合；
+\item 所有!!{formula}组成的集合（不一致的模态逻辑）。
+\end{enumerate}
+\end{ex}
+
+\begin{defn}\label{defn:normal-modal-logic}
+模态逻辑~$\Log L$ 是\emph{正规}的，当且仅当
+\begin{enumerate}
+\item 它同时包含
+\begin{align}
+\tag{K} \Box(p \lif q) & \lif (\Box p \lif \Box q) \\
+\tag{Dual} \Diamond p & \liff \lnot \Box \lnot p
+\end{align}
+\item 并且它对必然化封闭；也就是说，只要 $!A \in \Log L$，就还有
+  $\Box !A \in \Log L$。
+\end{enumerate}
+\end{defn}
+
+我们将遇到定义模态逻辑的两种主要方式。一种是证明论方式：把它定义为某些
+!!{formula}组成的集合，这些公式可在某些!!{derivation}系统中推导。另一种是
+模型论方式：把它定义为在某些模型类中有效的!!{formula}集。这与通常命题逻辑
+中的情形相仿（就此而言，
+一阶逻辑也是如此）。在那里，同样可以用两种不同方式选出一个!!{formula}集：
+例如，它既可以是所有真值赋值下都为真的重言式集，也可以是所有!!{derivable}
+的!!{formula}所成的集合，而这些可推导性取自某个!!{derivation}系统。对正规
+模态逻辑而言，可以用关系模型与公理化（希尔伯特型）推导系统实现这两种刻画。
+\end{document}

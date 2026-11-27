@@ -1,0 +1,75 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: term-revisited
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{syn}{tr}
+\olsection{作为~$\alpha$-等价类的项}
+
+从现在起，只在~$\alpha$-等价的意义下考虑项。也就是说，写下一个项时，所指的是
+它所属的~$\alpha$-等价类。例如，以~$\lambd[a][\lambd[b][a c]]$ 表示与它
+$\alpha$-等价的所有项组成的集合，其中包括~$\lambd[a][\lambd[b][a c]]$、
+$\lambd[b][\lambd[a][b c]]$ 等。
+
+此外，前几节用~$N,Q$ 等字母表示项；从现在起，用它们表示等价类。下文的研究
+对象是这些类，而不是原来的项。$x,y$ 等字母仍表示变元。
+
+还采用记号~$\rep{M}$ 表示类~$M$ 的任意!!{element}；若需要多个代表元，则写
+$\rep{M}[0],\rep{M}[1]$ 等。
+
+为简化表述，我们在类上复用原来用于项的记号，作如下定义。
+\begin{defn}
+  \begin{enumerate}
+  \item 把~$\lambd[x][N]$ 定义为包含~$\lambd[x][\rep{N}]$ 的类。
+  \item 把~$PQ$ 定义为包含~$\rep{P}\rep{Q}$ 的类。
+  \end{enumerate}
+\end{defn}
+
+由于~$\alpha$-变换具有相容性，不难看出这些定义是良定义的。
+
+\begin{defn} \ollabel{def:fv}
+  $\alpha$-等价类~$M$ 的\emph{自由变元}~$\FV{M}$ 定义为~$\FV{\rep{M}}$。
+\end{defn}
+
+由\olref[alp]{thm:fv}，$\FV{\rep{M}[0]}=\FV{\rep{M}[1]}$，所以该定义是良
+定义的。
+
+对于类上的代入，也复用原来的记号。
+\begin{defn} \ollabel{def:sub}
+  在~$M$ 中以~$R$ 代入~$y$ 所得的\emph{代入}~$\Subst{M}{R}{y}$，定义为
+  $\Subst{\rep{M}}{\rep{R}}{y}$；其中可任取使右端代入有定义的~$\rep{M}$ 与
+  $\rep{R}$。
+\end{defn}
+
+由\olref[alp]{cor:sub}，这也是良定义的。
+
+注意，这一定义大大简化了推理。例如：
+\begin{align}
+  \Subst{\lambd[x][x]}{y}{x} & \ollabel{eq:1}\\
+  &= \Subst{\lambd[z][z]}{y}{x} \ollabel{eq:2}\\
+  &= \lambd[z][\Subst{z}{y}{x}] \\
+  &= \lambd[z][z]
+\end{align}
+
+若仍把\olref{eq:1}看作项上的代入，它就没有定义；但如前所述，现在把它看作类
+上的代入，因而可以进行\olref{eq:2}：$\lambd[x][x]$ 与~$\lambd[z][z]$
+属于同一个类，所以可以用后者替换前者。
+
+出于同样的理由，从现在起都假定所选代表元满足代入所需的条件。例如，看到
+$\Subst{\lambd[x][N]}{R}{y}$ 时，就假定代表元~$\lambd[x][N]$ 的选择满足
+$x\neq y$ 且~$x\notin\FV{R}$。
+
+由于把~$\lambd[x][x]$ 称作“类”略显奇怪，从现在起把这类对象称为
+$\Lambda$-项（在本部分余下内容中简称“项”），以区别于此前熟悉的
+$\lambda$-项。
+
+\begin{editorial}
+  还不能彻底告别原来的项：$\Lambda$-项的整个定义都以~$\lambda$-项为基础，
+  而且我们尚未给出在~$\Lambda$-项上定义函数的方法。这意味着所有这类函数都
+  必须先在~$\lambda$-项上定义，再像处理代入那样“投影”到~$\Lambda$-项上。
+  不过，我们假定读者能够直观理解怎样在~$\Lambda$-项上定义函数。
+\end{editorial}
+\end{document}

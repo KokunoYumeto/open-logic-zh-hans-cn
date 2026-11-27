@@ -1,0 +1,93 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: main-operator
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{syn}{mai}
+
+\olsection{公式的\printtoken{S}{main operator}}
+
+\begin{explain}
+讨论构造!!a{formula}~$!A$ 时最后使用的算子往往很有用。这个算子称为~$!A$
+的\emph{!!{main operator}}。直观地说，它是~$!A$ 的“最外层”算子。例如，
+$\lnot !A$ 的主算子是 $\lnot$，$(!A \lor !B)$ 的主算子是 $\lor$，等等。
+\end{explain}
+
+
+\begin{defn}[!!^{main operator}]
+\ollabel{def:main-op}
+!!a{formula}~$!A$ 的\emph{!!{main operator}}定义如下：
+\begin{enumerate}
+\item \indcase*{!A}{!A}{$\indfrm$ 没有!!{main operator}。}
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\indfrm$ 的!!{main operator}
+  是~$\lnot$。}}{}
+
+\tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\indfrm$ 的
+  !!{main operator}是~$\land$。}}{}
+
+\tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\indfrm$ 的
+  !!{main operator}是~$\lor$。}}{}
+
+\tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\indfrm$ 的
+  !!{main operator}是~$\lif$。}}{}
+
+\tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\indfrm$ 的
+  !!{main operator}是~$\liff$。}}{}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{$\indfrm$ 的
+  !!{main operator}是~$\lforall$。}}{}
+
+\tagitem{prvEx}{\indcase{!A}{\lexists[x][!B]}{$\indfrm$ 的
+  !!{main operator}是~$\lexists$。}}{}
+\end{enumerate}
+\end{defn}
+
+在每种情形下，我们指的是公式中明确标出的那一次!!{main operator}
+\emph{出现}。例如，公式 $((!D \lif !E) \lif (!E \lif !D))$ 具有
+$(!B \lif !C)$ 的形式，其中 $!B$ 是 $(!D \lif !E)$，$!C$ 是
+$(!E \lif !D)$；因此第二次出现的 $\lif$ 是!!{main operator}。
+
+\begin{explain}
+这是一个函数的\emph{递归}定义；该函数把每个非原子!!{formula}映到其
+!!{main operator}出现。由于!!{formula}采用归纳定义，每个
+!!{formula}~$!A$ 都使\olref{def:main-op}中的一种情形成立。这保证每个非
+原子!!{formula}~$!A$ 都存在!!a{main operator}。又因为每个!!{formula}
+只使这些条件中的一个成立，而且每种情形下构成~$!A$ 的较小!!{formula}
+都唯一确定，所以~$!A$ 的!!{main operator}出现也是唯一的；这样就确实定义
+了一个函数。
+\end{explain}
+
+根据!!{formula}的!!{main operator}是哪一个符号，我们采用
+\olref{tab:main-op}中的相应名称。
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+{不过要记住，定义算子并不正式出现在!!{formula}中。它们只是缩写，所以严格
+说来不能成为公式的主算子。因此，在讨论所有!!{formula}的证明中，无须另行
+处理它们。}
+
+\begin{table}[!h]
+\centering
+\begin{tabular}{c | c | c}
+!!^{main operator} & !!{formula}类型 & 例\\
+\hline
+无 & 原子（!!{formula}） &
+\iftag{prvFalse}{$\lfalse$,}{}
+\iftag{prvTrue}{$\ltrue$,}{}
+$\Atom{R}{t_1, \dots, t_n}$,
+$\eq[t_1][t_2]$\\
+$\lnot$ & 否定式 & $\lnot !A$ \\
+$\land$ & 合取式 & $(!A \land !B$) \\
+$\lor$ & 析取式 & $(!A \lor !B$) \\
+$\lif$ & !!{conditional} & $(!A \lif !B$) \\
+$\liff$ & !!{biconditional} & $(!A \liff !B)$ \\
+$\lforall[][]$ & 全称（!!{formula}）& $\lforall[x][!A]$ \\
+$\lexists[][]$ & 存在（!!{formula}）& $\lexists[x][!A]$
+\end{tabular}
+\caption{!!{main operator}与!!{formula}的名称}
+\ollabel{tab:main-op}
+\end{table}
+
+\end{document}

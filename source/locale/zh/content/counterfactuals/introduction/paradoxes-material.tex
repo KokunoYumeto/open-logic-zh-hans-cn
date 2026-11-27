@@ -1,0 +1,46 @@
+% Part: counterfactuals
+% Chapter: introduction
+% Section: paradoxes-material
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cnt}{int}{par}
+
+\olsection{实质蕴涵怪论}
+
+最早批评以 $!A\lif !B$ 符号化英语“如果 \dots，那么 \dots”句子的学者之一是
+C.~I. Lewis。他所批评的是 Whitehead 与 Russell 在\emph{《数学原理》}
+中对实质蕴涵的使用；二人把~$\lif$ 读作“蕴涵”。Lewis 正确地指出，若
+$\lif$ 的意思真是“蕴涵”，那么任何假命题~$p$ 都蕴涵“$p$ 蕴涵~$q$”，
+因为当~$p$ 为假时 $p\lif(p\lif q)$ 为真；任何真命题~$q$ 也蕴涵
+“$p$ 蕴涵~$q$”，因为当~$q$ 为真时 $q\lif(p\lif q)$ 为真。
+
+逻辑学家当然知道，\emph{蕴涵}即逻辑后承（logical consequence）并不是联结词，而是!!{formula}
+或陈述之间的关系。因此，只要不把~$\lif$ 读作“蕴涵”，便可避免这种混淆。
+\footnote{数学家和计算机科学家至今仍常把“$\lif$”读作“蕴涵”；哲学家则
+  尝试把它读作“仅当”，以避开 Lewis 所指出的混淆。}只要不作这种读法，
+Lewis 的特定担忧便不会出现：即使我们让~$p$ 代表一个碰巧为假的英语句子，
+$p$ 也不因此“蕴涵”~$q$。判断 $p\Entails q$ 必须考察\emph{所有}
+!!{valuation}；即使~$p$ 被用来符号化一个实际上为假的句子，仍有
+$p\Entails/ q$。
+
+不过，Lewis 的下列“如果 \dots，那么 \dots”句子仍显得有些奇怪：
+\begin{quote}
+如果月亮是绿奶酪做的，那么 $2+2=4$。
+\end{quote}
+下列推论也同样奇怪：
+\begin{quote}
+  月亮不是绿奶酪做的。因此，如果月亮是绿奶酪做的，那么 $2+2=4$。
+
+  $2+2=4$。因此，如果月亮是绿奶酪做的，那么 $2+2=4$。
+\end{quote}
+可是，如果“如果 \dots，那么 \dots”无非就是~$\lif$，这个句子就毫无疑问为真，
+这些推论也毫无疑问有效。
+
+另一个例子涉及重言式 $(!A\lif !B)\lor(!B\lif !A)$。它似乎意味着：若从
+报纸上任取两个直陈句~$S$ 与~$T$，则“如果 $S$，那么 $T$；或者，如果
+$T$，那么~$S$”应当为真。
+
+\end{document}

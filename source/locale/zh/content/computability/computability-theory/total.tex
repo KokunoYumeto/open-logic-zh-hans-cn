@@ -1,0 +1,55 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: total
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{tot}
+\olsection{全函数性不可判定}
+
+下面再看一个利用 $s$-$m$-$n$ 定理证明不可计算性的例子。令 $\fn{Tot}$
+为全可计算函数的指标所成的集合，即
+\[
+\fn{Tot}=\Setabs{x}{\text{对每个 $y$，$\cfind{x}(y)\fdefined$}}.
+\]
+
+\begin{prop}
+\ollabel{prop:total}
+$\fn{Tot}$ 不可计算。
+\end{prop}
+
+\begin{proof}
+为证明 $\fn{Tot}$ 不可计算，只需证明 $K$ 可归约到它。定义
+\[
+h(x,y) \simeq
+\begin{cases}
+0 & \text{若 $x\in K$} \\
+\fundefined & \text{否则}
+\end{cases}
+\]
+注意，$h(x,y)$ 完全不依赖于 $y$。不难看出 $h$ 是部分可计算的：在输入
+$x,y$ 上，为计算~$h$，先模拟函数~$\cfind{x}$ 在输入~$x$ 上的运行；若
+该计算停机，$h(x,y)$ 就输出 $0$ 并停机。因此
+$h(x,y)=\Zero(\umin{s}{T(x,x,s)})$，其中 $\Zero$ 是常零函数。
+
+由 $s$-$m$-$n$ 定理，存在原始递归函数~$k(x)$，使得对每个 $x,y$，
+\[
+\cfind{k(x)}(y) \simeq
+\begin{cases}
+0 & \text{若 $x\in K$} \\
+\fundefined & \text{否则}
+\end{cases}
+\]
+所以若 $x\in K$，$\cfind{k(x)}$ 是全函数；若 $x\notin K$，它处处
+无定义。因此，$k$ 是从 $K$ 到~$\fn{Tot}$ 的归约。
+\end{proof}
+
+\begin{digress}
+事实上，$\fn{Tot}$ 甚至不可计算枚举——它在“算术层次”（arithmetical hierarchy）中位于更高处。
+不过这里不讨论这个加强结论。
+\end{digress}
+
+\end{document}
+

@@ -1,0 +1,132 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: comparing-sizes
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{siz}{car}
+
+\olsection{不同大小的集合与康托尔定理}
+
+\begin{explain}
+我们已经精确表述了两个集合大小相同的含义。也可以精确表述一个集合小于
+另一个集合的含义。定义“小于（或等势于）”时，不要求两个集合之间存在
+!!{bijection}，而要求从第一个集合到第二个集合存在!!{injection}。若存在
+这样的函数，则第一个集合的大小小于或等于第二个集合的大小。直观地说，
+从一个集合到另一个集合的!!{injection}保证其值域的!!{element}至少与定义域
+的!!{element}一样多，因为定义域中任意两个!!{element}都不会映到值域中的
+同一个元素。
+\end{explain}
+
+\begin{defn}
+$A$ \emph{不大于}（no larger than）~$B$，记作 $\cardle{A}{B}$，当且仅当存在!!{injection}
+$f \colon A \to B$。
+\end{defn}
+
+显然，这一关系具有自反性和传递性，但不具有对称性（留作习题）。还可以
+引入一个概念，用来表明一个集合（严格）小于另一个集合。
+
+\begin{defn}
+$A$ \emph{小于}~$B$，记作 $\cardless{A}{B}$，当且仅当存在!!{injection}
+~$f\colon A \to B$，但不存在!!{bijection}~$g\colon A \to B$；也就是说，
+$\cardle{A}{B}$ 且 $\cardneq{A}{B}$。
+\end{defn}
+
+显然，这一关系具有反自反性和传递性。（留作习题。）使用这个记号，可以说
+集合 $A$ !!{enumerable}，当且仅当 $\cardle{A}{\Nat}$；而 $A$
+!!{nonenumerable}，当且仅当 $\cardless{\Nat}{A}$。因此可以把
+\oliflabeldef{sfr:siz:nen-alt:thm:nonenum-pownat}{%
+\olref[sfr][siz][nen-alt]{thm:nonenum-pownat}
+改述为 $\cardless{\Nat}{\Pow{\Nat}}$}{%
+\olref[sfr][siz][nen]{thm:nonenum-pownat}
+改述为 $\cardless{\PosInt}{\Pow{\PosInt}}$}。事实上，\citet{Cantor1892}
+证明了最后这一点\emph{完全具有一般性}：
+
+\begin{thm}[康托尔]\ollabel{thm:cantor}
+$\cardless{A}{\Pow{A}}$ 对任意集合 $A$ 都成立。
+\end{thm}
+
+\begin{proof}
+映射 $f(x) = \{x\}$ 是!!{injection} $f \colon A \to \Pow{A}$，因为若
+$x \neq y$，则由外延性还有 $\{x\} \neq \{y\}$，因而
+$f(x) \neq f(y)$。所以 $\cardle{A}{\Pow{A}}$。
+
+\begin{editorial}
+若收入了 \olref[nen]{sec}，这里给出较慢的证明；否则给出与
+\olref[nen-alt]{sec} 相配的较快证明。
+\end{editorial}
+
+\oliflabeldef{sfr:siz:nen:sec}{% 
+  现在证明不存在!!{surjective}函数~$g\colon A \to \Pow{A}$，更不用说
+  !!{bijective}函数了；于是 $\cardneq{A}{\Pow{A}}$。假设
+  $g\colon A \to \Pow{A}$。由于 $g$ 是全函数，每个 $x \in A$ 都映到
+  一个子集 $g(x) \subseteq A$。可以证明 $g$ 不可能是满射。为此，定义
+  子集~$\overline{A} \subseteq A$，使它依定义不可能属于~$g$ 的值域。令
+  \[
+  \overline{A} = \Setabs{x \in A}{x \notin g(x)}.
+  \]
+  因为 $g(x)$ 对所有 $x \in A$ 都有定义，所以 $\overline{A}$ 显然是~$A$
+  的一个良定义子集。然而它不可能属于~$g$ 的值域。任取 $x \in A$，来证明
+  $\overline{A} \neq g(x)$。若 $x \in g(x)$，则它不满足
+  $x \notin g(x)$，所以由~$\overline{A}$ 的定义，有
+  $x \notin \overline{A}$。若 $x \in \overline{A}$，它就必须满足
+  $\overline{A}$ 的定义性质，即 $x \in A$ 且 $x \notin g(x)$。由于 $x$
+  是任意的，这表明对每个 $x \in \overline{A}$，都有 $x \in g(x)$ 当且仅当
+  $x \notin \overline{A}$，因而 $g(x) \neq \overline{A}$。换言之，
+  $\overline{A}$ 不可能属于~$g$ 的值域，这与~$g$ 是满射的假设矛盾。}{
+  还需证明 $\cardneq{A}{\Pow{A}}$。用反证法，假设
+  $\cardeq{A}{\Pow{A}}$，即存在!!{bijection}
+  $g \colon A \to \Pow{A}$。现在考虑：
+  \[
+    D = \Setabs{x \in A}{x \notin g(x)}
+  \]
+  注意到 $D \subseteq A$，所以 $D \in \Pow{A}$。由于 $g$ 是!!{bijection}，
+  存在 $y \in A$ 使得 $g(y) = D$。但现在有：
+  \[
+    y \in g(y) \text{ iff } y \in D \text{ iff } y \notin g(y).
+  \]
+  这是一个矛盾；所以 $\cardneq{A}{\Pow{A}}$。}{}
+\end{proof}
+
+\begin{explain}
+\oliflabeldef{sfr:siz:nen:thm:nonenum-pownat}{把 \olref{thm:cantor} 的证明
+  与 \olref[nen]{thm:nonenum-pownat} 的证明比较，会很有启发性。那里证明了：
+  对任意序列 $Z_1$、$Z_2$、\dots（其中各项都是~$\PosInt$ 的子集），都可以构造一个
+  保证不在该序列中的数集~$\overline{Z}$。它之所以保证不在序列中，是因为
+  对每个 $n \in \PosInt$，$n \in Z_n$ 当且仅当
+  $n \notin \overline{Z}$。这样，总有某个数是 $Z_n$ 与 $\overline{Z}$
+  之一的!!{element}，却不是另一个的元素。这里采用同一思路，只是指标~$n$
+  现在是~$A$ 的!!{element}，而不是~$\PosInt$ 的元素。集合 $\overline{A}$
+  的定义使它不同于~$g(x)$（对每个 $x \in A$），因为 $x \in g(x)$
+  当且仅当 $x \notin \overline{A}$。同样，总有~$A$ 的一个!!{element}，它是
+  $g(x)$ 与 $\overline{A}$ 之一的!!{element}，却不是另一个的元素。正如
+  $\overline{Z}$ 因而不可能在序列 $Z_1$、$Z_2$、\dots 中一样，
+  $\overline{A}$ 不可能属于~$g$ 的值域。}{}
+
+\oliflabeldef{sfr:siz:nen-alt:thm:nonenum-pownat}{把
+  \olref{thm:cantor} 的证明与 \olref[nen-alt]{thm:nonenum-pownat} 的证明
+  比较，会很有启发性。那里证明了：对任意序列
+  $N_0$、$N_1$、$N_2$、\dots（其中各项都是~$\Nat$ 的子集），都可以构造一个
+  保证不在该序列中的数集~$D$。它之所以保证不在序列中，是因为
+  $n \in N_n$ 当且仅当 $n \notin D$（对每个 $n \in \Nat$）。这里采用
+  同一思路，只是指标~$n$ 现在是~$A$ 的
+  !!{element}，而不是~$\Nat$ 的元素。集合 $D$ 的定义使它不同于
+  ~$g(x)$（对每个 $x \in A$），因为 $x \in g(x)$ 当且仅当
+  $x \notin D$。}{}
+
+这个证明也值得与罗素悖论的证明
+\olref[sfr][set][rus]{thm:russells-paradox} 比较。事实上，康托尔定理正是
+罗素提出其悖论的灵感来源。
+\end{explain}
+
+\begin{prob}
+  证明：不可能存在!!{injection} $g\colon \Pow{A} \to A$，对任意集合~$A$
+  都如此。提示：假设 $g\colon \Pow{A} \to A$ 是
+  !!{injective}的。考虑
+  $D = \Setabs{g(B)}{B \subseteq A \text{ and } g(B) \notin B}$。
+  令 $x = g(D)$。利用 $g$ 是!!{injective}的这一事实导出矛盾。
+\end{prob}
+
+\end{document}

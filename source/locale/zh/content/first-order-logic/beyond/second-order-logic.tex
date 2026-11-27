@@ -1,0 +1,180 @@
+% Part: first-order-logic
+% Chapter: beyond
+% Section: second-order-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{byd}{sol}
+
+\olsection{二阶逻辑}
+
+二阶逻辑的语言不仅允许在由个体组成的!!a{domain}上量化，也允许在该
+!!{domain}上的关系上量化。给定一阶语言~$\Lang{L}$，对每个~$k$ 加入在
+$k$ 元关系上取值的!!{variable}~$R$，并允许对这些变量量化。如果~$R$ 是
+$k$ 元关系的!!a{variable}，而~$t_1$、\dots、~$t_k$ 是普通（一阶）项，
+那么~$\Atom{R}{t_1,\dots,t_k}$ 是原子!!{formula}。除此以外，!!{formula}
+集的定义与一阶逻辑相同，只须增加二阶量化（second-order quantification）的条款。注意，我们只有一阶项的
+!!{identity}：如果~$R$ 与~$S$ 是元数（arity）同为~$k$ 的关系!!{variable}（relation variable），可以把
+$\eq[R][S]$ 定义为下式的缩写：
+\[
+\lforall[x_1 \dots][\lforall[x_k][(\Atom{R}{x_1, \dots, x_k} \liff
+  \Atom{S}{x_1, \dots, x_k})]].
+\]
+
+二阶逻辑的规则只是把量词规则扩展到新的二阶变量。不过，这里必须稍加谨慎，
+说明这些变量如何与~$\Lang{L}$ 的!!{predicate}相互作用，以及更一般地，
+如何与~$\Lang{L}$ 的!!{formula}相互作用。最低限度下，关系变量（relation variable）算作项，
+因而有如下形式的推理：
+\[
+!A(R) \Proves \lexists[R][!A(R)]
+\]
+但如果~$\Lang{L}$ 是含常关系符号~$<$ 的算术语言，我们也会期望下列推理有效：
+\[
+x < y \Proves \lexists[R][\Atom{R}{x,y}]
+\]
+或者，对给定的!!{formula}~$!A$，有
+\[
+!A(x_1, \dots, x_k) \Proves \lexists[R][\Atom{R}{x_1,\dots,x_k}]
+\]
+更一般地，我们可能希望允许如下形式的推理：
+\[
+\Subst{!A}{\lambd[\vec x][!B(\vec x)]}{R} \Proves
+\lexists[R][!A]
+\]
+其中~$\Subst{!A}{\lambd[\vec x][!B(\vec x)]}{R}$ 表示把~$!A$ 中每个形如
+$\Obj{R}{t_1,\dots,t_k}$ 的原子!!{formula}都替换为
+$!B(t_1, \dots, t_k)$ 所得的结果。最后这条规则等价于采用一个
+{\em 概括模式}，即如下形式的公理：
+\[
+\lexists[R][\lforall[x_1, \dots, x_k][(!A(x_1, \dots, x_k) \liff
+\Atom{R}{x_1, \dots, x_k})]],
+\]
+二阶语言中的每个!!{formula}~$!A$ 都对应一个这样的公理，其中~$R$ 不是
+自由变量。（练习：证明如果允许~$R$ 出现在~$!A$ 中，这一模式将不一致！）
+
+逻辑学家提到“二阶逻辑的公理”时，通常是指用二阶量词规则与概括模式对一阶逻辑
+作出的最小扩展。不过，研究这些公理与规则的较弱子系统也常常很有意义。例如，
+要注意概括公理模式在最一般的形式下是\emph{非直谓的}（impredicative）：它允许我们断言存在
+关系~$\Atom{R}{x_1, \dots, x_k}$，该关系由含二阶量词的!!a{formula}“定义”；
+而这些量词又在所有此类关系组成的集合上取值——这个集合包括~$R$ 本身！{}
+20 世纪之交，人们对罗素悖论的一种常见反应，是把问题归咎于这种定义，并在
+发展数学基础时避开它们。如果禁止在!!{formula}~$!A$ 中使用二阶量词，就得到
+一种较弱的{\em 直谓}概括（predicative comprehension）。
+
+从语义角度看，可以把一个二阶!!{structure}看作由该语言的一个一阶
+!!{structure}，以及该!!{domain}上的一组关系共同构成；二阶量词就在这些
+关系上取值（更准确地说，对每个~$k$ 都有一组元数为~$k$ 的关系）。当然，
+如果!!{derivation}系统包含概括，就还要求“二阶部分”中有足够多的关系来满足
+概括公理——否则!!{derivation}系统就不可靠！{}确保关系足够多的一种简单办法，
+是令二阶部分由一阶部分上的\emph{所有}关系组成。这样的!!a{structure}称为
+\emph{完全结构}（full structure）；从某种意义上说，它才真正是该语言的“预期!!{structure}”。
+如果只考察完全!!{structure}，就得到所谓的\emph{完全二阶语义}（full second-order semantics）。在这种情形下，
+指定一个!!{structure}归根结底只须指定其一阶部分，因为二阶部分的内容已经
+由此隐含地确定。
+
+总之，“二阶逻辑”这一说法有一定歧义。就!!{derivation}系统而言，人们可能指
+\begin{enumerate}
+\item 一个“最小”二阶!!{derivation}系统，再加上若干概括公理；
+\item 带有完全概括的“标准”二阶!!{derivation}系统。
+\end{enumerate}
+就语义而言，人们可能关注
+\begin{enumerate}
+\item “弱”语义：一个!!a{structure}由一阶部分与足以满足概括公理的二阶部分组成；
+\item “标准”二阶语义：只考察完全!!{structure}。
+\end{enumerate}
+逻辑学家若不说明所指的!!{derivation}系统或语义，通常是指两份列表中的第二项。
+采用这种语义的优点是，正如下文将看到的，它能对许多自然的数学结构给出范畴刻画（categorical description）；
+与此同时，!!{derivation}系统相当强，并且相对于这种语义是可靠的。缺点是该
+!!{derivation}系统相对于这种语义\emph{并不}完备；事实上，\emph{不存在}
+任何有效给出的!!{derivation}系统能对完全二阶语义保持完备。另一方面，我们
+将会看到，这个!!{derivation}系统相对于弱语义（weak semantics）\emph{确实}完备；这意味着，
+如果一个句子不可证（unprovable），就有\emph{某个}!!{structure}——未必是完全结构——使它为假。
+
+二阶逻辑的语言相当丰富。可以把一元关系与!!{domain}的子集等同起来，因而尤其
+可以对这些集合量化；例如，只用一条公理就能表达自然数归纳法：
+\[
+\lforall[R][((\Atom{R}{\Obj{0}} \land \lforall[x][(\Atom{R}{x} \lif
+    \Atom{R}{x'})]) \lif \lforall[x][\Atom{R}{x}])].
+\]
+如果算术语言含有符号~$\Obj 0, \Obj \prime, +, \times$ 与~$<$，可以加入下列
+公理来描述它们的行为：
+\begin{enumerate}
+\item $\lforall[x][\lnot x' = \Obj 0]$
+\item $\lforall[x][\lforall[y][(s(x) = s(y) \lif x = y)]]$
+\item $\lforall[x][(x + \Obj 0) = x]$
+\item $\lforall[x][\lforall[y][(x + y') = (x + y)']]$
+\item $\lforall[x][(x \times \Obj 0) = \Obj 0]$
+\item $\lforall[x][\lforall[y][(x \times y') = ((x \times y) + x)]]$
+\item $\lforall[x][\lforall[y][(x < y \liff \lexists[z][y = (x + z')])]]$
+\end{enumerate}
+如果采用完全二阶语义，不难证明这些公理连同上述归纳公理，对算术的标准模型
+!!{structure}~$\Struct{N}$ 给出了范畴刻画。给定任意满足这些公理的
+!!{structure}~$\Struct{M}$，在~$\Nat$ 上用通常递归定义一个从~$\Nat$ 到
+$\Struct{M}$ 的!!{domain}的函数~$f$，使得
+$f(0) = \Assign{\Obj 0}{M}$ 且
+$f(x+1) = \Assign{\prime}{M}(f(x))$。在~$\Nat$ 上使用通常归纳法，并利用
+公理（1）与（2）在~$\Struct M$ 中成立这一事实，可知~$f$ 是!!{injective}。
+为说明~$f$ 是!!{surjective}，令~$P$ 为~$\Domain{M}$ 中所有属于~$f$ 值域的
+元素组成的集合。由于~$\Struct M$ 是完全结构，$P$ 属于二阶!!{domain}。
+由~$f$ 的构造可知，$\Assign{\Obj 0}{M}$ 属于~$P$，并且~$P$ 对
+$\Assign{\prime}{M}$ 封闭。归纳公理在~$\Struct M$ 中成立（特别是对~$P$
+成立），保证~$P$ 等于~$\Struct M$ 的整个一阶!!{domain}。这说明~$f$ 是
+!!a{bijection}。反复在~$\Nat$ 上使用通常归纳法，同样不难证明~$f$ 是同态。
+
+从集合论的角度看，函数只是一种特殊关系；例如，可以把一元函数~$f$ 与满足
+$\lforall[x][\lexists![y][R(x,y)]]$ 的二元关系~$R$ 等同起来。因此，也可以
+对函数量化。采用完全语义后，可以把无限!!{structure}类定义为这样一类
+!!{structure}~$\Struct M$：存在一个从~$\Struct M$ 的!!{domain}到其自身
+某个真子集的单射：
+\[
+\lexists[f][(\lforall[x][\lforall[y][(\eq[f(x)][f(y)] \lif \eq[x][y])]]
+  \land \lexists[y][\lforall[x][\eq/[f(x)][y]]])].
+\]
+这个句子的否定便定义了有限!!{structure}类。
+
+此外，还可以在全序的定义中加入下式，从而定义良序（well-order）类：
+\[
+\lforall[P][(\lexists[x][\Atom{P}{x}] \lif \lexists[x][(\Atom{P}{x}
+    \land \lforall[y][(y < x \lif \lnot \Atom{P}{y})])])].
+\]
+在把“集合”等同于“一元关系”的意义下，这断言每个非空集都有最小元素。再举一例，
+可以通过断言不存在把顶点非平凡地划分为互不连通的两部分，来表达图的连通性：
+\[
+\lnot \lexists[A][(\lexists[x][A(x)] \land \lexists[y][\lnot A(y)]
+  \land \lforall[w][\lforall[z][((\Atom{A}{w} \land \lnot \Atom{A}{z})
+      \lif \lnot \Atom{R}{w,z})]])].
+\]
+还可以尝试把下面的问题作为练习：定义其!!{domain}含偶数个元素的有限
+!!{structure}类。更引人注目的是，可以把实数范畴地刻画为包含有理数的完备有序域。
+
+简言之，二阶逻辑的表达能力（expressive power）比一阶逻辑强得多。这是好消息；下面是坏消息。前文
+已经提到，不存在对完全二阶语义完备的有效!!{derivation}系统（effective derivation system）。无论这算好事
+还是坏事，一阶逻辑的许多性质在这里都不存在，其中包括紧致性和
+勒文海姆--斯科伦定理。
+
+另一方面，如果愿意放弃完全二阶语义而采用弱语义，那么最小二阶
+!!{derivation}系统相对于这种语义是完备的。换言之，如果把~$\Proves$ 读作
+“在最小系统中可证（provable）”，把~$\Entails$ 读作“在弱语义下逻辑蕴涵”，就能证明：
+只要~$\Gamma \Entails !A$，便有~$\Gamma \Proves !A$。如果希望在
+!!{derivation}系统中加入特定的概括公理，就必须把语义限制在满足这些公理的
+二阶结构上。例如，如果~$\Delta$ 是一组概括公理（也可以是全部概括公理），
+那么只要~$\Gamma \cup \Delta \Entails !A$，就有
+$\Gamma \cup \Delta \Proves !A$。特别地，如果使用所考虑的概括公理无法
+证明~$!A$，那么就存在一个使~$\lnot !A$ 成立、同时仍满足这些概括公理的模型。
+
+要看出完备性定理为何对弱语义成立，最简单的办法是按如下方式把二阶逻辑视为
+多类逻辑。一个类被解释为通常的“一阶”!!{domain}，然后对每个~$k$，都有一个
+由“$k$ 元关系”组成的!!a{domain}。令语言含有内置关系符号
+“$\Atom{\Obj{true}_k}{R,x_1,\dots,x_k}$”，它旨在断言~$R$ 对
+$x_1$、\dots、~$x_k$ 成立；这里~$R$ 是“$k$ 元关系”这一类的变量，而
+$x_1$、\dots、~$x_k$ 是一阶类的对象。
+
+在这种等同下，弱二阶语义本质上就是多类逻辑的通常语义；而我们已经看到，
+多类逻辑可以嵌入一阶逻辑。因此，撇开来回翻译不谈，这种较弱的二阶逻辑观念
+其实是伪装成二阶逻辑的一阶逻辑：其!!{domain}同时包含“对象”与“关系”，
+并由适当的公理支配。
+
+\end{document}
+

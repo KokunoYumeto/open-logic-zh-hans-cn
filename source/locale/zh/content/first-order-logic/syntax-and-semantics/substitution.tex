@@ -1,0 +1,117 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{syn}{sub}
+
+\olsection{代入}
+
+\begin{defn}[项中的代入]
+递归定义 $\Subst{s}{t}{x}$：它表示用 $t$ \emph{代入} $x$ 在 $s$ 中的
+每次出现所得的结果：
+\begin{enumerate}
+\item \indcase{s}{c}{$\Subst{\indfrm}{t}{x}$ 就是 $s$。}
+
+\item \indcase{s}{y}{$\Subst{\indfrm}{t}{x}$ 也就是~$s$，条件是 $y$
+  是变元且 $y \not\ident x$。}
+
+\item \indcase{s}{x}{$\Subst{\indfrm}{t}{x}$ 是~$t$。}
+
+\item\indcase{s}{\Atom{f}{t_1, \dots, t_n}}{$\Subst{\indfrmp}{t}{x}$ 是
+  $\Atom{f}{\Subst{t_1}{t}{x}, \dots, \Subst{t_n}{t}{x}}$。}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+称项~$t$ 对 $x$ 在 $!A$ 中\emph{!!{free for}}（free for），若 $x$ 在 $!A$ 中的
+自由出现都不在某个会约束~$t$ 中变元的量词辖域内。
+\end{defn}
+
+\begin{ex} ~
+\begin{enumerate}
+\item $\Obj v_8$ 对 $\Obj v_1$ 是可代入的（在 $\lexists[\Obj
+  v_3]\Atom{\Obj A^2_4}{\Obj v_3,\Obj v_1}$ 中）。
+
+\item $\Obj f^2_1(\Obj v_1, \Obj v_2)$ 对 $\Obj v_0$ \emph{不是}
+可代入的（在 $\lforall[\Obj v_2]\Atom{\Obj A^2_4}{\Obj v_0,\Obj v_2}$ 中）。
+\end{enumerate}
+\end{ex}
+
+\begin{defn}[!!a{formula}中的代入]
+若 $!A$ 是!!a{formula}，$x$ 是!!a{variable}，而项 $t$ 对 $x$ 在~$!A$
+中!!{free for}，则 $\Subst{!A}{t}{x}$ 是用 $t$ 代替 $x$ 在~$!A$ 中的
+所有自由出现所得的结果。
+\begin{enumerate}
+\tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\Subst{\indfrm}{t}{x}$ 是
+    $\lfalse$。}}{}
+
+\tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\Subst{\indfrm}{t}{x}$ 是
+    $\ltrue$。}}{}
+
+\item \indcase{!A}{\Atom{P}{t_1,\dots,
+    t_n}}{$\Subst{\indfrm}{t}{x}$ 是 $\Atom{P}{\Subst{t_1}{t}{x},
+    \dots, \Subst{t_n}{t}{x}}$。}
+
+\item \indcase{!A}{\eq[t_1][t_2]}{$\Subst{\indfrmp}{t}{x}$ 是
+  $\Subst{t_1}{t}{x} = \Subst{t_2}{t}{x}$。}
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\Subst{\indfrmp}{t}{x}$ 是
+    $\lnot \Subst{!B}{t}{x}$。}}{}
+
+\tagitem{prvAnd}{\indcase{!A}{(!B \land
+    !C)}{$\Subst{\indfrmp}{t}{x}$ 是 $(\Subst{!B}{t}{x} \land
+    \Subst{!C}{t}{x})$。}}{}
+
+\tagitem{prvOr}{\indcase{!A}{(!B \lor
+    !C)}{$\Subst{\indfrmp}{t}{x}$ 是 $(\Subst{!B}{t}{x} \lor
+    \Subst{!C}{t}{x})$。}}{}
+
+\tagitem{prvIf}{\indcase{!A}{(!B \lif
+    !C)}{$\Subst{\indfrmp}{t}{x}$ 是 $(\Subst{!B}{t}{x} \lif
+    \Subst{!C}{t}{x})$。}}{}
+
+\tagitem{prvIff}{\indcase{!A}{(!B \liff
+    !C)}{$\Subst{\indfrmp}{t}{x}$ 是 $(\Subst{!B}{t}{x} \liff
+    \Subst{!C}{t}{x})$。}}{}
+
+\tagitem{prvAll}{
+\indcase{!A}{\lforall[y][!B]}{$\Subst{\indfrmp}{t}{x}$
+    是 $\lforall[y][\Subst{!B}{t}{x}]$，条件是 $y$ 是不同于 $x$ 的变元；
+    否则 $\Subst{\indfrmp}{t}{x}$ 就是 $\indfrm$。}}{}
+
+\tagitem{prvEx}{
+\indcase{!A}{\lexists[y][!B]}{$\Subst{\indfrmp}{t}{x}$
+    是 $\lexists[y][\Subst{!B}{t}{x}]$，条件是 $y$ 是不同于 $x$ 的变元；
+    否则 $\Subst{\indfrmp}{t}{x}$ 就是 $\indfrm$。}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+请注意，代入可能是空的：若 $x$ 完全不在 $!A$ 中出现，则
+$\Subst{!A}{t}{x}$ 就是~$!A$。
+
+要求 $t$ 对~$x$ 在~$!A$ 中!!{free for}，是为了排除如下情形。若
+$!A \ident \lexists[y][x < y]$ 且 $t \ident y$，那么
+$\Subst{!A}{t}{x}$ 将成为 $\lexists[y][y < y]$。在这种情形下，自由变元
+$y$ 在代入时被量词 $\lexists[y]$“捕获”，而这是我们不希望发生的。例如，
+我们希望只要 $\lforall[x][!B]$ 成立，$\Subst{!B}{t}{x}$ 也成立。但考察
+$\lforall[x][\lexists[y][x < y]]$（这里 $!B$ 是 $\lexists[y][x < y]$）。
+这个句子在自然数等结构中为真：对每个数~$x$，都存在比它大的数~$y$。若允许
+用 $y$ 代入~$x$，就会得到
+$\Subst{!B}{y}{x} \ident \lexists[y][y < y]$，这是假的。我们通过要求~$t$
+中的自由变元最终都不会被~$!A$ 中的量词约束来防止这种情况。
+\end{explain}
+
+为避免繁琐记号，我们常采用如下约定：若 $!A$ 是可能含有自由!!{variable}~$x$
+的!!a{formula}，也写成~$!A(x)$ 来表示这一点。当所指的 $!A$ 和~$x$ 已经
+明确，而 $t$ 是一个项（假定它对 $x$ 在 $!A(x)$ 中可代入）时，用 $!A(t)$
+缩写 $\Subst{!A}{t}{x}$。例如，我们可能说：“称 $!A(t)$ 是
+~$\lforall[x][!A(x)]$ 的一个实例。”其含义是：若 $!A$ 是任意
+!!{formula}，$x$ 是!!a{variable}，而项 $t$ 对~$x$ 在~$!A$ 中可代入，
+则 $\Subst{!A}{t}{x}$ 是~$\lforall[x][!A]$ 的一个实例。
+
+\end{document}

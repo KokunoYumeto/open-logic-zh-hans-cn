@@ -1,0 +1,66 @@
+% Part: intuitionistic-logic
+% Chapter: introduction
+% Section: axiomatic-derivations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{int}{int}{axd}
+
+\olsection{公理化\usetoken{P}{derivation}}
+
+直觉主义命题逻辑的公理化!!{derivation}在概念上最为简单，在历史上也最早出现。
+它们的运作方式与经典命题逻辑中完全相同。
+
+\begin{defn}[!!^{derivability}]
+如果~$\Gamma$ 是~$\Lang L$ 的一个!!{formula}集，那么从~$\Gamma$ 出发的一个
+\emph{!!{derivation}}，是由!!{formula}~$!A_1$、\dots、$!A_n$ 组成的
+有限序列，其中对每个~$i \le n$，下列情形之一成立：
+\begin{enumerate}
+\item $!A_i \in \Gamma$；或者
+\item $!A_i$ 是一个公理；或者
+\item $!A_i$ 由某些~$!A_j$ 与~$!A_k$ 通过肯定前件式推出，其中
+  $j < i$、$k < i$；也就是说，$!A_k \ident !A_j \lif !A_i$。
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[公理]
+直觉主义命题逻辑的\emph{公理}集~$\PAx$，由具有下列形式的所有!!{formula}组成：
+\begin{align}
+  & (!A \land !B) \lif !A \ollabel{ax:land1}\\
+  & (!A \land !B) \lif !B \ollabel{ax:land2}\\
+  & !A \lif (!B \lif (!A \land !B)) \ollabel{ax:land3}\\
+  & !A \lif (!A \lor !B) \ollabel{ax:lor1}\\
+  & !A \lif (!B \lor !A) \ollabel{ax:lor2}\\
+  & (!A \lif !C) \lif ((!B \lif !C) \lif ((!A \lor !B) \lif !C)) \ollabel{ax:lor3}\\
+  & !A \lif (!B \lif !A) \ollabel{ax:lif1}\\
+  & (!A \lif (!B \lif !C)) \lif ((!A \lif !B) \lif (!A \lif !C)) \ollabel{ax:lif2}\\
+  & \lfalse \lif !A \ollabel{ax:lfalse1}
+\end{align}
+\end{defn}
+
+\begin{defn}[!!^{derivability}]
+如果存在一个从~$\Gamma$ 出发、以~$!A$ 结尾的!!a{derivation}，就称
+!!a{formula}~$!A$ \emph{!!{derivable}}于~$\Gamma$，记作
+$\Gamma \Proves !A$。
+\end{defn}
+
+\begin{defn}[定理]
+如果存在一个从空集出发得到~$!A$ 的!!a{derivation}，就称!!a{formula}~$!A$
+为\emph{定理}。如果~$!A$ 是定理，记作~$\Proves !A$；如果不是，记作
+$\Proves/ !A$。
+\end{defn}
+
+\begin{prop}
+  如果在直觉主义逻辑的公理化!!{derivation}系统中~$\Gamma \Proves !A$，
+  那么在经典逻辑中也有~$\Gamma \Proves !A$。特别地，如果~$!A$ 是直觉主义
+  定理，它也是经典定理。
+\end{prop}
+
+\begin{proof}
+  每个直觉主义公理（intuitionistic axiom）也都是经典公理，所以直觉主义逻辑中的每个!!{derivation}
+  也都是经典逻辑中的!!a{derivation}。
+\end{proof}
+
+\end{document}

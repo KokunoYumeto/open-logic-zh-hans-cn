@@ -1,0 +1,53 @@
+% Part: first-order-logic 
+% Chapter: axiomatic-deduction 
+% Section: deduction-theorem-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{axd}{ddq}
+
+\olsection{含量词的演绎定理}
+
+\begin{thm}[演绎定理]
+\ollabel{thm:deduction-thm-q} 若 $\Gamma \cup \{!A\} \Proves !B$，则
+$\Gamma \Proves !A \lif !B$。
+\end{thm}
+
+\begin{proof}
+仍按从 $\Gamma \cup \{!A\}$ 出发的 $!B$ 的!!{derivation}长度作归纳。
+
+归纳基的证明与~\olref[ded]{thm:deduction-thm} 的证明相同。
+
+在归纳步骤中，再设从 $\Gamma \cup \{!A\}$ 出发的 $!B$ 的!!{derivation}以一步
+~$!B$ 结束，该步由某条推理规则得到论证。若这条规则是肯定前件式，就按
+\olref[ded]{thm:deduction-thm} 的证明处理。若规则是 \QR，则
+$!B \ident !C \lif \lforall[x][!D(x)]$，并且形如 $!C \lif !D(a)$ 的
+!!a{formula}已在!!{derivation}的前面出现，其中 $a$ 不出现在~$!C$、$!A$ 或
+~$\Gamma$ 中。因此有
+\begin{align*}
+  \Gamma \cup \{!A\} & \Proves !C \lif !D(a),\\
+  \intertext{归纳假设适用，即有}
+    \Gamma & \Proves !A \lif (!C \lif !D(a)).\\
+  \intertext{由}
+  & \Proves (!A \lif (!C \lif !D(a))) \lif ((!A \land !C) \lif !D(a))\\
+  \intertext{以及肯定前件式，得到}
+  \Gamma & \Proves (!A \land !C) \lif !D(a).\\
+  \intertext{由于特征变元条件仍成立，可以在此!!{derivation}后添加一步并以 \QR 论证，得到}
+    \Gamma & \Proves (!A \land !C) \lif \lforall[x][!D(x)].\\
+    \intertext{又有}
+    & \Proves ((!A \land !C) \lif \lforall[x][!D(x)]) \lif (!A \lif (!C \lif \lforall[x][!D(x)])),\\
+    \intertext{故由肯定前件式，}
+    \Gamma & \Proves !A \lif (!C \lif \lforall[x][!D(x)]),
+\end{align*}
+也就是说，$\Gamma \Proves !A \lif !B$。
+
+当 $!B$ 由规则 \QR{} 得到论证、但形如 $\lexists[x][!D(x)] \lif !C$ 时，留作习题。
+\end{proof}
+
+\begin{prob}
+  补全 \olref[fol][axd][ddq]{thm:deduction-thm-q} 的证明。
+\end{prob}
+
+\end{document}

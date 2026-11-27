@@ -1,0 +1,66 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: compactness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sol}{met}{com}
+
+\olsection{二阶逻辑不紧致}
+
+\begin{explain}
+若句子集~$\Gamma$ 的每个有限子集都可满足，就称~$\Gamma$
+\emph{有限可满足}。一阶逻辑具有如下性质：若!!{sentence}集~$\Gamma$
+有限可满足，则它本身可满足。这个性质称为\emph{紧致性}。它还有一个用蕴涵
+表述的等价版本：若~$\Gamma\Entails !A$，则存在某个有限子集
+$\Gamma_0\subseteq\Gamma$，已经有~$\Gamma_0\Entails !A$。在这个版本中，
+紧致性是完备性定理的直接推论：若~$\Gamma\Entails !A$，由完备性有
+$\Gamma\Proves !A$；但一个!!{derivation}只能使用~$\Gamma$ 中有限多个
+!!{sentence}。
+
+紧致性对二阶逻辑不成立。存在有限可满足但不可满足的二阶!!{sentence}集；
+也存在蕴涵某个~$!A$、却没有任何有限子集蕴涵~$!A$ 的二阶句子集。
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:sol-not-compact}
+二阶逻辑不紧致（noncompact）。
+\end{thm}
+
+\begin{proof}
+回忆，
+\[
+\fn{Inf}\ident
+\lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)]
+  \lif\eq[x][y])]]
+  \land\lexists[y][\lforall[x][\eq/[y][u(x)]]])]
+\]
+恰好在论域无限的!!a{structure}中得到满足。令~$!A^{\ge n}$ 为断言论域
+至少有~$n$ 个!!{element}的句子，例如
+\[
+!A^{\ge n}\ident
+\lexists[x_1][\dots\lexists[x_n][
+  \bigwedge_{1\le i<j\le n}\eq/[x_i][x_j]]].
+\]
+考虑!!{sentence}集
+\[
+\Gamma=\{\lnot\fn{Inf},!A^{\ge1},!A^{\ge2},!A^{\ge3},\dots\}.
+\]
+它有限可满足。事实上，对任意有限子集
+$\Gamma_0\subseteq\Gamma$，取~$k$ 不小于~$\Gamma_0$ 中出现的所有下标
+$n$；若~$\Domain{M}$ 有~$k$ 个!!{element}，则
+$\Sat{M}{\Gamma_0}$。但~$\Gamma$ 不可满足：若
+$\Sat{M}{\lnot\fn{Inf}}$，则~$\Domain{M}$ 必为有限集，设其大小为~$k$；
+于是~$\Sat/{M}{!A^{\ge k+1}}$。
+\end{proof}
+
+\begin{prob}
+给出集合~$\Gamma$ 与!!a{sentence}~$!A$ 的一个例子，使
+$\Gamma\Entails !A$，但对每个有限子集
+$\Gamma_0\subseteq\Gamma$ 都有~$\Gamma_0\Entails/ !A$。
+\end{prob}
+
+\end{document}
+

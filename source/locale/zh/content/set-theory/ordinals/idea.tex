@@ -1,0 +1,62 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{ordinals}{idea}	
+\olsection{序数的一般观念}
+
+考察按通常次序排列的自然数：
+\begin{center}
+	\begin{tikzpicture}
+	\foreach \x/\xtext in {0, 1, 2, 3, 4, 5}
+	{
+		\node (\x a) at (\x, 1) {\small{$\x$}};
+		\node (\x a) at (\x.5, 1) {\small{$<$}};
+	}
+	\node (ldots) at (6, 1) {\small{$\ldots$}};
+	\end{tikzpicture}
+\end{center}
+用术语说，这叫作一个 $\omega$-序列。事实上，集合层级各阶段的最初构造也
+反映了这种总体次序。不过，现在假设把 $0$ 移到序列末尾，使它位于所有其他
+数之后：
+\begin{center}
+	\begin{tikzpicture}
+	\foreach \x/\xtext in {1, 2, 3, 4, 5}
+	{
+		\node (\x a) at (\x, 1) {\small{$\x$}};
+		\node (\x a) at (\x.5, 1) {\small{$<$}};
+	}
+	\node (ldots) at (6, 1) {\small{$\ldots$}};
+	\node (bea) at (6.5, 1) {\small{$<$}};
+	\node (noa) at (7, 1) {\small{$0$}};
+	\end{tikzpicture}
+\end{center}
+这里的实体没有改变，排列方式却有根本差异：第一种次序没有最后一个元素，
+新次序则有。事实上，新次序由一个实体的 $\omega$-序列
+（$1,2,3,4,5,\ldots$）再接上一个实体构成。它是一个 $\omega+1$-序列。
+
+只用这些实体，还能生成更多类型的次序。例如，先按自然次序排列所有偶数，
+再按自然次序排列所有奇数：
+\begin{center}
+	\begin{tikzpicture}
+	\node(a1) at (1,1) {\small{$0$}};
+	\node(a2) at (1.5,1) {\small{$<$}};
+	\node(a3) at (2,1) {\small{$2$}};
+	\node(a4) at (2.5,1) {\small{$<$}};
+	\node(a5) at (3,1) {\small{$4$}};
+	\node(a6) at (3.5,1) {\small{$<$}};
+	\node(dots) at (4,1) {\small{$\ldots$}};
+	\node(aaoe) at (4.5,1) {\small{$<$}};
+	\node(b1) at (5,1) {\small{$1$}};
+	\node(b2) at (5.5,1) {\small{$<$}};
+	\node(b3) at (6,1) {\small{$3$}};
+	\node(b4) at (6.5,1) {\small{$<$}};
+	\node(b5) at (7,1) {\small{$\ldots$}};
+	\end{tikzpicture}
+\end{center}
+这是一个 $\omega$-序列再接上另一个 $\omega$-序列，即
+$\omega+\omega$-序列。
+
+还可以继续构造下去。但我们想要的是一种理解这些\emph{次序}说法的一般方法。
+
+\end{document}

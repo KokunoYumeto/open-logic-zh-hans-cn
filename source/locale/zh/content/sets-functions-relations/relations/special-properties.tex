@@ -1,0 +1,75 @@
+% Part: sets-functions-relations
+% Chapter: relations
+% Section: special-properties
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{rel}{prp}
+\olsection{关系的特殊性质}
+
+\begin{intro}
+有些关系十分常见，因而有了专门名称。例如，$\le$ 和~$\subseteq$ 在各自的
+论域（domain）上以相似方式联系对象（对~$\le$ 可以取论域 $\Nat$，对~$\subseteq$
+可以取论域 $\Pow{A}$）。为了准确说明这些关系何处相似、何处不同，我们按照
+关系可能具有的若干特殊性质对它们分类。事实证明，其中一些性质及其组合尤其
+重要，由此得到序和等价关系（equivalence relation）。
+\end{intro}
+
+\begin{defn}[自反性]
+关系 $R\subseteq A^2$ 是\emph{自反的}（reflexive），当且仅当对每个 $x\in A$，都有
+$Rxx$。
+\end{defn}
+
+\begin{defn}[传递性]
+关系 $R\subseteq A^2$ 是\emph{传递的}（transitive），当且仅当只要 $Rxy$ 和 $Ryz$
+成立，$Rxz$ 也成立。
+\end{defn}
+
+\begin{defn}[对称性]
+关系~$R\subseteq A^2$ 是\emph{对称的}（symmetric），当且仅当只要 $Rxy$ 成立，
+就有~$Ryx$ 成立。
+\end{defn}
+
+\begin{defn}[反对称性]
+关系~$R\subseteq A^2$ 是\emph{反对称的}（anti-symmetric），当且仅当只要 $Rxy$ 和 $Ryx$
+同时成立，就有 $x=y$（换言之，若 $x\neq y$，则 $\lnot Rxy$ 或
+$\lnot Ryx$）。
+\end{defn}
+
+\begin{explain}
+在对称关系中，$Rxy$ 与 $Ryx$ 总是同时成立，或者都不成立。在反对称关系中，
+$Rxy$ 与 $Ryx$ 能够同时成立的唯一情形是 $x=y$。注意，这并不\emph{要求}
+$x=y$ 时 $Rxy$ 和 $Ryx$ 一定成立，只是没有排除这种可能。因此，反对称关系
+可以是自反的，但并非每个反对称关系都是自反的。还要注意，反对称与仅仅不是
+对称是两个不同条件。事实上，一个关系可以同时既对称又反对称，例如恒等关系
+就是如此。
+\end{explain}
+
+\begin{defn}[连通性]
+关系 $R\subseteq A^2$ 是\emph{连通的}（connected），如果对所有 $x,y\in A$，只要
+$x\neq y$，就有 $Rxy$ 或~$Ryx$。
+\end{defn}
+
+\begin{prob}
+分别给出满足以下条件的关系实例：（a）自反且对称，但不传递；（b）自反且
+反对称；（c）反对称且传递，但不自反；（d）自反、对称且传递。不得使用数或
+集合上的关系。
+\end{prob} 
+ 
+\begin{defn}[反自反性]
+关系 $R\subseteq A^2$ 称为\emph{反自反的}，如果对所有 $x\in A$，
+$Rxx$ 都不成立。
+\end{defn}
+
+\begin{defn}[非对称性]
+关系 $R\subseteq A^2$ 称为\emph{非对称的}（asymmetric），如果不存在 $x,y\in A$，
+使 $Rxy$ 与~$Ryx$ 同时成立。
+\end{defn}
+
+注意，若 $A\neq\emptyset$，则 $A$ 上的反自反关系都不是自反的，并且 $A$
+上的每个非对称关系也都是反对称的。然而，确有 $R\subseteq A^2$ 既不自反也
+不反自反，也确有反对称关系不是非对称关系。
+
+\end{document}

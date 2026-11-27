@@ -1,0 +1,70 @@
+% Part: intuitionistic-logic
+% Chapter: semantics
+% Section: relational-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{int}{sem}{rel}
+
+\olsection{\usetoken{P}{relational model}}
+
+为了给直觉主义命题逻辑规定精确的语义，必须定义什么算作模型，以便相对于模型
+评价!!{formula}。有了这种定义，也就能定义有效性和蕴涵等语义概念。这样的一种
+语义由!!{relational model}给出。
+
+\begin{defn}
+  直觉主义命题逻辑的!!^a{relational model}是三元组
+  $\mModel{M} = \tuple{W, R, V}$，其中
+  \begin{enumerate}
+  \item $W$ 是非空集；
+  \item $R$ 是~$W$ 上的偏序（即自反、反对称且传递的二元关系）；
+  \item $V$ 是一个函数，它把~$W$ 的一个子集指派给每个
+    !!{propositional variable}~$p$；并且
+  \item $V$ 相对于~$R$ 单调；也就是说，如果~$w \in V(p)$ 且~$Rww'$，
+    那么~$w' \in V(p)$。
+  \end{enumerate}
+\end{defn}
+
+\begin{defn}\ollabel{defn:true-at-w}
+  “$!A$ \emph{在~$\mModel{M}$ 的~$w$ 处为真}”这一概念，记作
+  $\mSat{M}{!A}[w]$，按如下方式归纳定义：
+  \begin{enumerate}
+  \item \indcase{!A}{p}{$\mSat{M}{\indfrm}[w]$ 当且仅当~$w \in V(p)$。}
+  \item \indcase{!A}{\lfalse}{$\mSat{M}{\indfrm}[w]$ 不成立。}
+  \item \indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ 当且仅当不存在满足
+    $Rww'$ 且使~$\mSat{M}{!B}[w']$ 成立的~$w'$。}
+  \item \indcase{!A}{!B \land !C}{$\mSat{M}{\indfrm}[w]$ 当且仅当
+    $\mSat{M}{!B}[w]$ 且~$\mSat{M}{!C}[w]$。}
+  \item \indcase{!A}{!B \lor !C}{$\mSat{M}{\indfrm}[w]$ 当且仅当
+    $\mSat{M}{!B}[w]$ 或~$\mSat{M}{!C}[w]$ 成立（也可以二者都成立）。}
+  \item \indcase{!A}{!B \lif !C}{$\mSat{M}{\indfrm}[w]$ 当且仅当对每个满足
+    $Rww'$ 的~$w'$，$\mSat{M}{!B}[w']$ 不成立或者
+    $\mSat{M}{!C}[w']$ 成立}（也可以二者都成立）。
+  \end{enumerate}
+  如果~$\mSat{M}{!A}[w]$ 不成立，就记作~$\mSat/{M}{!A}[w]$。如果
+  $\Gamma$ 是!!{formula}集，那么~$\mSat{M}{\Gamma}[w]$ 表示对每个
+  $!B \in \Gamma$ 都有~$\mSat{M}{!B}[w]$。
+\end{defn}
+
+\begin{prob}
+  证明：按照~\olref[int][sem][rel]{defn:true-at-w}，
+  $\mSat{M}{\lnot !A}[w]$ 当且仅当~$\mSat{M}{!A \lif \lfalse}[w]$。
+\end{prob}
+
+\begin{prop}\ollabel{prop:true-monotonic}
+  世界处的真相对于~$R$ 单调；也就是说，如果~$\mSat{M}{!A}[w]$ 且
+  $Rww'$，那么~$\mSat{M}{!A}[w']$。
+\end{prop}
+
+\begin{proof}
+  练习。
+\end{proof}
+
+\begin{prob}
+  证明~\olref[int][sem][rel]{prop:true-monotonic}。
+\end{prob}
+
+\end{document}
+

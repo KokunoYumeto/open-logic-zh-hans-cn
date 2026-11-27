@@ -1,0 +1,73 @@
+% Part: lambda-calculus
+% Chapter: church-rosser
+% Section: definitions-and-properties
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{cr}{dap}
+
+\olsection{定义与性质}
+
+本章引入 Church--Rosser 性质，并说明与之有关的一些常用性质。
+
+\begin{defn}[Church--Rosser 性质，CR]
+  称项上的关系~$\xredone$ 满足\emph{Church--Rosser 性质}，当且仅当：只要
+  $M \xredone P$ 且~$M \xredone Q$，就存在某个~$N$，使
+  $P \xredone N$ 且~$Q \xredone N$。
+\end{defn}
+
+可以把 lambda 演算看作一种计算模型：处于范式的项是“值”，项上的归约关系是
+“计算规则”。Church--Rosser 性质断言，即使一项计算有不止一种继续进行的方式，
+表达式的值仍然只有一个。
+
+举一个初等代数中的例子：计算~$4 \times (1+2)+3$ 的方式不止一种。若先把
+$1+2$ 算成~$3$，就可将其化为~$4\times3+3$；若先对
+$4\times(1+2)$ 使用分配律，就可将其化为~$4\times1+4\times2+3$。
+不过，这两个结果都能进一步化为~$12+3$。
+
+若令~$\xredone$ 表示~$\beta$-归约，就很容易看出 Church--Rosser 性质有如下
+推论：一个项若有范式，则该范式唯一。事实上，设~$M$ 可归约到~$P$ 和~$Q$，
+而二者都是范式。由 Church--Rosser 性质，存在某个~$N$，使~$P,Q$ 都可归约
+到~$N$。由于~$P,Q$ 是范式，从它们到~$N$ 的归约只能是平凡归约；换言之，
+$P,Q,N$ 三者相同。这就说明了为什么可以谈论一个项的\emph{唯一}范式。
+
+因此，把 lambda 演算看作计算模型时，可以把一项的范式看成从该项出发进行计算的
+“最终结果”。上面的推论说明，计算若有最终结果，则这个结果只有一个；正如计算
+$4\times(1+2)+3$ 的结果只有一个，即~$15$。
+
+\begin{thm} \ollabel{thm:str}
+  若关系~$\xredone$ 满足 Church--Rosser 性质，而~$\xred$ 是包含
+  $\xredone$ 的最小传递关系，则~$\xred$ 也满足 Church--Rosser 性质。
+\end{thm}
+
+\begin{proof}
+  设
+  \begin{align*}
+    M & \xredone P_1 \xredone \dots \xredone P_m \text{，且}\\
+    M & \xredone Q_1 \xredone \dots \xredone Q_n.
+  \end{align*}
+  其中~$P_m=P$ 且~$Q_n=Q$。构造一个由项组成的网格~$N$ 来证明定理；其高度
+  为~$m+1$，宽度为~$n+1$。以~$N_{i,j}$ 表示第~$i$ 行、第~$j$ 列的项。
+  
+  构造~$N$，使~$N_{i,j}\xredone N_{i+1,j}$ 且
+  $N_{i,j}\xredone N_{i,j+1}$。定义如下：
+  \begin{align*}
+    N_{0,0} &= M \\
+    N_{i,0} &= P_i && \text{若 } 1 \le i \le m \\
+    N_{0,j} &= Q_j && \text{若 } 1 \le j \le n \\
+  \intertext{而在其余情形下：}
+    N_{i,j} &= R
+  \end{align*}
+  其中~$R$ 是满足~$N_{i-1,j}\xredone R$ 且
+  $N_{i,j-1}\xredone R$ 的项。两个前驱都由~$N_{i-1,j-1}$ 经
+  $\xredone$ 得到，故由~$\xredone$ 的 Church--Rosser 性质，这样的项总是
+  存在。
+
+  现在有~$N_{m,0}\xredone\dots\xredone N_{m,n}$ 和
+  $N_{0,n}\xredone\dots\xredone N_{m,n}$。注意~$N_{m,0}=P$ 且
+  $N_{0,n}=Q$。由~$\xred$ 的定义，定理得证。
+\end{proof}
+
+\end{document}

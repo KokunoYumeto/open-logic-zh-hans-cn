@@ -1,0 +1,115 @@
+% Part: model-theory
+% Chapter: interpolation
+% Section: separation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mod}{int}{sep}
+
+\olsection{\printtoken{P}{sentence}的分离}
+
+在证明插值定理之前，需要先作一些准备。$!A$ 与 $!B$ 的插值式是一个
+!!a{sentence}~$!C$，满足 $!A \Entails !C$ 且 $!C \Entails !B$。
+由逆否，后一条件成立当且仅当 $\lnot !B \Entails \lnot !C$。具有此性质的
+!!^a{sentence}~$!C$ 称为\emph{分离}（separate） $!A$ 与 $\lnot !B$。因此，寻找
+$!A$ 与 $!B$ 的插值式，等价于寻找一个分离 $!A$ 与 $\lnot !B$ 的
+!!a{sentence}。一如往常，考察一个推广会很有用：用一个句子分离两个
+!!{sentence}\emph{集}。
+
+\begin{defn}
+句子~$!C$ \emph{分离}句子集 $\Gamma$ 与 $\Delta$，当且仅当
+$\Gamma \Entails !C$ 且 $\Delta \Entails \lnot !C$。若不存在这样的
+!!{sentence}，则称 $\Gamma$ 与 $\Delta$ \emph{不可分离}（inseparable）。
+\end{defn}
+
+$\Gamma$、$\Delta$ 和~$!C$ 的模型类之间的包含关系如下图所示：
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[node distance=2cm, auto, thick]
+    \draw [rounded corners] (0,0) -- (6,0) -- (6,3) -- (0,3) --  cycle;
+    \draw (1.5,1.5) circle (0.9cm);
+    \draw (4.5,1.5) circle (0.9cm);
+    \path node at (1.5,1.5) {\Large $\Gamma$};
+    \path node at (4.5,1.5) {\Large $\Delta$};
+    \path node at (0.4,2.6) {\Large $\formula{C}$};
+    \path node at (3.4,0.4) {\Large $\lnot \formula{C}$};
+    \draw (2.5,0) .. controls (2.5,1.5) and (3.5,1.5) .. (3.5,3);
+  \end{tikzpicture}
+  \caption{$!C$ 分离 $\Gamma$ 与 $\Delta$}
+  \ollabel{fig:sep}
+\end{figure}
+
+
+\begin{lem}\ollabel{lem:sep1}
+设 $\Lang{L}_0$ 是这样的语言：它恰好含有在 $\Gamma$ 与 $\Delta$ 中
+都出现的每个!!{constant}、!!{function}和!!{predicate}（$\doteq$ 除外）；
+再向其中加入无穷多个新!!{constant} $\Obj c_n$（$n \ge 0$），得到
+$\Lang{L}'_0$。若 $\Gamma$ 与 $\Delta$ 在 $\Lang{L}_0$ 中不可分离，
+则它们在 $\Lang{L}'_0$ 中也不可分离。
+\end{lem}
+
+\begin{proof}
+用反证法。反设 $\Gamma$ 与 $\Delta$ 在 $\Lang{L}'_0$ 中可分离。
+则对某个 $!C \in \Lang{L}_0$，有
+$\Gamma \Entails \Subst{!C}{c}{x}$ 且
+$\Delta \Entails \lnot \Subst{!C}{c}{x}$（其中~$c$ 是一个新
+!!{constant}；$!C$ 含有不止一个这种新!!{constant}的情形类似）。
+由紧致性，存在 $\Gamma$ 的\emph{有限}子集~$\Gamma_0$ 与
+$\Delta$ 的\emph{有限}子集~$\Delta_0$，使得
+$\Gamma_0 \Entails \Subst{!C}{c}{x}$ 且
+$\Delta_0 \Entails \lnot \Subst{!C}{c}{x}$。令 $!G$ 为
+$\Gamma_0$ 中所有!!{formula}的合取，$!H$ 为 $\Delta_0$ 中所有
+!!{formula}的合取。则
+\begin{align*}
+  {!G} & \Entails \Subst{!C}{c}{x}, & {!H} \Entails \lnot \Subst{!C}{c}{x}.
+\end{align*}
+由前一后承关系和全称概括（generalization），$!G \Entails \lforall[x][!C]$；由后一
+后承关系和逆否，$\Subst{!C}{c}{x} \Entails \lnot !H$，从而还有
+$\lforall[x][!C] \Entails \lnot !H$。再次取逆否，得到
+$!H \Entails \lnot \lforall[x][!C]$。由单调性，
+\begin{align*}
+  \Gamma &\Entails \lforall[x][!C], &
+  \Delta & \Entails \lnot \lforall[x][!C].
+\end{align*}
+故 $\lforall[x][!C]$ 在 $\Lang{L}_0$ 中分离 $\Gamma$ 与 $\Delta$。
+\end{proof}
+
+\begin{lem}\ollabel{lem:sep2}
+设 $\Gamma \cup \{ \lexists[x][!S] \}$ 与 $\Delta$ 不可分离，且
+$c$ 是不出现在 $\Gamma$、$\Delta$ 或 $!S$ 中的新!!{constant}。
+则 $\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ 与
+$\Delta$ 也不可分离。
+\end{lem}
+
+\begin{proof}
+反设 $!C$ 分离
+$\Gamma \cup \{\lexists[x][!S], \Subst{!S}{c}{x}\}$ 与 $\Delta$，
+而 $\Gamma \cup \{\lexists[x][!S]\}$ 与 $\Delta$ 同时又不可分离。
+分两种情形：
+\begin{enumerate}
+\item $c$ 不出现在 $!C$ 中。此时
+  $\Gamma \cup \{\lexists[x][!S], \lnot!C \}$ 可满足（否则 $!C$
+  就会分离 $\Gamma \cup \{\lexists[x][!S]\}$ 与 $\Delta$）。加入
+  $\Subst{!S}{c}{x}$ 后，它仍可满足，所以 $!C$ 终究不能分离
+  $\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ 与
+  $\Delta$。
+\item $c$ 出现在 $!C$ 中，因而 $!C$ 可写成
+  $\Subst{!C}{c}{x}$ 的形式。于是
+  \[
+  \Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}\}
+  \Entails \Subst{!C}{c}{x}.
+  \]
+  由演绎定理和全称概括，
+  $\Gamma, \lexists[x][!S] \Entails
+  \lforall[x][(!S \lif !C)]$，最终得到
+  $\Gamma \cup \{ \lexists[x][!S] \} \Entails
+  \lexists[x][!C]$。另一方面，
+  $\Delta \Entails \lnot \Subst{!C}{c}{x}$，再由全称概括，
+  $\Delta \Entails \lnot \lexists[x][!C]$。所以
+  $\Gamma \cup \{\lexists[x][!S]\}$ 与 $\Delta$ 可分离，矛盾。
+\end{enumerate}
+\end{proof}
+
+\end{document}

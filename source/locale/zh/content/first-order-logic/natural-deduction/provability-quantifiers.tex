@@ -1,0 +1,58 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: provability-quantifiers
+
+% verification of properties of provability needed for maximally
+% consistent sets in the completeness chapter.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{ntd}{qpr}
+
+\olsection{\usetoken{S}{derivability}与量词}
+
+\begin{explain}
+  完备性定理还要求自然演绎规则能够给出本节关于~$\Proves$ 所建立的事实。
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:strong-generalization} 若常元 $c$ 不出现在 $\Gamma$ 或 $!A(x)$ 中，
+且 $\Gamma \Proves !A(c)$，则 $\Gamma \Proves \lforall[x][!A(x)]$。
+\end{thm}
+
+\begin{proof}
+令 $\delta$ 为从 $\Gamma$ 得到 $!A(c)$ 的一个!!{derivation}。添加一次
+\Intro{\lforall} 推理，即得到 $\lforall[x][!A(x)]$ 的一个!!{derivation}。
+由于 $c$ 不出现在 $\Gamma$ 或 $!A(x)$ 中，特征变元条件得到满足。
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
+
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$.}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{下式是从~$!A(t)$ 得到~$\lexists[x][!A(x)]$ 的一个!!{derivation}：
+\begin{prooftree}
+\AxiomC{$!A(t)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!A(x)]$}
+\end{prooftree}}{}
+
+\tagitem{prvAll}{下式是从~$\lforall[x][!A(x)]$ 得到~$!A(t)$ 的一个!!{derivation}：
+\begin{prooftree}
+\AxiomC{$\lforall[x][!A(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!A(t)$}
+\end{prooftree}}{}
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

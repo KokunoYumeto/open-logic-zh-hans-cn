@@ -1,0 +1,320 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: reductions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{nor}{red}
+
+\olsection{归约转换}
+
+若 \Log{N1i} 中某个!!a{proof}里的切割长度为~$1$，它就是只含一个
+!!{formula}出现的段，而这个!!{formula}既是某个!!a{introduction}推理的
+结论，又是某个!!a{elimination}推理的大前提。在正规化证明中，把一个
+子!!{proof}（它终止于这样一对!!{introduction}/!!{elimination}推理）
+换成一个消除了这对推理的新!!{proof}，便“归约”了这种切割。这样的替换可能产生新切割；
+但可以看出，新切割的秩低于被归约切割的秩。因此，新!!{proof}的切割长度
+或者更短（因为一个长度为~$1$ 的最大秩切割已被消除），或者其切割秩降低
+（如果所讨论的最大秩切割是该!!{proof}中唯一的最大秩切割）。
+
+例如，若所涉及的推理是 \Intro{\lif} 和 \Elim{\lif}，
+$!A \ident !B \lif !C$，并且有一个子!!{proof}~$\delta_1$ 终止于：
+\[
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$!C$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\]
+为消除这个切割，在~$\delta$ 中用下式替换子证明~$\delta_1$：
+\[
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{$\Subst{\delta_2}{\delta_3}{!B^x}$}
+\DeduceC{$!C$}
+\DisplayProof
+\]
+$\Subst{\delta_2}{\delta_3}{!B^x}$ 表示如下!!{proof}：在~$\delta_2$ 中，
+用整个!!{proof}~$\delta_3$ 替换每个带标签~$x$ 的假设~$!B$。这个
+!!{proof}不再有带标签~$x$ 的~$!B$ 形未解除假设。它也没有其他带标签
+$x$ 的假设，因为仍按通常约定，两个不同的!!{formula}不会以同一标签作为
+假设出现。因此，新!!{proof}与~$\delta_1$ 有相同的未解除假设；
+$\delta_2$ 中解除假设的每条推理，在
+$\Subst{\delta_2}{\delta_3}{!B^x}$ 中仍解除相同的假设；$\delta_3$ 中
+解除假设的每条推理则可能出现多个复制件，并在
+$\Subst{\delta_2}{\delta_3}{!B^x}$ 中解除各自对应的假设。
+
+完全位于 $\delta_2$ 或~$\delta_3$ 内的任何切割，以及在~$\delta$ 中
+完全位于~$\delta_1$ 外的任何切割，都保持不变：它仍涉及相同的
+!!{formula}，经过相同的推理，因而它的秩和长度尤其与~$\delta$ 中对应
+切割的秩和长度相同。我们消除了一个长度为~$1$ 的最大秩切割，所以或者
+缩短了切割长度，或者降低了切割秩（后一情形发生在~$\delta$ 的切割长度
+原为~$1$ 且这是唯一最大秩切割时）。
+
+不过，可能发生两种情况：
+\begin{enumerate}
+  \item 用~$\delta_3$ 替换所有假设~$!B^x$，会把~$\delta_3$ 中的所有
+  切割复制多份。若其中有些是最大秩切割，新!!{proof}的切割长度就可能
+  大于旧!!{proof}的切割长度。必须保证这种情况不会发生。为此，只对
+  \emph{最右的}最大秩切割（rightmost maximal-rank cut）应用归约转换（reduction conversion）；也就是说，在~$\delta$ 中，
+  从被归约切割向右经过的任何分支上都不得有最大秩切割。若~$\delta_3$
+  中有最大秩切割，它就位于此处被归约切割的右边，于是我们处理的便不是
+  最右切割。始终选择最右切割，就能保证或者缩短!!{proof}的切割长度，
+  或者甚至降低其切割秩。
+  \item 若~$\delta_2$ 中的某个假设~$!B^x$ 是某条!!a{elimination}推理的
+  大前提，而~$\delta_3$ 的最后一步推理是 \Elim{\lor}、
+  \Elim{\lexists} 或某条!!a{introduction}推理，那么在该假设处把
+  $\delta_3$ 嫁接到~$\delta_2$ 上，就产生了一个新切割。原来在
+  $\delta_2$ 中只是一个假设的东西，现在或者成为长度为~$1$ 的切割
+  （某条!!a{introduction}推理的结论兼某条!!a{elimination}推理的大前提），
+  或者成为某个切割段的最后一个!!{formula}出现（某条!!a{elimination}
+  推理的大前提兼 \Elim{\lor} 或 \Elim{\lexists} 的结论）。若~$B^x$
+  是 \Elim{\lor} 或 \Elim{\lexists} 的次前提，它原本已经是某个段，
+  也可能是某个切割段的第一个!!{formula}出现。在新!!{proof}中，该段现在
+  可能更长。不过要注意，构成这个新切割或既有切割段的!!{formula}是~$!B$，
+  而 $\depth{!B} < \depth{!B \lif !C}$。所以，尽管我们可能增加了切割，
+  或者增加了某些切割的长度，其中没有一个是最大秩切割。因此，我们或者
+  降低了切割秩，或者在仍有同秩切割时缩短了切割长度。
+\end{enumerate}
+
+归约长度为~$1$ 的切割这一过程称为\emph{归约转换}（或\emph{绕行转换}（detour conversion））。
+若干规则对的转换模式见 \olref{tab:reduction-conversions}。
+（其余情形留作练习。）
+
+\begin{table}
+\begin{multline*}
+\bottomAlignProof
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!C$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\quad \longrightarrow\quad
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{$\Subst{\delta_2}{\delta_3}{!B^x}$}
+\shortDeduce
+\DeduceC{$!C$}
+\DisplayProof}
+\\[4ex]
+\shoveleft{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!C$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\DisplayProof}\qquad
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!C$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!C$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!C$}
+\DisplayProof}
+\\[4ex]
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{\Intro{\lor}[1]}
+\UnaryInfC{$!B \lor !C$}
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!D$}
+\AxiomC{$\Discharge{!C}{y}$}
+\RightLabel{$\delta_4$}
+\shortDeduce
+\DeduceC{$!D$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!D$}
+\DisplayProof
+\quad \longrightarrow\quad
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{$\Subst{\delta_3}{\delta_2}{!B^x}$}
+\shortDeduce
+\DeduceC{$!D$}
+\DisplayProof}
+\\[2ex]
+\shoveleft{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B(c)$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\Subst{\delta_2}{t}{c}$}
+\shortDeduce
+\DeduceC{$!B(t)$}
+\DisplayProof}
+\\[4ex]
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B(t)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{x}$}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!D$}
+\DischargeRule{\Elim{\lexists}}{x}
+\BinaryInfC{$!D$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B(t)$}
+\RightLabel{$\Subst{\Subst{\delta_3}{t}{c}}{\delta_2}{!B(t)^x}$}
+\shortDeduce
+\DeduceC{$!D$}
+\DisplayProof}
+\end{multline*}
+\caption{\Log{N1i} 的若干归约转换。}
+\ollabel{tab:reduction-conversions}
+\end{table}
+
+\begin{prob}
+给出 \Intro{\lnot} 后接 \Elim{\lnot} 时的归约转换。
+\end{prob}
+
+还有一种情形需要考虑。切割的定义包括如下情形：切割长度为~$1$，而~$!A$
+既是 \FalseInt{} 的结论，又是某条!!a{elimination}推理的大前提。这种
+情形的处理方式，与~$!A$ 是某条!!a{introduction}规则的结论时类似。例如，把
+\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\quad\text{替换为}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!C$}
+\DisplayProof
+\]
+在 $!A \ident (!B \lor !C)$ 或 $!A \ident \lexists[x][!B(x)]$ 的
+情形下必须稍加小心。例如，如果把
+\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!B \lor !C$}
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!D$}
+\AxiomC{$\Discharge{!C}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!D$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!D$}
+\DisplayProof
+\quad\text{替换为}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!D$}
+\DisplayProof
+\]
+就可能引入一个以~$!D$ 为切割!!{formula}的新切割，而不能保证
+$\depth{!D} < \depth{!B \lor !C}$！因此，此处必须采用与
+\Intro{\lor}/\Elim{\lor} 归约相同的办法，改用
+\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!B$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!D$}
+\DisplayProof
+\quad\text{或}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!C$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!D$}
+\DisplayProof
+\]
+
+\end{document}

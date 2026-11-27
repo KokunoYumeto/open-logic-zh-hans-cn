@@ -1,0 +1,65 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: minimization
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{int}{min}
+\olsection{\usetoken{S}{lambda definable}函数类对极小化封闭}
+
+\begin{lem}
+设~$f(x,y)$ 是!!{lambda definable}的。定义~$g$ 如下：
+\[
+g(x) \simeq \umin{y}{f(x,y)}.
+\]
+则~$g$ 是!!{lambda definable}的。
+\end{lem}
+
+\begin{proof}
+大致思路如下。给定~$x$ 后，我们将用不动点组合子（fixed-point combinator）~$Y$ 定义函数
+$h_x(n)$，它从~$n$ 开始搜索一个~$y$；此时~$g(x)$ 就是~$h_x(0)$。
+函数~$h_x$ 可以表示为下面这个不动点方程的解：
+\[
+h_x(n) \simeq
+\begin{cases}
+n & \text{若 $f(x,n)=0$，} \\
+h_x(n+1) & \text{否则。}
+\end{cases}
+\]
+
+下面给出细节。由假设，$f$ 是 lambda 可定义（lambda definable）的，故~$f$ 由某个项~$F$
+!!{lambda defined}。回想我们还有一个 lambda 项~$D$，满足
+$D(M,N,\bar{0})\red M$ 且~$D(M,N,\bar{1})\red N$。暂时固定~$x$；为了
+!!{lambda define}~$h_x$，我们要找出一个依赖于~$x$ 的项~$H$，使其满足
+\[
+H(\num{n}) \equiv D(\num{n}, H(S(\num{n})), F(x, \num{n})).
+\]
+可以用不动点组合子~$Y$ 做到这一点。先令~$U$ 为项
+\[
+\lambd[h][\lambd[z][D(z,(h(Sz)),F(x,z))]],
+\]
+再令~$H$ 为项~$YU$。注意，$H$ 中唯一的自由变量是~$x$。下面证明~$H$
+满足上述方程。
+
+由~$Y$ 的定义，
+\[
+H = YU \equiv U(YU) = U(H).
+\]
+特别地，对每个自然数~$n$，
+\begin{align*}
+H(\num{n}) & \equiv U(H, \num{n}) \\
+& \red D(\num{n}, H(S(\num{n})), F(x, \num{n})),
+\end{align*}
+正合所需。注意，在最后一行中以数码~$\num{m}$ 代入~$x$ 后：若
+$F(\num{m},\num{n})$ 归约到~$\num{0}$，整个表达式就归约到~$\num{n}$；
+若~$F(\num{m},\num{n})$ 归约到任何其他数码，整个表达式就归约到
+$H(S(\num{n}))$。
+
+最后，令~$G$ 为~$\lambd[x][H(\num 0)]$。于是~$G$ !!{lambda define}~$g$；
+换言之，对每个~$m$，若~$g(m)$ 有定义，则~$G(\num m)$ 归约到
+$\overline{g(m)}$；否则它没有范式。
+\end{proof}
+
+\end{document}

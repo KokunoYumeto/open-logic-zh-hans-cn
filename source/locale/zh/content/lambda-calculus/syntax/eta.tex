@@ -1,0 +1,78 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: eta
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{syn}{eta}
+\olsection{$\eta$-变换}
+
+$\lambda$-项上还有另一种关系。在\olref[fv]{sec}中曾使用例子
+$\lambd[x][(fx)]$；它接受一个自变量，并把~$f$ 应用于该自变量。换言之，它与
+$f$ 是同一个函数：$\lambd[x][(fx)]N$ 与~$fN$ 都归约到~$fN$。我们用
+$\eta$-归约（以及~$\eta$-扩张）表达这种思想。
+
+\begin{defn}[$\eta$-收缩，$\eredone$]
+  \ollabel{defn:beredone}
+  \emph{$\eta$-收缩}（$\eredone$）是满足下列条件的最小相容项关系：
+  \[
+    \lambd[x][M x] \eredone M \text{，条件是 } x \notin \FV{M}
+  \]
+\end{defn}
+
+\begin{defn}[$\beta\eta$-归约，$\bered$] \ollabel{defn:bered}
+  \emph{$\beta\eta$-归约}（$\bered$）是包含~$\bredone$ 与~$\eredone$ 的最小
+  自反、传递项关系，即除了自反性和传递性规则外，还有下面两条规则：
+  \begin{enumerate}
+  \item 若~$M\bredone N$，则~$M\bered N$。\ollabel{defn:bered3}
+  \item 若~$M\eredone N$，则~$M\bered N$。\ollabel{defn:bered4}
+  \end{enumerate}
+    
+\end{defn}
+
+\begin{defn}
+  以~$\eta$-变换规则扩充等价关系~$\equal$：
+  \[
+  \lambd[x][f x] \equal f \text{，其中 } x \notin \FV{f}
+  \]
+  并把扩充后的关系记作~$\equal[\eta]$。
+\end{defn}
+
+$\eta$-等价很重要，因为它与 lambda 项的外延性有关。
+
+\begin{defn}[外延性]
+  以~(\ext) 规则扩充等价关系~$\equal$：
+  \begin{center}
+  若~$Mx\equal Nx$，则~$M\equal N$，条件是~$x\notin\FV{MN}$。
+  \end{center}
+  并把扩充后的关系记作~$\equal[\ext]$。
+\end{defn}
+
+粗略地说，这条规则断言：把两个项看作函数时，若它们在同一自变量上的行为相同，
+就应当把它们视为相等。
+
+下面证明，$\eta$ 规则恰好给出外延性，不多也不少。
+
+\begin{thm}
+  $M\equal[\ext]N$ 当且仅当~$M\equal[\eta]N$。
+\end{thm}
+
+\begin{proof}
+  先证明~$\equal[\eta]$ 对外延性规则封闭。也就是说，\ext{} 规则不会给
+  $\equal[\eta]$ 增添任何东西。于是~$\equal[\eta]$ 包含~$\equal[\ext]$；
+  若~$M\equal[\ext]N$，就有~$M\equal[\eta]N$。
+
+  为证明~$\equal[\eta]$ 对~\ext{} 封闭，考察任意一次由~\ext{} 规则导出的
+  $M\equal N$；其前提是~$Mx\equal[\eta]Nx$。由~$\equal$ 的相容性规则，
+  $\lambd[x][Mx]\equal[\eta]\lambd[x][Nx]$；再在两端应用~$\eta$ 规则，
+  得~$M\equal[\eta]N$。
+
+  类似地，证明~$\eta$ 规则包含在~$\equal[\ext]$ 中。对任意满足
+  $x\notin\FV{M}$ 的~$\lambd[x][Mx]$ 与~$M$，都有
+  $(\lambd[x][Mx])x\equal[\ext]Mx$；由~\ext{} 规则即得
+  $\lambd[x][Mx]\equal[\ext]M$。
+\end{proof}
+
+\end{document}

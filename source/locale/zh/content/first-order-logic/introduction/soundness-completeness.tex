@@ -1,0 +1,52 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: soundness-completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{int}{scp}
+
+\olsection{可靠性与完备性}
+
+我们还会介绍一阶逻辑的!!{derivation}系统。逻辑学家发展了许多不同的
+!!{derivation}系统，但它们都定义了!!{sentence}之间同一个!!{derivability}
+关系。若存在某种得到精确定义的!!a{derivation}，就说~$\Gamma$
+\emph{!!{derive}}~$!A$，记作 $\Gamma \Proves !A$。!!^{derivation}总是符号的
+有限排列——可能是一列!!{sentence}，也可能是更复杂的结构。!!{derivation}
+系统的目的，是提供一种工具来判定某个集合~$\Gamma$ 是否语义蕴涵某个
+!!a{sentence}。为了实现这一目的，必须有 $\Gamma \Entails !A$ 当且仅当
+$\Gamma \Proves !A$。
+
+若 $\Gamma \Proves !A$ 而 $\Gamma \Entails !A$ 不成立，!!{derivation}系统
+就太强，证明了过多结论。“若 $\Gamma \Proves !A$，则
+$\Gamma \Entails !A$”这一性质称为\emph{可靠性}，是任何良好!!{derivation}
+系统的最低要求。另一方面，若 $\Gamma \Entails !A$ 而
+$\Gamma \Proves !A$ 不成立，!!{derivation}系统就太弱，证明得不够。
+“若 $\Gamma \Entails !A$，则 $\Gamma \Proves !A$”这一性质称为
+\emph{完备性}。可靠性通常比较容易证明（对归纳定义的!!{derivation}结构作
+归纳即可），而完备性较难证明。
+
+可靠性和完备性有许多重要推论。若!!{sentence}集~$\Gamma$ 能!!{derive}出
+矛盾（例如 $!A \land \lnot !A$），就称它\emph{不一致}。不一致的~$\Gamma$
+不可能有模型，因而不可满足。完备性给出其逆命题：任何不不一致的——也就是
+我们所谓\emph{一致的}——$\Gamma$ 都有模型。事实上，这与完备性等价，也是
+我们真正要证明的完备性形式。这是一个深刻而可能令人惊讶的结果：仅仅因为
+仅仅因为不能证明 $!A \land \lnot !A$ 是由~$\Gamma$ 推出的，就能保证存在!!a{structure}恰如
+~$\Gamma$ 所描述。因此完备性回答了：哪些!!{sentence}集有模型？答案是：
+恰好所有一致集。
+
+可靠性定理和完备性定理有两个重要推论：紧致性定理与勒文海姆--斯科伦定理。
+它们是模型论中的重要结果，可用来建立许多有趣结论。我们已经提到两个：
+一阶逻辑不能表达!!a{structure}的!!{domain}是有限的，也不能表达它是
+!!{nonenumerable}的。
+
+从历史上看，所有这些问题——如何定义一阶逻辑的句法和语义，如何定义良好的
+!!{derivation}系统，如何证明它们可靠且完备，以及如何弄清一阶语言能够与
+不能表达什么——都经过了漫长探索才得到正确处理。如今我们已经知道怎样做，
+但逐一梳理所有细节仍可能令人困惑且繁琐。然而这同样十分重要，因为这里为
+一阶逻辑形式语言发展出来的方法广泛应用于逻辑学、计算机科学和语言学。
+所以，从长远看，认真处理这些细节是值得的。
+
+\end{document}

@@ -1,0 +1,124 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: equivalence-S5
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{frd}{es5}
+
+\olsection{等价关系与~\Log{S5}}
+
+模态逻辑~\Log{S5} 可刻画为在所有全关系框架中有效的!!{formula}集；在这种
+框架中，每个世界（包括自身）都可从每个世界到达。此时，$\Box$ 对应必然性，
+$\Diamond$ 对应可能性：若~$!A$ 在\emph{每个}世界处为真，则~$\Box !A$
+为真；若~$!A$ 在\emph{某个}世界处为真，则~$\Diamond !A$ 为真。事实表明，
+\Log{S5} 也可刻画为在所有自反、对称且传递的框架中有效的!!{formula}集，
+也就是在所有\emph{等价关系}框架中有效的公式集。
+
+\begin{defn}
+  $W$ 上的二元关系~$R$ 是\emph{等价关系}，当且仅当它自反、对称且传递。
+  $W$ 上的关系~$R$ 是\emph{全关系}，当且仅当对所有~$u,v\in W$ 都有
+  $Ruv$。
+\end{defn}
+
+由于~\Ax{T}、\Ax{B} 与~\Ax{4} 分别刻画自反、对称与传递框架，可达关系为
+等价关系的框架，恰好是这三个!!{formula}都有效的框架。等价关系也能由其他
+!!{formula}组合刻画，因为我们用来定义等价关系的条件，与~$R$ 上其他熟悉
+条件的某些组合等价。
+
+\begin{prop}\ollabel{prop:equivalences}
+  下列条件等价：
+  \begin{enumerate}
+  \item $R$ 是等价关系；
+  \item $R$ 自反且为欧几里得的；
+  \item $R$ 串行、对称且为欧几里得的；
+  \item $R$ 串行、对称且传递。
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  练习。
+\end{proof}
+
+\begin{prob}
+  通过证明下列各项来证明~\olref[nml][frd][es5]{prop:equivalences}：
+  \begin{enumerate}
+  \item 若~$R$ 对称且传递，则它是欧几里得的。
+  \item 若~$R$ 自反，则它串行。
+  \item 若~$R$ 自反且为欧几里得的，则它对称。
+  \item 若~$R$ 对称且为欧几里得的，则它传递。
+  \item 若~$R$ 串行、对称且传递，则它自反。
+  \end{enumerate}
+  说明这些结论为何足以证明上述条件等价。
+\end{prob}
+
+\olref{prop:equivalences} 是~\olref[prf][prs]{prop:S5} 的语义对应物：它
+等价地刻画了可达关系~$R$ 为等价关系的框架之模态逻辑，也就是传统上所称的
+\Log{S5}。
+
+全关系与等价关系之间有什么联系？每个全关系都是等价关系，但显然并非每个
+等价关系都是全关系。不过，在所有全关系框架中有效的!!{formula}，恰好与在
+所有等价关系框架中有效的公式相同。
+
+\begin{prop}
+  设~$R$ 是等价关系，并对每个~$w\in W$ 把~$w$ 的\emph{等价类}定义为
+  $[w]=\{w'\in W:Rww'\}$。那么：
+  \begin{enumerate}
+  \item $w\in[w]$；
+  \item $R$ 在每个等价类~$[w]$ 上都是全关系；
+  \item 全部等价类把~$W$ 划分为两两不交且并集为~$W$ 的子集。
+  \end{enumerate}
+\end{prop}
+
+\begin{prop}\ollabel{prop:S5=univ}
+  !!^a{formula}~$!A$ 在所有~$R$ 为等价关系的框架
+  $\mModel{F}=\tuple{W,R}$ 中有效，当且仅当它在所有~$R$ 为全关系的框架
+  $\mModel{F}=\tuple{W,R}$ 中有效。因此，全关系框架的逻辑就是~\Log{S5}。
+\end{prop}
+
+\begin{proof}
+  容易验证，$W$ 上的全关系~$R$ 是等价关系。因此，若~$!A$ 在所有~$R$ 为
+  等价关系的框架中有效，它就在所有全关系框架中有效。反方向用逆否法。设
+  !!a{formula}~$!B$ 在模型~$\mModel{M}=\tuple{W,R,V}$ 的世界~$w$ 处
+  失败；该模型基于框架~$\tuple{W,R}$，且~$R$ 是~$W$ 上的等价关系。因此
+  $\mSat/{M}{!B}[w]$。如下定义模型~$\mModel{M'}=\tuple{W',R',V'}$：
+  \begin{enumerate}
+  \item $W'=[w]$；
+  \item $R'$ 是~$W'$ 上的全关系；
+  \item $V'(p)=V(p)\cap W'$。
+  \end{enumerate}
+  （因此，\olref{fig:partition} 中的阴影区域表示~$\mModel{M'}$ 的世界集
+  $W'$。）容易看出，$R$ 与~$R'$ 在~$W'$ 上一致。然后对!!{formula}作归纳
+  可证：对每个~$!A$ 和所有~$w'\in W'$，$\mSat{M'}{!A}[w']$ 当且仅当
+  $\mSat{M}{!A}[w']$（因为~$W'\subseteq W$，这一比较是有意义的）。特别地，
+  $\mSat/{M'}{!B}[w]$，所以~$!B$ 在一个基于全关系框架的模型中失败。
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[node distance=2cm, auto, thick]
+    \clip [rounded corners] (0,0) -- (6,0) -- (6,4) -- (0,4) --  cycle;
+    \begin{scope}
+      \clip (0,0) -- (2,0)  .. controls (1.5,1.5) and (4.5,1.5)
+      .. (4,4) -- (0,4) -- (0,0) -- cycle;
+      \filldraw[fill=gray!40] (0,4) -- (0,2) .. controls (1.5,1.5)
+      and (4.5,1.5) .. (4.5,0) -- (6,0) -- (6,4) -- (0,4) --  cycle;
+    \end{scope}
+    \draw [name path=line1] (2,0) .. controls (1.5,1.5) and (4.5,1.5) .. (4,4);
+    \draw [name path=line2] (0,2)  .. controls (1.5,1.5) and (4.5,1.5) .. (4.5,0);
+    \path [name intersections={of=line1 and line2}];
+    \draw [rounded corners, use as bounding box, very thick] (0,0)
+    -- (6,0) -- (6,4) -- (0,4) --  cycle; 
+    \node at (2,3) {$[w]$} ;
+    \node at (1,1) {$[u]$} ;
+    \node at (3,0.75) {$[v]$} ;
+    \node at (4.75,2) {$[z]$} ;
+  \end{tikzpicture}
+  \caption{$W$ 按等价类的一个划分。}
+  \ollabel{fig:partition}
+\end{figure}
+
+\end{document}
+

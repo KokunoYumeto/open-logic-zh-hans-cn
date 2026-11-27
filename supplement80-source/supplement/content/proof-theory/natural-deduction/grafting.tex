@@ -1,0 +1,80 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: grafting
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+\typeout{OLSUP-UNIT OLP-ZH-0662}
+
+\olfileid[zh]{pt}{nat}{gra}
+
+\olsection{\usetoken{P}{proof}的嫁接}
+
+\Log{N1c} 和~\Log{N1i} 中的!!^{proof}是这样一种!!{proof}：它从假设
+$!B$ 得到!!{formula}~$!A$。再假设 $!B$ 本身有!!a{proof}。怎样把
+$!B$ 的!!{proof}与从~$!B$ 得到~$!A$ 的!!{proof}组合起来，得到一个
+不使用假设~$!B$ 的~$!A$ 的!!a{proof}？
+
+一种办法是应用~\Intro{\lif}，从~$!A$ 的!!{proof}中解除假设~$!B$。
+然后把所得的~$!B \lif !A$ 的!!{proof}与~$!B$ 的!!{proof}组合起来，得到
+\[
+\AxiomC{$\Discharge{!B}{x}$}
+\DeduceC{$!A$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !A$}
+\AxiomC{}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!A$}
+\DisplayProof
+\]
+这种做法很直接，却略显难看：为什么刚引入~$\lif$，马上又将它消去？
+应当能够避开这种经由~$!B \lif !A$ 的“绕行”（detour）。（事实上，正规化定理的
+内容正是这类绕行总能消除。）
+
+在 \Log{N1c} 和~\Log{N1i} 中，这种绕行其实很容易避免：只须用~$!B$ 的
+整个!!{proof}替换假设~$!B^x$。把它这样“嫁接”（grafting）到另一个
+!!{proof}的假设上十分有用，因此将其记作一个定义。
+
+\begin{defn}
+若 $\delta_1$ 是从未解除假设~$!B^x$ 得到~$!A$ 的
+\Log{N1c}-!!{proof}（或 \Log{N1i}-!!{proof}），而 $\delta_2$ 是~$!B$ 的
+\Log{N1c}-!!{proof}（\Log{N1i}-!!{proof}），则
+$\Subst{\delta_1}{\delta_2}{!B^x}$ 是在~$\delta_1$ 中用~$\delta_2$
+替换~$!B^x$ 的每个未解除出现所得的结果。
+\end{defn}
+
+只要 $\delta_1$ 和 $\delta_2$ 中没有用同一标签标记的不同假设
+!!{formula}，并且~$\delta_2$ 的任何未解除假设都不含~$\delta_1$ 的
+特征变元，所得的 $\Subst{\delta_1}{\delta_2}{!B^x}$ 就是一个正确的
+!!{proof}；它的未解除假设由~$\delta_1$ 与~$\delta_2$ 的未解除假设
+合在一起构成。嫁接!!{proof}时，这些条件通常都会满足。只要 $\delta_1$
+和 $\delta_2$ 是一个较大!!{proof}的子证明（subproof），第一个条件便成立。
+如果第二个条件不成立，可以重命名~$\delta_1$ 的特征变元，使其成立。
+
+\Log{N2c} 和~\Log{N2i} 也有相应的定义。
+
+\begin{defn}
+若 $\delta_1$ 是~$x:!B, \Gamma_1 \Sequent !A$ 的
+\Log{N2c}-!!{proof}（或 \Log{N2i}-!!{proof}），而 $\delta_2$ 是
+$\Gamma_2 \Sequent !B$ 的 \Log{N2c}-!!{proof}（\Log{N2i}-!!{proof}），
+则 $\Subst{\delta_1}{\delta_2}{x:!B}$ 是在~$\delta_1$ 中用~$\delta_2$
+替换每个公理 $x:!B \Sequent !B$，并把~$\Gamma_2$ 加入这类公理下方
+每个相继式的语境中所得的结果。
+\end{defn}
+
+\begin{prop}
+若 $\delta_1 \Proves x:!B, \Gamma_1 \Sequent
+!A$ 且 $\delta_2 \Proves \Gamma_2 \Sequent !B$，并且~$\delta_1$ 的
+任何特征变元都不出现在~$\Gamma_2$ 中，则
+$\Subst{\delta_1}{\delta_2}{x:!B} \Proves \Gamma_1, \Gamma_2 \Sequent
+!A$。
+\end{prop}
+
+
+\begin{proof}
+  对 $\pheight{\delta_1}$ 作归纳。
+\end{proof}
+
+\end{document}

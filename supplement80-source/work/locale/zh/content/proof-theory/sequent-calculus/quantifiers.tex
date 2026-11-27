@@ -1,0 +1,144 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{seq}{qua}
+
+\olsection{正则推导与代入}
+
+由于 \LeftR{\lexists} 与~\RightR{\lforall} 规则受到“特征变元条件”的
+限制，量词规则会带来一些复杂性。只要保证这些推理中的!!{constant}~$a$
+从不重复用作特征变元，大部分复杂性便可得到处理。为此引入如下定义。
+
+\begin{defn}
+\Log{G1c} 或 \Log{G3c} 中的!!^a{proof}~$\pi$ 称为\emph{正则的}，如果
+\begin{enumerate}
+  \item 任一特征变元~$a$ 至多在一个 \LeftR{\lexists} 或
+  \RightR{\lforall} 推理中用作特征变元；并且
+  \item 若 $a$ 是某个 \LeftR{\lexists} 或~\RightR{\lforall} 推理的
+  特征变元，则它在~$\pi$ 中只出现于该推理之上。
+\end{enumerate}
+\end{defn}
+
+\begin{lem}\ollabel{lem:subst-regular}
+设 $\pi$ 是终结于 $\Gamma\Sequent\Delta$ 的正则推导（regular proof），$c$ 是在~$\pi$
+中未用作特征变元的!!a{constant}，而项~$t$ 不含~$\pi$ 的任何特征变元。
+把~$\pi$ 中每个~$c$ 都替换为~$t$ 所得的
+$\Subst{\pi}{t}{c}$ 是正则!!{proof}。
+$\Subst{\pi}{t}{c}$ 的终相继式为
+$\Subst{\Gamma}{t}{c}\Sequent\Subst{\Delta}{t}{c}$，其中
+$\Subst{\Gamma}{t}{c}=\Setabs{!A(t)}{!A(c)\in\Gamma}$。
+\end{lem}
+
+\begin{proof}
+  对 $\pheight{\pi}$ 作归纳。若 $\pheight{\pi}=0$，则~$\pi$ 仅由一条
+  公理构成。此时 $\Subst{\pi}{t}{c}$ 也是公理，因为其中任一
+  !!{formula}~$!A(c)$ 都变为~$!A(t)$。
+
+  若 $\pheight{\pi}>0$，则按~$\pi$ 的最后一步推理分情形讨论。
+  结构规则（在 \Log{G1c} 中）和命题联结词逻辑规则的情形很容易，留作
+  练习。这里只考虑~$\pi$ 以量词推理结束的情形。
+  \begin{enumerate}
+    \item 若最后一步推理是 $\RightR{\lforall}$，则~$\pi$ 具有如下形式：
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi'$}
+    \Deduce$\Gamma(c) \fCenter \Delta'(c), !A(a,c)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma(c) \fCenter \Delta'(c), \lforall[x][!A(x,c)]$
+    \DisplayProof
+    \]
+    由归纳假设，$\Subst{\pi'}{t}{c}$ 是
+    $\Gamma(t)\fCenter\Delta'(t),!A(a,t)$ 的正则!!{proof}。因为 $a$
+    是~$\pi$ 的特征变元，所以~$a$ 不在~$t$ 中出现。因此，
+    $\Subst{\pi}{t}{c}$ 的最后一步推理
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\pi'}{t}{c}$}
+    \Deduce$\Gamma(t) \fCenter \Delta'(t), !A(a,t)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma(t) \fCenter \Delta'(t), \lforall[x][!A(x,t)]$
+    \DisplayProof
+    \]
+    是正确的：其结论不含~$a$。
+    \item 若最后一步推理是 \Log{G3c} 中的 $\LeftR{\lforall}$，则
+    $\pi$ 具有如下形式：
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi'$}
+    \Deduce$!A(s(c),c), \lforall[x][!A(x,c)], \Gamma(c) \fCenter \Delta'(c)$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x,c)], \Gamma(c) \fCenter \Delta'(c)$
+    \DisplayProof
+    \]
+    由归纳假设，$\Subst{\pi'}{t}{c}$ 是
+    $!A(s(t),t),\lforall[x][!A(x,t)],\Gamma(t)\fCenter\Delta'(t)$ 的
+    正则!!{proof}。$\Subst{\pi}{t}{c}$ 的最后一步推理
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\pi'}{t}{c}$}
+    \Deduce$!A(s(t),t), \lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$
+    \DisplayProof
+    \]
+    是正确的。\Log{G1c} 中 $\LeftR{\lforall}$ 的情形类似，但稍为简单。
+    \item 最后一步推理为 \RightR{\lexists} 或 \LeftR{\lexists} 的情形留作练习。
+  \end{enumerate}
+  每种情形都是在一个正则!!{proof}（对于双前提规则，则是两个正则
+  !!{proof}）之后添加一个相继式。新相继式与~$\pi$ 的终相继式之差仅在于
+  $c$ 被项~$t$ 替换。并且，$\pi$ 与 $\Subst{\pi}{t}{c}$ 的特征变元
+  相同。由于假设~$t$ 不含~$\pi$ 的任何特征变元，新终相继式不含
+  $\Subst{\pi}{t}{c}$ 的特征变元。因此，$\Subst{\pi}{t}{c}$ 是正则的。
+\end{proof}
+
+\begin{prop}
+若 $\pi$ 是 \Log{G1c} 或 \Log{G3c} 中的!!a{proof}，则存在一个正则
+!!{proof}~$\pi'$，它与~$\pi$ 结构相同（尤其具有相同!!{height}），并且
+$\pi'$ 与~$\pi$ 的差别仅在于特征变元的替换。
+\end{prop}
+
+\begin{proof}
+仅在本证明中，若~$\pi$ 的某个特征变元推理所用的特征变元既不被另一个
+推理用作特征变元，也不在该推理紧邻的子!!{proof}之外的~$\pi$ 中出现，
+就称该推理是\emph{洁净的}；否则称为\emph{不洁净的}。设~$\pi$ 中不洁净
+特征变元推理（dirty eigenvariable inference）的数目为~$n$。对~$n$ 作强归纳，证明可把~$\pi$ 变换为所需的
+正则!!{proof}~$\pi'$。若 $n=0$，则~$\pi$ 中所有特征变元推理都是洁净的，
+故~$\pi$ 已经正则，无须再证。否则，选取一个最上方的不洁净特征变元
+推理，不妨设它是 \RightR{\lforall}。以它结束的~$\pi$ 的子!!{proof}
+$\pi_1$ 具有如下形式：
+    \[
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\Gamma \fCenter \Delta, !A(c)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+    \DisplayProof
+    \]
+由于 $c$ 是特征变元，它不在~$\Gamma$、$\Delta$ 或
+$\lforall[x][!A(x)]$ 中出现。$\pi_2$ 不含不洁净特征变元推理，因而是
+正则的。取一个不在~$\pi$ 中出现的!!a{constant}~$a$。由
+\olref{lem:subst-regular}，$\Subst{\pi_2}{a}{c}$ 是
+$\Gamma\fCenter\Delta,!A(a)$ 的正则证明，可对它应用
+$\RightR{\lforall}$。在~$\pi$ 中把~$\pi_1$ 替换为如下证明~$\pi_1'$：
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\pi_2}{a}{c}$}
+    \Deduce$\Gamma \fCenter \Delta, !A(a)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+    \DisplayProof
+    \]
+便把一个不洁净特征变元推理换成了洁净的推理，唯一的局部差别是把特征
+变元~$c$ 换成~$a$。所得证明含有严格少于~$n$ 个不洁净特征变元推理，
+结论由强归纳假设得到。
+\end{proof}
+
+以后不再显式援引刚证明的命题，而是直接假定所考虑的所有!!{proof}都是
+正则的——若非如此，总可替换特征变元，使它们成为正则推导。
+
+\end{document}

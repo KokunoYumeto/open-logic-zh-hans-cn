@@ -1,0 +1,45 @@
+% Part:sets-functions-relations
+% Chapter: sets
+% Section: schroder-bernstein
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{siz}{sb}
+
+\olsection{大小概念与施罗德-伯恩斯坦定理}
+
+\begin{explain}
+有一个直观想法：若 $A$ 不大于 $B$，且 $B$ 不大于 $A$，则 $A$ 与 $B$
+等势。说实在的，如果这个想法是\emph{错误的}，那么我们几乎无法再认为，
+所定义的等势性概念与集合之间的“大小”比较有任何关系！{}幸运的是，这个直观
+想法是正确的。施罗德-伯恩斯坦定理（Schröder-Bernstein theorem）为此提供了保证。
+\end{explain}
+
+\begin{thm}[施罗德-伯恩斯坦]
+	\ollabel{thm:schroder-bernstein}
+	若 $\cardle{A}{B}$ 且 $\cardle{B}{A}$，
+	则 $\cardeq{A}{B}$。
+\end{thm}
+
+\begin{explain}
+换言之，若存在从 $A$ 到~$B$ 的!!{injection}，且存在从 $B$ 到~$A$ 的
+!!{injection}，则存在从 $A$ 到~$B$ 的!!{bijection}。
+
+不过，这一结果其实相当\emph{难以}证明。事实上，康托尔陈述了这个结果，
+但证明是由其他人给出的。\footnote{关于这段历史的更多内容，可参见例如
+\citet[pp.~165--6]{Potter2004}。}
+\oliflabeldef{sfr:cardinals:card-sb:sec}{只有到
+\olref[sfr][cardinals][card-sb]{sec}，我们才具备\emph{证明}
+施罗德-伯恩斯坦定理的条件。}{}% 
+目前，你可以（而且必须）相信它。
+
+幸运的是，施罗德-伯恩斯坦定理是\emph{正确的}；它表明，把所定义的关系，
+即 $\cardeq{A}{B}$ 与 $\cardle{A}{B}$，理解为与“大小”有关，确实是合理的。
+而且，施罗德-伯恩斯坦定理非常\emph{有用}。要在两个等势集合之间想出一个
+!!{bijection}，可能很困难。施罗德-伯恩斯坦定理使我们能够把比较分解为两种
+情形：只须分别考虑从第一个集合到第二个集合的!!{injection}，以及反方向的
+单射。
+\end{explain}
+\end{document}

@@ -1,0 +1,74 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: matrices
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mvl}{syn}{mat}
+
+\olsection{矩阵}
+
+一种多值逻辑由其语言、真值集合~$V$、指定真值的子集以及各联结词的真值函数
+确定。这些要素合在一起称为一个\emph{矩阵}。
+
+\begin{defn}[矩阵]
+\ollabel{defn:matrix}
+逻辑~$\Log L$ 的一个\emph{矩阵}由下列各项组成：
+\begin{enumerate}
+\item 构成语言~$\Lang L$ 的一组联结词；
+\item 非空真值集合~$V\neq\emptyset$；
+\item 指定真值集合~$V^+\subseteq V$；
+\item 对~$\Lang L$ 中每个 $n$ 元联结词~$\star$，一个真值函数
+  $\tf{\star}\colon V^n\to V$。若 $n=0$，则~$\tf{\star}$ 就是
+  $V$ 中的一个元素。
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+经典逻辑~\LogCL{} 的矩阵由下列各项组成：
+\begin{enumerate}
+  \item 含有 $\lfalse$、$\lnot$、$\land$、$\lor$ 和~$\lif$ 的标准
+  命题语言~$\Lang L_0$。
+  \item 真值集合~$V=\{\True,\False\}$。
+  \item $\True$ 是唯一的指定真值，即~$V^+=\{\True\}$。
+  \item 对~$\lfalse$，有~$\tf{\lfalse}=\False$。其余真值函数由通常的
+  真值表给出（见\olref{fig:tf-CL}）。
+\end{enumerate}
+\begin{figure}
+  \begin{center}
+      \begin{tabular}{c|c} 
+        $\tf{\lnot}$ & \\ 
+        \hline  
+        $\True$ & $\False$ \\ 
+        $\False$ & $\True$ 
+      \end{tabular}
+      \quad
+      \begin{tabular}{c|cc} 
+        $\tf{\land}$ & $\True$ & $\False$ \\ 
+        \hline 
+        $\True$ & $\True$ & $\False$ \\ 
+        $\False$ & $\False$ & $\False$ 
+      \end{tabular}
+      \quad
+      \begin{tabular}{c|cc} 
+        $\tf{\lor}$ & $\True$ & $\False$ \\ 
+        \hline 
+        $\True$ & $\True$ & $\True$ \\ 
+        $\False$ & $\True$ & $\False$ 
+      \end{tabular}
+      \quad
+      \begin{tabular}{c|cc} 
+        $\tf{\lif}$ & $\True$ & $\False$ \\ 
+        \hline 
+        $\True$ & $\True$ & $\False$ \\ 
+        $\False$ & $\True$ & $\True$ 
+      \end{tabular}
+    \end{center} 
+    \caption{经典逻辑~$\LogCL$ 的真值函数。}
+    \ollabel{fig:tf-CL}
+  \end{figure}
+  \end{ex}
+
+\end{document}

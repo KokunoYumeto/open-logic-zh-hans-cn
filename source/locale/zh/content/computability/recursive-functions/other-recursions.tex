@@ -1,0 +1,61 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: other-recursions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{rec}{ore}
+\olsection{其他递归形式}
+
+利用配对与序列编码，可以说明一些更为特殊（且有用）的原始递归形式仍然
+可行。例如，同时定义两个函数往往很有用，下面就是这样的定义：
+\begin{align*}
+h_0(\vec x, 0) & = f_0(\vec x) \\
+h_1(\vec x, 0) & = f_1(\vec x) \\
+h_0(\vec x, y+1) & = g_0(\vec x, y, h_0(\vec x, y), h_1(\vec x, y)) \\
+h_1(\vec x, y+1) & = g_1(\vec x, y, h_0(\vec x, y), h_1(\vec x, y))
+\end{align*}
+这是\emph{同时递归}（simultaneous recursion）的一个实例。另一种有用的函数定义方式，是根据
+$h(\vec x,0),\dots,~h(\vec x,y)$ 的\emph{全部}值给出
+$h(\vec x,y+1)$ 的值，如下所示：
+\begin{align*}
+h(\vec x, 0) & = f(\vec x) \\
+h(\vec x, y+1) & = g(\vec x, y, \tuple{h(\vec x, 0), \dots, h(\vec x, y)}).
+\end{align*}
+下面的模式更简洁地表达了这个想法：
+\[
+h(\vec x, y) = g(\vec x, y, \tuple{h(\vec x, 0), \dots, h(\vec x, y-1)})
+\]
+这里约定：当 $y=0$ 时，$g$ 的最后一个参数就是空序列。无论采用哪种
+写法，其要点都是：计算“后继步骤”时，函数 $h$ 可以使用此前已经算出的
+整个值序列。这称为\emph{值过程递归}（course-of-values recursion）。特别地，它可以说明下列类型的
+定义是可行的：
+\begin{align*}
+h(\vec x, y) & = \begin{cases}
+  g(\vec x, y, h(\vec x, k(\vec x, y))) & \text{若 $k(\vec x,y)<y$} \\
+  f(\vec x) & \text{否则}
+\end{cases}
+\end{align*}
+换言之，$h$ 在 $y$ 处的值可以依据 $h$ 在由~$k$ 指定的\emph{任意一个}
+先前位置上的值来计算。
+
+
+\begin{prob}
+  用值过程递归定义余数函数（remainder function） $r(x,y)$。（若 $x,y$ 是自然数且 $y>0$，
+  则 $r(x,y)$ 是小于~$y$ 且使某个~$z$ 满足
+  $x=z\times y+r(x,y)$ 的数。为使定义确定，约定当 $y=0$ 时
+  $r(x,0)=0$。）
+\end{prob}
+
+应当思考如何用通常的原始递归得到这些函数。最后还有一种更灵活的原始递归
+形式：它允许在计算过程中改变\emph{参数}（附带值）：
+\begin{align*}
+h(\vec x, 0) & = f(\vec x) \\
+h(\vec x, y+1) & = g(\vec x, y, h(k(\vec x), y))
+\end{align*}
+这种形式同样可以用通常的原始递归模拟。（实现并不容易；作为提示，可以
+试着手工展开计算过程。）
+
+\end{document}

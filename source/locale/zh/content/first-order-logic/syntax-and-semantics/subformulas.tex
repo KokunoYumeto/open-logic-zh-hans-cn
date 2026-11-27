@@ -1,0 +1,96 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: subformulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{syn}{sbf}
+
+\olsection{\printtoken{P}{subformula}}
+
+\begin{explain}
+讨论“构成”给定!!{formula}的那些!!{formula}往往很有用。我们把它们称为该
+公式的\emph{!!{subformula}}。任何!!{formula}都算作自身的!!a{subformula}；
+$!A$ 的子公式中除 $!A$ 自身以外的部分称为\emph{真!!{subformula}}。
+\end{explain}
+
+\begin{defn}[直接!!^{subformula}]
+若 $!A$ 是!!a{formula}，则 $!A$ 的\emph{直接!!{subformula}}归纳定义
+如下：
+\begin{enumerate}
+\item 原子!!{formula}没有直接!!{subformula}。
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\indfrm$ 的唯一直接
+    !!{subformula}是~$!B$。}}{}
+
+\item \indcase{!A}{(!B \ast !C)}{$\indfrm$ 的直接!!{subformula}是
+  $!B$ 和 $!C$（$\ast$ 是任意一个二元联结词）。}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{$\indfrm$ 的唯一直接
+    !!{subformula}是~$!B$。}}{}
+
+\tagitem{prvEx}{\indcase{!A}{\lexists[x][!B]}{$\indfrm$ 的唯一直接
+    !!{subformula}是~$!B$。}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[真!!^{subformula}]
+若 $!A$ 是!!a{formula}，则 $!A$ 的\emph{真!!{subformula}}递归定义如下：
+\begin{enumerate}
+\item 原子!!{formula}没有真!!{subformula}。
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\indfrm$ 的真!!{subformula}
+    包括~$!B$ 以及~$!B$ 的所有真!!{subformula}。}}{}
+
+\item \indcase{!A}{(!B \ast !C)}{$\indfrm$ 的真!!{subformula}包括
+  $!B$、$!C$，以及 $!B$ 和~$!C$ 的所有真!!{subformula}。}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{$\indfrm$ 的真
+    !!{subformula}包括~$!B$ 以及~$!B$ 的所有真!!{subformula}。}}{}
+
+\tagitem{prvEx}{\indcase{!A}{\lexists[x][!B]}{$\indfrm$ 的真
+    !!{subformula}包括~$!B$ 以及~$!B$ 的所有真!!{subformula}。}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[!!^{subformula}]
+$!A$ 的!!{subformula}包括 $!A$ 自身以及它的所有真!!{subformula}。
+\end{defn}
+
+\begin{explain}
+请注意，直接!!{subformula}与真!!{subformula}的定义方式有一个细微差别。
+在第一种情形下，我们针对公式~$!A$ 的每一种可能形式，直接定义了~$!A$ 的
+直接!!{subformula}。这是显式的分情形定义，各情形与!!{formula}集的归纳
+定义相对应。在第二种情形下，我们也仿照所有!!{formula}组成的集合的定义
+方式；但在每一种情形中，除了较小的!!{formula}~$!B$、$!C$ 本身以外，
+还纳入了它们的真!!{subformula}。这使定义成为\emph{递归的}。一般而言，
+若一个归纳定义集合（这里是!!{formula}集）上的函数定义在各情形中使用了
+该函数本身，这个定义就是递归定义。不过，为使定义良定，必须保证只使用
+该函数在“先于”当前待定义论元的论元上的值；在这里，定义
+$(!B \ast !C)$ 的“真!!{subformula}”时，只使用“更早的”!!{formula}~$!B$
+和 $!C$ 的真!!{subformula}。
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:subfrm-trans}
+假设 $!B$ 是 $!A$ 的子公式，且 $!C$ 是 $!B$ 的子公式。则 $!C$ 是
+$!A$ 的子公式。换言之，子公式关系具有传递性。
+\end{prop}
+
+\begin{prob}
+证明\olref[fol][syn][sbf]{prop:subfrm-trans}。
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:count-subfrms}
+假设公式 $!A$ 含有 $n$ 个联结词与量词。则 $!A$ 至多有 $2n+1$ 个
+子公式。
+\end{prop}
+
+\begin{prob}
+证明\olref[fol][syn][sbf]{prop:count-subfrms}。
+\end{prob}
+
+\end{document}

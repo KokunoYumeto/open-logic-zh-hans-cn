@@ -1,0 +1,98 @@
+% Part: counterfactuals
+% Chapter: introduction
+% Section: strict-conditional
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cnt}{int}{str}
+
+\olsection{严格蕴涵}
+
+Lewis 引入了\emph{严格蕴涵}（strict conditional）~$\strictif$，并主张与逻辑蕴涵相对应的是它，
+而不是实质蕴涵。在真势模态逻辑中，可以把 $!A\strictif !B$ 定义为
+$\Box(!A\lif !B)$。因此，严格蕴涵（在某个世界处）为真，当且仅当相应的
+实质蕴涵是必然的。
+
+严格蕴涵能否避开实质蕴涵怪论（paradoxes of material implication）？前件为假的严格蕴涵以及后件为真的严格
+蕴涵，既可能为真，也可能为假。此外，
+$(!A\strictif !B)\lor(!B\strictif !A)$ 并非有效式。严格蕴涵
+$!A\strictif !B$ 也不等价于 $\lnot !A\lor !B$，所以它不是由真值函数
+定义的。
+
+我们有：
+\begin{align}
+  !A \strictif !B & \Entails \lnot !A \lor !B
+  \text{，但：}\\
+  \lnot !A \lor !B & \Entails/ !A \strictif !B\\
+  !B & \Entails/ !A \strictif !B\\
+  \lnot !A & \Entails/ !A \strictif !B\\
+  \lnot(!A \strictif !B) & \Entails/ !A \land \lnot !B
+  \text{，但：}\\
+  !A \land \lnot !B & \Entails \lnot(!A \strictif !B)
+  \intertext{不过，严格蕴涵仍支持肯定前件式：}
+  !A, !A \strictif !B & \Entails !B
+  \intertext{严格蕴涵具有合取聚合性：}
+  !A \strictif !B,  !A \strictif !C & \Entails !A \strictif (!B \land !C)
+  \intertext{严格蕴涵允许强化前件：}
+  !A \strictif !B & \Entails (!A \land !C) \strictif !B
+  \intertext{严格蕴涵也具有传递性：}
+  !A \strictif !B, !B \strictif !C & \Entails !A \strictif !C
+  \intertext{最后，严格蕴涵与其逆否命题等价：}
+  !A \strictif !B & \Entails \lnot !B \strictif \lnot !A\\
+  \lnot !B \strictif \lnot !A & \Entails !A \strictif !B
+\end{align}
+
+\begin{prob}
+  对严格蕴涵不成立的下列后承关系，分别给出 \Log{S5} 反例：
+  \begin{enumerate}
+  \item $\lnot p \Entails/ \Box(p \lif q)$
+  \item $q \Entails/ \Box(p \lif q)$
+  \item $\lnot\Box(p \lif q) \Entails/ p \land \lnot q$
+  \item $\Entails/ \Box(p \lif q) \lor \Box(q \lif p)$
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  为下列各式给出 \Log{S5} 证明，从而说明严格蕴涵的有效后承关系确实成立：
+  \begin{enumerate}
+  \item  $\Box(!A \lif !B) \Entails \lnot !A \lor !B$
+  \item $!A \land \lnot !B \Entails \lnot\Box(!A \lif !B)$
+  \item $!A, \Box(!A \lif !B) \Entails !B$
+  \item $\Box(!A \lif !B), \Box(!A \lif !C) \Entails \Box(!A \lif (!B
+    \land !C))$
+  \item $\Box(!A \lif !B) \Entails \Box((!A \land !C) \lif !B)$
+  \item $\Box(!A \lif !B), \Box(!B \lif !C) \Entails \Box(!A
+    \lif !C)$
+  \item $\Box(!A \lif !B) \Entails \Box(\lnot !B \lif \lnot !A)$
+  \item $\Box(\lnot !B \lif \lnot !A) \Entails \Box(!A \lif !B)$
+  \end{enumerate}
+  \end{prob}
+
+不过，严格蕴涵仍有自己的“悖论”。正如前件为假或后件为真的实质蕴涵为真，
+前件\emph{必然}为假或后件必然为真的严格蕴涵也为真。此外，任何为真的严格
+蕴涵都必然为真，任何为假的严格蕴涵都必然为假。换言之，我们有
+\begin{align}
+  \Box \lnot !A & \Entails !A \strictif !B\\
+  \Box !B & \Entails !A \strictif !B\\
+  !A \strictif !B& \Entails \Box(!A \strictif !B)\\
+  \lnot(!A \strictif !B) & \Entails \Box\lnot(!A \strictif !B)
+\end{align}
+若把~$\strictif$ 理解为“蕴涵”，这些并不是问题。毕竟，逻辑后承关系是数学
+事实，因而不可能是偶然的。但是，若要把~$\strictif$ 用作刻画“如果 \dots，
+那么 \dots”的逻辑联结词，它们便会造成问题，尤其是最后两个式子。显然，有些
+“如果 \dots，那么 \dots”陈述偶然为真或偶然为假；事实上，这类陈述通常既非
+必然，也非不可能。
+
+\begin{prob}
+  在 \Log{S5} 中证明：
+  \begin{enumerate}
+    \item  $\Box \lnot !A \Entails !A \strictif !B$
+    \item $!A \strictif !B \Entails \Box(!A \strictif !B)$
+    \item $\lnot(!A \strictif !B)  \Entails \Box\lnot(!A \strictif !B)$
+  \end{enumerate}
+  请使用 $\strictif$ 的定义。
+\end{prob}
+
+\end{document}

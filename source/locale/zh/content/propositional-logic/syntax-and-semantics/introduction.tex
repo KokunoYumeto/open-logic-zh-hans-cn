@@ -1,0 +1,56 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pl}{syn}{int}
+
+\olsection{引言}
+
+命题逻辑研究这样的!!{formula}：它们由!!{propositional variable}（propositional variable）通过命题
+联结词（propositional connective） $\lnot$、$\land$、$\lor$、$\lif$ 和 $\liff$ 构成。
+直观地说，!!{propositional variable}~$p$ 代表一个或真或假的句子（sentence）或命题。
+只要各!!{propositional variable}在一个!!{formula}中的“真值”（truth value）确定了，由它们通过
+命题联结词构成的任何!!{formula}的真值也随之确定。我们称命题逻辑为
+\emph{真值函数的}（truth-functional），因为它的语义（semantics）由真值的函数给出。特别地，在命题逻辑中，
+我们不考虑对真假的任何进一步区分，例如某件事是否必然为真而不只是偶然为真，
+是否已知为真，或者是现在为真而不是过去为真或将来为真。我们只考虑真
+（$\True$）和假（$\False$）两个真值，因此不讨论一个陈述可能既不真也不假，
+或只在一半意义上为真的情形。我们还只考察这样的联结词：由它们构成的
+!!{formula}的真值完全由各组成部分的真值决定，而不是由诸如公式意义之类的
+因素决定。特别地，英语条件句的真值是否在此意义下具有真值函数性，仍有争议；
+实质蕴涵（material conditional）~$\lif$ 具有这种性质，其他逻辑则研究不具真值函数性的条件句。
+
+为了发展真值函数命题逻辑的理论与元理论，我们必须先定义其表达式的句法（syntax）与
+语义。我们将说明一种构造!!{formula}的方法：以!!{propositional variable}为
+原料并使用联结词。也可以采用其他定义。别的系统可能选用不同符号，把不同的联结词集合
+选作原始符号，并以不同方式使用括号（甚至完全不用括号，所谓波兰记法就是
+如此）。不过，所有这些方法都有一个共同点：形成规则\emph{归纳地}定义
+!!{formula}的集合。若定义得当，每个表达式实质上只能按形成规则以一种方式
+生成。归纳定义（inductive definition）所得的表达式因而具有\emph{唯一可读性}（unique readability）；这意味着我们也可以
+用同一种方法---归纳定义---赋予这些表达式意义。
+
+为表达式赋予意义属于语义学的领域。命题逻辑语义学的核心概念是!!{valuation}
+中的满足。!!^{valuation}~$\pAssign{v}$ 给!!{propositional variable}赋予真值
+$\True$ 或 $\False$。任意!!{valuation}都确定真值 $\pValue{v}(!A)$，它对应于
+任意!!{formula}~$!A$。!!^{formula}在!!{valuation}~$\pAssign{v}$ 中得到满足，当且
+仅当 $\pValue{v}(!A) = \True$；我们把它记作 $\pSat{v}{!A}$。这一关系也可以
+按~$!A$ 的结构归纳定义：利用各逻辑联结词（logical operator）的真值函数，例如用
+$!A \land !B$ 中 $!A$ 与~$!B$ 是否得到满足来定义合取式是否得到满足。
+
+以句子的满足关系 $\pSat{v}{!A}$ 为基础，我们进而可以定义重言式（tautology）、语义蕴涵（semantic entailment）和
+可满足性（satisfiability）这些基本语义概念。若一个!!^{formula}得到每个!!{valuation}满足，它就是
+重言式，记作 $\Entails !A$；也就是说，有 $\pValue{v}(!A) = \True$，其中
+~$\pAssign{v}$ 任意。若每个满足一组!!{formula}的!!{valuation}也都满足
+相应公式，就说该公式由这组公式语义蕴涵，记作 $\Gamma \Entails !A$；具体地，
+每个满足~$\Gamma$ 中全部!!{formula}的赋值也都满足~$!A$。若一组
+!!{formula}中的全部公式都由某个!!{valuation}同时满足，
+全部公式，这组!!{formula}就是可满足（satisfiable）的。由于!!{formula}由归纳定义给出，而
+满足关系又按!!{formula}的结构归纳定义，我们便可以利用归纳法证明语义系统的
+性质，并建立上述语义概念之间的联系。
+
+
+\end{document}

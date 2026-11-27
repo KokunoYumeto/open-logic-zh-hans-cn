@@ -1,0 +1,31 @@
+% Part: propositional-logic
+% Chapter: propositional-logic 
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pl}{prp}{snd}
+
+\olsection{命题逻辑的可靠性}
+
+\begin{thm}[可靠性]
+\ollabel{thm:soundness} 
+若 $\Gamma\Proves !A$，则 $\Gamma\Entails !A$。
+\end{thm}
+
+\begin{proof}
+对所给推导作归纳。若 $!A$ 是公理，则
+$\Entails !A$，因而当然有 $\Gamma\Entails !A$。同样，若
+$!A\in\Gamma$，则 $\Gamma\Entails !A$。对于归纳步骤，设 $!A$ 由
+$!C$ 与 $!C\lif !A$ 通过\emph{肯定前件式}得到，并假设归纳结论对
+$!C\lif !A$ 与 $!C$ 成立。\olref[sem]{prop:semanticalfacts} 的第三项
+给出所需结论。
+\end{proof}
+
+\begin{cor}
+若 $\Gamma$ 可满足，则 $\Gamma$ 一致。因此，命题逻辑是一致的。
+\end{cor}
+
+\end{document}

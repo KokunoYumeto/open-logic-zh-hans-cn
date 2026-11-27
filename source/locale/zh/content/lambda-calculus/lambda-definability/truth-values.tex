@@ -1,0 +1,64 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: truth-values
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{ldf}{tvr}
+\olsection{真值与关系}
+
+可以在纯 lambda 演算中把真值编码如下：
+\begin{align*}
+  \fn{true} & \ident \lambd[x][\lambd[y][x]]\\
+  \fn{false} & \ident \lambd[x][\lambd[y][y]]
+\end{align*}
+
+真值表示为\emph{选择器}，也就是接受两个参数并返回其中一个的函数。真值
+$\fn{true}$ 选择第一个参数，$\fn{false}$ 则选择第二个。例如，
+$\fn{true}\,MN$ 总归约到~$M$，而~$\fn{false}\,MN$ 总归约到~$N$。
+
+\begin{defn}
+设~$\mathcal R\subseteq\Nat^k$。若存在项~$R$ 使得
+\begin{align*}
+  R\, \num{n_1} \dots \num{n_k} & \bred \fn{true}
+  \intertext{恰在~$\mathcal R(n_1,\dots,n_k)$ 成立时成立，并且在其他情形有}
+  R\, \num{n_1} \dots \num{n_k} & \bred \fn{false}
+\end{align*}
+则称关系~$\mathcal R$ 是~!!{lambda definable}，并称项~$R$ 表示它。
+\end{defn}
+
+例如，关系~$\fn{IsZero}=\{0\}$ 对~$0$ 且仅对~$0$ 成立；它由下列项
+!!{lambda defined}：
+\[
+  \fn{IsZero} \ident \lambd[n][n (\lambd[x][\fn{false}])\, \fn{true}].
+\]
+它怎样工作？Church 数码被定义为迭代器（即把第一个参数对第二个参数应用
+$n$ 次的函数）。我们把初值设为~$\fn{true}$；在每一步迭代中，无论上一步的
+结果为何，都返回~$\fn{false}$。该步骤将对初值应用~$n$ 次。因此，当且仅当
+该步骤一次也未应用，即~$n=0$ 时，结果才是~$\fn{true}$。
+
+以这种真值表示为基础，还能定义一些真值函数。下面给出否定和合取的表示：
+\begin{align*}
+  \fn{Not} & \ident \lambd[x][x\, \fn{false}\, \fn{true}]\\
+  \fn{And} & \ident \lambd[x][\lambd[y][xy \,\fn{false}]]
+\end{align*}
+函数~$\fn{Not}$ 接受一个参数：若该参数为~$\fn{false}$，便返回
+$\fn{true}$；若该参数为~$\fn{true}$，便返回~$\fn{false}$。函数
+$\fn{And}$ 接受两个真值作为参数；当且仅当二者均为~$\fn{true}$ 时，它应
+返回~$\fn{true}$。真值如上表示为选择器，因此，当真值~$x$ 应用于两个参数时，
+若~$x$ 是~$\fn{true}$，结果就是第一个参数；否则结果是第二个参数。现在，
+$\fn{And}$ 接受参数~$x$ 与~$y$，再把~$y$ 和~$\fn{false}$ 作为两个参数
+传给第一个参数~$x$。假设~$x$ 是真值，那么当~$x$ 是~$\fn{true}$ 时，结果
+求值为~$y$；当~$x$ 是~$\fn{false}$ 时，结果求值为~$\fn{false}$，正合所需。
+
+注意，这里假设传给~$\fn{And}$ 的参数只能是真值。若传入其他项，则其结果
+（也就是范式，如果存在）很可能不是真值。
+
+\begin{prob}
+  使用上述把真值编码为~$\lambd$-项的方式，定义表示包含性析取与排他性析取
+  这两个真值函数的函数~$\fn{Or}$ 与~$\fn{Xor}$。
+\end{prob}
+
+\end{document}

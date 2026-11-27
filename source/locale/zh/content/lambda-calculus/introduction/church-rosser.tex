@@ -1,0 +1,36 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: church-rosser
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{int}{cr}
+\olsection{Church--Rosser 性质}
+
+\begin{thm}
+\ollabel{thm:church-rosser}
+设~$M,N_1,N_2$ 是项，且~$M \red N_1$ 与~$M \red N_2$。则存在项~$P$，
+使~$N_1 \red P$ 且~$N_2 \red P$。
+\end{thm}
+
+\begin{cor}
+若~$M$ 能归约到范式，则这个范式唯一。
+\end{cor}
+
+\begin{proof}
+若~$M \red N_1$ 且~$M \red N_2$，则由前一定理，存在项~$P$，使
+$N_1$ 与~$N_2$ 都归约到~$P$。如果~$N_1$ 与~$N_2$ 都已是范式，
+这只有在~$N_1 \ident P \ident N_2$ 时才可能。
+\end{proof}
+
+最后，若两个项~$M,N$ 能归约到同一个项，就称它们~\emph{$\beta$-等价}，
+或简称\emph{等价}；也就是说，存在某个~$P$，使~$M \red P$ 且
+$N \red P$。记作~$M \equal[\beta] N$。利用
+\olref{thm:church-rosser}，可以检验~$\equal[\beta]$ 是等价关系，并且还具有
+如下性质：对每个~$M,N$，若~$M \red N$ 或~$N \red M$，则
+$M \equal[\beta] N$。（事实上，可以证明~$\equal[\beta]$ 是具有这一性质的
+\emph{最小}等价关系。）
+
+\end{document}

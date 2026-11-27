@@ -1,0 +1,38 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: pr-functions-computable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{rec}{cmp}
+\olsection{原始递归函数均可计算}
+
+设函数 $h$ 由原始递归定义：
+\begin{eqnarray*}
+h(\vec x, 0)     & = & f(\vec x) \\
+h(\vec x, y + 1) & = & g(\vec x, y, h(\vec x, y))
+\end{eqnarray*}
+并设函数 $f$ 与 $g$ 可计算。（用 $\vec x$ 简写
+$x_0$、\dots、$x_{k-1}$。）显然，$h(\vec x,0)$ 可计算，因为它就是依
+假设可计算的 $f(\vec x)$。于是 $h(\vec x,1)$ 也可计算，因为 $1=0+1$，
+所以
+\begin{align*}
+ h(\vec x, 1) & = g(\vec x, 0, h(\vec x, 0)) =  g(\vec x, 0, f(\vec x)).
+\intertext{沿用这一方法，还可计算}
+h(\vec x, 2) & = g(\vec x, 1, h(\vec x, 1)) = g(\vec x, 1, g(\vec x, 0, f(\vec x)))\\
+h(\vec x, 3) & = g(\vec x, 2, h(\vec x, 2)) = g(\vec x, 2, g(\vec x, 1, g(\vec x, 0, f(\vec x))))\\
+h(\vec x, 4) & = g(\vec x, 3, h(\vec x, 3)) = g(\vec x, 3, g(\vec x, 2, g(\vec x, 1, g(\vec x, 0, f(\vec x)))))\\
+& \vdots
+\end{align*}
+因此，一般地，为计算 $h(\vec x,y)$，只须依次计算 $h(\vec x,0)$、
+$h(\vec x,1)$、\dots，直到 $h(\vec x,y)$。
+
+所以，只要函数 $f$ 与 $g$ 可计算，原始递归定义便产生一个新的可计算
+函数。类似地，只要 $f$ 与各 $g_i$ 可计算，函数复合也产生可计算函数。
+
+基本函数 $\Zero$、$\Succ$ 与 $\Proj{n}{i}$ 都可计算，而复合与原始递归
+都能从可计算函数产生可计算函数。因此，每个原始递归函数都可计算。
+
+\end{document}

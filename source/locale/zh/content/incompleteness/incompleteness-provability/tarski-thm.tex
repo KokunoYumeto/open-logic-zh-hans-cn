@@ -1,0 +1,117 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: tarski-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{inp}{tar}
+
+\olsection{真理的不可定义性}
+
+算术语言中的\emph{可定义性}概念以该语言的形式语义为基础。我们已经描述了
+算术语言中的一组公式和句子。所谓“预期解释”，就是把这些句子读作关于自然数
+的断言；这样的断言可能为真，也可能为假。令~$\Struct{N}$ 为如下
+!!{structure}：其论域是~$\Nat$，而算术语言中的各个符号都取标准解释。
+于是~$\Sat{N}{!A}$ 表示“$!A$ 在标准解释中为真”。
+
+\begin{defn}
+自然数上的关系~$R(x_1,\dots,x_k)$ 在~$\Struct{N}$ 中\emph{可定义}，
+当且仅当算术语言中存在公式~$!A(x_1,\dots,x_k)$，使得对任意
+$n_1,\dots,n_k$，
+$R(n_1,\dots,n_k)$ 成立，当且仅当
+$\Sat{N}{!A(\num n_1,\dots,\num n_k)}$。
+\end{defn}
+
+换句话说，一个关系在~$\Struct{N}$ 中可定义，当且仅当它在理论
+$\Th{TA}$ 中可表示；其中
+\[
+\Th{TA}=\Setabs{!A}{\Sat{N}{!A}}
+\]
+是所有算术真句子的集合。（如果这点并非一目了然，应回顾有关定义，并验证两种
+说法确实等价。）
+
+\begin{lem}
+每个可计算关系都在~$\Struct{N}$ 中可定义。
+\end{lem}
+
+\begin{proof}
+容易验证：在~$\Th{Q}$ 中表示某个关系的公式，在~$\Struct{N}$ 中定义的
+正是同一个关系。
+\end{proof}
+
+现在可以问，逆命题是否也成立？也就是说，在~$\Struct{N}$ 中可定义的每个
+关系是否都可计算？答案是否定的。例如：
+
+\begin{lem}
+停机关系在~$\Struct{N}$ 中可定义。
+\end{lem}
+
+\begin{proof}
+回忆，Kleene 范式定理断言：每个部分可计算函数~$f$ 都有一个指标~$e$，
+使得对所有~$x\in\Nat$，
+\[
+f(x)=U(\umin{s}{T(e,x,s)}),
+\]
+其中~$U$ 与~$T$ 都是原始递归的，因而是全函数。因此，$f(x)$ 有定义
+（即该计算停机），当且仅当存在~$s$ 使~$T(e,x,s)$ 成立。
+
+令~$H$ 为停机关系，即
+\[
+H=\Setabs{\tuple{e,x}}{\lexists[s][T(e,x,s)]}.
+\]
+令~$!D_T$ 在~$\Struct{N}$ 中定义~$T$。那么
+\[
+H=\Setabs{\tuple{e,x}}{
+  \Sat{N}{\lexists[s][!D_T(\num e,\num x,s)]}},
+\]
+所以~$\lexists[s][!D_T(z,x,s)]$ 在~$\Struct{N}$ 中定义~$H$。
+\end{proof}
+
+\begin{prob}
+证明
+$Q(n)\defiff n\in\Setabs{\Gn{!A}}{\Th{Q}\Proves !A}$
+在算术中可定义。
+\end{prob}
+
+那么~$\Th{TA}$ 本身呢？它在算术中可定义吗？也就是说，集合
+$\Setabs{\Gn{!A}}{\Sat{N}{!A}}$ 在算术中可定义吗？Tarski 定理对此
+给出否定回答。
+
+\begin{thm}
+\ollabel{thm:tarski}
+算术真!!{sentence}的集合在算术中不可定义。
+\end{thm}
+
+\begin{proof}
+反设~$!D(x)$ 定义该集合，也就是说，对每个算术句子~$!A$，
+\[
+\Sat{N}{!A}\quad\text{当且仅当}\quad
+\Sat{N}{!D(\gn{!A})}.
+\]
+由不动点引理，存在句子~$!A$，使
+$\Th{Q}\Proves !A\liff\lnot !D(\gn{!A})$，因而
+$\Sat{N}{!A\liff\lnot !D(\gn{!A})}$。于是
+$\Sat{N}{!A}$ 当且仅当
+$\Sat{N}{\lnot !D(\gn{!A})}$；这与~$!D(y)$ 定义全部算术真句子的
+假设矛盾。
+\end{proof}
+
+Tarski 把这一分析应用于更一般的哲学真理概念。给定任意语言~$L$，他认为，
+$L$ 的一个充分真理概念必须对每个句子~$X$ 满足：
+\begin{quote}
+“$X$”为真，当且仅当~$X$。
+\end{quote}
+他对英语给出的著名例子是：
+\begin{quote}
+“雪是白的”为真，当且仅当雪是白的。
+\end{quote}
+然而，只要一种语言强到足以表示对角函数，那么对该语言中的任意谓词~$T(x)$，
+都能构造句子~$X$，使它满足“$X$ 当且仅当并非
+$T(\text{‘$X$’})$”。既然我们不希望真谓词（truth predicate）把某些句子同时判为真和假，
+Tarski 便得出结论：若不以某种方式越出一种语言的界限，就不可能为该语言的
+所有句子规定一个真谓词。换言之，一种语言的真谓词不能在该语言自身内部定义。
+
+\end{document}
+

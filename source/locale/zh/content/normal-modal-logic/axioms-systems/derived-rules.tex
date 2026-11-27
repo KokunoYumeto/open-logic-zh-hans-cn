@@ -1,0 +1,154 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: derived-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{prf}{der}
+
+\olsection{导出规则}
+
+寻找和写出!!{derivation}显然既困难繁琐，又会造成许多重复。例如，我们常常
+希望从~$!A\lif !B$ 得到~$\Box !A\lif\Box !B$，即应用规则~\RK{}。
+为此必须先应用~\Nec{}，再写下~\Ax{K} 的适当实例，最后应用~\MP{}。
+从~$!A\lif !B$ 与~$!B\lif !C$ 得到~$!A\lif !C$，则必须写下那个很长的
+重言式实例
+\[
+(!A \lif !B) \lif ((!B \lif !C) \lif (!A \lif !C))
+\]
+并应用两次~\MP{}。我们还常常要用一个已知等价的公式替换某个子
+!!{formula}，例如用~\iftag{prvDiamond}{$\lnot\Box\lnot !A$ 替换
+$\Diamond !A$}{$\lnot\Diamond\lnot !A$ 替换~$\Box !A$}，或用~$!A$
+替换~$\lnot\lnot !A$。因此，与其写出实际的!!{derivation}，不如只记录
+中间步骤为何可推导。为此，我们先汇集一些关于!!{derivability}的事实。
+
+\begin{prop}
+  若~$\Log{K}\Proves !A_1$、\dots、$\Log{K}\Proves !A_n$，且~$!B$
+  可在命题逻辑中由~$!A_1$、\dots、$!A_n$ 推出，则~$\Log{K}\Proves !B$。
+\end{prop}
+
+\begin{proof}
+  若~$!B$ 可在命题逻辑中由~$!A_1$、\dots、$!A_n$ 推出，则
+  \[
+  !A_1 \lif (!A_2 \lif \cdots (!A_n \lif !B)\dots)
+  \]
+  是一个重言式实例。应用~$n$ 次~\MP{} 即得到~$!B$ 的一个
+  !!{derivation}。
+\end{proof}
+
+以后用~\PL{} 表示应用此命题。
+
+\begin{prop}
+  若~$\Log{K} \Proves !A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif
+  !A_n)\dots)$，则~$\Log{K} \Proves \Box !A_1 \lif (\Box !A_2 \lif
+  \cdots (\Box !A_{n-1} \lif \Box !A_n)\dots)$。
+\end{prop}
+
+\begin{proof}
+  对~$n$ 作归纳，论证与\olref[nor]{prop:rk}的证明相同。
+\end{proof}
+
+以后用~\RK{} 表示应用此命题。下面举例说明，这些结果如何帮助我们更容易地
+确立!!{derivability}结论。
+
+\begin{prop}
+  $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box (!A \land !B)$
+\end{prop}
+
+\begin{proof}
+  \begin{derivation}
+    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\
+    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\
+    3. & $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \PL, 2
+  \end{derivation}
+\end{proof}
+
+\begin{prop}\ollabel{prop:rewriting}
+  若~$\Log{K} \Proves !A \liff !B$ 且~$\Log{K} \Proves
+  \Subst{!C}{!A}{q}$，则~$\Log{K} \Proves \Subst{!C}{!B}{q}$。
+\end{prop}
+
+\begin{proof}
+  留作练习。
+\end{proof}
+
+\begin{prob}
+  对~$!C$ 的复杂度作归纳，证明：若~$\Log{K}\Proves !A\liff !B$，则
+  $\Log{K}\Proves\Subst{!C}{!A}{q}\liff\Subst{!C}{!B}{q}$；由此证明
+  \olref[nml][prf][der]{prop:rewriting}。
+\end{prob}
+
+当我们要把~$\Diamond$ 改写成~$\Box$（或反过来），或者消去!!a{formula}
+内部的双重否定时，这一命题尤其有用。以下每当把!!a{formula}~$!C(!B)$
+改写为~$!C(!A)$ 时，就以“用~$!A$ 替换~$!B$”标示对
+\olref{prop:rewriting}的应用。换言之，“用~$!A$ 替换~$!B$”是下列步骤
+的缩写：
+  \begin{derivation}
+    & $\Proves !C(!A)$ \\
+    & $\Proves !A \liff !B$\\
+    & $\Proves !C(!B)$ & 由\olref{prop:rewriting}
+  \end{derivation}
+例如：
+
+\begin{prop}
+  $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$
+\end{prop}
+
+\begin{proof}
+  \iftag{prvDiamond}{% Diamond is primitive
+  \begin{derivation}
+    1. & $\Log{K} \Proves \Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ &
+    \Dual\\
+    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\
+    3. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & 以~$p$ 替换~$\lnot\lnot p$\\
+  \end{derivation}
+  }{% Diamond is defined
+  \begin{derivation}
+    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\
+    2. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & 以~$p$ 替换~$\lnot\lnot p$\\
+  \end{derivation}
+  第~$1$ 行的公式是~$\lnot q\lif\lnot q$ 的一个实例，其中以
+  $\Box\lnot\lnot p$ 代入~$q$。由于~$\Diamond$ 定义为
+  $\lnot\Box\lnot$，$\Diamond\lnot p$ 与~$\lnot\Box\lnot\lnot p$
+  完全相同。}
+\end{proof}
+
+在上述!!{derivation}中，最后一步“用~$p$ 替换~$\lnot\lnot p$”是下列步骤
+的缩写：
+  \begin{derivation}
+    & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot
+    p$\\
+    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\
+    & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & 由\olref{prop:rewriting}
+  \end{derivation}
+这里，\olref{prop:rewriting}中的~$!C(q)$、$!A$、$!B$ 分别由
+$\lnot\Box q\lif\Diamond\lnot p$、$\lnot\lnot p$、$p$ 充当。
+
+当!!a{formula}含有子!!{formula}~$\lnot\Diamond !A$ 时，由于
+$\Log{K}\Proves\lnot\Diamond !A\liff\Box\lnot !A$，可用
+\olref{prop:rewriting}以~$\Box\lnot !A$ 替换它。以后把这种替换以及类似
+替换简记为“用~$\Box\lnot$ 替换~$\lnot\Diamond$”。
+
+下述命题说明，我们可以按模式确立!!{derivability}结论。例如，上一个命题
+不仅确立了~$\Log{K}\Proves\lnot\Box p\lif\Diamond\lnot p$，还对任意
+$!A$ 确立了~$\Log{K}\Proves\lnot\Box !A\lif\Diamond\lnot !A$。
+
+\begin{prop}
+  若~$!A$ 是~$!B$ 的一个代入实例，且~$\Log{K}\Proves !B$，则
+  $\Log{K}\Proves !A$。
+\end{prop}
+
+\begin{proof}
+  可以作一项繁琐但例行的验证：对~$!B$ 的!!{derivation}长度作归纳可知，
+  对整个!!{derivation}施行一次代入，所得序列仍是正确的!!{derivation}。
+  具体而言，重言式实例的代入实例仍是重言式实例；
+  \iftag{prvDiamond}{\Dual{} 与~}{}\Ax{K} 的实例之代入实例，仍分别是
+  \iftag{prvDiamond}{\Dual{} 与~}{}\Ax{K} 的实例；而在前提和结论中都以
+  !!{formula}代入!!{propositional variable}之后，\MP{} 与~\Nec{} 的应用
+  仍然正确。
+\end{proof}
+
+
+\end{document}

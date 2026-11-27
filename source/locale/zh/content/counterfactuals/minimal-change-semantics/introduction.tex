@@ -1,0 +1,53 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cnt}{min}{int}
+
+\olsection{引言}
+
+Stalnaker 与 Lewis 对“如果划这根火柴，它就会燃烧”之类的反事实条件句
+提出了分析，旨在恰当地理解这类句子的真值条件。两种分析背后的思想是：
+要判断一个反事实条件句是否为真，必须考察这样一些可能世界——为了使前件
+为真，它们与实际世界的差异最小。若后件在这些可能世界中为真，反事实条件句
+就为真。例如，设我手里拿着一根火柴和一盒火柴。在实际世界中，我只是看着
+它们，思考若划火柴会发生什么。在我划火柴的那些世界中，与实际世界相比变化
+最小的世界，是我决定行动并划下火柴、而其他情况不变的世界：我没有同时跳到
+空中；划火柴没有顺便点燃我的头发；我的手指没有突然完全失去力气；我也没有
+恰好在一次 Super Soaker 水枪伏击中被浇透，等等。在这个备选可能世界中，
+火柴燃烧了。因此，“如果我划这根火柴，它就会燃烧”为真。
+
+这一直观分析可以与反事实逻辑的形式语义配合。Lewis 用“$\boxright$”表示
+反事实联结词（counterfactual connective），Stalnaker 则使用“$>$”。这里使用~$\cif$，并把它作为二元
+联结词加入命题逻辑。因此，除了形如 $!A\lif !B$ 的!!{formula}外，还有
+形如~$!A\cif !B$ 的!!{formula}。这种形式语义和模态逻辑的关系语义一样，
+以在各世界处评价!!{formula}的模型为基础；定义
+$\mSat{M}{!A\cif !B}[w]$ 的满足条件，要借助某些（其他）世界~$w'$ 处的
+$\mSat{M}{!A}[w']$ 与~$\mSat{M}{!B}[w']$。应取哪些~$w'$？直观地说，
+应取满足 $\mSat{M}{!A}[w']$ 且最接近~$w$ 的那个或那些世界。因此，模型中
+还必须包含某种“接近程度”关系。
+
+Lewis 提出了一种很有启发性的图示方法来表示反事实情境。每个可能世界都位于
+一组嵌套球面的中心，球面所围区域包含其他世界；在平面图中，我们把这些球面
+画成同心圆。位于两个球面之间的世界彼此与中心世界同样接近；处在更内层球面
+所围区域中的世界更近，处在更外层球面所围区域中的世界更远。
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.6,-1)}]{90}{1}{30}{4}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\end{center}
+最接近的 $!A$-世界，是位于中心世界~$w$ 周围包含 $!A$-世界的最小球面
+区域（图中灰色区域）内、且满足~$!A$ 的那些世界~$w'$。直观地说，若~$!B$
+在所有最接近的 $!A$-世界处都为真，则 $!A\cif !B$ 在~$w$ 处得到满足。
+
+\end{document}

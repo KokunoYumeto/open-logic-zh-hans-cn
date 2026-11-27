@@ -1,0 +1,51 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{ordinals}{vn}	
+\olsection[von Neumann 的构造]{von Neumann 的序数构造}
+
+\olref[sth][ordinals][iso]{thm:woalwayscomparable} 启发了一个想法。可以
+引入一些称为\emph{序型}（order type）的对象，让它们充当良序的代表。用
+$\ordtype{A,<}$ 表示良序 $\tuple{A,<}$ 的序型，我们希望得到下列两条原则：
+\begin{align*}
+	\ordtype{A, <} = \ordtype{B, \lessdot} & 
+	\text{ 当且仅当 } \ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}\\
+	\ordtype{A, <} < \ordtype{B, \lessdot}&
+	\text{ 当且仅当 }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ 对某个 }b \in B
+\end{align*}
+此外，正如可以把某些集合引入为自然数，我们也希望把\emph{某些集合}引入为
+序型。
+
+最常见的做法——也是我们将采用的做法——是通过某些\emph{典范}良序集来定义
+这些序型。这些典范集合最初由 von Neumann 引入：
+
+\begin{defn}
+集合 $A$ 是\emph{传递的}，当且仅当
+$(\forall x\in A)x\subseteq A$。而 $A$ 是一个\emph{序数}，当且仅当 $A$
+是传递的，并且被 $\in$ 良序化。
+\end{defn}
+\noindent
+下文将用希腊字母表示序数。由定义立即可知，若 $\alpha$ 是序数，则
+$\tuple{\alpha,\in_\alpha}$ 是良序，其中
+$\in_\alpha=\Setabs{\tuple{x,y}\in\alpha^2}{x\in y}$。所以，稍微滥用
+记号，可以直接说 $\alpha$ \emph{本身}就是一个良序。
+
+最初几个序数如下：
+\[
+	\emptyset, \{\emptyset\}, 
+	\{\emptyset, \{\emptyset\}\}, 
+	\{\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}\}, \ldots
+\]
+可以注意到，它们正是我们在无穷公理中，即在 von Neumann 对 $\omega$ 的
+定义中遇到的最初几个序数（见 \olref[sth][z][infinity-again]{sec}）。这并非
+巧合。von Neumann 的序数定义把自然数当作序数，同时也容许超限序数。
+
+与往常一样，现在可以问：这些集合\emph{就是}序数吗？还是说 von Neumann
+只是给出了一些可以\emph{当作}序数的集合？围绕这个问题可以展开的讨论，
+与我们在 \olref[sfr][rel][ref]{sec}、\olref[sfr][arith][ref]{sec}、
+\olref[sfr][infinite][dedekindsproof]{sec} 和
+\olref[sth][z][nat]{sec} 中的讨论相似，所以不再赘述。下文将直接用“序数”
+指“von Neumann 序数”（von Neumann ordinal）。
+
+\end{document}

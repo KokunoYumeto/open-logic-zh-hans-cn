@@ -1,0 +1,64 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: provability-conditions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{inp}{prc}
+
+\olsection{$\Th{PA}$ 的\usetoken{S}{derivability}条件}
+
+皮亚诺算术~$\Th{PA}$ 是在~$\Th{Q}$ 上加上关于所有!!{formula}的归纳公理
+所得的理论。换言之，对每个!!{formula}~$!A$，向~$\Th{Q}$ 加入形如
+\[
+(!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))])
+\lif \lforall[x][!A(x)]
+\]
+的公理。注意，这其实是一个\emph{模式}，也就是无穷多条公理；而且可以证明，
+$\Th{PA}$ \emph{不能}有限公理化。不过，可以有效判定一个符号串是否为某条
+归纳公理的实例，所以~$\Th{PA}$ 的公理集可计算。$\Th{PA}$ 比~$\Th{Q}$
+强健得多。例如，照通常方式使用归纳，很容易证明加法和乘法满足交换律（commutativity）。事实上，
+大多数有穷数论论证和组合论论证都能在~$\Th{PA}$ 中进行。
+
+由于~$\Th{PA}$ 可计算公理化，!!{derivability}谓词
+$\Prf[\Th{PA}](x,y)$ 可计算，因而在~$\Th{Q}$ 中可表示，也就同样在
+$\Th{PA}$ 中可表示。仍以~$\OPrf[\Th{PA}](x,y)$ 表示该关系的表示公式。
+令~$\OProv[\Th{PA}](y)$ 为公式
+$\lexists[x][\OPrf[\Th{PA}](x,y)]$；直观地说，它表示“$y$ 可由
+$\Th{PA}$ 的公理!!{derivable}”。之所以需要比~$\Th{Q}$ 稍强的公理，
+是因为所用理论必须足以!!{derive}关于这个!!{derivability}谓词的若干基本
+事实。具体需要以下条件：
+\begin{enumerate}
+\item[P1.] 若~$\Th{PA}\Proves !A$，则
+  $\Th{PA}\Proves\OProv[\Th{PA}](\gn{!A})$。
+\item[P2.] 对所有!!{formula}~$!A,!B$，
+  \[
+  \Th{PA} \Proves \OProv[\Th{PA}](\gn{!A \lif !B}) \lif
+  (\OProv[\Th{PA}](\gn{!A}) \lif \OProv[\Th{PA}](\gn{!B})).
+  \]
+\item[P3.] 对每个!!{formula}~$!A$，
+  \[
+  \Th{PA} \Proves \OProv[\Th{PA}](\gn{!A})
+  \lif \OProv[\Th{PA}](\gn{\OProv[\Th{PA}](\gn{!A})}).
+  \]
+\end{enumerate}
+要验证这三个性质，只能仔细描述!!{formula}~$\OProv[\Th{PA}](y)$，并用
+$\Th{PA}$ 的公理描述有关的形式!!{derivation}。条件~(1) 与~(2) 很容易；
+真正需要工作的其实是条件~(3)，可以想一想它要求进行怎样的工作。完整写出细节
+既冗长又无趣，所以这里请读者暂且相信~$\Th{PA}$ 具有以上三个性质。
+合理选取的~$\OProv[\Th{PA}](y)$ 还会满足
+\begin{enumerate}
+\item[P4.] 若~$\Th{PA}\Proves\OProv[\Th{PA}](\gn{!A})$，则
+  $\Th{PA}\Proves !A$。
+\end{enumerate}
+不过我们不需要这一事实。
+
+\begin{digress}
+顺便说一句，哥德尔在这点上与我们现在一样“偷懒”。他在~1931 年论文末尾
+勾勒了第二不完备性定理的证明，并承诺在后续论文中给出细节。但他始终没有写；
+因为理解该论证的人都相信细节能够完成，他也就无须补写了。
+\end{digress}
+
+\end{document}

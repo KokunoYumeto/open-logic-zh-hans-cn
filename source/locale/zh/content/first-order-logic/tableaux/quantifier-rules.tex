@@ -1,0 +1,99 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: quantifier-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{tab}{qrl}
+
+\olsection{量词规则}
+
+\subsection{$\lforall$ 的规则}
+
+\begin{defish}
+\AxiomC{\sFmla{\True}{\lforall[x][!A(x)]}}
+\RightLabel{\TRule{\True}{\forall}}
+\UnaryInfC{\sFmla{\True}{!A(t)}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\False}{\lforall[x][!A(x)]}}
+\RightLabel{\TRule{\False}{\lforall}}
+\UnaryInfC{\sFmla{\False}{!A(a)}}
+\DisplayProof
+\end{defish}
+
+在 \TRule{\True}{\lforall} 中，$t$ 是闭项（即不含变元的项）。在
+\TRule{\False}{\lforall} 中，$a$ 是一个!!{constant}，它不得出现在
+\TRule{\False}{\lforall} 规则上方分支的任何位置。我们称 $a$ 为
+\TRule{\False}{\forall} 推理的\emph{特征变元}。\footnote{虽然上述规则中的
+$a$ 是一个!!{constant}，我们仍使用“特征变元”一词，这是出于历史原因。}
+
+\subsection{$\lexists$ 的规则}
+
+\begin{defish}
+\AxiomC{\sFmla{\True}{\lexists[x][!A(x)]}}
+\RightLabel{\TRule{\True}{\lexists}}
+\UnaryInfC{\sFmla{\True}{!A(a)}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\False}{\lexists[x][!A(x)]}}
+\RightLabel{\TRule{\False}{\lexists}}
+\UnaryInfC{\sFmla{\False}{!A(t)}}
+\DisplayProof
+\end{defish}
+
+同样，$t$ 是闭项，而 $a$ 是一个不出现在~\TRule{\True}{\lexists} 规则上方分支
+中的!!{constant}。我们称 $a$ 为 \TRule{\True}{\lexists} 推理的\emph{特征变元}。
+
+特征变元不得出现在 \TRule{\False}{\lforall} 或 \TRule{\True}{\lexists} 推理
+上方分支中的条件，称为\emph{特征变元条件}。
+
+\begin{explain}
+回忆以下约定：当 $!A$ 是一个其中!!{variable}~$x$ 自由出现的!!{formula}时，记作
+~$!A(x)$。在同一语境中，$!A(t)$ 是~$\Subst{!A}{t}{x}$ 的简写。因此，也可以把
+\TRule{\False}{\lexists} 规则写成：
+\begin{prooftree}
+  \AxiomC{\sFmla{\False}{\lexists[x][!A]}}
+  \RightLabel{\TRule{\False}{\lexists}}
+  \UnaryInfC{\sFmla{\False}{\Subst{!A}{t}{x}}}
+\end{prooftree}
+注意，$t$ 可能已经出现在~$!A$ 中；例如，$!A$ 可以是~$\Atom{\Obj P}{t,x}$。
+因此，从~$\sFmla{\False}{\lexists[x][\Atom{\Obj P}{t,x}]}$ 推出
+$\sFmla{\False}{\Atom{\Obj P}{t,t}}$，是~\TRule{\False}{\lexists} 的正确应用。
+然而，\TRule{\False}{\lforall} 和~\TRule{\True}{\lexists} 中的特征变元条件要求
+!!{constant}~$a$ 不出现在~$!A$ 中。所以，不能使用~$\TRule{\False}{\lforall}$
+从 $\sFmla{\False}{\lforall[x][\Atom{\Obj P}{a,x}]}$ 正确推出
+$\sFmla{\False}{\Atom{\Obj P}{a,a}}$。
+\end{explain}
+
+\begin{explain}
+在 \TRule{\True}{\lforall} 和 \TRule{\False}{\lexists} 中，项~$t$ 不受任何限制。
+另一方面，在 \TRule{\True}{\lexists} 和 \TRule{\False}{\lforall} 规则中，特征
+变元条件要求!!{constant}~$a$ 不得出现在相应推理上方分支的任何位置。为了保证
+系统可靠，这一条件不可缺少。若没有它，下面这棵树就会成为
+$\lexists[x][\formula{A}(x)] \lif \lforall[x][\formula{A}(x)]$ 的闭合
+!!{tableau}：
+\begin{center}
+\begin{tableau}{}
+  [\sFmla{\False}{\lexists[x][\formula{A}(x)] \lif \lforall[x][\formula{A}(x)]}, just=\TAss
+    [\sFmla{\True}{\lexists[x][\formula{A}(x)]},
+      just={\TRule{\False}{\lif}[1]}
+      [\sFmla{\False}{\lforall[x][\formula{A}(x)]},
+        just={\TRule{\False}{\lif}[1]}
+        [\sFmla{\True}{\formula{A}(a)},
+          just={\TRule{\True}{\lexists}[2]}
+          [\sFmla{\False}{\formula{A}(a)},
+            just={\TRule{\False}{\lforall}[3]}, close]
+        ]
+      ]
+    ]
+  ]
+\end{tableau}
+\end{center}
+然而，$\lexists[x][\formula{A}(x)] \lif
+\lforall[x][\formula{A}(x)]$ 并非有效式。
+\end{explain}
+
+\end{document}

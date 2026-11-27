@@ -1,0 +1,59 @@
+% Part: counterfactuals
+% Chapter: introduction
+% Section: material-conditional
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cnt}{int}{mat}
+
+\olsection{实质蕴涵}
+
+英语中最简单的条件句形如“如果 \dots，那么 \dots”，其中两个 \dots{}
+本身也是句子，例如“如果是男管家干的，那么园丁就是无辜的”。在逻辑
+入门课程中，我们学习用联结词~$\lif$ 符号化条件句：先用!!{formula}
+$!A$ 与~$!B$ 等符号化 \dots 所指的两部分，再用 $!A\lif !B$ 符号化整个
+条件句。
+
+联结词~$\lif$ 是\emph{真值函数的}，也就是说，$!A\lif !B$ 的真值
+（$\True$ 或~$\False$）由 $!A$ 与~$!B$ 的真值决定：$!A\lif !B$ 当且
+仅当 $!A$ 为假或~$!B$ 为真时为真，否则为假。相对于真值赋值
+~$\pAssign v$，我们规定 $\pSat{v}{!A\lif !B}$ 当且仅当
+$\pSat/{v}{!A}$ 或~$\pSat{v}{!B}$。具有这种语义的联结词~$\lif$ 称为
+\emph{实质蕴涵}。
+
+由此定义可以得到若干基本逻辑事实。首先，实质蕴涵满足演绎定理：
+\begin{align}
+  \text{若 } \Gamma, !A \Entails !B \text{，则 } \Gamma \Entails !A \lif !B
+\end{align}
+它是由真值函数定义的：$!A\lif !B$ 与~$\lnot !A\lor !B$ 等价：
+\begin{align}
+  !A \lif !B & \Entails \lnot !A \lor !B\\
+  \lnot !A \lor !B & \Entails !A \lif !B
+  \intertext{实质蕴涵可由其后件推出，也可由其前件的否定推出：}
+  !B & \Entails !A \lif !B\\
+  \lnot !A & \Entails !A \lif !B
+  \intertext{为假的实质蕴涵等价于其前件与后件否定的合取：若
+    $!A\lif !B$ 为假，则 $!A\land\lnot !B$ 为真，反之亦然：}
+  \lnot(!A \lif !B) & \Entails !A \land \lnot !B\\
+  !A \land \lnot !B & \Entails \lnot(!A \lif !B)
+  \intertext{实质蕴涵支持肯定前件式：}
+  !A, !A \lif !B & \Entails !B
+  \intertext{实质蕴涵具有合取聚合性（agglomeration）：}
+  !A \lif !B,  !A \lif !C & \Entails !A \lif (!B \land !C)
+  \intertext{前件总可以强化，也就是说，该条件联结词是\emph{单调的}：}
+  !A \lif !B & \Entails (!A \land !C) \lif !B
+  \intertext{实质蕴涵具有传递性，即链式规则（chain rule）有效：}
+  !A \lif !B, !B \lif !C & \Entails !A \lif !C
+  \intertext{实质蕴涵与其逆否命题等价：}
+  !A \lif !B & \Entails \lnot !B \lif \lnot !A\\
+  \lnot !B \lif \lnot !A & \Entails !A \lif !B
+\end{align}
+
+在数学推理中，这些都是有用而没有问题的推论。然而，哲学和语言学文献为
+非数学语境中的相应推论提出了大量反例。这些反例表明，在符号化英语
+“如果 \dots，那么 \dots”句子时，实质蕴涵~$\lif$ 并不是——至少并不总是——
+合适的联结词。
+
+\end{document}

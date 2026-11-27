@@ -1,0 +1,215 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: fixed-point-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{fix}
+\olsection{不动点定理}
+
+再次考察停机问题。暂时用 $\gn{\cfind{x}(y)}$ 表示 $\tuple{x,y}$；可以
+把它看作值 $\cfind{x}(y)$ 的一个“名称”。借助这个记号，可以重新表述
+我们关于停机问题不可判定的一个证明。
+
+问题：是否存在具有下列性质的可计算函数 $h$？对每个 $x,y$，
+\[
+h(\gn{\cfind{x}(y)}) =
+\begin{cases}
+1 & \text{若 $\cfind{x}(y)\fdefined$} \\
+0 & \text{否则。}
+\end{cases}
+\]
+
+回答：不存在。否则，下列部分函数
+\[
+g(x) \simeq
+\begin{cases}
+0 & \text{若 $h(\gn{\cfind{x}(x)})=0$} \\
+\fundefined & \text{否则}
+\end{cases}
+\]
+将是可计算的，因而有某个指标~$e$。但这时
+\[
+\cfind{e}(e) \simeq
+\begin{cases}
+0 & \text{若 $h(\gn{\cfind{e}(e)})=0$} \\
+\fundefined & \text{否则，}
+\end{cases}
+\]
+于是 $\cfind{e}(e)$ 有定义，当且仅当它无定义，矛盾。
+
+现在观察含有 $\cfind{e}$ 的方程。从某种意义上说，其中出现了自指（self-reference）：我们
+安排 $\cfind{e}(e)$ 的值以某种方式依赖于 $\gn{\cfind{e}(e)}$。不动点
+定理（fixed-point theorem）说，一般而言我们{\em 能够}做到这一点，而不只是为了证明矛盾。
+
+\olref{lem:fixed-equiv} 给出不动点定理的两种等价表述。从纯逻辑角度说，
+两个陈述都为真就足以推出它们等价；但我们真正要表达的是，每个陈述都能
+直接从另一个推出，所以它们可以作为同一定理的两种不同表述。
+
+\begin{lem}
+\ollabel{lem:fixed-equiv}
+下列陈述等价：
+\begin{enumerate}
+\item 对每个部分可计算函数 $g(x,y)$，都存在指标~$e$，使得对每个~$y$，
+\[
+\cfind{e}(y)\simeq g(e,y).
+\]
+\item 对每个可计算函数~$f(x)$，都存在指标~$e$，使得对每个~$y$，
+\[
+\cfind{e}(y)\simeq\cfind{f(e)}(y).
+\]
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+$(1)\Rightarrow(2)$：给定 $f$，定义
+$g(x,y)\simeq\fn{Un}(f(x),y)$。由 (1)，存在指标~$e$，使得对每个~$y$，
+\begin{align*}
+\cfind{e}(y) &\simeq \fn{Un}(f(e),y) \\
+&\simeq \cfind{f(e)}(y).
+\end{align*}
+
+$(2)\Rightarrow(1)$：给定 $g$，由 $s$-$m$-$n$ 定理，存在 $f$，使得
+对每个 $x,y$，$\cfind{f(x)}(y)\simeq g(x,y)$。再由 (2)，存在指标~$e$，
+使得
+\begin{align*}
+\cfind{e}(y) &\simeq \cfind{f(e)}(y) \\
+&\simeq g(e,y).
+\end{align*}
+证明完毕。
+\end{proof}
+
+\begin{explain}
+在证明陈述 (1) 为真（从而 (2) 也为真）之前，先体会一下它有多么奇妙。
+把 $e$ 看成计算机程序；陈述 (1) 说，给定任意部分可计算函数 $g(x,y)$，
+都能找到一个计算 $g_e(y)\simeq g(e,y)$ 的程序 $e$。换言之，可以找到
+一个计算某个函数的程序，而该函数又引用这个程序本身。
+\end{explain}
+
+\begin{thm}
+\olref{lem:fixed-equiv} 中的两个陈述都为真。具体地，对每个部分可计算
+函数 $g(x,y)$，都存在指标~$e$，使得对每个~$y$，
+\[
+\cfind{e}(y)\simeq g(e,y).
+\]
+\end{thm}
+
+\begin{proof}
+所需成分已经隐含在上面对停机问题的讨论中。令 $\fn{diag}(x)$ 为这样一个
+可计算函数：对每个 $x$，它返回函数
+$f_x(y)\simeq\cfind{x}(x,y)$ 的一个指标，即
+\[
+\cfind{\fn{diag}(x)}(y)\simeq\cfind{x}(x,y).
+\]
+可以把 $\fn{diag}$ 看成把二元函数的程序转化为一元函数程序的函数；所得
+一元函数把原程序固定为其第一个变元。形式上可如下定义 $\fn{diag}$：先令
+\[
+s(x,y)\simeq\fn{Un}^2(x,x,y),
+\]
+其中 $\fn{Un}^2$ 是对部分可计算二元函数通用的三元函数。再由
+$s$-$m$-$n$ 定理，可找到满足下式的原始递归函数 $\fn{diag}$：
+\[
+\cfind{\fn{diag}(x)}(y)\simeq s(x,y).
+\]
+
+现在定义函数 $l$：
+\[
+l(x,y)\simeq g(\fn{diag}(x),y).
+\]
+并令 $\gn{l}$ 为 $l$ 的一个指标。最后令 $e=\fn{diag}(\gn{l})$。于是
+对每个 $y$，
+\begin{align*}
+\cfind{e}(y) &\simeq \cfind{\fn{diag}(\gn{l})}(y) \\
+&\simeq \cfind{\gn{l}}(\gn{l},y) \\
+&\simeq l(\gn{l},y) \\
+& \simeq g(\fn{diag}(\gn{l}),y) \\
+&\simeq g(e,y),
+\end{align*}
+正是所需结论。
+\end{proof}
+
+\begin{explain}
+这里究竟发生了什么？假设你的任务是编写一个输出自身的计算机程序。再假设
+你使用的编程语言拥有一个丰富而奇特的字符串函数库。特别地，设该语言有
+函数 $\fn{diag}$，其工作方式如下：给定输入字符串~$s$，$\fn{diag}$
+找到~$s$ 中符号 `x' 的每一次出现，并把它替换为加引号后的原字符串。例如，
+输入字符串
+\begin{quote}
+\begin{verbatim}
+hello x world
+\end{verbatim}
+\end{quote}
+时，该函数返回
+\begin{quote}
+\begin{verbatim}
+hello 'hello x world' world
+\end{verbatim}
+\end{quote}
+在这种情况下，很容易写出所需程序；可以验证
+\begin{quote}
+\begin{verbatim}
+print(diag('print(diag(x))'))
+\end{verbatim}
+\end{quote}
+正好有效。对于 C++、Java 等更常见的编程语言，同一想法仍然可行，只是
+实现会更复杂。
+
+离不动点定理的证明只差几步了。设打印函数的一个变体
+$\fn{print}(x,y)$ 接受字符串 $x$ 和数值参数 $y$，并把字符串 $x$
+重复打印 $y$ 次。那么“程序”
+\begin{quote}
+\begin{verbatim}
+getinput(y);
+print(diag('getinput(y); print(diag(x), y)'), y)
+\end{verbatim}
+\end{quote}
+在输入 $y$ 上把自身打印 $y$ 次。用任意函数 $g(x,y)$ 替换
+$\fn{getinput}$—$\fn{print}$—$\fn{diag}$ 骨架，就得到
+\begin{quote}
+\begin{verbatim}
+g(diag('g(diag(x), y)'), y)
+\end{verbatim}
+\end{quote}
+这个程序在输入 $y$ 上，以程序自身和 $y$ 为参数运行 $g$。把“加引号”
+理解成“使用某个对象的指标”，就得到了上面的证明。
+
+目前，把这个证明看成形式技巧甚至黑魔法也无妨。但你应当能够重构上述论证
+的细节。证明不完全性定理（以及相关的“不动点定理”）时，我们还会讨论
+理解其原理的其他方式。
+\end{explain}
+
+\begin{tagblock}{lambda}
+\begin{digress}
+同一想法也能给出一个“不动点”（fixed point）组合子（combinator）。设已有 lambda 项 $g$，并想找到
+另一个项 $k$，使 $k$ 与 $gk$ 在 $\beta$ 意义下等价。按照我们的记号约定，
+定义项
+\[
+\fn{diag}(x) = xx
+\]
+以及
+\[
+l(x) = g(\fn{diag}(x))
+\]
+；换言之，$l$ 是项 $\lambd[x][g(xx)]$。令 $k$ 为项 $ll$。于是
+\begin{align*}
+k & = (\lambd[x][g(xx)])(\lambd[x][g(xx)]) \\
+& \red  g((\lambd[x][g(xx)])(\lambd[x][g(xx)])) \\
+& = gk.
+\end{align*}
+若取
+\[
+Y = \lambd[g][((\lambd[x][g(xx)])(\lambd[x][g(xx)]))]
+\]
+则 $Yg$ 与 $g(Yg)$ 可归约到同一个项；所以
+$Yg\equiv_\beta g(Yg)$。这称为“Curry 组合子”（Curry combinator）。若改取
+\[
+Y = (\lambd[xg][g(xxg)])(\lambd[xg][g(xxg)])
+\]
+那么事实上 $Yg$ 可归约到 $g(Yg)$，这是更强的陈述。后一个版本的 $Y$
+称为“Turing 组合子”（Turing combinator）。
+\end{digress}
+\end{tagblock}
+
+\end{document}

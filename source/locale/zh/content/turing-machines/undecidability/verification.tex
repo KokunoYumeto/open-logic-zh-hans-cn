@@ -1,0 +1,288 @@
+% Part: turing-machines 
+% Chapter: undecidability 
+% Section: verification
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{tur}{und}{ver}
+\olsection{验证这种表示}
+
+\begin{explain}
+为了验证这种表示确实有效，必须证明两件事。第一，如果~$M$ 对输入~$w$ 停机，
+那么~$!T(M,w)\lif !E(M,w)$ 有效。第二，还要证明其逆命题：如果
+$!T(M,w)\lif !E(M,w)$ 有效，那么~$M$ 以~$w$ 为输入运行时确实最终停机。
+
+两部分所用的证明策略大不相同。对第一部分，需要证明一个一阶逻辑的
+!!a{sentence}，即~$!T(M,w)\lif !E(M,w)$，是有效的。最直接的做法是给出一个
+!!a{derivation}。但我们的证明应当适用于所有~$M$ 和~$w$，所以并非只需为某一个
+!!{sentence}给出!!a{derivation}，而是要为无穷多个句子这样做。因而只能用归纳法
+证明：无论~$M$ 和~$w$
+是什么，也无论~$M$ 对输入~$w$ 运行多少步后停机，都存在
+$!T(M,w)\lif !E(M,w)$ 的一个!!a{derivation}。
+
+归纳自然按照~$M$ 到达停机配置之前所用的步数进行。在归纳证明中，我们将证明：
+对~$M$ 以~$w$ 为输入运行的每一步~$n$，都有
+$!T(M,w)\Entails !C(M,w,n)$；其中~$!C(M,w,n)$ 正确描述~$M$ 对~$w$ 运行
+$n$ 步后的配置。假如~$M$ 对输入~$w$ 运行~$n$ 步后停机，那么~$!C(M,w,n)$
+就描述一个停机配置。我们还将证明，只要~$!C(M,w,n)$ 描述停机配置，就有
+$!C(M,w,n)\Entails !E(M,w)$。因此，如果~$M$ 对输入~$w$ 停机，那么对某个
+$n$，$M$ 在~$n$ 步后处于停机配置。于是~$!T(M,w)\Entails !C(M,w,n)$，而
+$!C(M,w,n)$ 描述停机配置；又因为此时~$!C(M,w,n)\Entails !E(M,w)$，所以
+$!T(M,w)\Entails !E(M,w)$，也就是~$\Entails !T(M,w)\lif !E(M,w)$。
+
+逆方向采用完全不同的策略。现在假设~$\Entails !T(M,w)\lif !E(M,w)$，要证明
+$M$ 对输入~$w$ 停机。由假设得到~$!T(M,w)\Entails !E(M,w)$，也就是说，
+$!E(M,w)$ 在每个使~$!T(M,w)$ 为真的!!{structure}中都为真。因此，我们将描述
+一个使~$!T(M,w)$ 为真的!!a{structure}~$\Struct M$：它的论域是~$\Nat$，
+所有~$\Obj Q_q$ 和~$\Obj S_\sigma$ 的解释由~$M$ 以~$w$ 为输入运行时的各个
+配置给出。例如，当且仅当~$M$ 以~$w$ 为输入运行~$n$ 步后处于状态~$q$ 并扫描
+$m$ 号方格时，$\Sat{M}{\Obj Q_q(\num{m},\num{n})}$。由假设
+$!T(M,w)\Entails !E(M,w)$，而构造又保证~$\Sat{M}{!T(M,w)}$，故
+$\Sat{M}{!E(M,w)}$。但~$\Sat{M}{!E(M,w)}$ 当且仅当存在某个
+$n\in\Domain{M}=\Nat$，使~$M$ 以~$w$ 为输入运行~$n$ 步后处于停机配置。
+\end{explain}
+
+\begin{defn} 
+令~$!C(M,w,n)$ 为下列!!{sentence}：
+\[ 
+\Obj Q_q(\num{m}, \num{n}) \land \Obj S_{\sigma_0}(\num{0}, \num{n})
+\land \dots \land \Obj S_{\sigma_k}(\num{k}, \num{n}) \land
+\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}))]
+\] 
+其中，$q$ 是~$M$ 在时刻~$n$ 的状态，$M$ 在时刻~$n$ 扫描~$m$ 号方格；对
+$0\leq i\leq k$，$i$ 号方格在时刻~$n$ 含有符号~$\sigma_i$；而~$k$ 是时刻~$0$
+纸带最右端的非空白方格与读写头在前~$n$ 步中访问过的最右方格二者中较大的编号。
+\end{defn}
+
+\begin{lem}\ollabel{lem:halt-config-implies-halt}
+若~$M$ 以~$w$ 为输入运行~$n$ 步后处于停机配置，则
+$!C(M,w,n)\Entails !E(M,w)$。
+\end{lem}
+
+\begin{proof}
+假设~$M$ 对输入~$w$ 运行~$n$ 步后停机。于是存在某个状态~$q$、方格~$m$ 和
+符号~$\sigma$，使得：
+\begin{enumerate} 
+\item 经过~$n$ 步后，$M$ 处于状态~$q$，扫描含有~$\sigma$ 的~$m$ 号方格；
+\item 转移函数~$\delta(q,\sigma)$ 没有定义。
+\end{enumerate}
+$!C(M,w,n)$ 是这个配置的描述，其中包含子句
+$\Obj Q_q(\num{m},\num{n})$ 和~$\Obj S_\sigma(\num{m},\num{n})$。
+这两个子句合在一起蕴涵~$!E(M,w)$：
+\[
+\lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
+      X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]
+\]
+因为~$\tuple{q,\sigma}\in X$，所以
+$\Obj Q_q(\num{m},\num{n})\land\Obj S_\sigma(\num{m},\num{n})$
+蕴涵
+$\bigvee_{\tuple{q',\sigma'}\in X}
+(\Obj Q_{q'}(\num{m},\num{n})\land\Obj S_{\sigma'}(\num{m},\num{n}))$。
+\end{proof}
+
+\begin{explain}
+所以，如果~$M$ 对输入~$w$ 停机，就存在某个~$n$，使
+$!C(M,w,n)\Entails !E(M,w)$。下面证明，对每个仍属于实际运行的时刻~$n$，
+$!T(M,w)\Entails !C(M,w,n)$。
+\end{explain}
+
+\begin{lem}
+\ollabel{lem:config}
+对每个~$n$，如果~$M$ 在第~$n$ 步之前尚未停机，则
+$!T(M,w)\Entails !C(M,w,n)$。
+\end{lem}
+
+\begin{proof}
+归纳基：若~$n=0$，则~$!C(M,w,0)$ 的每个合取项也都是~$!T(M,w)$ 的合取项，
+所以由后者蕴涵。
+
+归纳假设：如果~$M$ 在第~$n$ 步之前尚未停机，则
+$!T(M,w)\Entails !C(M,w,n)$。我们必须证明，除非~$!C(M,w,n)$ 描述的是停机
+配置，否则~$!T(M,w)\Entails !C(M,w,n+1)$。
+
+设~$n\geq0$，而~$M$ 以~$w$ 为输入运行~$n$ 步后处于状态~$q$，扫描~$m$ 号
+方格。由于~$M$ 在~$n$ 步后还没有停机，$M$ 的程序中必有下列三种形式之一的
+指令：
+
+\begin{enumerate} 
+\item \ollabel{right} $\delta(q, \sigma) = \tuple{q', \sigma', \TMright}$
+
+\item \ollabel{left} $\delta(q, \sigma) = \tuple{q', \sigma', \TMleft}$
+
+\item \ollabel{stay} $\delta(q, \sigma) = \tuple{q', \sigma', \TMstay}$
+\end{enumerate}
+
+依次考察这三种情形。
+
+\begin{enumerate} 
+\item 假设有一条形如\olref{right}的指令。由
+  \olref[rep]{defn:tm-descr}\olref[rep]{rep-right}，
+\begin{align*} 
+& \lforall[x][\lforall[y][((\Obj Q_{q}(x,
+  y) \land \Obj S_\sigma(x, y)) \lif {}]]\\
+& \qquad (\Obj Q_{q'}(x',
+  y') \land \Obj S_{\sigma'}(x, y') \land !A(x, y)))  
+\intertext{是~$!T(M,w)$ 的一个合取项。对全称量词作实例化（用~$\num{m}$ 代
+  $x$，用~$\num{n}$ 代~$y$），它蕴涵下列!!{sentence}：}
+& (\Obj Q_{q}(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m},
+\num{n})) \lif {}\\
+& \qquad (\Obj Q_{q'}(\num{m}', \num{n}') \land
+\Obj S_{\sigma'}(\num{m}, \num{n}') \land !A(\num{m}, \num{n})).
+\intertext{由归纳假设，$!T(M,w)\Entails !C(M,w,n)$，也就是：}
+& \Obj Q_q(\num{m}, \num{n}) \land \Obj S_{\sigma_0}(\num{0}, \num{n})
+\land \dots \land \Obj S_{\sigma_k}(\num{k}, \num{n}) \land \\
+& \qquad\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}))]\\
+\intertext{由于经过~$n$ 步后，纸带的~$m$ 号方格含有~$\sigma$，相应的合取项
+  是~$\Obj S_\sigma(\num{m},\num{n})$，所以它蕴涵：}
+& \Obj Q_{q}(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m},
+   \num{n})
+\intertext{于是得到：}
+& \Obj Q_{q'}(\num{m}', \num{n}') \land \Obj S_{\sigma'}(\num{m},
+  \num{n}') \land {}\\
+& \qquad\Obj S_{\sigma_0}(\num{0}, \num{n}') \land \dots \land
+  \Obj S_{\sigma_k}(\num{k}, \num{n}') \land {}\\
+& \qquad \lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}'))]
+\end{align*}
+推导如下：第一行由前一个条件式的后件和分离规则直接得到。中间一行的各个合取项
+（不包括~$\Obj S_{\sigma_m}(\num{m},\num{n}')$）分别由~$!C(M,w,n)$ 中对应的合取项
+与~$!A(\num{m},\num{n})$ 得到。
+
+如果~$m<k$，则~$!T(M,w)\Proves\num{m}<\num{k}$
+（\olref[rep]{prop:mlessk}）；再由~$<$ 的传递性，有
+$\lforall[x][(\num{k}<x\lif\num{m}<x)]$。如果~$m=k$，则单凭逻辑也有
+$\lforall[x][(\num{k}<x\lif\num{m}<x)]$。最后一行随即由~$!C(M,w,n)$ 中对应的
+合取项、$\lforall[x][(\num{k}<x\lif\num{m}<x)]$ 和
+$!A(\num{m},\num{n})$ 得到。如果~$m<k$，这已经就是~$!C(M,w,n+1)$。
+
+现在假设~$m=k$。此时经过~$n+1$ 步后，读写头还访问了~$k+1$ 号方格，它现在是
+访问过的最右方格。因此，$!C(M,w,n+1)$ 多出一个合取项
+$\Obj S_\TMblank(\num{k}',\num{n}')$，而最后一个合取项为
+$\lforall[x][(\num{k}'<x\lif\Obj S_\TMblank(x,\num{n}'))]$。还须验证这两个
+!!{sentence}也都由前提蕴涵。
+
+我们已经有~$\lforall[x][(\num{k}<x\lif\Obj S_\TMblank(x,\num{n}'))]$。
+特别地，它给出
+$\num{k}<\num{k}'\lif\Obj S_\TMblank(\num{k}',\num{n}')$。由公理
+$\lforall[x][x<x']$ 得到~$\num{k}<\num{k}'$。再用分离规则，便得到
+$\Obj S_\TMblank(\num{k}',\num{n}')$。
+
+此外，由于~$!T(M,w)\Proves\num{k}<\num{k}'$，$<$ 的传递性公理给出
+$\lforall[x][(\num{k}'<x\lif\Obj S_\TMblank(x,\num{n}'))]$。（验证留作练习。）
+
+\item 假设有一条形如\olref{left}的指令。由
+  \olref[rep]{defn:tm-descr}\olref[rep]{rep-left}，
+\begin{align*} 
+& \lforall[x][\lforall[y][((\Obj Q_{q}(x', y) \land \Obj
+    S_{\sigma}(x', y)) \lif {}]]\\
+& \qquad (\Obj Q_{q'}(x, y') \land \Obj
+  S_{\sigma'}(x', y') \land !A(x', y))) \land {}\\
+& \lforall[y][((\Obj Q_{q}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+    y)) \lif {}]\\
+& \qquad (\Obj Q_{q'}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
+  \land !A(\num{0}, y)))
+\intertext{是~$!T(M,w)$ 的一个合取项。如果~$m>0$，令~$l=m-1$（即~$m=l+1$）。
+  上述!!{sentence}的第一个合取项蕴涵：}
+& (\Obj Q_{q}(\num{l}', \num{n}) \land \Obj S_{\sigma}(\num{l}', \num{n}))
+\lif {} \\
+& \qquad (\Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{l}',
+\num{n}') \land !A(\num{l}', \num{n}))
+\intertext{否则令~$l=m=0$，并考虑由第二个合取项蕴涵的下列!!{sentence}：}
+& ((\Obj Q_{q}(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
+& \qquad   (\Obj Q_{q'}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
+!A(\num{0}, \num{n}))) 
+\intertext{无论哪一个，都蕴涵：}
+&  \Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{m},
+  \num{n}') \land {}\\
+&\qquad  \Obj S_{\sigma_0}(\num{0}, \num{n}')\land \dots \land
+  \Obj S_{\sigma_k}(\num{k}, \num{n}')  \land {} \\
+& \qquad  \lforall[x][(\num{k} < x
+  \lif \Obj S_\TMblank(x, \num{n}'))]
+\end{align*}
+论证与前面相同。（注意，在第一种情形中，
+$\num{l}'\ident\num{l+1}\ident\num{m}$；在第二种情形中，
+$\num{l}\ident\num{0}$。）这恰好就是~$!C(M,w,n+1)$。
+
+\item 情形\olref{stay}留作练习。
+\end{enumerate}
+我们已经证明，对运行中的每个~$n$，都有~$!T(M,w)\Entails !C(M,w,n)$。
+\end{proof}
+
+\begin{prob}
+补全情形\olref[tur][und][ver]{stay}在
+\olref[tur][und][ver]{lem:config}证明中的论证。
+\end{prob}
+
+\begin{prob}
+由~$\Obj S_{\sigma_i}(\num{i},\num{n})$ 和
+$!A(\num{m},\num{n})$，给出
+$\Obj S_{\sigma_i}(\num{i},\num{n}')$ 的一个!!a{derivation}（假设~$i\neq m$，
+即~$i<m$ 或~$m<i$）。
+\end{prob}
+
+\begin{prob}
+由~$\lforall[x][(\num{k}<x\lif\Obj S_\TMblank(x,\num{n}'))]$、
+$\lforall[x][x<x']$ 和
+$\lforall[x][\lforall[y][\lforall[z][ ((x < y \land y < z) \lif x <
+      z)]]]$，给出~$\lforall[x][(\num{k}'<x\lif\Obj
+S_\TMblank(x,\num{n}'))]$ 的一个!!a{derivation}。
+\end{prob}
+
+
+\begin{lem}
+\ollabel{lem:valid-if-halt}
+如果~$M$ 对输入~$w$ 停机，则~$!T(M,w)\lif !E(M,w)$ 有效。
+\end{lem}
+
+\begin{proof}
+由\olref{lem:config}可知，对任意时刻~$n$，描述~$M$ 在时刻~$n$ 的配置的
+$!C(M,w,n)$ 都由~$!T(M,w)$ 蕴涵。假设~$M$ 运行~$k$ 步后停机。此时它扫描
+某个~$m\in\Nat$ 号方格。于是~$!C(M,w,k)$ 描述~$M$ 的一个停机配置；也就是说，
+它同时含有合取项~$\Obj Q_q(\num{m},\num{k})$ 和
+$\Obj S_\sigma(\num{m},\num{k})$，并且~$\delta(q,\sigma)$ 没有定义。因此，由
+\olref{lem:halt-config-implies-halt}，有
+$!C(M,w,k)\Entails !E(M,w)$。又因为
+$!T(M,w)\Entails !C(M,w,k)$，故~$!T(M,w)\Entails !E(M,w)$，从而
+$!T(M,w)\lif !E(M,w)$ 有效。
+\end{proof}
+
+
+\begin{explain} 
+为了完成对这一断言的验证，还须证明逆方向：如果
+$!T(M,w)\lif !E(M,w)$ 有效，那么~$M$ 以~$w$ 为输入启动后确实停机。
+\end{explain}
+
+\begin{lem}
+\ollabel{lem:halt-if-valid}
+如果~$\Entails !T(M,w)\lif !E(M,w)$，则~$M$ 对输入~$w$ 停机。
+\end{lem}
+
+\begin{proof}
+考虑论域为~$\Nat$ 的~$\Lang L_M$-!!{structure}~$\Struct M$。它把~$\Obj 0$
+解释为~$0$，把~$\prime$ 解释为后继函数，把~$<$ 解释为小于关系，并如下解释
+谓词~$\Obj Q_q$ 和~$\Obj S_\sigma$：
+\begin{align*}
+  \Assign{\Obj Q_q}{M} & =
+\Setabs{\tuple{m, n}}{\begin{array}{ll}\text{以~$w$ 为输入运行~$n$ 步后，}\\
+  \text{$M$ 处于状态~$q$，扫描~$m$ 号方格}\end{array}} \\
+\Assign{\Obj S_\sigma}{M} & = \Setabs{\tuple{m, n}}{\begin{array}{ll}
+\text{以~$w$ 为输入运行~$n$ 步后，}\\
+\text{$M$ 的~$m$ 号方格含有符号~$\sigma$}\end{array}}
+\end{align*}
+换言之，我们这样构造!!{structure}~$\Struct M$，使它逐步描述~$M$ 以输入~$w$
+启动后实际进行的运算。显然，$\Sat{M}{!T(M,w)}$。如果
+$\Entails !T(M,w)\lif !E(M,w)$，那么也有~$\Sat{M}{!E(M,w)}$，即
+\[
+\Sat{M}{\lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
+      X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]}.
+\]
+由于~$\Domain{M}=\Nat$，必有~$m,n\in\Nat$，以及某个使
+$\delta(q,\sigma)$ 没有定义的~$q$ 和~$\sigma$，使得
+$\Sat{M}{\Obj Q_q(\num{m},\num{n})\land
+\Obj S_\sigma(\num{m},\num{n})}$。按照~$\Struct M$ 的定义，这表示~$M$ 以
+$w$ 为输入启动后，运行~$n$ 步时处于状态~$q$ 并读到符号~$\sigma$，而转移函数
+没有定义，也就是说，$M$ 已经停机。
+\end{proof}
+
+\end{document}

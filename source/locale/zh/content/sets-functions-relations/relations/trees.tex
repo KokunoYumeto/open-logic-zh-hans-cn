@@ -1,0 +1,109 @@
+% Part: sets-functions-relations
+% Chapter: relations
+% Section: trees
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{rel}{tre}
+\olsection{树}
+
+有一种称为\emph{树}（tree）的特殊偏序，在逻辑的各个领域都起着重要作用。有限树出现
+在逻辑的初等部分：例如，可以通过把 !!{formula}（formula） 分解成语法树来理解它；许多
+!!{derivation} 系统（derivation system）中的 !!{derivation}（derivation） 也采取有限树的形式。
+%
+在命题逻辑和一阶逻辑完备性定理的证明中，无限树就已经出现，并在数理逻辑（mathematical logic）的
+各处使用。
+
+集合论中的树概念与图论中的树概念密切相关。下面是一棵（有限）树：
+
+\begin{center}
+\begin{tikzpicture}[nodes={draw, circle}, -]
+\node{$r$} [grow'=up]
+    child { node {$a$} 
+        child { node {$c$} }
+        child { node {$d$} }
+        child { node {$e$} }
+    }
+    child { node {$b$} };
+\end{tikzpicture}
+\end{center}
+
+最下方的节点~$r$ 是根。除 $r$ 外，每个节点都恰好有一个紧邻其下的父节点（parent）。
+如果节点~$x$ 与节点~$y$ 满足节点~$y$ 可以由节点~$x$ 沿边向上到达，
+就可以把这种关系理解为 $x$ 是~$y$ 的\emph{祖先}（ancestor）。
+
+树中的祖先关系是严格偏序。这启发了下面的集合论定义。为陈述该定义，需要两个
+概念。在集合~$A$ 中，若其上的偏序为~$\le$，则\emph{最小元}（least element）是满足如下条件的
+!!{element} $x\in A$：对所有 $y\in A$，都有~$x\le y$。如果一个集合的每个
+非空子集都有最小元，就称~$\le$ 把该集合\emph{良序化}（well-order）。
+
+\begin{defn}[树]
+\emph{树}是一个有序对 $T=\tuple{A,\le}$，其中 $A$ 是集合，$\le$ 是~$A$
+上的偏序，并且有唯一的最小元 $r\in A$（称为\emph{根}），使得对所有
+$x\in A$，集合 $\Setabs{y}{y\le x}$ 都由~$\le$ 良序化。
+\end{defn}
+
+\begin{defn}[后继]
+设 $T=\tuple{A,\le}$ 是树。若 $x,y\in A$、$x<y$，并且不存在
+$z\in A$ 使 $x<z<y$，则称 $y$ 是~$x$ 的\emph{后继}（successor）。
+\end{defn}
+
+$x\in A$ 的后继也称为它的\emph{子节点}（child）。若 $y$ 是~$x$ 的后继，则称 $x$
+是~$y$ 的\emph{前驱}（predecessor）或\emph{父节点}。
+
+\begin{prop}
+若 $\tuple{A,\le}$ 是树，则除根外，每个 $x\in A$ 至多有一个前驱。
+\end{prop}
+
+\begin{proof}
+  假设 $y_1<x$、$y_2<x$ 且 $y_1\neq y_2$。那么
+  $\{y_1,y_2\}\subseteq\Setabs{z}{z<x}$。由于
+  $\Setabs{z}{z<x}$ 由~$\le$ 良序化，它的子集 $\{y_1,y_2\}$ 有最小元，
+  而这个最小元显然只能是 $y_1$ 或~$y_2$。所以 $y_1\le y_2$ 或
+  $y_2\le y_1$。根据 $y_1\neq y_2$ 的假设，实际有 $y_1<y_2$ 或
+  $y_2<y_1$。又因为 $y_1<x$ 且 $y_2<x$，进一步可得 $y_1<y_2<x$
+  或 $y_2<y_1<x$。因此，$y_1$ 和 $y_2$ 不可能同时是~$x$ 的前驱。
+\end{proof}
+
+\begin{defn}
+若树 $T=\tuple{A,\le}$ 的集合 $A$ 是无限集，则称它是\emph{无限的}；否则称它是
+\emph{有限的}。若 $T$ 中每个 $x\in A$ 都只有有限多个后继，则称 $T$ 是
+\emph{有限分支的}（finitely branching）。
+\end{defn}
+
+\begin{defn}[分支]
+给定树 $T=\tuple{A,\le}$，$T$ 的一个\emph{分支}（branch）是~$T$ 中的一条极大链（maximal chain），
+即集合 $B\subseteq A$，使得对任意 $x,y\in B$，有 $x\le y$ 或
+$y\le x$；并且对任意 $z\in X\setminus B$，都存在 $u\in B$，使
+$z\le u$ 与 $u\le z$ 均不成立。
+%
+用 $[T]$ 表示 $T$ 的所有分支组成的集合。
+\end{defn}
+
+\begin{ex}
+有限分支树的一个经典实例是由 $0$ 和~$1$ 的有限序列组成的\emph{无限二叉树}（infinite binary tree），
+有时记作 $\{0,1\}^*$ 或~$\Bin^*$，并由延伸关系 $\sqsubseteq$ 排序（例如
+$101\sqsubseteq 101101$）。由于总能在任意二进制串末尾添加 $0$ 或 $1$ 来
+延伸它，这棵树含有无限多个元素：每个元素~$s$ 都恰好有两个后继 $s0$
+和~$s1$。它的根是空序列 $\emptyseq$。
+\end{ex}
+
+\begin{ex}
+稍作推广，自然数有限序列集合~$\Nat^*$ 带有延伸关系~$\sqsubseteq$ 时也是
+一棵树。它显然不是有限分支的：每个 $s\in\Nat^*$ 都有无限多个后继~$sn$，
+每个 $n\in\Nat$ 对应一个后继。每个集合 $A\subseteq\Nat^*$，若在
+~$\sqsubseteq$ 下封闭，都是~$\Nat^*$ 的一棵\emph{子树}（subtree）。（也就是说，集合~$A$ 具有如下性质：若
+$s\in A$ 且 $s'\sqsubseteq s$，则 $s'\in A$。）所有有限树都可以表示成
+~$\Nat^*$ 的有限子树。
+\end{ex}
+
+\begin{prop}[柯尼希引理]
+若 $T=\tuple{A,\le}$ 是有限分支的无限树，则 $T$ 有一条无限分支。
+\end{prop}
+
+柯尼希引理（Kőnig's lemma）有一个在可计算性理论中广泛使用的特殊情形，称为\emph{弱柯尼希
+引理}（weak Kőnig's lemma）：$\{0,1\}^*$ 的任意无限子树都有一条无限分支。
+
+\end{document}

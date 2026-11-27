@@ -1,0 +1,37 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{rec}{int}
+\olsection{引言}
+
+为了建立可计算性（computability）的数学理论，首先必须建立一个可计算性\emph{模型}。如今，
+我们往往把可计算性理解为计算机所做的那类事情，而计算机处理的是符号。
+不过，在可计算性理论发展之初，计算的典范是\emph{数值}计算（numerical computation）。数学家一向
+关心可计算的数论函数（number-theoretic function），即形如 $f\colon\Nat^n\to\Nat$ 的函数；因此，
+可计算性理论最初研究这类函数并不奇怪。最熟悉的可计算数值函数，例如
+（自然数的）加法、乘法与乘方，有一个有趣的共同特征：它们可以
+\emph{递归地}定义。于是，以递归定义为基础给出\emph{可计算函数}的一般
+定义，是很自然的尝试。在递归定义数论函数的许多方式中，有一种格外简单
+的定义模式居于核心地位，这就是所谓的\emph{原始递归}。
+
+除可计算函数外，我们也会关心可计算集合（computable set）与可计算关系（computable relation）。若能计算给定数字
+是否为集合的!!a{element}，就称该集合可计算；若能计算元组
+$\tuple{n_1,\dots,n_k}$ 是否为关系的!!a{element}，就称该关系可计算。
+通过考察集合或关系的\emph{特征函数}（characteristic function），可把可计算集合与关系的讨论归入
+可计算函数的讨论。因此也可以定义原始递归关系；例如“$n$ 整除 $m$”就是
+一个原始递归关系。
+
+不过，原始递归函数（primitive recursive function）——即只用原始递归即可定义的函数——并非全部可计算数论
+函数。人们研究过原始递归的多种推广，其中最强大、也最广为接受的附加
+计算方式是无界搜索（unbounded search）。这导出\emph{部分递归函数}（partial recursive function）的定义，以及相关的
+\emph{一般递归函数}（general recursive function）定义。一般递归函数是可计算的全函数；这一概念恰好
+刻画那些碰巧为全函数的部分递归函数。递归函数能够模拟其他每一种计算
+模型（model of computation，图灵机、lambda 演算（lambda calculus）等），因而构成公认计算模型中的一种。
+
+
+\end{document}

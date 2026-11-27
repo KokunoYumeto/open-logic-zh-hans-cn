@@ -1,0 +1,230 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: satisfaction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sol}{syn}{sat}
+
+\olsection{满足}
+
+\begin{explain}
+为了定义二阶!!{formula}的满足关系~$\Sat{M}{!A}[s]$，必须扩充原有定义，
+使其涵盖二阶!!{variable}。二阶逻辑中的!!a{structure}概念与一阶逻辑
+相同；差别只在变元赋值~$s$：现在，它不仅要为一阶!!{variable}提供值，
+还要为二阶!!{variable}提供值。
+\end{explain}
+
+\begin{defn}[变元赋值]
+!!a{structure}~$\Struct{M}$ 的\emph{变元赋值}~$s$ 是一个函数，它把
+\begin{enumerate}
+\item 每个对象!!{variable}~$\Obj{v_i}$ 映到~$\Domain M$ 中的元素，即
+  $s(\Obj{v_i})\in\Domain{M}$；
+\item 每个~$n$ 元关系变元~$\Obj{V_i^n}$ 映到~$\Domain{M}$ 上的一个
+  $n$ 元关系，即
+  $s(\Obj{V_i^n})\subseteq\Domain{M}^n$；
+\item 每个~$n$ 元函数变元~$\Obj{u_i^n}$ 映到~$\Domain{M}$ 上的一个
+  $n$ 元函数，即
+  $s(\Obj{u_i^n})\colon\Domain{M}^n\to\Domain{M}$。
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+!!^a{structure}把!!a{value}指派给每个!!{constant}和!!{function}，
+二阶变元赋值（second-order variable assignment）则为每个对象变元与函数变元指派对象与函数。二者合在一起，使我们
+能够为每个项指派值。
+\end{explain}
+
+\begin{defn}[项的\usetoken{S}{value}]
+设~$t$ 是语言~$\Lang L$ 的项，$\Struct M$ 是~$\Lang L$ 的
+!!a{structure}，$s$ 是~$\Struct M$ 的!!a{variable}赋值。项的
+\emph{!!{value}}~$\Value{t}{M}[s]$ 按一阶项的方式定义，并增加下列条款：
+\begin{quote}
+\indcase{t}{\Atom{u}{t_1,\ldots,t_n}}{
+\[
+\Value{\indfrm}{M}[s]
+ =s(u)(\Value{t_1}{M}[s],\ldots,\Value{t_n}{M}[s]).
+\]}
+\end{quote}
+\end{defn}
+
+\begin{defn}[$x$-变体]
+设~$s$ 是!!a{variable}赋值，用于!!a{structure}~$\Struct M$。若
+$\Struct M$ 的!!{variable}赋值~$s'$ 至多只在对~$x$ 的指派上与~$s$
+不同，就称~$s'$ 为~$s$ 的\emph{$x$-变体}。若~$s'$ 是~$s$ 的
+$x$-变体，记作~$\varAssign{s'}{s}{x}$。（二阶变元~$X$ 或~$u$ 的
+变体定义相同。）
+\end{defn}
+
+\begin{defn}
+若~$s$ 是!!a{variable}赋值，其所对应的!!a{structure}为~$\Struct M$，且
+$m\in\Domain{M}$，则赋值~$\Subst{s}{m}{x}$ 是如下!!{variable}赋值：
+\[
+\Subst{s}{m}{x}(y)=
+\begin{cases}
+m & \text{若 }y\ident x,\\
+s(y) & \text{否则。}
+\end{cases}
+\]
+若~$X$ 是~$n$ 元关系!!{variable}，且
+$R\subseteq\Domain{M}^n$，则~$\Subst{s}{R}{X}$ 是如下
+!!{variable}赋值：
+\[
+\Subst{s}{R}{X}(y)=
+\begin{cases}
+R & \text{若 }y\ident X,\\
+s(y) & \text{否则。}
+\end{cases}
+\]
+若~$u$ 是~$n$ 元函数!!{variable}，且
+$f\colon\Domain{M}^n\to\Domain{M}$，则~$\Subst{s}{f}{u}$ 是如下
+!!{variable}赋值：
+\[
+\Subst{s}{f}{u}(y)=
+\begin{cases}
+f & \text{若 }y\ident u,\\
+s(y) & \text{否则。}
+\end{cases}
+\]
+每种情形中的~$y$ 都可以是任意一阶或二阶!!{variable}。
+\end{defn}
+
+\begin{defn}[满足]
+对二阶!!{formula}~$!A$，满足定义与
+\olref[fol][syn][sat]{defn:satisfaction}相同，并增加以下条款：
+\begin{enumerate}
+\item \indcase{!A}{\Atom{X^n}{t_1,\dots,t_n}}{
+  $\Sat{M}{\indfrm}[s]$ 当且仅当
+  $\langle\Value{t_1}{M}[s],\dots,\Value{t_n}{M}[s]\rangle
+  \in s(X^n)$。}
+
+\tagitem{prvAll}{%
+  \indcase{!A}{\lforall[X][!B]}{$\Sat{M}{\indfrm}[s]$ 当且仅当
+  对每个~$R\subseteq\Domain{M}^n$，
+  $\Sat{M}{!B}[\Subst{s}{R}{X}]$。}}{}
+
+\tagitem{prvEx}{%
+  \indcase{!A}{\lexists[X][!B]}{$\Sat{M}{\indfrm}[s]$ 当且仅当
+  至少存在一个~$R\subseteq\Domain{M}^n$，使
+  $\Sat{M}{!B}[\Subst{s}{R}{X}]$。}}{}
+
+\tagitem{prvAll}{%
+  \indcase{!A}{\lforall[u][!B]}{$\Sat{M}{\indfrm}[s]$ 当且仅当
+  对每个~$f\colon\Domain{M}^n\to\Domain{M}$，
+  $\Sat{M}{!B}[\Subst{s}{f}{u}]$。}}{}
+
+\tagitem{prvEx}{%
+  \indcase{!A}{\lexists[u][!B]}{$\Sat{M}{\indfrm}[s]$ 当且仅当
+  至少存在一个~$f\colon\Domain{M}^n\to\Domain{M}$，使
+  $\Sat{M}{!B}[\Subst{s}{f}{u}]$。}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+考虑!!{formula}
+$\lforall[z][(\Atom{X}{z}\liff\lnot\Atom{Y}{z})]$。它不含二阶量词，
+却含有二阶!!{variable}~$X,Y$，这里二者均理解为一元。相应的一阶
+!!{sentence}
+$\lforall[z][(\Atom{P}{z}\liff\lnot\Atom{R}{z})]$
+断言：落在~$P$ 的解释之下的对象不落在~$R$ 的解释之下，反之亦然。在
+!!a{structure}中，!!a{predicate}~$P$ 的解释由~$\Assign{P}{M}$ 给出；
+但对于~$X,Y$ 这样的二阶!!{variable}，解释不是由!!{structure}本身给出，
+而是由!!a{variable}赋值给出。由于这个二阶!!{formula}不是
+!!a{sentence}，因为它含有自由!!{variable}~$X,Y$，所以只有相对于一个
+!!a{structure}~$\Struct{M}$ 连同一个!!a{variable}赋值~$s$，才能谈论
+它是否得到满足。
+
+$\Sat{M}{\lforall[z][(\Atom{X}{z}\liff\lnot\Atom{Y}{z})]}[s]$
+成立，当且仅当~$s(X)$ 的!!{element}都不是~$s(Y)$ 的!!{element}，
+反之亦然，也就是
+$s(Y)=\Domain{M}\setminus s(X)$。例如，取
+$\Domain{M}=\{1,2,3\}$。由于这里不涉及任何!!{predicate}、
+!!{function}或!!{constant}，$\Struct{M}$ 只有论域是相关的。若
+$s_1(X)=\{1,2\}$ 且~$s_1(Y)=\{3\}$，就有
+\[
+\Sat{M}{\lforall[z][(\Atom{X}{z}\liff
+  \lnot\Atom{Y}{z})]}[s_1].
+\]
+
+反之，若~$s_2(X)=\{1,2\}$ 且~$s_2(Y)=\{2,3\}$，则
+\[
+\Sat/{M}{\lforall[z][(\Atom{X}{z}\liff
+  \lnot\Atom{Y}{z})]}[s_2].
+\]
+这是因为
+$\Sat{M}{\Atom{X}{z}}[\Subst{s_2}{2}{z}]$，其中
+$2\in\Subst{s_2}{2}{z}(X)$；但
+$\Sat/{M}{\lnot\Atom{Y}{z}}[\Subst{s_2}{2}{z}]$，因为也有
+$2\in\Subst{s_2}{2}{z}(Y)$。
+\end{ex}
+
+\begin{ex}
+\[
+\Sat{M}{\lexists[Y][(\lexists[y][\Atom{Y}{y}]
+  \land\lforall[z][(\Atom{X}{z}\liff\lnot\Atom{Y}{z})])]}[s]
+\]
+成立，当且仅当存在~$N\subseteq\Domain{M}$，使
+\[
+\Sat{M}{(\lexists[y][\Atom{Y}{y}]
+  \land\lforall[z][(\Atom{X}{z}\liff\lnot\Atom{Y}{z})])}
+  [\Subst{s}{N}{Y}].
+\]
+这恰好要求~$N\neq\emptyset$，从而
+$\Sat{M}{\lexists[y][\Atom{Y}{y}]}[\Subst{s}{N}{Y}]$，并且如上例一样，
+$N=\Domain{M}\setminus s(X)$。换言之，
+\[
+\Sat{M}{\lexists[Y][(\lexists[y][\Atom{Y}{y}]
+  \land\lforall[z][(\Atom{X}{z}\liff\lnot\Atom{Y}{z})])]}[s]
+\]
+当且仅当~$\Domain{M}\setminus s(X)$ 非空，也就是
+$s(X)\neq\Domain{M}$。例如，若~$\Domain{M}=\{1,2,3\}$ 且
+$s(X)=\{1,2\}$，该!!{formula}得到满足；若
+$s(X)=\{1,2,3\}=\Domain{M}$，它就不满足。
+
+由于当~$s(X)=\Domain{M}$ 时该!!{formula}不满足，!!{sentence}
+\[
+\lforall[X][\lexists[Y][(\lexists[y][\Atom{Y}{y}]
+  \land\lforall[z][(\Atom{X}{z}\liff\lnot\Atom{Y}{z})])]]
+\]
+永远不满足：对任意!!{structure}~$\Struct{M}$，赋值
+$s(X)=\Domain{M}$ 都使该!!{sentence}为假。另一方面，句子
+\[
+\lexists[X][\lexists[Y][(\lexists[y][\Atom{Y}{y}]
+  \land\lforall[z][(\Atom{X}{z}\liff\lnot\Atom{Y}{z})])]]
+\]
+相对于任意赋值~$s$ 都得到满足，因为总能选择
+$R\subseteq\Domain{M}$ 且~$R\neq\Domain{M}$，例如
+$R=\emptyset$，作为~$X$ 的值。
+\end{ex}
+
+\begin{ex}
+二阶!!{sentence}（second-order sentence）~$\lforall[X][\lforall[y][X(y)]]$ 断言每个一元关系，
+也就是每个性质，都适用于每个对象。这显然永远不为真：在任意
+$\Struct{M}$ 中，取变元赋值~$s$，使~$s(X)=\emptyset$，并取
+$s(y)=a\in\Domain{M}$，就有~$\Sat/{M}{X(y)}[s]$。这意味着
+$!A\lif\lforall[X][\lforall[y][X(y)]]$ 在二阶逻辑中等价于
+$\lnot !A$；也就是说，
+\[
+\Sat{M}{!A\lif\lforall[X][\lforall[y][X(y)]]}
+\quad\text{当且仅当}\quad
+\Sat{M}{\lnot !A}.
+\]
+换句话说，在二阶逻辑中，可以只用~$\lforall$ 和~$\lif$ 定义~$\lnot$。
+\end{ex}
+
+\begin{prob}
+证明在二阶逻辑中，$\lforall$ 与~$\lif$ 可以定义其他联结词：
+\begin{enumerate}
+\item 证明在二阶逻辑中，$!A\land !B$ 等价于
+  \[
+  \lforall[X][(!A\lif(!B\lif\lforall[x][X(x)])\lif
+    \lforall[x][X(x)])].
+  \]
+\item 找出一个只使用~$\lforall$ 与~$\lif$、且等价于
+  $!A\lor !B$ 的二阶公式。
+\end{enumerate}
+\end{prob}
+
+\end{document}

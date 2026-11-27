@@ -1,0 +1,71 @@
+% Part: sets-functions-relations
+% Chapter: infinite
+% Section: dedekind-induction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{infinite}{induction}
+\olsection[数学归纳法]{戴德金代数与数学归纳法}
+
+关键在于，戴德金代数，事实上是\emph{任意}戴德金代数，都可以充当自然数的
+替代物（surrogate）。这是下面这个简单推论的结果：
+
+\begin{thm}[数学归纳法]\ollabel{thm:dedinfiniteinduction}
+设 $N, s, o$ 构成一个戴德金代数。则对任意集合 $X$：
+	\begin{center}
+		若 $o \in X$ 且 $(\forall {n} \in N \cap X){s}({n}) \in X$，则 $N \subseteq X$。
+	\end{center}
+\end{thm}
+
+\begin{proof}
+由戴德金代数的定义，$N = \closureofunder{s}{o}$。若 ${o} \in X$ 且
+$(\forall {n} \in N)(n \in X \lif {s}({n}) \in X)$，则
+$N = \closureofunder{s}{o} \subseteq X$。
+\end{proof}
+
+归纳法是自然数的特征，因此要点如下：给定任意戴德金无限集，我们都能构造一个
+戴德金代数，并用这个代数充当自然数的替代物。
+
+诚然，\olref{thm:dedinfiniteinduction} 用\emph{集合论}术语表述归纳法。不过，
+我们很容易把这条原理改写成更为熟悉的形式：
+
+\begin{cor}\ollabel{natinductionschema}
+设 $N, s, o$ 构成一个戴德金代数。则对任意可以含有参数（parameter）的公式 $\phi(x)$：
+\begin{center}
+	若 $\phi(o)$ 且 $(\forall {n} \in N)(\phi(n)\lif
+	\phi({s}({n})))$，则 $(\forall n \in N)\phi(n)$。
+\end{center}
+\end{cor}
+
+\begin{proof}
+令 $X = \Setabs{n \in N}{\phi(n)}$，再应用
+\olref{thm:dedinfiniteinduction}。
+\end{proof}
+
+在这个结果中，我们说公式“含有参数”。粗略地说，这意味着对任意对象
+$c_1, \ldots, c_k$，都可以考察 $\phi(x, c_1, \ldots, c_k)$。更准确地说，
+我们可以完全不提“参数”，把结果表述如下。对任意公式
+$\phi(x, v_1, \ldots, v_k)$，若其自由变元（free variable）已全部列出，则有：
+	\begin{align*}
+			\forall v_1 \ldots \forall v_k((&\phi(o, v_1,\ldots, v_k) \land {}\\
+			&	(\forall x \in N)(\phi(x,v_1, \ldots, v_k) \lif \phi(s(x), v_1,\ldots, v_k))) \lif {}\\
+			&\hspace{3em} (\forall x \in N)\phi(x, v_1,\ldots, v_k))
+	\end{align*}
+显然，使用“含有参数”这种说法能使文字易读得多。（在 \olref[sth][][]{part}
+中，我们会经常使用这个办法。）
+
+回到戴德金代数。给定任意戴德金代数，我们还可以定义通常的加法、乘法和乘方
+运算（exponentiation）。不过，这并非易事，其中要用到\emph{递归定义}的方法。我们要到很久以后
+才会在更一般的语境中介绍并论证这种方法。（感兴趣的读者可以在读完
+\olref[sth][ord-arithmetic][]{chap} 后回到这里，也可以阅读另一种处理，例如
+\citealt[pp.~95--8]{Potter2004}。）但是，当 $N, s, o$ 构成一个戴德金代数时，
+我们最终将能够作出如下规定：
+\begin{align*}
+	{a} + {o} &= {a} & & & {a} \times {o} &= {o} & & & {a}^{o} &= s(o)\\
+{a} + {s}({b}) &= {s}({a}+{b}) &&& {a} \times {s}({b}) &= ({a}\times {b}) + {a}  & & & {a}^{{s}({b})} &= {a}^{b} \times {a}
+\end{align*}
+并证明这些运算具有我们所期望的性质。
+
+\end{document}

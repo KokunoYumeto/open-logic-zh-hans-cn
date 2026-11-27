@@ -1,0 +1,132 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: primitive-recursion
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{int}{pr}
+\olsection{\usetoken{S}{lambda definable}函数类对原始递归封闭}
+
+到了原始递归这里，终于需要做些工作了。我们必须分几个阶段进行。与前面一样，
+设已经有项~$G,H$ 分别!!{lambda define}函数~$g,h$；我们想找出一个
+!!{lambda define}由下式定义的函数~$f$ 的项~$F$：
+\begin{align*}
+f(0, \vec z) & = g(\vec z) \\
+f(x+1, \vec z) & = h(x, f(x,\vec z), \vec z).
+\end{align*}
+因此一般来说，给定 lambda 项~$G',H'$，只须找出项~$F$，使每个自然数~$n$
+都满足
+\begin{align*}
+F(\num{0}, \vec z) & \equiv G(\vec z) \\
+F(\overline{n+1}, \vec z) & \equiv H(\num{n}, F(\num{n}, \vec z), \vec z).
+\end{align*}
+$G',H'$ !!{lambda define}~$g,h$ 这一事实意味着：只要把数码
+$\num{\vec m}$ 代入~$\vec z$，$F(\num{n+1},\num{\vec m})$ 就会归约到
+正确答案。
+
+而要做到这一点，只须找出项~$F$，使
+\begin{align*}
+F(\num 0) & \equiv G \\
+F(\overline {n+1}) & \equiv H(\num{n},F(\num{n}))
+\intertext{对每个自然数~$n$ 都成立，其中}
+G & = \lambd[\vec z][G'(\vec z)] \text{，且}\\
+H(u,v) & = \lambd[\vec z][H'(u,v(\vec z),\vec z)].
+\end{align*}
+换言之，利用 lambda 技巧，可以不必再操心额外参数~$\vec z$；它们直接被
+吸收到 lambda 记号中。
+
+定义项~$F$ 之前，还需要一种处理有序对的机制。下一个引理给出了这种机制。
+
+\begin{lem}
+存在 lambda 项~$D$，使得对每一对 lambda 项~$M,N$，
+$D(M,N)(\num{0}) \red M$ 且~$D(M,N)(\num{1}) \red N$。
+\end{lem}
+
+\begin{proof}
+先把 lambda 项~$K$ 定义为
+\[
+K(y) = \lambd[x][y].
+\]
+换言之，$K$ 就是项~$\lambd[y][\lambd[x][y]]$。换个角度看，对每个~$M$，
+$K(M)$ 都是一个常值函数，在任何输入上都返回~$M$。
+
+现在以~$D(x,y,z)=z(K(y))x$ 定义~$D(x,y,z)$。于是
+\begin{align*}
+D(M,N,\num 0) & \red \num 0 (K(N)) M \red M \text{，且}\\
+D(M,N,\num 1) & \red \num 1 (K(N)) M \red K(N) M \red N,
+\end{align*}
+正合所需。
+\end{proof}
+
+其思想是：$D(M,N)$ 表示有序对~$\tuple{M,N}$；若假定~$P$ 表示这样一个
+有序对，则~$P(\num 0)$ 与~$P(\num 1)$ 分别表示左、右投影（right projection）~$(P)_0,(P)_1$。
+下面将采用后一组记号。
+
+\begin{lem}
+!!{lambda definable}函数类对原始递归封闭。
+\end{lem}
+
+\begin{proof}
+需要证明：给定任意项~$G,H$，都能找到项~$F$，使每个自然数~$n$ 都满足
+\begin{align*}
+F(\num{0}) & \equiv G \\
+F(\num{n+1}) & \equiv H(\num{n}, F(\num{n})).
+\end{align*}
+大致思路是把数码用作迭代器，计算一列\emph{有序对}
+\[
+\tuple{\num 0, F(\num 0)}, \tuple{\num 1, F(\num 1)}, \dots.
+\]
+第一个有序对显然就是~$\tuple{\num 0,G}$。给定
+$\tuple{\num{n},F(\num{n})}$，下一个有序对
+$\tuple{\num{n+1},F(\num{n+1})}$ 应当等价于
+$\tuple{\num{n+1},H(\num{n},F(\num{n}))}$。我们将设计一个完成这种一步转移的
+lambda 项~$T$。
+
+细节如下。把~$T(u)$ 定义为
+\[
+T(u) = \tuple{S((u)_0), H((u)_0,(u)_1)}.
+\]
+现在不难验证，对任意自然数~$n$，
+\[
+T(\tuple{\num{n}, M}) \red \tuple{\num{n+1}, H(\num{n}, M)}.
+\]
+按照上面的思路，给定~$G,H$ 后，把~$F(u)$ 定义为
+\[
+F(u) = (u(T,\tuple{\num 0, G}))_1.
+\]
+换言之，输入~$\num{n}$ 后，$F$ 从~$\tuple{\num 0,G}$ 开始迭代~$T$ 共
+$n$ 次，再返回第二个分量。初始时有
+\begin{enumerate}
+\item $\num{0} (T, \tuple{\num 0, G}) \equiv \tuple{\num{0}, G}$
+\item $F(\num{0}) \equiv G$
+\end{enumerate}
+对~$n$ 归纳，可以证明每个自然数都满足：
+\begin{enumerate}
+\item $\num{n+1}(T, \tuple{\num{0}, G}) \equiv
+  \tuple{\num{n+1}, F(\num{n+1})}$
+\item $F(\num{n+1}) \equiv H(\num{n}, F(\num{n}))$
+\end{enumerate}
+对于第二条，有
+\begin{align*}
+F(\num{n+1}) & \red (\num{n+1}(T, \tuple{\num 0, G}))_1 \\
+& \equiv (T(\num{n} (T, \tuple{\num 0, G})))_1 \\
+& \equiv (T(\tuple{\num{n}, F(\num{n})}))_1 \\
+& \equiv (\tuple{\num{n+1}, H(\num{n}, F(\num{n}))})_1 \\
+& \equiv H(\num{n}, F(\num{n})).
+\end{align*}
+这里从第二行到第三行使用了归纳假设。对于第一条，有
+\begin{align*}
+\num{n+1} (T, \tuple{\num 0, G}) &
+\equiv T(\num{n} (T, \tuple{\num 0, G})) \\
+& \equiv T( \tuple{\num{n}, F(\num{n})}) \\
+& \equiv \tuple{\num{n+1}, H(\num{n}, F(\num{n}))} \\
+& \equiv \tuple{\num{n+1}, F(\num{n+1})}.
+\end{align*}
+这里在最后一行使用了第二条。因此，我们已经证明
+$F(\num 0)\equiv G$，并且对每个~$n$，
+$F(\num {n+1})\equiv H(\num n,F(\num{n}))$；这正是所需结论。
+\end{proof}
+
+\end{document}

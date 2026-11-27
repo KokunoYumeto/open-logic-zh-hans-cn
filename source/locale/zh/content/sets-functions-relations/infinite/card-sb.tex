@@ -1,0 +1,100 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{infinite}{card-sb}
+
+\olsection{附录：证明施罗德-伯恩斯坦定理}
+
+在离开朴素集合论之前，我们还要考察最后一个朴素（但精巧！）的证明，即
+施罗德-伯恩斯坦定理（\olref[sfr][siz][sb]{thm:schroder-bernstein}）的证明：
+若 $\cardle{A}{B}$ 且 $\cardle{B}{A}$，则 $\cardeq{A}{B}$；换言之，给定
+!!{injection} $f \colon A \to B$ 和 $g \colon B \to A$，就存在!!{bijection}
+$h \colon A \to B$。
+
+本章采用了戴德金的\emph{闭包}（closure）概念。事实上，戴德金正是利用这个概念给出了
+施罗德-伯恩斯坦定理的一个漂亮证明；我们将在这里介绍它。本证明与
+\citet[pp.~157--8]{Potter2004} 十分接近，那里给出了稍有不同但实质相同的
+处理。略作网络搜索也会发现，这个定理与 $\sqrt{2}$ 的无理性颇为相似：它有
+\emph{许多}有趣而彼此不同的证明。
+
+采用与 \olref[sfr][infinite][dedekind]{Closure} 类似的记号。设
+$f \colon U \to U$ 且 $B \subseteq U$，令
+\[
+\Closureofunder{f}{B} = \bigcap \Setabs{X}{B \subseteq X 
+\text{ 且 $X$ 对 $f$ 封闭}}
+\]
+这样定义的 $\Closureofunder{f}{B}$ 是包含~$B$ 且对 $f$ 封闭的最小集合，
+具体而言：
+
+\begin{lem}\ollabel{Closureprops}
+	对任意函数 $f \colon U \to U$ 和任意 $B \subseteq U$：
+	\begin{enumerate}
+		\item\ollabel{Closurehaselem} $B \subseteq \Closureofunder{f}{B}$；
+		\item\ollabel{Closureclosed} $\Closureofunder{f}{B}$ 对 $f$ 封闭；
+		\item\ollabel{Closuresmallest} 若 $X$ 对 $f$ 封闭且 $B
+		\subseteq X$，则 $\Closureofunder{f}{B} \subseteq X$。
+	\end{enumerate}
+\end{lem}
+
+\begin{proof}
+证明与 \olref[sfr][infinite][dedekind]{closureproperties} 完全相同。
+\end{proof}
+
+要证明施罗德-伯恩斯坦定理，还需要最后一个事实：
+
+\begin{prop}\ollabel{sbhelper}
+若 $A \subseteq B \subseteq C$ 且 $A \approx C$，则 $\cardeq{\cardeq{A}{B}}{C}$。
+\end{prop}
+
+\begin{proof}
+给定!!{bijection} $f \colon C \to A$，令
+$F = \Closureofunder{f}{C \setminus B}$，并如下定义一个以 $C$ 为定义域的
+函数 $g$：
+\[
+	g(x) = 
+		\begin{cases}
+			f(x) &\text{若 $x \in F$}\\
+			x & \text{否则}
+		\end{cases}
+\]
+我们将证明 $g$ 是从 $C \to B$ 的!!{bijection}，由此可知
+$\comp{f^{-1}}{g} \colon A \to B$ 是!!{bijection}，从而完成证明。
+
+首先断言：若 $x \in F$ 而 $y\notin F$，则 $g(x) \neq g(y)$。反证地，假设
+并非如此，则 $y = g(y) = g(x) = f(x)$。由于 $x \in F$，且由
+\olref{Closureprops} 可知 $F$ 对 $f$ 封闭，所以 $y = f(x) \in F$，矛盾。
+
+现设 $g(x) = g(y)$。由上面的断言，$x \in F$ 当且仅当 $y \in F$。若
+$x, y \in F$，则 $f(x) = g (x) = g(y) = f(y)$；由于 $f$ 是!!{bijection}，
+故 $x = y$。若 $x, y \notin F$，则 $x = g(x) = g(y) = y$。因此，$g$ 是
+!!{injection}。
+
+还须证明 $\ran{g} = B$。先证 $\ran{g} \subseteq B$。固定 $x \in C$。若
+$x \in F$，则 $g(x)=f(x)\in A\subseteq B$。若 $x\notin F$，则由
+$C\setminus B\subseteq F$ 可知 $x\in B$，而 $g(x)=x$。所以
+$\ran{g}\subseteq B$。
+
+反过来，固定 $x \in B \subseteq C$。若 $x \notin F$，则 $g(x) = x$。若
+$x \in F$，则存在某个 $y \in F$ 使 $x = f(y)$；否则，
+$F \setminus \{x\}$ 将对 $f$ 封闭且仍包含 $C\setminus B$，这与
+\olref{Closureprops} 矛盾。于是 $g(y) = f(y) = x$。
+\end{proof}
+
+最后给出主要结果的证明。回忆：给定函数 $h$ 和集合 $D$，我们定义
+$\funimage{h}{D} = \Setabs{h(x)}{x \in D}$。
+
+\begin{proof}[施罗德-伯恩斯坦定理的证明] 设 $f \colon A \to B$
+和 $g \colon B \to A$ 都是!!{injection}。由于 $\funimage{f}{A}
+\subseteq B$，有 $\funimage{g}{\funimage{f}{A}} \subseteq
+g[B] \subseteq A$。此外，因为 $g$ 和 $f$ 都是单射，所以
+$\comp{f}{g} \colon A \to \funimage{g}{\funimage{f}{A}}$ 是
+!!{injection}；事实上，仅由陪域的定义方式可知，$\comp{f}{g}$ 是
+!!{bijection}。所以 $\cardeq{\funimage{g}{\funimage{f}{A}}}{A}$，进而由
+\olref{sbhelper}，存在!!{bijection} $h \colon A \to
+\funimage{g}{B}$。此外，$g^{-1}$ 是!!{bijection}
+$\funimage{g}{B} \to B$。所以 $\comp{h}{g^{-1}} \colon A \to B$ 是
+!!{bijection}。
+\end{proof}
+
+\end{document}

@@ -1,0 +1,240 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: admissible-derivable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{seq}{adm}
+
+\olsection{可容许规则与可导出规则}
+
+证明论中的许多结果都涉及或使用这样一类结论：凡是用某条特定规则能够
+!!{prove}的内容，是否也能不用该规则而!!{prove}。切割消去定理是最著名的
+例子。它表明，任何能用含~\Cut{} 的相继式系统规则!!{prove}的相继式，也能
+不用~\Cut 而!!{prove}。这类性质非常重要，因而有专门的名称。
+
+\begin{defn}
+若任何能在一个相继式系统添加规则~$R$ 后证明的相继式，也能不用~$R$
+在该系统中证明，则称规则~$R$ 在该系统中是\emph{可容许的}。
+\end{defn}
+
+\begin{ex}\ollabel{ex:land-deriv}
+规则 $\LeftR{\land}$ 在 \Log{G1c} 与 \Log{G3c} 中具有不同形式。
+\Log{G1c} 中有两个版本：一个版本的前提含有主!!{formula}~$!A \land !B$
+的左合取项 $!A$，另一个版本的前提含有右合取项~$!B$：
+\[
+\Axiom$ !A, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_1$}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\qquad
+\Axiom$!B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_2$}
+\UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+相比之下，\Log{G3c} 只有一条规则：
+\[
+\Axiom$ !A, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_3$}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+现在可以问：“\Log{G3c} 的规则 $\LeftR{\land}_3$ 在 \Log{G1c} 中可容许
+吗？”答案是肯定的：任何使用 $\LeftR{\land}_3$ 的推理，都能只用
+\Log{G1c} 的规则直接模拟。除了 $\LeftR{\land}_1$ 与
+$\LeftR{\land}_2$，还需要结构规则~$\LeftR{\Contraction}$：
+\[
+\Axiom$!A, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_1$}
+\UnaryInf$!A \land !B, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_2$}
+\UnaryInf$!A \land !B, !A \land !B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\Contraction}}
+\UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+\end{ex}
+
+用其他规则模拟某条规则的推理，是证明该规则可容许的一种方法，但不是唯一
+方法。有些规则可容许，却不能这样模拟；能够这样模拟的规则称为
+\emph{可导出的}。
+
+\begin{defn}
+规则~$R$：
+\[
+\AxiomC{$S_1$}
+\AxiomC{$\dots$}
+\AxiomC{$S_n$}
+\RightLabel{$R$}
+\TrinaryInfC{$S$}
+\DisplayProof
+\]
+若存在相继式~$S$ 的一个示意!!{proof}，它只使用该系统的规则与公理，以及
+形如~$S_1,\dots,S_n$ 的额外初始相继式，则称规则~$R$ 在该系统中
+\emph{可导出}。
+\end{defn}
+
+\olref{ex:land-deriv} 中给出的!!{proof}表明，$\LeftR{\land}_3$ 是
+\Log{G1c} 中的一条可导出规则（derivable rule）：该!!{proof}以 $\LeftR{\land}_3$ 的前提
+作为初始相继式，只使用 \Log{G1c} 的规则，给出了
+$\LeftR{\land}_3$ 结论的一个示意!!{proof}。（它没有使用 \Log{G1c}
+的任何公理。）
+
+\begin{prop}\ollabel{prop:lor-G3-adm}
+\Log{G3c} 的规则 $\LeftR{\land}$ 与 $\RightR{\lor}$ 在
+\Log{G1c} 中可导出。
+\end{prop}
+
+\begin{proof}
+  $\LeftR{\land}$ 的证明见 \olref{ex:land-deriv}。
+  $\RightR{\lor}$ 的证明留作练习。
+\end{proof}
+
+\begin{prob}
+证明 \Log{G3c} 的规则 $\RightR{\lor}$ 在~\Log{G1c} 中可导出。
+\end{prob}
+
+\begin{prob}
+设 $\liff$ 是定义的!!{operator}：$!A \liff !B$ 是
+$(!A \lif !B) \land (!B \lif !A)$ 的缩写。证明下列规则
+\begin{enumerate}
+\item \Axiom$\Gamma, !A, !B \fCenter \Delta$
+\Axiom$\Gamma \fCenter \Delta, !A, !B$
+\RightLabel{\LeftR{\liff}}
+\BinaryInf$!A \liff !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\item
+\Axiom$!A, \Gamma \fCenter \Delta, !B$
+\Axiom$!B, \Gamma \fCenter \Delta, !A$
+\RightLabel{\RightR{\liff}}
+\BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
+\DisplayProof
+\end{enumerate}
+在 (a)~\Log{G1c} 与 (b)~\Log{G3c} 中均可导出。
+\end{prob}
+
+
+\begin{ex}\ollabel{ex:weak-adm}
+\Log{G1c} 的规则 $\RightR{\Weakening}$：
+\[
+\Axiom$ \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A$
+\DisplayProof
+\]
+在~\Log{G3c} 中可容许。证明思路很简单：设前提
+$\Gamma \Sequent \Delta$ 在~\Log{G3c} 中有!!a{proof}~$\pi$。在~$\pi$
+的每个相继式后件中都加入!!{formula}~$!A$。公理仍是公理，正确的推理仍是
+正确的推理；新!!{proof}的终相继式为 $\Gamma \Sequent \Delta,!A$。
+
+然而，规则 $\RightR{\Weakening}$ 在~\Log{G3c} 中不可导出。反设它可导出，
+即可以只使用 \Log{G3c} 的公理与规则，并可能加上额外初始相继式
+$\Gamma \Sequent \Delta$，得到 $\Gamma \Sequent \Delta,!A$ 的
+!!a{proof}。若这个!!{proof}如 $\RightR{\Weakening}$ 可导出所要求的那样
+完全是示意的，就能删除
+$\Gamma$ 与~$\Delta$，把它变成~$\Sequent !A$ 的!!a{proof}。此时额外初始
+相继式 $\Gamma \Sequent \Delta$ 会变成空相继式
+$\quad \Sequent \quad$。空相继式不含任何!!{formula}，而 \Log{G3c} 的每条
+规则都要求其前提至少含一个作用!!{formula}，所以空相继式不可能是这个示意
+!!{proof}中任何推理的前提。因此，只有在该!!{proof}实际上没有把额外相继式
+$\Gamma \Sequent \Delta$ 用作初始相继式时，它才可能是示意的。换言之，
+它将是一个只使用 \Log{G3c} 公理与规则、从而得到
+$\Gamma \Sequent \Delta,!A$ 的示意推导；于是任一这种形式的相继式都会在
+\Log{G3c} 中有!!a{proof}。但这是不可能的，因为 \Log{G3c} 是可靠的，
+只能!!{prove}在每个!!{structure}中都为真的相继式。取
+$\Gamma=\Delta=\emptyset$ 且 $!A \ident \lfalse$，\Log{G3c} 就必须
+!!{prove}例如 $\quad \Sequent \lfalse$，但它并不能这样做。
+\end{ex}
+
+下面对弱化在~\Log{G3c} 中可容许这一结论给出一个简洁的归纳证明。事实上，
+上述直观论证还表明一个稍强的结论：在~$\pi$ 的每个相继式右侧加入 $!A$
+不会改变!!{proof}的结构，尤其不会增加其高度。这个性质很重要，值得单独
+定义。
+
+\begin{defn}
+规则~$R$：
+\[
+\AxiomC{$S_1$}
+\AxiomC{$\dots$}
+\AxiomC{$S_n$}
+\RightLabel{$R$}
+\TrinaryInfC{$S$}
+\DisplayProof
+\]
+若对 $i=1,\dots,n$，从 $\Proves[h_i] S_i$ 总能推出
+$\Proves_m S$，其中 $m=\max(h_1,\dots,h_n)$，则称规则~$R$ 在该系统中
+\emph{保持!!{height}可容许}（或称\emph{!!{hp}-可容许}）。
+\end{defn}
+
+注意，要证明一条规则保持!!{height}可容许，只须证明：每当各前提~$S_i$
+有!!{height}为 $h_i=\pheight{\pi_i}$ 的!!{proof}~$\pi_i$ 时，结论就有一个
+!!a{proof}~$\pi$，其!!{height}~$\pheight{\pi}$ 不大于各~$h_i$ 的最大值。
+特别地，若只有一个前提~$S_1$，只须有
+$\pheight{\pi}\leq\pheight{\pi_1}$。对 $\RightR{\Weakening}$ 与
+$\LeftR{\Weakening}$，实际上有
+$\pheight{\pi}=\pheight{\pi_1}$，但定义并不要求等号成立。
+
+\begin{prop}\ollabel{prop:weak-G3c-adm}
+\Log{G1c} 的规则 $\RightR{\Weakening}$ 与 $\LeftR{\Weakening}$ 在
+\Log{G3c} 中均保持!!{height}可容许。
+\end{prop}
+
+\begin{proof}
+  只证明右弱化；左弱化完全类似。须证明：若
+  $\Log{G3c} \Proves \Gamma \Sequent \Delta$ 有一个
+  !!{height}~$\pheight{\pi}=n$ 的!!{proof}~$\pi$，则
+  $\Gamma \Sequent \Delta,!A$ 有一个满足 $\pheight{\pi'}=n$ 的
+  \Log{G3c}-!!{proof}~$\pi'$。对~$n$ 作归纳。若 $n=0$，则 $\pi$ 就是
+  公理 $\Gamma \Sequent \Delta$（即某个原子式 $!C$ 同时出现于 $\Gamma$
+  与~$\Delta$ 中），而 $\Gamma \Sequent \Delta,!A$ 也同样是公理。若
+  $n=\pheight{\pi}>0$，则!!{proof}~$\pi$ 有最后一步推理。按所用规则分类。
+  这里只给出一个例子：设最后一步推理为 $\RightR{\land}$。于是
+  $\Delta=\Delta',!B\land !C$，而最后一步推理的直接子!!{proof}
+  $\pi_1$ 与~$\pi_2$ 的终相继式分别为
+  $\Gamma \Sequent \Delta',!B$ 与 $\Gamma \Sequent \Delta',!C$。
+  换言之，$\pi$ 形如下：
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma \fCenter \Delta', !B$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma \fCenter \Delta', !C$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$\Gamma \fCenter \Delta', !B \land !C$
+  \DisplayProof
+  \]
+  此外，
+  $n=\max(\pheight{\pi_1},\pheight{\pi_2})+1$。所以
+  $\pheight{\pi_1}<n$ 且 $\pheight{\pi_2}<n$，可以应用归纳假设：
+  $\Gamma \Sequent \Delta',!B,!A$ 与
+  $\Gamma \Sequent \Delta',!C,!A$ 分别有!!{proof} $\pi_1'$ 与
+  $\pi_2'$。应用 $\RightR{\land}$ 规则，得到
+  $\Gamma \Sequent \Delta',!B\land !C,!A$ 的!!a{proof}~$\pi'$：
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$\Gamma \fCenter \Delta', !B, !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta', !C, !A$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !A$
+  \DisplayProof
+  \]
+  并且
+  $\pheight{\pi'}=\max(\pheight{\pi_1'},\pheight{\pi_2'})+1
+  =\max(\pheight{\pi_1},\pheight{\pi_2})+1=\pheight{\pi}$。
+\end{proof}
+
+\olref{prop:weak-G3c-adm} 极为有用。为反复应用它引入如下记号：若 $\pi$ 是
+$\Gamma \Sequent \Delta$ 的!!a{proof}，则
+$\pi[\Pi \Sequent \Lambda]$ 表示这样的结果：用~$\Pi$ 中所有
+!!{formula}反复应用左弱化的可容许性，并用~$\Lambda$ 中所有!!{formula}
+反复应用右弱化的可容许性。它是
+$\Gamma,\Pi \Sequent \Delta,\Lambda$ 的!!a{proof}。
+
+\end{document}

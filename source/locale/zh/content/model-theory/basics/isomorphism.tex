@@ -1,0 +1,121 @@
+% Part: first-order-logic
+% Chapter: model-theory
+% Section: isomorphism
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mod}{bas}{iso}
+\olsection{同构结构}
+
+一阶!!{structure}可以在两种意义上相似。第一种相似是使相同的!!{sentence}
+为真；我们称这样的!!{structure}\emph{初等等价}（elementary equivalence）。但差异很大的结构仍可能使
+相同的!!{sentence}为真，例如，其中一个可以是!!{enumerable}的，而另一个
+不是。这是因为!!a{structure}的许多特征不能用一阶语言表达：有时是语言不够
+丰富，有时则源于一阶逻辑的根本限制，例如勒文海姆--斯科伦定理。因此，
+!!{structure}还可以在另一种更严格的意义上相似：它们从根本上相同，彼此
+仅在构成它们的对象上有别，而结构特征并无差异。\emph{同构}这一概念精确
+刻画了这种意义。
+
+\begin{defn}
+\ollabel{defn:elem-equiv} 
+给定同一!!{language}~$\Lang{L}$ 的两个!!{structure}~$\Struct{M}$ 和
+$\Struct M'$。若且唯若对~$\Lang{L}$ 的每个!!{sentence}~$!A$，
+$\Sat{M}{!A}$ 当且仅当 $\Sat{M'}{!A}$，称 $\Struct{M}$ 与 $\Struct M'$
+\emph{初等等价}，记作 $\Struct{M} \equiv \Struct M'$。
+\end{defn}
+
+\begin{defn}
+\ollabel{defn:isomorphism} 给定同一!!{language}~$\Lang L$ 的两个
+!!{structure}~$\Struct{M}$ 和 $\Struct M'$。若且唯若存在函数
+$h \colon \Domain{M} \to \Domain{M'}$ 满足下列条件，称 $\Struct{M}$
+与~$\Struct M'$ \emph{同构}，记作 $\Struct{M} \simeq \Struct M'$：
+\begin{enumerate}
+\item $h$ 是!!{injective}的：若 $h(x) = h(y)$，则 $x = y$；
+\item $h$ 是!!{surjective}的：对每个 $y \in \Domain{M'}$，存在
+  $x \in \Domain{M}$ 使得 $h(x) = y$；
+\item \ollabel{defn:iso-const}对每个!!{constant}~$c$：
+  $h(\Assign{c}{M}) = \Assign{c}{M'}$;
+\item \ollabel{defn:iso-pred}对每个 $n$ 元!!{predicate}~$P$：
+  \[
+  \tuple{a_1, \dots, a_n}\in \Assign{P}{M} \quad\text{当且仅当}\quad
+  \tuple{h(a_1), \dots, h(a_n)} \in \Assign{P}{M'};
+  \]
+\item \ollabel{defn:iso-func}对每个 $n$ 元!!{function}~$f$：
+  \[
+  h(\Assign{f}{M}(a_1, \dots, a_n)) =
+  \Assign{f}{M'}(h(a_1), \dots, h(a_n)).
+  \]
+\end{enumerate}
+\end{defn}
+
+\begin{thm}
+\ollabel{thm:isom}
+若 $\Struct{M} \iso \Struct M'$，则 $\Struct{M} \elemequiv
+\Struct{M'}$。
+\end{thm}
+
+\begin{proof}
+设 $h$ 是 $\Struct{M}$ 到 $\Struct M'$ 的一个同构。对任意指派~$s$，
+$h \circ s$ 是 $h$ 与 $s$ 的复合，即 $\Struct{M'}$ 中满足
+$(h \circ s)(x) = h(s(x))$ 的指派。分别对 $t$ 与 $!A$ 作归纳，可以证明
+下列更强的命题：
+\begin{enumerate}
+  \item[a.] $h(\Value{t}{M}[s]) = \Value{t}{M'}[h\circ s]$.
+  \item[b.] $\Sat{M}{!A}[s]$ 当且仅当 $\Sat{M'}{!A}[h \circ s]$。
+\end{enumerate}
+第一项对~$t$ 的复杂度作归纳即可证明。
+\begin{enumerate}
+\item 若 $t \ident c$，则 $\Value{c}{M}[s] = \Assign{c}{M}$ 且
+  $\Value{c}{M'}[h \circ s] = \Assign{c}{M'}$。因此，
+  $h(\Value{t}{M}[s]) = h(\Assign{c}{M}) = \Assign{c}{M'}$（由
+  \olref{defn:isomorphism} 的 \olref{defn:iso-const}）$=
+  \Value{t}{M'}[h \circ s]$。
+\item 若 $t \ident x$，则 $\Value{x}{M}[s] = s(x)$ 且
+  $\Value{x}{M'}[h \circ s] = h(s(x))$。因此，$h(\Value{x}{M}[s]) =
+  h(s(x)) = \Value{x}{M'}[h \circ s]$。
+\item 若 $t \ident f(t_1, \dots, t_n)$，则
+  \begin{align*}
+    \Value{t}{M}[s] & = \Assign{f}{M}(\Value{t_1}{M}[s], \dots, \Value{t_n}{M}[s]) \quad\text{且}\\
+  \Value{t}{M'}[h \circ s] & = \Assign{f}{M'}(\Value{t_1}{M'}[h \circ
+    s], \dots, \Value{t_n}{M'}[h \circ s]).
+  \end{align*}
+  归纳假设为：对每个 $i$，$h(\Value{t_i}{M}[s])
+  = \Value{t_i}{M'}[h\circ s]$。于是，
+  \begin{align}
+    h(\Value{t}{M}[s]) 
+    & = h(\Assign{f}{M}(\Value{t_1}{M}[s], \dots, \Value{t_n}{M}[s])) \notag\\
+    & = \Assign{f}{M'}(h(\Value{t_1}{M}[s]), \dots,
+    h(\Value{t_n}{M}[s])) \ollabel{iso-1}\\
+    & = \Assign{f}{M'}(\Value{t_1}{M'}[h \circ s], \dots,
+    \Value{t_n}{M'}[h \circ s]) \ollabel{iso-2}\\
+    & = \Value{t}{M'}[h\circ s] \notag
+  \end{align}
+  这里，\olref{iso-1} 由 \olref{defn:isomorphism} 的
+  \olref{defn:iso-func} 得到，\olref{iso-2} 则由归纳假设得到。
+\end{enumerate}
+第 (b) 项留作习题。
+
+若 $!A$ 是句子，则指派~$s$ 与 $h \circ s$ 无关紧要，因而有
+$\Sat{M}{!A}$ 当且仅当 $\Sat{M'}{!A}$。
+\end{proof}
+
+\begin{prob}
+详细完成 \olref[mod][bas][iso]{thm:isom} 第 (b) 项的证明。务必说明
+\olref[mod][bas][iso]{defn:isomorphism} 中刻画同构的五条性质分别在何处
+得到使用。
+\end{prob}
+
+\begin{defn}
+结构~$\Struct{M}$ 的\emph{自同构}（automorphism）是 $\Struct{M}$ 到自身的同构。
+\end{defn}
+
+\begin{prob}
+证明：对任意结构~$\Struct{M}$，若 $X$ 是 $\Struct{M}$ 的可定义子集，
+$h$ 是 $\Struct{M}$ 的自同构，则 $X = \Setabs{h(x)}{x \in X}$（即 $X$
+在 $h$ 下不变）。
+\end{prob}
+
+
+\end{document}

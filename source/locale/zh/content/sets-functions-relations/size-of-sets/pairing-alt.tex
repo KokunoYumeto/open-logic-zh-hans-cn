@@ -1,0 +1,105 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: pairing-alt
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{siz}{pai-alt}
+
+\olsection{另一种配对函数}
+
+\begin{explain}
+还可以用其他方式枚举 $\Nat^2$，而这些方式更容易求出其逆。下面给出一种。
+我们不再把枚举直观地表示成一个阵列，而是先列出正整数，并让每个正整数
+对应一个最初为空的位置。设想按如下方式依次把有序对 $\tuple{n,m}$ 填入
+这些位置。从第一个分量为~$0$ 的有序对（即 $\tuple{0,m}$）开始，把第一个
+有序对（即 $\tuple{0,0}$）放入第一个空位；随后跳过一个空位，把第二个
+有序对（即 $\tuple{0,2}$）放入下一个空位；再跳过一个空位，如此继续。
+此时，枚举开头尚未填完的部分如下：
+\[\small
+\begin{array}{@{}c c c c c c c c c c c@{}}
+\mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \mathbf 6 & \mathbf 7 & \mathbf 8 & \mathbf 9 & \mathbf{10} & \dots \\ \\
+\tuple{0,0} &  & \tuple{0,1} &  & \tuple{0,2} &  & \tuple{0,3} & & \tuple{0,4} &  & \dots \\
+\end{array}
+\]
+对仍为空的位置，以同样方式填入有序对 $\tuple{1,m}$，仍然每隔一个空位
+填一次：
+\[\small
+\begin{array}{@{}c c c c c c c c c c c@{}}
+\mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \mathbf 6 & \mathbf 7 & \mathbf 8 & \mathbf 9 & \mathbf{10} & \dots \\ \\
+\tuple{0,0} & \tuple{1,0} & \tuple{0,1} &  & \tuple{0,2} & \tuple{1,1} & 
+\tuple{0,3} & & \tuple{0,4} &  \tuple{1,2} & \dots \\
+\end{array}
+\]
+再以同样方式填入有序对 $\tuple{2,m}$、$\tuple{2,m}$ 等。于是，填完后的
+枚举开头如下：
+\[\small
+\begin{array}{@{}cc c c c c c c c c c@{}}
+\mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \mathbf 6 & \mathbf 7 & \mathbf 8 & \mathbf 9 & \mathbf{10} & \dots \\ \\
+\tuple{0,0} & \tuple{1,0} & \tuple{0,1} & \tuple{2,0}  & \tuple{0,2} & 
+\tuple{1,1} & \tuple{0,3} & \tuple{3,0}  & \tuple{0,4} &  \tuple{1,2} & \dots \\
+\end{array}
+\]
+如果按照这一枚举给上面阵列的各单元格编号，不会得到一条整齐的之字形线，
+而会得到如下排列：
+\[
+\begin{array}{ c | c | c | c | c | c | c | c }
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \dots \\
+\hline
+\mathbf 0 & 1 & 3 & 5 & 7 & 9 & 11 & \dots \\
+\hline
+\mathbf 1 & 2 & 6 & 10 & 14 & 18 & \dots & \dots \\
+\hline
+\mathbf 2 & 4 & 12 & 20 & 28 & \dots & \dots & \dots \\
+\hline
+\mathbf 3 & 8 & 24 & 40 & \dots & \dots & \dots & \dots \\
+\hline
+\mathbf 4 & 16 & 48 & \dots & \dots & \dots & \dots & \dots \\
+\hline
+\mathbf 5 & 32 & \dots & \dots & \dots & \dots & \dots & \dots \\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \ddots\\
+\end{array}
+\]
+可以看出，第~$0$ 行的有序对位于枚举中编号为奇数的位置；也就是说，
+有序对 $\tuple{0,m}$ 位于第 $2m+1$ 个位置。第二行的有序对
+$\tuple{1,m}$ 所在位置的编号是某个奇数的两倍，具体为
+$2 \cdot (2m+1)$；第三行的有序对 $\tuple{2,m}$ 所在位置的编号是某个
+奇数的四倍，即 $4 \cdot (2m+1)$；依此类推。各行中 $(2m+1)$ 的因子
+$1$、$2$、$4$、$8$、\dots{} 恰好是~$2$ 的幂：$1= 2^0$、
+$2 = 2^1$、$4 = 2^2$、$8 = 2^3$、\dots\@ 实际上，相应的指数总是所讨论
+有序对的第一个分量。因此，对于有序对 $\tuple{n,m}$，这个因子是 $2^n$。
+由此得到一般公式 $2^n \cdot (2m+1)$。不过，这里是把有序对映射到
+\emph{正}整数；也就是说，$\tuple{0,0}$ 位于第~$1$ 个位置。若希望从
+第~$0$ 个位置开始，就必须从结果中减去~$1$。于是有：
+\end{explain}
+
+\begin{ex}
+由下式给出的函数 $h\colon \Nat^2 \to \Nat$
+\[
+h(n,m) = 2^n (2m+1) - 1
+\]
+是自然数有序对集合~$\Nat^2$ 的一个配对函数。
+\end{ex}
+
+\begin{explain}
+因此，在第二种 $\Nat^2$ 枚举中，有序对 $\tuple{0,0}$ 的编码为
+$h(0,0) = 2^0(2\cdot 0+1) - 1 = 0$；$\tuple{1,2}$ 的编码为
+$2^{1} \cdot (2 \cdot 2 + 1) - 1 = 2 \cdot 5 - 1 = 9$；
+$\tuple{2,6}$ 的编码为 $2^{2} \cdot (2 \cdot 6 + 1) - 1 = 51$。
+\end{explain}
+
+有时，只需对自然数有序对~$\Nat^2$ 编码，而不要求该编码是满射。这类编码
+的逆只能是偏函数。
+
+\begin{ex}
+由下式给出的函数 $j\colon \Nat^2 \to \Nat^+$
+\[
+j(n,m) = 2^n3^m
+\]
+是一个!!{injective}函数 $\Nat^2 \to \Nat$。
+\end{ex}
+
+\end{document}

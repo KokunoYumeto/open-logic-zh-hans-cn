@@ -1,0 +1,57 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+
+\documentclass[../../../include/open-logic-chapter]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olchapterid[zh]{fol}{seq}
+       \olchapter{fol}{seq}{相继式演算}}
+      {\olchapterid[zh]{pl}{seq}
+       \olchapter{pl}{seq}{相继式演算}}
+
+\begin{editorial}
+  本章介绍根岑用于经典一阶逻辑的标准相继式演算~\Log{LK}。本章还可以补充
+  更多例子和习题。若要包含或排除把相继式演算视为证明系统的相关材料，请使用
+  “prfLK”标签。
+\end{editorial}
+
+\olimport{rules-and-proofs}
+
+\olimport{propositional-rules}
+
+\iftag{FOL}{%
+  \olimport{quantifier-rules}
+}{}
+
+\olimport{structural-rules}
+
+\olimport{derivations}
+
+\olimport{proving-things}
+
+\iftag{FOL}{%
+  \olimport{proving-things-quant}
+}{}
+
+\olimport{proof-theoretic-notions}
+
+\olimport{provability-consistency}
+
+\olimport{provability-propositional}
+
+\iftag{FOL}{%
+  \olimport{provability-quantifiers}
+}{}
+
+\olimport{soundness}
+
+\iftag{FOL}{%
+  \olimport{identity}
+  \olimport{soundness-identity}
+}{}
+
+\OLEndChapterHook
+
+\end{document}

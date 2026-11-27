@@ -1,0 +1,73 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: k-1
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{k1}
+\olsection{归约的一个例子}
+
+下面考察 \olref[ppr]{prop:reduce} 的一个应用。
+
+\begin{prop}
+\ollabel{prop:k1}
+令
+\[
+K_1=\Setabs{e}{\cfind{e}(0)\fdefined}.
+\]
+则 $K_1$ 可计算枚举但不可计算。
+\end{prop}
+
+\begin{proof}
+由于 $K_1=\Setabs{e}{\lexists[s][T(e,0,s)]}$，由
+\olref[eqc]{thm:exists-char}，$K_1$ 可计算枚举。
+
+为证明 $K_1$ 不可计算，我们证明 $K_0$ 可归约到它。
+
+\begin{explain}
+这里稍有些棘手，因为借助 $K_1$，我们只能询问从特定输入 $0$ 开始的计算。
+假设你有一位聪明的朋友，能回答这类问题（这样的朋友称为“预言机”（oracle））。
+现在有人问你 $\tuple{e,x}$ 是否属于 $K_0$，也就是机器 $e$ 在输入 $x$
+上是否停机。你可以构造另一台机器 $e_x$：无论收到\emph{什么}输入，它都
+忽略该输入，转而在输入 $x$ 上运行~$e$。显然，机器 $e$ 在输入 $x$ 上
+是否停机，等价于机器 $e_x$ 在输入 $0$（或任何其他输入）上是否停机。
+于是你询问朋友新机器 $e_x$ 在输入 $0$ 上是否停机；朋友对修改后问题的
+回答，也就回答了原问题。这便给出了所需的从 $K_0$ 到~$K_1$ 的归约。
+\end{explain}
+
+利用通用部分可计算函数，定义三元函数 $f$：
+\[
+f(x,y,z)\simeq\cfind{x}(y).
+\]
+注意，$f$ 完全忽略第三个输入。选取指标 $e$，使
+$f=\cfind{e}[3]$；于是
+\[
+\cfind{e}[3](x,y,z)\simeq\cfind{x}(y).
+\]
+由 $s$-$m$-$n$ 定理，存在函数 $s(e,x,y)$，使得对每个 $z$，
+\begin{align*}
+\cfind{s(e,x,y)}(z) &\simeq \cfind{e}[3](x,y,z) \\
+&\simeq \cfind{x}(y).
+\end{align*}
+
+\begin{explain}
+用上面的非形式论证来说，$s(e,x,y)$ 是这样一台机器的指标：无论输入 $z$
+为何，它都忽略该输入并计算 $\cfind{x}(y)$。
+\end{explain}
+
+特别地，
+\[
+\cfind{s(e,x,y)}(0)\fdefined \quad\text{当且仅当}\quad
+\cfind{x}(y)\fdefined.
+\]
+换言之，$\tuple{x,y}\in K_0$ 当且仅当 $s(e,x,y)\in K_1$。因此，
+由下式定义的函数 $g$
+\[
+g(w)=s(e,(w)_0,(w)_1)
+\]
+是从 $K_0$ 到~$K_1$ 的归约。
+\end{proof}
+
+\end{document}

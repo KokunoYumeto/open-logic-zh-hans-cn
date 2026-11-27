@@ -1,0 +1,135 @@
+% Part: intuitionistic-logic
+% Chapter: soundness-completeness
+% Section: lindenbaum
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{int}{sc}{lin}
+
+\olsection{林登鲍姆引理}
+
+直觉主义逻辑的完备性定理从~$\Gamma \Proves/ !A$ 出发，构造一个满足
+$\mSat{M}{\Gamma}$ 且~$\mSat/{M}{!A}$ 的模型。
+
+在经典逻辑中，可以把!!{derivability}关系归结为一致性概念，因为
+!!a{formula}~$!A$ 可由一个!!{formula}集推导，当且仅当该集合连同
+$!A$ 的否定不一致。直觉主义逻辑中不能这样做。如果~$\lnot!A$ 不一致，
+在直觉主义逻辑中只能得到~$\Proves \lnot\lnot !A$。由于一般而言
+$\lnot\lnot!A \lif !A$ 在直觉主义逻辑中不成立，不能推出~$\Proves !A$。
+
+因此，构造模型~$\mModel{M}$ 时，必须持续保留!!{formula}~$!A$ 的不可
+!!{derivability}性；也就不能像经典情形那样，用一个满足
+$\Gamma^* \supseteq \Gamma$ 的完备集~$\Gamma^*$ 来构造~$\mModel{M}$，
+因为在每个完备集~$\Gamma^*$ 中都有
+$\Gamma^* \Proves !A \lor \lnot !A$。
+
+我们不用完备集~$\Gamma^*$，而使用公式素集（prime formula set）这一概念：
+
+\begin{defn}\ollabel{defn:prime}
+  !!{formula}集~$\Gamma$ 称为\emph{素的}，当且仅当
+  \begin{enumerate}
+  \item\ollabel{defn:prime1} $\Gamma$ 一致，即~$\Gamma \Proves/ \lfalse$；
+  \item\ollabel{defn:prime2} 如果~$\Gamma \Proves !A$，那么
+    $!A \in \Gamma$；并且
+  \item\ollabel{defn:prime3} 如果~$!A \lor !B \in \Gamma$，那么
+    $!A \in \Gamma$ 或~$!B \in \Gamma$。
+  \end{enumerate}
+\end{defn}
+
+\begin{lem}[林登鲍姆引理]
+  \ollabel{lem:lindenbaum} 如果~$\Gamma \Proves/ !A$，就存在
+  $\Gamma^* \supseteq \Gamma$，使得~$\Gamma^*$ 是素集且
+  $\Gamma^* \Proves/ !A$。
+\end{lem}
+
+\begin{proof}
+  把所有形如~$!B \lor !C$ 的!!{formula}枚举为
+  $!B_1 \lor !C_1$、$!B_2 \lor !C_2$、\dots。定义一个递增的
+  !!{formula}集序列~$\Gamma_n$，其中每个~$\Gamma_{n+1}$ 由
+  $\Gamma_n$ 加入一个新!!{formula}得到；$\Gamma^*$ 将是所有
+  $\Gamma_n$ 的并。选择新!!{formula}，使~$\Gamma^*$ 成为素集而仍满足
+  $\Gamma^* \Proves/ !A$。为此，每一步寻找第一个满足下列条件的析取式
+  $!B_i \lor !C_i$：
+  \begin{enumerate}
+  \item\ollabel{gamma-1} $\Gamma_n \Proves !B_i \lor !C_i$；
+  \item\ollabel{gamma-2} $!B_i \notin \Gamma_n$ 且~$!C_i \notin \Gamma_n$。
+  \end{enumerate}
+  如果~$\Gamma_n \cup \{!B_i\} \Proves/ !A$，就把~$!B_i$ 加入
+  $\Gamma_n$；否则加入~$!C_i$。稍后将证明这一选择可行。现在，把满足
+  \olref{gamma-1} 与~\olref{gamma-2} 的最小~$i$ 记作~$i(n)$。
+  
+  定义~$\Gamma_0 = \Gamma$，并令
+  \[
+  \Gamma_{n+1} = \begin{cases}
+    \Gamma_n \cup \{!B_{i(n)}\} &
+    \text{如果 $\Gamma_n \cup \{!B_{i(n)}\} \Proves/ !A$} \\
+    \Gamma_n \cup \{!C_{i(n)}\} & \text{否则。}
+    \end{cases}
+  \]
+  如果~$i(n)$ 未定义，也就是说，每当~$\Gamma_n \Proves !B \lor !C$ 时，
+  都有~$!B \in \Gamma_n$ 或~$!C \in \Gamma_n$，就令
+  $\Gamma_{n+1} = \Gamma_n$。最后令
+  $\Gamma^* = \bigcup_{n=0}^\infty \Gamma_n$。
+
+  首先证明，对所有~$n$ 都有~$\Gamma_n \Proves/ !A$。对~$n$ 作归纳。
+  当~$n = 0$ 时，这就是引理的假设~$\Gamma \Proves/ !A$。对于归纳步骤，
+  证明：如果~$\Gamma_n \Proves/ !A$，那么
+  $\Gamma_{n+1} \Proves/ !A$。如果~$i(n)$ 未定义，则
+  $\Gamma_{n+1} = \Gamma_n$，无需证明。故假设~$i(n)$ 已定义；为简便，
+  令~$i = i(n)$。
+  
+  证明所需断言的逆否命题。假设~$\Gamma_{n+1} \Proves !A$。按构造，
+  如果~$\Gamma_n \cup \{!B_i\} \Proves/ !A$，则
+  $\Gamma_{n+1} = \Gamma_n \cup \{!B_i\}$；否则
+  $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\}$。不可能是第一种情形，因为那样
+  就有~$\Gamma_{n+1} \Proves/ !A$。所以
+  $\Gamma_n \cup \{!B_i\} \Proves !A$，并且
+  $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\} \Proves !A$。由~$i(n)$ 的定义，
+  $\Gamma _n \Proves !B_i \lor !C_i$。对这个析取式使用析取消去，得到
+  $\Gamma_n \Proves !A$，正是逆否命题所需。
+
+  如果~$\Gamma^* \Proves !A$，就存在有限子集
+  $\Gamma' \subseteq \Gamma^*$，使~$\Gamma' \Proves !A$。
+  每个~$!D \in \Gamma'$ 都属于某个~$\Gamma_i$。取这些有限多个指标中
+  最大的一个~$n$。当~$i \le n$ 时~$\Gamma_i \subseteq \Gamma_n$，所以
+  $\Gamma' \subseteq \Gamma_n$。于是~$\Gamma_n \Proves !A$，与上面已经
+  证明的~$\Gamma_n \Proves/ !A$ 矛盾。
+
+  最后证明~$\Gamma^*$ 是素集，即它满足~\olref{defn:prime} 的
+  \olref{defn:prime1}、\olref{defn:prime2} 和~\olref{defn:prime3}。
+
+  首先，$\Gamma^* \Proves/ !A$；若~$\Gamma^*$ 不一致，就可由
+  $\lfalse$ 推出~$!A$，故~$\Gamma^*$ 必一致。因此
+  \olref{defn:prime1} 成立。
+
+  现在证明：如果~$\Gamma^* \Proves !B \lor !C$，那么
+  $!B \in \Gamma^*$ 或~$!C \in \Gamma^*$。这将证明
+  \olref{defn:prime3}，因为如果~$!B \lor !C \in \Gamma^*$，当然也有
+  $\Gamma^* \Proves !B \lor !C$。反设
+  $\Gamma^* \Proves !B \lor !C$，但~$!B \notin \Gamma^*$ 且
+  $!C \notin \Gamma^*$。由于证明只使用有限多个假设，对某个~$n$ 有
+  $\Gamma_n \Proves !B \lor !C$。设~$!B \lor !C$ 在全部析取式的枚举中
+  是~$!B_j \lor !C_j$。从该~$n$ 起，指标~$j$ 一直满足
+  \olref{gamma-1} 与~\olref{gamma-2}：可推导性随集合增大而保持，而
+  两个析取支按反设从未进入~$\Gamma^*$。在~$j$ 被选中以前，每次选到
+  小于~$j$ 的合格指标，都会永久把它的一个析取支加入序列；小于~$j$
+  的指标只有有限多个。因此，经过有限多步后，不再有更小的合格指标，
+  必有某一步~$m$ 满足~$j=i(m)$。但这样一来，
+  $!B \in \Gamma_{m+1}$ 或~$!C \in \Gamma_{m+1}$，与
+  $!B \notin \Gamma^*$ 且~$!C \notin \Gamma^*$ 矛盾。
+
+  最后，假设~$\Gamma^* \Proves !B$。于是
+  $\Gamma^* \Proves !B \lor !B$。刚才已经证明，后一事实蕴涵
+  $!B \in \Gamma^*$。因此，$\Gamma^*$ 满足~\olref{defn:prime} 的
+  \olref{defn:prime2}。
+\end{proof}
+
+\begin{prob}
+证明：如果~$\Gamma \Proves/ \bot$，那么~$\Gamma$ 在经典逻辑中一致；
+也就是说，存在一个使~$\Gamma$ 中所有公式都为真的赋值。
+\end{prob}
+
+\end{document}
+

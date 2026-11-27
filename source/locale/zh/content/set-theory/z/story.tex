@@ -1,0 +1,28 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{z}{story}
+\olsection{更详细的叙述}
+	
+我们在 \olref[story][approach]{sec} 中引用了 Shoenfield 对集合形成过程的
+描述。现在要再写下几条原则，使这一叙述更精确一些：
+\begin{enumerate}
+\item[] \stageshier. 每个集合都在某个阶段形成。
+\item[] \stagesord. 各阶段有序：有些阶段\emph{先于}另一些阶段。
+\footnote{实际上，我们将默默假定各阶段是\emph{良序}的。这一假定的含义在
+  \olref[ordinals][]{chap} 中说明。这是一个实质性假定。事实上，利用
+  \citet{Scott1974} 提出的一项非常巧妙的技术，可以先\emph{避开}这一假定，
+  再把它\emph{推导}出来。（这也会解释为什么应当认为存在一个初始阶段。）
+  此处无法展开；更多内容见 \citet{ButtonLT1}。}
+\item[] \stagesacc. 对任意阶段 $S$，以及任意一些在阶段~$S$\emph{之前}
+形成的集合：在阶段~$S$ 会形成一个恰好以这些集合作为元素的集合；阶段~$S$
+不会形成其他集合。
+\end{enumerate}
+这些是非形式原则，但我们将用它们来证成 Zermelo 集合论（Zermelo set theory）的若干公理。
+
+（这里应当提醒一句。虽然我们将介绍一些名称完全标准的标准公理，但刚才用
+斜体列出的原则在文献中并没有特定名称。我们只是给它们起了几个希望有帮助的
+称呼。）
+
+\end{document}

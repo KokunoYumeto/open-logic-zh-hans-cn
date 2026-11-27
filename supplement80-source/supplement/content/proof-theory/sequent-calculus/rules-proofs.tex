@@ -1,0 +1,172 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: rules-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+\typeout{OLSUP-UNIT OLP-ZH-0711}
+
+\olfileid[zh]{pt}{seq}{rp}
+
+\olsection{规则与\usetoken{P}{proof}}
+
+先给出若干定义，并固定一些术语。
+
+例如，考察 \Log{G3c} 中的如下两条规则；它们使我们可以从含 $!A$
+与~$!B$ 的相继式!!{proving}含 $!A\land !B$ 的相继式：
+\[
+\Axiom$ !A, !B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\qquad
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$ \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\land}}
+\BinaryInf$ \Gamma \fCenter \Delta, !A \land !B $
+\DisplayProof
+\]
+横线上方的相继式称为\emph{前提}，横线下方的相继式称为\emph{结论}。
+每条规则中 $\Gamma$ 与~$\Delta$ 里的!!{formula}称为\emph{语境}或
+\emph{侧!!{formula}}。结论中不属于语境的!!{formula}称为\emph{主}
+!!{formula}，前提中不属于语境的!!{formula}称为\emph{作用}（或
+\emph{辅助}）!!{formula}。
+
+量词规则稍为复杂。例如，\Log{G1c} 中关于 $\lforall$ 的规则为：
+\[\Axiom$ !A(t), \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$ \lforall[x][!A(x)],\Gamma \fCenter \Delta$
+\DisplayProof
+\qquad
+\Axiom$ \Gamma \fCenter \Delta, !A(a) $
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+\DisplayProof
+\]
+在 \LeftR{\lforall} 规则中，作用!!{formula}（active formula）为~$!A(t)$，其中 $t$ 是闭项，
+即不含变元的项。若存在某个!!{formula}~$!A$、某个变元~$x$ 与某个闭项~$t$，
+使得结论中的主!!{formula}为 $\lforall[x][!A]$，而前提中的作用
+!!{formula}为~$\Subst{!A}{t}{x}$，则这样的推理是正确的——也就是说，
+它与示意规则 \LeftR{\lforall} 匹配。\RightR{\lforall} 规则的情形相同，
+只是前提中的作用!!{formula}不能使用任意项~$t$，而必须为
+$\Subst{!A}{a}{x}$，其中 $a$ 是!!a{constant}。这个常元称为
+\RightR{\lforall} 推理的\emph{特征变元}。只有当下方相继式不含~$a$ 时，
+该推理才正确；也就是说，$a$ 不得在 $\Gamma$、$\Delta$ 或~$!A$ 中出现。
+这称为\emph{特征变元条件}。
+
+像 \Log{G1c} 与 \Log{G3c} 这样的相继式系统，由一组这种以示意方式给定的
+规则，以及若干（同样以示意方式给定的）作为公理的相继式组成。此类系统中
+的!!^{proof}是相继式的有限树，它们从公理出发，利用推理规则归纳生成。
+每个叶节点都是公理，其余每个相继式都由系统的某条推理规则从紧邻其上方的
+相继式推出。
+
+\begin{defn}\ollabel{defn:proof}
+相继式系统中的\emph{!!^{proof}}是相继式的有限树，归纳定义如下：
+\begin{enumerate}
+  \item\ollabel{defn:prf:axiom} 每条公理都是!!a{proof}。
+  \item\ollabel{defn:prf:one-prem} 若 $\pi_1$ 是终结于相继式~$S_1$ 的
+  !!a{proof}，且相继式~$S$ 可由单前提规则~$R$ 从~$S_1$ 推出，则
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \DeduceC{$S_1$}
+  \RightLabel{$R$}
+  \UnaryInfC{$S$}
+  \DisplayProof
+  \]
+  是!!a{proof}。
+  \item\ollabel{defn:prf:two-prem} 若 $\pi_1$ 与 $\pi_2$ 是分别终结于
+  相继式~$S_1$ 与~$S_2$ 的!!{proof}，且相继式~$S$ 可由双前提规则~$R$
+  从~$S_1$ 与~$S_2$ 推出，则
+  \[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \DeduceC{$S_1$}
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \DeduceC{$S_2$}
+  \RightLabel{$R$}
+  \BinaryInfC{$S$}
+  \DisplayProof
+  \]
+  是!!a{proof}。
+\end{enumerate}
+\end{defn}
+
+\Olref{defn:proof} 把!!{proof}定义为相继式树。我们把这些树看作“向上”
+生长。树最上方的（叶）节点是公理，称为\emph{初始相继式}；最下方的
+相继式称为\emph{终相继式}。若 $\pi$ 是终相继式为~$S$ 的!!a{proof}，
+也写作 $\pi\Proves S$。若相继式~$S$ 有!!a{proof}，就写作 $\Proves S$；
+还可以在 $\Proves$ 符号左侧标明该证明所在的系统，例如
+$\Log{G1c}\Proves !A,!B\Sequent !A\land !B$。!!a{proof}中的每个非初始
+相继式，都是某条规则~$R$ 的一次推理的\emph{结论}。紧邻!!a{proof}中某个
+相继式上方的一个或两个相继式（即该节点的父节点），称为这次推理的
+\emph{前提}。
+
+那些!!{proof}若用于归纳构造某个!!a{proof}，就称为它的\emph{子!!{proof}}。
+终结于某次推理各前提的子!!{proof}，称为该推理的\emph{直接子!!{proof}}。
+
+经常需要用自然数度量!!{proof}的复杂度。可以直接计算!!a{proof}中
+相继式的数目，但更常用的度量是!!{height}。!!a{proof}的高度（height of a derivation），是从
+终相继式到初始相继式的最大推理步数。也可以归纳地定义它。
+
+\begin{defn}
+\emph{!!{height}}~$\pheight{\pi}$ 对!!a{proof}~$\pi$ 归纳定义如下。
+\begin{enumerate}
+  \item 若 $\pi$ 只由一条公理构成，则 $\pheight{\pi}=0$。
+  \item 若 $\pi$ 以一次单前提推理结束，其直接子!!{proof}为~$\pi_1$，则
+  $\pheight{\pi}=\pheight{\pi_1}+1$。
+  \item 若 $\pi$ 以一次双前提推理结束，其直接子!!{proof}为 $\pi_1$
+  与~$\pi_2$，则 $\pheight{\pi}=
+  \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1$。
+\end{enumerate}
+若相继式~$S$ 有高度不超过~$n$ 的!!a{proof}，就写作 $\Proves[n]S$。
+\end{defn}
+
+\begin{ex}
+在 \Log{G3c} 中，任意形如 $!C,\Gamma\Sequent\Delta,!C$ 的相继式都是
+公理，其中 $!C$ 必须是原子式。设 $!D$ 与 $!E$ 是原子句。于是
+$!D,!E\Sequent !D$ 与 $!D,!E\Sequent !E$ 都是公理
+$!C,\Gamma\Sequent\Delta,!C$ 的实例。例如，取 $!C\ident !E$、
+$\Gamma=\{!D\}$ 与 $\Delta=\emptyset$，并代入
+$!C,\Gamma\Sequent\Delta,!C$，便恰好得到
+$!D,!E\Sequent !E$。（要记住，这里处理的是多重\emph{集}，所以
+$!D,!E\Sequent !E$ 与 $!E,!D\Sequent !E$ 是同一个相继式。）
+
+由于 $!D,!E\Sequent !D$ 是~\Log{G3c} 的一个公理实例，它本身就算作
+\Log{G3c} 中的!!a{proof}；由
+\olref{defn:proof}\olref{defn:prf:axiom}，$!D,!E\Sequent !E$ 也是如此。
+把它们分别记为 $\pi_1$ 与~$\pi_2$。由 \olref{defn:prf:two-prem}，可用
+双前提规则~$\RightR{\land}$ 从这两个!!{proof}生成一个新证明~$\pi_3$：
+\[
+\Axiom$!D, !E \fCenter !D$
+\Axiom$!D, !E \fCenter !E$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!D, !E  \fCenter !D \land !E $
+\DisplayProof
+\]
+再从 $\pi_3$ 得到如下!!{proof}~$\pi_4$：
+\[
+\Axiom$!D, !E \fCenter !D$
+\Axiom$!D, !E \fCenter !E$
+\RightLabel{\RightR{\land}}
+\insertBetweenHyps{\hspace{5ex}}
+\BinaryInf$!D, !E  \fCenter !D \land !E $
+\LeftSubproofLabel{$\pi_3$}
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!D \land !E  \fCenter !D \land !E$
+\RightSubproofLabel{$\pi_4$}
+\DisplayProof
+\]
+这里使用的是单前提规则~$\LeftR{\land}$（即使用
+\olref{defn:proof}\olref{defn:prf:one-prem}）。$\pi_4$ 最后一次推理的
+直接子!!{proof}是~$\pi_3$；$\RightR{\land}$ 推理的直接子!!{proof}是
+$\pi_1$ 与~$\pi_2$。$\pi_4$ 的子!!{proof}包括 $\pi_1$、$\pi_2$、
+$\pi_3$ 与 $\pi_4$ 本身。我们有 $\pheight{\pi_1}=\pheight{\pi_2}=0$、
+$\pheight{\pi_3}=1$ 且 $\pheight{\pi_4}=2$。因此，对任意原子式 $!D$
+与~$!E$，已经证明
+$\Log{G3c}\Proves[2] !D\land !E\Sequent !D\land !E$。
+\end{ex}
+
+\end{document}

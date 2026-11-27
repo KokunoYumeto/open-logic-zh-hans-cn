@@ -1,0 +1,60 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: connectives
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mvl}{syn}{con}
+
+\olsection{语言与联结词}
+
+经典命题逻辑以及许多其他逻辑都采用一组固定的\emph{命题常项}和
+\emph{联结词}。例如，我们把下列符号作为原始符号：
+\begin{enumerate}
+\tagitem{prvFalse}{表示!!{falsity}的命题常项~$\lfalse$。}{}
+\tagitem{prvTrue}{表示!!{truth}的命题常项~$\ltrue$。}{}
+\item 逻辑联结词：
+  \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$（否定）}{}%
+  \iftag{prvAnd}{\ycomma $\land$（合取）}{}%
+  \iftag{prvOr}{\ycomma $\lor$（析取）}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}%
+\end{enumerate}
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{%
+除上述原始联结词外，我们还使用一些定义为缩写的符号，例如
+\startycommalist
+  \iftag{defNot}{\ycomma $\lnot$（否定）}{}%
+  \iftag{defAnd}{\ycomma $\land$（合取）}{}%
+  \iftag{defOr}{\ycomma $\lor$（析取）}{}%
+  \iftag{defIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{defIff}{\ycomma $\liff$ (!!{biconditional})}{}%
+  \iftag{defFalse}{\ycomma $\lfalse$ (!!{falsity})}{}%
+  \iftag{defTrue}{\ycomma $\ltrue$ (!!{truth})}.}{}
+
+多值逻辑也使用这些联结词。不过，在同一种逻辑中纳入例如合取的不同版本常常
+很有用；此时必须使用不同符号来区分各版本。有些多值逻辑还包含在经典逻辑中
+没有对应物的联结词。因此，下面采用比通常更一般的设定。
+
+\begin{defn}[命题语言]
+  一个\emph{命题语言}由一组\emph{联结词}~$\Lang L$ 构成。每个联结词
+  $\star$ 都有一个\emph{元数}；元数为~$n$ 的联结词称为\emph{$n$ 元}
+  联结词。元数为~$0$ 的联结词也称为\emph{常项}；元数为~$1$ 的称为
+  \emph{一元}联结词，元数为~$2$ 的称为\emph{二元}联结词。
+\end{defn}
+
+\begin{ex}
+  命题逻辑的标准语言~$\Lang L_0$ 由下列联结词组成（括号内为相应元数）：
+  $\lfalse$~($0$)、
+  $\lnot$~($1$)、
+  $\land$~($2$)、
+  $\lor$~($2$)、
+  $\lif$~($2$)。我们将考察的大多数逻辑都使用这个语言。有些逻辑依照传统和
+  惯例为某些联结词采用不同符号。例如，在积逻辑中，合取符号常写作~$\odot$
+  而非~$\land$。有时加入一个新算子也很方便，例如一元的确定性算子
+  $\triangle$。
+\end{ex}
+
+\end{document}

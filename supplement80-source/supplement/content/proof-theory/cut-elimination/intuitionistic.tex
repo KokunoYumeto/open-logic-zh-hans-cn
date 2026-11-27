@@ -1,0 +1,72 @@
+\typeout{OLSUP-UNIT OLP-ZH-0660}
+若 $!A \ident (!B \lif !C)$，则 $\pi$ 的末尾为
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lif !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B \lif !C, \Pi \fCenter \Lambda, !B$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Pi \fCenter \Lambda$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Pi \fCenter \Lambda$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\Cut}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+下列以 \Cut{} 结束的!!{proof}
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lif !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B \lif !C, \Pi \fCenter \Lambda, !B$
+\RightLabel{\Cut}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda, !B$
+\DisplayProof
+\]
+的切割!!{height}（cut height）低于~$\pi$。归纳假设给出
+$\Gamma, \Pi \fCenter \Delta, \Lambda, !B$ 的!!a{proof}~$\pi_1''$。
+再考察下列以 \Cut{} 结束的!!{proof}：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Pi \fCenter \Lambda$
+\RightLabel{\Cut}
+\BinaryInf$!B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+其切割秩（cut rank）和切割!!{height}分别低于~$\pi$ 的切割秩和切割
+!!{height}，所以归纳假设给出
+$!B, \Gamma, \Pi \fCenter \Delta, \Lambda$ 的
+\Log{G3c}-!!{proof}~$\pi_2'''$。现在对下列以 \Cut{} 结束的!!{proof}
+应用归纳假设：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma, \Pi \fCenter \Delta, \Lambda, !B$
+\AxiomC{}
+\RightLabel{$\pi_2'''$}
+\Deduce$!B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+\RightLabel{\Cut}
+\BinaryInf$\Gamma, \Gamma, \Pi, \Pi \fCenter \Delta, \Delta,
+\Lambda, \Lambda$
+\DisplayProof
+\]
+（其切割秩 $< \cutrank{\pi}$），得到 $\Gamma, \Gamma, \Pi, \Pi
+\fCenter \Delta, \Delta, \Lambda, \Lambda$ 的!!a{proof}。应用
+\olref[seq][inv]{prop:G3c-cont-adm} 后，便得到 $\Gamma, \Pi \fCenter
+\Delta, \Lambda$ 的!!{proof}~$\pi'$。

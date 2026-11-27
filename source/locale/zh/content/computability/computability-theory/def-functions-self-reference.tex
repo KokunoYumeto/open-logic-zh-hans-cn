@@ -1,0 +1,50 @@
+% Part: computability
+% Chapter: computability-theory
+% Section: def-functions-self-reference
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{cmp}{thy}{slf}
+\olsection{使用自指定义函数}
+
+能够根据函数自身定义函数，通常很有用。例如，给定可计算函数 $k,l,m$，
+不动点引理（fixed-point lemma）告诉我们，存在部分可计算函数~$f$，使得对每个~$y$，
+\[
+f(y) \simeq
+\begin{cases}
+k(y) & \text{若 $l(y)=0$} \\
+f(m(y)) & \text{否则。}
+\end{cases}
+\]
+更具体地，令
+\[
+g(x,y) \simeq
+\begin{cases}
+k(y) & \text{若 $l(y)=0$} \\
+\cfind{x}(m(y)) & \text{否则}
+\end{cases}
+\]
+再由不动点引理找到指标~$e$，使得
+$\cfind{e}(y)\simeq g(e,y)$，就得到了~$f$。
+
+作为具体例子，“最大公因数”函数 $\fn{gcd}(u,v)$ 可定义为
+\[
+\fn{gcd}(u,v) \simeq
+\begin{cases}
+v & \text{若 $u=0$} \\
+\fn{gcd}(\fn{mod}(v,u),u) & \text{否则}
+\end{cases}
+\]
+其中 $\fn{mod}(v,u)$ 表示 $v$ 除以~$u$ 的余数。由不动点引理，
+$\fn{gcd}$ 是部分可计算的。（事实上，只要让 $y$ 编码有序对
+$\tuple{u,v}$，就能把这个定义写成上面的形式。）随后对~$u$ 归纳可知，
+$\fn{gcd}$ 实际上是全函数。
+
+当然，还可以构造比刚才的例子复杂得多的自指定义（self-referential definition）。大多数编程语言都以某种
+方式支持根据函数自身来定义函数。注意，这还不如根据计算某函数的算法
+\emph{指标}来定义该函数那么惊人；而后一种能力，正是不动点定理在最一般
+情形下赋予我们的。
+
+\end{document}

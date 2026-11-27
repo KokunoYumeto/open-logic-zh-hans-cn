@@ -1,0 +1,73 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: undecidability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{req}{und}
+\olsection{不可判定性}
+
+如果不存在这样一种计算过程：对~$\Th{T}$ 语言中的任意句子~$!A$，
+都能在有限步后无一例外地正确回答“$\Th{T}$ 是否证明~$!A$？”，我们就称
+理论~$\Th{T}$ \emph{不可判定}。因此，$\Th{Q}$ 可判定，当且仅当存在一种
+计算过程，能对给定的算术语言句子~$!A$ 判定
+$\Th{Q}\Proves !A$ 是否成立。可以把问题说得更精确：关系
+$\Prov[\Th{Q}](y)$ 在且仅在~$y$ 是某个可由~$\Th{Q}$ 证明的句子的
+哥德尔数时成立；这个关系是否递归？答案是否定的。
+
+\begin{thm}
+$\Th{Q}$ 不可判定，也就是说，关系
+\[
+\Prov[\Th{Q}](y) \defiff \fn{Sent}(y) \land
+\lexists[x][\Prf[\Th{Q}](x, y)]
+\]
+不是递归的。
+\end{thm}
+
+\begin{proof}
+反设该关系递归。于是可以如下解决停机问题。给定~$e,n$，我们知道
+$\cfind{e}(n)\fdefined$ 当且仅当存在~$s$ 使~$T(e,n,s)$ 成立，其中
+$T$ 是\olref[cmp][rec][nft]{thm:kleene-nf}中的 Kleene 谓词。由于~$T$
+是原始递归关系，它在~$\Th{Q}$ 中由某个公式~$!B_T$ 表示；也就是说，
+$\Th{Q}\Proves !B_T(\num e,\num n,\num s)$ 当且仅当~$T(e,n,s)$ 成立。
+若~$\Th{Q}\Proves !B_T(\num e,\num n,\num s)$，则还有
+$\Th{Q}\Proves\lexists[y][!B_T(\num e,\num n,y)]$。若不存在这样的~$s$，
+则对每个~$s$，
+$\Th{Q}\Proves\lnot !B_T(\num e,\num n,\num s)$。
+
+但是~$\Th{Q}$ 是~$\omega$-一致的：如果对每个~$r\in\Nat$ 都有
+$\Th{Q}\Proves\lnot !A(\num r)$，那么
+$\Th{Q}\Proves/\lexists[y][!A(y)]$。这是因为~$\Th{Q}$ 的公理在标准模型
+$\Struct{N}$ 中为真。因此，
+$\Th{Q}\Proves/\lexists[y][!B_T(\num e,\num n,y)]$。换言之，
+$\Th{Q}\Proves\lexists[y][!B_T(\num e,\num n,y)]$ 当且仅当存在~$s$
+使~$T(e,n,s)$ 成立，也就是当且仅当~$\cfind{e}(n)\fdefined$。
+
+由~$e,n$ 可以计算
+$\Gn{\lexists[y][!B_T(\num e,\num n,y)]}$。令~$g(e,n)$ 为完成这一计算的
+原始递归函数。于是
+\[
+h(e, n) =
+\begin{cases}
+1 & \text{若~$\Prov[\Th{Q}](g(e,n))$}\\
+0 & \text{否则}.
+\end{cases}
+\]
+这表明，若~$\Prov[\Th{Q}]$ 递归，则~$h$ 也递归。但由
+\olref[cmp][rec][hlt]{thm:halting-problem}，$h$ 不递归，所以
+$\Prov[\Th{Q}]$ 也不可能递归。
+\end{proof}
+
+\begin{cor}
+一阶逻辑不可判定。
+\end{cor}
+
+\begin{proof}
+若一阶逻辑可判定，则~$\Th{Q}$ 中的可证性也可判定，因为
+$\Th{Q}\Proves !A$ 当且仅当~$\Proves !T\lif !A$，其中~$!T$ 是
+$\Th{Q}$ 所有公理的合取。
+\end{proof}
+
+\end{document}

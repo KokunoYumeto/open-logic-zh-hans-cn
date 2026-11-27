@@ -1,0 +1,230 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: midsequent
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{cut}{mid}
+
+\olsection{中间相继式定理与 Herbrand 定理}
+
+切割消去定理的一个重要推论是中间相继式定理（midsequent theorem）。它断言：若
+$\Gamma \Sequent \Delta$ 有一个!!a{proof}~$\pi$，其中每个
+!!{formula}都是前束的，那么就存在一个含有相继式
+$S \ident \Pi \Sequent \Lambda$ 的!!a{proof}~$\pi'$；这个 $S$
+称为\emph{中间相继式}（midsequent），而~$\pi'$ 中位于 $S$ 上方的推理全是命题推理，
+位于 $S$ 下方的推理全是量词推理。（!!^a{formula}~$!A$ 若形如
+\[\mathsf{Q}_1x_1\dots\mathsf{Q}_nx_n\,!B(x_1,\dots,x_n)\]
+其中每个 $\mathsf{Q}_i$ 都是 $\lforall$ 或~$\lexists$，则称~$!A$
+为\emph{前束的}，或称它处于\emph{前束形式}（prenex form）。）中间相继式定理的一个
+重要推论是 Herbrand 定理。它的一般情形不易简述，但大意是：对于一阶
+逻辑中每个!!{provable} !!{sentence}~$!A$，都存在一个命题重言式~$!A'$，
+可以由它!!{prove}~$!A$。下面给出 $!B$ 不含量词时，形如
+$\lexists[x][!B(x)]$ 的!!{sentence}所对应的版本：
+
+\begin{thm}[Herbrand 定理]
+设 $!B(x)$ 不含量词，且 $\Proves \lexists[x][!B(x)]$。则存在项
+$t_1$, \dots, $t_n$，使得
+$\Proves !B(t_1) \lor \dots \lor !B(t_n)$。
+\end{thm}
+
+!!{formula}~$!B(t_1) \lor \dots \lor !B(t_n)$ 称为
+$\lexists[x][!B(x)]$ 的\emph{Herbrand 析取式}（Herbrand disjunction）。由于 $!B$ 不含量词，
+这个析取式也不含量词。因此，如果它!!{provable}，那么它也可以在无切推导
+中!!{provable}，从而有一个只使用命题推理的!!a{proof}。所以它是重言式。
+
+Herbrand 定理的困难之处，在于证明每个!!{provable}
+!!{formula}~$\lexists[x][!B(x)]$ 都存在 Herbrand 析取式。反方向则很
+容易：如果 $\lexists[x][!B(x)]$ 有 Herbrand 析取式，那么它就是可证的。
+事实上，该 Herbrand 析取式蕴涵 $\lexists[x][!B(x)]$。例如，$n=2$ 时，
+在~$\Log{G3c}$ 中有如下!!a{proof}：
+\[
+\Axiom$!B(t_1) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\Axiom$!B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!B(t_1) \lor !B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$!B(t_1) \lor !B(t_2) \fCenter \lexists[x][!B(x)], !B(t_2)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$!B(t_1) \lor !B(t_2) \fCenter \lexists[x][!B(x)]$
+\DisplayProof
+\]
+
+为了从 $\Sequent \lexists[x][!B(x)]$ 的!!a{proof}~$\pi$ 中提取
+Herbrand 析取式，先考察无切!!{proof}~$\pi$ 中所有
+$\RightR{\lexists}$ 推理都集中在末尾的情形：
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$ \fCenter \lexists[x][!B(x)], !B(t_1), \dots, !B(t_n)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$ \fCenter \lexists[x][!B(x)], !B(t_2), \dots, !B(t_n)$
+\RightLabel{$(n-1) \times \RightR{\lexists}$}
+\Deduce$ \fCenter \lexists[x][!B(x)]$
+\DisplayProof
+\]
+如果这些就是~$\pi$ 中以 $\lexists[x][!B(x)]$ 为作用公式的全部
+$\RightR{\lexists}$ 推理，那么~$\pi_1$ 中就没有其他量词推理。这是因为
+$!B(x)$ 不含量词，而终相继式左侧也不含任何!!{formula}。换言之，
+$ \fCenter \lexists[x][!B(x)], !B(t_1), \dots, !B(t_n)$ 就是~$\pi$
+的中间相继式。此外，由于中间相继式上方没有量词推理，其上方的每个相继式
+都含有 $\lexists[x][!B(x)]$，而这个公式既不是作用公式，也不是主公式。
+因此可以从!!{proof}~$\pi_1$ 的每个相继式中删去它，得到
+$\fCenter !B(t_1), \dots, !B(t_n)$ 的!!a{proof}；再应用 $n-1$ 次
+$\RightR{\lor}$，便得到 Herbrand 析取式
+$\Sequent !B(t_1) \lor \dots \lor !B(t_n)$ 的!!a{proof}。
+
+问题在于，即使 $\Sequent \lexists[x][!B(x)]$ 的!!{proof}无切，也不能
+假定其中所有 \RightR{\lexists} 推理都在末尾连成一个推理块。这些
+\RightR{\lexists} 推理之间可能夹着以某个 $!B(t_i)$ 为主公式的推理。
+这正是需要中间相继式定理的原因。
+
+\begin{thm}[中间相继式定理]\ollabel{thm:midsequent}
+  若 $\Gamma \Sequent \Delta$ 有一个 \Log{G3c}-!!{proof}~$\pi$，且
+  $\Gamma$ 与 $\Delta$ 中的全部!!{formula}都是前束的，那么存在一个含有
+  相继式 $\Pi \Sequent \Lambda$ 的!!a{proof}~$\pi'$，使其下方的推理全是
+  量词推理，而其上方的推理全是命题推理。
+\end{thm}
+
+\begin{proof}
+  把~$\pi$ 中一个量词推理的\emph{阶数}（order of a quantifier inference）定义为它下方的命题推理数，并把
+  $\pi$ 的阶数~$o(\pi)$ 定义为其中全部量词推理的阶数之和。对
+  $o(\pi)$ 作归纳。若 $o(\pi)=0$，则任何量词推理下方都没有命题推理。
+  若根本没有量词推理，
+  就取终相继式为中间相继式；否则，因为每个量词推理都只有一个前提，必有
+  唯一一个最上方的量词推理，而它的前提就是中间相继式。因此这时结论成立。
+
+  若 $o(\pi)>0$，选取一个阶数 $>0$ 且位置最靠下的量词推理。由于其阶数
+  $>0$，它下方必有命题推理。由于它是这类量词推理中最靠下的一个，它的
+  结论不可能成为另一个量词推理的前提；否则，后一个更靠下的量词推理下方
+  也会有命题推理。于是，紧接在它下方的是命题推理。我们要根据该量词推理
+  和下方命题推理的种类，区分（许多！）情形。
+
+  终相继式只含前束公式，所以该量词推理的主公式不可能是紧接着的命题推理
+  中的作用公式。否则，后一个推理的主公式就会在命题联结词的辖域内含有
+  量词。由子!!{formula}性质（subformula property），这个公式必须是一个子!!{formula}，并且包含
+  它的!!a{formula}位于终相继式中；这与终相继式各公式均为前束形式矛盾。
+  因此，该量词推理的
+  主!!{formula}是下方命题推理之语境中的一个!!a{element}。
+
+  下面给出两个例子。
+
+首先，设一个 $\RightR{\lforall}$ 结束于 $\LeftR{\lif}$ 的右前提。
+那么~$\pi$ 的相关子!!{proof}以子!!{proof}~$\pi_1$ 结束：
+\[
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma' \fCenter \Delta', \lforall[x][!A(x)], !B$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!C, \Gamma' \fCenter \Delta', !A(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$!C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)]$
+\DisplayProof
+\]
+可以假定 $\pi$ 是正则的，因而特征变元~$c$ 不在~$\pi_3$ 之外出现；
+特别地，它不在 $!B \lif !C$ 或~$\pi_2$ 中出现。现在考察
+推导~$\pi_1'$：
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c), !B$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c)$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], !A(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$!B \lif !C, \Gamma' \fCenter \Delta', \lforall[x][!A(x)], \lforall[x][!A(x)]$
+\DisplayProof
+\]
+其中，$\pi_2'$ 由~$\pi_2$ 在右侧弱化加入~$!A(c)$ 得到，而
+$\pi_3'$ 由~$\pi_3$ 在右侧弱化加入~$\lforall[x][!A(x)]$ 得到。
+这两次弱化都不增加推理，特别是不会增加可能影响阶数的量词推理；它们也
+不会破坏~$\pi_2$ 或~$\pi_3$ 中的特征变元条件，因为正则化已经使这些
+推理的特征变元避开被加入的公式。\RightR{\lforall} 的特征变元条件仍然
+成立：$c$ 不在其结论的语境 $!B \lif !C,\Gamma',\Delta'$ 中出现，也不在
+$\lforall[x][!A(x)]$ 中自由出现。
+
+利用收缩的可容许性，得到 $!B \lif !C, \Gamma' \fCenter \Delta',
+\lforall[x][!A(x)]$ 的!!a{proof}~$\pi_1''$。对于
+$\lforall[x][!A(x)]$，$\RightR{\Contraction}$ 可容许性的证明，以及该
+证明中所用的 $\RightR{\lforall}$ 可逆性证明，都不会增加任何推理的阶数；
+至多只会删除推理。因此，$\pi_1''$ 中的量词推理不会多于~$\pi_1$，且
+$\pi_1''$ 中每个量词推理下方的命题推理数，与~$\pi_1$ 中相应推理的
+命题推理数相同，只有最后一个 \RightR{\lforall} 例外：在~$\pi$ 中，
+它下方有一个 \LeftR{\lif}，而在~$\pi_1''$ 中，我们已经把这个
+\LeftR{\lif} 移到它上方。用 $\pi_1''$ 替换 $\pi$ 中的~$\pi_1$。
+所得!!{proof}的阶数更低，因为至少该 \RightR{\lforall} 推理的阶数降低了
+（至少）~$1$。现在应用归纳假设。
+
+量词推理为 \RightR{\lexists} 的情形甚至更容易，因为既不需要收缩，
+也无须处理特征变元条件。例如，设 \RightR{\lexists} 后接
+\RightR{\land}（这一次它位于左前提）。相关子!!{proof}为~$\pi_1$：
+\[
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !B$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !B$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !B \land !C$
+\DisplayProof
+\]
+把~$\pi$ 中的~$\pi_1$ 替换为~$\pi_1'$：
+\[
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !B$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !A(t), !B \land !C$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$\Gamma' \fCenter \Delta', \lexists[x][!A(x)], !B \land !C$
+\DisplayProof
+\]
+其中，$\pi_3'$ 由 $\pi_3$ 在右侧弱化加入~$!A(t)$ 得到。这次弱化只是
+在~$\pi_3$ 每个相继式的右侧加入~$!A(t)$，所以不改变任何量词推理的
+阶数。在替换所得的整个推导中，各量词推理的阶数都与~$\pi$ 中相同，
+只有与~\RightR{\land} 换位的 \RightR{\lexists} 推理例外：它的阶数
+降低了~$1$。因此可以应用归纳假设。
+\end{proof}
+
+\begin{prob}
+说明 \olref{thm:midsequent} 的证明中以下两种情形：
+\LeftR{\lexists} 结束于~\RightR{\lif} 的前提，以及
+\LeftR{\lforall} 结束于~\LeftR{\lor} 的左前提。
+\end{prob}
+
+\begin{proof}[Herbrand 定理的证明]
+设 $\pi$ 以 $\Sequent \lexists[x][!A(x)]$ 结束。由
+\olref{thm:midsequent}，可把 $\pi$ 变换为含有中间相继式~$S$ 的
+!!a{proof}~$\pi'$，其中 $S$ 必形如
+\[\Sequent \lexists[x][!A(x)], !A(t_1), \dots, !A(t_n).\]
+由于 $S$ 上方的推理全是命题推理，$\lexists[x][!A(x)]$ 不可能是~$S$
+上方某个推理的主公式。它不是原子公式，所以也不可能是公理中的主公式。
+又因为 $!A(x)$ 不含量词，$\lexists[x][!A(x)]$ 不可能是
+$!A(t_1)$ 的真子公式，因而也不可能在~$S$ 上方充当作用公式。因此，从以
+$S$ 结束的子!!{proof}中处处删去 $\lexists[x][!A(x)]$，仍得到一个正确的
+$\Sequent !A(t_1), \dots, !A(t_n)$ 的!!{proof}。再施行 $n-1$ 次
+$\RightR{\lor}$ 推理，便得到
+$\Sequent !A(t_1) \lor \dots \lor !A(t_n)$ 的!!a{proof}。
+\end{proof}
+
+% \begin{prob}
+% 求 $\lexists[x][\lforall[y][(!A(x) \lif !A(y))]]$ 的一个 Herbrand
+% 析取式：先求 $\Sequent
+% \lexists[x][\lforall[y][(!A(x) \lif !A(y))]]$ 的无切!!{proof}，再应用
+% \olref{thm:midsequent} 中的变换找出中间相继式（如果需要）。
+% \end{prob}
+
+\end{document}

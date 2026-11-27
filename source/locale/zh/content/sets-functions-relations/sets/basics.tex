@@ -1,0 +1,85 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: basics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{set}{bas}
+\olsection{外延性}
+
+\emph{集合}（set）是若干对象的汇集，而把这个汇集本身视作一个对象。组成集合的对象
+称为该集合的\emph{元素}（element）或\emph{成员}（member）。若 $x$ 是集合~$A$ 的一个 !!{element}，
+则记作 $x \in A$；否则记作 $x \notin A$。不含任何 !!{element} 的集合称为
+\emph{空集}（empty set），记作“$\emptyset$”。
+
+\begin{explain}
+我们以何种方式\emph{给出}一个集合、按何种\emph{次序}排列其 !!{element}，
+乃至把同一个 !!{element}\emph{重复计算多少次}，都无关紧要。唯一重要的是
+该集合究竟有哪些 !!{element}。下面的原则把这一点准确地表达出来。
+\end{explain}
+
+\begin{defn}[外延性]
+  若 $A$ 和 $B$ 是集合，则 $A=B$ 当且仅当 $A$ 的每个 !!{element} 也都是
+  $B$ 的 !!{element}，并且反之亦然。
+\end{defn}
+
+由外延性（extensionality）可采用如下记法：给定对象 $a_{1},\dots,a_{n}$，
+$\{a_{1},\dots,a_{n}\}$ 表示以 $a_1,\ldots,a_n$ 为 !!{element} 的\emph{那个}
+集合。这里强调“\emph{那个}”，因为外延性告诉我们，满足条件的集合只能有
+\emph{一个}。事实上，外延性还保证
+  \[
+    \{a,a,b\}=\{a,b\}=\{b,a\}.
+  \]
+这正说明，在考察集合时，我们既不在意 !!{element} 的排列次序，也不在意
+给出某个 !!{element} 的次数。
+
+\begin{tagblock}{novice}
+\begin{ex}
+任取若干对象，都可以把它们汇集成一个集合。例如，Richard 的兄弟姐妹构成
+一个只含一人的集合，可写成 $S=\{\textrm{Ruth}\}$。小于 $4$ 的正整数集合是
+$\{1,2,3\}$，但也可写成 $\{3,2,1\}$，甚至写成 $\{1,2,1,2,3\}$。
+由外延性，这些都是同一个集合：$\{1,2,3\}$ 的每个 !!{element} 也都是
+$\{3,2,1\}$（以及 $\{1,2,1,2,3\}$）的 !!{element}，反之亦然。
+\end{ex}
+\end{tagblock}
+
+我们经常用 !!{element} 所共有的某个性质来给出集合。为此采用简记
+$\Setabs{x}{\phi(x)}$；其中 $\phi(x)$ 表示 $x$ 必须满足的性质，只有满足它，
+$x$ 才算作该集合的 !!{element}。
+
+\begin{tagblock}{novice}
+\begin{ex}
+在上例中，也可以把 $S$ 写成
+\[
+S=\Setabs{x}{x\text{ 是 Richard 的兄弟姐妹}}.
+\]
+\end{ex}
+\end{tagblock}
+
+\begin{tagblock}{math}
+\begin{ex}
+若一个数等于其真因数之和，就称它为\emph{完全数}（真因数是能整除该数但
+不等于该数本身的数）。例如，$6$ 的真因数为 $1$、$2$ 和 $3$，且
+$6=1+2+3$，所以 $6$ 是完全数（perfect number）。事实上，$6$ 是小于 $10$ 的正整数中唯一的
+完全数。因此由外延性可写成
+\[
+  \{6\}=\Setabs{x}{x\text{ 是完全数且 }\,0\leq x\leq 10}.
+\]
+右边读作“所有满足 $x$ 是完全数且 $0\leq x\leq10$ 的 $x$ 所成的集合”。
+这个等式再次说明，考察集合时并不在意给出集合的方式。更一般地，外延性保证，
+满足 $\phi(x)$ 的所有 $x$ 所成的集合始终只有一个。因此，外延性使我们有理由
+把 $\Setabs{x}{\phi(x)}$ 称为满足 $\phi(x)$ 的 $x$ 所成的\emph{那个}集合。
+\end{ex}
+\end{tagblock}
+
+外延性还给出了证明两个集合相同的方法：要证明 $A=B$，只需证明每当 $x\in A$
+时也有 $x\in B$，并且每当 $y\in B$ 时也有 $y\in A$。
+
+\begin{prob}
+证明空集至多只有一个；也就是说，若 $A$ 和 $B$ 都是不含 !!{element} 的集合，
+则 $A=B$。
+\end{prob}
+
+\end{document}

@@ -1,0 +1,178 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{nat}{qua}
+
+\olsection{正则\usetoken{P}{proof}与代入}
+
+量词规则带来了一些复杂性，其原因是 \Elim{\lexists} 和~\Intro{\lforall}
+规则须满足“特征变元条件”。只要保证这些推理中的!!{constant}~$c$ 永不复用，
+大部分复杂性都可以消除。为此引入如下定义。
+
+\begin{defn}
+自然演绎!!{proof}~$\delta$ 称为\emph{正则的}，如果
+\begin{enumerate}
+  \item 特征变元~$a$ 不会在多于一个 \Elim{\lexists} 或
+  \Intro{\lforall} 推理中充当特征变元；并且
+  \item 如果 $a$ 是某个 \Elim{\lexists} 或~\Intro{\lforall} 推理的
+  特征变元，那么它只分别出现在通向次前提或前提的直接子!!{proof}中。
+\end{enumerate}
+\end{defn}
+
+\begin{lem}\ollabel{lem:subst-regular} 设 $\delta$ 正则且终止于~$!C$，
+$c$ 是在~$\delta$ 中未用作特征变元的!!a{constant}，而项~$t$ 不含
+$\delta$ 的任何特征变元。用~$t$ 替换~$\delta$ 中每次出现的~$c$ 所得的
+$\Subst{\delta}{t}{c}$ 是正则!!{proof}。$\Subst{\delta}{t}{c}$ 的
+终!!{formula}是~$\Subst{!C}{t}{c}$。如果 $!A^x$ 是~$\delta$ 的
+未解除假设，那么 $\Subst{!A}{t}{c}^x$ 是~$\Subst{\delta}{t}{c}$ 的
+未解除假设。
+\end{lem}
+
+\begin{proof}
+  对 $\pheight{\delta}$ 作归纳。若 $\pheight{\delta} = 0$，则
+  仅有假设~$!A^x$，而 $\Subst{\delta}{t}{c}$ 就是
+  $\Subst{!A}{t}{c}^x$。
+
+  若 $\pheight{\delta} > 0$，则按~$\delta$ 的最后一步推理分类讨论。
+  命题联结词规则的情形很容易，留作练习。这里只讨论~$\delta$ 以量词推理
+  结束的情形。必要时先对显示式中的束缚变元改名，使其不在代入项中出现；
+  这不改变正则性。
+  \begin{enumerate}
+    \item 若最后一步推理是 $\Intro{\lforall}$，则 $\delta$ 形如
+    \[
+    \AxiomC{}
+    \RightLabel{$\delta'$}
+    \DeduceC{$!A(a,c)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x,c)]$}
+    \DisplayProof
+    \]
+    由归纳假设，$\Subst{\delta'}{t}{c}$ 是~$!A(a,t)$ 的正则
+    !!{proof}。由于 $a$ 是~$\delta$ 的特征变元，$a$ 不在~$t$ 中出现。
+    因此，$\Subst{\delta}{t}{c}$ 的最后一步推理
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta'}{t}{c}$}
+    \DeduceC{$!A(a,t)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x,t)]$}
+    \DisplayProof
+    \]
+    是正确的：由于 $t$ 不含~$a$，结论和任何未解除假设都不含~$a$。
+    \item 若最后一步推理是 $\Elim{\lforall}$，则 $\delta$ 形如
+    \[
+    \AxiomC{}
+    \RightLabel{$\delta'$}
+    \DeduceC{$\lforall[x][!A(x,c)]$}
+    \RightLabel{\Elim{\lforall}}
+    \UnaryInfC{$!A(s(c),c)$}
+    \DisplayProof
+    \]
+    由归纳假设，$\Subst{\delta'}{t}{c}$ 是~$\lforall[x][!A(x,t)]$ 的
+    正则!!{proof}。（结论中的项~$s(c)$ 可以含~$c$，也可以不含。）
+    $\Subst{\delta}{t}{c}$ 的最后一步推理
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta'}{t}{c}$}
+    \DeduceC{$\lforall[x][!A(x,t)]$}
+    \RightLabel{\Elim{\lforall}}
+    \UnaryInfC{$!A(s(t),t)$}
+    \DisplayProof
+    \]
+    是正确的，并且 $!A(s(t),t) \ident \Subst{!A(s(c),c)}{t}{c}$。
+    \Intro{\lexists} 的情形类似。
+  \item 若最后一步推理是 $\Elim{\lexists}$，则 $\delta$ 形如
+    \[
+    \AxiomC{}
+    \RightLabel{$\delta_1'$}
+    \DeduceC{$\lexists[x][!A(x,c)]$}
+    \AxiomC{$\Discharge{!A(a,c)}{x}$}
+    \RightLabel{$\delta_2'$}
+    \DeduceC{$!C$}
+    \DischargeRule{\Elim{\lexists}}{x}
+    \BinaryInfC{$!C$}
+    \DisplayProof
+    \]
+    由归纳假设，$\Subst{\delta_1'}{t}{c}$ 和
+    $\Subst{\delta_2'}{t}{c}$ 分别给出正则!!{proof}：前者终止于
+    $\lexists[x][!A(x,t)]$，后者从未解除假设~$!A(a,t)$ 得到
+    $\Subst{!C}{t}{c}$。由于 $a$ 是~$\delta$ 的
+    特征变元，$a$ 不在~$t$ 中出现。因此，$\Subst{\delta}{t}{c}$ 的
+    最后一步推理
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta_1'}{t}{c}$}
+    \DeduceC{$\lexists[x][!A(x,t)]$}
+    \AxiomC{$\Discharge{!A(a,t)}{x}$}
+    \RightLabel{$\Subst{\delta_2'}{t}{c}$}
+    \DeduceC{$\Subst{!C}{t}{c}$}
+    \DischargeRule{\Elim{\lexists}}{x}
+    \BinaryInfC{$\Subst{!C}{t}{c}$}
+    \DisplayProof
+    \]
+    是正确的：$\Subst{!A(x,t)}{a}{x} \ident
+    \Subst{!A(a,c)}{t}{c}$，并且结论~$\Subst{!C}{t}{c}$ 和任何未解除
+    假设都不含~$a$。
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:regular}
+若 $\delta$ 是 \Log{N1c} 或 \Log{N1i} 中的!!a{proof}，则存在一个正则
+!!{proof}~$\delta'$，它与~$\delta$ 结构相同（特别是!!{height}相同），
+两者的差别仅在于替换了特征变元。
+\end{prop}
+
+\begin{proof}
+仅在本证明中作如下称谓：若~$\delta$ 的某个特征变元推理所用的特征变元既不
+是另一推理的特征变元，也不在该推理的直接子!!{proof}之外的~$\delta$ 中
+出现，就称该推理是\emph{洁净的}；否则称为\emph{不洁净的}。设~$\delta$
+中不洁净特征变元推理的数目为~$n$。对~$n$ 作强归纳，证明~$\delta$ 可变换为
+所需的正则!!{proof}~$\delta'$。若 $n=0$，则~$\delta$ 中所有特征变元推理
+都洁净，故~$\delta$ 正则，无须再证。否则，选择一个最上端的不洁净特征变元
+推理，不妨设它是 \Intro{\lforall}。以它结束的~$\delta$ 的子!!{proof}
+$\delta_1$ 形如
+    \[
+    \AxiomC{}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!A(c)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x)]$}
+    \DisplayProof
+    \]
+由于 $c$ 是特征变元，它不在~$\lforall[x][!A(x)]$ 或任何未解除假设中
+出现。$\delta_2$ 不含不洁净的特征变元推理，因而是正则的。取一个不在
+$\delta$ 中出现的!!a{constant}~$a$。由 \olref{lem:subst-regular}，
+$\Subst{\delta_2}{a}{c}$ 是~$!A(a)$ 的正则证明。根据特征变元条件，
+$\delta_2$ 的任何未解除假设都不含~$c$，所以
+$\Subst{\delta_2}{a}{c}$ 的任何未解除假设都不含~$a$。因此可以应用
+$\Intro{\lforall}$。在~$\delta$ 中用证明~$\delta_1'$ 替换~$\delta_1$：
+    \[
+    \AxiomC{}
+    \RightLabel{$\Subst{\delta_2}{a}{c}$}
+    \DeduceC{$!A(a)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x)]$}
+    \DisplayProof
+    \]
+这样就用一个洁净的特征变元推理替换了一个不洁净的特征变元推理，唯一差别是
+把特征变元~$c$ 换成~$a$。所得证明中不洁净特征变元推理的数目严格小于~$n$，
+故结论由强归纳假设得到。
+\end{proof}
+
+\begin{prob}
+说明 \olref{prop:regular} 的证明中，所选最上端不洁净特征变元推理为
+\Elim{\lexists} 时的情形。
+\end{prob}
+
+以后不再显式引用刚刚证明的命题，而是假定所考虑的所有!!{proof}都是正则的；
+若不正则，总可以替换特征变元使其正则。
+
+\Olref{lem:subst-regular} 和 \olref{prop:regular} 对 \Log{N2c} 和
+\Log{N2i} 也成立。其证明留作练习。
+
+\end{document}

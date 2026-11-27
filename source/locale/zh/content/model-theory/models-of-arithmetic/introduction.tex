@@ -1,0 +1,66 @@
+% Part: model-theory
+% Chapter: models-of-arithmetic
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{mod}{mar}{int}
+\section{引言}
+
+算术的\emph{标准模型}是!!{structure}~$\Struct{N}$，其
+$\Domain{N} = \Nat$，而 $\Obj{0}$、$\prime$、$+$、$\times$ 和 $<$
+都按通常预期的方式解释。也就是说，$\Obj{0}$ 解释为 $0$，$\prime$
+解释为后继函数，$+$ 解释为~$\Nat$ 中数的加法，$\times$ 解释为乘法。
+具体而言，
+\begin{align*}
+  \Assign{\Obj{0}}{N} & = 0\\
+  \Assign{\prime}{N}(n) & = n + 1\\
+  \Assign{+}{N}(n, m) & = n + m\\
+  \Assign{\times}{N}(n, m) & = nm
+\end{align*}
+当然，也存在论域并非~$\Nat$ 的 $\Lang{L_A}$-结构。例如，可取
+$\Struct{M}$，其论域为 $\Domain{M} = \{a\}^*$（由单个符号~$a$
+组成的有限序列，即 $\emptyset$、$a$、$aa$、$aaa$、\dots），并作如下解释：
+\begin{align*}
+  \Assign{\Obj{0}}{M} & = \emptyset\\
+  \Assign{\prime}{M}(s) & = s \concat a\\
+  \Assign{+}{M}(n, m) & = a^{n + m}\\
+  \Assign{\times}{M}(n, m) & = a^{nm}
+\end{align*}
+这两个结构在“本质上相同”：它们的区别只在于!!{element}所属的
+!!{domain}不同，而不在于解释函数使各!!{domain}中的!!{element}彼此关联
+的方式。我们称这两个
+!!{structure}\emph{同构}。
+
+紧致性定理有一个直接推论：任何在~$\Struct{N}$ 中为真的理论也都有不与
+$\Struct{N}$ 同构的模型。这样的结构称为\emph{非标准的}。有趣之处在于，
+标准模型的!!{element}（这里的标准模型是指 $\Struct{N}$ 以及所有与它
+同构的!!{structure}）
+恰好由标准数词（standard numeral）~$\num{n}$ 的值穷尽，即
+\[
+\Domain{N} = \Setabs{\Value{\num{n}}{N}}{n \in \Nat},
+\]
+而非标准模型（non-standard model）并非如此：若 $\Struct{M}$ 非标准，则至少存在一个
+$x \in \Domain{M}$，使得对每个~$n$ 都有
+$x \neq \Value{\num{n}}{M}$。
+
+这些非标准元素颇为奇妙：它们是“无限自然数”。但从某种意义上说，它们的
+存在也解释了不完备现象。以皮亚诺算术的一致性陈述（consistency statement）
+$\OCon[\Th{PA}]$ 为例，即 $\lnot
+\lexists[x][\OPrf[\Th{PA}](x, \gn{\lfalse})]$。由于 $\Th{PA}$
+既不证明 $\OCon[\Th{PA}]$，也不证明 $\lnot \OCon[\Th{PA}]$，二者中
+任何一个都可相容地加入~$\Th{PA}$。由于 $\Th{PA}$ 是一致的，
+$\Sat{N}{\OCon[\Th{PA}]}$，从而
+$\Sat/{N}{\lnot \OCon[\Th{PA}]}$。所以 $\Struct{N}$
+\emph{不是} $\Th{PA} \cup \{\lnot \OCon[\Th{PA}]\}$ 的模型，
+该理论的所有模型都必定是非标准的。$\Th{PA} \cup
+\{\lnot \OCon[\Th{PA}]\}$ 的模型必须含有某个!!{element}充当见证，使
+$\lexists[x][\OPrf[\Th{PA}](x, \gn{\lfalse})]$ 为真；换言之，它是从
+$\Th{PA}$ 导出矛盾的某个!!a{derivation}的哥德尔数（Gödel number）。这样的!!a{element}
+不可能是标准的，因为对每个~$n$，都有
+$\Th{PA} \Proves \lnot
+\OPrf[\Th{PA}](\num{n}, \gn{\lfalse})$。
+
+\end{document}

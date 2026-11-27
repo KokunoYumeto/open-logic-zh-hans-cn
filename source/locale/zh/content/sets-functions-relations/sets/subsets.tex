@@ -1,0 +1,88 @@
+% Part: sets-functions-relations
+% Chapter: sets
+% Section: subsets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{set}{sub}
+\olsection{子集与幂集}
+
+\begin{explain}
+我们经常需要比较集合。一种显然的比较方式是：\emph{一个集合中的一切对象
+也都属于另一个集合}。这种情形十分重要，值得为它引入新的记法。
+\end{explain}
+
+\begin{defn}[子集]
+若集合 $A$ 的每个 !!{element} 也都是 $B$ 的 !!{element}，就称 $A$ 是
+$B$ 的\emph{子集}（subset），记作 $A\subseteq B$。若 $A$ 不是 $B$ 的子集，则记作
+$A\not\subseteq B$。若 $A\subseteq B$ 但 $A\neq B$，则记作
+$A\subsetneq B$，并称 $A$ 是 $B$ 的\emph{真子集}（proper subset）。
+\end{defn}
+
+\begin{ex}
+每个集合都是自身的子集，而 $\emptyset$ 是每个集合的子集。自然偶数集是
+自然数集的子集。此外，$\{a,b\}\subseteq\{a,b,c\}$，但
+$\{a,b,e\}$ 不是 $\{a,b,c\}$ 的子集。
+\end{ex}
+
+\begin{ex}
+数 $2$ 是整数集的 !!{element}，而偶数集是整数集的子集。不过，一个集合
+可能\emph{既是}另一个集合的 !!{element}，又是它的子集。例如，既有
+$\{0\}\in\{0,\{0\}\}$，也有 $\{0\}\subseteq\{0,\{0\}\}$。
+\end{ex}
+
+外延性给出了判断集合相同的准则：$A=B$ 当且仅当 $A$ 的每个 !!{element}
+也都是 $B$ 的 !!{element}，并且反之亦然。子集的定义恰好把这一准则的
+前半部分定义为 $A\subseteq B$：$A$ 的每个 !!{element} 也都是 $B$ 的
+!!{element}。当然，交换 $A$ 与 $B$ 后该定义同样适用；也就是说，
+$B\subseteq A$ 当且仅当 $B$ 的每个 !!{element} 也都是 $A$ 的
+!!{element}。这恰好就是外延性中“反之亦然”的部分。换言之，外延性蕴含：
+两个集合相等，当且仅当它们互为子集。
+
+\begin{prop}
+$A=B$ 当且仅当 $A\subseteq B$ 且 $B\subseteq A$。
+\end{prop}
+
+这里也适合再引入一些有用的记法。在定义 $A$ 何时是 $B$ 的子集时，我们说
+“$A$ 的每个 !!{element} 都……”，并用“是 $B$ 的 !!{element}”补全省略号。
+这种表达\emph{形式}十分常见，因此值得为它引入正式记法。
+
+\begin{defn}\ollabel{forallxina}
+$(\forall x\in A)\phi$ 是 $\forall x(x\in A\lif\phi)$ 的简写。
+类似地，$(\exists x\in A)\phi$ 是 $\exists x(x\in A\land\phi)$ 的简写。
+\end{defn}
+
+采用这一记法，可以说 $A\subseteq B$ 当且仅当
+$(\forall x\in A)x\in B$。
+
+下面考察一类特殊的集合：给定集合的所有子集所成的集合。
+
+\begin{defn}[幂集]
+由集合~$A$ 的所有子集组成的集合称为 $A$ 的\emph{幂集}（power set），记作 $\Pow{A}$。
+  \[
+    \Pow{A}=\Setabs{B}{B\subseteq A}.
+  \]
+\end{defn}
+
+\begin{ex}
+$\{a,b,c\}$ 的所有子集有哪些？它们是 $\emptyset$、$\{a\}$、$\{b\}$、
+$\{c\}$、$\{a,b\}$、$\{a,c\}$、$\{b,c\}$ 和 $\{a,b,c\}$。由这些子集
+组成的集合就是 $\Pow{\{a,b,c\}}$：
+\[
+\Pow{\{a,b,c\}}=\{\emptyset,\{a\},\{b\},\{c\},\{a,b\},
+\{b,c\},\{a,c\},\{a,b,c\}\}.
+\]
+\end{ex}
+
+\begin{prob}
+列出 $\{a,b,c,d\}$ 的所有子集。
+\end{prob}
+
+\begin{prob}
+证明：若 $A$ 含有 $n$ 个 !!{element}，则 $\Pow{A}$ 含有 $2^n$ 个
+!!{element}。
+\end{prob}
+
+\end{document}

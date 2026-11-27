@@ -1,0 +1,122 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{ntd}{prv}}
+      {\olfileid[zh]{pl}{ntd}{prv}}
+      
+\olsection{\usetoken{S}{derivability}与一致性}
+
+现在建立!!{derivability}关系的若干性质。这些性质本身各有意义，也都会在完备性定理
+的证明中发挥作用。
+
+\begin{prop}\ollabel{prop:provability-contr}
+  若 $\Gamma \Proves !A$ 且 $\Gamma \cup \{!A\}$ 不一致，则 $\Gamma$ 不一致。
+\end{prop}
+
+\begin{proof}
+令从~$\Gamma$ 得到~$!A$ 的!!{derivation}为~$\delta_1$，从
+$\Gamma \cup \{!A\}$ 得到~$\lfalse$ 的!!{derivation}为~$\delta_2$。于是可!!{derive}：
+\begin{prooftree}
+\AxiomC{$\Gamma, \Discharge{!A}{1}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot !A$}
+\AxiomC{$\Gamma$}
+\RightLabel{$\delta_1$}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\end{prooftree}
+在新的!!{derivation}中，假设~$!A$ 已!!{discharged}，所以这是一个从~$\Gamma$
+出发的!!{derivation}。
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ 当且仅当 $\Gamma \cup \{\lnot !A\}$ 不一致。
+\end{prop}
+
+\begin{proof}
+先设 $\Gamma \Proves !A$，即存在从!!{undischarged}假设~$\Gamma$ 得到~$!A$ 的
+一个!!{derivation}~$\delta_0$。如下可从 $\Gamma \cup \{\lnot !A\}$ 得到
+$\lfalse$ 的一个!!{derivation}：
+\begin{prooftree}
+  \AxiomC{$\lnot !A$}
+  \AxiomC{$\Gamma$}
+  \RightLabel{$\delta_0$}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+
+反过来，设 $\Gamma \cup \{\lnot !A\}$ 不一致，并令 $\delta_1$ 为相应的
+!!{derivation}：它从 $\Gamma \cup \{\lnot !A\}$ 中的!!{undischarged}假设得到
+~$\lfalse$。使用~$\FalseCl$，可仅从~$\Gamma$ 得到~$!A$ 的一个!!{derivation}：
+\begin{prooftree}
+  \AxiomC{$\Gamma, \Discharge{\lnot !A}{1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$\lfalse$}
+  \RightLabel{\FalseCl}
+  \DischargeRule{\FalseCl}{1}
+  \UnaryInfC{$!A$}
+\end{prooftree}
+\end{proof}
+
+\begin{prob}
+证明：$\Gamma \Proves \lnot !A$ 当且仅当 $\Gamma \cup \{!A\}$ 不一致。
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  若 $\Gamma \Proves !A$ 且 $\lnot !A \in \Gamma$，则 $\Gamma$ 不一致。
+\end{prop}
+
+\begin{proof}
+  设 $\Gamma \Proves !A$ 且 $\lnot !A \in \Gamma$。于是存在从~$\Gamma$
+  得到~$!A$ 的一个!!{derivation}~$\delta$。考察 $\Elim{\lnot}$ 规则的这次简单应用：
+  \begin{prooftree}
+    \AxiomC{$\lnot !A$}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta$}
+    \DeduceC{$!A$}
+    \RightLabel{\Elim{\lnot}}
+    \BinaryInfC{$\lfalse$}
+  \end{prooftree}
+  由于 $\lnot !A \in \Gamma$，所有!!{undischarged}假设都属于~$\Gamma$；
+  这表明 $\Gamma \Proves \lfalse$。
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  若 $\Gamma \cup \{!A\}$ 和 $\Gamma \cup \{\lnot !A\}$ 都不一致，
+  则 $\Gamma$ 不一致。
+\end{prop}
+
+\begin{proof}
+分别存在!!{derivation} $\delta_1$ 和 $\delta_2$：前者从
+$\Gamma \cup \{!A\}$ 得到~$\lfalse$，后者从
+$\Gamma \cup \{\lnot !A\}$ 得到~$\lfalse$。于是可!!{derive}
+\begin{prooftree}
+\AxiomC{$\Gamma, \Discharge{\lnot !A}{2}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{2}
+\UnaryInfC{$\lnot \lnot !A$}
+\AxiomC{$\Gamma, \Discharge{!A}{1}$}
+\RightLabel{$\delta_1$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot !A$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\end{prooftree}
+由于假设 $!A$ 和 $\lnot !A$ 均已!!{discharged}，这是仅从~$\Gamma$ 得到
+~$\lfalse$ 的一个!!{derivation}。因此 $\Gamma$ 不一致。
+\end{proof}
+
+\end{document}

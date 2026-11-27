@@ -1,0 +1,57 @@
+% Part: sets-functions-relations
+% Chapter: relations
+% Section: reflections
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{rel}{ref}
+\olsection{哲学反思}
+
+在 \olref[set]{sec} 中，我们把关系定义为某些集合。现在应当停下来，简短地问
+一个哲学问题：这样的定义究竟在\emph{做什么}？很难相信我们愿意说自己
+\emph{发现了}某些形而上学的同一性事实。例如，很难说 $\Nat$ 上的序关系
+\emph{原来就是}我们在 \olref[set]{sec} 中定义的集合
+$R=\Setabs{\tuple{n,m}}{n,m\in\Nat\text{ 且 }n<m}$。下面给出三个理由。
+
+第一，在 \olref[set][pai]{wienerkuratowski} 中，我们定义
+$\tuple{a,b}=\{\{a\},\{a,b\}\}$。现在考虑另一种定义：
+$\lVert a,b\rVert=\{\{b\},\{a,b\}\}=\tuple{b,a}$。当 $a\neq b$ 时，
+$\tuple{a,b}\neq\lVert a,b\rVert$。但是，我们完全可以不用
+$\tuple{a,b}$，而把 $\lVert a,b\rVert$ 当作有序对的定义。这两种定义都同样
+有效。这样一来，就有两个同样合适的候选对象可以“充当”自然数上的序关系：
+\begin{align*}
+		R &= \Setabs{\tuple{n,m}}{n,m\in\Nat\text{ 且 }n<m}\\
+		S &= \Setabs{\lVert n,m\rVert}{n,m\in\Nat\text{ 且 }n<m}.
+\end{align*}
+由于 $R\neq S$，由外延性可知，它们不可能\emph{同时}与~$\Nat$ 上的序关系
+相同。但是，如果断言事实上是 $R$ 而不是 $S$（或反过来）\emph{就是}这个
+序关系，那只会是一种任意选择，多少令人尴尬。（这是反对集合论还原主义（set-theoretic reductionism）的一种
+极简论证；贝纳塞拉夫（Benacerraf）在 \citeyear{Benacerraf1965} 年使这类论证广为人知。
+我们还会多次回到这一问题。）
+
+第二，如果认为\emph{每个}关系都应与某个集合等同，那么集合隶属关系（membership relation）本身
+$\in$ 也应当是一个特定集合。它只能是集合
+$\Setabs{\tuple{x,y}}{x\in y}$。但是，这个集合存在吗？鉴于罗素悖论，
+断言它存在绝非不证自明。事实上，\oliflabeldef{cumul:::part}{我们在
+\olref[cumul][][]{part} 中发展的集合论将\emph{否认}这个集合存在。
+\footnote{先透露理由。用反证法，假设
+$I=\Setabs{\tuple{x,y}}{x\in y}$ 存在。那么 $\bigcup\bigcup I$ 就是全集，
+这与 \olref[sfr][z][sep]{thm:NoUniversalSet} 矛盾。}}{集合论可以作为公理理论
+得到严格发展，而该理论确实会否认这个集合存在。}
+所以，即使某些关系可以当作集合，集合隶属关系也必须是一个特殊情形。
+
+第三，把关系与集合“等同”时，我们说可以用 $Rxy$ 表示
+$\tuple{x,y}\in R$。只要把隶属关系“$\in$”\emph{当作}谓词（predicate），这样写没有问题。
+但如果认为“$\in$”表示某种集合，那么表达式“$\tuple{x,y}\in R$”就只由三个
+表示集合的单称项（singular term）组成：“$\tuple{x,y}$”、“$\in$”和“$R$”。这样一串名称并不
+比“杯子 笔筒 桌子”这一无意义的字串更能表达命题。再一次，即使某些关系可以
+当作集合，集合隶属关系也必须是一个特殊情形。（这里把弗雷格“概念\emph{马}”
+悖论（concept horse paradox）的简单版本，与维特根斯坦曾对罗素提出的一项著名反对意见结合在一起。）
+
+那么，最终应当怎样理解？说数上的关系是集合本身并\emph{没有错}，只是必须
+理解这句话的用意。我们并不是在陈述形而上学的同一性事实，而只是指出：
+在某些语境中，可以（而且将会）把某些关系\emph{当作}某些集合。
+
+\end{document}

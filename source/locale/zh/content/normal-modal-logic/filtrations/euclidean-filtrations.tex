@@ -1,0 +1,133 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: euclidean-filtrations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{nml}{fil}{euc}
+
+\olsection{欧几里得模型的过滤}
+
+\olref[acc]{sec} 的方法不适用于欧几里得模型，也不适用于同时串行且欧几里得
+的模型。考察 \olref{fig:ser-eucl} 上方的模型；它既欧几里得又串行。令
+$\Gamma=\{p,\Box p\}$。通过~$\Gamma$ 作过滤时，
+$[w_1]=[w_3]$，因为~$w_1$ 与~$w_3$ 是仅有的两个在~$\Gamma$ 上
+取值相同的世界。任何过滤还必须继承~$\mModel{M}$ 中的箭头，如
+\olref{fig:ser-eucl2} 所示。该模型并不欧几里得。此外，也无法只靠添加
+箭头使它成为欧几里得模型。我们必须在~$[w_2]$ 与~$[w_4]$ 之间添加
+双向箭头，继而还必须在~$[w_2]$ 与~$[w_5]$ 之间添加双向箭头。但是
+$\Box p$ 应当在~$w_2$ 处为真，而~$p$ 在~$w_5$ 处为假。
+
+\begin{figure}[htpb]
+  \centering
+  \begin{tikzpicture}[modal]
+    \node[world] (w1)
+          [label={left: \mFalse{p}},
+            label={below: $\mSat{{}}{\Box p}$}] {$w_1$}; 
+    \node[world] (w2)
+          [label={right: \mTrue{p}},
+            label = {below: $\mSat{{}}{\Box p}$},
+            right=of w1] {$w_2$}; 
+    \draw[->] (w1) to (w2);
+    \draw[reflexive above] (w2) to (w2);
+    \node[world] (w3)
+          [label={left: \mFalse{p}},
+            label={below: $\mSat{{}}{\Box p}$},
+            below=of w1] {$w_3$}; 
+    \node[world] (w4)
+          [label={right:\mTrue{p}},
+            label={below: $\mSat/{{}}{\Box p}$},
+            right=of w3] {$w_4$};
+    \draw[->] (w3) to (w4);
+    \draw[reflexive above] (w4) to (w4);     
+    \node[world] (w5)
+          [label={right: \mFalse{p}},
+            label=below:$\mSat/{{}}{\Box p}$,
+            right=of w4] {$w_5$}; 
+    \draw[->, bend left] (w4) to (w5);
+    \draw[->, bend left] (w5) to (w4);
+    \draw[reflexive above] (w5) to (w5);     
+  \end{tikzpicture}
+  \caption{一个串行且欧几里得的模型。}
+  \ollabel{fig:ser-eucl}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[modal,every text node part/.style={align=center}]
+    \node[world] (w1)
+          [label={left: \mFalse{p}},
+            label={right:$[w_1]=[w_3]$},
+            label={below: $\mSat{{}}{\Box p}$}] {$[w_1]$}; 
+    \node[world] (w2)
+         [label={right: \mTrue{p}},
+           label = {below: $\mSat{{}}{\Box p}$},
+           right=of w1, yshift=1.5cm] {$[w_2]$}; 
+    \draw[->] (w1) to (w2);
+    \draw[reflexive above] (w2) to (w2);
+    \node[world] (w4)
+         [label={right:\mTrue{p}},
+           label={below: $\mSat/{{}}{\Box p}$},
+           right=of w1,yshift=-1.5cm] {$[w_4]$};
+    \draw[->] (w1) to (w4);
+    \draw[reflexive above] (w4) to (w4);     
+    \node[world] (w5)
+         [label={right: \mFalse{p}},
+             label=below:$\mSat/{{}}{\Box p}$,
+             right=of w4] {$[w_5]$}; 
+    \draw[->, bend left] (w4) to (w5);
+    \draw[->, bend left] (w5) to (w4);
+    \draw[reflexive above] (w5) to (w5);     
+  \end{tikzpicture}
+  \caption{\olref{fig:ser-eucl} 中模型的过滤。}
+  \ollabel{fig:ser-eucl2}
+\end{figure}
+
+特别地，要得到欧几里得过滤（euclidean filtration），仅考察通过任意对子!!{formula}封闭的
+$\Gamma$ 所作的过滤还不够。我们必须改用\emph{模态封闭}的集合
+$\Gamma$（见 \olref[pre]{defn:modallyclosed}）。任何非空的这种公式集
+都是无限的，因而不能立即给出有限模型性质或相应系统的可判定性。
+
+\begin{thm}\ollabel{thm:modal-closed-filt}
+  设~$\Gamma$ 模态封闭，$\mModel{M}=\tuple{W,R,V}$，并且
+  $\mModel{M^*}=\tuple{W^*,R^*,V^*}$ 是~$\mModel{M}$ 的一个最粗
+  过滤。
+  \begin{enumerate}
+  \item 若~$\mModel{M}$ 对称，则~$\mModel{M^*}$ 也对称。
+  \item 若~$\mModel{M}$ 传递，则~$\mModel{M^*}$ 也传递。
+  \item 若~$\mModel{M}$ 欧几里得，则~$\mModel{M^*}$ 也欧几里得。
+  \end{enumerate}
+\end{thm}
+
+\begin{proof}
+\begin{enumerate}
+  \item 习题。使用 \Ax{B} 与 $\Ax{B}_\Diamond$ 在所有对称模型中
+    都有效这一事实。
+  \item 若~$\mModel{M^*}$ 是最粗过滤，则依定义，
+    $R^*[u][v]$ 当且仅当 $C_1(u,v)$。为证传递性，设
+    $C_1(u,v)$ 且 $C_1(v,w)$；须证 $C_1(u,w)$。%
+    \iftag{prvBox}{设 $\Box!A\in\Gamma$ 且
+      $\mSat{M}{\Box!A}[u]$。由于 \Ax{4} 在所有传递模型中有效，
+      $\mSat{M}{\Box\Box!A}[u]$。由模态封闭性，
+      $\Box\Box!A\in\Gamma$；于是由 $C_1(u,v)$，
+      $\mSat{M}{\Box!A}[v]$，再由 $C_1(v,w)$，
+      $\mSat{M}{!A}[w]$。}{}%
+    \iftag{prvDiamond}{设 $\Diamond!A\in\Gamma$ 且
+      $\mSat{M}{!A}[w]$。由 $C_1(v,w)$，
+      $\mSat{M}{\Diamond!A}[v]$。由模态封闭性，
+      $\Diamond\Diamond!A\in\Gamma$；再由 $C_1(u,v)$，
+      $\mSat{M}{\Diamond\Diamond!A}[u]$。由于
+      $\Ax{4}_\Diamond$ 在所有传递模型中有效，
+      $\mSat{M}{\Diamond!A}[u]$。}{}
+  \item 习题。使用 \Ax{5} 与 $\Ax{5}_\Diamond$ 在所有欧几里得模型中
+    都有效这一事实。
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+  完成 \olref[nml][fil][euc]{thm:modal-closed-filt} 的证明。
+\end{prob}
+
+\end{document}

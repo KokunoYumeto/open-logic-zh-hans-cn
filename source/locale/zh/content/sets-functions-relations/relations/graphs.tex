@@ -1,0 +1,64 @@
+% Part: sets-functions-relations
+% Chapter: relations
+% Section: graphs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sfr}{rel}{grp}
+\olsection{图}
+
+\emph{图}（graph）是一种用边连接各点的图形；这些点称为“节点”（node）或“顶点”（vertex）。图在离散
+数学和计算机科学中无处不在。无论是各种具体网络，还是决策的可能结果等抽象
+结构，图都极其适合表示并直观展示其中的关系和结构。文献中有许多不同种类的
+图，例如，可按边是否有方向、是否带标号、是否允许从一个节点连回自身、是否
+允许同一对节点之间有多条边等加以区分。\emph{有向图}（directed graph）与关系有一种特殊联系。
+
+\begin{defn}[有向图]
+\emph{有向图} $G=\tuple{V,E}$ 由一个\emph{顶点}集~$V$ 和一个\emph{边}集
+$E\subseteq V^2$ 组成。
+\end{defn}
+
+\begin{explain}
+按照我们的定义，图就是一个集合连同该集合上的一个关系。当然，谈到图时，
+自然会期待用图形来表示它：当且仅当 $\tuple{v_1,v_2}\in E$ 时，在顶点~$v_1$
+与 $v_2$ 之间画一条箭头，就能画出这个图。单独一个关系与图之间的唯一区别是，
+图明确指定了顶点集，也就是说，图中可以有孤立顶点（isolated vertex）。不过，重要的是：集合~$X$
+上的每个关系~$R$ 都可以看作有向图 $\tuple{X,R}$；反过来，有向图
+~$\tuple{V,E}$ 也可以看作关系 $E\subseteq V^2$，并明确指定其顶点集为 $V$。
+\end{explain}
+
+\begin{ex}
+图 $\tuple{V,E}$ 中，$V=\{1,2,3,4\}$ 且 $E=
+\{\tuple{1,1}, \allowbreak \tuple{1, 2}, \allowbreak \tuple{1, 3},
+\allowbreak \tuple{2, 3}\}$。它可以画成：
+\begin{align*}
+& \begin{tikzpicture}[->,node distance=2cm]
+  \node[draw,circle] (A) {$1$};
+  \node[draw,circle] (B) [right of=A] {$2$};
+  \node[draw,circle] (C) [below of=B] {$3$};
+  \node[draw,circle] (D) [right of=B] {$4$};
+  \draw (A) to [loop above]  (A);
+  \draw (A) to  (B);
+  \draw (A) to  (C);
+  \draw (B) to  (C);
+  \end{tikzpicture}
+\intertext{它不同于顶点集 $V'=\{1,2,3\}$ 的图 $\tuple{V',E}$；后者画成：}
+& \begin{tikzpicture}[->,node distance=2cm]
+  \node[draw,circle] (A) {$1$};
+  \node[draw,circle] (B) [right of=A] {$2$};
+  \node[draw,circle] (C) [below of=B] {$3$};
+  \draw (A) to [loop above]  (A);
+  \draw (A) to  (B);
+  \draw (A) to  (C);
+  \draw (B) to  (C);
+  \end{tikzpicture}
+\end{align*}
+\end{ex}
+
+\begin{prob}
+  把集合 $\{1,2,3,4\}$ 上的小于等于关系~$\le$ 看作图，并画出相应图形。
+\end{prob}
+
+\end{document}

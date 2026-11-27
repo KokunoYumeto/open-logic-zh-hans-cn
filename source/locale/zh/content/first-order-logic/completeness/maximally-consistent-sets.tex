@@ -1,0 +1,155 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: maximally-consistent-sets
+
+% Definition of maximally consistent sets. Properties of mcs required
+% for completeness proved are in maximally-consistent-sets.tex in the
+% chapter on the proof system used.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{com}{mcs}
+\olsection{\usetoken{P}{sentence}的极大一致集}
+
+\begin{defn}[极大一致集]
+\ollabel{mcs}
+!!{sentence}集~$\Gamma$ 称为\emph{极大一致的}，当且仅当
+\begin{enumerate}
+\item $\Gamma$ 一致；且
+\item 若 $\Gamma \subsetneq \Gamma'$，则 $\Gamma'$ 不一致。
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+与上述定义等价的另一种定义是：句子集 $\Gamma$ \emph{极大一致}，当且仅当
+\begin{enumerate}
+\item $\Gamma$ 一致；且
+\item 若 $\Gamma \cup \{ !A \}$ 一致，则 $!A \in \Gamma$。
+\end{enumerate}
+换言之，向极大一致集（maximally consistent set）~$\Gamma$ 加入原本不在~$\Gamma$ 中的!!{sentence}，
+必使所得的较大集合不一致。
+\end{explain}
+
+\begin{explain}
+极大一致集在完备性证明中很重要，因为可以保证每个一致的!!{sentence}集
+~$\Gamma$ 都包含于某个极大一致集~$\Gamma^*$ 中；而对每个
+!!{sentence}~$!A$，极大一致集都包含 $!A$ 或其否定 $\lnot !A$。这对原子
+!!{sentence}尤其成立。因此，从语言经!!{constant}适当扩充后的极大一致集
+出发，可以构造!!a{structure}，其中!!{predicate}的解释由哪些原子
+!!{sentence}属于~$\Gamma^*$ 来确定。随后可以证明，该!!{structure}使
+~$\Gamma^*$ 中的所有!!{sentence}（从而也使~$\Gamma$ 中的所有句子）为真。
+证明这一点需要用到：$\lnot !A \in \Gamma^*$ 当且仅当
+$!A \notin \Gamma^*$；$(!A \lor !B) \in \Gamma^*$ 当且仅当
+$!A \in \Gamma^*$ 或 $!B \in \Gamma^*$；等等。
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:mcs}
+设 $\Gamma$ 极大一致。则：
+\begin{enumerate}
+\item \ollabel{prop:mcs-prov-in} 若 $\Gamma \Proves !A$，则
+  $!A \in \Gamma$。
+
+\item \ollabel{prop:mcs-either-or} 对任意 $!A$，$!A \in \Gamma$ 或
+  $\lnot !A \in \Gamma$。
+
+\tagitem{prvAnd}{\ollabel{prop:mcs-and} $(!A \land !B) \in \Gamma$
+  当且仅当 $!A \in \Gamma$ 且 $!B \in \Gamma$。}{}
+
+\tagitem{prvOr}{\ollabel{prop:mcs-or} $(!A \lor !B) \in \Gamma$ 当且仅当
+  $!A \in \Gamma$ 或 $!B \in \Gamma$。}{}
+
+\tagitem{prvIf}{\ollabel{prop:mcs-if} $(!A \lif !B) \in \Gamma$ 当且仅当
+  $!A \notin \Gamma$ 或 $!B \in \Gamma$。}{}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+以下各项都设 $\Gamma$ 极大一致。
+\begin{enumerate}
+\item 若 $\Gamma \Proves !A$，则 $!A \in \Gamma$。
+
+设 $\Gamma \Proves !A$。反设 $!A \notin \Gamma$。由于 $\Gamma$ 极大一致，
+$\Gamma \cup \{!A\}$ 不一致，故
+$\Gamma \cup \{!A\} \Proves \lfalse$。由
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-contr},prfND/{fol:ntd:prv:prop:provability-contr}},
+$\Gamma$ 不一致。这与 $\Gamma$ 一致的假设矛盾。因此不可能有
+$!A \notin \Gamma$，故 $!A \in \Gamma$。
+
+\item 对任意 $!A$，$!A \in \Gamma$ 或 $\lnot !A \in \Gamma$。
+
+反设对某个~$!A$，既有 $!A \notin \Gamma$，又有
+$\lnot !A \notin \Gamma$。由于 $\Gamma$ 极大一致，
+$\Gamma \cup \{!A\}$ 与 $\Gamma \cup \{\lnot !A\}$ 都不一致，故
+$\Gamma \cup \{!A\} \Proves \lfalse$ 且
+$\Gamma \cup \{\lnot !A\} \Proves \lfalse$。由
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-exhaustive},prfND/{fol:ntd:prv:prop:provability-exhaustive}},
+$\Gamma$ 不一致，矛盾。因此不存在这样的!!a{sentence}~$!A$；对每个 $!A$，
+都有 $!A \in \Gamma$ 或 $\lnot !A \in \Gamma$。
+
+\tagitem{defAnd}{}{%
+\iftag{probAnd}{留作习题。}{%
+$(!A \land !B) \in \Gamma$ 当且仅当 $!A \in \Gamma$ 且 $!B \in \Gamma$：
+
+先证正向。设 $(!A \land !B) \in \Gamma$。则
+$\Gamma \Proves !A \land !B$。由
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-land-left},prfND/{fol:ntd:prv:prop:provability-land-left}},
+$\Gamma \Proves !A$ 且 $\Gamma \Proves !B$。再由
+\olref{prop:mcs-prov-in}，有 $!A \in \Gamma$ 且 $!B \in \Gamma$。
+
+反向设 $!A \in \Gamma$ 且 $!B \in \Gamma$。则
+$\Gamma \Proves !A$ 且 $\Gamma \Proves !B$。由
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-land-right},prfND/{fol:ntd:prv:prop:provability-land-right}},
+$\Gamma \Proves !A \land !B$。再由 \olref{prop:mcs-prov-in}，
+$(!A \land !B) \in \Gamma$。}}
+
+\tagitem{defOr}{}{%
+\iftag{probOr}{留作习题。}{%
+$(!A \lor !B) \in \Gamma$ 当且仅当 $!A \in \Gamma$ 或 $!B \in \Gamma$。
+
+对正向证明其逆否命题。设 $!A \notin \Gamma$ 且 $!B \notin \Gamma$；
+要证 $(!A \lor !B) \notin \Gamma$。由于 $\Gamma$ 极大一致，
+$\Gamma \cup \{!A\} \Proves \lfalse$ 且
+$\Gamma \cup \{!B\} \Proves \lfalse$。由
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-lor-left},prfND/{fol:ntd:prv:prop:provability-lor-left}},
+$\Gamma \cup \{(!A \lor !B)\}$ 不一致。因此
+$(!A \lor !B) \notin \Gamma$。
+
+反向设 $!A \in \Gamma$ 或 $!B \in \Gamma$。则
+$\Gamma \Proves !A$ 或 $\Gamma \Proves !B$。由
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-lor-right},prfND/{fol:ntd:prv:prop:provability-lor-right}},
+$\Gamma \Proves !A \lor !B$。再由 \olref{prop:mcs-prov-in}，
+$(!A \lor !B) \in \Gamma$。}}
+
+\tagitem{defIf}{}{%
+\iftag{probIf}{留作习题。}{%
+$(!A \lif !B) \in \Gamma$ 当且仅当 $!A \notin \Gamma$ 或
+$!B \in \Gamma$：
+
+先证正向。设 $(!A \lif !B) \in \Gamma$，并反设 $!A \in \Gamma$ 且
+$!B \notin \Gamma$。此时 $\Gamma \Proves !A \lif !B$ 且
+$\Gamma \Proves !A$。由
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-mp},prfND/{fol:ntd:prv:prop:provability-mp}},
+$\Gamma \Proves !B$。再由 \olref{prop:mcs-prov-in}，$!B \in \Gamma$，
+这与 $!B \notin \Gamma$ 的假设矛盾。
+
+反向先考虑 $!A \notin \Gamma$ 的情形。由 \olref{prop:mcs-either-or}，
+$\lnot !A \in \Gamma$，故 $\Gamma \Proves \lnot !A$。由
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-lif},prfND/{fol:ntd:prv:prop:provability-lif}},
+$\Gamma \Proves !A \lif !B$。再由 \olref{prop:mcs-prov-in}，得
+$(!A \lif !B) \in \Gamma$。
+
+再考虑 $!B \in \Gamma$ 的情形。此时 $\Gamma \Proves !B$，且由
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-lif},prfND/{fol:ntd:prv:prop:provability-lif}},
+$\Gamma \Proves !A \lif !B$。由 \olref{prop:mcs-prov-in}，
+$(!A \lif !B) \in \Gamma$。}}
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+补全 \olref[fol][com][mcs]{prop:mcs} 的证明。
+\end{prob}
+
+\end{document}

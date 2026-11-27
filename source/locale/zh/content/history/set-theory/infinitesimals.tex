@@ -1,0 +1,77 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{his}{set}{infinitesimals}
+\olsection{无穷小量与微分}
+
+17世纪末，牛顿和莱布尼茨彼此独立地发现了微积分。微积分一项格外重要的应用
+是\emph{微分}。粗略地说，微分旨在刻画函数在某一点的“变化率”，也就是斜率。
+
+下面以一种直观方式说明这个想法。考虑函数
+$f(x) = \nicefrac{x^2}{4} + \nicefrac{1}{2}$；下图以黑色绘出其图像：
+\begin{center}
+	\begin{tikzpicture}[scale=1]
+	\draw[->, gray] (-1,0) -- (4.25,0) node[right] {$x$};
+	\draw[->, gray] (0,-0.25) -- (0,5.25) node[above] {$f(x)$};
+	
+	\foreach \x/\xtext in {1/1, 2/2, 3/3, 4/4}
+	\draw[shift={(\x,0)}, gray] (0pt,2pt) -- (0pt,-2pt) node[below] {$\xtext$};
+	
+	\foreach \y/\ytext in {1/1, 2/2, 3/3, 4/4, 5/5}
+	\draw[shift={(0,\y)}, gray] (2pt,0pt) -- (-2pt,0pt) node[left] {$\ytext$};
+	
+	\draw[oldiagcolorC] (0.5, 9/16) -- (3.5, 57/16) -- (3.5, 9/16)--cycle;
+	\draw[oldiagcolorD] (.5, 9/16) -- (2.5, 33/16) -- (2.5, 9/16) -- cycle;
+	\draw[oldiagcolorE] (.5, 9/16) -- (1.5, 17/16) -- (1.5, 9/16) -- cycle;
+	\draw[thick] (-1,.75) parabola bend (0,0.5) (4,4.5);
+	\end{tikzpicture}
+\end{center}
+假设我们要找函数在 $c = \nicefrac{1}{2}$ 处的斜率。先画一个三角形，使其
+斜边斜率近似该点的斜率，例如上图中的红色三角形。若三角形底边长度为
+$\beta$，其高度就是
+$f(\nicefrac{1}{2}+\beta) - f(\nicefrac{1}{2})$，故斜边斜率为：
+\[
+\frac{f(\nicefrac{1}{2}+\beta) - f(\nicefrac{1}{2})}{\beta}.
+\]
+于是，底边长为~$3$ 的 !!{colorC} 三角形斜边斜率恰为~$1$。底边长为~$2$
+的较小 !!{colorD} 三角形给出更好的近似，其斜边斜率为
+$\nicefrac{3}{4}$。底边长为~$1$ 的更小 !!{colorE} 三角形近似得更好，
+斜边斜率为 $\nicefrac{1}{2}$。
+
+三角形越小，近似就越好。因此，我们也许会这样说：底边长度为\emph{无穷小量}
+的三角形，其斜边恰好给出 $c = \nicefrac{1}{2}$ 处的斜率。按这种方式，
+函数 $f$ 在点 $c$ 处的（一阶）导数公式就是：
+\[
+{f'}(c) = \frac{f(c+\beta) - f(c)}{\beta}
+\text{，其中 $\beta$ 为无穷小量。}
+\]
+大体上，这正是牛顿和莱布尼茨的说法。
+
+不过，既然他们这样说，我们就必须追问：\emph{无穷小量}究竟是什么？这里出现
+一个严重的两难。若 $\beta = 0$，那么 $f'$ 没有良定义，因为其中包含除以
+$0$；但若 $\beta > 0$，得到的就只是斜率的\emph{近似值}，而不是斜率本身。
+
+这并不是后人强加于历史的担忧。贝克莱曾这样批评牛顿的追随者：
+\begin{quote}
+我承认，符号既可以用来表示某物，也可以什么都不表示；因此，在原来的记号
+$c + \beta$ 中，$\beta$ 既可能表示一个增量，也可能什么都不表示。但无论
+你让它表示哪一个，都必须始终依照这一意义进行论证，而不能凭借双重意义继续
+推理；否则显然是在诡辩。（\citealt[\S{}XIII]{Berkeley1734}；变量已改为
+与上文一致）
+\end{quote}
+为了替无穷小微积分回应贝克莱，人们也许会说，“无穷小量”只是一种比喻：
+只要取一个\emph{非常小}的三角形，就能得到切线的\emph{足够好}的近似。
+对此贝克莱也有回应：这种做法也许足以用于工程，却会损害数学的\emph{地位}，
+因为
+\begin{quote}
+有人告诉我们，\emph{in rebus mathematicis errores qu\`{a}m minimi
+non sunt contemnendi}。[在数学事务中，哪怕最小的误差也不应忽略。]
+\citep[\S{}IX]{Berkeley1734}
+\end{quote}
+斜体部分几乎逐字引自牛顿自己的 \emph{Quadrature of Curves}（1704）。
+
+贝克莱的哲学批评极其尖锐。尽管如此，微积分取得了巨大成功，数学家继续使用
+它，也没有因此陷入错误。
+
+\end{document}

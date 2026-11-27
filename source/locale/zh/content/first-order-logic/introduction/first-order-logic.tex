@@ -1,0 +1,66 @@
+% Part: first-order-logic
+% Chapter: introduction
+% Section: first-order-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{fol}{int}{fol}
+
+\olsection{一阶逻辑}
+
+你很可能已经在最初学习形式逻辑时接触过一阶逻辑。\footnote{事实上，
+我们或多或少假定你已经学过！若没有，可以先复习一本更基础的教材，例如
+\emph{forall x}\ifdefined\OLFocusedIntroductionBuild
+（Magnus 等，2021）\else~\citep{Magnus2021}\fi。} 你也许把它叫作“量化逻辑”或“谓词
+逻辑”。首先，一阶逻辑是一种形式语言。这意味着它具有特定的词汇，而它的
+表达式是由这些词汇组成的字符串。但并非每个字符串都被允许。允许的表达式
+有不同种类：项（term）、!!{formula}和!!{sentence}。我们主要关注一阶逻辑的
+!!{sentence}：它们为自然语言中的句子提供形式对应物，并使我们能够提出
+逻辑学家通常关心的问题。例如：
+\begin{itemize}
+    \item $!B$ 是否在逻辑上由~$!A$ 推出？
+    \item $!A$ 是逻辑真、逻辑假，还是偶然真？
+    \item $!A$ 与 $!B$ 是否等价？
+\end{itemize}
+
+这些问题主要涉及一阶逻辑!!{sentence}的“意义”。例如，哲学家会把“$!B$
+是否在逻辑上由~$!A$ 推出”分析为：是否存在一种情形，其中 $!A$ 为真而~$!B$
+为假（于是 $!B$ 不由~$!A$ 推出）；还是每一种使 $!A$ 为真的情形也使~$!B$
+为真（于是 $!B$ 确由~$!A$ 推出）？但我们尚未说明什么是“情形”——这是
+\emph{语义学}的任务。一阶逻辑的语义学为哲学家关于“情形”的直观观念
+提供数学上精确的模型；同样重要的是，它还精确刻画!!a{sentence}~$!A$
+\emph{在}一种情形中\emph{为真}是什么意思。我们把将要建立的这种精确模型
+称为!!a{structure}。使“在其中为真”精确化的关系称为\emph{满足}关系。
+因此，我们将定义“$!A$ 在~$\Struct{M}$ 中得到满足”（记作
+$\Sat{M}{!A}$），其中 $!A$ 是!!{sentence}而 $\Struct{M}$ 是
+!!{structure}。完成这一步后，
+还可以精确定义“由……推出”“逻辑真”等其他语义术语。于是我们能够再次以
+数学精度判定，例如
+$\lforall[x][(!A(x) \lif !B(x)),
+\lexists[x][!A(x)] \Entails \lexists[x][!B(x)]]$ 是否成立。答案当然是
+“成立”。若你学过如何把自然语言句子符号化为一阶逻辑，就会认出这可以表示
+“所有蚂蚁都是昆虫；存在蚂蚁；所以存在昆虫”。这显然是有效论证，因此我们
+关于形式语言中“由……推出”的数学模型也应给出同一答案。
+
+你在最初学习形式逻辑时可能还记得另一个主题：\emph{!!{derivation}}。
+如果你修过一门入门形式逻辑课，教师多半让你练习寻找这种!!{derivation}，
+甚至找出!!a{derivation}来表明上述蕴涵成立。给出!!{derivation}的方法很多：
+你可能使用过所谓“自然演绎”或“真值树”，但还有许多其他方法。
+!!{derivation}系统的目的，是提供回答上述逻辑学问题的工具。例如，一项自然
+演绎!!{derivation}以 $\lforall[x][(!A(x) \lif !B(x))$ 和
+$\lexists[x][!A(x)]$ 为前提、以 $\lexists[x][!B(x)]]$ 为结论（最后一行），
+它就\emph{验证}了 $\lexists[x][!B(x)]$ 在逻辑上由
+$\lforall[x][(!A(x) \lif !B(x))]$ 与 $\lexists[x][!A(x)]$ 推出。
+
+但为什么如此？表面看来，!!{derivation}系统与语义毫无关系：给出一项形式
+!!{derivation}，只是按照某些规则排列符号；其中完全不提“情形”或“在其中
+为真”。!!{derivation}系统与语义之间的联系必须通过元逻辑研究来建立。
+我们需要数学证明，例如证明：$\lexists[x][!B(x)]$ 可由前提
+$\lforall[x][(!A(x) \lif !B(x))]$ 和 $\lexists[x][!A(x)]$ 形式推导出，
+当且仅当 $\lforall[x][(!A(x) \lif !B(x))$ 与 $\lexists[x][!A(x)]$
+共同语义蕴涵~$\lexists[x][!B(x)]]$。然而在此之前，还必须完成大量细致工作，正确建立
+句法和语义的定义。
+
+\end{document}

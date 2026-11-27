@@ -1,0 +1,192 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{sth}{ord-arithmetic}{add}
+\olsection{序数加法}
+
+假设要把 $\alpha$ 与 $\beta$ 相加。只须把 $\beta$ 的一个副本紧接在
+$\alpha$ 的一个副本之后。（必须取\emph{副本}，因为由
+\olref[ordinals][basic]{ordinalsaresubsets} 可知，$\alpha\subseteq\beta$ 或
+$\beta\subseteq\alpha$。）直观效果是：先经历一个长度为 $\alpha$ 的步骤
+序列，\emph{然后}再经历一个长度为 $\beta$ 的步骤序列。所得序列是良序的；
+因此由 \olref[ordinals][ordtype]{thmOrdinalRepresentation}，它与某个
+（唯一的）序数同构。可以把这个序数看作 $\alpha$ 与 $\beta$ 的\emph{和}。
+
+这就是序数加法（ordinal addition）背后的直观想法。要严格定义它，先说明怎样取得集合的
+\emph{副本}。这里用任意选取的标签 $0$ 和 $1$ 来记录每个对象来自何处：
+
+\begin{defn}\ollabel{defdissum}
+$A$ 与 $B$ 的\emph{不交和}（disjoint sum）是
+$A\disjointsum B=(A\times\{0\})\cup(B\times\{1\})$。
+\end{defn}
+
+接着在序数对上定义一个次序：
+
+\begin{defn}
+对任意序数 $\alpha_1,\alpha_2,\beta_1,\beta_2$，规定：
+\begin{align*}
+	\tuple{\alpha_1, \alpha_2} \rlexless \tuple{\beta_1, \beta_2}
+	\text{ 当且仅当 }&\text{$\alpha_2\in\beta_2$，}\\
+	&\text{或者 $\alpha_2=\beta_2$ 且 $\alpha_1\in\beta_1$。}
+\end{align*} 
+\end{defn}
+
+这是一个\emph{逆字典序}（reverse lexicographic order）：先按第二个元素排序，再按第一个元素排序。回忆
+我们想把 $\alpha\ordplus\beta$ 定义为这样一个序型：$\alpha$ 的副本之后
+紧接着 $\beta$ 的副本。为此，规定：
+
+\begin{defn}\ollabel{defordplus}
+对任意序数 $\alpha,\beta$，它们的和为
+$\alpha\ordplus\beta=\ordtype{\alpha\disjointsum\beta,\rlexless}$。
+\end{defn}
+\noindent
+注意，这里略微滥用了记号；严格地说，应当用
+“$\Setabs{\tuple{x,y}\in\alpha\disjointsum\beta}{x\rlexless y}$”代替
+“$\rlexless$”。不过为求简洁，下文还会继续这样使用记号。
+
+下面的结果连同 \olref[ordinals][ordtype]{thmOrdinalRepresentation}
+确认了这个定义是良定义的：
+
+\begin{lem}\ollabel{ordsumlessiswo} 
+对任意序数 $\alpha,\beta$，
+$\tuple{\alpha\disjointsum\beta,\rlexless}$ 都是良序。
+\end{lem}
+
+\begin{proof}
+显然，$\rlexless$ 在 $\alpha\disjointsum\beta$ 上是连通的。为证明它良基，
+固定非空集 $X\subseteq\alpha\disjointsum\beta$。令 $Y$ 为 $X$ 中第二坐标
+尽可能小的那些元素所成的子集，即
+$Y=\Setabs{\tuple{\gamma,i}\in X}{(\forall\tuple{\delta,j}\in X)i\leq j}$。
+再选取 $Y$ 中第一坐标最小的元素。按照逆字典序的定义，它正是 $X$ 的
+$\rlexless$-最小元。
+\end{proof}
+\noindent 
+这样便得到一个清楚而显式的序数加法定义。下面是一项意料之中的事实（回忆
+由 \olref[z][infinity-again]{defnomega}，$1=\{0\}$）：
+\begin{prop}
+对任意序数 $\alpha$，都有
+$\alpha\ordplus1=\ordsucc{\alpha}$。
+\end{prop}
+
+\begin{proof}
+考察从 $\ordsucc{\alpha}=\alpha\cup\{\alpha\}$ 到
+$\alpha\disjointsum1=(\alpha\times\{0\})\cup(\{0\}\times\{1\})$ 的
+同构 $f$：对 $\gamma\in\alpha$，令
+$f(\gamma)=\tuple{\gamma,0}$；并令 $f(\alpha)=\tuple{0,1}$。
+\end{proof}
+\noindent
+而且很容易证明，加法满足如下递归条件：
+
+\begin{lem}\ollabel{ordadditionrecursion}
+对任意序数 $\alpha,\beta$，都有：
+\begin{align*}
+	\alpha\ordplus 0 &= \alpha\\
+	\alpha \ordplus  (\beta\ordplus 1) &= (\alpha \ordplus  \beta) \ordplus  1\\
+	\alpha  \ordplus  \beta &= \supstrict_{\delta < \beta}(\alpha \ordplus  \delta) && \text{若 $\beta$ 是极限序数。}
+\end{align*}
+\end{lem}
+
+\begin{proof}
+逐种情形检验。首先：
+\begin{align*}
+	\alpha \ordplus  0 
+	& = \ordtype{(\alpha \times \{0\}) \cup (0 \times \{1\}), \rlexless} \\
+	&= \ordtype{\alpha \times \{0\}, \rlexless}\\
+	&= \alpha\\
+	\alpha \ordplus (\beta \ordplus  1) 
+	%&= \ordtype{(\alpha\times \{0\}) \cup (\ordtype{\beta \ordplus  1}\times \{1\}), \rlexless} \\
+	&= \ordtype{(\alpha\times \{0\}) \cup (\ordsucc{\beta}\times \{1\}), \rlexless} \\
+	&= \ordtype{(\alpha\times \{0\}) \cup (\beta \times \{1\}), \rlexless} \ordplus 1\\
+	&= (\alpha \ordplus  \beta) \ordplus  1
+\end{align*}
+现在令 $\beta\neq\emptyset$ 为极限序数。若 $\delta<\beta$，则还有
+$\delta\ordplus1<\beta$，所以 $\alpha\ordplus\delta$ 是
+$\alpha\ordplus\beta$ 的真初始段。因此 $\alpha\ordplus\beta$ 是
+$X=\Setabs{\alpha\ordplus\delta}{\delta<\beta}$ 的严格上界。而且，若
+$\alpha\leq\gamma<\alpha\ordplus\beta$，则显然存在某个 $\delta<\beta$，
+使 $\gamma=\alpha\ordplus\delta$。又因 $\alpha=\alpha\ordplus0\in X$，
+$X$ 的任意严格上界都包含 $\alpha$ 以下的所有序数；结合前一项观察，它也
+包含 $\alpha\ordplus\beta$ 以下的所有序数。故
+$\alpha\ordplus\beta=\supstrict_{\delta<\beta}(\alpha\ordplus\delta)$。
+\end{proof}
+
+但这里有一项引人注目的事实。定义序数加法时，也可以\emph{改为}直接使用
+超限递归定理，并规定 \olref{ordadditionrecursion} 中的递归方程（不过要用
+“$\ordsucc{\beta}$”而不是“$\beta\ordplus1$”）。
+
+所以，序数上的运算有两种不同定义方式。可以\emph{构造式地}定义：显式构造
+一个良序集，再考察它的序型；也可以\emph{递归地}定义：直接规定递归方程。
+只要处理正确，两种方式的结果相同，因为
+\olref[ordinals][ordtype]{thmOrdinalRepresentation} 保证这些递归方程确定
+\emph{唯一的}序数。
+
+在许多方面，序数加法的表现与自然数加法相同。例如，可以证明：
+
+\begin{lem}\ollabel{ordinaladditionisnice}
+若 $\alpha,\beta,\gamma$ 都是序数，则：
+\begin{enumerate}
+	\item\ollabel{ordaddition1} 若 $\beta<\gamma$，则
+	$\alpha\ordplus\beta<\alpha\ordplus\gamma$；
+	\item\ollabel{ordaddition2} 若
+	$\alpha\ordplus\beta=\alpha\ordplus\gamma$，则 $\beta=\gamma$；
+	\item\ollabel{ordaddition3}  $\alpha \ordplus  (\beta \ordplus
+	\gamma) = (\alpha \ordplus  \beta) \ordplus  \gamma$，即加法满足
+	结合律；
+	\item\ollabel{ordaddition4} 若 $\alpha\leq\beta$，则
+	$\alpha\ordplus\gamma\leq\beta\ordplus\gamma$。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+证明 \olref{ordaddition3}，其余各项留作练习。使用
+\olref{ordadditionrecursion}，对 $\gamma$ 作简单超限归纳。当
+$\gamma=0$ 时：
+\[
+(\alpha \ordplus  \beta) \ordplus  0 = \alpha \ordplus  \beta  = \alpha \ordplus  (\beta \ordplus  0)
+\]
+当 $\gamma=\delta\ordplus1$ 时，归纳假设为
+$(\alpha\ordplus\beta)\ordplus\delta
+=\alpha\ordplus(\beta\ordplus\delta)$；现在三次使用
+\olref{ordadditionrecursion}：
+\begin{align*}
+	(\alpha \ordplus  \beta) \ordplus  (\delta \ordplus  1) & = ((\alpha \ordplus  \beta) \ordplus  \delta)\ordplus 1\\
+	& = (\alpha \ordplus  (\beta \ordplus  \delta)) \ordplus  1\\
+	& = \alpha \ordplus  ((\beta \ordplus  \delta)\ordplus 1)\\
+	& = \alpha \ordplus  (\beta \ordplus  (\delta\ordplus 1))
+\end{align*}	
+当 $\gamma$ 是极限序数时，归纳假设为：若 $\delta\in\gamma$，则
+$(\alpha\ordplus\beta)\ordplus\delta
+=\alpha\ordplus(\beta\ordplus\delta)$。于是：
+\begin{align*}
+	(\alpha \ordplus  \beta) \ordplus  \gamma & = \supstrict_{\delta < \gamma}((\alpha \ordplus  \beta) \ordplus  \delta) \\
+	&= \supstrict_{\delta < \gamma}(\alpha \ordplus  (\beta \ordplus  \delta))\\
+	&= \alpha \ordplus  \supstrict_{\delta < \gamma}(\beta \ordplus  \delta)\\
+	& = \alpha \ordplus  (\beta \ordplus  \gamma)
+\end{align*}
+\end{proof}
+
+\begin{prob}
+证明 \olref[sth][ord-arithmetic][add]{ordinaladditionisnice} 的其余各项。
+\end{prob}
+
+从这些方面看，序数加法应当相当熟悉。但在一个关键方面，序数加法
+\emph{不同于}自然数加法。
+
+\begin{prop}\ollabel{ordsumnotcommute}
+序数加法\emph{不满足}交换律；
+$1\ordplus\omega=\omega<\omega\ordplus1$。
+\end{prop}
+
+\begin{proof}
+注意，$1\ordplus\omega=\supstrict_{n<\omega}(1\ordplus n)
+=\omega\in\omega\cup\{\omega\}=\ordsucc{\omega}=\omega\ordplus1$。
+\end{proof}
+\noindent 
+这起初或许令人惊讶，但\emph{本来不该如此}。一方面，考察
+$1\ordplus\omega$ 时，是在所有自然数\emph{之前}加上一个额外元素。按照
+\olref[sfr][infinite][hilbert]{sec} 中 Hilbert 旅馆的思路，直观上这个额外的
+首元素不会改变整体序型。另一方面，考察 $\omega\ordplus1$ 时，是在所有
+自然数\emph{之后}加上一个额外元素。这就完全不同了！
+
+\end{document}

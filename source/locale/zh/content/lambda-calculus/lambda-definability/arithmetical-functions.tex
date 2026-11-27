@@ -1,0 +1,130 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: arithmetical-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{lam}{rep}{arf}
+\olsection{\usetoken{S}{lambda definable}的算术函数}
+
+\begin{prop}
+  \ollabel{prop:succ-ld}
+  后继函数~$\Succ$ 是~!!{lambda definable}。
+\end{prop}
+
+\begin{proof}
+下面这个项~!!{lambda define} 后继函数：
+\begin{align*}
+  \fn{Succ} & \ident \lambd[a][\lambd[fx][f ({a} f x)]].
+  \intertext{按照我们的约定，这是下式的简写：}
+  \fn{Succ} & \ident \lambd[a][\lambd[f][\lambd[x][(f (({a} f) x))]]].
+  \intertext{$\fn{Succ}$ 是一个以数~$a$ 为参数的函数，其值是另一个函数
+    $\lambd[fx][f({a}fx)]$。后一个函数本身并不是 Church 数码；不过，若
+    参数~$a$ 是 Church 数码，它便归约到一个 Church 数码。具体来看：}
+   (\lambd[a][\lambd[fx][f ({a} f x)]])\,\num{n} & \redone
+   \lambd[fx][f ({\num{n}} f x)].
+   \intertext{内嵌项~$\num{n}fx$ 依次含有两个可约式，因为~$\num{n}$ 就是
+     $\lambd[fx][f^nx]$。因此~$\num{n}fx\red f^nx$，从而整个项满足}
+   \fn{Succ}\, \num n & \red \lambd[fx][f(f^n(x))],
+\end{align*}
+也就是~$\num{n+1}$。
+\end{proof}
+
+\begin{ex}
+  看看把~$\fn{Succ}$ 应用于~$\num{0}$，即~$\lambd[fx][x]$ 时会怎样。
+  我们把各项完整写出：
+  \begin{align*}
+    \fn{Succ}\, \num{0} & \ident (\lambd[a][\lambd[f][\lambd[x][(f (({a} f) x))]]])(\lambd[f][\lambd[x][x]])\\
+    & \redone \lambd[f][\lambd[x][(f (({(\lambd[f][\lambd[x][x]])} f) x))]] \\
+    & \redone \lambd[f][\lambd[x][(f ({(\lambd[x][x])} x))]] \\
+    & \redone \lambd[f][\lambd[x][(f x)]] \ident \num{1}\\
+  \end{align*}
+\end{ex}
+
+\begin{prob}
+  项
+  \begin{align*}
+    \fn{Succ}' & \ident \lambd[{n}][\lambd[fx][{n} f (f x)]]
+  \end{align*}
+  !!{lambda define} 后继函数。请说明理由。
+\end{prob}
+
+\begin{prop}
+  \ollabel{prop:add-ld}
+  加法函数~$\Add$ 是~!!{lambda definable}。
+\end{prop}
+
+\begin{proof}
+下列项~!!{lambda define} 加法：
+\begin{align*}
+  \fn{Add} & \ident \lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]]
+\intertext{或者，也可以用}
+  \fn{Add}' & \ident \lambd[{a}{b}][{a}\, \fn{Succ} \, {b}].
+\intertext{第一个加法项的工作方式如下：$\fn{Add}$ 先接受两个数~${a}$ 与
+  ${b}$。其结果是一个接受~$f$ 与~$x$ 并返回~$af(bfx)$ 的函数。若~$a$
+  与~$b$ 分别是 Church 数码~$\num{n}$ 与~$\num{m}$，则该项归约到
+  $f^{n+m}(x)$，也就是~$f^n(f^m(x))$。逐步写出即为：}
+  (\lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]])\num n\,\num m & \redone
+  \lambd[fx][\num{n}\, f (\num {m}\, f x)] \\
+  & \redone \lambd[fx][\num{n}\, f (f^m x)] \\
+  & \redone \lambd[fx][f^n (f^m x)] \ident \num {n+m}.
+\intertext{加法的第二种表示~$\fn{Add}'$ 采用不同方式。把它应用于两个 Church
+  数码~$\num{n}$ 与~$\num{m}$，得到}
+\fn{Add}' \num n \,\num m
+& \redone \num{n}\, \fn{Succ}\, \num{m}.
+\intertext{而~$\num{n}fx$ 总能归约到~$f^n(x)$，所以}
+  \num{n}\,  \fn{Succ}\, \num{m} & \red \fn{Succ}^n(\num{m}).
+\end{align*}
+由于~$\fn{Succ}$ !!{lambda define} 后继函数，而对~$m$ 应用~$n$ 次后继函数
+得到~$n+m$，所以上式又归约到~$\num{n+m}$。
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:mult-ld}
+  乘法由下列项~!!{lambda defined}：
+  \[
+  \fn{Mult} \ident \lambd[ab][\lambd[fx][a (b f) x]]
+  \]
+\end{prop}
+
+\begin{proof}
+  为了看清它怎样工作，设把~$\fn{Mult}$ 应用于 Church 数码~$\num{n}$ 与
+  $\num{m}$。此时~$\fn{Mult}\,\num{n}\,\num{m}$ 归约到
+  $\lambd[fx][\num{n}(\num{m}\,f)x]$。项~$\num{m}f$ 定义了一个函数，它
+  把~$f$ 对其参数应用~$m$ 次。因此，$\num{n}(\num{m}f)x$ 把“应用~$f$
+  共~$m$ 次”这个函数本身对~$x$ 应用~$n$ 次。换言之，我们把~$f$ 对~$x$
+  应用~$n\cdot m$ 次。所得范式恰是 Church 数码~$\num{n\cdot m}$。
+\end{proof}
+
+\begin{editorial}
+实际上，还可以用~$\eta$-归约进一步化简这个项：
+\[
+  \fn{Mult} \ident \lambd[ab][\lambd[f][a (b f)]].
+\]
+
+不过这样一来，我们首先还得说明~$\eta$-归约。
+\end{editorial}
+
+\begin{prob}
+下列项也能~!!{lambda define} 乘法：
+\[
+  \fn{Mult}' \ident \lambd[ab][b (\fn{Add}\, a) \num{0}].
+\]
+请说明它为何有效。
+\end{prob}
+
+把幂运算定义为~$\lambd$-项，所得定义出奇地简单：
+\[
+  \fn{Exp} \ident \lambd[be][e b].
+\]
+第一个参数~$b$ 是底数，第二个参数~$e$ 是指数。按照我们的数编码，直观上
+$ef$ 就是~$f^e$。若这个定义不易理解，也可以用迭代乘法来定义幂运算：
+\[
+  \fn{Exp}' \ident \lambd[be][e (\fn{Mult}\, b) \num{1}].
+\]
+
+Church 数码上的前驱与减法并不像想象中那样简单：它们需要有序对编码（ordered-pair encoding）。
+
+\end{document}

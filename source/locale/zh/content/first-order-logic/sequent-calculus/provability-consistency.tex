@@ -1,0 +1,122 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[zh]{fol}{seq}{prv}}
+      {\olfileid[zh]{pl}{seq}{prv}}
+
+\olsection{\usetoken{S}{derivability}与一致性}
+
+现在证明!!{derivability}关系的若干性质。这些性质各自都有意义，并且每一条都将在
+完全性定理的证明中发挥作用。
+
+\begin{prop}\ollabel{prop:provability-contr}
+  若 $\Gamma \Proves !A$ 且 $\Gamma \cup \{!A\}$ 不一致，则 $\Gamma$ 不一致。
+\end{prop}
+
+\begin{proof}
+存在有限集 $\Gamma_0$ 和 $\Gamma_1 \subseteq \Gamma$，使得 $\Log{LK}$
+!!{derive} $\Gamma_0 \Sequent !A$ 和 $!A, \Gamma_1 \Sequent \quad$。记
+$\Gamma_0 \Sequent !A$ 的 $\Log{LK}$-!!{derivation}为~$\pi_0$，记
+$\Gamma_1, !A \Sequent \quad$ 的 $\Log{LK}$-!!{derivation}为~$\pi_1$。于是可以
+!!{derive}
+\begin{prooftree}
+\AxiomC{}
+\RightLabel{$\pi_0$}
+\Deduce$ \Gamma_0 \fCenter !A $
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!A, \Gamma_1 \fCenter $
+\RightLabel{\Cut}
+\BinaryInf$ \Gamma_0,\Gamma_1 \fCenter $
+\end{prooftree}
+
+由于 $\Gamma_0 \subseteq \Gamma$ 且 $\Gamma_1 \subseteq \Gamma$，有
+$\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$，所以 $\Gamma$ 不一致。
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$，当且仅当 $\Gamma \cup \{\lnot !A\}$ 不一致。
+\end{prop}
+
+\begin{proof}
+先假设 $\Gamma \Proves !A$，即存在 $\Gamma \Sequent !A$ 的
+!!{derivation}~$\pi_0$。添加一条 $\LeftR{\lnot}$ 规则，便得到
+~$\lnot !A, \Gamma \Sequent \quad$ 的!!{derivation}，也就是说
+$\Gamma \cup \{\lnot !A\}$ 不一致。
+
+反之，若 $\Gamma \cup \{\lnot !A\}$ 不一致，则存在
+$\lnot !A, \Gamma \Sequent \quad$ 的!!{derivation}~$\pi_1$。下列树是
+$\Gamma \Sequent !A$ 的一项!!{derivation}：
+\begin{prooftree}
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter !A, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\lnot !A, \Gamma \fCenter$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma \fCenter !A$
+\end{prooftree}
+\end{proof}
+
+\begin{prob}
+证明：$\Gamma \Proves \lnot !A$，当且仅当 $\Gamma \cup \{!A\}$ 不一致。
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  若 $\Gamma \Proves !A$ 且 $\lnot !A \in \Gamma$，则 $\Gamma$ 不一致。
+\end{prop}
+
+\begin{proof}
+  假设 $\Gamma \Proves !A$ 且 $\lnot !A \in \Gamma$。则对某个相继式
+  $\Gamma_0 \Sequent !A$，存在一项!!{derivation}~$\pi$。相继式
+  $\lnot !A, \Gamma_0 \Sequent \quad$ 也可推导：
+  \begin{prooftree}
+    \AxiomC{}
+    \RightLabel{$\pi$}
+    \Deduce$\Gamma_0 \fCenter !A$
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, !A \fCenter$
+    \RightLabel{\LeftR{\Exchange}}
+    \UnaryInf$!A, \lnot !A \fCenter$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma_0, \lnot !A \fCenter$
+  \end{prooftree}
+  由于 $\lnot !A \in \Gamma$ 且 $\Gamma_0 \subseteq \Gamma$，这表明
+  $\Gamma$ 不一致。
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  若 $\Gamma \cup \{!A\}$ 和 $\Gamma \cup \{\lnot !A\}$ 都不一致，则
+  $\Gamma$ 不一致。
+\end{prop}
+
+\begin{proof}
+存在有限集 $\Gamma_0 \subseteq \Gamma$ 和 $\Gamma_1 \subseteq \Gamma$，以及
+$!A, \Gamma_0 \Sequent \quad$ 和 $\lnot !A, \Gamma_1 \Sequent \quad$ 各自的
+$\Log{LK}$-!!{derivation}~$\pi_0$ 和~$\pi_1$。于是可以!!{derive}
+\begin{prooftree}
+\AxiomC{}
+\RightLabel{$\pi_0$}
+\Deduce$ !A, \Gamma_0 \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \Gamma_0 \fCenter \lnot !A$
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\lnot !A, \Gamma_1 \fCenter  $
+\RightLabel{\Cut}
+\BinaryInf$ \Gamma_0, \Gamma_1 \fCenter $
+\end{prooftree}
+由于 $\Gamma_0 \subseteq \Gamma$ 且 $\Gamma_1 \subseteq \Gamma$，有
+$\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$。所以 $\Gamma$ 不一致。
+\end{proof}
+
+\end{document}

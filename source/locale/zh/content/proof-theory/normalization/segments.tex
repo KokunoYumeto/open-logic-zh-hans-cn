@@ -1,0 +1,97 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: segments
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{pt}{nor}{seg}
+
+\olsection{段与切割}
+
+!!^a{introduction}规则后接!!a{elimination}规则，就在!!a{proof}中构成
+绕行；对!!a{proof}作正规化，就是消除这类绕行。不过，\Elim{\lor} 和
+\Elim{\lexists} 使“需要消除的绕行”这一概念本身也略显复杂。问题如下：
+由于存在这些规则，在一个绕行中，!!{elimination}规则不一定
+\emph{紧接着}!!{introduction}规则；两者之间可能隔着 \Elim{\lor} 或
+\Elim{\lexists}。例如：
+\[
+\AxiomC{}
+\DeduceC{$\lexists[x][!C(x)]$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lexists}}{y}
+\BinaryInfC{$!A \lif !B$}
+\AxiomC{}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+事实上，\Intro{\lif} 与 \Elim{\lif} 之间可以隔着任意多个
+\Elim{\lor} 或 \Elim{\lexists}。例如：
+\[
+\AxiomC{}
+\DeduceC{$\lexists[x][!C(x)]$}
+\AxiomC{}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\RightLabel{\Elim{\lor}}
+\TrinaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lexists}}{y}
+\BinaryInfC{$!A \lif !B$}
+\AxiomC{}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+这个例子表明，同一条 \Elim{\lif} 甚至可能参与多个绕行，因为它接在多条
+\Intro{\lif} 之后。为涵盖所有这些可能性，我们用 \Log{N1i}-证明中某类
+!!{formula}出现序列来定义绕行，并把这种序列称为\emph{段}。在本例中，
+它是~$!A \lif !B$ 的出现序列，其中 $\Elim{\lor}$ 或
+$\Elim{\lexists}$ 的某个次前提接在其结论之后。本例有两个这样的段，
+每个都包含~$!A \lif !B$ 的三个出现。正式定义如下。
+
+\begin{defn}
+\Log{N1i}-!!{proof}~$\delta$ 中的一个\emph{段}，是~$\delta$ 中同一
+!!{formula}~$!A$ 的出现 $!A_1$, \dots, $!A_n$ 所构成的序列，并且
+\begin{enumerate}
+  \item $!A_1$ 不是 \Elim{\lor} 或 \Elim{\lexists} 的结论；
+  \item $!A_n$ 不是 \Elim{\lor} 或 \Elim{\lexists} 的次前提；
+  \item 对 $i = 1$, \dots,~$n-1$，$!A_i$ 是 \Elim{\lor} 或
+  \Elim{\lexists} 的一个次前提，而~$!A_{i+1}$ 是该推理的结论。
+\end{enumerate}
+这个段的\emph{长度}是~$n$。
+\end{defn}
+
+并非每个段都构成要消除的绕行；构成这种绕行的段称为\emph{切割}。
+
+\begin{defn}
+一个\emph{切割}是满足如下条件的段：$!A_n$ 是某条!!a{elimination}推理的
+大前提，并且或者 $n=1$，此时 $!A_1 = !A_n$ 是某条!!a{introduction}
+推理或~\FalseInt 的结论；或者 $n>1$。
+\end{defn}
+
+注意，切割段（cut segment）不必以某条!!a{introduction}规则的结论开始；所要求的只是，
+它以某条!!a{elimination}规则的大前提结束。不过，长度为~$1$ 的段必须是
+某条!!{introduction}规则或~\FalseInt 的结论，才算切割。
+
+\begin{defn}
+切割的\emph{秩}是~$\depth{!A}$。!!a{proof}~$\delta$ 的\emph{切割秩}
+$\cutrank{\delta}$，是~$\delta$ 中各切割的最大秩。若一个切割的秩为
+$\cutrank{\delta}$，也就是说它具有最大秩，就称它在~$\delta$ 中是
+\emph{最大秩的}。$\delta$ 的\emph{切割长度}（cut length）是其所有最大秩切割的长度之和。
+\end{defn}
+
+\end{document}

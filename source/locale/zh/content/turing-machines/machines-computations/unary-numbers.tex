@@ -1,0 +1,215 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: unary-numbers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{tur}{mac}{una}
+\olsection{数的一进制表示}
+
+\begin{explain}
+图灵机处理写在纸带上的符号序列。依照图灵机所用字母表的不同，这些符号序列
+可以表示各种输入和输出。当然，特别值得关注的是计算\emph{算术}函数，也就是
+自然数函数的图灵机。表示非负整数的一种简单方法，是把它们编码为由单个符号
+$\TMstroke$ 组成的序列。若~$n\in\Nat$，则在~$n=0$ 时令~$\TMstroke^n$ 为空序列，
+否则令它为恰由~$n$ 个~$\TMstroke$ 组成的序列。
+\end{explain}
+
+\begin{defn}[计算]
+当且仅当对任意~$n_1,\dots,n_k\in\Nat$，图灵机~$M$ 都对输入
+\[
+\TMstroke^{n_1} \TMblank \TMstroke^{n_2} \TMblank \dots \TMblank \TMstroke^{n_k}
+\]
+停机，并输出~$\TMstroke^{f(n_1,\dots,n_k)}$ 时，我们称~$M$ \emph{计算}函数
+$f\colon\Nat^k\to\Nat$。
+\end{defn}
+
+\begin{prob}
+  请定义图灵机~$M$ 计算函数~$f\colon\Nat^k\to\Nat^m$ 是什么意思。
+\end{prob}
+
+\begin{ex}\ollabel{ex:adder}
+\emph{加法：}
+我们来构造一台计算函数~$f(n,m)=n+m$ 的机器。机器启动时，纸带上有长度分别为
+$n$ 和~$m$ 的两段~$\TMstroke$；停机时，纸带上只有一段由~$n+m$ 个
+$\TMstroke$ 组成的符号串。输入的两段~$\TMstroke$ 由一个~$\TMblank$ 分开，
+所以一种做法是在含有该~$\TMblank$ 的方格中写入一笔，再擦去最后一个
+$\TMstroke$。
+\begin{figure}\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+           edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge [loop above] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (C);
+\end{tikzpicture}
+\]\caption{计算~$f(x,y)=x+y$ 的机器}
+\ollabel{fig:adder}
+\end{figure}
+\end{ex}
+
+\begin{prob}
+对输入~$\tuple{3,2}$，逐步写出\olref[tur][mac][una]{ex:adder}中机器的各个配置。
+如果机器计算~$0+0$，会发生什么？
+\end{prob}
+
+\begin{explain}
+在\olref[rep]{ex:doubler}中，我们给出过一台图灵机：它以一列~$\TMstroke$ 为输入，
+停机时纸带上的~$\TMstroke$ 数量变为原来的两倍---这就是倍增机。然而，倍增后
+的~$\TMstroke$ 块左侧含有~$\TMblank$，所以它实际上并不像人们可能以为的那样
+计算函数~$f(x)=2x$。下面介绍两种修正方法。
+\end{explain}
+
+\begin{ex}
+\olref{fig:doubler-disc}中的机器计算函数~$f(x)=2x$。这台机器不像
+\olref[rep]{ex:doubler}中的机器那样，输入中每遇到一个~$\TMstroke$ 就将其擦去，
+并在最右端写入两个~$\TMstroke$；它是在输入中每遇到一个~$\TMstroke$，就在右侧
+增加一个~$\TMstroke$。机器必须跟踪输入在何处结束，因此在输入与新增笔画之间
+留下一个~$\TMblank$，最后再用一个~$\TMstroke$ 填上这个空格。我们还必须“记住”
+自己在输入中的位置，所以暂时用一个~$\TMblank$ 替换输入块中的一个
+$\TMstroke$。
+  \begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (0)              {$q_0$};
+  \node[state]         (1) [above of=0] {$q_1$};
+  \node[state]         (2) [above of=1] {$q_2$};
+  \node[state]         (3) [right of=2] {$q_3$};
+  \node[state]         (4) [below of=3] {$q_4$};
+  \node[state]         (5) [below of=4] {$q_5$};
+  \node[state]         (6) [above right of=4] {$q_6$};
+  \node[state]         (7) [below of=6] {$q_7$};
+  \node[state]         (8) [below of=7] {$q_8$};
+
+  \path (0) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMright}} (1)
+%    (0) edge node {\TMtrans{\TMblank}{\TMblank}{\TMstay}} (h)
+    (1) edge [loop left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (1)
+      edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (2)
+    (2) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (2)
+        edge node {\TMtrans{\TMblank}{\TMstroke}{\TMleft}} (3)
+    (3) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (3)
+        edge node[left] {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (4)
+    (4) edge        node[left] {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+    (5) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+        edge              node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (0)
+    (4) edge      node[sloped] {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (6)
+    (6) edge              node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (7)
+    (7) edge [loop right] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (7)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (8)
+    (8) edge [loop right] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (8);
+    \end{tikzpicture}
+\]
+\caption{计算~$f(x)=2x$ 的机器}
+\ollabel{fig:doubler-disc}
+\end{figure}
+\end{ex}
+
+\begin{ex}\ollabel{ex:mover}
+计算~$f(x)=2x$ 的第二种办法是保留原来的倍增机，但在末尾增加一些状态和指令，
+把加倍后的~$\TMstroke$ 块移到纸带最左端。\olref{fig:mover}中的机器恰好完成这
+后一部分：启动时，纸带由一段~$\TMblank$ 和紧随其后的一段~$\TMstroke$ 组成
+（读写头可以位于~$\TMblank$ 块中的任意位置）；机器逐个擦去这些~$\TMstroke$，
+并把它们写到纸带开头。为了判断任务何时完成，机器先用一个~$\TMendtape$ 符号
+标记~$\TMstroke$ 块的末端，最后再删除这个符号。我们从~$q_6$ 开始给状态编号，
+以便把它们接到倍增机后面。还只需增加一条指令
+$\delta(q_0,\TMblank)=\tuple{q_6,\TMblank,\TMstay}$，也就是从~$q_0$ 到~$q_6$
+并标有~$\TMtrans{\TMblank}{\TMblank}{\TMstay}$ 的箭头。（这里有一个细微问题：
+所得机器对输入~$x=0$ 不起作用。我们把它留作练习。）
+\begin{figure}
+  \[
+  \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                      semithick]
+    \tikzstyle{every state}=[fill=none,draw=black,text=black]
+    \node[initial,state] (6)              {$q_6$};
+    \node[state]         (7) [right of=6] {$q_7$};
+    \node[state]         (8) [right of=7] {$q_8$};
+    \node[state]         (9) [below of=8] {$q_9$};
+    \node[state]         (10) [left of=9] {$q_{10}$};
+    \node[state]         (11) [left of=10]  {$q_{11}$};
+    \node[state]         (12) [below of=11]  {$q_{12}$};
+    \node[state]         (13) [right of=12] {$q_{13}$};
+    \node[state]         (14) [right of=13] {$q_{14}$};
+    \path
+    (6)  edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (7)
+    (7)  edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (7)
+         edge node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (8)
+    (8)  edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (8)
+         edge node {\TMtrans{\TMblank}{\TMendtape}{\TMleft}} (9)
+    (9)  edge [loop right] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (9)
+         edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (10)
+    (10) edge node[above] {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (11)
+    (11) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (11)
+         edge node[left] {\begin{tabular}{@{}l@{}}
+          \TMtrans{\TMendtape}{\TMendtape}{\TMright}\\
+          \TMtrans{\TMstroke}{\TMstroke}{\TMright}
+         \end{tabular}} (12)
+    (12) edge node[] {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (13)
+    (13) edge [loop below] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (13)
+         edge node[sloped] {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (11)
+    (13) edge node {\TMtrans{\TMendtape}{\TMblank}{\TMstay}} (14);
+  \end{tikzpicture}
+  \]
+  \caption{把一段~$\TMstroke$ 移到左边}
+  \ollabel{fig:mover}
+\end{figure}
+\end{ex}
+
+\begin{prob}
+在\olref[tur][mac][una]{ex:mover}中，我们描述了一台机器，它由
+\olref[tur][mac][rep]{fig:doubler}中的倍增机与
+\olref[tur][mac][una]{fig:mover}中的搬移机组合而成。如果以输入~$x=0$，即空纸带，
+启动这台组合机器，会发生什么？应怎样修改机器，使它在这种情况下以输出
+$2x=0$ 停机？（增加一个状态和一条转移应该就能做到。）
+\end{prob}
+
+\begin{prob}
+\emph{减法：}设计一台图灵机：输入为两段非空的~$\TMstroke$ 字符串，长度分别为
+$n$ 和~$m$，且~$n>m$；机器计算函数~$f(n,m)=n-m$。
+\end{prob}
+
+\begin{prob}
+\emph{相等性：}设计一台图灵机，计算下列函数：
+\[
+\fn{equality}(n,m) =
+\begin{cases}
+  \text{1} & \text{若~$n=m$}, \\
+  \text{0} & \text{若~$n\neq m$},
+\end{cases}
+\]
+其中~$n,m\in\PosInt$。
+\end{prob}
+
+\begin{prob}
+设计一台图灵机来计算函数~$\min(x,y)$，其中正整数~$x$ 和~$y$ 在纸带上表示为由
+一个~$\TMblank$ 分隔的两段~$\TMstroke$ 字符串。可以在机器的字母表中使用额外
+符号。
+
+函数~$\min$ 从其自变量中选取最小值，所以~$\min(3,5)=3$、$\min(20,16)=16$、
+$\min(4,4)=4$，等等。
+\end{prob}
+
+\begin{defn}
+  当且仅当下列条件成立时，图灵机~$M$ 计算部分函数
+  $f\colon\Nat^k\pto\Nat$：对任意~$n_1,\dots,n_k\in\Nat$，
+  \begin{enumerate}
+    \item 若~$f(n_1,\dots,n_k)=m$，则~$M$ 对输入
+    $\TMstroke^{n_1}\concat\TMblank\concat\dots\concat\TMblank\concat
+    \TMstroke^{n_k}$ 停机，并输出~$\TMstroke^m$；
+    \item 若~$f(n_1,\dots,n_k)$ 没有定义，则~$M$ 根本不停机，或者停机时的输出
+    不是单独一段~$\TMstroke$。
+  \end{enumerate}
+\end{defn}
+
+\end{document}
