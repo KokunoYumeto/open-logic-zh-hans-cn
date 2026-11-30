@@ -1,8 +1,8 @@
-# 《开放逻辑文本》大陆简体中文版：ZH-OLP-PUB-0008 检查记录
+# 《开放逻辑文本》大陆简体中文版：ZH-OLP-PUB-0009 检查记录
 
 单卷 PDF：873 页，6,164,214 字节，SHA-256 `0095EDD1ECB775BEB7626DA156DF0DD8F19481D6C790471CD8F3D13D9EA72319`。各项原始记录在发行资产 `OpenLogic_zh-Hans-CN_Standalone722_Evidence.zip` 中。本版带入英文原文 2026 年 11 月的改动（见 [`sync-20261130/`](sync-20261130/README.md)）；检查由 Claude Opus 5.5（Anthropic，effort max）于 2026 年 11 月 30 日完成。
 
-ZH-OLP-PUB-0008 与 ZH-OLP-PUB-0007 的区别只在补充读本的两个证明论单元：英文原文两处较早错误在中文译文中的沿袭已改正（见 [`sync-20261130/ENGLISH_ERRATA_CARRIED.tsv`](sync-20261130/ENGLISH_ERRATA_CARRIED.tsv)）。主读本未重新构建，与 ZH-OLP-PUB-0007 相同；补充读本重新构建，下列补充读本、合订与括注的结果均为本版的结果，与 ZH-OLP-PUB-0007 的相应结果一致（合订检查各项相同；920 处括注所在页相同）。
+ZH-OLP-PUB-0009 与 ZH-OLP-PUB-0008 的区别只在补充读本来源包中的 `SOURCE_INVENTORY.json`（118 项的字节数与 SHA-256 更新为文件的当前值；更新后 266 项全部与文件一致），PDF 与其余资产逐字节相同，下列记录对两版都成立。ZH-OLP-PUB-0008 与 ZH-OLP-PUB-0007 的区别只在补充读本的两个证明论单元：英文原文两处较早错误在中文译文中的沿袭已改正（见 [`sync-20261130/ENGLISH_ERRATA_CARRIED.tsv`](sync-20261130/ENGLISH_ERRATA_CARRIED.tsv)）。主读本未重新构建，与 ZH-OLP-PUB-0007 相同；补充读本重新构建，下列补充读本、合订与括注的结果均为本版的结果，与 ZH-OLP-PUB-0007 的相应结果一致（合订检查各项相同；920 处括注所在页相同）。
 
 ## 构建日志
 

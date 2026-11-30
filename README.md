@@ -4,23 +4,23 @@ Open Logic Project — Complete Mainland Simplified-Chinese Edition (`zh-Hans-CN
 
 ## 直接阅读
 
-- [单卷 PDF：873 页，722/722 个来源单元](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/download/ZH-OLP-PUB-0008/OpenLogic_zh-Hans-CN_Standalone722.pdf)
-- [英文术语括注对照表：920 处，按页码排列](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/download/ZH-OLP-PUB-0008/OpenLogic_zh-Hans-CN_English_Glosses.tsv)
+- [单卷 PDF：873 页，722/722 个来源单元](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/download/ZH-OLP-PUB-0009/OpenLogic_zh-Hans-CN_Standalone722.pdf)
+- [英文术语括注对照表：920 处，按页码排列](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/download/ZH-OLP-PUB-0009/OpenLogic_zh-Hans-CN_English_Glosses.tsv)
 - [GitHub 项目与可编辑来源](https://github.com/KokunoYumeto/open-logic-zh-hans-cn)
 
 这是 Open Logic Project《开放逻辑文本》的大陆简体中文（`zh-Hans-CN`）学术翻译版。内容涵盖集合、关系与函数、命题逻辑和一阶逻辑、证明系统、模型论、可计算性与不完备性、模态逻辑、证明论、相继式演算、切割消去、自然演绎、正规化、命题即类型及其他专题。
 
 冻结来源为 Open Logic Project 提交 `9620cc73f9c8e0ad003c514a5d3748f29611c4c0` 的全部 722 个内容 TeX 单元。上游完整版驱动程序选用的 642 个单元构成主读本，其余 80 个替代、草稿或实验性单元构成补充读本。两册无删节合订为一份 873 页 PDF：第 1–747 页为主读本，第 748–873 页为补充读本。
 
-## 2026 年 11 月 30 日更新（ZH-OLP-PUB-0007、ZH-OLP-PUB-0008）
+## 2026 年 11 月 30 日更新（ZH-OLP-PUB-0007、0008、0009）
 
 译文所据的英文此后有两类改动：Open Logic Project 截至 2026 年 11 月 24 日的修订 [2e19d095](https://github.com/OpenLogicProject/OpenLogic/tree/2e19d0957dca5effe1e739efb13018573bbc41ce) 改动了 71 个单元；本系列各语种译本发现的英文错误引出的 154 处英文修正，已于 2026 年 11 月 29 日向 Open Logic Project 提出（拉取请求 [451](https://github.com/OpenLogicProject/OpenLogic/pull/451)–[460](https://github.com/OpenLogicProject/OpenLogic/pull/460)）。本版把这些改动全部带入中文译文，此外不作其他改动，共有 372 个单元改动。
 
-改动的带入由 AI 完成：GPT-6.0 Astra（OpenAI），ChatGPT Pro 模式。整合、构建与检查：Claude Opus 5.5（Anthropic），effort max。每处改动、每项检查、构建修补与括注调整的记录见 [`evidence/sync-20261130/`](evidence/sync-20261130/README.md)。ZH-OLP-PUB-0008 另改正了英文原文两处较早的错误在中文译文中的沿袭（补充读本中的两个证明论单元，见 [`evidence/sync-20261130/ENGLISH_ERRATA_CARRIED.tsv`](evidence/sync-20261130/ENGLISH_ERRATA_CARRIED.tsv)），由 Claude Opus 5.5（Anthropic，effort max）改正；主读本未变。
+改动的带入由 AI 完成：GPT-6.0 Astra（OpenAI），ChatGPT Pro 模式。整合、构建与检查：Claude Opus 5.5（Anthropic），effort max。每处改动、每项检查、构建修补与括注调整的记录见 [`evidence/sync-20261130/`](evidence/sync-20261130/README.md)。ZH-OLP-PUB-0008 另改正了英文原文两处较早的错误在中文译文中的沿袭（补充读本中的两个证明论单元，见 [`evidence/sync-20261130/ENGLISH_ERRATA_CARRIED.tsv`](evidence/sync-20261130/ENGLISH_ERRATA_CARRIED.tsv)），由 Claude Opus 5.5（Anthropic，effort max）改正；主读本未变。ZH-OLP-PUB-0009 只更新补充读本来源包中的文件清单 `supplement80-source/SOURCE_INVENTORY.json`：在 ZH-OLP-PUB-0007 与 0008 中，其中 118 个文件的字节数与 SHA-256 仍是更新前的值；PDF 及其他文件与 ZH-OLP-PUB-0008 相同。
 
 ## 可编辑来源 / Editable sources
 
-本仓库的 `source/` 是发布 ZH-OLP-PUB-0008 中 `OpenLogic_zh-Hans-CN_Source.zip` 的完整内容（主读本，642 个单元；中文单元在 `source/locale/zh/`），`supplement80-source/` 是 `OpenLogic_zh-Hans-CN_Supplement80_Source.zip` 的完整内容（补充读本，80 个单元）。构建方法见 [BUILD.md](BUILD.md)。
+本仓库的 `source/` 是发布 ZH-OLP-PUB-0009 中 `OpenLogic_zh-Hans-CN_Source.zip` 的完整内容（主读本，642 个单元；中文单元在 `source/locale/zh/`），`supplement80-source/` 是 `OpenLogic_zh-Hans-CN_Supplement80_Source.zip` 的完整内容（补充读本，80 个单元）。构建方法见 [BUILD.md](BUILD.md)。
 
 The editable sources are in this repository: `source/` is the release ZIP `OpenLogic_zh-Hans-CN_Source.zip` unpacked (the main reader, 642 units; the Chinese units are in `source/locale/zh/`), and `supplement80-source/` is `OpenLogic_zh-Hans-CN_Supplement80_Source.zip` unpacked (the supplement, 80 units). [BUILD.md](BUILD.md) gives the build.
 
@@ -46,7 +46,7 @@ The editable sources are in this repository: `source/` is the release ZIP `OpenL
 
 ## 文件与重建
 
-发行版 [ZH-OLP-PUB-0008](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/tag/ZH-OLP-PUB-0008) 包含：
+发行版 [ZH-OLP-PUB-0009](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/tag/ZH-OLP-PUB-0009) 包含：
 
 - `OpenLogic_zh-Hans-CN_Standalone722.pdf`：单卷阅读器，873 页，722/722 单元。
 - `OpenLogic_zh-Hans-CN_English_Glosses.tsv`：英文术语括注对照表（PDF 页、中文术语、英文、所在部分、来源文件；来源文件路径以主读本来源包为准）。
