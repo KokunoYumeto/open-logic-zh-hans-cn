@@ -11,6 +11,8 @@
 
 \olsection{完备性}
 
+本节始终设 $\Gamma\Sequent\Delta$ 是由无等词的一阶句子组成的有限相继式。
+
 现在证明，证明搜索算法不会漏证：若算法中止或永不
 停机，起始相继式~$\Gamma \Sequent \Delta$ 就没有!!a{proof}。为此，
 我们构造一个!!a{structure}~$\Struct M$，使每个 $!A\in\Gamma$ 都满足
@@ -21,14 +23,13 @@ $\Gamma$ 中的所有!!{formula}在~$\Struct M$ 中为真，$\Delta$ 中的所�
 
 我们从两个!!{formula}集合~$\Theta,\Xi$ 和一个!!{constant}集合~$C$
 定义~$\Struct{M}$。这些集合取自证明搜索一次失败运行（即中止或不终止
-的运行）的一个\emph{失败分支}（failure branch）。失败分支由一列相继式
-$\Pi_n \Sequent \Lambda_n$ 及其!!{constant}集合~$C_n$ 构成，其中
-$\Pi_0 \Sequent \Lambda_0$ 是终相继式 $\Gamma \Sequent \Delta$，而
-$\Pi_{n+1}\Sequent\Lambda_{n+1}$ 是阶段~$n+1$ 在
-$\Pi_n\Sequent\Lambda_n$ 上生成、且算法未能为之找到!!a{proof}的一个
-前提。对每个~$n$，这样的前提显然都存在；否则算法就已经找到
-!!a{proof}。令~$C_n$ 为与 $\Pi_n\Sequent\Lambda_n$ 关联的
-!!{constant}集合。
+的运行）的一个\emph{失败分支}（failure branch）。失败分支由有限或无限的一列相继式
+$\Pi_n\Sequent\Lambda_n$ 及其!!{constant}集合~$C_n$ 构成，
+$\Pi_0\Sequent\Lambda_0$ 是终相继式 $\Gamma\Sequent\Delta$。
+在每个非终点位置，$\Pi_{n+1}\Sequent\Lambda_{n+1}$ 是阶段~$n+1$ 在
+$\Pi_n\Sequent\Lambda_n$ 上生成、且搜索尚未闭合的一个前提。
+这样的前提必然存在，否则相应的搜索子树已经闭合。
+令~$C_n$ 为与 $\Pi_n\Sequent\Lambda_n$ 关联的!!{constant}集合。
 
 若算法在一个只含原子!!{formula}的最上端相继式处中止，则以该相继式
 结尾的分支就是失败分支。若算法永不终止，它会生成越来越大的有限树。
@@ -83,7 +84,7 @@ $\Sat{M}{R(t_1,\dots,t_m)}$ 当且仅当
 $R(t_1,\dots,t_m)\in\Theta$。两者合起来说明：若
 $!A\in\Theta$，则 $\Sat{M}{!A}$。
 
-若原子~$!A$ 属于~$\Pi_n$，则 $!A\in\Pi_{n+1}$；若
+在非终点位置，若原子~$!A$ 属于~$\Pi_n$，则 $!A\in\Pi_{n+1}$；若
 $!A\in\Lambda_n$，则 $!A\in\Lambda_{n+1}$。（这是证明搜索算法生成
 后继相继式的方式所决定的。）因此，若 $!A\in\Theta\cap\Xi$，就存在
 某个~$n$ 使 $!A\in\Pi_n\cap\Lambda_n$。这会使
@@ -97,7 +98,7 @@ $\Sat/{M}{!A}$。
 归纳步骤中，假设 (1) 与 (2) 对所有!!{depth}小于~$!A$ 的!!{formula}
 都成立。下面分类证明它们对~$!A$ 也成立。
 
-先注意，若 $!A^i$ 出现在 $\Pi_n\Sequent\Lambda_n$ 中，则它也出现在
+先考虑非原子公式的出现。若 $!A^i$ 出现在 $\Pi_n\Sequent\Lambda_n$ 中，则它也出现在
 $\Pi_{n+1}\Sequent\Lambda_{n+1}$ 中，除非~$i$ 是该相继式所有非原子
 公式指标中的最小者。由于每个阶段在最上端相继式中归约具有最小指标的
 非原子公式，而新产生的公式取得大于当前最大指标的新指标，最终总会到达
@@ -106,7 +107,8 @@ $\Pi_n\Sequent\Lambda_n$；在阶段~$n+1$，算法就归约~$!A^i$。换言之�
 若 $!A\in\Theta$，则对某个~$n$，
 $\Pi_n=\Pi_n',!A^i$，且~$i$ 是非原子公式的最小指标；若
 $!A\in\Xi$，则对某个~$n$，
-$\Lambda_n=\Lambda_n',!A^i$，且~$i$ 也是这样的最小指标。
+$\Lambda_n=\Lambda_n',!A^i$，且~$i$ 也是这样的最小指标。有限失败分支不能在
+仍有非原子公式出现时终止。以下令 $k$ 表示该次归约前的最大指标。
 
 \begin{enumerate}
   \item 设 $!A\in\Theta$ 且 $!A\ident !B\land !C$。则对某个~$n$，

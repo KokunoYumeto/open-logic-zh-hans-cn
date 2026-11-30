@@ -12,7 +12,7 @@
 
 命题逻辑的!!{formula}由\emph{!!{propositional variable}}
 \iftag{prvFalse}{\iftag{prvTrue}{、}{和}命题常项（propositional constant）~$\lfalse$}{}
-\iftag{prvTrue}{\iftag{prvFalse}{以及}{}命题常项~$\ltrue$}{}通过
+\iftag{prvTrue}{\iftag{prvFalse}{以及}{和}命题常项~$\ltrue$}{}通过
 \emph{逻辑联结词}构成。
 
 \begin{enumerate}
@@ -32,7 +32,7 @@
 
 我们把这一命题逻辑语言（language）记作 $\Lang L_0$。
 
-\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{%
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}{%
 除上面引入的原始联结词（primitive connective）外，我们还使用下列\emph{定义的}符号：
 \startycommalist
   \iftag{defNot}{\ycomma $\lnot$（否定）}{}%
@@ -43,7 +43,7 @@
   \iftag{defFalse}{\ycomma $\lfalse$ (!!{falsity})}{}%
   \iftag{defTrue}{\ycomma $\ltrue$ (!!{truth})}{}。}{}
 
-\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}
 \begin{explain}
 定义符号（defined symbol）并非语言的正式组成部分，而是作为非正式缩写引入的：如果只用原始
 符号，某些公式会变得很长，定义符号使我们能够缩写它们。这显然是一项优点；
@@ -110,11 +110,11 @@ $\Obj p_i$ 的情形。因此，“原子!!{formula}”指任何具有这些形�
 书写公式 $(!B \ast !C)$——它由 $!B$、$!C$ 通过二元联结词~$\ast$ 构成——时，
 我们常常省略最外层的一对括号，简写为~$!B \ast !C$。
 
-\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}
 \begin{defn}
 用定义算子构造的公式按如下方式理解：
 
-\begin{tagenumerate}{defTrue,defFalse,defNot,defOr,defAnd,defIf,defIff,defEx,defAll}
+\begin{tagenumerate}{defTrue,defFalse,defNot,defOr,defAnd,defIf,defIff}
 
 \tagitem{defTrue}{$\ltrue$ 是下式的缩写：
   \iftag{prvFalse}{$\lnot\lfalse$}{$(!A \lor \lnot !A)$，其中
@@ -135,7 +135,7 @@ $\Obj p_i$ 的情形。因此，“原子!!{formula}”指任何具有这些形�
     \lnot !B)$}.}{}
 
 \tagitem{defIf}{$!A \lif !B$ 是下式的缩写：
-  \iftag{prvOr}{$\lnot !A \lor !B)$}{$\lnot (!A \land \lnot !B)$}.}{}
+  \iftag{prvOr}{$(\lnot !A \lor !B)$}{$\lnot (!A \land \lnot !B)$}.}{}
 
 \tagitem{defIff}{$!A \liff !B$ 是 $(!A \lif !B) \land (!B
   \lif !A)$ 的缩写。}{}

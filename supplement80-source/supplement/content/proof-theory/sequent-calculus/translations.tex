@@ -34,9 +34,11 @@
   若 $n>0$，则 $\pi$ 以规则~$R$ 结束。归纳假设保证，该规则的各前提在
   \Log{G3c} 中都有!!{proof}；换言之，各直接子!!{proof}在 \Log{G3c}
   中都有相应的转换。若规则~$R$ 也是 \Log{G3c} 的规则，就把它应用于各
-  前提转换后的!!{proof}。对于不是 \Log{G3c} 规则的那些规则，前面已经
-  证明它们至少是可容许的。因此，若~$R$ 为 $\LeftR{\land}$ 或
-  $\RightR{\lor}$，就应用 \olref[adm]{prop:lor-G3-adm}；若它是弱化规则，
+  前提转换后的!!{proof}。若~$R$ 为 $\LeftR{\land}$ 或 $\RightR{\lor}$，就用
+  \olref[adm]{prop:weak-G3c-adm} 在转换后的前提中补入缺少的作用公式，
+  再应用相应的 \Log{G3c} 规则。若~$R$ 为 $\LeftR{\lforall}$ 或
+  $\RightR{\lexists}$，则同样用可容许的弱化补入保留的量化主公式，
+  再应用相应的 \Log{G3c} 规则。若它是弱化规则，
   就应用 \olref[adm]{prop:weak-G3c-adm}；若它是收缩规则，就应用
   \olref[inv]{prop:G3c-cont-adm}。
 \end{proof}
@@ -66,8 +68,9 @@
   \]
   若 $\pi$ 以规则~$R$ 结束，则由归纳假设可得各前提在 \Log{G1c} 中的
   !!{proof}，再把同一规则~$R$ 应用于这些!!{proof}。例外是
-  \LeftR{\land} 与 \RightR{\lor}，因为这两条规则在 \Log{G1c} 与
-  \Log{G3c} 中形式不同。\Log{G3c} 的版本可在 \Log{G1c} 中如下导出：
+  \LeftR{\land}、\RightR{\lor}、\LeftR{\lforall} 与 \RightR{\lexists}，
+  因为这四条规则在 \Log{G1c} 与 \Log{G3c} 中形式不同。
+  前两条规则的 \Log{G3c} 版本可在 \Log{G1c} 中如下导出：
   \[
   \Axiom$!A, !B, \Gamma \fCenter \Delta$
   \RightLabel{\LeftR{\land}}
@@ -87,6 +90,10 @@
   \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B$
     \DisplayProof
   \]
+对于 $\LeftR{\lforall}$，在转换后的前提中把主全称公式保留在上下文里，
+对实例应用 \Log{G1c} 的 $\LeftR{\lforall}$，再用左收缩合并产生的
+两个主公式副本。对于 $\RightR{\lexists}$，同样把主存在公式保留在
+后件上下文里，应用 \Log{G1c} 的相应规则，再用右收缩合并两个副本。
 \end{proof}
 
 \end{document}

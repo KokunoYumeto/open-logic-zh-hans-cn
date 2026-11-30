@@ -1,5 +1,5 @@
 % Part: first-order-logic
-% Chapter: axiomatic-proofs
+% Chapter: axiomatic-deduction
 % Section: identity
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -35,11 +35,11 @@ $\Proves$ 的定义保持不变，只是还允许使用这些新公理。
 \end{prob}
 
 \begin{prop}\ollabel{prop:iden1}
- 对任意项 $t$ 和集合~$\Gamma$，都有 $\Gamma \Proves \eq[t][t]$。
+ 对任意闭项 $t$ 和集合~$\Gamma$，都有 $\Gamma \Proves \eq[t][t]$。
 \end{prop}
 
 \begin{prop}\ollabel{prop:iden2}
-  若 $\Gamma \Proves !A(t_1)$ 且 $\Gamma \Proves
+  若 $t_1$ 和 $t_2$ 为闭项，$\Gamma \Proves !A(t_1)$ 且 $\Gamma \Proves
   \eq[t_1][t_2]$，则 $\Gamma \Proves !A(t_2)$。
 \end{prop}
 

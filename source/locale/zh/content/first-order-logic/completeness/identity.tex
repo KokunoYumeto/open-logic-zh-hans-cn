@@ -79,11 +79,11 @@ $t_{i+1}$、\dots、$t_n$ 均成立。
 
 \begin{defn}
 设 $\Gamma^*$ 是语言~$\Lang L$ 中一致且!!{complete}的集合，$t$ 是闭项，
-而 $\approx$ 如前一定义所述。则
+而 $\approx$ 如前一定义所述。令 $T_0$ 为 $\Lang L$ 的闭项集。则
 \[
-\equivrep{t}{\approx} = \Setabs{t'}{t'\in \Trm[L], t \approx t'}
+\equivrep{t}{\approx} = \Setabs{t'}{t'\in T_0, t \approx t'}
 \]
-且 $\equivclass{\Trm[L]}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in \Trm[L]}$。
+且 $\equivclass{T_0}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in T_0}$。
 \end{defn}
 
 \begin{defn}
@@ -92,7 +92,7 @@ $t_{i+1}$、\dots、$t_n$ 均成立。
 \olref[mod]{defn:termmodel} 中 $\Gamma^*$ 的项模型。则
 $\Struct{\equivclass{M}{\approx}}$ 是如下!!{structure}：
 \begin{enumerate}
-\item $\Domain{\equivclass{M}{\approx}} = \equivclass{\Trm[L]}{\approx}$.
+\item $\Domain{\equivclass{M}{\approx}} = \equivclass{T_0}{\approx}$.
 \item $\Assign{c}{\equivclass{M}{\approx}} = \equivrep{c}{\approx}$
 \item $\Assign{f}{\equivclass{M}{\approx}}(\equivrep{t_1}{\approx}, \dots,
   \equivrep{t_n}{\approx}) = \equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx}$
@@ -105,7 +105,7 @@ $\Struct{\equivclass{M}{\approx}}$ 是如下!!{structure}：
 
 \begin{explain}
 注意，我们以 $\equivrep{t}{\approx}$ 指称
-$\equivclass{\Trm[L]}{\approx}$ 的元素，即通过\emph{代表元}（representative）
+$\equivclass{T_0}{\approx}$ 的元素，即通过\emph{代表元}（representative）
 $t \in \equivrep{t}{\approx}$ 来定义
 $\Assign{f}{\equivclass{M}{\approx}}$ 与
 $\Assign{R}{\equivclass{M}{\approx}}$。必须保证这些定义不依赖代表元的选择：

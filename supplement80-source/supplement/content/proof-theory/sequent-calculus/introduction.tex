@@ -41,7 +41,7 @@ $\Gamma$ 称为\emph{前件}，$\Delta$ 称为\emph{后件}。
 
 令 $!G$ 为~$\Gamma$ 中各!!{formula}的合取式（空合取取为~$\ltrue$），令
 $!D$ 为~$\Delta$ 中各!!{formula}的析取式（空析取取为~$\lfalse$）。那么，
-相继式 $\Gamma\Sequent\Delta$ 在某个结构~$\Struct{M}$ 中为真，当且仅当
+相继式 $\Gamma\Sequent\Delta$ 在某个结构~$\Struct{M}$ 中在固定变元赋值下为真，当且仅当
 $!G\lif !D$ 为真。在经典逻辑中，这等价于：$\Gamma$ 中至少有一个
 !!{formula}为假，或 $\Delta$ 中至少有一个!!{formula}为真。
 
@@ -73,8 +73,12 @@ $!C,\Gamma\Sequent\Delta,!C$ 的形式，$\Gamma$ 与~$\Delta$ 中可含任意
 “收缩”（$\LeftR{\Contraction}$、$\RightR{\Contraction}$）与
 “弱化”（$\LeftR{\Weakening}$、$\RightR{\Weakening}$）的额外“结构规则”。
 
-系统 \Log{G1c} 与 \Log{G3c} 对经典逻辑都是可靠且完备的。换言之，在这些
-系统中!!{provable}的每个相继式都在每个!!{structure}中为真，而在每个
+对这些证明论演算，$\ltrue$ 缩写 $\lnot\lfalse$，$!A\liff!B$ 缩写
+$(!A\lif!B)\land(!B\lif!A)$。在应用规则或计算句法度量及子公式之前，
+先递归地展开这些缩写。
+
+系统 \Log{G1c} 与 \Log{G3c} 对无等词的经典一阶逻辑，在句子组成的相继式范围内，
+都是可靠且完备的。换言之，在这些系统中!!{provable}的每个这种相继式都在每个!!{structure}中为真，而在每个
 !!{structure}中都为真的每个相继式都有!!a{proof}。因此，一个相继式
 \emph{是否}有!!a{proof}，也可用逻辑学的其他方法（例如模型论方法）回答。
 而且，两个系统恰好都能!!{prove}在每个!!{structure}中为真的相继式，所以

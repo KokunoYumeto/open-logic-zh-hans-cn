@@ -75,16 +75,16 @@ $w\equiv u$。
       中完全相同的!!{formula}为真。又因按假设 $p\in\Gamma$ 且
       $\mSat{M}{p}[v]$，故 $\mSat{M}{\indfrm}[w]$。}
 
-    \tagitem{prvNot}{\iftag{probNot}{习题。}{\indcase{!A}{\lnot
-          !B}{$\mSat{M}{\indfrm}[w]$ 当且仅当
+    \tagitem{prvNot}{\indcase{!A}{\lnot
+          !B}{\iftag{probNot}{习题。}{$\mSat{M}{\indfrm}[w]$ 当且仅当
           $\mSat/{M}{!B}[w]$。由归纳假设，
           $\mSat/{M}{!B}[w]$ 当且仅当
           $\mSat/{M^*}{!B}[{[w]}]$。最后，
           $\mSat/{M^*}{!B}[{[w]}]$ 当且仅当
           $\mSat{M^*}{\indfrm}[{[w]}]$。}}}{}
         
-    \tagitem{prvAnd}{\iftag{probAnd}{习题。}{\indcase{!A}{(!B \land
-          !C)}{$\mSat{M}{\indfrm}[w]$ 当且仅当
+    \tagitem{prvAnd}{\indcase{!A}{(!B \land
+          !C)}{\iftag{probAnd}{习题。}{$\mSat{M}{\indfrm}[w]$ 当且仅当
           $\mSat{M}{!B}[w]$ 且 $\mSat{M}{!C}[w]$。由归纳假设，
           $\mSat{M}{!B}[w]$ 当且仅当
           $\mSat{M^*}{!B}[{[w]}]$，并且
@@ -94,8 +94,8 @@ $w\equiv u$。
           $\mSat{M^*}{!B}[{[w]}]$ 且
           $\mSat{M^*}{!C}[{[w]}]$。}}}{}
 
-    \tagitem{prvOr}{\iftag{probOr}{习题。}{\indcase{!A}{(!B \lor
-          !C)}{$\mSat{M}{\indfrm}[w]$ 当且仅当
+    \tagitem{prvOr}{\indcase{!A}{(!B \lor
+          !C)}{\iftag{probOr}{习题。}{$\mSat{M}{\indfrm}[w]$ 当且仅当
           $\mSat{M}{!B}[w]$ 或 $\mSat{M}{!C}[w]$。由归纳假设，
           $\mSat{M}{!B}[w]$ 当且仅当
           $\mSat{M^*}{!B}[{[w]}]$，并且
@@ -105,8 +105,8 @@ $w\equiv u$。
           $\mSat{M^*}{!B}[{[w]}]$ 或
           $\mSat{M^*}{!C}[{[w]}]$。}}}{}
 
-    \tagitem{prvIf}{\iftag{probIf}{习题。}{\indcase{!A}{(!B \lif
-          !C)}{$\mSat{M}{\indfrm}[w]$ 当且仅当
+    \tagitem{prvIf}{\indcase{!A}{(!B \lif
+          !C)}{\iftag{probIf}{习题。}{$\mSat{M}{\indfrm}[w]$ 当且仅当
           $\mSat/{M}{!B}[w]$ 或 $\mSat{M}{!C}[w]$。由归纳假设，
           $\mSat{M}{!B}[w]$ 当且仅当
           $\mSat{M^*}{!B}[{[w]}]$，并且
@@ -116,8 +116,8 @@ $w\equiv u$。
           $\mSat/{M^*}{!B}[{[w]}]$ 或
           $\mSat{M^*}{!C}[{[w]}]$。}}}{}
 
-    \tagitem{prvIff}{\iftag{probIff}{习题。}{\indcase{!A}{(!B \liff
-          !C)}{$\mSat{M}{\indfrm}[w]$ 当且仅当下列两种情形之一成立：
+    \tagitem{prvIff}{\indcase{!A}{(!B \liff
+          !C)}{\iftag{probIff}{习题。}{$\mSat{M}{\indfrm}[w]$ 当且仅当下列两种情形之一成立：
           $\mSat{M}{!B}[w]$ 且 $\mSat{M}{!C}[w]$，或者
           $\mSat/{M}{!B}[w]$ 且 $\mSat/{M}{!C}[w]$。由归纳假设，
           $\mSat{M}{!B}[w]$ 当且仅当
@@ -130,8 +130,8 @@ $w\equiv u$。
           $\mSat/{M^*}{!B}[{[w]}]$ 且
           $\mSat/{M^*}{!C}[{[w]}]$。}}}{}
 
-    \tagitem{prvBox}{\iftag{probBox}{习题。}{\indcase{!A}{\Box
-          !B}{设 $\mSat{M}{\indfrm}[w]$。为证明
+    \tagitem{prvBox}{\indcase{!A}{\Box
+          !B}{\iftag{probBox}{习题。}{设 $\mSat{M}{\indfrm}[w]$。为证明
           $\mSat{M^*}{\indfrm}[{[w]}]$，任取满足
           $R^*[w][v]$ 的~$v$。由
           \olref{defn:filtration}\olref{defn:filtration-R2}，
@@ -146,8 +146,8 @@ $w\equiv u$。
           $\mSat{M}{!B}[v]$。由于~$v$ 任意，得到
           $\mSat{M}{\indfrm}[w]$。}}}{}
     
-    \tagitem{prvDiamond}{\iftag{probDiamond}{习题。}{\indcase{!A}{\Diamond
-          !B}{设 $\mSat{M}{\indfrm}[w]$。于是对某个 $v\in W$，
+    \tagitem{prvDiamond}{\indcase{!A}{\Diamond
+          !B}{\iftag{probDiamond}{习题。}{设 $\mSat{M}{\indfrm}[w]$。于是对某个 $v\in W$，
           有 $Rwv$ 且 $\mSat{M}{!B}[v]$。由归纳假设，
           $\mSat{M^*}{!B}[{[v]}]$；再由
           \olref{defn:filtration}\olref{defn:filtration-R1}，

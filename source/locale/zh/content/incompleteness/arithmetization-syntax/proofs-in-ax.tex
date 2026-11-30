@@ -76,7 +76,7 @@ $\delta$ 与~$!A$ 的哥德尔数是原始递归的。
   !!{formula}，故二者的哥德尔数都必小于~$!A$ 的哥德尔数。因此可定义：
   \begin{multline*}
   \fn{IsAx}_{!B \lif (!C \lif !B)}(n) \defiff \bexists{b< n}{
-    \bexists{c < n}{(\fn{Sent}(b) \land \fn{Sent}(c) \land {}}}\\ n =
+    \bexists{c < n}{(\fn{Frm}(b) \land \fn{Frm}(c) \land {}}}\\ n =
   \Gn{(} \concat b \concat \Gn{\lif} \concat \Gn{(} \concat c \concat
   \Gn{\lif} \concat b \concat \Gn{))}).
   \end{multline*}
@@ -95,43 +95,43 @@ $\delta$ 与~$!A$ 的哥德尔数是原始递归的。
   $!B \lif !A(c)$（其中~$c$ 为某个!!{constant}），且~$c$ 不出现在
   $!B$ 或~$!A(x)$ 中，则该行由~\QR{} 得到。也就是说：
   \begin{enumerate}
-  \item 存在!!a{sentence}~$!B$；
-  \item 存在以~$x$ 为唯一自由变量的!!a{formula}~$!A(x)$；
+  \item 存在!!a{formula}~$!B$；
+  \item 存在!!a{formula}~$!A(x)$ 和一个变量~$x$；
   \item 第~$i$ 行是~$!B \lif \lforall[x][!A(x)]$；
   \item 存在某个常元~$c$，使得某一行~$j<i$ 是
     $!B \lif \Subst{!A}{c}{x}$；
   \item $c$ 不出现在~$!B$ 或~$!A(x)$ 中。
   \end{enumerate}
   这些条件全都可以用原始递归的方式检验，因为~$!B$、$!A(x)$ 与~$x$ 的
-  哥德尔数小于第~$i$ 行公式的哥德尔数，而~$c$ 的哥德尔数小于第~$j$ 行
-  公式的哥德尔数：
+  哥德尔数小于第~$i$ 行公式的哥德尔数。若~$x$ 自由出现在~$!A(x)$ 中，
+  则常元编码~$c$ 小于第~$j$ 行前提的编码。否则，可选取新常元~$\Obj c_d$，
+  因为证明中的所有符号指标都小于~$d$。因此两种情况下，
+  $c<1+\Gn{\Obj c_d}$ 这一界都足够：
   \begin{multline*}
-    \fn{QR}_1(d, i) \defiff \bexists{j<i}{\bexists{b < (d)_i}{\bexists{x <
-        (d)_i}{\bexists{a < (d)_i}{\bexists{c < (d)_j}{(}}}}}
-    \\ \fn{Var}(x) \land \fn{Const}(c) \land {} \\
-    \fn{Frm}(a) \land \fn{Sent}(b) \land {} \\
+    \fn{QR}_1(d, i) \defiff \bexists{j<i}{}\bexists{b < (d)_i}{}\bexists{x <
+        (d)_i}{}\\ \bexists{a < (d)_i}{}\bexists{c < 1+\Gn{\Obj c_d}}{(}
+    \fn{Var}(x) \land \fn{Const}(c) \land {} \\
+    \fn{Frm}(a) \land \fn{Frm}(b) \land {} \\
     (d)_i = \Gn{(} \concat
     b \concat \Gn{\lif} \concat \Gn{\lforall} \concat x \concat a
     \concat \Gn{)} \land {}\\
     (d)_j = \Gn{(} \concat b \concat
     \Gn{\lif} \concat \fn{Subst}(a,c,x) \concat \Gn{)} \land {}\\
-    \fn{Sent}(\fn{Subst}(a,c,x)) \land {}
     \bforall{k < \len{b}}{(b)_k \neq (c)_0} \land {}
     \bforall{k < \len{a}}{(a)_k \neq (c)_0})
   \end{multline*}
   这里假定~$c$ 与~$x$ 分别是作为项看待的常元与变量的哥德尔数（而不是相应
-  符号的编码）。通过检验~$\Subst{!A(x)}{c}{x}$ 是否为!!a{sentence}，可以
-  检验~$x$ 是否为~$!A(x)$ 的唯一自由变量；要求~$!B$ 与~$!A(x)$ 中每个符号
+  符号的编码）。我们检验~$!B$ 与~$!A(x)$ 都是公式；要求这两个公式中每个符号
   都不同于~$c$ 的符号编码~$(c)_0$，则保证~$c$ 不出现在这两个表达式中。
 
   \QR{} 的另一种形式留作练习。
 \item 当且仅当~$d$ 中每一行都是公理，或由肯定前件式或~\QR{} 得到时，
   $d$ 才是正确!!{derivation}的哥德尔数。因此：
-  \[
-  \fn{Deriv}(d) \defiff 0<\len{d} \land
-  \bforall{i < \len{d}}{(\fn{IsAx}((d)_i) \lor
-    \fn{MP}(d,i) \lor \fn{QR}(d, i))}
-  \]
+  \begin{multline*}
+  \fn{Deriv}(d) \defiff \fn{Seq}(d)\land0<\len{d} \land{}\\
+  \bforall{i < \len{d}}{(\fn{Frm}((d)_i)\land
+    (\fn{IsAx}((d)_i) \lor \fn{MP}(d,i) \lor \fn{QR}(d, i)))}
+  \end{multline*}
 \end{enumerate}
 \end{proof}
 
@@ -145,30 +145,32 @@ $\delta$ 与~$!A$ 的哥德尔数是原始递归的。
 \end{prob}
 
 \begin{prop}
-设~$\Gamma$ 是一个由!!{sentence}组成的原始递归集合。则表达“$x$ 是由
-$\Gamma$ 出发得到~$!A$ 的!!a{derivation}~$\delta$ 的编码，且~$y$ 是
+设~$\Gamma$ 是一个由!!{sentence}组成的原始递归集合。则表达“$x$ 是不使用
+假设而得到某个嵌套条件句的!!a{derivation}~$\delta$ 的编码，该条件句的前件
+属于~$\Gamma$，后件为~$!A$，且~$y$ 是
 $!A$ 的哥德尔数”的关系~$\Prf[\Gamma](x,y)$ 是原始递归的。
 \end{prop}
 
 \begin{proof}
 设原始递归谓词~$R_\Gamma(y)$ 表示“$y\in\Gamma$”。必须证明关系
 $\Prf[\Gamma](x,y)$ 是原始递归的；它成立，当且仅当~$y$ 是某个
-!!a{sentence}~$!A$ 的哥德尔数，而~$x$ 是由~$\Gamma$ 出发得到~$!A$ 的
-!!a{derivation}的编码。
+!!a{sentence}~$!A$ 的哥德尔数，而~$x$ 是无假设的!!a{derivation}的编码，
+其结论是前件属于~$\Gamma$、后件为~$!A$ 的嵌套条件句。
 
 由上一命题，性质~$\fn{Deriv}(x)$ 是原始递归的；它成立，当且仅当~$x$ 是
 某个正确!!{derivation}~$\delta$ 的编码。然而，该定义没有把“属于~$\Gamma$”
 作为该!!{derivation}中证明行的另一种理由。用原始递归方式检验某一行是否由
 ~\QR{} 得到时，我们
-也没有计入“常元~$c$ 不得出现在~$\Gamma$ 中”这一要求。可以修改定义，使其直接
-计入~$\Gamma$；但使用~$\fn{Deriv}$ 和演绎定理更加简便。$\Gamma \Proves !A$
+也没有计入“常元~$c$ 不得出现在从~$\Gamma$ 实际使用的有限假设集中”这一要求。
+可以编码这个有限支集并直接检验；但使用~$\fn{Deriv}$ 和演绎定理更加简便。$\Gamma \Proves !A$
 当且仅当存在~$\Gamma$ 中的某个有限!!{sentence}表~$!B_1$, \dots,~$!B_n$，
 使得~$\{!B_1,\dots,!B_n\}\Proves !A$。由演绎定理，这又当且仅当
 $\Proves (!B_1 \lif (!B_2 \lif \cdots (!B_n \lif !A)\cdots))$。可以用
 原始递归方式检验哥德尔数为~$z$ 的!!a{sentence}是否具有这种形式。因此，
 我们不把~$x$ 看作\emph{由~$\Gamma$ 出发}得到哥德尔数为~$y$ 的
 !!{sentence}之!!a{derivation}的哥德尔数，而把它看作从~$\emptyset$ 出发
-得到上述形式之嵌套条件句的!!a{derivation}的哥德尔数。
+得到上述形式之嵌套条件句的!!a{derivation}的哥德尔数。演绎定理保证，
+这样的证书存在，当且仅当 $\Gamma\Proves !A$。
 
 首先，给定一个!!{sentence}序列，可以用原始递归方式构成条件句：以这些句子
 为前件，以给定!!{sentence}为后件：
@@ -178,7 +180,7 @@ $\Proves (!B_1 \lif (!B_2 \lif \cdots (!B_n \lif !A)\cdots))$。可以用
   \concat \fn{hCond}(s, y, n) \concat \Gn{)}\\
   \fn{Cond}(s, y) & = \fn{hCond}(s, y, \len{s})\\
   \intertext{于是可如下定义~$\Prf[\Gamma](x,y)$：}
-  \Prf[\Gamma](x, y) & \defiff \bexists{s < \fn{sequenceBound}(x,x)}{(} \\
+  \Prf[\Gamma](x, y) & \defiff \bexists{s < \fn{sequenceBound}(x,x)}{(\fn{Seq}(s)\land{}} \\
   &\qquad \fn{Sent}(y) \land 0<\len{x} \land {} \\
   &\qquad (x)_{\len{x}-1} = \fn{Cond}(s,y) \land {} \\
   &\qquad\bforall{i<\len{s}}{R_\Gamma((s)_i)} \land {} \\

@@ -17,13 +17,11 @@
 \begin{defn}\ollabel{def:lukasiewicz}
 无限值~\L ukasiewicz 逻辑~$\LogLuk[\infty]$ 由下列矩阵定义：
 \begin{enumerate}
-  \item 含~$\lfalse$、$\lnot$、$\land$、$\lor$ 和~$\lif$ 的标准命题语言
-  $\Lang L_0$。
+  \item 只含~$\lnot$、$\land$、$\lor$ 和~$\lif$ 的~$\Lang L_0$ 子语言。
   \item 真值集合~$V_\infty$。
   \item $1$ 是唯一的指定真值，即~$V^+=\{1\}$。
   \item 真值函数由下列函数给出：
   \begin{align*}
-    \tf{\lfalse} & = 0\\
     \tf{\lnot}[\LogLuk](x) & = 1-x\\
     \tf{\land}[\LogLuk](x,y) & = \min(x,y)\\
     \tf{\lor}[\LogLuk](x,y) & = \max(x,y)\\
@@ -95,7 +93,7 @@ $m$ 值~\L ukasiewicz 逻辑的定义相同，只须把真值集改为~$V=V_m$�
   证明~\olref[mvl][inf][luk]{prop:luk-infty-m}。
 \end{prob}
 
-事实上，逆命题也成立。
+事实上，当~$\Gamma$ 有限时，逆命题也成立。
 
 无限值~\L ukasiewicz 逻辑是最常用的模糊逻辑。在模糊逻辑文献中，条件联结词
 常定义为~$\lnot !A\lor !B$；这样得到的是无限值 Kleene 强逻辑。

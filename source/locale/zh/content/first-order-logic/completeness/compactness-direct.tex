@@ -123,11 +123,19 @@ $\Gamma^*$ 仍然饱和}{}。按 \olref[mod]{defn:termmodel} 构造
 \iftag{FOL}{项模型~$\Struct{M(\Gamma^*)}$}{!!{valuation}~$\pAssign{v(\Gamma^*)}$}
 。\iftag{FOL}{注意，\olref[mod]{prop:quant-termmodel} 并未使用
 $\Gamma^*$ 一致这一事实（事实上也未使用其完备性或饱和性），只使用了
-$\Struct{M(\Gamma^*)}$ 被闭项覆盖这一事实。}{}在真值引理
+$\Struct{M(\Gamma^*)}$ 被闭项覆盖这一事实。}{}
+\iftag{FOL}{若出现等词，则改用 \olref[ide]{defn:term-model-factor} 的商构造：
+对闭项，$t\approx t'$ 当且仅当 $\eq[t][t']\in\Gamma^*$。$\Gamma^*$ 的完备性
+和有限可满足性（finite satisfiability）保证自反性、对称性、传递性以及与函数、谓词的相容性；任一性质若不成立，
+则有关的有限多个等式及其语义后承的否定都属于 $\Gamma^*$，形成一个不可满足的有限子集。
+因此商结构的解释良定义。它被闭项覆盖，而且原子等词的情形恰为
+$\equivrep{t}{\approx}=\equivrep{t'}{\approx}$ 当且仅当 $\eq[t][t']\in\Gamma^*$。
+\olref[ide]{lem:truth} 的真值引理随后使用下述相同的有限可满足性替换。}{}
+在真值引理
 （\olref[mod]{lem:truth}）的证明中，把对
-\olref[ccs]{prop:ccs}\iftag{FOL}{ 和
-\olref[hen]{prop:saturated-instances} 的引用分别替换为对
-\olref{prop:fsat-ccs} 和 \olref{prop:fsat-instances} 的引用}，证明仍然成立。
+\olref[ccs]{prop:ccs} 的引用替换为 \olref{prop:fsat-ccs}\iftag{FOL}{，
+并把对 \olref[hen]{prop:saturated-instances} 的引用替换为
+\olref{prop:fsat-instances}}{}，证明仍然成立。
 \end{proof}
 
 \tagprob{FOL}

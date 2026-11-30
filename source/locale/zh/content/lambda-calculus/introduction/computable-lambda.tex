@@ -15,12 +15,18 @@
 \end{thm}
 
 \begin{proof}
-需要证明，每个部分可计算函数~$f$ 都由某个 lambda 项~$F$
-!!{lambda defined}。根据 Kleene 范式定理，只须证明每个原始递归函数都由
-某个 lambda 项!!{lambda defined}，再证明!!{lambda definable}函数类对适当的
-复合与无界搜索封闭。要证明每个原始递归函数都由某个 lambda 项
-!!{lambda defined}，只须证明初始函数（initial function）都是!!{lambda definable}的，并且
-!!{lambda definable}部分函数类对复合、原始递归和无界搜索封闭。
+由 Kleene 范式定理，对每个部分可计算函数~$f$，都存在原始递归函数
+$r,u$，使 \[
+f(\vec x)\simeq u(\umin{t}{r(\vec x,t)})
+\]。我们先表示初始函数（initial function），
+并对\emph{全}函数证明复合与原始递归下的封闭性，从而得到表示~$r,u$ 的项。
+然后实现一种搜索，只有在成功分支中才返回解码后的值~$u(t)$；
+\olref[min]{sec}末尾的构造还证明，失败的搜索没有范式。这就证明了定理，
+而无须假定普通的 lambda 应用会保持无定义性。
+
+完成这一构造后，一般的部分函数封闭性结果就由 lambda 可定义函数的
+可计算性（\olref[cmp]{thm:lambda-computable}），以及部分可计算函数的
+相应严格封闭运算推出。
 \end{proof}
 
 为了使余下的证明更易读，将采用一种更传统的记号。例如，用~$M(x,y,z)$ 代替

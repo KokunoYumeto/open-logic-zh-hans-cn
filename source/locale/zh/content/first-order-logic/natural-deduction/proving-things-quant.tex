@@ -30,8 +30,8 @@ $\lexists[x][\lnot !A(x)] \lif \lnot \lforall[x][!A(x)]$ 的一个!!{derivation}
 \end{prooftree}
 由于没有明显可对 $\lnot \lforall[x][!A(x)]$ 应用的规则，我们把!!{derivation}
 布置成可以使用 \Elim{\lexists} 的形式。这里必须注意特征变元条件，并选取一个
-不出现在 $\lexists[x][!A(x)]$ 或其所依赖的任何假设中的常元。（不过这里没有
-!!{constant}出现，所以任意选择都可以。）
+不出现在 $\lexists[x][\lnot !A(x)]$、结论或任何其他!!{undischarged}假设中的常元。
+实际的矩阵 $!A(x)$ 可能含有!!{constant}，所选常元也不得在其中出现。
 \begin{prooftree}
 \AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
 \AxiomC{$\Discharge{\lnot !A(a)}{2}$}
@@ -74,8 +74,8 @@ $\lexists[x][\lnot !A(x)] \lif \lnot \lforall[x][!A(x)]$ 的一个!!{derivation}
 \end{prooftree}
 
 此时必须再次核对特征变元条件是否被违反，处理量词时尤其如此。这里应用的规则中，
-只有 \Elim{\exists} 受特征变元条件约束，而特征变元~$a$ 不出现在它所依赖的
-任何假设中，所以这是正确的!!{derivation}。
+只有 \Elim{\lexists} 受特征变元条件约束，而特征变元~$a$ 不出现在存在前提、
+结论或这次推理之后仍!!{undischarged}的任何假设中，所以这是正确的!!{derivation}。
 \end{ex}
 
 \begin{ex}
@@ -92,7 +92,8 @@ $\lexists[x][!C(x,b)]$ 的一个!!{derivation}。照例先把结论写在底端�
 
 现有两个前提。为了利用第一个前提，即尝试从 $\lexists[x][(!A(x) \land !B(x))]$
 得到 $\lexists[x][!C(x,b)]$ 的一个!!{derivation}，应使用 \Elim{\lexists} 规则。
-由于该规则有特征变元条件，先应用它，得到：
+由于该规则有特征变元条件，先应用它。选择不同于 $b$ 的常元 $a$，
+使它不出现在两个原始假设或结论 $\lexists[x][!C(x,b)]$ 中。得到：
 \begin{prooftree}
 \AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
 \AxiomC{$\Discharge{!A(a) \land !B(a)}{1}$}

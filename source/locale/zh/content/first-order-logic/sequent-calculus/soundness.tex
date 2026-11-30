@@ -85,7 +85,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ 成立。
   $!C \in \Delta$ 使得 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$。
   
   若对某个 $!C \in \Gamma$ 有 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$，
-  则因 $\Theta = !A, \Gamma$，也有 $!C \in \Theta$，所以对某个
+  则因左弱化时 $\Theta = !A, \Gamma$、右弱化时 $\Theta=\Gamma$，也有 $!C \in \Theta$，所以对某个
   $!C \in \Theta$ 有 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$。类似地，若对
   某个 $!C \in \Delta$ 有 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$，则因
   $!C \in \Xi$，对某个 $!C \in \Xi$ 有
@@ -139,9 +139,9 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ 成立。
   $!C \in \Theta$。在 (c) 中，存在 $!C \in \Delta$ 使
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$；又因 $\Xi = \Delta$，也有
   $!C \in \Xi$。所以每种情况下，\iftag{FOL}{$\Struct M$}{$\pAssign{v}$}
-  都满足 $!A \land !B, \Gamma \Sequent \Delta$。由于
+  都满足 $!A \land !B, \Gamma \Sequent \Delta$，即 $\Theta \Sequent \Xi$。由于
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}是任取的，
-  $\Gamma \Sequent \Delta$ 有效。从 $!B$ 推出
+  $\Theta \Sequent \Xi$ 有效。从 $!B$ 推出
   $!A \land !B$ 的情形处理相同，只须把 $!A$ 换成 $!B$。
 \item 最后一次推理是 \RightR{\lor}。这里有两个变体：右侧的 $!A \lor !B$
   可以从前提右侧的 $!A$ 推出，也可以从 $!B$ 推出。在第一种情况下，$\pi$ 结束于
@@ -184,9 +184,9 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ 成立。
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$；在 (d) 中，对某个
   $!C \in \Delta$ 有 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$。每种情况下，
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}都满足
-  $\Gamma \Sequent \Delta, !A \lif !B$。由于
+  $\Gamma \Sequent \Delta, !A \lif !B$，即 $\Theta \Sequent \Xi$。由于
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}是任取的，
-  $\Gamma \Sequent \Delta, !A \lif !B$ 有效。
+  $\Theta \Sequent \Xi$ 有效。
   \iftag{FOL}{%
 \item 最后一次推理是 \LeftR{\lforall}。此时存在!!{formula}~$!A(x)$ 和闭项
   ~ $t$，使 $\pi$ 结束于
@@ -205,7 +205,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ 成立。
   $\Sat{M}{\lforall[x][!A(x)]}$，则 $\Sat{M}{!A(t)}$。由于
   $\Sat/{M}{!A(t)}$，有 $\Sat/{M}{\lforall[x][!A(x)]}$。在 (b) 和 (c) 中，
   $\Struct{M}$ 也满足 $\lforall[x][!A(x)], \Gamma \Sequent \Delta$。由于
-  $\Struct M$ 是任取的，$\lforall[x][!A(x)], \Gamma \Sequent \Delta$ 有效。
+  $\Struct M$ 是任取的，$\lforall[x][!A(x)], \Gamma \Sequent \Delta$，即 $\Theta \Sequent \Xi$，有效。
 \item 最后一次推理是 \RightR{\lexists}：留作习题。
 \item 最后一次推理是 \RightR{\lforall}。此时存在!!{formula}~$!A(x)$ 和
   !!{constant}~$a$，使 $\pi$ 结束于
@@ -271,7 +271,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ 成立。
   任取\iftag{FOL}{!!{structure}~$\Struct M$}{!!{valuation}~$\pAssign{v}$}。
   若 \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}满足
   $\Gamma \Sequent \Delta$，证明完成。否则，由归纳假设，
-  $\Gamma \fCenter \Delta, !A$ 有效，故
+  $\Gamma \Sequent \Delta, !A$ 有效，故
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$。类似地，
   $\Gamma \Sequent \Delta, !B$ 有效，故
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$。于是

@@ -49,13 +49,13 @@ $f(h(y)) = y$？这样的 $h$ 称为~$f$ 的\emph{右逆}（right inverse），�
 \end{explain}
 
 \begin{prop}
-若 $f\colon A \to B$ 是 !!{injective}，则存在一个\emph{左逆}
+若 $f\colon A \to B$ 是 !!{injective} 且 $A \neq \emptyset$，则存在一个\emph{左逆}
 $g\colon B \to A$；它是~$f$ 的左逆，并且 $g(f(x)) = x$ 对所有 $x \in A$
 成立。
 \end{prop}
 
 \begin{proof}
-假设 $f\colon A \to B$ 是 !!{injective}。任取 $y \in B$。若
+假设 $f\colon A \to B$ 是 !!{injective} 且 $A \neq \emptyset$。任取 $y \in B$。若
 $y \in \ran{f}$，则有 $x \in A$ 使 $f(x) = y$。因为 $f$ 是
 !!{injective}，这样的~$x \in A$ 只有一个。于是可以定义 $g(y) = x$，也就是
 说，$g(y)$ 是“那个”$x \in A$，它满足 $f(x) = y$。若
@@ -129,7 +129,8 @@ $f(f^{-1}(y)) = y$ 对所有 $x \in A$ 和 $y \in B$ 成立。
 还有一种稍微更一般的提取逆的方法。我们在\olref[kin]{sec} 中看到，每个函数
 $f$ 都诱导一个 !!{surjection} $f' \colon A \to \ran{f}$，其定义为：令
 $f'(x) = f(x)$ 对所有 $x \in A$ 成立。显然，若 $f$ 是 !!{injective}，则 $f'$ 是
-!!{bijective}，所以根据\olref{prop:bijection-inverse}，它有唯一的逆。稍微
+!!{bijective}，所以根据\olref{prop:bijection-inverse}，它有逆；根据
+\olref{prop:inverse-unique}，这个逆是唯一的。稍微
 滥用记号时，我们有时把 $f'$ 的逆简称为“$f$ 的逆”。
 \end{explain}
 

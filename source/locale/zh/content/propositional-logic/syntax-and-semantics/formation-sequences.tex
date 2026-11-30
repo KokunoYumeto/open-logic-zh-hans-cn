@@ -1,4 +1,4 @@
-% Part: first-order-logic
+% Part: propositional-logic
 % Chapter: syntax-and-semantics
 % Section: formation-sequences
 
@@ -29,6 +29,7 @@ $!A \ident !A_n$，并且对每个 $i \leq n$，$!A_i$ 要么是原子公式，
 \end{enumerate}
 \end{defn}
 
+\iftag{notprvNot,notprvAnd,notprvIf}{}{%
 \begin{ex}
 \[
 \tuple{
@@ -53,6 +54,7 @@ $!A \ident !A_n$，并且对每个 $i \leq n$，$!A_i$ 要么是原子公式，
 从第二个例子可以看出，形成序列可能含有“冗余项”，即重复的或对构造没有
 贡献的公式。
 \end{ex}
+}
 
 \begin{prop}
 \ollabel{prop:formed}
@@ -109,7 +111,7 @@ $\Frm[L_0]$ 是语言~$\Lang L_0$ 中所有具有形成序列的符号串所成�
 $\Frm[L_0] \subseteq F$，现在来证明反向包含关系。
 
 设 $!A$ 有形成序列 $\tuple{!A_0,\dotsc,!A_n}$。我们证明
-$!A \in \Frm[L_0]$，所用方法是对~$n$ 作强归纳。归纳假设是：每个具有长度为 $m < n$ 的形成序列
+$!A \in \Frm[L_0]$，所用方法是对~$n$ 作强归纳。归纳假设是：每个具有末项下标为 $m < n$ 的形成序列
 的符号串都属于~$\Frm[L_0]$。由形成序列的定义，$!A_n$ 要么是原子的，
 要么必定存在 $j,k < n$，使下列情形之一成立：
 \begin{enumerate}
@@ -123,7 +125,7 @@ $!A \in \Frm[L_0]$，所用方法是对~$n$ 作强归纳。归纳假设是：每
 $!A \equiv (!A_j \land !A_k)$。由\olref[pl][syn][fseq]{lem:fseq-init}，
 $\tuple{!A_0,\dotsc,!A_j}$ 和 $\tuple{!A_0,\dotsc,!A_k}$ 分别是
 $!A_j$ 和~$!A_k$ 的形成序列。由于它们都是 $!A$ 的形成序列的真起始
-子序列（proper initial subsequence），二者的长度都小于~$n$。因此，由归纳假设，$!A_j$ 和~$!A_k$
+子序列（proper initial subsequence），二者的末项下标都小于~$n$。因此，由归纳假设，$!A_j$ 和~$!A_k$
 都属于~$\Frm[L_0]$；再由!!{formula}的定义，$(!A_j \land !A_k)$ 也是
 公式。其余情形可用同样的推理得到。
 \end{proof}

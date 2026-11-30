@@ -41,11 +41,12 @@ $\fn{Fac}$ 自身。lambda 演算不包含这种涉及自指的递归定义。�
 \[
 \fn{Fac}' \ident \lambd[g][\lambd[n][\fn{IsZero} \, n \, \num 1\, (\fn{Mult} \, n\, (g (\fn{Pred} n)))]]
 \]
-应用于~$f$ 后，即~$\fn{Fac}'\,f$，同样表示阶乘函数。换言之，把
-$\fn{Fac}'$ 看成一个接受函数并返回函数的函数；只要~$f$ 是阶乘函数，
-$\fn{Fac}'\,f$ 的值就是~$f$。满足
-$\fn{Fac}'\,f\equal[\beta]f$ 的函数~$f$ 称为~$\fn{Fac}'$ 的一个
-\emph{不动点}。所以，阶乘函数是~$\fn{Fac}'$ 的不动点。
+应用于~$f$ 后，即~$\fn{Fac}'\,f$，同样表示阶乘函数。把~$\fn{Fac}'$
+看成接受一个数值函数代表项并返回另一个代表项的项：只要~$f$ 表示阶乘，
+$\fn{Fac}'\,f$ 就与~$f$ 在 Church 数码输入上一致。这种数值上的一致本身
+并不蕴涵两个项~$\beta$-等价。满足更强方程~$\fn{Fac}'\,f\equal[\beta]f$
+的项~$f$ 称为~$\fn{Fac}'$ 的一个\emph{不动点}。下面的构造给出这样的
+不动点，并证明它表示阶乘。
 
 lambda 演算中存在能为给定项计算不动点的项；利用它们，就能把~$\fn{Fac}'$
 这样的项转化为阶乘函数的定义。
@@ -74,14 +75,14 @@ lambda 演算中存在能为给定项计算不动点的项；利用它们，就�
   $g(Yg)\equal[\beta]Yg$，从而~$Yg$ 是~$g$ 的不动点。
 \end{proof}
 
-当然，$Yg$ 是可约式，因而归约可以无限继续：
+当然，$Yg$ 含有可约式，因而归约可以无限继续：
 \begin{align*}
   Y g &\red g (Y g) \\
     &\red g (g (Y g)) \\
     &\red g(g (g (Y g)))\\
     &\ldots
 \end{align*}
-因此，可以把~$Yg$ 看成~$g$ 对自身应用了无穷多次。再对它应用一次~$g$，
+因此，可以把~$Yg$ 看成~$g$ 的应用不断重复嵌套。再对它应用一次~$g$，
 可以说并没有增加任何东西：在已经把~$g$ 应用了无穷多次之后再应用~$g$，
 仍然只是把~$g$ 应用了无穷多次。
 
@@ -127,7 +128,7 @@ g\,x_1\dots x_n & \equal[\beta] N
 $G\ident(Y\lambd[g][\lambd[x_1\dots x_n][N]])$，使得}
 G\,x_1 \dots x_n & \equal[\beta] \Subst{N}{G}{g}.
 \intertext{这是因为，由不动点定理，}
-G \ident (Y \lambd[g][\lambd[x_1\dots x_n][N]]) & \red \lambd[g][\lambd[x_1\dots x_n][N]](Y \lambd[g][\lambd[x_1\dots x_n][N]])\\
+G \ident (Y \lambd[g][\lambd[x_1\dots x_n][N]]) & \red (\lambd[g][\lambd[x_1\dots x_n][N]])(Y \lambd[g][\lambd[x_1\dots x_n][N]])\\
 & \ident (\lambd[g][\lambd[x_1\dots x_n][N]])\,G
 \intertext{从而}
 G\,x_1 \dots x_n 
@@ -136,12 +137,12 @@ G\,x_1 \dots x_n
   & \red \Subst{N}{G}{g}.
 \end{align*}
 
-\olref{defn:Turing-Y} 中的~$Y$ 组合子源于 Alan Turing。Alonzo Church
-提出过另一个版本，我们把它记作~$Y_C$：
+\olref{defn:Turing-Y} 中的~$Y$ 组合子源于 Alan Turing。Curry 的悖论组合子是
+另一个版本，我们把它记作~$Y_C$：
 \[
 Y_C \ident \lambd[g][(\lambd[x][g(xx)])(\lambd[x][g(xx)])].
 \]
-Church 的组合子比 Turing 的稍弱：$Y_Cg\equal[\beta]g(Y_Cg)$，但并非
+Curry 的组合子比 Turing 的稍弱：$Y_Cg\equal[\beta]g(Y_Cg)$，但并非
 $Y_Cg\bred g(Y_Cg)$。令~$V$ 为项~$\lambd[x][g(xx)]$，于是
 $Y_C\ident\lambd[g][VV]$。那么
 \begin{align*}

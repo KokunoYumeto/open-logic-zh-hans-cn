@@ -1,18 +1,19 @@
 cff-version: 1.2.0
-message: "引用本译本时，请同时注明 Open Logic Project 原作、锁定提交和本版本标签 ZH-OLP-PUB-0006。"
+message: "引用本译本时，请同时注明 Open Logic Project 原作、锁定提交和本版本标签 ZH-OLP-PUB-0007。"
 title: "《开放逻辑文本》完整大陆简体中文版（722/722 单元合订读本）"
 type: book
-version: "ZH-OLP-PUB-0006"
-date-released: 2026-10-25
+version: "ZH-OLP-PUB-0007"
+date-released: 2026-11-30
 authors:
   - name: "Open Logic Project"
 translators:
   - name: "AI typesetting & translation"
 repository-code: "https://github.com/KokunoYumeto/open-logic-zh-hans-cn"
-url: "https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/tag/ZH-OLP-PUB-0006"
+url: "https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/tag/ZH-OLP-PUB-0007"
 license: CC-BY-4.0
 abstract: >-
   Open Logic Project 锁定提交 9620cc73f9c8e0ad003c514a5d3748f29611c4c0
   全部 722 个内容 TeX 单元的大陆简体中文翻译；642 单元主读本与 80 单元
-  补充读本合订为一份 868 页阅读器。术语在正文中首次出现处附英文原词括注，
-  共 923 处。AI 生成，尚未经人工中文审校。
+  补充读本合订为一份 873 页阅读器。术语在正文中首次出现处附英文原词括注，
+  共 920 处。2026 年 11 月 30 日更新带入英文原文此后的改动（上游至
+  2e19d095 的修订及向上游提议的 154 处修正）。AI 生成，尚未经人工中文审校。

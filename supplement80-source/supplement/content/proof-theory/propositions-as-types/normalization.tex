@@ -11,14 +11,16 @@
 
 \olsection{正规化}
 
-本节证明，按某种归约次序，任一推导都能归约为正规推导；这称为
-\emph{正规化性质}。我们将利用命题即类型对应：先证明每个证明项都能归约到
-范式，自然演绎!!{derivation}的正规化随即得出。
+本节讨论含 $\land$、$\lor$、$\lif$ 和 $\lfalse$ 的命题片段中的良类型项。
+须区分主 beta 归约关系~$\redone[\beta]$ 与完整项转换关系~$\redone$；后者还
+表示证明的置换转换和假转换。先考察局部 beta 可约式的秩。完整弱正规化由
+此前的自然演绎正规化定理及命题即类型对应推出。在讨论计算与合流性时，
+再单独陈述通常的强 beta 正规化性质。
 
 首先定义几个度量项之复杂度的函数。!!a{formula}~$!A$ 的
 \emph{长度}~$\len{!A}$ 定义如下：
 \begin{align*}
-  \len{p} &= 0\\
+  \len{p} &= 0,\qquad \len{\lfalse}=0\\
   \len{!A \land !B} &= \len{!A} + \len{!B} + 1\\
   \len{!A \lor !B} &= \len{!A} + \len{!B} + 1 \\
   \len{!A \lif !B} &= \len{!A} + \len{!B} + 1.
@@ -29,15 +31,16 @@
   \len{!A} + \len{!B} + 1 \\
   \cutrank{\ande{i}{\andi{\typeof{M}{!A}}{\typeof{N}{!B}}}} &=
   \len{!A} + \len{!B} + 1 \\
-  \cutrank{\ore{\ori{i}{!A_{i}}{\typeof{M}{!A_i}}}
+  \cutrank{\ore{\ori{i}{!A_{3-i}}{\typeof{M}{!A_i}}}
     {\typeof{x_1}{!A_1}}{\typeof{N_1}{!C}}
     {\typeof{x_2}{!A_2}}{\typeof{N_2}{!C}}} &=
   \len{!A_1} + \len{!A_2} + 1
 \end{align*}
-证明项的复杂度由其中最复杂的可约式度量；若它是正规的，则复杂度为~$0$：
+证明项的复杂度由其中最复杂的主 beta 可约式度量；若它是 beta 正规的，
+则复杂度为~$0$：
 \[
   \maxrank{M} = \max \bigl(\{\cutrank{N} \mid N \text{ 是 } M
-    \text{ 的可约子项}\} \cup \{0\}\bigr)
+    \text{ 的主 beta 可约子项}\} \cup \{0\}\bigr)
 \]
 
 \begin{lem}\ollabel{lem:subst}
@@ -48,7 +51,7 @@
   \item $M$ 形如 $\ande{i}{x}$，而 $N$ 形如 $\andi{P_1}{P_2}$；
   \item $M$ 形如 $\ore{x}{x_1}{P_1}{x_2}{P_2}$，而 $N$ 形如
     $\ori{i}{}{Q}$；
-  \item $M$ 形如 $x Q$，而 $N$ 形如 $\lambd[y][P]$。
+  \item $M$ 形如 $x Q$，而 $N$ 形如 $\lambd[y][P]$，必要时先把绑定变量选为全新变量。
   \end{enumerate}
   在第一种情形中，
   $\cutrank{\Subst{M}{N}{x}} = \cutrank{M}$；在其余情形中，
@@ -97,7 +100,7 @@
   \item 若 $M$ 形如
     $(\lambd[\typeof{x}{!A}][N])\typeof{Q}{!A}$，则
     $M'$ 是 $\Subst{N}{\typeof{Q}{!A}}{\typeof{x}{!A}}$。考虑~$M'$
-    中的任一可约式。要么~$N$ 中有一个对应的同切割秩可约式；依假设，其切割秩
+    中的任一可约式。要么它对应于~$N$ 中的可约式或从~$Q$ 复制而来，且切割秩相同；依假设，其切割秩
     小于 $\cutrank{M}$。要么该可约式由代入新产生，其切割秩等于
     $\len{!A}$；按定义，这小于
     $\cutrank{(\lambd[\typeof{x}{!A}][N])Q}$。
@@ -108,7 +111,7 @@
         {\typeof{x_2}{!A_2}}{\typeof{N_2}{!C}},
     \]
     则 $M' \ident \Subst{N_i}{N}{\typeof{x_i}{!A_i}}$。考虑~$M'$
-    中的任一可约式。要么~$N_i$ 中有一个对应的同切割秩可约式；依假设，其切割秩
+    中的任一可约式。要么它对应于~$N_i$ 中的可约式或从~$N$ 复制而来，且切割秩相同；依假设，其切割秩
     小于 $\cutrank{M}$。要么该可约式由代入新产生，其切割秩等于
     $\len{!A_i}$；按定义，这小于
     $\cutrank{\ore{\ori{i}{}{\typeof{N}{!A_i}}}
@@ -117,37 +120,20 @@
   \end{enumerate}
 \end{proof}
 
-\begin{thm}
-  每个证明项都可归约到范式；每个!!{derivation}都可归约为正规
-  !!{derivation}。
+\begin{thm}[完整弱正规化]
+所述命题片段中的每个良类型证明项都有完整范式。每个相应的直觉主义推导
+在全部证明转换下都有正规形。
 \end{thm}
-
 \begin{proof}
-  第二个结论由第一个结论推出。设~$M$ 为证明项；对
-  $m=\maxrank{M}$ 作完全归纳，证明第一个结论。
-  \begin{enumerate}
-
-  \item 若 $m=0$，则 $M$ 已经正规。
-  \item
-    否则，再对~$M$ 中切割秩等于~$m$ 的可约式数目~$n$ 作归纳。
-    \begin{enumerate}
-    \item 若 $n=1$，取切割秩为~$m$ 的可约式~$N$。它的每个真可约子项~$P$
-      都满足 $m=\cutrank{N}>\cutrank{P}$；否则就会有不止一个切割秩为~$m$
-      的可约式。
-
-      令 $N'$ 为~$N$ 的收缩式。由上一引理，
-      $\maxrank{N'}<\cutrank{N}=m$。因此，在~$M$ 中把这次出现的~$N$
-      换成~$N'$ 后，切割秩为~$m$ 的可约式数目减少。由于原来 $n=1$，所得
-      整项的最大秩小于~$m$，可以应用关于~$m$ 的归纳假设。
-    \item 归纳步骤中设 $n>1$。采用同一过程，$n$ 会减少但仍可能为正，因而
-      最大秩~$m$ 可能不变；此时应用关于~$n$ 的归纳假设。
-    \end{enumerate}
-\end{enumerate}
+利用项的自由变量语境重建其自然演绎。应用此前的 \Log{N2i} 正规化定理，
+再为所得推导赋项。按完整项转换的定义，每个证明转换都由相应项转换表示。
+最终推导及其项都是完整正规的。转换可能丢弃未使用的假设；任意更大的
+外围类型语境都可用弱化恢复。这里使用此前的证明正规化定理，而非局部秩引理。
 \end{proof}
 
-有类型 lambda 项可正规化，意味着每个这样的项\emph{都有范式}。若把对
-lambda 项作~$\beta$-归约直至范式看作执行计算，并把范式看作计算值，那么每次
-有类型 lambda 演算中的计算最终都会停机并产生一个值。此外，类型保持性保证
+有类型 lambda 项可作 beta 正规化，意味着每个这样的项\emph{都有 beta 范式}。
+若把对 lambda 项作~$\beta$-归约直至 beta 范式看作执行计算，并把范式看作
+计算值，那么弱 beta 正规化意味着每次计算都存在一种停机并产生值的执行方式。此外，类型保持性保证
 该值具有正确的类型。例如，设~$N$ 的类型为 $!A \lif !B$，即~$N$ 是一个
 应接受~$!A$ 型参数并产生~$!B$ 型值的函数；把它应用于类型为~$!A$ 的项~$M$
 （输入）后，$(NM)$ 归约到某个项~$N'$（输出），而该输出必为~$!B$ 型。
@@ -157,24 +143,18 @@ lambda 项作~$\beta$-归约直至范式看作执行计算，并把范式看作�
 这一性质称为\emph{强正规化}（strong normalization）。它不仅意味着存在一种保证计算最终停机并产生值的
 执行方式，而且意味着\emph{每一种}执行方式最终都会产生值。
 
-怎样知道不同执行方式产生的是\emph{同一个}值？到目前为止，类型保持性只告诉
-我们所有所得值具有同一类型。有类型 lambda 演算还有一项重要性质：它是
-\emph{合流的}，也就是说，它满足 \emph{Church--Rosser 性质}。若
-$N \red N_1$ 且 $N \red N_2$，则存在某个项~$N'$，使
-$N_1 \red N'$ 且 $N_2 \red N'$。回忆 $N \red N'$ 的含义：经零步或多步
-$\redone$ 归约可由~$N$ 得到~$N'$。若~$N_1$ 已是范式，则满足
-$N_1 \red N'$ 的唯一项~$N'$ 就是~$N_1$ 本身（对应零步~$\redone$ 归约）。
-所以，若~$N_1$ 与~$N_2$ 都是范式，就有 $N_1=N'=N_2$。换言之，由于
-一步归约~$\redone$ 强正规化，归约一个项的每种方式最终都会得到范式；由于
-$\red$ 满足
-Church--Rosser 性质，任意两个这样的范式都相等。因此，有类型 lambda 演算中的
-计算总会终止，而且无论计算怎样进行，所得值（范式）都相同。
+同一良类型项的不同 beta 计算产生相同的范式，允许绑定变量改名。一步关系
+$\redone[\beta]$ 强正规化，其自反传递闭包~$\red[\beta]$ 合流：若
+$N\red[\beta]N_1$ 且 $N\red[\beta]N_2$，则存在~$N'$，使
+$N_1\red[\beta]N'$ 且 $N_2\red[\beta]N'$。若两个后继项均为 beta 范式，
+则最后这两个归约都是零步，因而两个范式相等，允许绑定变量改名。终止性
+针对的是一步归约，而不是其自反闭包。下面只证明 beta 归约的合流性；
+无需对更大的完整证明转换关系断言合流性。
 
 证明一个关系合流通常很困难。不过，可以容易地建立下列较弱条件：
 
-\begin{prop}[弱 Church--Rosser 性质]
-若 $N \redone N_1$ 且 $N \redone N_2$，则存在项~$N'$，使
-$N_1 \red N'$ 且 $N_2 \red N'$。
+\begin{prop}[beta 归约的弱 Church--Rosser 性质]
+若 $N\redone[\beta]N_1$ 且 $N\redone[\beta]N_2$，则存在~$N'$，使 $N_1\red[\beta]N'$ 且 $N_2\red[\beta]N'$。
 \end{prop}
 
 \begin{proof}
@@ -195,32 +175,20 @@ $N_1 \red N'$ 且 $N_2 \red N'$。
 \end{proof}
 
 \begin{lem}[Newman 引理]
-若一步归约~$\redone$ 强正规化且满足弱 Church--Rosser 性质（weak Church--Rosser property），则其自反传递闭包
-$\red$ 合流。
+若一步关系~$\redone[\beta]$ 强正规化且满足弱 Church--Rosser 性质（weak Church--Rosser property），
+则其自反传递闭包~$\red[\beta]$ 合流。
 \end{lem}
-
 \begin{proof}
-  由于~$\redone$ 强正规化，每个一步归约序列都终止于范式。在此条件下，范式
-  唯一当且
-  仅当~$\red$ 合流。反设某个项~$N$ 有两个不同的范式~$N'$ 与~$N''$，分别
-  由下列归约序列得到：
-  \begin{align*}
-  N & \redone N_1' \redone N_2' \redone \dots \redone N_k' = N',\\
-  N & \redone N_1'' \redone N_2'' \redone \dots \redone N_l'' = N''.
-  \end{align*}
-  这些序列的长度必须大于~$0$；否则~$N$ 本身已经是范式。
-
-  若 $N_1'=N_1''$，则这个共同的第一步收缩式有两个不同范式~$N'$ 与~$N''$。
-  若 $N_1'\neq N_1''$，则由弱 Church--Rosser 性质，存在某个~$N'''$，使
-  $N_1'\red N'''$ 且 $N_1''\red N'''$。由强正规化，$N'''$ 又归约到某个
-  范式~$P$。于是~$N_1'$ 归约到~$N'$ 和~$P$，而~$N_1''$ 归约到~$N''$
-  和~$P$。由于 $N'\neq N''$，$P$ 至少不同于二者之一；因此~$N_1'$ 或
-  $N_1''$ 有两个不同范式。
-
-  这就说明：若~$N$ 有两个不同范式，就存在~$N_1$，使
-  $N\redone N_1$ 且~$N_1$ 也有两个不同范式。反复应用这一结论会产生无限序列
-  $N\redone N_1\redone N_2\redone\dots$，但这与~$\redone$ 强正规化矛盾。
+强正规化保证每个项都有范式。对~$N$ 的一步后继作良基归纳，证明范式唯一。
+设~$N$ 归约到范式~$U$ 和~$V$。若~$N$ 已正规，则二者均等于~$N$。
+否则，两个归约都以实际步骤 $N\redone[\beta]N_1$ 和
+$N\redone[\beta]N_2$ 开始。弱 Church--Rosser 性质给出~$N_1,N_2$ 的共同
+后继~$Q$。由强正规化，把~$Q$ 归约到某个范式~$W$。对真后继~$N_1,N_2$
+应用归纳假设，分别得到 $U=W$ 和 $V=W$，故范式唯一。最后，$N$ 的任意
+两个后继自身都可归约到范式；这些也是~$N$ 的范式，所以它们相同，并给出
+所需的共同后继。
 \end{proof}
+
 
 
 \end{document}

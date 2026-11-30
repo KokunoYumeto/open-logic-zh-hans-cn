@@ -18,7 +18,7 @@
 一般来说，先处理受特征变元条件约束的规则会有帮助（它们在完成后的证明中位于较
 下方）。此外，最好向前预判初始相继式可能是什么形式。在本例中，它必须类似于
 $!A(a) \Sequent !A(a)$。这意味着，在“逆向”应用量词规则时，$\lforall$ 规则和
-$\lexists$ 规则都必须选取同一个项——记为 $a$。如果为两条规则选取不同的项，
+$\lexists$ 规则都必须选取同一个项——选取不在 $!A(x)$ 中出现的常项 $a$。如果为两条规则选取不同的项，
 最终就会得到类似 $!A(a) \Sequent !A(b)$ 的相继式；它当然不可推导。
 
 照例先写出
@@ -90,7 +90,7 @@ $\lexists$ 规则都必须选取同一个项——记为 $a$。如果为两条�
 \item $(\lforall[x][!A(x)] \lif !B) \Sequent \lexists[y][(!A(y) \lif !B)]$.
 \item $\Sequent \lexists[x][(!A(x) \lif \lforall[y][!A(y)])]$.
 \end{enumerate}
-（这些题都需要使用 $\RightR{\Contraction}$~规则。）
+（$\RightR{\Contraction}$~规则对这些题很有用。）
 \end{prob}
 
 \end{document}

@@ -1,4 +1,4 @@
-% part: intuitionistic-logic
+% part: proof-theory
 % chapter: propositions-as-types
 % section: proof-terms
 
@@ -10,9 +10,14 @@
 
 \olsection{证明项}
 
+本章的证明项（proof term）对应限于含 $\lif$、$\land$、$\lor$ 和 $\lfalse$ 的命题片段；
+否定作为缩写 $\lnot !A\equiv(!A\lif\lfalse)$ 处理。表中的项标记命题系统
+是 \Log{tN2ip} 和 \Log{tN3ip}，也可分别简记为 \Log{tN2i} 和 \Log{tN3i}；
+下文保留完整名称。
+
 在 \Log{N1i} 中，我们用变量给假设加标（例如 $!A^x$），把这些变量作为解除
 标签。在 \Log{N2i} 中，每个相继式 $\Gamma \Sequent !A$ 的左侧语境
-$\Gamma$ 都是由变量--!!{formula}对组成的集合。因此，\Log{N2i} 的
+$\Gamma$ 都是由变量--!!{formula}对组成的相容集合。因此，\Log{N2i} 的
 !!a{proof}中每个相继式不仅记录该!!{proof}到目前为止!!{prove}了什么（即
 $!A$），还记录该处有哪些假设尚未解除（即 $\Gamma$）。如果再让每个相继式记录
 $!A$ 是\emph{怎样}被!!{prove}的，会怎样？为此，可以定义一个
@@ -41,7 +46,7 @@ $d^\land_1$。于是，在 \Log{tN2ip} 中这两条规则变为
 \DisplayProof
 \]
 若一条推理规则解除某个假设，也就是说，某前提的语境含有带标号
-!!{formula}~$x:!A$，而结论语境不含它，就必须在证明项（proof term）中也表示这一点。与
+!!{formula}~$x:!A$，而结论语境不含它，就必须在证明项中也表示这一点。与
 这类规则对应的函数符号会\emph{约束}相应变量。例如，\Intro{\lif} 规则从前提
 $x:!A, \Gamma \Sequent !B$ 得到结论 $\Gamma \Sequent !A \lif !B$。
 构造子 $c^{\lif}$ 取一个参数，但还必须表明变量~$x$ 变成约束变量；证明项以此

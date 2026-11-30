@@ -185,8 +185,9 @@ $w=\sigma_{i_1}\dots\sigma_{i_k}$ 运行情况的!!{sentence}：
   
   与\olref[ver]{lem:config}中一样，可以证明：如果~$M$ 以~$w$ 为输入启动后，
   在第~$n$ 步之前尚未停机，那么
-  $!T'(M,w)\Entails !C(M,w,n)\land !B(\num{n})$。由于~$M$ 以~$w$ 为输入
-  启动后不停机，所以对所有~$n\in\Nat$ 都有
+  $!T'(M,w)\Entails !C(M,w,n)$，并且当~$n>0$ 时还有
+  $!T'(M,w)\Entails !B(\num{n})$。由于~$M$ 以~$w$ 为输入
+  启动后不停机，所以对所有~$n>0$ 都有
   $!T'(M,w)\Entails !C(M,w,n)\land !B(\num{n})$。注意，由
   \olref[rep]{prop:mlessk}，对所有~$k<n$，
   $!T'(M,w)\Entails \num{k}<\num{n}$。此外，
@@ -198,7 +199,7 @@ $w=\sigma_{i_1}\dots\sigma_{i_k}$ 运行情况的!!{sentence}：
 \end{proof}
 
 \begin{prob}
-  证明：如果~$M$ 以~$w$ 为输入启动后，在第~$n$ 步之前尚未停机，那么
+  证明：如果~$M$ 以~$w$ 为输入启动后，在第~$n$ 步之前尚未停机且~$n>0$，那么
   $!T'(M,w)\Entails !B(\num{n})$；由此补全
   \olref[tur][und][tra]{lem:sat-halts}的证明。
 \end{prob}
@@ -210,7 +211,7 @@ $w=\sigma_{i_1}\dots\sigma_{i_k}$ 运行情况的!!{sentence}：
 \end{thm}
 
 \begin{proof}
-  假设存在一台判定有限可满足性（finite satisfiability）问题的图灵机~$F$。那么，给定任意图灵机~$M$
+  假设存在一台判定有限可满足性问题的图灵机~$F$。那么，给定任意图灵机~$M$
   和输入~$w$，就可以计算句子~$!T'(M,w)\land !E(M,w)$，再用~$F$ 判定它是否
   有有限模型。由
   \cref{tur:und:tra:lem:halts-sat,tur:und:tra:lem:sat-halts}，它有有限模型当且

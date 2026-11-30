@@ -49,8 +49,10 @@ $\ordeq{\tuple{A,< }}{\alpha}$ 的唯一序数 $\alpha$。
 \begin{cor}\ollabel{ordtypesworklikeyouwant}
 若 $\tuple{A,<}$ 与 $\tuple{B,\lessdot}$ 是良序，则：
 \begin{align*}
-	\ordtype{A, <} = \ordtype{B, \lessdot}&\text{ 当且仅当 }\ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}\\
-	\ordtype{A, <} \in \ordtype{B, \lessdot}&\text{ 当且仅当 }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ 对某个 }b \in B
+\alpha\in\beta &\text{ 当且仅当对某个 $b\in B$，}
+  \ordeq{\alpha}{\tuple{B_b,\lessdot_b}}\\
+&\text{ 当且仅当对某个 $b\in B$，}
+  \ordeq{\tuple{A,<}}{\tuple{B_b,\lessdot_b}}
 \end{align*}
 \end{cor}
 
@@ -65,7 +67,10 @@ $f\colon\beta\to B$ 为相应同构。于是：
 \end{align*}
 这里使用了 \olref[iso]{ordisounique}、
 \olref[iso]{wellordinitialsegment} 和
-\olref[basic]{ordissetofsmallerord}。
+\olref[basic]{ordissetofsmallerord}。 第一个等价的正向蕴涵可通过把~$f$
+限制到~$\alpha$ 并取~$b=f(\alpha)$ 得到。反过来，给定~$b\in B$，令
+$\gamma=f^{-1}(b)\in\beta$。$f$ 在~$\gamma$ 上的限制表明，$\gamma$
+具有~$B_b$ 的序型；由唯一性，$\alpha=\gamma\in\beta$。
 \end{proof}
 
 \end{document}

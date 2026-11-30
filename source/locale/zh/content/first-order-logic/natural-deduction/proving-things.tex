@@ -111,7 +111,7 @@ $!B$，右侧需要从 $!A$ 和 $!B$ 推导 $!B$。先处理前者。$\lnot !A$ 
 \AxiomC{$\Discharge{\lnot !A \lor !B}{1}$}
 \AxiomC{$\Discharge{\lnot !A}{2}$}
 \AxiomC{$\Discharge{!A}{3}$}
-\RightLabel{\Intro{\lfalse}}
+\RightLabel{\Elim{\lnot}}
 \BinaryInfC{$\lfalse$}
 \RightLabel{\FalseInt}
 \UnaryInfC{$!B$}

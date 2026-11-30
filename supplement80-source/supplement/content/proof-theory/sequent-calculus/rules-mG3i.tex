@@ -62,7 +62,7 @@ $!C, \Gamma \Sequent \Delta, !C$ & $\lfalse, \Gamma \Sequent \Delta$
 &
 \Axiom$ \Gamma \fCenter !A(a) $
 \RightLabel{\RightR{\lforall}}
-\UnaryInf$ \Gamma \fCenter \lforall[x][!A(x)]$
+\UnaryInf$ \Gamma \fCenter \Delta, \lforall[x][!A(x)]$
 \DisplayProof
 \\[4ex]
 \Axiom$ !A(a), \Gamma \fCenter \Delta $
@@ -78,8 +78,9 @@ $!C, \Gamma \Sequent \Delta, !C$ & $\lfalse, \Gamma \Sequent \Delta$
 \caption{直觉主义逻辑的多后件系统 \Log{mG3i} 的规则。在
 $\RightR{\lforall}$ 与 $\LeftR{\lexists}$ 中，!!{constant}~$a$ 不得
 出现在结论相继式中。$\Gamma$ 与~$\Delta$ 是!!{formula}的多重集。
-在公理中，!!{formula}~$!C$ 必须是原子式。\Log{mG1m} 是从
-\Log{mG1i} 中删去 $\lfalse,\Gamma\Sequent\Delta$ 公理所得的系统。}
+在公理中，!!{formula}~$!C$ 必须是原子式。\Log{mG3m} 是 \Log{mG3i} 中后件为非空多重集的片段。
+其中 $\lnot !A$ 缩写 $!A\lif\lfalse$，并删去原始的否定规则和
+$\lfalse,\Gamma\Sequent\Delta$ 公理。}
 \ollabel{tab:mG3i}
 \end{table}
 

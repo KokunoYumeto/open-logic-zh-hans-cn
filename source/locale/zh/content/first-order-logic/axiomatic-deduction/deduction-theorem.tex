@@ -62,11 +62,13 @@ $\Gamma \cup \{!A\}$ 出发、长度为~$1$ 的~$!B$ 的!!^a{derivation}只由 $
 若 $!B \in \Gamma$ 或 $!B$ 是公理，则 $\Gamma \Proves !B$。由
 \olref[prp]{ax:lif1} 还有 $\Gamma \Proves !B \lif (!A \lif !B)$，再由
 \olref{prop:mp} 得 $\Gamma \Proves !A \lif !B$。若 $!B \in \{!A\}$，则最后的
-!!{sentence}~$!A \lif !B$ 就是 $!A \lif !A$；我们已在
+!!{formula}~$!A \lif !B$ 就是 $!A \lif !A$；我们已在
 \olref[pro]{ex:identity} 中!!{derive}了它，故 $\Gamma \Proves !A \lif !B$。
 
 在归纳步骤中，设从 $\Gamma \cup \{!A\}$ 出发的~$!B$ 的!!a{derivation}，其最后
-一步~$!B$ 由肯定前件式得到论证。（若它不是由肯定前件式得到论证，则
+一步~$!B$ 由肯定前件式得到论证。\iftag{FOL}{量词规则的附加情形见
+\olref[ddq]{thm:deduction-thm-q} 的证明。}{}
+（若它不是由肯定前件式\iftag{FOL}{或 \QR}{} 得到论证，则
 $!B \in \Gamma$、$!B \ident !A$，或 $!B$ 是公理，此时应用归纳基中的同一论证。）
 于是，对某个!!{formula}~$!C$，该!!{derivation}前面有 $!C \lif !B$ 和 $!C$ 两步；
 也就是说，$\Gamma \cup \{!A\} \Proves !C \lif !B$ 且

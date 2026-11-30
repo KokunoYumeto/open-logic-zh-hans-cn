@@ -47,7 +47,9 @@ $\Th{PA}$ !!{derive}~$!G_\Th{PA}$。
 !!{derivability}条件~(P1)--(P3) 证明~$\Th{PA}$ !!{derive}
 $\OCon[\Th{PA}]\lif !G_\Th{PA}$。由此可知~$\Th{PA}$ 不
 !!{derive}~$\OCon[\Th{PA}]$。下面是在~$\Th{PA}$ 内进行的证明梗概；
-为简便起见，省略~$\Th{PA}$ 下标。
+为简便起见，省略~$\Th{PA}$ 下标。由于 $\Th{PA}$ 证明
+$\eq[0][1]\liff\lfalse$，条件 P1 和 P2 给出相应可证性陈述的等价性。
+因此，$\Th{PA}$ 证明 $\OCon\liff\lnot\OProv(\gn{\lfalse})$。
 \begin{align}
 & !G \liff \lnot \OProv(\gn{!G}) \ollabel{G2-1}\\
 & \qquad\text{$!G$ 是哥德尔句}\notag \\
@@ -76,8 +78,8 @@ $\OCon[\Th{PA}]\lif !G_\Th{PA}$。由此可知~$\Th{PA}$ 不
 & \OProv(\gn{!G}) \lif \OProv(\gn{\lfalse}) \ollabel{G2-8}\\
   & \qquad\text{由\olref{G2-6}和\olref{G2-7}及逻辑}\notag\\
 & \OCon \lif \lnot \OProv(\gn{!G}) \ollabel{G2-9}\\
-  & \qquad\text{由\olref{G2-8}取逆否，且
-  $\OCon\ident\lnot\OProv(\gn{\lfalse})$}\notag\\
+  & \qquad\text{由\olref{G2-8}取逆否，并用可证等价式}\notag\\
+  & \qquad\text{$\OCon\liff\lnot\OProv(\gn{\lfalse})$}\notag\\
 & \OCon \lif !G \notag\\
   & \qquad\text{由\olref{G2-1}和\olref{G2-9}及逻辑}\notag
 \end{align}

@@ -61,19 +61,19 @@ $!B \land !C$。倒数第二个!!{formula}出现~$!A_{n-1}$ 是
 \]
 原先终止于 \Elim{\lor} 下方那个 \Elim{\land} 前提的切割，现在分别终止于
 \Elim{\lor} 两个次前提上方的某个 \Elim{\land} 推理的前提；也就是说，
-每个切割的长度都减少了~$1$。
+每个对应的段都缩短了~$1$。变成单个假设的段可能不再是切割。
 
 此外，完全位于 $\delta_2$、$\delta_3$ 或~$\delta_4$ 内的任何切割，
 以及在~$\delta$ 中完全位于~$\delta_1$ 外的任何切割，都保持不变：
 它仍涉及相同的!!{formula}，经过相同的推理，因而它的秩和长度尤其与
-$\delta$ 中对应切割的秩和长度相同。因此，新!!{proof}的切割秩没有增加，
-而新!!{proof}的切割长度小于旧!!{proof}的切割长度。
+$\delta$ 中对应切割的秩和长度相同。因此，切割秩不增加。若所转换的是最大秩切割，则切割秩降低，
+或者切割秩不变而切割长度减少。
 
 \begin{prob}
-一次置换转换（permutation conversion）之后，至少有一个切割的长度减少~$1$。若把 \Elim{\land}
-置换到 \Elim{\lor} 上方，实际会有两个切割段的长度减少，所以在这种
-情形下，!!{proof}的切割长度至少减少~$2$。一次这样的置换能否使
-!!a{proof}的切割长度减少超过~$2$？切割\emph{秩}能否降低？
+一次置换转换（permutation conversion）之后，至少有一个段缩短~$1$，并可能不再是切割。假设在
+最大秩切割处把 \Elim{\land} 置换到 \Elim{\lor} 上方，而且切割秩不变。
+至少两个最大秩段缩短或消失，所以切割长度至少减少~$2$。在这种情形下，
+它能否减少超过~$2$？这样的置换能否转而降低切割\emph{秩}？
 \end{prob}
 
 把某个!!a{elimination}规则移到 \Elim{\lor} 或 \Elim{\lexists} 规则
@@ -268,37 +268,6 @@ $\longrightarrow$\\[6ex]
 \AxiomC{$!D \lor !E$}
 \AxiomC{$\Discharge{!D}{x}$}
 \shortDeduce
-\DeduceC{$!B \lif !C$}
-\AxiomC{$\Discharge{!E}{y}$}
-\shortDeduce
-\DeduceC{$!B \lif !C$}
-\DischargeRule{\Elim{\lor}}{x\,y}
-\TrinaryInfC{$!B \lif !C$}
-\AxiomC{$!B$}
-\RightLabel{\Elim{\lif}}
-\BinaryInfC{$!C$}
-\DisplayProof
-$\longrightarrow$\\[6ex]
-\AxiomC{$!D \lor !E$}
-\AxiomC{$\Discharge{!D}{x}$}
-\shortDeduce
-\DeduceC{$!B \lif !C$}
-\AxiomC{$!B$}
-\RightLabel{\Elim{\lif}}
-\BinaryInfC{$!C$}
-\AxiomC{$\Discharge{!E}{y}$}
-\shortDeduce
-\DeduceC{$!B \lif !C$}
-\AxiomC{$!B$}
-\RightLabel{\Elim{\lif}}
-\BinaryInfC{$!C$}
-\DischargeRule{\Elim{\lor}}{x\,y}
-\TrinaryInfC{$!C$}
-\DisplayProof
-\\[10ex]
-\AxiomC{$!D \lor !E$}
-\AxiomC{$\Discharge{!D}{x}$}
-\shortDeduce
 \DeduceC{$\lforall[x][!B(x)]$}
 \AxiomC{$\Discharge{!E}{y}$}
 \shortDeduce
@@ -335,7 +304,7 @@ $\longrightarrow$\\[6ex]
 
 \begin{prob}
 给出 \Elim{\lexists} 后接 \Elim{\lexists} 时的置换转换。说明为什么
-后一类转换不违反任何特征变元条件。
+这种情形不违反任何特征变元条件。
 \end{prob}
 
 我们还应当确认，应用置换转换时不会违反特征变元条件。考虑
@@ -358,7 +327,8 @@ $\longrightarrow$\\[6ex]
 \BinaryInfC{$!C$}
 \DisplayProof
 \]
-若把它替换为下式；其中右分支中的复制件作一致改名：把特征变元~$c$
+移动之前，须给解除假设的标号改名，使其与所有将被移入其作用域的未解除
+标号不同。若把它替换为下式；其中右分支中的复制件作一致改名：把特征变元~$c$
 换成全新的~$d$，把解除标号~$z$ 换成~$z'$，并将所得子证明记作
 $\delta_5'$：
 \[
@@ -397,16 +367,26 @@ $\delta_5'$：
 并且在整个!!{proof}中只出现在 \Elim{\lexists}
 次前提上方。特别地，$c$ 不可能出现在 $\delta_3$
 或~$\delta_4$ 中。右分支所用的~$d$ 又是全新的，而对第二个复制件作上述
-一致改名还保证每个特征变元仍只属于一条推理。因此，两条
+一致改名还保证这两个特征变元分别只属于一条推理。两个复制件中所有其他
+内部特征变元和解除标号也都须独立、一致地改为全新的名字，同时保留未解除
+假设的标号。因此，两条
 \Elim{\lexists} 推理都满足特征变元条件，所得证明也仍然正则。
 
-这个例子还说明了另一点：注意，新!!{proof}含有~$\delta_5$ 及其一致
-改名后的复制件~$\delta_5'$。这意味着，如果 $\delta_5$ 含有最大秩切割，
-我们就\emph{没有}缩短切割长度！所以，只有在知道 $\delta_5$ 中没有
-最大秩切割时，才能应用置换转换。为保证这一点，我们总是选择一个
-\emph{最上方的}最大秩切割（topmost maximal-rank cut），即选择这样的最大秩切割：它的子!!{proof}
-（本例中为~$\delta_1$）不含任何在该子!!{proof}的最后一步推理上方终止的
-最大秩切割。这样便排除了~$\delta_5$ 中存在其他最大秩切割的可能性
-（实际上也排除了 $\delta_2$、$\delta_3$ 或~$\delta_4$ 中的这种可能性）。
+新!!{proof}含有~$\delta_5$ 的两个复制件。若某个最大秩切割在该子证明中
+开始，即使它在子证明下方结束，复制也可能阻止切割长度减少。因此，须按
+切割的首个出现位置来选择，而不只考察其末端。
+
+按证明树的如下后序遍历给公式出现排序：每个直接子证明都在其结论之前
+访问；在消去推理中，所有次前提的子证明都在主前提的子证明之前访问；
+其他前提采用一个固定次序。在最大秩切割中，选择首个出现位置在此顺序中
+最早的一个。
+
+置换中复制的每个旁支子证明都在所选首个出现位置之前访问。因此，其中
+不含任何最大秩切割的首个出现位置，包括延伸到该子证明之外的切割。
+所选的段缩短或消失。沿移动后的消去步骤之结论形成的新段，或者秩较小
+（它是被消去公式的成分或母式的代入实例），或者在 \Elim{\lor} 和
+\Elim{\lexists} 的情形下始于复制的次前提子证明，因而不可能有最大秩。
+所以，切割秩降低，或者切割秩不变而切割长度减少。归约转换（reduction conversion）也将采用
+同一选择次序。
 
 \end{document}

@@ -43,12 +43,12 @@ $\Assign{<}{M}$ 为所有满足 $c_1$ 小于~$c_2$ 的序对
 $\tuple{c_1, c_2} \in \Domain{M}^2$ 组成的集合。例如，
 $\tuple{1, 3} \in \Assign{<}{M}$，而
 $\tuple{2, 2} \notin \Assign{<}{M}$。对于二元!!{function} $+$，按通常方式
-定义 $\Assign{+}{M}$；例如，$\Assign{+}{M}(2,3)$ 映到~$5$。二元
+定义 $\Assign{+}{M}$；例如，$\Assign{+}{M}(2,3)$ 是~$5$。二元
 !!{function}~$\times$ 的定义类似。因此，$\Obj{four}$ 的!!{value}就是~$4$，
 而 $\times(\Obj{two}, +(\Obj{three},\Obj{zero}))$ 的!!{value}（用中缀记法
 写作 $\Obj{two} \times (\Obj{three} + \Obj{zero})$）为
 \begin{multline*}
-\Value{\times(\Obj{two}, +(\Obj{three},\Obj{zero}))}{M} =\\
+\Value{\times(\Obj{two}, +(\Obj{three},\Obj{zero}))}{M} \\
 \begin{aligned}
 & =\Assign{\times}{M}(\Value{\Obj{two}}{M}, \Value{+(\Obj{three}, \Obj{zero})}{M})\\
 & = \Assign{\times}{M}(\Value{\Obj{two}}{M}, \Assign{+}{M}(\Value{\Obj{three}}{M},

@@ -26,7 +26,7 @@
 \olref{repeatedapplication}。戴德金的突破在于从集合论角度把条件
 \olref{repeatedapplication} 改述如下：
 \begin{enumerate}
-	\item[3$'$.] 自然数构成对后继函数\emph{封闭}的最小集合；也就是说，对该
+	\item[3$'$.] 自然数构成包含 $0$ 且对后继函数\emph{封闭}的最小集合；也就是说，对该
 	集合的任一!!{element}应用 $s$，所得仍是该集合的!!{element}。
 \end{enumerate}
 不过，我们需要逐步把这个想法精确表述出来。
@@ -34,7 +34,7 @@
 \begin{defn}\ollabel{Closure}
 	设 $f \colon A \to A$。集合 $X \subseteq A$ 称为对 $f$\emph{封闭}，当且仅当
 	$(\forall x \in X)f(x) \in X$。现对任意 $o \in A$ 定义：
-	$$\closureofunder{f}{o} = \bigcap\Setabs{X}{o \in X\text{ 且 }X
+	$$\closureofunder{f}{o} = \bigcap\Setabs{X \subseteq A}{o \in X\text{ 且 }X
 \text{ 对 $f$ 封闭}}$$
 \end{defn}
 

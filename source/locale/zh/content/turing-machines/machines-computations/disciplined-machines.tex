@@ -1,6 +1,6 @@
 % Part: turing-machines
 % Chapter: machines-computations
-% Section: well-behaved-machines
+% Section: disciplined-machines
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -33,7 +33,8 @@
 增加一个新状态~$h$，并对原转移函数~$\delta$ 没有定义的每个二元组
 $\tuple{q,\sigma}$ 增加指令
 $\delta(q,\sigma)=\tuple{h,\sigma,N}$ 即可。虽然证明颇为繁琐，但任何图灵机
-$M$ 确实都可以改造成一台规范图灵机（disciplined Turing machine）~$M'$，二者对相同输入停机，并产生相同输出。
+$M$ 确实都可以改造成一台规范图灵机（disciplined Turing machine）~$M'$：
+只要 $M$ 有输出，$M'$ 就产生相同输出；若 $M$ 不停机，$M'$ 也不停机。
 例如，如果图灵机停机时不在~$1$ 号方格，可以增加若干指令，让读写头一直向左
 移动，直到找到纸带端标记，再向右移动一个方格，然后停机。至于其余条件怎样
 处理，留给读者思考。
@@ -41,7 +42,7 @@ $M$ 确实都可以改造成一台规范图灵机（disciplined Turing machine�
 
 \begin{ex}
     在\olref{fig:adder-disc}中，我们把\olref[una]{ex:adder}中的加法机改造成一台
-    规范图灵机。
+    在指定数值输入上规范的图灵机。
     \begin{figure}\[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]
@@ -61,7 +62,7 @@ $M$ 确实都可以改造成一台规范图灵机（disciplined Turing machine�
         (D) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
         edge node {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (H);
 \end{tikzpicture}
-\]\caption{一台规范加法机}
+\]\caption{一台在数值输入上规范的加法机}
 \ollabel{fig:adder-disc}
 \end{figure}
 \end{ex}
@@ -77,8 +78,8 @@ $f\colon\Nat^n\to\Nat$，也能由一台规范图灵机计算。
 \end{prob}
 
 \begin{prob}\label{tur:mac:dis:prob:copier}
-找出一台规范图灵机，使它以~$\TMstroke^n$ 为输入启动时，产生输出
-$\TMstroke^n\concat\TMblank\concat\TMstroke^n$。
+找出一台规范图灵机，使它以~$\TMstroke^n$ 为输入启动时，在 $n>0$ 时产生输出
+$\TMstroke^n\concat\TMblank\concat\TMstroke^n$，在 $n=0$ 时产生空输出。
 \end{prob}
 
 \end{document}

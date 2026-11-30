@@ -20,7 +20,7 @@
 \begin{proof}
 数~$x$ 是某个原子!!{formula}的哥德尔数，当且仅当下列情形之一成立：
 \begin{enumerate}
-\item 存在~$n,j < x$ 和~$z < x$，使~$\len{z}=n$，对每个~$i < n$
+\item 存在~$n,j < x$ 和~$z \le p_{k-1}^{k(x+1)}$（其中~$k=\len{x}$），使~$\len{z}=n$，对每个~$i < n$
   都有~$\fn{Term}((z)_i)$，并且
 \[
 x = \Gn{\Obj P^n_j(} \concat \fn{flatten}(z) \concat \Gn{)}.
@@ -43,10 +43,11 @@ x = \Gn{{\eq}(} \concat z_1 \concat \Gn{,} \concat z_2 \concat{\Gn{)}}.
 
 \begin{proof}
 符号序列~$s$ 是!!a{formula}，当且仅当存在!!{formula}的形成序列
-$s_0$, \dots, $s_{k-1} = s$，记录~$s$ 如何按照形成规则由原子
-!!{formula}构成。可以选择只含~$s$ 的各个子公式并以~$s$ 结尾的形成序列；
-于是每个~$s_i$ 的编码都不超过~$x$，且~$k\leq\len{x}$。因此，该形成序列
-的编码具有原始递归上界~$p_{k-1}^{k(x+1)}$。依照
+$s_0$, \dots, $s_{m-1} = s$，记录~$s$ 如何按照形成规则由原子
+!!{formula}构成。选择只含~$s$ 的子公式并以~$s$ 结尾的形成序列。
+令 $x$ 为~$s$ 的编码，$k=\len{x}$，则序列长度为某个 $m\leq k$，
+每个编码~$\Gn{s_i}$ 都不超过~$x$，而序列编码
+$\tuple{\Gn{s_0},\dots,\Gn{s_{m-1}}}$ 不超过~$p_{k-1}^{k(x+1)}$。依照
 \olref[inc][art][trm]{prop:term-primrec}中的方法，对这个有界范围作搜索，
 即可把~$\fn{Frm}(x)$ 表成原始递归关系。
 \end{proof}

@@ -114,8 +114,9 @@ $\Sat{N}{!A_\le(\num n,\num m)}$ 当且仅当~$n\le m$。考虑公式
 \[
 !B(x,Y)\ident Y(x)\land\lforall[y][(Y(y)\lif Y(y'))].
 \]
-显然，集合~$Y\subseteq\Nat$ 满足~$!B(\num n,Y)$，当且仅当
-$\Setabs{m}{n\le m}\subseteq Y$。因此，可以取
+如果集合~$Y\subseteq\Nat$ 满足~$!B(\num n,Y)$，则
+$\Setabs{m}{n\le m}\subseteq Y$。这个尾集本身也满足
+$!B(\num n,Y)$。因此，可以取
 \[
 !A_\le(x,y)\ident
 \lforall[Y][(!B(x,Y)\lif Y(y))].

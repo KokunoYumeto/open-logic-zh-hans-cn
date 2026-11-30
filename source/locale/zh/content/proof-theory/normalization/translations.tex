@@ -30,13 +30,14 @@ $!C\ident\lfalse$，而当 $\Delta=\{!A\}$ 时 $!C\ident !A$。
 \end{cor}
 
 \begin{proof}
-考察\olref[nat][tgi]{prop:G2i-to-N2i}的证明即可：转换只在!!{proof}末端
-添加!!{introduction}规则，只在!!{proof}上端添加!!{elimination}规则，
-因而绝不会在!!a{elimination}规则上方引入!!a{introduction}规则。
+考察\olref[nat][tgi]{prop:G2i-to-N2i}的证明即可：引入规则加在转换后的
+证明末端。左规则的转换所引入的消去规则以新假设为主前提，与之结合的
+已转换证明位于次前提位置。因此，引入规则或 \FalseInt 的结论不会落在
+消去规则的主前提链上，分类消去的段也不会成为切割。所得证明是正规的。
 \end{proof}
 
 不过，\olref[nat][tgi]{prop:G2i-to-N2i}中给出的 \Cut{} 规则转换可能会在
-\Log{N2i}-!!{proof}~$\delta$ 中产生切割。若一个 \Log{G2i}-!!{proof}
+\Log{N2i}-!!{proof}~$\delta$ 中产生切割。若一个 $\Log{G2i}+\Cut$ 的!!{proof}
 以~\Cut{} 结尾，其两个直接子!!{proof}~$\pi_1$ 与~$\pi_2$ 分别证明
 $\Gamma_1 \Sequent !A$ 与 $!A,\Gamma_2 \Sequent \Delta_2$，则把
 $\pi_1$ 的转换~$\delta_1$ 嫁接到~$\pi_2$ 的转换~$\delta_2$ 中出现的
@@ -48,22 +49,26 @@ $x:!A \Sequent !A$ 又是某!!a{elimination}规则的大前提，就会在~$\del
 也可以把 \Log{N2i} 中的!!{proof}转换为 \Log{G2i} 中的!!{proof}。
 在\olref[nat][tni]{prop:N2-to-G2}的证明中，转换 \Elim{\land}、
 \Elim{\lif}、\Elim{\lnot} 与 \Elim{\lforall} 会在所得
-\Log{G2i}-!!{proof}中产生~\Cut{} 推理。然而，若作为起点的
+$\Log{G2i}+\Cut$ 的!!{proof}中产生~\Cut{} 推理。然而，若作为起点的
 \Log{N2i}-!!{proof}是正规的，就可以避免这些切割。
 
-设~$\delta$ 是一个 \Log{N2i}-!!{proof}。若其中相继式出现的列表
-$S_1,\dots,S_n$ 满足：$S_1$ 是公理，并且每当~$S_i$ 是一次推理的大前提
-时，$S_{i+1}$ 就是该推理的结论，则称该列表为~$\delta$ 的一个
-\emph{分支}。换言之，一个分支从公理开始，沿~$\delta$ 中的相继式向下
+设~$\delta$ 是一个 \Log{N2i}-!!{proof}。若其中相继式出现的极大列表
+$S_1,\dots,S_n$ 满足：$S_1$ 是公理，且对每个 $i<n$，$S_i$ 是某次推理的
+主前提，而~$S_{i+1}$ 是该推理的结论，则称该列表为~$\delta$ 的一个
+\emph{分支}。因此，$S_n$ 是终相继式或某个消去推理的次前提。换言之，一个分支从公理开始，沿~$\delta$ 中的相继式向下
 追踪，但在!!{elimination}规则的次前提处停止。若~$S_n$ 是终相继式，
 就称该分支为~$\delta$ 的一个\emph{主分支}（main branch）。每个!!{proof}~$\delta$
 至少有一个主分支，因为每条规则都至少有一个大前提（只有
 \Intro{\land} 有两个大前提）。
 
+对于经典系统 \Log{N2c}，即使不假定正规性，也存在无切割的 \Log{G2c}
+证明：使用\olref[nat][tni]{prop:N2-to-G2}及经典切割消去定理即可。
+\Log{G2c} 与 \Log{G3c} 之间的结构模拟允许在此使用该定理；这些模拟
+引入弱化和收缩，但不引入切割。下面给出直觉主义正规证明的直接构造。
+
 \begin{prop}\ollabel{prop:normal-N2i-to-G2i}
-若~$\delta$ 是 $\Gamma \Sequent !A$ 的正规 $\Log{N2c}$ 或
-$\Log{N2i}$-!!{proof}，则存在一个（无切割的）$\Log{G2c}$-!!{proof}
-（相应地，$\Log{G2i}$-!!{proof}）~$\pi$，证明
+若~$\delta$ 是 $\Gamma \Sequent !A$ 的正规 $\Log{N2i}$-!!{proof}，
+则存在一个（无切割的）$\Log{G2i}$-!!{proof}~$\pi$，证明
 $\Gamma' \Sequent \Delta$。这里，$\Gamma'$ 是从~$\Gamma$ 中去掉标号
 所得的!!{formula}多重集；若~$!A$ 不是~$\lfalse$，则
 $\Delta=\{!A\}$，若 $!A\ident\lfalse$，则 $\Delta=\emptyset$。
@@ -71,6 +76,10 @@ $\Delta=\{!A\}$，若 $!A\ident\lfalse$，则 $\Delta=\emptyset$。
 
 \begin{proof}
 这次对 $\Gamma \Sequent !A$ 的!!{proof}~$\delta$ 中的推理数作归纳。
+替换主分支之前，给~$\delta$ 中全局未解除的各个假设出现赋予彼此不同的
+全新标号，并由规则的前提重新计算语境。已解除的出现及其绑定位置保持
+不变。这不改变公式或推理数，并保持正规性。最后，收缩那些原本共享标号
+的出现所产生的额外无标号副本，以恰好恢复~$\Gamma'$。
 若~$\delta$ 中没有推理，则它是公理 $x:!A \Sequent !A$。当~$!A$
 不是~$\lfalse$ 时，$\pi$ 是相应公理 $!A \Sequent !A$；当
 $!A\ident\lfalse$ 时，$\pi$ 是公理 $\lfalse \Sequent \ $。
@@ -80,7 +89,7 @@ $!A\ident\lfalse$ 时，$\pi$ 是公理 $\lfalse \Sequent \ $。
   \item 若~$R$ 是!!a{introduction}规则或~\FalseInt，则转换与
   \olref[nat][tni]{prop:N2-to-G2}的证明完全相同，并且不需要~\Cut。
 
-  现在设~$\delta$ 的最后一条规则~$R$ 是!!a{elimination}规则。先作如下
+  \item 现在设~$\delta$ 的最后一条规则~$R$ 是!!a{elimination}规则。先作如下
   观察：
   \begin{enumerate}
     \item $\delta$ 的主分支不经过任何!!{introduction}规则，否则该主分支
@@ -95,7 +104,8 @@ $!A\ident\lfalse$ 时，$\pi$ 是公理 $\lfalse \Sequent \ $。
     !!a{elimination}规则的大前提；此时可以施行置换转换，故该证明并不
     正规。）
     \item 除 \Elim{\lor} 与 \Elim{\lexists} 外，!!{elimination}规则
-    都不解除假设，也就是说，它们不改变相继式的左语境。\Elim{\lor} 与
+    都不解除假设，即不从左语境中删去公式。其他消去规则可能加入其次前提
+    的未解除假设。\Elim{\lor} 与
     \Elim{\lexists} 只解除次前提上方的假设，因而只改变其次前提的左
     语境。换言之，若~$\delta$ 的主分支上一个相继式~$S_i$ 的语境为
     $\Gamma_1$，而~$S_{i+1}$ 是以~$S_i$ 为大前提之推理的结论，则
@@ -181,7 +191,7 @@ $!A\ident\lfalse$ 时，$\pi$ 是公理 $\lfalse \Sequent \ $。
   出现在次前提的语境中，便得到证明
   $!D,\Gamma_1' \Sequent \Delta$ 与
   $!E,\Gamma_2' \Sequent \Delta$ 的 \Log{G2i}-!!{proof}
-  $\pi_1$ 与~$\pi_2$。应用 \LeftR{\lor} 即得~$\pi$：
+  $\pi_1$ 与~$\pi_2$。应用共享后件的 \LeftR{\lor} 即得~$\pi$：
   \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
@@ -212,6 +222,7 @@ $!A\ident\lfalse$ 时，$\pi$ 是公理 $\lfalse \Sequent \ $。
   \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter $
   \DisplayProof
   \]
+  按上述方式收缩额外的前件副本。
 
   \item 设 $!C\ident !D\lif !E$。则~$\delta$ 具有如下形式：
   \[
@@ -253,7 +264,7 @@ $!A\ident\lfalse$ 时，$\pi$ 是公理 $\lfalse \Sequent \ $。
   推理~$R$，则~$\delta_2$ 含~$0$ 条推理。）
 
   由归纳假设，存在 \Log{G2i}-!!{proof}~$\pi_1$ 与~$\pi_2$，分别证明
-  $\Gamma_1' \Sequent !D$ 与
+  $\Gamma_1' \Sequent !D$（若 $!D\ident\lfalse$ 则后件为空）与
   $!E,\Gamma_2' \Sequent \Delta$。若~$!D$ 不是~$\lfalse$，直接应用
   \LeftR{\lif} 得到!!{proof}~$\pi$：
   \[
@@ -284,23 +295,26 @@ $!A\ident\lfalse$ 时，$\pi$ 是公理 $\lfalse \Sequent \ $。
   \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter $
   \DisplayProof
   \]
+  按上述方式收缩额外的前件副本。
 
 \end{enumerate}
 其余情形用同样方法处理，留作练习。
 \end{proof}
 
 \begin{cor}
-正规 \Log{N1i}-!!{proof}中出现的每个!!{formula}，都是终!!{formula}
-或某个未解除假设的子!!{formula}；正规 \Log{N2i}-!!{proof}中出现的每个
-!!{formula}，都是其终相继式中某个!!{formula}的子!!{formula}。
+正规 \Log{N1i}-!!{proof}中出现的每个!!{formula}，都是终!!{formula}或某个
+未解除假设的子!!{formula}，其中允许量化子公式之母式的实例，但已有自由
+参数保持不变，并允许逻辑常项~$\lfalse$。对于正规 \Log{N2i}-!!{proof}，
+终相继式已包含未解除假设，同样的限定也适用。
 \end{cor}
 
 \begin{proof}
   由\olref{prop:normal-N2i-to-G2i}，每个正规 \Log{N2i}-!!{proof}都能
   转换为无切割的 \Log{G2i}-!!{proof}。考察上面的转换可见，原
-  \Log{N2i}-!!{proof}中出现的每个!!{formula}也出现在所得
-  \Log{G2i}-!!{proof}中。\Log{G2i} 没有 \Cut{} 规则，因而具有
-  子!!{formula}性质。这证明了 \Log{N2i} 的情形。
+  \Log{N2i}-!!{proof}中出现的每个非~$\lfalse$ 公式也出现在所得
+  \Log{G2i}-!!{proof}中；假结论在那里可能以空后件表示。无切割的
+  \Log{G2i} 具有允许通常量化母式实例的子公式性质，从而给出所述限定。
+  这证明了 \Log{N2i} 的情形。
 
   对于 \Log{N1i}，先采用前文给出的保持公式的
   \Log{N1i} 到 \Log{N2i} 对应转换：它只把未解除假设记录为带标号语境，

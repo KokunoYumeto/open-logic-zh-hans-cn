@@ -1,5 +1,5 @@
-% Part: first-order-logic
-% Chapter: model-theory
+% Part: model-theory
+% Chapter: basics
 % Section: partial-iso
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -23,7 +23,7 @@
     \Assign P M$ 当且仅当 $\langle p(a_1), \dots, p(a_n) \rangle
     \in \Assign P N$；
   \item 对每个 $n$ 元!!{function}~$f$：若 $a_1$, \dots, $a_n$
-    都属于 $p$ 的定义域，则 $p(\Assign f M (a_1, \dots,a_n))
+    以及 $\Assign f M(a_1,\dots,a_n)$ 都属于 $p$ 的定义域，则 $p(\Assign f M (a_1, \dots,a_n))
     = \Assign f N (p(a_1), \dots, p(a_n))$。
   \end{enumerate}
   $p$ 为有限函数，是指 $\dom{p}$ 为有限集。
@@ -61,7 +61,7 @@
     $p_{n+1} \in I$，使得 $p_n \subseteq p_{n+1}$ 且 $a_r$ 属于
     $p_{n+1}$ 的定义域；
   \item 若 $n+1$ 为偶数，设 $n+1 =2r$，则利用返性质找到
-    $p_{n+1} \in I$，使得 $p_n \subseteq p_{n+1}$ 且 $b_r$ 属于
+    $p_{n+1} \in I$，使得 $p_n \subseteq p_{n+1}$ 且 $b_{r-1}$ 属于
     $p_{n+1}$ 的值域。
   \end{enumerate}
 现在令
@@ -84,9 +84,9 @@ p = \bigcup_{n\ge 0} p_n,
 
 \begin{proof}
   对!!{formula}作归纳即可证明：若 $a_1$, \dots, $a_n$ 与
-  $b_1$, \dots, $b_n$ 满足存在一个部分同构~$p$ 将每个 $a_i$ 映到
+  $b_1$, \dots, $b_n$ 满足存在一个部分同构~$p\in I$（其中 $I$ 是 \olref{defn:partialisom} 中的集合）将每个 $a_i$ 映到
   $b_i$，并且 $s_1(x_i) =a_i$、$s_2(x_i) =b_i$（$i =1$, \dots,~$n$），
-  则 $\Sat{M}{!A}[s_1]$ 当且仅当 $\Sat{N}{!A}[s_2]$。取 $n=0$，即得
+  而且~$!A$ 的所有自由变元都在 $x_1$, \dots,~$x_n$ 之中，则 $\Sat{M}{!A}[s_1]$ 当且仅当 $\Sat{N}{!A}[s_2]$。取 $n=0$，即得
   $\Struct{M} \elemequiv \Struct{N}$。
 \end{proof}
 
@@ -116,7 +116,7 @@ p = \bigcup_{n\ge 0} p_n,
 \end{prop}
 
 \begin{proof}
-  对 $n$ 作归纳。
+  对自由变元属于某个固定有限变元集的!!{formula}，对 $n$ 作归纳。
 \end{proof}
 
 \begin{defn}
@@ -135,7 +135,7 @@ p = \bigcup_{n\ge 0} p_n,
    \item $I_0(\mathbf{a},\mathbf{b})$ 当且仅当 $\mathbf{a}$ 与
      $\mathbf{b}$ 在 $\Struct{M}$ 和 $\Struct{N}$ 中满足相同的原子
      !!{formula}；也就是说，若 $s_1(x_i) = a_i$、$s_2(x_i) = b_i$，
-     且 $!A$ 是原子的，其所有!!{variable}都在 $x_1$, \dots,~$x_n$ 中，
+     且 $!A$ 是原子的，其所有!!{variable}都在 $x_1$, \dots,~$x_k$ 中，其中~$k$ 是 $\mathbf{a}$ 与~$\mathbf{b}$ 的长度，
      则 $\Sat{M}{!A}[s_1]$ 当且仅当~$\Sat{N}{!A}[s_2]$。
    \item $I_{n+1} (\mathbf{a},\mathbf{b})$ 当且仅当对每个
      $a\in \Domain M$，都存在 $b\in \Domain N$ 使得
@@ -152,7 +152,8 @@ p = \bigcup_{n\ge 0} p_n,
 \begin{thm}\ollabel{thm:b-n-f}
   设 $\Lang{L}$ 是纯关系!!{language}。若
   $I_n(\mathbf{a},\mathbf{b})$，则对每个满足
-  $\QuantRank{!A} \le n$ 的~$!A$，都有
+  $\QuantRank{!A} \le n$ 且所有自由变元均在 $x_1$, \dots,~$x_k$
+  之中的~$!A$（其中 $k$ 是元组长度），都有
   $\Sat{M}{!A}[\mathbf{a}]$ 当且仅当 $\Sat{N}{!A}[\mathbf{b}]$（这里仍约定：
   若任意满足 $s(x_i) = a_i$ 的~$s$ 都满足~$!A$，就说
   $\mathbf{a}$ 满足~$!A$）。此外，若 $\Lang{L}$ 有限，则逆命题也成立。
@@ -180,7 +181,7 @@ p = \bigcup_{n\ge 0} p_n,
 
   给定 $a \in \Domain M$，令 $!T^a_n$ 为 $\Struct{M}$ 中
   $\mathbf{a}a$ 所满足的、秩（rank）不超过~$n$ 的!!{formula}
-  $!B(x,\mathbf{y})$ 之集。$!T^a_n$ 是有限集，所以可以把它看作一个
+  $!B(x,\mathbf{y})$ 之集。$!T^a_n$ 在逻辑等价意义下是有限的（\olref{prop:qr-finite}），所以可以把它看作一个
   一阶!!{formula}。于是，$\mathbf{a}$ 满足
   $\lexists[x][!T^a_n(x,\mathbf{y})]$，而该公式的量词秩不超过~$n+1$。
   根据假设，$\mathbf{b}$ 在 $\Struct{N}$ 中也满足同一!!{formula}，所以

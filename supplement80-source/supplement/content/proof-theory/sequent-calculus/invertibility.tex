@@ -22,8 +22,8 @@
 \DisplayProof
 \]
 若在某系统中，$\Proves S$ 总能推出对 $i=1,\dots,n$ 有
-$\Proves[h_i] S_i$，则称规则~$R$ 在该系统中\emph{可逆}。若
-$\Proves_n S$ 总能推出对 $i=1,\dots,n$ 有 $\Proves[n] S_i$，则称它在
+$\Proves S_i$，则称规则~$R$ 在该系统中\emph{可逆}。若对每个 $h$，
+$\Proves[h] S$ 总能推出对 $i=1,\dots,n$ 有 $\Proves[h] S_i$，则称它在
 该系统中\emph{保持!!{height}可逆}（或称\emph{!!{hp}-可逆}）。
 \end{defn}
 
@@ -69,7 +69,8 @@ $\pheight{\pi'}\leq\pheight{\pi}$。对
 $n=\pheight{\pi}$ 作归纳。
 
 若 $n=0$，则 $\pi$ 只含公理 $!A\land !B,\Gamma\Sequent\Delta$。
-\Log{G3c} 的公理形如 $!C,\Gamma\Sequent\Delta,!C$，其中 $!C$ 为原子式；
+若 $\Gamma$ 中出现 $\lfalse$，则 $!A,!B,\Gamma\Sequent\Delta$ 仍是假左公理。
+否则，公理形如 $!C,\Gamma\Sequent\Delta,!C$，其中 $!C$ 为原子式；
 所以 $!C$ 不可能是 $!A\land !B$。若
 $!A\land !B,\Gamma\Sequent\Delta$ 是公理，则某个原子式 $!C$ 必同时是
 $\Gamma$ 与~$\Delta$ 的!!a{element}。于是
@@ -159,7 +160,7 @@ $\lforall[x][!A(x)]$ 或 $\lexists[x][!A(x)]$。
   $\Gamma\Sequent\Delta,!A(a)$，而以此结束的直接子
   !!{proof}~$\pi_1$ 满足 $\pheight{\pi_1}<\pheight{\pi}$。此外，特征变元
   条件保证 $a$ 不出现于 $\Gamma$、$\Delta$ 或 $\lforall[x][!A(x)]$。
-  可以假设 $\pi_1$ 是正则的，因而由
+  可以假设 $\pi_1$ 是正则的，且其特征变元均不同于 $a$ 和~$c$，因而由
   \olref[qua]{lem:subst-regular}，$\Subst{\pi_1}{c}{a}$ 是
   $\Gamma\Sequent\Delta,!A(c)$ 的!!a{proof}，且!!{height}相同。
 
@@ -220,10 +221,11 @@ $n=\pheight{\pi}$ 作归纳。
 
 若 $n=0$，则 $\pi$ 只是一个公理。若
 $\Gamma\Sequent\Delta,!A,!A$ 是 \Log{G3c} 的公理，则
-$\Gamma\Sequent\Delta,!A$ 也是公理：要么某个原子式~$!C$ 同时是
+$\Gamma\Sequent\Delta,!A$ 也是公理：要么 $\Gamma$ 中出现 $\lfalse$，要么某个原子式~$!C$ 同时是
 $\Gamma$ 与~$\Delta$ 的!!a{element}，要么 $!A$ 是原子式且为
 $\Gamma$ 的!!a{element}。当终相继式为
-$!A,!A,\Gamma\Sequent\Delta$ 时，论证相同。
+$!A,!A,\Gamma\Sequent\Delta$ 时，论证相同：收缩左侧两个 $\lfalse$
+出现后仍是假左公理。
 
 若 $n>0$，则 $\pi$ 以某条规则~$R$ 结束。若 $!A$ 在这最后一步推理中
 不是主公式，就像 \olref{lem:G3c-invert} 的证明那样，可以得到
@@ -321,7 +323,7 @@ $\pheight{\pi_2''}\leq\pheight{\pi_2'}\leq\pheight{\pi_2}$。
 由 \olref{lem:invert-quant}，对任一不出现于
 $\Gamma \fCenter \Delta,\lforall[x][!B(x)],!B(a)$ 的~$c$，存在
 $\Gamma \fCenter \Delta,!B(c),!B(a)$ 的!!a{proof}~$\pi_1'$，且其
-!!{height}不大于 $\pheight{\pi_1}$。可假设 $\pi_1'$ 是正则的；于是由
+!!{height}不大于 $\pheight{\pi_1}$。可假设 $\pi_1'$ 是正则的，且没有等于 $a$ 或~$c$ 的特征变元；于是由
 \olref[qua]{lem:subst-regular}，!!{proof}
 $\Subst{\pi_1'}{a}{c}$ 是 $\Gamma \fCenter \Delta,!B(a),!B(a)$ 的
 !!a{proof}，其!!{height}同样不大于 $\pheight{\pi_1}$。现在可应用归纳

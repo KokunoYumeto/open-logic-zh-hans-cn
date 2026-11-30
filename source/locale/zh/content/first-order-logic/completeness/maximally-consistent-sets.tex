@@ -95,13 +95,13 @@ $(!A \land !B) \in \Gamma$ 当且仅当 $!A \in \Gamma$ 且 $!B \in \Gamma$：
 
 先证正向。设 $(!A \land !B) \in \Gamma$。则
 $\Gamma \Proves !A \land !B$。由
-\tagrefs{prfSC/{fol:seq:prv:prop:provability-land-left},prfND/{fol:ntd:prv:prop:provability-land-left}},
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-land-left},prfND/{fol:ntd:ppr:prop:provability-land-left}},
 $\Gamma \Proves !A$ 且 $\Gamma \Proves !B$。再由
 \olref{prop:mcs-prov-in}，有 $!A \in \Gamma$ 且 $!B \in \Gamma$。
 
 反向设 $!A \in \Gamma$ 且 $!B \in \Gamma$。则
 $\Gamma \Proves !A$ 且 $\Gamma \Proves !B$。由
-\tagrefs{prfSC/{fol:seq:prv:prop:provability-land-right},prfND/{fol:ntd:prv:prop:provability-land-right}},
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-land-right},prfND/{fol:ntd:ppr:prop:provability-land-right}},
 $\Gamma \Proves !A \land !B$。再由 \olref{prop:mcs-prov-in}，
 $(!A \land !B) \in \Gamma$。}}
 
@@ -112,14 +112,15 @@ $(!A \lor !B) \in \Gamma$ 当且仅当 $!A \in \Gamma$ 或 $!B \in \Gamma$。
 对正向证明其逆否命题。设 $!A \notin \Gamma$ 且 $!B \notin \Gamma$；
 要证 $(!A \lor !B) \notin \Gamma$。由于 $\Gamma$ 极大一致，
 $\Gamma \cup \{!A\} \Proves \lfalse$ 且
-$\Gamma \cup \{!B\} \Proves \lfalse$。由
-\tagrefs{prfSC/{fol:seq:prv:prop:provability-lor-left},prfND/{fol:ntd:prv:prop:provability-lor-left}},
+$\Gamma \cup \{!B\} \Proves \lfalse$。此外，由 \olref{prop:mcs-either-or}，
+$\lnot !A,\lnot !B\in\Gamma$。由传递性及
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},prfND/{fol:ntd:ppr:prop:provability-lor}},
 $\Gamma \cup \{(!A \lor !B)\}$ 不一致。因此
 $(!A \lor !B) \notin \Gamma$。
 
 反向设 $!A \in \Gamma$ 或 $!B \in \Gamma$。则
 $\Gamma \Proves !A$ 或 $\Gamma \Proves !B$。由
-\tagrefs{prfSC/{fol:seq:prv:prop:provability-lor-right},prfND/{fol:ntd:prv:prop:provability-lor-right}},
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},prfND/{fol:ntd:ppr:prop:provability-lor}},
 $\Gamma \Proves !A \lor !B$。再由 \olref{prop:mcs-prov-in}，
 $(!A \lor !B) \in \Gamma$。}}
 
@@ -131,18 +132,18 @@ $!B \in \Gamma$：
 先证正向。设 $(!A \lif !B) \in \Gamma$，并反设 $!A \in \Gamma$ 且
 $!B \notin \Gamma$。此时 $\Gamma \Proves !A \lif !B$ 且
 $\Gamma \Proves !A$。由
-\tagrefs{prfSC/{fol:seq:prv:prop:provability-mp},prfND/{fol:ntd:prv:prop:provability-mp}},
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-left},prfND/{fol:ntd:ppr:prop:provability-lif-left}},
 $\Gamma \Proves !B$。再由 \olref{prop:mcs-prov-in}，$!B \in \Gamma$，
 这与 $!B \notin \Gamma$ 的假设矛盾。
 
 反向先考虑 $!A \notin \Gamma$ 的情形。由 \olref{prop:mcs-either-or}，
 $\lnot !A \in \Gamma$，故 $\Gamma \Proves \lnot !A$。由
-\tagrefs{prfSC/{fol:seq:prv:prop:provability-lif},prfND/{fol:ntd:prv:prop:provability-lif}},
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-right},prfND/{fol:ntd:ppr:prop:provability-lif-right}},
 $\Gamma \Proves !A \lif !B$。再由 \olref{prop:mcs-prov-in}，得
 $(!A \lif !B) \in \Gamma$。
 
 再考虑 $!B \in \Gamma$ 的情形。此时 $\Gamma \Proves !B$，且由
-\tagrefs{prfSC/{fol:seq:prv:prop:provability-lif},prfND/{fol:ntd:prv:prop:provability-lif}},
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-right},prfND/{fol:ntd:ppr:prop:provability-lif-right}},
 $\Gamma \Proves !A \lif !B$。由 \olref{prop:mcs-prov-in}，
 $(!A \lif !B) \in \Gamma$。}}
 \end{enumerate}

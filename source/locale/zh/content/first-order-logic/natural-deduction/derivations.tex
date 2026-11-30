@@ -14,7 +14,8 @@
 
 \begin{explain}
 我们已经说明了什么是假设，也已经给出了推理规则。自然演绎的!!^{derivation}
-由此归纳生成：每个!!{derivation}或者只是一个假设，或者由一个、两个或三个
+由此归纳生成：每个!!{derivation}或者只是一个假设，或者是无前提的正确推理的结论，
+或者由一个、两个或三个
 !!{derivation}再接上一条正确推理组成。
 \end{explain}
 
@@ -22,12 +23,13 @@
 从假设~$\Gamma$ 出发得到!!{sentence}~$!A$ 的\emph{!!{derivation}}，是满足以下条件的
 !!{sentence}有限树：
 \begin{enumerate}
-\item 树最顶端的!!{sentence}或者属于 $\Gamma$，或者由树中的某次推理!!{discharged}。
+\item 每个最顶端的!!{sentence}或者是无前提的正确推理的结论，或者是假设。
+  每个假设都属于 $\Gamma$，或由其所在分支上的某次推理!!{discharged}。
 \item 树最底端的!!{sentence}是~$!A$。
-\item 除底端句子~$!A$ 外，树中的每个!!{sentence}都是一次正确应用推理规则的前提，
-  而该规则的结论在树中恰好位于这个!!{sentence}下方。
+\item 对每个有前提的节点，其全部直接前驱节点与该节点一起构成推理规则的一次
+  正确应用，包括满足该规则的假设解除条件和特征变元条件。
 \end{enumerate}
-于是称 $!A$ 为该!!{derivation}的\emph{结论}，称 $\Gamma$ 为其!!{undischarged}假设。
+于是称 $!A$ 为该!!{derivation}的\emph{结论}，其!!{undischarged}假设都属于 $\Gamma$。
 
 若存在从~$\Gamma$ 出发得到 $!A$ 的!!{derivation}，就称 $!A$ 可从~$\Gamma$
 \emph{!!{derivable}}；用符号写作 $\Gamma \Proves !A$。若存在一个得到~$!A$ 的

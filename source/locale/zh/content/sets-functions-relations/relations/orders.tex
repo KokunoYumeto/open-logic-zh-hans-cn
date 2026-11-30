@@ -62,7 +62,7 @@ $-1\mid 1$，但 $1\neq -1$。
 $s=\emptyseq$（空序列（empty sequence）），或 $s=s'$，或
 $s=\tuple{s_1,\dots,s_n}$ 且
 $s'=\tuple{s_1,\dots,s_n,s_{n+1},\dots,s_m}$。若 $s\sqsubseteq s'$，
-也称 $s$ 是~$s'$ 的一个\emph{初始段}（initial segment）。$A^*$ 上的延伸关系是偏序，但不是
+也称 $s$ 是~$s'$ 的一个\emph{初始段}（initial segment）。$A^*$ 上的延伸关系是偏序，但一般不是
 线序。例如，若 $a\neq b$，则 $ab\not\sqsubseteq ba$ 且
 $ba\not\sqsubseteq ab$。
 \end{ex}
@@ -96,7 +96,7 @@ $R$，就能得到一个偏序。（这称为~$R$ 的\emph{自反闭包}（refle
 $R^+$ 显然自反，因为对所有 $x\in A$，都有
 $\tuple{x,x}\in\Id{A}\subseteq R^+$。
 
-为证明 $R^+$ 反对称，用反证法（proof by contradiction）假设 $R^+xy$ 和 $R^+yx$ 成立，但
+为证明 $R^+$ 反对称，用反证法假设 $R^+xy$ 和 $R^+yx$ 成立，但
 $x\neq y$。由于 $\tuple{x,y}\in R\cup\Id{A}$，而
 $\tuple{x,y}\notin\Id{A}$，必有 $\tuple{x,y}\in R$，即 $Rxy$。类似地，
 有~$Ryx$。这与 $R$ 非对称的假设矛盾。

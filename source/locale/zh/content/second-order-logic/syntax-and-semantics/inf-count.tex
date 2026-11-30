@@ -60,12 +60,13 @@ $\ran{f}\neq\Domain{M}$，则取~$s(u)=f$ 即得所需变元赋值。
 \[
 m_0,m_1,m_2,\dots
 \]
-而无重复，列举可以是有限的。这样的列举存在，当且仅当存在!!a{element}
+而无重复，列举可以是有限的。对于非空的~$M$，这样的列举存在，当且仅当存在!!a{element}
 $z\in M$ 和函数~$f\colon M\to M$，使
 $z,f(z),f(f(z)),\dots$ 恰好是~$M$ 的全部!!{element}。若列举已经给定，
 取~$z=m_0$、$f(m_k)=m_{k+1}$；若~$m_k$ 是列举中的最后一个
 !!{element}，则取~$f(m_k)=m_k$，便得到所需!!{element}与函数。反之，
-若这样的~$z,f$ 存在，则~$z,f(z),f(f(z)),\dots$ 枚举~$M$，所以
+若这样的~$z,f$ 存在，则从~$z,f(z),f(f(z)),\dots$ 中删除重复项，
+就得到~$M$ 的一个列举，所以
 $M$ 是!!{enumerable}的。可以在二阶逻辑中表达~$z,f$ 的存在，从而得到
 一个!!{sentence}：它在!!a{structure}中为真，当且仅当该
 !!{structure}是!!{enumerable}的：

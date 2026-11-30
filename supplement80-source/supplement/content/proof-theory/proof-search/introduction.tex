@@ -11,6 +11,10 @@
 
 \olsection{导论}
 
+进行证明搜索时，在应用算法或其复杂度度量前，递归地把 $\ltrue$ 展开为
+$\lnot\lfalse$，把 $!A\liff!B$ 展开为 $(!A\lif!B)\land(!B\lif!A)$。
+这些展开保持真值，所以反模型也使原始输入为假。
+
 \Log{G3c} 或 \Log{N1i} 这类!!{proof}系统的公理和推理规则，规定了哪些
 相继式树或!!{formula}树算作正确的!!{proof}。给定这样一棵相继式树或
 !!{formula}树（还可能附有额外信息，例如每一步应用哪条规则，或假设的
@@ -77,7 +81,7 @@ $\Gamma\Sequent\Delta,!A$ 或 $\Gamma\Sequent\Delta,!B$；选错后同样
 
 证明一个搜索算法不会漏证的关键思想是：若算法失败，就要能从其失败方式
 看出该相继式不可能有!!a{proof}；而证明这一点的方法，是证明该相继式
-无效。在经典一阶逻辑中，相继式 $\Gamma\Sequent\Delta$ 有效，意思是
+无效。本章讨论无等词的一阶句子组成的有限相继式。对它们而言，相继式 $\Gamma\Sequent\Delta$ 有效，意思是
 每个!!{structure}都使~$\Gamma$ 中至少一个!!{formula}为假，或使
 $\Delta$ 中至少一个!!{formula}为真。\Log{G3c} 是\emph{可靠的}，也就是
 它只!!{prove}有效相继式。这可对!!{proof}作归纳证明：公理显然有效；

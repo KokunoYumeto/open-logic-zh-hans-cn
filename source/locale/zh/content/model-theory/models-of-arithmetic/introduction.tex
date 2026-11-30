@@ -26,9 +26,10 @@ $\Struct{M}$，其论域为 $\Domain{M} = \{a\}^*$（由单个符号~$a$
 \begin{align*}
   \Assign{\Obj{0}}{M} & = \emptyset\\
   \Assign{\prime}{M}(s) & = s \concat a\\
-  \Assign{+}{M}(n, m) & = a^{n + m}\\
-  \Assign{\times}{M}(n, m) & = a^{nm}
+  \Assign{+}{M}(a^n, a^m) & = a^{n + m}\\
+  \Assign{\times}{M}(a^n, a^m) & = a^{nm}
 \end{align*}
+并令 $\Assign{<}{M} = \Setabs{\tuple{a^n,a^m}}{n<m}$。
 这两个结构在“本质上相同”：它们的区别只在于!!{element}所属的
 !!{domain}不同，而不在于解释函数使各!!{domain}中的!!{element}彼此关联
 的方式。我们称这两个
@@ -42,7 +43,7 @@ $\Struct{N}$ 同构的模型。这样的结构称为\emph{非标准的}。有趣
 \[
 \Domain{N} = \Setabs{\Value{\num{n}}{N}}{n \in \Nat},
 \]
-而非标准模型（non-standard model）并非如此：若 $\Struct{M}$ 非标准，则至少存在一个
+而 $\Th{Q}$ 的非标准模型（non-standard model）并非如此：若 $\Struct{M}$ 是 $\Th{Q}$ 的非标准模型，则至少存在一个
 $x \in \Domain{M}$，使得对每个~$n$ 都有
 $x \neq \Value{\num{n}}{M}$。
 

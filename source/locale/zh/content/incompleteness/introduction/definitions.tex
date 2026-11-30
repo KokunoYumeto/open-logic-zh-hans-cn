@@ -66,7 +66,8 @@ $\Sat{N}{!A}$，因此~$!A \in \Th{TA}$。
 指定理论~$\Gamma$ 的另一种方式，是把它指定为某个句子集~$\Gamma_0$ 所蕴涵的全部
 !!{sentence}之集。这时，$\Gamma$ 是~$\Gamma_0$ 在蕴涵下的“闭包”。只有当
 $\Gamma_0$ 被明确给出时，例如列出了~$\Gamma_0$ 的!!{element}，这样指定理论才有
-意义。至少，$\Gamma_0$ 必须是可判定的，也就是说，必须有一种可计算的检验，用来
+意义。对于这里考虑的有效公理化，我们要求 $\Gamma_0$ 是可判定的，也就是说，
+必须有一种可计算的检验，用来
 判断一个!!a{sentence}是否算作~$\Gamma_0$ 的元素。我们把~$\Gamma_0$ 中的
 !!{sentence}称为~$\Gamma$ 的\emph{公理}，并说~$\Gamma$ 由~$\Gamma_0$
 \emph{公理化}。
@@ -91,7 +92,7 @@ $\Gamma_0$ 被明确给出时，例如列出了~$\Gamma_0$ 的!!{element}，这�
 & \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]] \tag{$!Q_7$}\\
 & \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y]])]] \tag{$!Q_8$}
 \end{align*}
-!!{sentence}集~$\{!Q_1, \dots, !Q_8\}$ 是~$\Th{Q}$ 的公理，因此~$\Th{Q}$ 由这些
+!!{sentence}~$!Q_1, \dots, !Q_8$ 是~$\Th{Q}$ 的公理，因此~$\Th{Q}$ 由这些
 公理所蕴涵的全部!!{sentence}组成：
 \[
 \Th{Q} = \Setabs{!A}{\{!Q_1, \dots, !Q_8\} \Entails !A}.

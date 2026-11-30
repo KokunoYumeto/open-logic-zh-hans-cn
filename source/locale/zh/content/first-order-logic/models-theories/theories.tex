@@ -19,9 +19,10 @@
 & \lforall[x][\lforall[y][\lforall[z][((x < y
       \land y < z) \lif x < z)]]] \quad \}
 \end{align*}
-它完全刻画了预期的!!{structure}：每个严格线性序都是这个公理系统的模型；
-反过来，如果~$R$ 是集合~$X$ 上的线性序，那么满足 $\Domain M = X$ 且
-$\Assign{<}{M} = R$ 的结构~$\Struct M$ 就是这个理论的模型。
+它完全刻画了预期的!!{structure}：如果~$R$ 是非空集合~$X$ 上的严格线性序，
+那么满足 $\Domain M = X$ 且 $\Assign{<}{M} = R$ 的结构~$\Struct M$
+就是这个理论的模型。反过来，如果~$\Struct M$ 是这个理论的模型，那么
+$\Assign{<}{M}$ 就是~$\Domain M$ 上的严格线性序。
 \end{ex}
 
 \begin{ex}
@@ -51,7 +52,7 @@ $\Assign{<}{M} = R$ 的结构~$\Struct M$ 就是这个理论的模型。
 由于后一种形式的句子有无限多个，这个公理系统是无限的。后一种形式称为
 \emph{归纳模式}（induction schema）。（严格说来，归纳模式比这里所说的还要复杂一些。）
 
-最后一条公理是~$<$ 的一个\emph{显式定义}（explicit definition）。
+归纳模式之前的最后一条公理是~$<$ 的一个\emph{显式定义}（explicit definition）。
 \end{ex}
 
 \begin{ex}
@@ -69,7 +70,7 @@ $\Assign{<}{M} = R$ 的结构~$\Struct M$ 就是这个理论的模型。
 (\eq[u][x] \lor \eq[u][y]))]]]]\\
 & \lforall[x][\lexists[y][\lforall[z][(z \in y \liff \lexists[u][(z \in
         u \land u \in x)])]]]\\
-\intertext{以及所有具有下列形式的句子：} &
+\intertext{以及下列形式的所有公式的全称闭包，其中 $x$ 不在 $!A(y)$ 中出现：} &
 \lexists[x][\lforall[y][(y \in x \liff !A(y))]]
 \end{align*}
 第一条公理说存在一个没有!!{element}的集合（即~$\emptyset$ 存在）；第二条

@@ -113,7 +113,7 @@ $(!A \lif !B) \land (!B \lif !A)$ 的缩写。证明下列规则
 \BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
 \DisplayProof
 \end{enumerate}
-在 (a)~\Log{G1c} 与 (b)~\Log{G3c} 中均可导出。
+在~\Log{G1c} 中均可导出。在~\Log{G3c} 中，证明右规则可导出，而两条规则均可容许。
 \end{prob}
 
 
@@ -126,7 +126,7 @@ $(!A \lif !B) \land (!B \lif !A)$ 的缩写。证明下列规则
 \DisplayProof
 \]
 在~\Log{G3c} 中可容许。证明思路很简单：设前提
-$\Gamma \Sequent \Delta$ 在~\Log{G3c} 中有!!a{proof}~$\pi$。在~$\pi$
+$\Gamma \Sequent \Delta$ 在~\Log{G3c} 中有!!a{proof}~$\pi$。先在不改变高度的情况下重命名~$\pi$ 的特征变元，使它们均不在~$!A$ 中出现。在~$\pi$
 的每个相继式后件中都加入!!{formula}~$!A$。公理仍是公理，正确的推理仍是
 正确的推理；新!!{proof}的终相继式为 $\Gamma \Sequent \Delta,!A$。
 
@@ -189,7 +189,7 @@ $\pheight{\pi}=\pheight{\pi_1}$，但定义并不要求等号成立。
   $\Gamma \Sequent \Delta,!A$ 有一个满足 $\pheight{\pi'}=n$ 的
   \Log{G3c}-!!{proof}~$\pi'$。对~$n$ 作归纳。若 $n=0$，则 $\pi$ 就是
   公理 $\Gamma \Sequent \Delta$（即某个原子式 $!C$ 同时出现于 $\Gamma$
-  与~$\Delta$ 中），而 $\Gamma \Sequent \Delta,!A$ 也同样是公理。若
+  与~$\Delta$ 中，或者 $\Gamma$ 中出现 $\lfalse$），而 $\Gamma \Sequent \Delta,!A$ 也同样是公理。若
   $n=\pheight{\pi}>0$，则!!{proof}~$\pi$ 有最后一步推理。按所用规则分类。
   这里只给出一个例子：设最后一步推理为 $\RightR{\land}$。于是
   $\Delta=\Delta',!B\land !C$，而最后一步推理的直接子!!{proof}

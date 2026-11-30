@@ -11,7 +11,7 @@
 \olsection{\L ukasiewicz 逻辑}
 
 最早发表并得到充分展开的多值逻辑方案之一，是波兰哲学家
-Jan \L ukasiewicz 于~1921 年提出的。\L ukasiewicz 的动机来自
+Jan \L ukasiewicz 于~1920 年提出的。\L ukasiewicz 的动机来自
 亚里士多德的海战问题：\emph{今天}看来，“明天将发生一场海战”这句话既不为真，
 也不为假，因为它的真值尚未确定。\L ukasiewicz 主张为这类“未来偶然”句
 引入第三个真值（third truth value）。
@@ -61,11 +61,10 @@ $!A\lif !A$。因此，他规定~$\tf{\lif}(\Undef,\Undef)=\True$。
 \begin{defn}\ollabel{def:lukasiewicz}
 三值~\L ukasiewicz 逻辑（Łukasiewicz logic）由下列矩阵定义：
 \begin{enumerate}
-  \item 含有 $\lfalse$、$\lnot$、$\land$、$\lor$ 和~$\lif$ 的标准命题语言
-  $\Lang L_0$。
+  \item 只含~$\lnot$、$\land$、$\lor$ 和~$\lif$ 的~$\Lang L_0$ 子语言。
   \item 真值集合~$V=\{\True,\Undef,\False\}$。
   \item $\True$ 是唯一的指定真值，即~$V^+=\{\True\}$。
-  \item 对~$\lfalse$，有~$\tf{\lfalse}=\False$。其余真值函数由下表给出：
+  \item 真值函数由下表给出：
   \begin{center}
     \begin{tabular}{c|c} 
       $\tf{\lnot}$ & \\ 
@@ -220,9 +219,9 @@ $p\land\lnot p$ 都不可能成为真。因此，即使它目前尚未确定（�
 也应当算作不可能；换言之，$\lnot\Diamond(p\land\lnot p)$ 应当是重言式。
 然而，若~$\pAssign{v}(p)=\Undef$，则
 \[
-  \pValue{v}(\lnot\Diamond(p\land\lnot p))[\LogLuk[3]]=\Undef.
+  \pValue{v}(\lnot\Diamond(p\land\lnot p))[\LogLuk[3]]=\False.
 \]
-\L ukasiewicz 正确地看到，仅有两个真值不足以容纳可能性与必然性等模态区别；
+\L ukasiewicz 正确地看到，使用真值函数式模态算子时，仅有两个真值不足以容纳可能性与必然性等模态区别；
 但只增加第三个真值同样不够。
 
 \end{document}

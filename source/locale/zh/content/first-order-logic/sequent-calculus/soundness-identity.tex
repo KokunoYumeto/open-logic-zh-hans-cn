@@ -19,7 +19,7 @@
 ~$\Struct M$，都有 $\Sat{M}{\eq[t][t]}$。（注意，假定项 $t$ 是闭项，也就是
 不含变元，所以变元指派无关紧要。）
 
-假设一项!!{derivation}的最后一次推理是 $=$。此时前提是
+假设一项!!{derivation}的最后一次推理是第一条 $=$ 规则。此时前提是
 $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_1)$，结论是
 $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_2)$。任取!!{structure}
 ~$\Struct M$。要证明结论有效，即若 $\Sat{M}{\eq[t_1][t_2]}$ 且
@@ -36,6 +36,7 @@ $\Sat{M}{!A(x)}[s]$。又因 $\Sat{M}{\eq[t_1][t_2]}$，有
 $\Value{t_1}{M} = \Value{t_2}{M}$，从而 $s(x) = \Value{t_2}{M}$。再次应用
 \olref[syn][ext]{prop:ext-formulas}，得到 $\Sat{M}{!A(t_2)}[s]$。最后由
 \olref[syn][ass]{prop:sentence-sat-true}，得到 $\Sat{M}{!A(t_2)}$。
+第二条 $=$ 规则也由同一等价关系处理，只须交换 $t_1$ 与 $t_2$。
 \end{proof}
 
 \end{document}

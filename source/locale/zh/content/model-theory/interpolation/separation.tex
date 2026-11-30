@@ -10,11 +10,11 @@
 
 \olsection{\printtoken{P}{sentence}的分离}
 
-在证明插值定理之前，需要先作一些准备。$!A$ 与 $!B$ 的插值式是一个
+在证明插值定理之前，需要先作一些准备。$!A$ 与 $!B$ 的插值式是它们共同语言中的一个
 !!a{sentence}~$!C$，满足 $!A \Entails !C$ 且 $!C \Entails !B$。
 由逆否，后一条件成立当且仅当 $\lnot !B \Entails \lnot !C$。具有此性质的
 !!^a{sentence}~$!C$ 称为\emph{分离}（separate） $!A$ 与 $\lnot !B$。因此，寻找
-$!A$ 与 $!B$ 的插值式，等价于寻找一个分离 $!A$ 与 $\lnot !B$ 的
+$!A$ 与 $!B$ 的插值式，等价于在它们的共同语言中寻找一个分离 $!A$ 与 $\lnot !B$ 的
 !!a{sentence}。一如往常，考察一个推广会很有用：用一个句子分离两个
 !!{sentence}\emph{集}。
 
@@ -55,7 +55,7 @@ $\Lang{L}'_0$。若 $\Gamma$ 与 $\Delta$ 在 $\Lang{L}_0$ 中不可分离，
 则对某个 $!C \in \Lang{L}_0$，有
 $\Gamma \Entails \Subst{!C}{c}{x}$ 且
 $\Delta \Entails \lnot \Subst{!C}{c}{x}$（其中~$c$ 是一个新
-!!{constant}；$!C$ 含有不止一个这种新!!{constant}的情形类似）。
+!!{constant}；分离句子含有不止一个这种新!!{constant}的情形类似）。
 由紧致性，存在 $\Gamma$ 的\emph{有限}子集~$\Gamma_0$ 与
 $\Delta$ 的\emph{有限}子集~$\Delta_0$，使得
 $\Gamma_0 \Entails \Subst{!C}{c}{x}$ 且

@@ -20,10 +20,13 @@
 \end{defn}
 
 \begin{defn}[量词规则]
-\item 若 $!B \lif !A(a)$ 已在!!{derivation}中出现，且 $a$ 不出现在~$\Gamma$ 或
-  ~$!B$ 中，则 $!B \lif \lforall[x][!A(x)]$ 是正确的推理步骤。
-\item 若 $!A(a) \lif !B$ 已在!!{derivation}中出现，且 $a$ 不出现在~$\Gamma$ 或
-  ~$!B$ 中，则 $\lexists[x][!A(x)] \lif !B$ 是正确的推理步骤。
+这里 $a$ 是常元，$\Gamma$ 是为见证可推导性而选择的有限前提集。
+\begin{enumerate}
+\item 若 $!B \lif !A(a)$ 已在!!{derivation}中出现，且 $a$ 不出现在~$\Gamma$、
+  $!B$ 或~$!A(x)$ 中，则 $!B \lif \lforall[x][!A(x)]$ 是正确的推理步骤。
+\item 若 $!A(a) \lif !B$ 已在!!{derivation}中出现，且 $a$ 不出现在~$\Gamma$、
+  $!B$ 或~$!A(x)$ 中，则 $\lexists[x][!A(x)] \lif !B$ 是正确的推理步骤。
+\end{enumerate}
 \end{defn}
 
 这两条规则都简记为“\QR”。

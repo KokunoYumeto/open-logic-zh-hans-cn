@@ -14,9 +14,9 @@
 前述归约转换与置换转换也可直接为系统 \Log{tN2ip} 和 \Log{tN3ip} 定义。
 在系统 \Log{tN3ip} 中，lambda 项~$N$ 相对于语境~$\Gamma$ 的类型定义为
 !!{formula}~$!A$，其中 $\Gamma \Sequent N : !A$ 在 \Log{tN3ip} 中有
-!!a{proof}。lambda 项的 $\beta$-归约规则与!!{proof}的归约转换和
-置换转换完全对应，由此得到一个重要结论：lambda 项相对于语境~$\Gamma$ 的
-类型在 $\beta$-转换后保持不变。这一性质称为\emph{类型保持}（type preservation）。
+!!a{proof}。所声明的项转换关系对应于相应证明转换。因此，项相对于
+$\Gamma$ 的类型在这些转换下保持不变，特别是在其 beta 归约子关系下
+保持不变。这一性质称为\emph{类型保持}（type preservation）。
 
 \begin{prop}
 若 $N$ 相对于 $\Gamma$ 的类型为~$!A$，且 $N \redone N'$，则 $N'$ 相对于
@@ -79,8 +79,10 @@ $\Gamma$ 的类型也为~$!A$。
   \end{multline*}
   右侧!!{proof}的证明项仍恰是对左侧!!{proof}的证明项施行
   $\beta$-归约所得的结果。当然，还须对~$\delta_2$ 的高度作归纳来仔细验证：
-  在~$\delta_2$ 中，以 $\Gamma \Sequent M:!B_1$ 的!!{proof}~$\delta_3$
-  替换所有形如 $\Gamma' \Sequent x:!B_1$ 的公理，确实得到
+  先给抽象的绑定变量~$x$ 及中间各绑定位置改名，使其对~$\Gamma$ 和~$M$
+  都是全新的。把~$\delta_2$ 中每个公理 $\Gamma'\Sequent x:!B_1$ 替换为
+  一个从~$\Gamma$ 弱化到 $\Gamma'\setminus\{x:!B_1\}$ 的~$\delta_3$ 复制件，
+  并从所有受影响的语境中删除 $x:!B_1$，确实得到
   $\Gamma \Sequent \Subst{N}{M}{x} : !B_2$ 的!!a{proof}
   $\Subst{\delta_2}{\delta_3}{x:!B_1}$。
 \end{proof}
@@ -92,9 +94,9 @@ $\Gamma$ 的类型也为~$!A$。
 $\Gamma' \Sequent M:!B$）。若以 $M$ 的收缩式替换 $M$ 而有
 $N \redone N'$，则对~$\delta$ 施行相应归约的结果是
 $\Gamma \Sequent N' : !A$ 的!!a{proof}。因此，每个不是范式的 lambda 项
-都能 $\beta$-归约到另一个项。这一性质称为\emph{进展性}（progress）。
+都能施行一个项转换步骤而得到另一个项。这一性质称为\emph{进展性}（progress）。
 
-进展性与类型保持共同保证，lambda 项的 $\beta$-归约绝不会“卡住”：若一项
+进展性与类型保持共同保证，lambda 项的所声明转换绝不会“卡住”：若一项
 类型良好且不是范式，它就能归约到另一个类型良好的项（并且类型相同）。
 
 \end{document}

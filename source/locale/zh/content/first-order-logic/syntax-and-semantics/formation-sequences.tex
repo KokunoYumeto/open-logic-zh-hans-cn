@@ -160,8 +160,7 @@ $\Frm[L]$ 是所有满足如下条件的 $\Lang L$-符号串~$!A$ 组成的集�
 反向包含。
 
 假设 $!A$ 有形成序列 $\tuple{!A_0,\dotsc,!A_n}$。证明
-$!A \in \Frm[L]$，方法是对~$n$ 作强归纳。归纳假设是：每个具有长度
-$m < n$ 的形成序列的符号串
+$!A \in \Frm[L]$，方法是对~$n$ 作强归纳。归纳假设是：每个具有形成序列 $\tuple{!B_0,\dotsc,!B_m}$ 且 $m < n$ 的符号串
 都属于 $\Frm[L]$。按形成序列的定义，要么 $!A \ident !A_n$ 是原子的，
 要么必存在 $j,k < n$，使下列情形之一成立：
 \begin{enumerate}
@@ -179,7 +178,7 @@ $!A \ident (!A_j \land !A_k)$。由
 \olref[fol][syn][fseq]{lem:fseq-init},
 $\tuple{!A_0,\dotsc,!A_j}$ 和 $\tuple{!A_0,\dotsc,!A_k}$ 分别是
 $!A_j$ 和~$!A_k$ 的形成序列。由于它们是~$!A$ 的形成序列的真初始子序列，
-二者长度都小于~$n$。所以由归纳假设，$!A_j$ 和~$!A_k$ 都属于~$\Frm[L]$；
+二者的末尾下标都小于~$n$。所以由归纳假设，$!A_j$ 和~$!A_k$ 都属于~$\Frm[L]$；
 再由!!a{formula}的定义，$(!A_j \land !A_k)$ 也属于其中。其他情形同理。
 \end{proof}
 

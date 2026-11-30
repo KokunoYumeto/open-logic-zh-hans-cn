@@ -29,7 +29,8 @@ $(g(x))y=f_x(y)=x+y$。这样，一元函数~$g$ 就能完成二元加法函数�
 若要定义一个接受两个自变量并返回第一个自变量的函数，可以写
 $\lambd[x][\lambd[y][x]]$；按字面看，它是一个接受自变量~$x$ 并返回函数
 $\lambd[y][x]$ 的函数。函数~$\lambd[y][x]$ 再接受一个自变量~$y$，但将它
-丢弃并始终返回~$x$。把~$\lambd[x][\lambd[y][x]]$ 应用于两个自变量，会得到：
+丢弃并始终返回~$x$。必要时先重命名约束变元，使~$y$ 不在~$M$ 中自由出现。
+把~$\lambd[x][\lambd[y][x]]$ 应用于两个自变量，会得到：
 \begin{align*}
   (\lambd[x][\lambd[y][x]])MN
   \bredone & (\lambd[y][M])N \\
@@ -38,7 +39,8 @@ $\lambd[y][x]$ 的函数。函数~$\lambd[y][x]$ 再接受一个自变量~$y$，
 
 一般地，要写出由某个项~$N$ 定义、参数为~$x_1,\dots,x_n$ 的函数，可以写成
 $\lambd[x_1][\lambd[x_2][\ldots\lambd[x_n][N]]]$。把~$n$ 个自变量应用于它，
-就得到：
+先在必要时重命名约束变元，使各~$x_i$ 两两不同，且均不在任何~$M_j$
+中自由出现。然后得到：
 \begin{multline*}
   (\lambd[x_1][\lambd[x_2][\ldots\lambd[x_n][N]]]) M_1 \dots M_n \bredone\\
   \begin{aligned}

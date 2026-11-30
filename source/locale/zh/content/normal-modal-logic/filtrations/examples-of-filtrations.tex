@@ -11,8 +11,8 @@
 \olsection{过滤的例子}
 
 我们还没有证明过滤确实存在。但事实上，对任意模型~$\mModel{M}$，
-$\mModel{M}$ 通过~$\Gamma$ 的过滤有许多个。下面特别考察其中两个：
-最细过滤（finest filtration）和最粗过滤（coarsest filtration）。同一模型的不同过滤只会在可达关系上不同
+$\mModel{M}$ 通过~$\Gamma$ 至少有一个过滤。下面给出两种极端构造：
+最细过滤（finest filtration）和最粗过滤（coarsest filtration），二者可能重合。同一模型的不同过滤只会在可达关系上不同
 （\olref[fil]{defn:filtration} 已直接规定了~$W^*$ 和~$V^*$）。
 最细过滤使相互可达的世界对尽可能少，最粗过滤则使它们尽可能多。
 
@@ -129,8 +129,10 @@ $\mModel{M}$ 通过~$\Gamma$ 的过滤有许多个。下面特别考察其中两
     \ollabel{fig:ex-filtration}
   \end{figure}
   
-  现在令~$\Gamma$ 为~$\Box p\lif p$ 的子!!{formula}集，即
-  $\{p,\Box p,\Box p\lif p\}$。$p$ 恰好在偶数处为真，
+  现在先展开定义联结词，再令~$\Gamma$ 为~$\Box p\lif p$ 的子!!{formula}集。
+  当~$\Box$ 和~$\lif$ 为原始联结词时，该集合是~$\{p,\Box p,\Box p\lif p\}$。
+  其他表示中的额外子公式依赖于~$p$ 与~$\Box p$ 的相同真值，因此下述类不变。
+  $p$ 恰好在偶数处为真，
   $\Box p$ 恰好在奇数处为真，故 $\Box p\lif p$ 恰好在偶数处为真。
   换言之，每个奇数都使~$\Box p$ 为真，而使~$p$ 与
   $\Box p\lif p$ 为假；每个偶数都使~$p$ 与 $\Box p\lif p$ 为真，
@@ -146,7 +148,9 @@ $\mModel{M}$ 通过~$\Gamma$ 的过滤有许多个。下面特别考察其中两
   $[3]=[1]$。它不能包含 $\tuple{[1],[1]}$：否则便有
   $R^*[1][1]$，同时 $\mSat{M}{\Box p}[1]$ 而
   $\mSat/{M}{p}[1]$，这与
-  \olref[fil]{defn:filtration-R2} 矛盾。至于
+  \iftag{prvBox}{\olref[fil]{defn:filtration-R2}}{\olref[fil]{defn:filtration-R3}
+  应用于~$\Diamond\lnot p$：$\lnot p$ 在~$1$ 处为真，但~$\Diamond\lnot p$
+  在那里为假} 矛盾。至于
   $R^*[2][2]$，没有条件要求它成立，也没有条件排除它。因此，
   $\mModel{M}$ 恰有两个可能的过滤，分别对应以下两个可达关系：
   \[

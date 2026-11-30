@@ -19,17 +19,19 @@
 \sFmla{\True}{!A} \text{ 或 } \sFmla{\False}{!A}.
 \]
 !!{tableau}由排成向下分支树的!!{signed formula}组成。它以若干
-\emph{假设}开始，随后列出通过某条推理规则从上方某个!!{signed formula}
-得到的!!{signed formula}。每条规则允许我们在一个分支的末端添加一个或多个
+\emph{假设}开始，随后在分支上完整地应用推理规则，使用该分支上已有的
+所需!!{signed formula}（\Cut{} 不需要前提\iftag{FOL}{，!!{identity}的自反性规则也不需要前提，
+而!!{identity}的代入规则需要两个前提}{}）。每条规则允许我们在一个分支的末端添加一个或多个
 !!{signed formula}，或者并排添加两个!!{signed formula}；后一种情况下，一个
 分支裂成两个，新增的两个!!{signed formula}分别构成两个分支的末端。
 
-对复杂!!{signed formula}应用规则，会添加以其直接子!!{formula}\iftag{notFOL}{（immediate subformula）}{}构成的
-!!{signed formula}。规则总是成对出现，两个符号各有一条。例如，
+命题联结词规则\iftag{notFOL}{（connective rule）}{}添加以其主公式\iftag{notFOL}{（principal formula）}{}的直接子!!{formula}\iftag{notFOL}{（immediate subformula）}{}构成的
+!!{signed formula}。\iftag{FOL}{量词规则添加其量化矩阵的适当代入实例（substitution instance）。}{}
+这些规则成对出现，两个符号各有一条。例如，
 $\TRule{\True}{\land}$ 规则适用于 $\sFmla{\True}{!A \land !B}$，允许在任何
 包含 $\sFmla{\True}{!A \land !B}$ 的分支末端同时添加两个!!{signed formula}
 $\sFmla{\True}{!A}$ 和~$\sFmla{\True}{!B}$；规则
-$\TRule{\False}{!A \land !B}$ 则允许并排添加 $\sFmla{\False}{!A}$ 和
+$\TRule{\False}{\land}$ 则允许并排添加 $\sFmla{\False}{!A}$ 和
 $\sFmla{\False}{!B}$，从而使一个分支裂成两个。如果!!{tableau}的每个分支都
 包含一对相互匹配的!!{signed formula} $\sFmla{\True}{!A}$ 和
 $\sFmla{\False}{!A}$，就称它是闭合的。
@@ -45,8 +47,8 @@ $\sFmla{\False}{!A}$，就称它是闭合的。
   [\sFmla{\False}{(\formula{A} \land \formula{B}) \lif \formula{A}}, just = \TAss
     [\sFmla{\True}{\formula{A} \land \formula{B}}, just = {\TRule{\False}{\lif}[1]}
       [\sFmla{\False}{\formula{A}}, just = {\TRule{\False}{\lif}[1]}
-        [\sFmla{\True}{\formula{A}}, just = {\TRule{\True}{\lif}[2]}
-          [\sFmla{\True}{\formula{B}}, just = {\TRule{\True}{\lif}[2]}, close]
+        [\sFmla{\True}{\formula{A}}, just = {\TRule{\True}{\land}[2]}
+          [\sFmla{\True}{\formula{B}}, just = {\TRule{\True}{\land}[2]}, close]
         ]
       ]
     ]
@@ -66,9 +68,9 @@ $\sFmla{\False}{!A}$，就称它是闭合的。
 由于!!{tableau}具有这种系统性，它们也很适合由计算机实现。然而，
 !!{tableau}往往难以阅读，它与证明之间的联系有时也不容易看出。这种方法相当
 一般，许多不同的逻辑都有!!{tableau}系统。!!^{tableau}还能帮助我们找到满足
-给定!!{sentence}（集合）的!!{structure}：如果该集合可满足，它就不会有闭合
+给定!!{sentence}（集合）的\iftag{FOL}{!!{structure}}{!!{valuation}}：如果该集合可满足，它就不会有闭合
 !!{tableau}；也就是说，任何!!{tableau}都会有开放分支\iftag{notFOL}{（open branch）}{}。只要在一条开放分支上
-应用了所有可应用的规则，就可以从该分支“读出”一个满足它的!!{structure}。
+应用了所有可应用的规则，就可以从该分支“读出”一个满足它的\iftag{FOL}{!!{structure}}{!!{valuation}}。
 !!{tableau}与相继式演算也有非常密切的联系：实质上，闭合!!{tableau}就是倒写
 并压缩了的相继式演算!!{derivation}。
 

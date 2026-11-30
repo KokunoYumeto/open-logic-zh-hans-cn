@@ -1,5 +1,5 @@
-% Part: computability
-% Chapter: machines-computations
+% Part: turing-machines
+% Chapter: undecidability
 % Section: halting-problem
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -57,7 +57,7 @@ s(e) =
 
 \begin{proof}
 反设函数~$s$ 是图灵可计算的。于是存在一台计算~$s$ 的图灵机~$S$。不失一般性，
-可以假设~$S$ 停机时扫描第一个方格（也就是说，$S$ 是规范的）。把这台机器
+可以假设~$S$ 是规范的。特别地，它停机时扫描~$1$ 号方格。把这台机器
 “接到”另一台机器~$J$ 上：如果~$J$ 以输入~$0$ 启动，它就停机（也就是在初始
 状态下扫描纸带端符号右侧方格时读到~$\TMblank$，便停机）；否则它会不断向右
 游走，永不停机。连接~$S$ 与~$J$ 所得的机器~$S\frown J$ 是一台图灵机，所以

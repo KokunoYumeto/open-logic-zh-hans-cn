@@ -1,5 +1,5 @@
 % Part: second-order-logic
-% Chapter: sol-and-sets
+% Chapter: sol-and-set-theory
 % Section: comparing-sets
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -42,13 +42,13 @@
 
 \begin{prop}
 公式
-\[
+\begin{multline*}
 \lexists[u][(
-  \lforall[x][(X(x)\lif Y(u(x)))]\land
+  \lforall[x][(X(x)\lif Y(u(x)))]\land{}\\
   \lforall[x][\lforall[y][(
     (X(x)\land X(y)\land\eq[u(x)][u(y)])
     \lif\eq[x][y])]])]
-\]
+\end{multline*}
 定义“不大于”关系。
 \end{prop}
 

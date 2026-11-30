@@ -21,7 +21,7 @@
 \begin{proof}
 为说明 $K_0$ 可计算枚举，注意它是下列函数~$f$ 的定义域：
 \[
-f(z)=\umin{y}{(\len{z}=2\land T((z)_0,(z)_1,y))}.
+f(z)=\umin{y}{(z=\tuple{(z)_0,(z)_1}\land T((z)_0,(z)_1,y))}.
 \]
 事实上，若 $\cfind{e}(x)$ 有定义，则 $f(\tuple{e,x})$ 会找到一列停机
 计算记录；若 $\cfind{e}(x)$ 无定义，则 $f(\tuple{e,x})$ 也无定义；若

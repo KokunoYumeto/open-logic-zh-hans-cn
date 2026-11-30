@@ -17,7 +17,7 @@ $\Lang{L}$ 有限。再设存在 $n \in \Nat$，使任意两个!!{structure}
 $\Struct{M}$ 与 $\Struct{N}$ 都满足：若 $\Struct{M} \equiv_n
 \Struct{N}$ 且 $\Struct{M} \models_L !E$，则
 $\Struct{N} \models_L !E$。那么 $!E$ 等价于一个一阶!!{sentence}；即存在
-一阶!!{sentence}~$!D$，使 $\Mod(L){!E}=\Mod(L){!D}$。
+一阶!!{sentence}~$!D$，使 $\Mod(L){!E}=\Mod(F){!D}$。
 \end{lem}
 
 \begin{proof}
@@ -37,15 +37,15 @@ $\Struct{N} \equiv_n \Struct{M}$。再令
 由于可能出现的 $!D_{\Struct{M}}$ 在逻辑等价意义下只有有限多个，这也是
 有限析取。
 
-由此得到 $\Mod(L){!E}=\Mod(L){!D}$。事实上，若
-$\Struct{N}\models_L !D$，则对某个满足
+由此得到 $\Mod(L){!E}=\Mod(F){!D}$。事实上，若
+$\Struct{N}\models !D$，则对某个满足
 $\Struct{M}\models_L !E$ 的 $\Struct{M}$，有
 $\Struct{N}\models !D_{\Struct{M}}$，从而
 $\Struct{N}\equiv_n\Struct{M}$；由引理的假设，
 $\Struct{N}\models_L !E$。反过来，若
 $\Struct{N}\models_L !E$，则 $!D_{\Struct{N}}$ 是 $!D$ 的一个析取项；
 又因 $\Struct{N}\models !D_{\Struct{N}}$，故
-$\Struct{N}\models_L !D$。
+$\Struct{N}\models !D$。
 \end{proof}
 
 \begin{thm}[Lindstr\"om 定理]
@@ -82,10 +82,13 @@ $\Struct{M}$ 的扩张；其!!{domain}是
 $\Domain{M}\cup\Domain{M}^{<\omega}$，扩张后的!!{language}含有表示拼接
 的谓词 $P$ 与~$Q$。
 
-对 $\Struct{N}_n$ 同样选取副本，并定义 $\Struct{N}$ 与
-$\Struct{N}^*$。现在令 $\Struct{A}$ 为如下!!{structure}：其!!{domain}
+使用同一个配对子序列，对 $\Struct{N}_n$ 同样选取副本，并定义 $\Struct{N}$ 与
+$\Struct{N}^*$。与前一证明一样，对元素、序列和指标分别取带有不同标记的
+互不相交副本；分量是相应语言约化的子结构，在比较时恢复原来的命名。
+现在令 $\Struct{A}$ 为如下!!{structure}：其!!{domain}
 包含 $\Struct{M}^*$ 与 $\Struct{N}^*$ 的!!{domain}，还包含带自然次序
-$\leq$ 的自然数~$\Nat$。它的!!{language}增添若干谓词，分别
+$\leq$ 的自然数~$\Nat$。它的!!{language}由两侧互不相交的重命名后的~$\Lang{L}$
+副本组成，并增添若干谓词，分别
 表示 $\Domain{M}$、$\Domain{N}$、$\Domain{M}^{<\omega}$ 与
 $\Domain{N}^{<\omega}$，并按下式编码 $\Struct{M}_n$、
 $\Struct{N}_n$ 及其有限序列的!!{domain}：
@@ -95,18 +98,21 @@ $\Struct{N}_n$ 及其有限序列的!!{domain}：
   \Domain{M_n}^{<\omega} & = \Setabs{a \in \Domain{M}^{<\omega}}{R(a,n)}; &
   \Domain{N_n}^{<\omega} & = \Setabs{a \in \Domain{N}^{<\omega}}{S(a,n)}.
 \end{align*}
-!!{structure}~$\Struct{A}$ 还带有三元关系~$J$，使
-$J(n,\mathbf{a},\mathbf{b})$ 成立，当且仅当
-$I_n(\mathbf{a},\mathbf{b})$ 成立。
+!!{structure}~$\Struct{A}$ 还带有四元关系~$J$，使
+$J(m,n,\mathbf{a},\mathbf{b})$ 成立，当且仅当 $\mathbf{a}$ 与
+$\mathbf{b}$ 分别是 $\Domain{M_m}$ 与 $\Domain{N_m}$ 中!!{element}的序列，
+且 $I_n(\mathbf{a},\mathbf{b})$ 对 $\Struct{M}_m$ 与 $\Struct{N}_m$ 成立。
 
 利用正规性的相对化性质、布尔性质以及它对一阶逻辑的包含关系，可以在
 由 $R$、$S$、$J$ 等扩充的!!{language}中写出一个
 $L$-!!{sentence}~$!D$。它断言：$\leq$ 是有首元而无末元的离散线性序；
+对每个指标~$m$，都有 $J(m,m,\emptyseq,\emptyseq)$；
 对序中的每个~$n$，都有
 $\Struct{M}_n\models_L !E$、
-$\Struct{N}_n\not\models_L !E$；并且
-$J(n,\mathbf{a},\mathbf{b})$ 成立，当且仅当
-$I_n(\mathbf{a},\mathbf{b})$ 成立。
+$\Struct{N}_n\not\models_L !E$；并且对序中的每个~$n$ 和每个~$m$，
+$J(m,n,\mathbf{a},\mathbf{b})$ 编码固定的 $\Struct{M}_m$、$\Struct{N}_m$
+这一对结构在首个秩和后继秩处的条件。要求这些元组在每个秩处都在该对
+结构中满足相同的原子!!{formula}。
 
 为明确运用紧致性质，向语言加入常元~$c$，并考虑句子集
 \[
@@ -116,7 +122,7 @@ $I_n(\mathbf{a},\mathbf{b})$ 成立。
 都可在 $\Struct{A}$ 的某个扩张中满足：只须把~$c$ 解释为充分大的自然数。
 由紧致性质，$\Gamma$ 有模型 $\Struct{A}^*$；令~$n^*$ 为其中~$c$ 的
 解释，则 $n^*$ 大于每个标准位置，因而是非标准元素。特别地，
-$\Struct{A}^*$ 含有子!!{structure}
+$\Struct{A}^*$ 含有分量约化
 $\Struct{M_{n^*}}$ 与 $\Struct{N_{n^*}}$，满足
 $\Struct{M_{n^*}}\models_L !E$ 而
 $\Struct{N_{n^*}}\not\models_L !E$。
@@ -127,7 +133,7 @@ $k$ 时，令
 \[
 \tuple{\mathbf{a},\mathbf{b}}\in\mathcal{I}
 \quad\text{当且仅当}\quad
-J(n^*-k,\mathbf{a},\mathbf{b}).
+J(n^*,n^*-k,\mathbf{a},\mathbf{b}).
 \]
 由于 $n^*$ 非标准，对每个标准~$k$ 都有 $n^*-k>0$；$J$ 所编码的往返
 条件遂表明 $\mathcal{I}$ 见证

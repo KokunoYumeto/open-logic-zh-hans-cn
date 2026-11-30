@@ -10,8 +10,8 @@
 
 \olsection{归约}
 
-在自然演绎!!{derivation}中，一条!!a{introduction}规则后紧接一条
-!!a{elimination}规则，就构成可以“归约”的绕行。例如，\Intro{\land} 后接
+在自然演绎!!{derivation}中，若某条引入规则的结论立即用作相应消去规则
+的主前提，就构成可以“归约”的绕行。例如，\Intro{\land} 后接
 \Elim{\land} 时，二者会“相消”：\Elim{\land} 的结论总是
 \Intro{\land} 所产生合取的一个合取项，而 \Intro{\land} 的两个前提恰是这两个
 合取项。因此，若需要任一合取项的!!a{derivation}，可以直接使用相应
@@ -42,7 +42,7 @@
 的证明项，$N_2$ 是~$\delta_2$ 的证明项，则左侧证明的证明项一步归约到右侧
 证明的证明项：
 \[
-  \proj{i}{\pair{N_1}{N_2}} \redone N_i
+  \proj{i}{\pair{N_1}{N_2}} \redone[\beta] N_i
 \]
 在有类型 lambda 演算中，这就是积类型的~$\beta$-归约规则。
 
@@ -51,7 +51,15 @@
 \emph{可约式}，右侧的项称为\emph{收缩式}。无类型 lambda 演算只把
 $(\lambd[x][N])Q$ 看作可约式；有类型 lambda 演算则把语法扩展到含有
 $\pair{N}{M}$、$\proj{i}{N}$、$\inj[!A]{i}{N}$、
-$\dcase{N}{x_1}{M_1}{x_2}{M_2}$ 与 $\abort{!A}{N}$ 的项，并有相应可约式。
+$\dcase{N}{x_1}{M_1}{x_2}{M_2}$ 与 $\abort{!A}{N}$ 的项。
+
+用 $\redone[\beta]$ 表示允许在任意子项位置施行三种主 beta 收缩而得的
+关系：抽象的应用、对有序对作投影、对注入项作分类分析。假构造子在根部没有
+beta 收缩。
+
+不带下标的~$\redone$ 表示从命题 \Log{N2i} 证明转换传递而来的较大关系，
+包括置换转换和假转换。因此，每个 beta 步骤都是~$\redone$ 的一步，
+反之未必。所有代入和转换都避免捕获，必要时给绑定变量改名。
 
 对析取也有类似归约：
 \begin{gather*}
@@ -82,7 +90,7 @@ $\dcase{N}{x_1}{M_1}{x_2}{M_2}$ 与 $\abort{!A}{N}$ 的项，并有相应可约�
 \end{gather*}
 它对应于证明项上的归约：
 \begin{gather*}
-  \dcase{\inj[!A_i]{i}{M}}{x_1}{N_1}{x_2}{N_2} \redone \Subst{N_i}{M}{x_i}
+  \dcase{\inj[!A_{3-i}]{i}{M}}{x_1}{N_1}{x_2}{N_2} \redone[\beta] \Subst{N_i}{M}{x_i}
 \end{gather*}
 其中~$M$ 是~$\delta$ 的证明项，$N_i$ 是~$\delta_i$ 的证明项。这是和类型的
 $\beta$-归约规则。这里，$\Subst{N_i}{M}{x_i}$ 表示把~$N_i$ 中变量~$x_i$
@@ -115,7 +123,7 @@ $\beta$-归约规则。这里，$\Subst{N_i}{M}{x_i}$ 表示把~$N_i$ 中变量~
 对证明项而言，这就是通常的 $\beta$-归约：
 \begin{gather*}
   (\lambd[\typeof{x}{!A}][N]M)
-  \redone \Subst{N}{M}{x}
+  \redone[\beta] \Subst{N}{M}{x}
 \end{gather*}
 
 除了!!{proof}上的归约转换，还可考虑置换转换。它们适用于以 \Elim{\lor}
@@ -160,7 +168,7 @@ $\beta$-归约规则。这里，$\Subst{N_i}{M}{x_i}$ 表示把~$N_i$ 中变量~
   \TrinaryInfC{$!C_i$}
   \DisplayProof
 \end{multline*}
-若 $\delta$、$\delta_1$ 与 $\delta_2$ 的证明项分别为 $M$、$N_1$ 与 $N_2$，
+若整个析取引入证明、$\delta_1$ 与 $\delta_2$ 的证明项分别为 $M$、$N_1$ 与 $N_2$，
 则证明项（即 lambda 项）上相应的归约规则为：
 \[
   \proj{i}{\dcase{M}{x_1}{N_1}{x_2}{N_2}} \redone 
@@ -168,14 +176,15 @@ $\beta$-归约规则。这里，$\Subst{N_i}{M}{x_i}$ 表示把~$N_i$ 中变量~
 \]
 
 当然，不仅可以消去!!{proof}末端的绕行，也可对以绕行为末尾的子!!{proof}
-应用归约转换，从而消去!!{proof}内部的绕行。类似地，$\beta$-归约也作用于
-lambda 项的子项。若 $N$ 是 $M$ 的子项且 $N \redone N'$，便可把~$M$ 中的
+应用归约转换，从而消去!!{proof}内部的绕行。所声明的每个项转换关系
+都允许以子项的归约结果替换该子项。若 $N$ 是 $M$ 的子项且 $N \redone N'$，便可把~$M$ 中的
 子项 $N$ 替换为 $N'$，得到 $M'$；此时也记作 $M \redone M'$。如果存在序列
 $M = M_1 \redone M_2 \redone M_3 \redone \dots \redone M_k = M'$（包括
 $k=1$，即 $M=M'$ 的情形），则记作 $M \red M'$。
 
-一个!!{proof}如果对其任何子!!{proof}都不能再应用转换，就称为
-\emph{正规}的。类似地，一个 lambda 项如果对其任何子项都不能再应用转换，
-就称为\emph{正规}的。正规 lambda 项也称为\emph{范式}。
+用 $\red[\beta]$ 表示零步或多步 beta 归约。若不能施行任何
+$\redone[\beta]$ 步骤，则项是\emph{beta 正规}的。若不能施行任何完整证明
+转换，则证明及其对应项是\emph{完整正规}的；对项来说，就是不能施行任何
+$\redone$ 步骤。在含置换转换或假转换时，这两种概念不同。
 
 \end{document}

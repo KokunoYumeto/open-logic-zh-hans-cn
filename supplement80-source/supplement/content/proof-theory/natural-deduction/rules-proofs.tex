@@ -109,8 +109,8 @@
 只有在 $c$ 不出现在除所解除的~$!A(c)$ 之外的任何未解除假设中、也不出现
 在~$!B$ 或~$!A$ 中时，该推理才是正确的。这称为\emph{特征变元条件}。
 
-\Log{N1c} 与~\Log{N1i} 中的!!{proof}是由公理和推理规则归纳生成的有限
-!!{formula}树。每个叶节点都是假设，并且可以带解除标签；其他每个
+\Log{N1c} 与~\Log{N1i} 中的!!{proof}是从假设用推理规则归纳生成的有限
+!!{formula}出现的树。每个叶节点都是假设，并且可以带解除标签；其他每个
 !!{formula}都由它正上方的!!{formula}按照系统的一条推理规则得到。
 对于一条给定推理，若其上方作为假设的某个!!{formula}出现尚未被位于该
 出现与这条推理之间的推理解除，就称该出现（在这条推理处）\emph{未解除}
@@ -164,7 +164,7 @@
   \item 新!!{proof}顶端的!!{formula}出现，若原本是
   $\delta_1$、$\delta_2$ 或~$\delta_3$ 的未解除假设，且没有被本规则解除，
   就算作新!!{proof}的\emph{未解除假设}。若规则带标签~$x$（或 $x\,y$），
-  则对 \Intro{\lif} 与~\Intro{\lnot}，被解除的是~$\delta_1$ 中所有带
+  则对 \Intro{\lif}、\Intro{\lnot} 以及（在 \Log{N1c} 中的）\FalseCl，被解除的是~$\delta_1$ 中所有带
   标签~$x$ 的未解除假设；对 \Elim{\lexists}，是~$\delta_2$ 中所有带
   标签~$x$ 的未解除假设；对 \Elim{\lor}，是~$\delta_2$ 中所有带标签~$x$
   的未解除假设以及~$\delta_3$ 中所有带标签~$y$ 的未解除假设。
@@ -190,7 +190,7 @@
   $\delta_2$ 与~$\delta_3$，则 $\pheight{\delta}=
   \max(\pheight{\delta_1},\pheight{\delta_2},\pheight{\delta_3})+1$。
 \end{enumerate}
-若相继式~$S$ 有一个高度不超过~$n$ 的!!a{proof}，则记作 $\Proves[n] S$。
+若!!a{formula}~$S$ 有一个高度不超过~$n$ 的!!a{proof}，则记作 $\Proves[n] S$。
 \end{defn}
 
 \begin{ex}

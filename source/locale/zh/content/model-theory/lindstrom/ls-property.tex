@@ -19,7 +19,7 @@
 \end{defn}
 
 \begin{defn}
-若每个可满足的~$\Gamma$ 都有!!a{enumerable}模型，则称
+若!!a{enumerable}!!{language}的每个可满足!!{sentence}集~$\Gamma$ 都有!!a{enumerable}模型，则称
 $\tuple{L, \models_L}$ 具有\emph{向下 L\"owenheim--Skolem 性质}。
 \end{defn}
 
@@ -42,8 +42,10 @@ L\"owenheim--Skolem 性质成立，结论仍然为真。
 设 $\Struct{M} \simeq_p \Struct{N}$，但对某个~$!E$，有
 $\Struct{M} \models_L !E$ 而 $\Struct{N} \not\models_L !E$。由同构性质，
 可以假定 $\Domain{M}$ 与 $\Domain{N}$ 不交；由扩张性质，可以假定
-$!E \in L(\Lang{L})$，其中!!{language}~$\Lang{L}$ 有限。令
-$\mathcal{I}$ 为 $\Struct{M}$ 与 $\Struct{N}$ 之间的一组部分同构。不失
+$!E \in L(\Lang{L})$，其中!!{language}~$\Lang{L}$ 有限。对两个分量使用该语言的互不相交的
+重命名副本，并对元素论域和序列论域取带有不同标记的互不相交副本。
+下文的分量结构均指对各自语言副本的约化，在比较时恢复原来的命名。
+令 $\mathcal{I}$ 为 $\Struct{M}$ 与 $\Struct{N}$ 之间的一组部分同构。不失
 一般性，还可假定：若 $p \in \mathcal{I}$ 且 $q \subseteq p$，则
 $q \in \mathcal{I}$。
 
@@ -64,11 +66,12 @@ $\Struct{M}^*$ 的!!{language}是 $\Lang{L} \cup \{P,Q\}$。
 $\Struct{N}^*$。由假设 $\Struct{M} \simeq_p \Struct{N}$，存在
 $\Domain{M}^{<\omega}$ 与 $\Domain{N}^{<\omega}$ 之间的关系~$I$，
 使 $I(\mathbf{a},\mathbf{b})$ 成立，当且仅当 $\mathbf{a}$ 与
-$\mathbf{b}$ 按位确定的映射是部分同构，并满足
-\olref[bas][pis]{defn:partialisom} 的往返条件。现在令 $\Struct{A}$ 为如下
+$\mathbf{b}$ 按位确定的映射属于~$\mathcal{I}$。满足
+\olref[bas][pis]{defn:partialisom} 的往返条件的是这个映射族。
+现在令 $\Struct{A}$ 为如下
 !!{structure}：其!!{domain}是 $\Struct{M}^*$ 与 $\Struct{N}^*$ 的
 !!{domain}之并，并以 $\Struct{M}^*$、$\Struct{N}^*$ 为
-子!!{structure}。它的!!{language}还含有一个用关系~$I$ 解释的二元
+相应约化的子!!{structure}。它的!!{language}还含有一个用关系~$I$ 解释的二元
 !!{predicate}~$R$，以及分别表示两个!!{domain} $\Domain{M^*}$ 与
 $\Domain{N^*}$ 的一元!!{predicate}。
 
@@ -101,7 +104,7 @@ $!D_2$，它断言 $I$ 给出 $\Struct{M} \simeq_p \Struct{N}$。由于正规
 逻辑包含一阶逻辑并对布尔联结词封闭，$!D_1$ 与 $!D_2$ 可合并为一个
 $L$-句子。由 L\"owenheim--Skolem 性质，这个句子在某个
 !!a{enumerable}模型 $\Struct{A}_0$ 中为真；该模型含有部分同构的
-子!!{structure} $\Struct{M}_0$ 与 $\Struct{N}_0$，并且
+分量约化 $\Struct{M}_0$ 与 $\Struct{N}_0$，并且
 $\Struct{M}_0 \models_L !E$ 而 $\Struct{N}_0 \not\models_L !E$。然而，
 由 \olref[bas][pis]{thm:p-isom1}，!!a{enumerable}且部分同构的
 !!{structure}实际上同构，这与正规抽象逻辑（normal abstract logic）的同构性质矛盾。

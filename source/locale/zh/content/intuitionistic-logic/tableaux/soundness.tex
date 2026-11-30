@@ -31,8 +31,8 @@
 \begin{defn}
   设 $P$ 是一个前缀集，即
   $P\subseteq(\PosInt)^*\setminus\{\emptyseq\}$，并设
-  $\mModel{M}$ 是一个模型。若只要 $\sigma$ 与~$\sigma.n$ 都属于~$P$，
-  就有 $Rf(\sigma)f(\sigma.n)$，则称函数 $f\colon P\to W$ 是~$P$ 在
+  $\mModel{M}$ 是一个模型。若只要 $\sigma$ 与~$\sigma'$ 都属于~$P$ 且
+  $\sigma'$ 延长~$\sigma$，就有 $Rf(\sigma)f(\sigma')$，则称函数 $f\colon P\to W$ 是~$P$ 在
   $\mModel{M}$ 中的一个\emph{解释}。
 
   相对于前缀集~$P$ 的一个解释，可以定义：
@@ -44,9 +44,8 @@
   \end{enumerate}
 \end{defn}
 
-注意，由于 $R$ 自反且传递，而 $\sigma.{*}$ 表示 $\sigma$、
-$\sigma.n_1$、$\sigma.n_1.n_2$、$\dots$ 等任一延长，所以还有
-$Rf(\sigma)f(\sigma.{*})$。
+因此，只要~$\sigma$ 与~$\sigma.{*}$ 都属于~$P$，就有
+$Rf(\sigma)f(\sigma.{*})$；空延长的情形也可由~$R$ 的自反性得到。
 
 \begin{defn}
   设 $\Gamma$ 是一个前缀!!{formula}集，$P(\Gamma)$ 是其中出现的前缀集。
@@ -141,7 +140,9 @@ $\sFmla{S}{!A}[\sigma]\in\Gamma$ 为规则所应用的!!{signed formula}。若�
   $Rf(\sigma)w$、$\mSat{M}{!B}[w]$ 且
   $\mSat/{M}{!C}[w]$。令 $f'$ 与~$f$ 相同，唯独
   $f'(\sigma.n)=w$。由于 $f'(\sigma)=f(\sigma)$ 且 $Rf(\sigma)w$，
-  有 $Rf'(\sigma)f'(\sigma.n)$，故 $f'$ 是
+  有 $Rf'(\sigma)f'(\sigma.n)$。从共同初始前缀生成的分支包含每个中间
+  前缀。由于~$\sigma.n$ 是新的，它的任何延长都不在~$P(\Gamma)$ 中；
+  它的旧前驱也都是~$\sigma$ 的前驱。因此由~$R$ 的传递性，$f'$ 是
   $P(\Gamma)\cup\{\sigma.n\}$ 的解释。显然
   $\mSat{M}{!B}[f'(\sigma.n)]$ 且
   $\mSat/{M}{!C}[f'(\sigma.n)]$。又因对每个

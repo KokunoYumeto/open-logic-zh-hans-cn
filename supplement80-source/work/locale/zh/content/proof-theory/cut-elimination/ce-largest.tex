@@ -25,9 +25,9 @@ $\Log{G3c} + \CutCS$ !!{prove}了 $R$ 的结论，所用!!a{proof}为~$\pi$，�
 !!{prove}了该规则的每个前提，并使用!!{proof}~$\pi'$（若规则有两个前提，则分别用
 !!{proof}~$\pi'$、$\pi''$）。此外，
 (a)~$\pheight{\pi'}\le\pheight{\pi}$（且
-$\pheight{\pi''}\le\pheight{\pi}$）；(b)~$\pi'$（以及 $\pi''$）中的每一次
-\CutCS{} 推理，都对应于~$\pi$ 中同秩的一次 \CutCS{} 推理；特别地，不会新增
-\CutCS{} 推理或切割秩。
+$\pheight{\pi''}\le\pheight{\pi}$）；(b)~对每个秩，$\pi'$ 中
+该秩的 \CutCS{} 推理次数不大于~$\pi$ 中该秩的次数，$\pi''$ 也分别满足
+同一上界。
 \end{lem}
 
 \begin{proof}
@@ -106,11 +106,16 @@ $\Log{G3c}+\CutCS$ 中以一次秩为~$n$ 的 \CutCS{} 推理结束的!!a{proof}
 \]
 下面按~$!A$ 的形式分类讨论。
 
-先设 $!A$ 是原子公式。根据条件，$\pi_1$ 和 $\pi_2$ 中的所有
+先处理 $!A\ident\lfalse$ 的情形。此时 $\pi_1$ 与 $\pi_2$ 都无切。
+删去 $\pi_1$ 的后件中通向终相继式中该 $\lfalse$ 的所有出现，便得到
+$\Gamma\Sequent\Delta$ 的无切推导（cut-free proof），因为 $\lfalse$ 从不在右侧充当主公式。
+
+再设 $!A$ 是原子公式。根据条件，$\pi_1$ 和 $\pi_2$ 中的所有
 \CutCS{} 推理都必须具有秩 $< \depth{!A} = 0$，所以 $\pi_1$ 和~$\pi_2$
-中不可能有 \CutCS{} 推理。对 $\pheight{\pi_2}$ 作归纳，证明
-$\Gamma \Sequent \Delta$ 有一个无切推导（cut-free proof）。若 $\pheight{\pi_2} = 0$，
-则 $!A, \Gamma \Sequent \Delta$ 是一个公理。若 $!A$ 不是主公式，那么某个
+中不可能有 \CutCS{} 推理。对 $\pheight{\pi_2}$ 作归纳，同时对所有这样的
+第一前提证明和上下文证明
+$\Gamma \Sequent \Delta$ 有一个无切推导。若 $\pheight{\pi_2} = 0$，
+则 $!A, \Gamma \Sequent \Delta$ 是一个公理。若 $!A$ 不是主公式，那么或者 $\lfalse$ 出现在~$\Gamma$ 中，或者某个
 原子公式~$!C$ 同时是~$\Gamma$ 和 $\Delta$ 的!!a{element}，因而
 $\Gamma \Sequent \Delta$ 本身就是公理。若 $!A$ 是主公式，则
 $\Delta = \Delta', !A$。此时，$\pi_1$ 以
@@ -209,9 +214,14 @@ operator}分类讨论。在每种
   \]
   \item $!A \ident \lforall[x][!B(x)]$。!!{proof}~$\pi_1$ 和
   $\pi_2$ 分别以 $\Gamma \Sequent \Delta, \lforall[x][!B(x)]$ 和
-  $\lforall[x][!B(x)], \Gamma \Sequent \Delta$ 结束。由
+  $\lforall[x][!B(x)], \Gamma \Sequent \Delta$ 结束。选取在 $\pi_1$ 和
+  $\pi_2$ 中均不出现的新常元~$c$。由
   \olref{lem:inv-G3c-cut}，存在 $\Gamma
   \Sequent \Delta, !B(c)$ 的!!a{proof}~$\pi_1'$。
+  用实例项~$t$ 处理 $\pi_1'$ 的一个副本之前，先重命名其特征变元，使它们
+  不出现在~$t$ 或弱化时添加的上下文中。项~$t$ 是闭项。统一替换和弱化
+  保留 \CutCS{} 推理，并且不增加切割公式的深度，因此有关替换和弱化的
+  论证也适用于含有较低秩切割的证明。
 
   现在考察!!{proof}~$\pi_2$。它以
   $\lforall[x][!B(x)], \Gamma \Sequent \Delta$ 结束。从~$\pi_2$ 的
@@ -226,9 +236,8 @@ operator}分类讨论。在每种
   考察所有这些已标记的 $\lforall[x][!B(x)]$。它们都不会在
   \LeftR{\lforall} 以外的规则中充当作用公式（只有
   \LeftR{\lforall} 的作用!!{formula}会被标记）。删去~$\pi_2$ 中所有已标记
-  的 $\lforall[x][!B(x)]$。如果所得对象仍是正确的!!a{proof}，那么已标记的
-  $\lforall[x][!B(x)]$ 从未充当作用公式；它们全都直接来自公理。这个
-  !!{proof}以~$\Gamma \Sequent \Delta$ 结束，因而可用它替换~$\pi$。这样就
+  的 $\lforall[x][!B(x)]$。如果所得对象仍是正确的!!a{proof}，它就以
+  $\Gamma \Sequent \Delta$ 结束，因而可用它替换~$\pi$。这样就
   消去了一次最大秩切割。
 
   否则，所得对象不是正确的推导，因为我们删去的某些
@@ -254,15 +263,21 @@ operator}分类讨论。在每种
   \BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
   \DisplayProof
   \]
-  并在它下方的每个相继式左侧添加~$\Gamma$、右侧添加~$\Delta$。重复这一过程，
+  并在它下方的每个相继式左侧添加~$\Gamma$、右侧添加~$\Delta$。在每个二元
+  规则处，也用同样的上下文弱化另一前提的证明，以使共同上下文仍然一致；
+  先重命名特征变元，使其避开添加的上下文。重复这一过程，
   直到所有前提中带有已标记 $!B(t)$ 的 \LeftR{\lforall}“推理”都被以某个
   ~$!B(t)$ 为切割公式的 \CutCS{} 推理取代。所得!!{proof}的终相继式
   （此时它确已是正确的!!a{proof}）形如
   $\Gamma, \dots, \Gamma \Sequent \Delta, \dots, \Delta$。应用收缩的
-  可容许性，把它变成 $\Gamma \Sequent \Delta$ 的!!a{proof}，并用它替换
+  可容许性（其证明也适用于 $\Log{G3c}+\CutCS$ 中的推导，且不引入更高秩的切割），把它变成 $\Gamma \Sequent \Delta$ 的!!a{proof}，并用它替换
   ~$\pi$。这样，我们把一次以 $\lforall[x][!B(x)]$ 为切割公式的切割，
   换成了（可能有许多次）以 $!B(t)$ 为切割公式的切割，而后者的秩都更
-  小。$\pi_1$ 或 $\pi_2$ 中原有的切割仍然保留，但它们的秩也都更小。
+  小。$\pi_1$ 或 $\pi_2$ 中原有切割的任何保留下来的副本，其秩也都更小。
+  \item $!A\ident\lexists[x][!B(x)]$。这与前一种情形对偶：对 $\pi_2$
+  应用 \olref{lem:inv-G3c-cut}；在 $\pi_1$ 中标记通向切割公式的
+  $\lexists[x][!B(x)]$ 的出现，并把前提中带有已标记 $!B(t)$ 的
+  \RightR{\lexists} 推理替换为以 $!B(t)$ 为切割公式的切割；后者的秩更小。
 \end{enumerate}
 \end{proof}
 

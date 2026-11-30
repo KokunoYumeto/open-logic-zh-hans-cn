@@ -17,7 +17,7 @@
 多类逻辑（many-sorted logic）提供了这种框架。首先列出若干“类”；一个对象所属的“类”指出它应当
 处于哪个“!!{domain}”。然后为每一类设置!!{variable}与量词，并且通常为
 每一类设置一个!!{identity}。函数和关系也根据它们可接受哪几类对象作为自变量
-而带有“类型”。除此以外，保留一阶逻辑的通常规则，只是为每一类分别重复一套
+而带有“类型”；每个函数还有指定的结果类。各类的论域非空。除此以外，保留一阶逻辑的通常规则，只是为每一类分别重复一套
 量词规则。
 
 例如，为研究国际关系，可以选择一种含两类对象的语言：法国公民与德国公民。
@@ -26,8 +26,8 @@
 第一个属于第一类，第二个属于第二类。如果用变量~$a$、$b$、$c$ 在法国公民上
 取值，用~$x$、$y$、$z$ 在德国公民上取值，那么
 \[
-\lforall[a][\lforall x][(\Atom{\Obj{MarriedTo}}{a,x} \lif
-(\Atom{\Obj{DrinksWine}}{a} \lor \lnot \Atom{\Obj{EatsWurst}}{x})]]
+\lforall[a][\lforall[x][(\Atom{\Obj{MarriedTo}}{a,x} \lif
+(\Atom{\Obj{DrinksWine}}{a} \lor \lnot \Atom{\Obj{EatsWurst}}{x}))]]
 \]
 断言：如果任何法国人与一个德国人结婚，那么这个法国人喝葡萄酒，或者这个
 德国人不吃香肠。
@@ -43,7 +43,8 @@
 还须加入公理以保证各个类彼此分离，例如
 $\lforall[x][\lnot (\Atom{\Obj{German}}{x} \land
   \Atom{\Obj{French}}{x})]$；也须加入公理以保证“喝葡萄酒”只适用于满足
-谓词~$\Atom{\Obj{French}}{x}$ 的对象，等等。采用这些约定与公理后，不难
+谓词~$\Atom{\Obj{French}}{x}$ 的对象，等等。再为每个类加入存在公理，并加入公理，
+使常元属于指定的类，且自变量属于指定的类时，函数值属于指定的结果类。采用这些约定与公理后，不难
 证明多类!!{sentence}可翻译为一阶!!{sentence}，多类!!{derivation}可翻译为
 一阶!!{derivation}。此外，多类!!{structure}可以“翻译”为相应的一阶
 !!{structure}，反之亦然；因此，多类逻辑也有完备性定理。

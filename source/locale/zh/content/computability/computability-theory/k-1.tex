@@ -65,9 +65,13 @@ $f=\cfind{e}[3]$；于是
 换言之，$\tuple{x,y}\in K_0$ 当且仅当 $s(e,x,y)\in K_1$。因此，
 由下式定义的函数 $g$
 \[
-g(w)=s(e,(w)_0,(w)_1)
+g(w)=\begin{cases}
+s(e,(w)_0,(w)_1) & \text{若 $w=\tuple{(w)_0,(w)_1}$}\\
+a & \text{否则，}
+\end{cases}
 \]
-是从 $K_0$ 到~$K_1$ 的归约。
+是从 $K_0$ 到~$K_1$ 的归约，其中 $a$ 是处处无定义函数的一个指标。
+（若 $w$ 不编码有序对，则 $w\notin K_0$ 且 $g(w)=a\notin K_1$。）
 \end{proof}
 
 \end{document}

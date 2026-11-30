@@ -20,7 +20,7 @@ $x$ 指称这个参数。在 de Bruijn 指标表示中，参数却没有名称�
 $\lambd[x][\lambd[y][y x]]$：外层抽象约束变元~$x$，内层抽象约束变元~$y$，
 子项~$y x$ 位于内层抽象的辖域内。$y$ 与约束它的~$\lambd[y]$ 之间没有抽象，
 $x$ 与约束它的~$\lambd[x]$ 之间则隔着一层抽象。因此，以~$0\,1$ 表示~$y x$，
-以~$\lambd[][\lambd[][01]]$ 表示整个项。
+以~$\lambd[][\lambd[][0\,1]]$ 表示整个项。
 
 \begin{defn}
   de Bruijn 项归纳定义如下：
@@ -39,7 +39,7 @@ $x$ 与约束它的~$\lambd[x]$ 之间则隔着一层抽象。因此，以~$0\,1
     F_\Gamma(\lambd[x][N]) &= \lambd[][F_{x,\Gamma}(N)]
   \end{align*}
   其中~$\Gamma$ 是一个从零开始编号的变元列表，$\Gamma(x)$ 表示变元~$x$
-  在~$\Gamma$ 中的位置。例如，若~$\Gamma$ 是~$x,y,z$，则~$\Gamma(x)$ 为
+  在~$\Gamma$ 中首次出现的位置。例如，若~$\Gamma$ 是~$x,y,z$，则~$\Gamma(x)$ 为
   $0$，$\Gamma(z)$ 为~$2$。
   
   $x,\Gamma$ 表示把~$x$ 压入~$\Gamma$ 表头所得的列表；沿用上例的~$\Gamma$，

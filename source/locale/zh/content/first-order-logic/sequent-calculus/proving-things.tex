@@ -71,7 +71,7 @@ $\lor$ 和 $\lif$。目前只须关注 $\lor$ 和 $\lif$，因为它们是终相
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$ \lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\RightR{\Exchange}}
+\RightLabel{\LeftR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -88,7 +88,7 @@ $\lor$ 和 $\lif$。目前只须关注 $\lor$ 和 $\lif$，因为它们是终相
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\RightR{\Exchange}}
+\RightLabel{\LeftR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -108,7 +108,7 @@ $\lnot$ 符号，所以这里要找 \LeftR{\lnot} 规则的一个实例。
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\RightR{\Exchange}}
+\RightLabel{\LeftR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -129,7 +129,7 @@ $\lnot$ 符号，所以这里要找 \LeftR{\lnot} 规则的一个实例。
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\RightR{\Exchange}}
+\RightLabel{\LeftR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -155,8 +155,8 @@ $\Log{LK}$-!!{derivation}。
 \UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
 \end{prooftree}
 现在可以选择考察 \LeftR{\land} 还是 \LeftR{\lor}。先看看应用
-\LeftR{\land} 会怎样：可以从相继式 $!A, \lnot !A \lor !B \Sequent \quad$
-开始，也可以从相继式 $!B, \lnot !A \lor !B \Sequent \quad$ 开始。由于该
+\LeftR{\land} 会怎样：可以从相继式 $!A, \lnot !A \lor \lnot !B \Sequent \quad$
+开始，也可以从相继式 $!B, \lnot !A \lor \lnot !B \Sequent \quad$ 开始。由于该
 !!{derivation}关于 $!A$ 和 $!B$ 对称，就选择前者：
 \begin{prooftree}
 \AxiomC{}
@@ -312,6 +312,6 @@ $\Log{LK}$-!!{derivation}。
 \item $(!A \lif !B) \lif !A \Sequent !A$.
 \item $\Sequent (!A \lif !B) \lor (!B \lif !C)$.
 \end{enumerate}
-（这些题都需要使用 $\RightR{\Contraction}$~规则。）
+（$\RightR{\Contraction}$~规则对这些题很有用。）
 \end{prob}
 \end{document}

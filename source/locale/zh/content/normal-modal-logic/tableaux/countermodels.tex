@@ -13,15 +13,15 @@
 \begin{explain}
   完备性定理的证明不仅表明：若 $\Entails !A$，则 $\Proves !A$；它还给出
   了一种方法：若 $\Entails/ !A$，便可构造~$!A$ 的反模型。对~$\Log{K}$
-  而言，这种方法构成一个\emph{判定程序}（decision procedure）。事实上，假设
+  而言，这种方法构成一个\emph{判定程序}。事实上，假设
   $\Entails/ !A$。\olref[cpl]{prop:complete-tableau} 的证明给出了构造
   完备!!{tableau}的方法，而且这一方法总会终止。$\Log{K}$ 的命题规则只
   添加复杂度更低的前缀!!{formula}；也就是说，对分支上的任一带符号公式
   $\sFmla{S}{!A}[\sigma]$，每条命题规则至多需要应用一次。新前缀只由
   \iftag{prvBox}{$\TRule{\False}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
     与 }\iftag{prvDiamond}{$\TRule{\True}{\Diamond}$}{}
-  \iftag{notprvBox,notprvDiamond}{规则}{规则}生成；这些规则也只需应用
-  一次，并且每次只产生一个新前缀。
+  \iftag{notprvBox,notprvDiamond}{规则}{规则}生成。每条可应用的规则只须应用
+  一次，并且产生一个新前缀。
   \iftag{prvBox}{$\TRule{\True}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
     与 }\iftag{prvDiamond}{$\TRule{\False}{\Diamond}$}{}
   \iftag{notprvBox,notprvDiamond}{可能需要应用多次}{可能需要应用多次}，
@@ -31,8 +31,8 @@
   一旦构造出含有开放完备分支的!!{tableau}，
   \olref[cpl]{thm:tableau-completeness} 的证明便给出一个满足原前缀
   !!{formula}集的显式模型。因此，不仅当 $\Gamma\Entails !A$ 时存在闭合
-  !!{tableau}且 $\Gamma\Proves !A$；若我们按上述系统方式寻找闭合
-  !!{tableau}，最后得到一棵“完备”的!!{tableau}，那么我们不仅知道
+  !!{tableau}且 $\Gamma\Proves !A$；若对有限的~$\Gamma$，我们按上述系统方式寻找闭合
+  !!{tableau}，并得到一个开放的完备分支，那么我们不仅知道
   $\Gamma\Entails/ !A$，还能够实际构造一个反模型。
 \end{explain}
 

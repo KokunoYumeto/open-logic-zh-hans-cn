@@ -45,15 +45,22 @@
 
 \begin{thm}[可靠性]
 \ollabel{thm:soundness}
+\iftag{FOL}{设 $\Gamma$ 是句子集，$!A$ 是句子。}{}
 若 $\Gamma \Proves !A$，则 $\Gamma \Entails !A$。
 \end{thm}
 
 \begin{proof}
+\iftag{FOL}{选择有限前提支撑。在其有限!!{derivation}中，把每个自由变元换成各不相同的
+新常元，并在每个自由出现处采用同一替换。句子前提和结论保持不变，而全部中间公式都变成
+句子。这些替换保持公理实例、肯定前件式和量词规则，因为新常元不同于!!{derivation}中
+原有的每个特征常元。原始语言的每个结构都可以扩张为解释这些有限个新常元的结构。
+所以只需对从这个有限支撑（仍记作 $\Gamma$）出发的句子!!{derivation}证明可靠性。}{}
 按从 $\Gamma$ 出发的 $!A$ 的!!{derivation}长度作归纳。若其中没有由推理规则得到
 论证的步骤，则该!!{derivation}中的所有!!{formula}或者是公理实例\iftag{notFOL}{（axiom instance）}{}，或者属于
 ~$\Gamma$。由上一命题，所有公理都\iftag{FOL}{有效}{是重言式}；因此，若 $!A$
 是一条公理，就有 $\Gamma \Entails !A$。若 $!A \in \Gamma$，则显然
 $\Gamma \Entails !A$。
+只要最后一行是公理或前提，无论前面是否已有推理步骤，都适用同一直接论证。
 
 若~$!A$ 的!!{derivation}最后一步由肯定前件式得到论证，则该!!{derivation}中有
 !!{formula} $!B$ 和 $!B \lif !A$。归纳假设适用于分别以这两个!!{formula}结束的
@@ -74,7 +81,7 @@ $\Gamma \cup \{!C\} \Entails !B(c)$。
 $\Sat{M}{\lforall[x][!B(x)]}$。由于 $\lforall[x][!B(x)]$ 是!!a{sentence}，这等价于
 对每个变量指派~$s$ 证明 $\Sat{M}{!B(x)}[s]$
 （\olref[syn][ass]{prop:sat-quant}）。由于 $\Gamma \cup \{!C\}$ 完全由句子组成，
-由 \olref[syn][sat]{defn:satisfaction}，对每个 $!D \in \Gamma$ 都有
+由 \olref[syn][ass]{defn:sat} 和 \olref[syn][ass]{defn:satisfaction}，对每个 $!D \in \Gamma$ 都有
 $\Sat{M}{!D}[s]$。令 $\Struct{M'}$ 除 $\Assign{c}{M'} = s(x)$ 外与
 $\Struct{M}$ 相同。由于 $c$ 不出现在~$\Gamma$ 或~$!C$ 中，由
 \olref[syn][ext]{cor:extensionality-sent}，
@@ -101,12 +108,12 @@ $!A$ 由 \QR{} 得到论证、但形如 $\lexists[x][!B(x)] \lif !C$ 的情形�
 
 \begin{cor}
 \ollabel{cor:weak-soundness}
-若 $\Proves !A$，则 $!A$ \iftag{FOL}{有效}{是重言式}。
+若 $\Proves !A$\iftag{FOL}{ 且 $!A$ 是句子}{}，则 $!A$ \iftag{FOL}{有效}{是重言式}。
 \end{cor}
 
 \begin{cor}
 \ollabel{cor:consistency-soundness}
-若 $\Gamma$ 可满足，则它一致。
+若 $\Gamma$ 是\iftag{FOL}{可满足的句子集}{可满足的}，则它一致。
 \end{cor}
 
 \begin{proof}

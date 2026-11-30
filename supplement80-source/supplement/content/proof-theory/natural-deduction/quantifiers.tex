@@ -26,7 +26,7 @@
 \end{defn}
 
 \begin{lem}\ollabel{lem:subst-regular} 设 $\delta$ 正则且终止于~$!C$，
-$c$ 是在~$\delta$ 中未用作特征变元的!!a{constant}，而项~$t$ 不含
+$c$ 是在~$\delta$ 中未用作特征变元的!!a{constant}，而闭项~$t$ 不含
 $\delta$ 的任何特征变元。用~$t$ 替换~$\delta$ 中每次出现的~$c$ 所得的
 $\Subst{\delta}{t}{c}$ 是正则!!{proof}。$\Subst{\delta}{t}{c}$ 的
 终!!{formula}是~$\Subst{!C}{t}{c}$。如果 $!A^x$ 是~$\delta$ 的
@@ -125,13 +125,18 @@ $\Subst{\delta}{t}{c}$ 是正则!!{proof}。$\Subst{\delta}{t}{c}$ 的
 \begin{prop}\ollabel{prop:regular}
 若 $\delta$ 是 \Log{N1c} 或 \Log{N1i} 中的!!a{proof}，则存在一个正则
 !!{proof}~$\delta'$，它与~$\delta$ 结构相同（特别是!!{height}相同），
-两者的差别仅在于替换了特征变元。
+两者的差别仅在于替换特征变元和一致重命名已解除的假设标签。
 \end{prop}
 
 \begin{proof}
+先一致重命名已解除的假设标签，使每个解除标签不在其推理所解除的假设之外
+被重复使用。这保持所有未解除假设和证明结构不变，并防止后续局部替换产生
+带同一标签的不相容公式。
+
 仅在本证明中作如下称谓：若~$\delta$ 的某个特征变元推理所用的特征变元既不
-是另一推理的特征变元，也不在该推理的直接子!!{proof}之外的~$\delta$ 中
-出现，就称该推理是\emph{洁净的}；否则称为\emph{不洁净的}。设~$\delta$
+是另一推理的特征变元，而且在~$\delta$ 中只出现在 \Intro{\lforall} 的
+直接子!!{proof}内，或只出现在通向 \Elim{\lexists} 小前提的子!!{proof}内
+（分别对应两种推理），就称该推理是\emph{洁净的}；否则称为\emph{不洁净的}。设~$\delta$
 中不洁净特征变元推理的数目为~$n$。对~$n$ 作强归纳，证明~$\delta$ 可变换为
 所需的正则!!{proof}~$\delta'$。若 $n=0$，则~$\delta$ 中所有特征变元推理
 都洁净，故~$\delta$ 正则，无须再证。否则，选择一个最上端的不洁净特征变元
@@ -146,7 +151,8 @@ $\delta_1$ 形如
     \DisplayProof
     \]
 由于 $c$ 是特征变元，它不在~$\lforall[x][!A(x)]$ 或任何未解除假设中
-出现。$\delta_2$ 不含不洁净的特征变元推理，因而是正则的。取一个不在
+出现。$\delta_2$ 不含不洁净的特征变元推理，因而是正则的。而且 $c$ 不是
+$\delta_2$ 的特征变元，否则相应的上方推理也会是不洁净的。取一个不在
 $\delta$ 中出现的!!a{constant}~$a$。由 \olref{lem:subst-regular}，
 $\Subst{\delta_2}{a}{c}$ 是~$!A(a)$ 的正则证明。根据特征变元条件，
 $\delta_2$ 的任何未解除假设都不含~$c$，所以

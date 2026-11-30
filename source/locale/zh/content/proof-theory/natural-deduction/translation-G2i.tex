@@ -10,6 +10,18 @@
 
 \olsection{从 \Log{G2i} 到 \Log{N2i} 的转换}
 
+这里的 \Log{G2i} 是 \Log{G2c} 的直觉主义变体：所有相继式的右侧至多有
+一个公式。另外，把 \LeftR{\lor} 换成以下共享后件的规则：
+\[
+\Axiom$!A,\Gamma_1 \fCenter \Delta$
+\Axiom$!B,\Gamma_2 \fCenter \Delta$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!A\lor !B,\Gamma_1,\Gamma_2 \fCenter \Delta$
+\DisplayProof
+\]
+其中 $\Delta$ 为空或为单元素集。其余公理和规则都取自 \Log{G2c}，并受
+同一后件限制。
+
 \Log{G2i} 中相继式的前件是由!!{formula}构成的多重集~$\Gamma$，
 而 \Log{N2i} 中相继式的前件则是由带标号公式构成的集合~$\Gamma'$，
 且每个标号在其中至多出现一次。称带标号!!{formula}集合~$\Gamma'$
@@ -138,8 +150,10 @@ $!C\ident\lfalse$，而当 $\Delta=\{!A\}$ 时 $!C\ident !A$。
     \BinaryInf$x: !A \lif !B, \Gamma_1' \fCenter !B$
     \DisplayProof
     \]
-    同时把~$\delta_2$ 中每个 $x:!B$ 都替换为
-    $x:!A \lif !B$。所得
+    同时按嫁接定义，在 $\delta_2$ 的每个受影响上下文中把 $x:!B$
+    替换为 $x:!A\lif!B,\Gamma_1'$。嫁接前，先重命名 $\delta_2$ 的
+    特征变元，使其避开插入的未解除假设；也给插入副本的内部解除标签和
+    特征变元换上新名称，同时保留其未解除假设标签。所得
     $\Subst{\delta_2}{\delta_3}{x:!B}$ 是
     $x:!A \lif !B,\Gamma_1',\Gamma_2' \Sequent !C$ 的一个
     !!a{proof}。
@@ -208,6 +222,11 @@ $!C\ident\lfalse$，而当 $\Delta=\{!A\}$ 时 $!C\ident !A$。
     $\Subst{\delta_2}{\delta_1}{x:!A}$ 是
     $\Gamma_1',\Gamma_2' \Sequent !C$ 的!!a{proof}；取它为~$\delta$。
   \end{enumerate}
+其余右逻辑规则用相应的引入规则转换。对其余每条左规则，从主公式的一个
+新假设应用相应的消去规则，并与归纳所得证明组合；在使用了作用假设的地方
+嫁接，若未使用该假设则保留原证明。解除可以是空的。原特征变元条件在较小的
+转换后上下文中仍成立。每次嫁接前，都给内部特征变元换上避开插入假设的
+新名称，并采用上述标签约定。
 \end{proof}
 
 \end{document}

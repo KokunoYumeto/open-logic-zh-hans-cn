@@ -46,23 +46,24 @@ $\Gamma \Proves !A$，当且仅当 $\Gamma \cup \{\lnot !A\}$ 不一致。
 \end{prop}
 
 \begin{proof}
-先假设 $\Gamma \Proves !A$，即存在 $\Gamma \Sequent !A$ 的
-!!{derivation}~$\pi_0$。添加一条 $\LeftR{\lnot}$ 规则，便得到
-~$\lnot !A, \Gamma \Sequent \quad$ 的!!{derivation}，也就是说
-$\Gamma \cup \{\lnot !A\}$ 不一致。
+先假设 $\Gamma\Proves !A$。选取有限子集 $\Gamma_0\subseteq\Gamma$
+以及 $\Gamma_0\Sequent !A$ 的!!{derivation}~$\pi_0$。添加一条
+$\LeftR{\lnot}$ 规则，便得到 $\lnot !A,\Gamma_0\Sequent\quad$ 的
+!!{derivation}，所以 $\Gamma\cup\{\lnot !A\}$ 不一致。
 
-反之，若 $\Gamma \cup \{\lnot !A\}$ 不一致，则存在
-$\lnot !A, \Gamma \Sequent \quad$ 的!!{derivation}~$\pi_1$。下列树是
-$\Gamma \Sequent !A$ 的一项!!{derivation}：
+反之，若 $\Gamma\cup\{\lnot !A\}$ 不一致，选取一个有限见证。
+必要时使用弱化与交换，可以得到 $\lnot !A,\Gamma_0\Sequent\quad$ 的
+!!{derivation}~$\pi_1$，其中 $\Gamma_0\subseteq\Gamma$ 有限。下列树是
+$\Gamma_0\Sequent !A$ 的!!{derivation}，因而见证了 $\Gamma\Proves !A$：
 \begin{prooftree}
   \Axiom$!A \fCenter !A$
   \RightLabel{\RightR{\lnot}}
   \UnaryInf$\fCenter !A, \lnot !A$
   \AxiomC{}
   \RightLabel{$\pi_1$}
-  \Deduce$\lnot !A, \Gamma \fCenter$
+  \Deduce$\lnot !A, \Gamma_0 \fCenter$
   \RightLabel{\Cut}
-  \BinaryInf$\Gamma \fCenter !A$
+  \BinaryInf$\Gamma_0 \fCenter !A$
 \end{prooftree}
 \end{proof}
 

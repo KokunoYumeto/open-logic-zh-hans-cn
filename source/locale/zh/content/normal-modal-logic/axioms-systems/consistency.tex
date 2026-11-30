@@ -11,8 +11,9 @@
 \olsection{一致性}
 
 一致性是!!{formula}集的一项重要性质。若能由一个!!{formula}集推导出矛盾式
-（例如~$\lfalse$），就称它不一致；否则称它一致。若一个集合不一致，其中的
-!!{formula}就不可能全都在某个模型的某个世界处为真。为证明完备性定理，
+（例如~$\lfalse$），就称它不一致；否则称它一致。若一个集合相对于某系统不一致，其中的
+!!{formula}就不可能全都在某个模型的某个世界处为真，其中要求该系统每个公理
+的每个代入实例都在模型的所有世界处为真。为证明完备性定理，
 我们将证明其逆命题：每个一致集都在某个模型的某个世界处为真；这个模型
 就是“典范模型”（canonical model）。
 
@@ -44,7 +45,7 @@ $\{\Diamond p,\Box\Diamond p\lif q,\lnot q\}$ 不是~\Log{K5}-一致的。
   利用经典命题逻辑很容易得到这些事实。这里只证明
   \olref{prop:consistencyfacts-c}。作逆否论证，设
   $\Gamma\cup\{!A\}$ 与~$\Gamma\cup\{\lnot!A\}$ 都不是~$\Sigma$-一致的。
-  由\olref{prop:consistencyfacts-b}，同时有
+  由不一致性的定义，同时有
   $\Gamma,!A\Proves[\Sigma]\lfalse$ 与
   $\Gamma,\lnot !A\Proves[\Sigma]\lfalse$。由演绎定理，
   $\Gamma\Proves[\Sigma] !A\lif\lfalse$ 且

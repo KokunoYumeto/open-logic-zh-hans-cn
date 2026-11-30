@@ -38,7 +38,7 @@ $\tuple{h(\vec x,0),h(\vec x,1),\dots,h(\vec x,y)}$ 的编码。可以将
 $\hat h$ 写成
 \[
 \hat h(\vec x, y) = \umin{d}{(\beta(d,0) = f(\vec x) \land \bforall{i <
-  y}{\beta(d,i+1) = g(\vec x, i,\beta(d,i)})}.
+  y}{\beta(d,i+1) = g(\vec x, i,\beta(d,i))})}.
 \]
 请注意，这里不需要原始递归，只需要极小化。由 Beta 函数引理
 \olref[bet]{lem:beta}，此处被极小化的函数是正规函数。
@@ -47,7 +47,7 @@ $\hat h$ 写成
 \[
 h(\vec x, y) = \beta(\hat h(\vec x, y), y),
 \]
-因此，只用复合与正规极小化，就能由基本函数定义出~$h$。
+因此，只用复合与正规极小化，就能由 $f$、$g$ 和基本函数定义出~$h$。
 \end{proof}
 
 \end{document}

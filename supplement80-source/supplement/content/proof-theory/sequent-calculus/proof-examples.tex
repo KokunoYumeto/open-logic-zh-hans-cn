@@ -12,7 +12,7 @@
 \olsection{证明示例}
 
 要给出相继式的!!{proof}，通常适合从终相继式向上构造：选取其中一个
-!!a{formula}作为作用!!{formula}，在相继式上方写出相应规则的前提，再重复
+!!a{formula}作为主!!{formula}，在相继式上方写出相应规则的前提，再重复
 这一过程，直至到达公理。例如，设要证明相继式
 \[(!C \land !D) \lif !E \Sequent !C \lif (!D \lif !E)\]
 考虑 $!C\lif(!D\lif !E)$：它具有 $!A\lif !B$ 的形式，且出现在相继式
@@ -27,7 +27,7 @@ $!A\ident !C$ 且 $!B\ident !D\lif !E$。因此，证明的最后一步推理可
 \RightLabel{\RightR{\lif}}
 \UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
 \DisplayProof\]
-重复这一思路，把 $!D\lif !E$ 作为作用公式，得到
+重复这一思路，把 $!D\lif !E$ 作为主公式，得到
 \[\Axiom$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
 \RightLabel{\RightR{\lif}}
 \UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
@@ -80,6 +80,7 @@ $!D,!C\Sequent !E,!C$ 可如下!!{prove}：
 \UnaryInf$!D, !C \fCenter !C$
 \RightLabel{\RightR{\Weakening}}
 \UnaryInf$!D, !C \fCenter !E, !C$
+\DisplayProof
 \]
 合起来，得到 \Log{G1c} 中的如下!!a{proof}：
 \[
@@ -114,9 +115,9 @@ $!D,!C\Sequent !E,!C$ 可如下!!{prove}：
 
 \Log{G3c} 的公理是形如 $!A,\Gamma\Sequent\Delta,!A$ 的相继式，其中
 $!A$ 必须是原子式。因此，尽管 $!D,!C\Sequent !E,!C$ 看起来像
-\Log{G3c} 的公理（$\Gamma=\{!D\}$，$\Delta=\{!E\}$），只有当 $!C$
-确为原子式时，它才\emph{真正}是公理。仅当 $!C$、$!D$ 与 $!E$ 都是
-原子!!{formula}时，上述证明片段才是 \Log{G3c} 中的完整证明。
+\Log{G3c} 的公理（$\Gamma=\{!D\}$，$\Delta=\{!E\}$），当 $!C$
+确为原子式时，它肯定是公理。当 $!C$、$!D$ 与 $!E$ 都是
+原子!!{formula}时，上述证明片段是 \Log{G3c} 中的完整证明。
 
 严格说来，尚未证明
 \[\Log{G3c} \Proves (!C \land !D) \lif !E \fCenter !C \lif (!D \lif
@@ -138,8 +139,8 @@ $!A$ 本身不是原子式。可对~$!A$ 的深度~$\depth{!A}$ 作归纳来证�
 \end{defn}
 
 不难证明，对任意项~$t$，都有 $\depth{!A(x)} = \depth{!A(t)}$。对我们而言，
-关键事实是：在任一规则中，主!!{formula}的深度总大于各作用!!{formula}的
-深度。例如：
+关键事实是：在任一逻辑规则中，主!!{formula}的深度大于除保留的主公式副本外
+各作用!!{formula}的深度。例如：
 \begin{align*}
 \depth{P(x)} = \depth{P(a)} & = 0,\\
 \depth{\lforall[x][P(x)]} & = 1,\\
@@ -184,18 +185,18 @@ $!A$ 本身不是原子式。可对~$!A$ 的深度~$\depth{!A}$ 作归纳来证�
   \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
-  \Deduce$!B, \fCenter !B$
+  \Deduce$!B \fCenter !B$
   \RightLabel{\LeftR{\Weakening}}
-  \UnaryInf$!B, !C, \fCenter !B$
+  \UnaryInf$!B, !C \fCenter !B$
   \RightLabel{\LeftR{\land}}
   \UnaryInf$!B \land !C, !C\fCenter !B$
   \RightLabel{\LeftR{\land}}
   \UnaryInf$!B \land !C, !B \land !C \fCenter !B$
   \AxiomC{}
   \RightLabel{$\pi_2$}
-  \Deduce$!C, \fCenter !C$
+  \Deduce$!C \fCenter !C$
   \RightLabel{\LeftR{\Weakening}}
-  \UnaryInf$!B, !C, \fCenter !C$
+  \UnaryInf$!B, !C \fCenter !C$
   \RightLabel{\LeftR{\land}}
   \UnaryInf$!B \land !C, !C \fCenter !C$
   \RightLabel{\LeftR{\land}}
@@ -245,13 +246,14 @@ $!A$ 本身不是原子式。可对~$!A$ 的深度~$\depth{!A}$ 作归纳来证�
 \UnaryInf$\lnot !B \fCenter \lnot !B$
 \DisplayProof
 \]
-不过，有些相继式系统不允许这种做法。直觉主义相继式演算 \Log{G1i} 与
-\Log{G1c} 类似，差别在于：每个相继式的右侧至多可有一个!!{formula}。
-若 $\Delta=\emptyset$，则第一个!!{proof}也是~\Log{G1i} 中的!!a{proof}，
+不过，有些相继式系统不允许这种做法。直觉主义相继式演算 \Log{G1i}
+把每个相继式的右侧限制为至多一个!!{formula}，还把 $\LeftR{\lif}$ 的第一个
+前提改为 $\Gamma\Sequent !A$，去掉侧后件。若子证明（subproof）~$\pi_1$ 的每个后件
+至多含一个!!{formula}，则第一个!!{proof}也是~\Log{G1i} 中的!!a{proof}，
 第二个却不是，因为其中一个相继式的右侧同时含有 $!B$ 与~$\lnot !B$。
 
 还要注意，即使在 \Log{G1c} 中，对于
-$!A\ident\lforall[x][!B(x)]$ 的情形，也不能把规则次序倒换。下列推导
+$!A\ident\lforall[x][!B(x)]$ 的情形，也不能把规则次序倒换。当 $x$ 在~$!B(x)$ 中自由出现时，下列推导
 \emph{不是}!!a{proof}：
   \[
   \AxiomC{}
@@ -263,7 +265,7 @@ $!A\ident\lforall[x][!B(x)]$ 的情形，也不能把规则次序倒换。下列
   \UnaryInf$\lforall[x][!B(x)] \fCenter \lforall[x][!B(x)]$
   \DisplayProof
 \]
-因为它违反了~$\RightR{\lforall}$ 的特征变元条件。
+因为此时它违反了~$\RightR{\lforall}$ 的特征变元条件。
 
 \begin{prop}\ollabel{prop:G3c-axioms}
 任意形如 $!A,\Gamma\Sequent\Delta,!A$ 的相继式（其中 $!A$

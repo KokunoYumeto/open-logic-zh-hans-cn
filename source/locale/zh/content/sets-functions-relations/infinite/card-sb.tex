@@ -21,7 +21,7 @@ $h \colon A \to B$。
 采用与 \olref[sfr][infinite][dedekind]{Closure} 类似的记号。设
 $f \colon U \to U$ 且 $B \subseteq U$，令
 \[
-\Closureofunder{f}{B} = \bigcap \Setabs{X}{B \subseteq X 
+\Closureofunder{f}{B} = \bigcap \Setabs{X \subseteq U}{B \subseteq X 
 \text{ 且 $X$ 对 $f$ 封闭}}
 \]
 这样定义的 $\Closureofunder{f}{B}$ 是包含~$B$ 且对 $f$ 封闭的最小集合，
@@ -44,7 +44,7 @@ $f \colon U \to U$ 且 $B \subseteq U$，令
 要证明施罗德-伯恩斯坦定理，还需要最后一个事实：
 
 \begin{prop}\ollabel{sbhelper}
-若 $A \subseteq B \subseteq C$ 且 $A \approx C$，则 $\cardeq{\cardeq{A}{B}}{C}$。
+若 $A \subseteq B \subseteq C$ 且 $\cardeq{A}{C}$，则 $\cardeq{A}{B}$ 且 $\cardeq{B}{C}$。
 \end{prop}
 
 \begin{proof}
@@ -58,8 +58,8 @@ $F = \Closureofunder{f}{C \setminus B}$，并如下定义一个以 $C$ 为定义
 			x & \text{否则}
 		\end{cases}
 \]
-我们将证明 $g$ 是从 $C \to B$ 的!!{bijection}，由此可知
-$\comp{f^{-1}}{g} \colon A \to B$ 是!!{bijection}，从而完成证明。
+我们将证明 $g$ 是从 $C \to B$ 的!!{bijection}（即 $\cardeq{B}{C}$），由此可知
+$\comp{f^{-1}}{g} \colon A \to B$ 是!!{bijection}，从而完成证明（$\cardeq{A}{B}$）。
 
 首先断言：若 $x \in F$ 而 $y\notin F$，则 $g(x) \neq g(y)$。反证地，假设
 并非如此，则 $y = g(y) = g(x) = f(x)$。由于 $x \in F$，且由

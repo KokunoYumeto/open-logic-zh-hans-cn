@@ -34,7 +34,7 @@ $\lexists[x][\lnot !A(x)] \lif \lnot \lforall[x][!A(x)]$.
 ]
 \end{oltableau}
 下一步处理第~$2$ 行，使用 $\TRule{\True}{\lexists}$。这需要一个新的
-!!{constant}；由于尚未出现任何!!{constant}，可以任取一个，例如~$a$。
+!!{constant}；选择 $a$，使它不出现在实际分支的任何地方，包括 $!A(x)$ 中。
 \begin{oltableau}
 [\sFmla{\False}{\lexists[x][\lnot \formula{A}(x)]\lif \lnot
     \lforall[x][\formula{A}(x)]}, just=\TAss, checked
@@ -107,8 +107,8 @@ $\TRule{\True}{\lforall}$，即得到一棵闭合!!{tableau}。
   ]
 \end{oltableau}
 应当总是先应用带特征变元条件的规则；本例中，就是对第~$2$ 行应用
-$\TRule{\True}{\lexists}$。由于假设中含有!!{constant}~$b$，必须另选一个；仍取
-~$a$。
+$\TRule{\True}{\lexists}$。选择 $a$，使它不出现在任何假设中，包括
+$!A$、$!B$ 和~$!C$ 所代表的!!{formula}；特别地，$a$ 必须不同于~$b$。
 \begin{oltableau}
   [\sFmla{\False}{\lexists[x][\formula{C}(x,b)]}, just=\TAss
     [\sFmla{\True}{\lexists[x][(\formula{A}(x) \land \formula{B}(x))]},
@@ -125,7 +125,7 @@ $\TRule{\True}{\lexists}$。由于假设中含有!!{constant}~$b$，必须另选
 $\TRule{\True}{\lforall}$，就必须决定用哪个项~$t$ 代换~$x$。这些规则不受特征
 变元条件约束，故可以任选项。有时甚至必须以不同的~$t$ 多次应用规则。不过，通常
 选取!!{tableau}中已经出现的项较为合算；本例中为 $a$ 和~$b$。这里可以猜到，
-选择 $a$ 更可能得到闭合分支（closed branch）。
+选择 $a$ 更可能得到闭合分支。
 \begin{oltableau}
   [\sFmla{\False}{\lexists[x][\formula{C}(x,b)]}, just=\TAss
     [\sFmla{\True}{\lexists[x][(\formula{A}(x) \land \formula{B}(x))]},
@@ -246,7 +246,8 @@ $\TRule{\True}{\lforall}$，就必须决定用哪个项~$t$ 代换~$x$。这些�
     ]
   ]
 \end{oltableau}
-两个新的!!{signed formula}都需要带特征变元条件的规则，所以下一步处理它们：
+两个新的!!{signed formula}都需要带特征变元条件的规则。选择不出现在假设中的
+!!{constant} $b$ 和 $c$，然后应用这些规则：
 \begin{oltableau}
   [\sFmla{\True}{\lforall[x][\formula{A}(x)]}, just=\TAss
     [\sFmla{\True}{\lforall[x][\formula{A}(x)] \lif
@@ -265,7 +266,7 @@ $\TRule{\True}{\lforall}$，就必须决定用哪个项~$t$ 代换~$x$。这些�
     ]
   ]
 \end{oltableau}
-为了闭合分支，必须使用第 $1$、$3$ 行的!!{signed formula}。相应规则
+为了闭合分支，必须使用第 $1$、$4$ 行的!!{signed formula}。相应规则
 （\TRule{\True}{\lforall} 和 \TRule{\False}{\lexists}）不受特征变元条件约束，
 所以可以自由选取合适的项。本例中分别选 $b$ 和~$c$。
 \begin{oltableau}

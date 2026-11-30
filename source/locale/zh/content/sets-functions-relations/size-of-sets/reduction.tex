@@ -42,8 +42,8 @@ $B$ 是!!{nonenumerable}的，那么~$A$ 也不可枚举。为此，说明
 $Z_{1}$、$Z_{2}$、$Z_{3}$、\dots{}
 
 定义函数 $f \colon \Pow{\PosInt} \to \Bin^\omega$：令 $f(Z)$ 为序列
-$s_{k}$，使得 $s_{k}(n) = 1$ 当且仅当 $n \in Z$，否则
-$s_k(n) = 0$。这显然定义了一个函数，因为只要 $Z \subseteq \PosInt$，
+$s$，使得 $s(n) = 1$ 当且仅当 $n \in Z$，否则
+$s(n) = 0$。这显然定义了一个函数，因为只要 $Z \subseteq \PosInt$，
 任意 $n \in \PosInt$ 要么是 $Z$ 的!!{element}，要么不是。例如，正偶数集合
 $2\PosInt = \{2, 4, 6, \dots\}$ 被映到序列 $010101\dots$，空集被映到
 $0000\dots$，而集合 $\PosInt$ 本身被映到 $1111\dots$。
@@ -79,7 +79,7 @@ $g \colon \Bin^\omega \to B$ \emph{不能}说明 $B$ 是!!{nonenumerable}的。
 函数~$f$ 必须是!!{surjective}的，否则论证无法成立：$f(x_1)$、$f(x_2)$、
 \dots{} 不能保证包含~$B$ 的所有!!{element}。例如，
 \[
-h(n) = \underbrace{000\dots0}_{\text{$n$ 个 $0$}}
+h(n) = \underbrace{000\dots0}_{\text{$n$ 个 $0$}}111\dots
 \]
 定义了一个函数 $h\colon \PosInt \to \Bin^\omega$，但 $\PosInt$
 !!{enumerable}。

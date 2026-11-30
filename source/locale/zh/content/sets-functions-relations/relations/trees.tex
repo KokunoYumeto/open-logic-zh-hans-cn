@@ -76,7 +76,7 @@ $x\in A$ 的后继也称为它的\emph{子节点}（child）。若 $y$ 是~$x$ �
 \begin{defn}[分支]
 给定树 $T=\tuple{A,\le}$，$T$ 的一个\emph{分支}（branch）是~$T$ 中的一条极大链（maximal chain），
 即集合 $B\subseteq A$，使得对任意 $x,y\in B$，有 $x\le y$ 或
-$y\le x$；并且对任意 $z\in X\setminus B$，都存在 $u\in B$，使
+$y\le x$；并且对任意 $z\in A\setminus B$，都存在 $u\in B$，使
 $z\le u$ 与 $u\le z$ 均不成立。
 %
 用 $[T]$ 表示 $T$ 的所有分支组成的集合。
@@ -93,7 +93,7 @@ $101\sqsubseteq 101101$）。由于总能在任意二进制串末尾添加 $0$ �
 \begin{ex}
 稍作推广，自然数有限序列集合~$\Nat^*$ 带有延伸关系~$\sqsubseteq$ 时也是
 一棵树。它显然不是有限分支的：每个 $s\in\Nat^*$ 都有无限多个后继~$sn$，
-每个 $n\in\Nat$ 对应一个后继。每个集合 $A\subseteq\Nat^*$，若在
+每个 $n\in\Nat$ 对应一个后继。每个非空集合 $A\subseteq\Nat^*$，若在
 ~$\sqsubseteq$ 下封闭，都是~$\Nat^*$ 的一棵\emph{子树}（subtree）。（也就是说，集合~$A$ 具有如下性质：若
 $s\in A$ 且 $s'\sqsubseteq s$，则 $s'\in A$。）所有有限树都可以表示成
 ~$\Nat^*$ 的有限子树。

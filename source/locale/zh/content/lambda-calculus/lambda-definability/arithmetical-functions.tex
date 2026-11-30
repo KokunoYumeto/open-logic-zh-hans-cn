@@ -66,14 +66,14 @@
   ${b}$。其结果是一个接受~$f$ 与~$x$ 并返回~$af(bfx)$ 的函数。若~$a$
   与~$b$ 分别是 Church 数码~$\num{n}$ 与~$\num{m}$，则该项归约到
   $f^{n+m}(x)$，也就是~$f^n(f^m(x))$。逐步写出即为：}
-  (\lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]])\num n\,\num m & \redone
+  (\lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]])\num n\,\num m & \red
   \lambd[fx][\num{n}\, f (\num {m}\, f x)] \\
-  & \redone \lambd[fx][\num{n}\, f (f^m x)] \\
-  & \redone \lambd[fx][f^n (f^m x)] \ident \num {n+m}.
+  & \red \lambd[fx][\num{n}\, f (f^m x)] \\
+  & \red \lambd[fx][f^n (f^m x)] \ident \num {n+m}.
 \intertext{加法的第二种表示~$\fn{Add}'$ 采用不同方式。把它应用于两个 Church
   数码~$\num{n}$ 与~$\num{m}$，得到}
 \fn{Add}' \num n \,\num m
-& \redone \num{n}\, \fn{Succ}\, \num{m}.
+& \red \num{n}\, \fn{Succ}\, \num{m}.
 \intertext{而~$\num{n}fx$ 总能归约到~$f^n(x)$，所以}
   \num{n}\,  \fn{Succ}\, \num{m} & \red \fn{Succ}^n(\num{m}).
 \end{align*}
@@ -107,23 +107,30 @@
 不过这样一来，我们首先还得说明~$\eta$-归约。
 \end{editorial}
 
+\begin{prop}\ollabel{prop:mult-exp-ld}
+下列项能~!!{lambda define} 乘法与幂运算：
+\begin{align*}
+  \fn{Mult}' & \ident \lambd[ab][a (\fn{Add}\, b) \num{0}] \text{ 以及}\\
+  \fn{Exp}' & \ident \lambd[be][e (\fn{Mult}\, b) \num{1}].
+\end{align*}
+\end{prop}
+
+\begin{proof}
+留作习题。
+\end{proof}
+
 \begin{prob}
-下列项也能~!!{lambda define} 乘法：
-\[
-  \fn{Mult}' \ident \lambd[ab][b (\fn{Add}\, a) \num{0}].
-\]
-请说明它为何有效。
+说明 \olref{prop:mult-exp-ld} 中给出的乘法与幂运算定义为何有效。
 \end{prob}
 
-把幂运算定义为~$\lambd$-项，所得定义出奇地简单：
+\begin{editorial}
+幂运算作为~$\lambd$-项的一个出奇简单的定义是：
 \[
   \fn{Exp} \ident \lambd[be][e b].
 \]
 第一个参数~$b$ 是底数，第二个参数~$e$ 是指数。按照我们的数编码，直观上
-$ef$ 就是~$f^e$。若这个定义不易理解，也可以用迭代乘法来定义幂运算：
-\[
-  \fn{Exp}' \ident \lambd[be][e (\fn{Mult}\, b) \num{1}].
-\]
+$e b$ 就是~$b^e$。不过，不采用~$\eta$-归约时，这个定义对指数~$0$ 不成立。
+\end{editorial}
 
 Church 数码上的前驱与减法并不像想象中那样简单：它们需要有序对编码（ordered-pair encoding）。
 

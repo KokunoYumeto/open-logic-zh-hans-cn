@@ -11,7 +11,7 @@
 
 $\lambda$-项上还有另一种关系。在\olref[fv]{sec}中曾使用例子
 $\lambd[x][(fx)]$；它接受一个自变量，并把~$f$ 应用于该自变量。换言之，它与
-$f$ 是同一个函数：$\lambd[x][(fx)]N$ 与~$fN$ 都归约到~$fN$。我们用
+$f$ 是同一个函数：$(\lambd[x][(fx)])N$ 与~$fN$ 都归约到~$fN$。我们用
 $\eta$-归约（以及~$\eta$-扩张）表达这种思想。
 
 \begin{defn}[$\eta$-收缩，$\eredone$]
@@ -35,7 +35,7 @@ $\eta$-归约（以及~$\eta$-扩张）表达这种思想。
 \begin{defn}
   以~$\eta$-变换规则扩充等价关系~$\equal$：
   \[
-  \lambd[x][f x] \equal f \text{，其中 } x \notin \FV{f}
+  \lambd[x][M x] \equal M \text{，其中 } x \notin \FV{M}
   \]
   并把扩充后的关系记作~$\equal[\eta]$。
 \end{defn}

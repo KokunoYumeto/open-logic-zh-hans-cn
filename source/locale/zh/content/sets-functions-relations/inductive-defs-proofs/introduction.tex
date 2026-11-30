@@ -2,7 +2,7 @@
 % Chapter: induction
 % Section: induction
 
-\documentclass[../../include/open-logic-section]{subfiles}
+\documentclass[../../../include/open-logic-section]{subfiles}
 
 \begin{document}
 
@@ -43,7 +43,7 @@ $x+2$ 也是偶数。“是偶数”这一性质在后继函数下却不保持�
 是偶数，$x+1$ 就是奇数。
 
 归纳法适用于自然数，是因为每个自然数都可从 $0$ 出发，经有限次应用后继
-函数而得到。任何可对其使用归纳法的集合都具有这种特征。
+函数而得到。这刻画了这里所讨论的归纳法形式。
 \end{explain}
 
 \begin{defn}[对 $\Nat$ 的归纳法]
@@ -76,12 +76,12 @@ $0=\frac{0\cdot 1}{2}$。\\
 \begin{explain}
 对于!!{formula}，基本元素是原子!!{formula}。更复杂的!!{formula}通过
 运算符把较简单的!!{formula}结合起来而得到。每个运算符都可看作对应于
-一个以!!{formula}为输入的函数；该函数用相应运算符把输入结合起来，返回
-一个新的!!{formula}。例如，把两个!!{formula}~$!!^a$ 与 $!B$ 结合成
+一个以!!{formula}为输入的函数；该函数把运算符应用于它的参数，返回
+一个新的!!{formula}（否定和固定变量的量词取一个参数，二元联结词取两个）。例如，把两个!!{formula}~$!A$ 与 $!B$ 结合成
 合取式的函数可写作
-$\mathcal E _\land (!!^a,!B)=!!^a\land !B$。可把这些函数称为
-\emph{公式构造函数}（formula-building function）。!!{formula}集对这些函数封闭：只要 $!!^a$ 与 $!B$
-是!!{formula}，$\lnot !!^a$、$!!^a\land !B$ 等也都是公式。
+$\mathcal E _\land (!A,!B)=!A\land !B$。可把这些函数称为
+\emph{公式构造函数}（formula-building function）。!!{formula}集对这些函数封闭：只要 $!A$ 与 $!B$
+是!!{formula}，$\lnot !A$、$!A\land !B$ 等也都是公式。
 \end{explain}
 
 \begin{defn}[对!!{formula}的归纳法]
@@ -93,25 +93,25 @@ $\mathcal E _\land (!!^a,!B)=!!^a\land !B$。可把这些函数称为
 这个定义给出了对!!{formula}作归纳证明的“处方”。若要证明每个!!{formula}
 都具有性质 $P$，可遵循下列步骤：\\
 
-\textbf{基础情形。} 设 $!!^a$ 是原子!!{formula}。[\ldots]
-因此，$!!^a$ 具有性质 $P$。
+\textbf{基础情形。} 设 $!A$ 是原子!!{formula}。[\ldots]
+因此，$!A$ 具有性质 $P$。
 
-\textbf{归纳步骤。} 设 $!!^a$ 与 $!B$ 是!!{formula}，并且两者都具有
+\textbf{归纳步骤。} 设 $!A$ 与 $!B$ 是!!{formula}，并且两者都具有
 性质 $P$。
 
-情形 $\lnot$：[\ldots] 因此，$\lnot !!^a$ 具有性质 $P$。
+情形 $\lnot$：[\ldots] 因此，$\lnot !A$ 具有性质 $P$。
 
-情形 $\land$：[\ldots] 因此，$!!^a\land !B$ 具有性质 $P$。
+情形 $\land$：[\ldots] 因此，$!A\land !B$ 具有性质 $P$。
 
-情形 $\lor$：[\ldots] 因此，$!!^a\lor !B$ 具有性质 $P$。
+情形 $\lor$：[\ldots] 因此，$!A\lor !B$ 具有性质 $P$。
 
-情形 $\lif$：[\ldots] 因此，$!!^a\lif !B$ 具有性质 $P$。
+情形 $\lif$：[\ldots] 因此，$!A\lif !B$ 具有性质 $P$。
 
-情形 $\liff$：[\ldots] 因此，$!!^a\liff !B$ 具有性质 $P$。
+情形 $\liff$：[\ldots] 因此，$!A\liff !B$ 具有性质 $P$。
 
-情形 $\lforall[]$：[\ldots] 因此，$\lforall[x] !!^a$ 具有性质 $P$。
+情形 $\lforall[]$：[\ldots] 因此，$\lforall[x] !A$ 具有性质 $P$。
 
-情形 $\lexists[]$：[\ldots] 因此，$\lexists[x] !!^a$ 具有性质 $P$。\\
+情形 $\lexists[]$：[\ldots] 因此，$\lexists[x] !A$ 具有性质 $P$。\\
 
 因此，每个!!{formula}都具有性质 $P$。
 \end{explain}

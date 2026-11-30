@@ -52,8 +52,9 @@ $n\in\Domain{M}=\Nat$，使~$M$ 以~$w$ 为输入运行~$n$ 步后处于停机�
 \lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}))]
 \] 
 其中，$q$ 是~$M$ 在时刻~$n$ 的状态，$M$ 在时刻~$n$ 扫描~$m$ 号方格；对
-$0\leq i\leq k$，$i$ 号方格在时刻~$n$ 含有符号~$\sigma_i$；而~$k$ 是时刻~$0$
-纸带最右端的非空白方格与读写头在前~$n$ 步中访问过的最右方格二者中较大的编号。
+$0\leq i\leq k$，$i$ 号方格在时刻~$n$ 含有符号~$\sigma_i$；而~$k$ 是完整
+输入词~$w$ 的长度与读写头截至时刻~$n$ 访问过的最右方格编号（包括初始
+位置~$1$）两者中的较大值。
 \end{defn}
 
 \begin{lem}\ollabel{lem:halt-config-implies-halt}
@@ -95,8 +96,11 @@ $!T(M,w)\Entails !C(M,w,n)$。
 \end{lem}
 
 \begin{proof}
-归纳基：若~$n=0$，则~$!C(M,w,0)$ 的每个合取项也都是~$!T(M,w)$ 的合取项，
-所以由后者蕴涵。
+归纳基：若~$n=0$ 且 $w$ 非空，则~$!C(M,w,0)$ 的每个合取项都是
+$!T(M,w)$ 的合取项。若 $w$ 为空，则 $k=1$。由输入尾部公理及
+$\num{0}<\num{1}$ 得到 $\Obj S_\TMblank(\num{1},\num{0})$。
+由传递性得到 $\num{1}<x\lif\num{0}<x$，所以同一个输入尾部公理也给出
+$\num{1}$ 之后的尾部合取项。因此，两种情形下 $!T(M,w)$ 都蕴涵全部合取项。
 
 归纳假设：如果~$M$ 在第~$n$ 步之前尚未停机，则
 $!T(M,w)\Entails !C(M,w,n)$。我们必须证明，除非~$!C(M,w,n)$ 描述的是停机
@@ -141,8 +145,8 @@ $!T(M,w)\Entails !C(M,w,n)$。我们必须证明，除非~$!C(M,w,n)$ 描述的�
 \intertext{于是得到：}
 & \Obj Q_{q'}(\num{m}', \num{n}') \land \Obj S_{\sigma'}(\num{m},
   \num{n}') \land {}\\
-& \qquad\Obj S_{\sigma_0}(\num{0}, \num{n}') \land \dots \land
-  \Obj S_{\sigma_k}(\num{k}, \num{n}') \land {}\\
+& \qquad\bigwedge_{\substack{0\leq i\leq k\\ i\neq m}}
+  \Obj S_{\sigma_i}(\num{i}, \num{n}') \land {}\\
 & \qquad \lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}'))]
 \end{align*}
 推导如下：第一行由前一个条件式的后件和分离规则直接得到。中间一行的各个合取项
@@ -195,8 +199,8 @@ $\lforall[x][(\num{k}'<x\lif\Obj S_\TMblank(x,\num{n}'))]$。（验证留作练�
 \intertext{无论哪一个，都蕴涵：}
 &  \Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{m},
   \num{n}') \land {}\\
-&\qquad  \Obj S_{\sigma_0}(\num{0}, \num{n}')\land \dots \land
-  \Obj S_{\sigma_k}(\num{k}, \num{n}')  \land {} \\
+&\qquad \bigwedge_{\substack{0\leq i\leq k\\ i\neq m}}
+  \Obj S_{\sigma_i}(\num{i}, \num{n}') \land {} \\
 & \qquad  \lforall[x][(\num{k} < x
   \lif \Obj S_\TMblank(x, \num{n}'))]
 \end{align*}
@@ -216,7 +220,8 @@ $\num{l}\ident\num{0}$。）这恰好就是~$!C(M,w,n+1)$。
 
 \begin{prob}
 由~$\Obj S_{\sigma_i}(\num{i},\num{n})$ 和
-$!A(\num{m},\num{n})$，给出
+$!A(\num{m},\num{n})$，连同 $!T(M,w)$ 中关于 $<$ 的后继增长公理和
+传递性公理，给出
 $\Obj S_{\sigma_i}(\num{i},\num{n}')$ 的一个!!a{derivation}（假设~$i\neq m$，
 即~$i<m$ 或~$m<i$）。
 \end{prob}

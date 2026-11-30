@@ -45,12 +45,13 @@ $\Subst{\delta_1}{\delta_2}{!B^x}$ 是在~$\delta_1$ 中用~$\delta_2$
 \end{defn}
 
 只要 $\delta_1$ 和 $\delta_2$ 中没有用同一标签标记的不同假设
-!!{formula}，并且~$\delta_2$ 的任何未解除假设都不含~$\delta_1$ 的
-特征变元，所得的 $\Subst{\delta_1}{\delta_2}{!B^x}$ 就是一个正确的
-!!{proof}；它的未解除假设由~$\delta_1$ 与~$\delta_2$ 的未解除假设
-合在一起构成。嫁接!!{proof}时，这些条件通常都会满足。只要 $\delta_1$
-和 $\delta_2$ 是一个较大!!{proof}的子证明（subproof），第一个条件便成立。
-如果第二个条件不成立，可以重命名~$\delta_1$ 的特征变元，使其成立。
+!!{formula}，$\delta_2$ 的未解除假设标签都不在 $\delta_1$ 中被解除，且
+$\delta_2$ 的任何未解除假设都不含 $\delta_1$ 的特征变元，所得的
+$\Subst{\delta_1}{\delta_2}{!B^x}$ 就是正确的!!{proof}。它的未解除假设为
+$\delta_1$ 中除被替换的 $!B^x$ 出现之外的未解除假设，加上 $\delta_2$ 的
+未解除假设。两者是同一个较大证明的子证明时，标签相容性成立。其余条件可通过
+一致重命名 $\delta_1$ 中被解除的假设标签及特征变元来满足。必要时也给插入
+副本的内部解除标签换上新标签，同时保留其未解除标签。
 
 \Log{N2c} 和~\Log{N2i} 也有相应的定义。
 
@@ -58,22 +59,27 @@ $\Subst{\delta_1}{\delta_2}{!B^x}$ 是在~$\delta_1$ 中用~$\delta_2$
 若 $\delta_1$ 是~$x:!B, \Gamma_1 \Sequent !A$ 的
 \Log{N2c}-!!{proof}（或 \Log{N2i}-!!{proof}），而 $\delta_2$ 是
 $\Gamma_2 \Sequent !B$ 的 \Log{N2c}-!!{proof}（\Log{N2i}-!!{proof}），
-则 $\Subst{\delta_1}{\delta_2}{x:!B}$ 是在~$\delta_1$ 中用~$\delta_2$
-替换每个公理 $x:!B \Sequent !B$，并把~$\Gamma_2$ 加入这类公理下方
-每个相继式的语境中所得的结果。
+则 $\Subst{\delta_1}{\delta_2}{x:!B}$ 是在 $\delta_1$ 中用 $\delta_2$
+替换与指定未解除假设相对应的每个公理 $x:!B\Sequent !B$，并在每个被替换
+公理下方各相继式的上下文中用 $\Gamma_2$ 替换 $x:!B$ 所得的结果。必要时
+先重命名解除标签，以免把已解除的出现误当作指定的未解除假设。
 \end{defn}
 
 \begin{prop}
 若 $\delta_1 \Proves x:!B, \Gamma_1 \Sequent
-!A$ 且 $\delta_2 \Proves \Gamma_2 \Sequent !B$，并且~$\delta_1$ 的
-任何特征变元都不出现在~$\Gamma_2$ 中，则
+!A$ 且 $\delta_2 \Proves \Gamma_2 \Sequent !B$，标签彼此相容，$\Gamma_2$
+中的标签都不在 $\delta_1$ 中被解除，并且 $\delta_1$ 的任何特征变元都
+不出现在 $\Gamma_2$ 中，则
 $\Subst{\delta_1}{\delta_2}{x:!B} \Proves \Gamma_1, \Gamma_2 \Sequent
 !A$。
 \end{prop}
 
 
 \begin{proof}
-  对 $\pheight{\delta_1}$ 作归纳。
+  对 $\pheight{\delta_1}$ 作归纳。在指定的公理处使用 $\delta_2$，其余公理
+  保持不变。在推理处，对各直接子证明应用归纳假设，再用更新后的上下文
+  重复该推理。标签条件防止解除造成捕获；新未解除假设不含 $\delta_1$ 的
+  特征变元，因此特征变元条件也得以保持。
 \end{proof}
 
 \end{document}

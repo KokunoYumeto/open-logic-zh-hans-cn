@@ -80,13 +80,44 @@ $\beta\eta$-归约相对应的并行归约概念。
 \end{lem}
 
 \begin{proof}
-  对~$M \beredpar M'$ 的!!{derivation}进行归纳。
+对~$M$ 的大小作强归纳，并在需要时选择新名称的代表元。先对并行归约
+推导归纳，得到：若~$A\beredpar A'$，则~$\FV{A'}\subseteq\FV{A}$。
+此外，由展开条款作结构归纳可得~$A\beredpar\becd{A}$。这些事实保持下文
+所用的每个新变元条件。
 
-  前四种情形与\olref[pb]{lem:cont}中的相应情形相同。若最后一条规则是
-  \olref{defn:beredpar5}，则对某些~$x,N,N'$，$M$ 是
-  $\lambd[x][Nx]$，$M'$ 是~$N'$，其中~$x\notin\FV{N}$ 且
-  $N \beredpar N'$。要证明~$N' \beredpar \becd{(\lambd[x][Nx])}$，
-  即~$N' \beredpar \becd{N}$；这由归纳假设立即可得。
+变元情形显然。设~$M=\lambd[x][N]$ 不是~$\eta$-可约式。它的并行归约结果
+为~$\lambd[x][N']$，其中~$N\beredpar N'$。由归纳假设和抽象规则，
+$\lambd[x][N']\beredpar\lambd[x][\becd{N}]=\becd{M}$。
+
+现设~$M=\lambd[x][Px]$ 且~$x\notin\FV{P}$，故~$\becd{M}=\becd{P}$。
+最外层的~$\eta$ 步给出~$P$ 的归约结果~$P'$，由归纳得到
+$P'\beredpar\becd{P}$。抽象步则给出~$\lambd[x][N']$，其中
+$Px\beredpar N'$。若主体的这一步使用应用规则，则~$N'=P'x$；先用归纳，
+再用~$\eta$ 规则，得到~$\lambd[x][P'x]\beredpar\becd{P}$。若使用
+$\beta$ 规则，写作~$P=\lambd[y][T]$、$N'=\Subst{T'}{x}{y}$，其中
+$T\beredpar T'$。由于~$x$ 是新的，
+$\lambd[x][\Subst{T'}{x}{y}]\aeq\lambd[y][T']$。
+后者是更小的项~$P$ 的并行归约结果，因而由归纳又得到到~$\becd{P}$ 的
+并行归约。
+
+接着设~$M=PQ$，且~$P$ 不是抽象式。最后只能使用应用规则，由归纳得到
+$P'Q'\beredpar\becd{P}\becd{Q}=\becd{M}$。
+
+最后设~$M=(\lambd[x][N])Q$。若最后一条是~$\beta$ 规则，则由归纳和
+\olref{lem:comp}得到
+$\Subst{N'}{Q'}{x}\beredpar\Subst{\becd{N}}{\becd{Q}}{x}=\becd{M}$。
+若最后一条是应用规则，则归约结果为~$P'Q'$，其中
+$\lambd[x][N]\beredpar P'$ 且~$Q\beredpar Q'$。
+当函数部分的归约使用抽象规则时，$P'=\lambd[x][N']$；由归纳和~$\beta$
+规则得到同一个目标。
+
+剩下的函数部分归约使用~$\eta$ 规则：此时~$N=Sx$、$x\notin\FV{S}$，且
+$S\beredpar P'$。若~$S$ 不是抽象式，目标是~$\becd{S}\becd{Q}$，从
+$P'Q'$ 通过归纳和应用规则可以达到。若~$S=\lambd[y][T]$，则由避免捕获的
+代入恒等式和~$x$ 的新变元条件，目标是~$\Subst{\becd{T}}{\becd{Q}}{y}$。
+但~$P'Q'$ 是~$SQ$ 的并行归约结果，而~$SQ$ 严格小于原项
+$(\lambd[x][Sx])Q$。对~$SQ$ 的强归纳假设恰好给出该目标。这涵盖了
+$\beta$ 和~$\eta$ 之间的两种重叠。
 \end{proof}
 
 \begin{thm}\ollabel{thm:cr}

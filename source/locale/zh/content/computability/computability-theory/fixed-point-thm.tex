@@ -160,9 +160,9 @@ print(diag('print(diag(x))'))
 $\fn{print}(x,y)$ 接受字符串 $x$ 和数值参数 $y$，并把字符串 $x$
 重复打印 $y$ 次。那么“程序”
 \begin{quote}
+\footnotesize
 \begin{verbatim}
-getinput(y);
-print(diag('getinput(y); print(diag(x), y)'), y)
+getinput(y); print(diag('getinput(y); print(diag(x), y)'), y)
 \end{verbatim}
 \end{quote}
 在输入 $y$ 上把自身打印 $y$ 次。用任意函数 $g(x,y)$ 替换
@@ -183,7 +183,8 @@ g(diag('g(diag(x), y)'), y)
 \begin{tagblock}{lambda}
 \begin{digress}
 同一想法也能给出一个“不动点”（fixed point）组合子（combinator）。设已有 lambda 项 $g$，并想找到
-另一个项 $k$，使 $k$ 与 $gk$ 在 $\beta$ 意义下等价。按照我们的记号约定，
+另一个项 $k$，使 $k$ 与 $gk$ 在 $\beta$ 意义下等价。选择不在 $g$ 中自由
+出现的 $x$。按照我们的记号约定，
 定义项
 \[
 \fn{diag}(x) = xx

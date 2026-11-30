@@ -51,9 +51,8 @@ $\lexists[x][!A(x)]$、结论~$!C$，或以这两个前提结束的!!{derivation
 !!{undischarged}假设里（假设 $!A(a)$ 除外）。我们称 $a$ 为
 $\Elim{\lexists}$ 推理的\emph{特征变元}。
 
-对于 \Intro{\lforall} 或 \Elim{\lexists} 推理，要求特征变元既不出现在前提中，
-也不出现在导向这些前提的!!{derivation}中任何!!{undischarged}假设里；这一条件称为
-\emph{特征变元条件}。
+刚才分别为 \Intro{\lforall} 和 \Elim{\lexists} 所规定的不出现限制，
+称为\emph{特征变元条件}。
 
 \begin{explain}
 回忆以下约定：当 $!A$ 是一个其中!!{variable}~$x$ 自由出现的!!{formula}时，
@@ -84,7 +83,7 @@ $\Atom{\Obj P}{a,a}$ 正确推出 $\lforall[x][\Atom{\Obj P}{a,x}]$。
   \AxiomC{$\Discharge{!A(a)}{1}$}
   \RightLabel{*\Intro{\lforall}}
   \UnaryInfC{$\lforall[x][!A(x)]$}
-  \RightLabel{\Elim{\lexists}}
+  \DischargeRule{\Elim{\lexists}}{1}
   \BinaryInfC{$\lforall[x][!A(x)]$}
 \end{prooftree}
 但 $\lexists[x][!A(x)] \Entails/ \lforall[x][!A(x)]$。

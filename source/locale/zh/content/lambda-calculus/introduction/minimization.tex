@@ -18,6 +18,9 @@ g(x) \simeq \umin{y}{f(x,y)}.
 \end{lem}
 
 \begin{proof}
+先假定~$f$ 是全函数；任意部分函数的情形将在最后证明。把代表项中的
+自由变元替换为闭项，从而选择一个闭的代表项。由于每个数值输入都归约到
+一个闭数码，这保留了所有所需的值。
 大致思路如下。给定~$x$ 后，我们将用不动点组合子（fixed-point combinator）~$Y$ 定义函数
 $h_x(n)$，它从~$n$ 开始搜索一个~$y$；此时~$g(x)$ 就是~$h_x(0)$。
 函数~$h_x$ 可以表示为下面这个不动点方程的解：
@@ -34,11 +37,11 @@ h_x(n+1) & \text{否则。}
 $D(M,N,\bar{0})\red M$ 且~$D(M,N,\bar{1})\red N$。暂时固定~$x$；为了
 !!{lambda define}~$h_x$，我们要找出一个依赖于~$x$ 的项~$H$，使其满足
 \[
-H(\num{n}) \equiv D(\num{n}, H(S(\num{n})), F(x, \num{n})).
+H(\num{n}) \equiv D(\num{n}, H(\fn{Succ}(\num{n})), F(x, \num{n})).
 \]
-可以用不动点组合子~$Y$ 做到这一点。先令~$U$ 为项
+使用\olref[fix]{sec}中的 Turing 不动点项~$Y$，使 $YU\red U(YU)$。先令~$U$ 为项
 \[
-\lambd[h][\lambd[z][D(z,(h(Sz)),F(x,z))]],
+\lambd[h][\lambd[z][D(z,(h(\fn{Succ}(z))),F(x,z))]],
 \]
 再令~$H$ 为项~$YU$。注意，$H$ 中唯一的自由变量是~$x$。下面证明~$H$
 满足上述方程。
@@ -50,16 +53,40 @@ H = YU \equiv U(YU) = U(H).
 特别地，对每个自然数~$n$，
 \begin{align*}
 H(\num{n}) & \equiv U(H, \num{n}) \\
-& \red D(\num{n}, H(S(\num{n})), F(x, \num{n})),
+& \red D(\num{n}, H(\fn{Succ}(\num{n})), F(x, \num{n})),
 \end{align*}
 正合所需。注意，在最后一行中以数码~$\num{m}$ 代入~$x$ 后：若
 $F(\num{m},\num{n})$ 归约到~$\num{0}$，整个表达式就归约到~$\num{n}$；
 若~$F(\num{m},\num{n})$ 归约到任何其他数码，整个表达式就归约到
-$H(S(\num{n}))$。
+$H(\fn{Succ}(\num{n}))$。
 
-最后，令~$G$ 为~$\lambd[x][H(\num 0)]$。于是~$G$ !!{lambda define}~$g$；
-换言之，对每个~$m$，若~$g(m)$ 有定义，则~$G(\num m)$ 归约到
-$\overline{g(m)}$；否则它没有范式。
+为完成全函数测试的情形，令~$G$ 为~$\lambd[x][H(\num 0)]$。
+如果搜索首次在~$n$ 成功，有限次展开就给出~$G(\num m)\red\num n$。
+如果没有候选值成功，收缩最左的最外层可约式的归约会不断计算下一个测试，
+并回到头位置的递归调用，始终不能达到范式。这里使用归一化定理：只要
+存在~$\beta$-范式，最左最外归约就会达到一个。\footnote{证明见 Andrew D. Ker，
+\emph{Lambda Calculus and Types}（2009），定理 3.2.3，第~35--36 页。}
+因此，失败的搜索没有范式。仅仅展示某个无限归约序列并不足够。
+
+现在，无须使用对任意部分复合的封闭性，就能完成
+\olref[lrp]{thm:computable-lambda}的证明。令~$r,u$ 为其证明提纲中的全的
+原始递归函数，闭项~$R,U_0$ 分别表示它们。用新变元令
+\[
+ Q=\lambd[h][\lambd[n][\lambd[\vec x][
+ D(U_0(n),h(\fn{Succ}(n),\vec x),R(\vec x,n))]]],
+ \qquad L=YQ.
+\]
+则~$\lambd[\vec x][L(\num 0,\vec x)]$ 表示~$f$。如果最小的成功测试是~$n$，
+搜索便选择~$U_0(\num n)$，它归约到~$u(n)$ 的数码。如果没有测试成功，
+同样的最左最外归约论证表明没有范式。解码器位于成功分支之内，因此不能
+抹去失败的搜索。
+
+最后，对任意部分 lambda 可定义的分量函数，
+\olref[cmp]{thm:lambda-computable}表明它们部分可计算。严格复合先计算每个
+内层值，再应用外层函数；严格原始递归计算初始值和之前的所有值；严格极小化
+按顺序测试候选值，若某个必要测试无定义，就无定义。这些都是部分可计算的
+过程，因此刚刚完成的定理为它们提供 lambda 代表项。这就证明了三个封闭性
+引理的一般部分函数版本。
 \end{proof}
 
 \end{document}

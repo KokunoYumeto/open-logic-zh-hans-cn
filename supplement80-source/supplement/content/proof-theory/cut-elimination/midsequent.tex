@@ -18,7 +18,7 @@ $S \ident \Pi \Sequent \Lambda$ 的!!a{proof}~$\pi'$；这个 $S$
 称为\emph{中间相继式}（midsequent），而~$\pi'$ 中位于 $S$ 上方的推理全是命题推理，
 位于 $S$ 下方的推理全是量词推理。（!!^a{formula}~$!A$ 若形如
 \[\mathsf{Q}_1x_1\dots\mathsf{Q}_nx_n\,!B(x_1,\dots,x_n)\]
-其中每个 $\mathsf{Q}_i$ 都是 $\lforall$ 或~$\lexists$，则称~$!A$
+其中每个 $\mathsf{Q}_i$ 都是 $\lforall$ 或~$\lexists$，且 $!B$ 不含量词，则称~$!A$
 为\emph{前束的}，或称它处于\emph{前束形式}（prenex form）。）中间相继式定理的一个
 重要推论是 Herbrand 定理。它的一般情形不易简述，但大意是：对于一阶
 逻辑中每个!!{provable} !!{sentence}~$!A$，都存在一个命题重言式~$!A'$，
@@ -40,10 +40,13 @@ Herbrand 定理的困难之处，在于证明每个!!{provable}
 !!{formula}~$\lexists[x][!B(x)]$ 都存在 Herbrand 析取式。反方向则很
 容易：如果 $\lexists[x][!B(x)]$ 有 Herbrand 析取式，那么它就是可证的。
 事实上，该 Herbrand 析取式蕴涵 $\lexists[x][!B(x)]$。例如，$n=2$ 时，
-在~$\Log{G3c}$ 中有如下!!a{proof}：
+在~$\Log{G3c}$ 中有如下!!a{proof}，其中顶端两个子证明使用
+\olref[seq][ex]{prop:G3c-axioms}：
 \[
-\Axiom$!B(t_1) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
-\Axiom$!B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\AxiomC{}
+\Deduce$!B(t_1) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\AxiomC{}
+\Deduce$!B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$!B(t_1) \lor !B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
 \RightLabel{\RightR{\lexists}}
@@ -66,7 +69,7 @@ $\RightR{\lexists}$ 推理都集中在末尾的情形：
 \Deduce$ \fCenter \lexists[x][!B(x)]$
 \DisplayProof
 \]
-如果这些就是~$\pi$ 中以 $\lexists[x][!B(x)]$ 为作用公式的全部
+如果这些就是~$\pi$ 中以 $\lexists[x][!B(x)]$ 为主公式的全部
 $\RightR{\lexists}$ 推理，那么~$\pi_1$ 中就没有其他量词推理。这是因为
 $!B(x)$ 不含量词，而终相继式左侧也不含任何!!{formula}。换言之，
 $ \fCenter \lexists[x][!B(x)], !B(t_1), \dots, !B(t_n)$ 就是~$\pi$
@@ -156,8 +159,8 @@ $\lforall[x][!A(x)]$ 中自由出现。
 $\lforall[x][!A(x)]$，$\RightR{\Contraction}$ 可容许性的证明，以及该
 证明中所用的 $\RightR{\lforall}$ 可逆性证明，都不会增加任何推理的阶数；
 至多只会删除推理。因此，$\pi_1''$ 中的量词推理不会多于~$\pi_1$，且
-$\pi_1''$ 中每个量词推理下方的命题推理数，与~$\pi_1$ 中相应推理的
-命题推理数相同，只有最后一个 \RightR{\lforall} 例外：在~$\pi$ 中，
+$\pi_1''$ 中每个量词推理下方的命题推理数，不多于~$\pi_1$ 中相应推理
+下方的命题推理数，只有最后一个 \RightR{\lforall} 例外：在~$\pi$ 中，
 它下方有一个 \LeftR{\lif}，而在~$\pi_1''$ 中，我们已经把这个
 \LeftR{\lif} 移到它上方。用 $\pi_1''$ 替换 $\pi$ 中的~$\pi_1$。
 所得!!{proof}的阶数更低，因为至少该 \RightR{\lforall} 推理的阶数降低了

@@ -47,7 +47,7 @@ $\Gamma \Entails !A$。
 $\Gamma \Entails !A$。
 
 反向用逆否命题证明。设 $!A$ 无效，则存在!!{structure}~$\Struct M$ 使
-$\Sat/{M}{!A}$。取 $\Gamma = \{ \ltrue \}$。由于 $\ltrue$ 有效，
+$\Sat/{M}{!A}$。取 $\Gamma = \emptyset$，则
 $\Sat{M}{\Gamma}$。于是存在!!{structure}~$\Struct M$，使
 $\Sat{M}{\Gamma}$ 而 $\Sat/{M}{!A}$，故 $\Gamma$ 不语义后承 $!A$。
 \end{proof}
@@ -72,6 +72,7 @@ $\Sat{M}{!A}$。因此，对于每个满足 $\Sat{M}{\Gamma}$ 的!!{structure}
 \end{proof}
 
 \begin{prob}
+若假是定义的符号，则在本题中用一个重言式的全称闭包的否定作为其缩写。
 \begin{enumerate}
 \item 证明 $\Gamma \Entails \bot$ 当且仅当 $\Gamma$ 不可满足。
 \item 证明 $\Gamma \cup \{!A\} \Entails \bot$ 当且仅当

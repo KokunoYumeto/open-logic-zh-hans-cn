@@ -20,28 +20,31 @@
 
 \begin{defn}[!!^{tableau}]
 假设 $\sFmla{S_1}{!A_1}$、\dots、$\sFmla{S_n}{!A_n}$ 的一棵
-!!{tableau}（其中每个 $S_i$ 都是 $\True$ 或~$\False$），是满足以下条件的
-!!{signed formula}有限树：
+!!{tableau}（其中每个 $S_i$ 都是 $\True$ 或~$\False$），是从这些假设构成的非空分支
+出发，对所选分支作有限次完整规则应用而得到的有限树。分支规则\iftag{notFOL}{（branching rule）}{}须添加两个结果分支，
+非分支规则须添加其全部结论。特别地，以下条件成立：
 \begin{enumerate}
 \item 树顶端的 $n$ 个!!{signed formula}依次为 $\sFmla{S_i}{!A_i}$，一个列在
   另一个下方。
-\item 树中不是假设的每个!!{signed formula}，都是把一条推理规则正确应用于它
-  上方分支中的某个!!{signed formula}所得的结果。
+\item 树中不是假设的每个!!{signed formula}，都是正确应用推理规则，
+  使用该分支上方所需的!!{signed formula}（\Cut{}\iftag{FOL}{或等词自反性规则无需前提，
+等词代入规则需要两个前提}{无需前提}）所得的结果。
 \end{enumerate}
 !!{tableau}的一个分支是\emph{闭合的}，当且仅当它同时含有
-$\sFmla{\True}{!A}$ 和~$\sFmla{\False}{!A}$；否则称为\emph{开放的}。若一棵
+$\sFmla{\True}{!A}$ 和~$\sFmla{\False}{!A}$\iftag{prvTrue}{，或含有
+$\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{，或含有
+$\sFmla{\True}{\lfalse}$}{}；否则称为\emph{开放的}。若一棵
 !!{tableau}的每个分支都闭合，就称它（相对于其假设集）为\emph{闭合
 !!{tableau}}。若!!{tableau}不闭合，即至少含有一个开放分支，就称它为
 \emph{开放的}。
 \end{defn}
 
 \begin{ex}
-  每个假设集本身都是一棵!!{tableau}，但通常并不闭合。（显然，只有当假设中已经
-  含有一对!!{signed formula} $\sFmla{\True}{!A}$ 和
-  ~$\sFmla{\False}{!A}$ 时，它才闭合。）
+  每个有限非空假设集本身都是一棵!!{tableau}，但通常并不闭合。（它闭合当且仅当
+  假设中已经包含刚才列出的某一种闭合配置。）
 
-  对一棵!!{tableau}（无论开放还是闭合）中的某个!!{signed formula}~$!A$ 应用一条
-  推理规则，就能得到一棵更大的新!!{tableau}。凡是含有所选~$!A$ 出现项的分支，
+  对一棵!!{tableau}（无论开放还是闭合）中的某个!!{signed formula}~$\sFmla{S}{!A}$ 应用一条
+  推理规则，就能得到一棵更大的新!!{tableau}。凡是含有所选~$\sFmla{S}{!A}$ 出现项的分支，
   该规则都会在其末端添加一个或多个!!{signed formula}。
 
   例如，考察假设 $\sFmla{\True}{!A \land \lnot !A}$。下面是仅由该假设构成的
@@ -67,8 +70,7 @@ $\sFmla{\True}{!A}$ 和~$\sFmla{\False}{!A}$；否则称为\emph{开放的}。�
   写出!!{tableau}时，我们在右侧记录所应用的规则（例如，
   $\TRule{\True}{\land} 1$ 表示该行的!!{signed formula}是对第~$1$ 行的
   !!{signed formula}应用 $\TRule{\True}{\land}$ 规则所得）。新!!{tableau}现在
-  含有更多!!{signed formula}，但其中只有一个，即
-  $\sFmla{\True}{\lnot !A}$，还可以应用规则；这里应用
+  含有更多!!{signed formula}，可以对 $\sFmla{\True}{\lnot !A}$ 应用
   $\TRule{\True}{\lnot}$ 规则，得到如下闭合!!{tableau}：
   \begin{center}
     \begin{tableau}{}

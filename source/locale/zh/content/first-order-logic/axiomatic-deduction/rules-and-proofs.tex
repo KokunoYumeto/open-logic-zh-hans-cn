@@ -34,7 +34,7 @@ $i \le n$，下列情形之一成立：
 
 何种序列算作正确的!!{derivation}，取决于允许哪些推理规则（当然也取决于把什么当作
 公理）。推理规则是一条“若—则”陈述，它说明在某些条件下，!!a{derivation}中的一步
-~$A_i$ 是正确的推理步骤。
+~$!A_i$ 是正确的推理步骤。
 
 \begin{defn}[推理规则]
 \emph{推理规则}给出一个充分条件，用以判定从~$\Gamma$ 出发的!!a{derivation}中
@@ -72,6 +72,10 @@ $i \le n$，下列情形之一成立：
 若存在从 $\Gamma$ 出发、以 $!A$ 结束的!!a{derivation}，就称!!{formula}~$!A$
 可从 $\Gamma$ \emph{!!{derive}}，记作 $\Gamma \Proves !A$。
 \end{defn}
+
+\iftag{FOL}{对于任意前提集，$\Gamma \Proves !A$ 意味着存在从某个有限子集
+$\Gamma_0 \subseteq \Gamma$ 出发的这种!!{derivation}。新常元可以在语言的有限扩张中
+选择，而量词规则的新鲜性条件是针对这个选定的有限前提集而言的。}{}
 
 \begin{defn}[定理]
 若存在从空集出发的~$!A$ 的!!a{derivation}，就称!!^a{formula}~$!A$ 为

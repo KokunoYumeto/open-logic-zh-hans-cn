@@ -12,7 +12,7 @@
 
 \olsection{规则与\usetoken{P}{tableau}}
 
-!!^a{tableau}系统地考察一个!!{sentence}在!!{structure}中可能为真或为假的各种
+!!^a{tableau}系统地考察一个!!{sentence}在\iftag{FOL}{!!{structure}}{!!{valuation}}中可能为真或为假的各种
 方式。语义树的基本构件是!!{signed formula}：即在!!{sentence}上附加一个真值
 “符号” $\True$ 或~$\False$。这些带符号!!{formula}排列成一棵向下生长的树。
 
@@ -25,16 +25,19 @@
 \end{defn}
 
 直观上，可以把 $\sFmla{\True}{!A}$ 读作“$!A$ 可能为真”，把
-$\sFmla{\False}{!A}$ 读作“$!A$ 可能为假”（在某个!!{structure}中）。
+$\sFmla{\False}{!A}$ 读作“$!A$ 可能为假”（在某个\iftag{FOL}{!!{structure}}{!!{valuation}}中）。
 
-树中的每个!!{signed formula}或者是列在树顶端的\emph{假设}，或者由若干推理规则
-之一从它上方的某个!!{signed formula}得到。前一!!{formula}的每一种可能
+树中的每个!!{signed formula}或者是列在树顶端的\emph{假设}，或者通过推理规则
+使用该分支上方所需的!!{signed formula}（\Cut{}\iftag{FOL}{或等词自反性规则无需前提，
+等词代入规则需要两个前提}{无需前提}）得到。前一!!{formula}的每一种可能
 !!{main operator}都有两条规则：一条处理符号为~$\True$ 的情形，另一条处理符号
 为~$\False$ 的情形。有些规则使树产生分支，另一些规则只在现有分支上添加
 !!{signed formula}。规则不一定应用于紧邻其上的!!{signed formula}；它可以而且
 往往必须应用于从根到规则应用位置这一分支上的任意!!{signed formula}。
 
-若一个分支同时含有 $\sFmla{\True}{!A}$ 和 $\sFmla{\False}{!A}$，就称它
+若一个分支同时含有 $\sFmla{\True}{!A}$ 和 $\sFmla{\False}{!A}$\iftag{prvTrue}{，
+或含有 $\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{，
+或含有 $\sFmla{\True}{\lfalse}$}{}，就称它
 \emph{闭合}。若!!{tableau}的每个分支都闭合，就称它为闭合!!{tableau}。按上述
 直观解释，每个分支都描述一种联合可能性，但 $\sFmla{\True}{!A}$ 与
 $\sFmla{\False}{!A}$ 不可能同时成立。换言之，分支一旦闭合，它所描述的可能性
@@ -42,8 +45,8 @@ $\sFmla{\False}{!A}$ 不可能同时成立。换言之，分支一旦闭合，�
 $\sFmla{\True}{!A}$ 的假设为真，同时使每个形如~$\sFmla{\False}{!A}$ 的假设
 为假。
 
-\emph{$!A$ 的闭合!!{tableau}}是以~$\sFmla{\False}{!A}$ 为根的闭合
+\emph{$!A$ 的闭合!!{tableau}}是以~$\sFmla{\False}{!A}$ 为唯一假设的闭合
 !!{tableau}。若存在这样的闭合!!{tableau}，则 $!A$ 为假的一切可能性都被排除；
-也就是说，$!A$ 必须在每个!!{structure}中都为真。
+也就是说，$!A$ 必须在每个\iftag{FOL}{!!{structure}}{!!{valuation}}中都为真。
 
 \end{document}

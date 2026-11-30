@@ -97,6 +97,8 @@ $\lexists[x][!A(x)]$ 的证明由~$x$ 的一个值与该值满足~$!A$ 的证明
 方式归纳定义（把~$!A^N$ 看作经典!!{formula}~$!A$ 的“直觉主义”翻译）：
 \begin{align*}
 {!A}^N & \ident \lnot\lnot !A \quad \text{当~$!A$ 为原子!!{formula}时} \\
+(\lnot !A)^N & \ident \lnot !A^N \\
+(!A \liff !B)^N & \ident ((!A^N \lif !B^N) \land (!B^N \lif !A^N)) \\
 (!A \land !B)^N & \ident (!A^N \land !B^N) \\
 (!A \lor !B)^N & \ident  \lnot\lnot (!A^N \lor !B^N) \\
 (!A \lif !B)^N & \ident (!A^N \lif !B^N) \\
@@ -146,7 +148,9 @@ $\lexists[x][!A(x)]$ 的证明由~$x$ 的一个值与该值满足~$!A$ 的证明
 $W$ 上带最小!!{element}的偏序~$R$，以及把命题变量“单调地”指派给~$W$ 的
 !!{element}的赋值组成。直观上，$W$ 的!!{element}表示“世界”（world）或“知识状态”；
 元素~$v \geq u$ 表示~$u$ 的一个“可能的未来状态”；指派给~$u$ 的命题变量，
-就是在状态~$u$ 中已知为真的命题。迫真关系（forcing relation）~$\mSat{M}{!A}[w]$ 随后把这种关系
+就是在状态~$u$ 中已知为真的命题。在下面的迫真子句中，把 $\lnot !A$ 读作 $!A\lif\lfalse$，
+把 $!A\liff !B$ 读作 $(!A\lif !B)\land(!B\lif !A)$，把 $\ltrue$ 读作
+$\lfalse\lif\lfalse$。迫真关系（forcing relation）~$\mSat{M}{!A}[w]$ 随后把这种关系
 扩展到语言中的任意!!{formula}；把~$\mSat{M}{!A}[w]$ 读作“$!A$ 在状态~$w$
 中为真”。这一关系按如下方式归纳定义：
 \begin{enumerate}

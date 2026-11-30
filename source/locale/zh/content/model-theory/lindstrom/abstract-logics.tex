@@ -47,11 +47,14 @@ $\Struct{M} \elemequiv[L] \Struct{N}$，是指 $L(\Lang{L})$ 中恰有相同的
   $\Lang{L}'$，若 $\Lang{L} \subseteq \Lang{L}'$，则
   $L(\Lang{L}) \subseteq L(\Lang{L}')$。
 \item （\emph{扩张性质}（expansion property））对每个 $!E \in L(\Lang{L})$，存在
-  $\Lang{L}$ 的一个\emph{有限}子集 $\Lang{L}'$，使关系
+  $\Lang{L}$ 的一个\emph{有限}子集 $\Lang{L}'$，使得 $!E\in L(\Lang{L}')$，且关系
   $\Struct{M} \models_L !E$ 只依赖于 $\Struct{M}$ 对
   $\Lang{L}'$ 的约化。也就是说，若 $\Struct{M}$ 与 $\Struct{N}$ 对
   $\Lang{L}'$ 的约化相同，则 $\Struct{M} \models_L !E$ 当且仅当
   $\Struct{N} \models_L !E$。
+更一般地，若 $!E\in L(\Lang{L}')$ 且
+  $\Lang{L}'\subseteq\Lang{L}$，则一个 $\Lang{L}$-!!{structure}
+  满足~$!E$ 当且仅当它对~$\Lang{L}'$ 的约化满足~$!E$。
 \item （\emph{同构性质}（isomorphism property））若 $\Struct{M} \models_L !E$ 且
   $\Struct{M} \simeq \Struct{N}$，则也有
   $\Struct{N} \models_L !E$。
@@ -70,7 +73,7 @@ $\Struct{M} \elemequiv[L] \Struct{N}$，是指 $L(\Lang{L})$ 中恰有相同的
   使得 $\Mod(L){!G} = \Mod(L){!E} \cap \Mod(L){!F}$。原子
   !!{formula}和其他联结词也类似处理。
 \item （\emph{量词性质}（quantifier property））对 $\Lang{L}$ 中的每个常元~$c$ 和
-  $!E \in L(\Lang{L})$，存在 $!F \in L(\Lang{L})$，使得
+  $!E \in L(\Lang{L})$，存在 $!F \in L(\Lang{L}')$，使得
   \[
   \Mod[L'](L){!F} = \Setabs{\Struct{M}}{\Expan{M}{a} \in
   \Mod[L](L){!E} \text{ 对某个 } a \in \Domain{M}},
@@ -88,8 +91,9 @@ $\Struct{M} \elemequiv[L] \Struct{N}$，是指 $L(\Lang{L})$ 中恰有相同的
   \Expan{M}{X, b_1, \ldots, b_n} \models_L !F \text{ 当且仅当 }
   \Struct{N} \models_L !E,
   \]
-  其中 $\Struct{N}$ 是 $\Struct{M}$ 的子结构，其!!{domain}为
-  $\Domain{N} = \Setabs{a\in \Domain{M}}{\Assign{R}{M}(a, b_1, \dots, b_n)}$
+  只要下述论域非空且包含~$\Lang{L}$ 中所有常元的解释，上述等价式就成立。
+  这里 $\Struct{N}$ 是 $\Struct{M}$ 的子结构，其!!{domain}为
+  $\Domain{N} = \Setabs{a\in \Domain{M}}{\tuple{a, b_1, \dots, b_n} \in X}$
   （见 \olref[bas][sub]{rem:substructure}）；
   $\Expan{M}{X, b_1, \ldots,b_n}$ 是 $\Struct{M}$ 的扩张，分别用
   $X$、$b_1$、\dots、$b_n$ 解释 $R$、$c_1$、\dots、$c_n$，其中
@@ -113,7 +117,8 @@ $\Mod[L](L_1){!E} = \Mod[L](L_2){!F}$，就称后者的\emph{表达力不弱于}
   一阶逻辑，即抽象逻辑 $\tuple{F, \models}$，是正规的。对一阶逻辑而言，
   上述性质大多直接成立。这里只指出：扩张性质归结为外延性；把
   !!a{sentence}~$!E$ 对 $\Atom{R}{x, c_1, \dots, c_n}$ 相对化，
-  只须把每个!!{subformula} $\lforall[x][!F]$ 替换成
+  先用否定和全称量词改写存在量词，再递归地把每个!!{subformula}
+  $\lforall[x][!F]$ 替换成
   $\lforall[x][(\Atom{R}{x, c_1, \dots, c_n} \lif \ !F)]$。此外，
   若 $\tuple{L, \models_L}$ 正规，则
   $\tuple{F, \models} \leq \tuple{L, \models_{L}}$；这可对一阶

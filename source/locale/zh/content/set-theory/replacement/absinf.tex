@@ -31,7 +31,7 @@
 $V_{\omega+\omega}$，因为这个层级显然\emph{能够}延续到那么远。
 
 这个想法可以推广为：对于任意良序，构造迭代层级的过程至少应当推进得与该
-良序一样远。只须把 \olref[ordinals][ordtype]{thmOrdinalRepresentation}
+良序一样远。假定已有一个使每个集合都属于某个阶段的层级与秩框架，则可以把 \olref[ordinals][ordtype]{thmOrdinalRepresentation}
 当作一条\emph{公理}，就能保证这一点。它会告诉我们，每个良序都与某个
 von Neumann 序数同构。由于每个 von Neumann 序数都等于自己的秩，
 \olref[ordinals][ordtype]{thmOrdinalRepresentation} 进而告诉我们：只要能在
@@ -57,8 +57,9 @@ von Neumann 序数同构。由于每个 von Neumann 序数都等于自己的秩�
 \end{enumerate}
 显然，$\ZF$ 能证明 \stagescofin{} 的一种恰当形式化。反过来，也可以非形式地
 论证 \stagescofin{} 证成了替换原则。\footnote{要用 \stagescofin{} 的某种
-形式化来证明替换原则会困难得多，因为单凭~$\Z$ 还不足以定义各阶段，所以
-并不清楚应当怎样形式化 \stagescofin。一种办法是在~$\LT$ 的某个扩张中
+形式化来证明替换原则会困难得多，因为单凭~$\Z$ 不能证明对每个序数都有
+相应阶段。尽管候选的阶段关系可在一阶语言中定义，在这里使用它仍须注意
+存在性以及是否处处有定义。一种办法是在~$\LT$ 的某个扩张中
 工作，见 \olref[sth][replacement][extrinsic]{sec}。}假设
 $(\forall x\in A)\lexists![y][\phi(x,y)]$。对每个 $x\in A$，令 $\sigma(x)$
 为满足 $\phi(x,y)$ 的那个 $y$，并令 $\tau(x)$ 为 $\sigma(x)$ 最初形成的

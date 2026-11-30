@@ -33,7 +33,7 @@ $\Gamma=\Delta$。
 \begin{enumerate}
 \item 设 $!A\in\Gamma$。若又有 $\lnot !A\in\Gamma$，则 $\Gamma$
   不一致。另一方面，若 $!A$ 与 $\lnot !A$ 都不属于 $\Gamma$，则由
-  \olref[axd]{prop:phi}，$\Gamma\cup\{!A\}$ 与
+  \olref[pl][axd][prv]{prop:provability-exhaustive}，$\Gamma\cup\{!A\}$ 与
   $\Gamma\cup\{\lnot !A\}$ 中至少有一个一致，这与 $\Gamma$ 的极大性
   矛盾。反方向同理。
 \item 若 $!A\in\Gamma$，当然有 $\Gamma\Proves !A$。反过来，设
@@ -76,7 +76,7 @@ $!A\in\Gamma$。
 接着依次证明下列事实：
 \begin{enumerate}
 \item 对每个 $n$，集合 $\Gamma_n$ 都是一致的（对 $n$ 归纳，并使用
-  \olref[axd]{prop:phi}）；
+  \olref[pl][axd][prv]{prop:provability-exhaustive}）；
 \item $\Gamma^*$ 是一致的；
 \item $\Gamma^*$ 是极大的。
 \end{enumerate}
@@ -92,7 +92,7 @@ $\Gamma$ 也可满足，证毕。
 \end{cor}
 
 \begin{proof}
-若 $\Gamma\Proves/ !A$，则由 \olref[axd]{prop:prov-incons}，
+若 $\Gamma\Proves/ !A$，则由 \olref[pl][axd][prv]{prop:prov-incons}，
 $\Gamma\cup\{\lnot !A\}$ 一致。因此由完全性定理，
 $\Gamma\cup\{\lnot !A\}$ 可满足，从而 $\Gamma\Entails/ !A$。
 \end{proof}

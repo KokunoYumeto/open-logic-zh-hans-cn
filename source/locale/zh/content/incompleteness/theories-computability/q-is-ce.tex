@@ -24,7 +24,7 @@ Q = \Setabs{y}{\lexists[x][\Prf[\Th{Q}](x,y)]}.
 上述形式的集合都是 c.e. 集。
 
 说它是 c.e.\ 完备集，等价于说~$K\leq_m Q$，其中
-$K=\Setabs{x}{!A_x(x)\downarrow}$。下面证明~$K$ 可归约到~$\Th{Q}$。
+$K=\Setabs{x}{\cfind{x}(x)\fdefined}$。下面证明~$K$ 可归约到~$\Th{Q}$。
 Kleene 谓词~$T(e,x,s)$ 是原始递归的，所以它在~$\Th{Q}$ 中可表示；
 设表示公式为~$!A_T$。于是对每个~$x$，
 \begin{align*}
@@ -41,10 +41,13 @@ $!A_T(\num x,\num x,\num n)$ 在~$\Struct{N}$ 中为真。若
 $T(x,x,n)$ 为假，则由于~$!A_T$ 表示~$T$，
 $\Th{Q}\Proves\lnot !A_T(\num x,\num x,\num n)$；由同一可靠性事实，
 该否定式也会在~$\Struct{N}$ 中为真，矛盾。所以~$T(x,x,n)$ 必为真，
-从而~$!A_x(x)\downarrow$。
+从而~$\cfind{x}(x)\fdefined$。
 
 总之，对每个~$x$，$x\in K$ 当且仅当~$\Th{Q}$ 证明
-$\lexists[s][!A_T(\num x,\num x,s)]$。因此，把~$x$ 映到句子
+\[
+\lexists[s][!A_T(\num x,\num x,s)].
+\]
+因此，把~$x$ 映到句子
 $\lexists[s][!A_T(\num x,\num x,s)]$ 的编码的函数~$f$，就是从~$K$
 到~$\Th{Q}$ 的归约。
 \end{proof}

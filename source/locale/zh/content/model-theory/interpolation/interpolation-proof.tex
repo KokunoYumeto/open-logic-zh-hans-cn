@@ -12,7 +12,7 @@
 
 \begin{thm}[Craig 插值定理]
 \ollabel{thm:interpol}
-若 $\Entails !A \lif !B$，则存在!!a{sentence}~$!C$，使得
+若 $!A$ 与 $!B$ 是!!{sentence}，且 $\Entails !A \lif !B$，则存在!!a{sentence}~$!C$，使得
 $\Entails !A \lif !C$ 且 $\Entails !C \lif !B$，而且 $!C$ 中的
 每个!!{constant}、!!{function}和!!{predicate}（$\eq$ 除外）都同时
 出现在 $!A$ 与~$!B$ 中。!!{sentence}~$!C$ 称为 $!A$ 与~$!B$ 的
@@ -86,12 +86,12 @@ $\Delta_{n+1}$：
 \end{enumerate}
 这就完成了上述 \olref{part-a} 与 \olref{part-b} 的归纳基础。现在证明
 归纳步骤。关于 \olref{part-a}：若
-$\Delta_{n+1} = \Delta_n \cup \{!B_n\}$，则按构造
+$\Gamma_{n+1}$ 与 $\Delta_n \cup \{!B_n\}$ 不可分离，则按构造
 $\Gamma_{n+1}$ 与 $\Delta_{n+1}$ 不可分离（即使 $!B_n$ 是存在式，
 也可用 \olref[sep]{lem:sep2}）；若 $\Delta_{n+1} = \Delta_n$
 （因为 $\Gamma_{n+1}$ 与 $\Delta_n \cup \{!B_n\}$ 可分离），则使用
 \olref{part-b} 的归纳假设。关于 \olref{part-b} 的归纳步骤：若
-$\Gamma_{n+2} = \Gamma_{n+1} \cup \{!A_{n+1}\}$，则按构造
+$\Gamma_{n+1} \cup \{!A_{n+1}\}$ 与 $\Delta_{n+1}$ 不可分离，则按构造
 $\Gamma_{n+2}$ 与 $\Delta_{n+1}$ 不可分离（即使 $!A_{n+1}$ 是
 存在式，也可用 \olref[sep]{lem:sep2}）；若
 $\Gamma_{n+2} = \Gamma_{n+1}$，则使用刚刚证明的
@@ -160,7 +160,7 @@ $\Atom{P}{c} \in \Gamma^*$，当且仅当
 $\Atom{P}{c} \in \Delta^*$，又当且仅当
 $\Assign{c}{M'_2} \in \Assign{P}{M'_2}$。同构的其他条件也可类似证明。
 
-现在如下定义!!{language} $\Lang{L_1} \cup \Lang{L_2}$ 的模型
+现在如下定义!!{language} $\Lang{L'_1} \cup \Lang{L'_2}$ 的模型
 $\Struct{M}$：
 \begin{enumerate}
 \item !!{domain} $\Domain{M}$ 就是 $\Domain{M_2}$，即所有
@@ -177,7 +177,7 @@ $\Struct{M}$：
 \item 若!!a{predicate}~$P$ 属于 $\Lang{L}_0$，则
   $\Assign{P}{M} = \Assign{P}{M'_2} = h(\Assign{P}{M'_1})$；
 \item $\Lang{L}_1 \cup \Lang{L}_2$ 的!!^{function}以及其中的
-  !!{constant}均作类似处理。
+  !!{constant}均作类似处理；新的共有常元保留其在~$\Struct{M'_2}$ 中的解释。
 \end{enumerate}
 
 最后，对!!{formula}作归纳，即可证明：$\Struct{M}$ 在

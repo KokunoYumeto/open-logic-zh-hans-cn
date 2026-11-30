@@ -12,7 +12,7 @@
 \olsection{Maehara 引理与 Craig 插值定理}
 
 William Craig 提出的插值定理断言：若 $!A \Entails !B$，则存在
-!!a{sentence}~$!C$（称为\emph{插值式}），使得 $!A \Entails !C$ 且
+!!a{formula}~$!C$（称为\emph{插值式}），使得 $!A \Entails !C$ 且
 $!C \Entails !B$。重要的是，可以选取~$!C$，使其中出现的每个
 !!{constant}和!!{predicate}都同时出现在~$!A$ 与~$!B$ 中。（这里假设
 不涉及!!{function}。）若没有这一限制，$!A$ 和~$!B$ 本身都可以平凡地
@@ -60,7 +60,7 @@ $\Gamma_2$ 与~$\Delta_2$ 属于第二部分。插值定理将由下列引理立
   \maeh{\Delta_1}{\Delta_2}$。对 $n=\pheight{\pi}$ 作归纳来证明该结论。
 
   若 $n=0$，则 $\maeh{\Gamma_1}{\Gamma_2} \Sequent
-  \maeh{\Delta_1}{\Delta_2}$ 是公理，并且某个原子
+  \maeh{\Delta_1}{\Delta_2}$ 是公理。先设它是原子同一公理，因此某个原子
   !!{formula}~$!A$ 同时出现在 $\Gamma_1, \Gamma_2$ 与
   $\Delta_1, \Delta_2$ 中。按照~$!A$ 在左侧属于第一部分还是第二部分，
   以及在右侧属于第一部分还是第二部分，共分四种情形。
@@ -75,7 +75,8 @@ $\Gamma_2$ 与~$\Delta_2$ 属于第二部分。插值定理将由下列引理立
     公理，故可取 $!C \ident !A$。
     \item $!A \in \Gamma_2$ 且 $!A \in \Delta_1$。此时 $!A, \Gamma_1
     \Sequent \Delta_1$ 与 $\Gamma_2 \Sequent \Delta_2, !A$ 虽然都是
-    公理，但~$!A$ 位于所需相继式的错误一侧，所以~$!A$ 不是插值式。不过，
+    公理，但~$!A$ 位于所需相继式的错误一侧。这些公理不能直接给出使~$!A$
+    成为插值式所需的两个相继式。改为
     利用 $\RightR{\lnot}$ 和 $\LeftR{\lnot}$，可以!!{prove}
     $\Gamma_1 \Sequent \Delta_1, \lnot!A$ 与
     $\lnot !A, \Gamma_2 \Sequent \Delta_2$。
@@ -115,7 +116,8 @@ $\Gamma_2$ 与~$\Delta_2$ 属于第二部分。插值定理将由下列引理立
     \]
     注意，若主!!{formula}~$\lnot !A$ 属于第一部分，我们也把前提中的
     作用!!{formula}~$!A$ 分到第一部分。这一分法由我们选择。若把作用公式
-    分到另一部分，归纳假设仍然适用，但那样将无法找到插值式（试着验证）。
+    分到另一部分，归纳假设仍然适用，但它给出的插值式不能直接提供下面所需的
+    两个相继式（习题：试做这一构造）。
 
     先考察 $\lnot !A$ 属于第一部分的情形。由归纳假设，$\pi_1$ 的
     终相继式有插值式；也就是说，存在!!a{formula}~$!C_1$，使得
@@ -318,8 +320,8 @@ $\Gamma_2$ 与~$\Delta_2$ 属于第二部分。插值定理将由下列引理立
     $\Gamma_1 \Sequent \Delta_1, !A(c), !C_1$ 与 $!C_1, \Gamma_2
     \Sequent \Delta_2$ 的!!{proof}。对第一式应用 $\RightR{\lforall}$，
     得到 $\Gamma_1 \Sequent \Delta_1, \lforall[x][!A(x)], !C_1$。
-    （特征变元条件成立，因为~$\pi$ 末尾的 \RightR{\lforall} 已满足该
-    条件。）因此，只要
+    （特征变元条件成立：原规则排除了 $c$ 在原结论中的出现，而下面的语言
+    交集论证还排除了 $c$ 在新增上下文 $!C_1$ 中的出现。）因此，只要
     $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1,
     \lforall[x][!A(x)]) \cap \Lang L(\Gamma_2, \Delta_2)$，$!C_1$ 就是
     插值式。归纳假设给出 $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1,
@@ -363,7 +365,7 @@ $\Gamma_2$ 与~$\Delta_2$ 属于第二部分。插值定理将由下列引理立
     \Lang L(\Gamma_2, \Delta_2)$，便没有问题：可取~$!C_1$ 为插值式。
     但若 $b \in \Lang L(!C_1)$ 且 $b \notin \Lang L(\Gamma_1,
     \Delta_1, \lexists[x][!A(x)]) \cap \Lang L(\Gamma_2, \Delta_2)$，
-    应怎么办？先把~$!C_1$ 中每个~$b$ 都替换为!!a{variable}~$y$；于是可写成
+    应怎么办？先把~$!C_1$ 中每个~$b$ 都替换为在~$!C_1$ 中既不自由出现也不约束出现的!!a{variable}~$y$；于是可写成
     $!C_1 \ident \Subst{!C_1'}{b}{y}$，其中~$!C_1'$ 不含~$b$。此外，
     或者 $b \notin \Lang L(\Gamma_1, \Delta_1,
     \lexists[x][!A(x)])$，或者 $b \notin \Lang L(\Gamma_2, \Delta_2)$。
@@ -472,13 +474,14 @@ $R' \notin \Lang L$ 所得的理论。称~$\Gamma$ \emph{显式定义}~$R$，
 
 \begin{proof}
   设 $\Gamma$ 隐式定义~$R$。令 $R'$、$\Gamma'$ 如上，并令
-  $\Lang L' = (\Lang L \setminus \{R\}) \cup \{R'\}$。由假设及
+  $\Lang L' = (\Lang L \setminus \{R\}) \cup \{R'\}$，这是重命名后的环境语言，
+  因而 $\Lang L(\Gamma')\subseteq\Lang L'$。由假设及
   ~\Log{G3c} 对经典一阶逻辑的完备性，下列相继式可证：
   \begin{align*}
     \Gamma, \Gamma' & 
     \Sequent \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) 
     \liff R'(x_1, \dots, x_n))]]
-  \intertext{取不出现在~$\Gamma$ 中的!!{constant}
+  \intertext{取两两不同且不出现在~$\Gamma$ 中的!!{constant}
   $c_1$, \dots,~$c_n$。由可逆性引理得到}
     \Gamma, \Gamma', R(c_1,\dots,c_n) & \Sequent  R'(c_1, \dots, c_n)
   \intertext{对下式应用 Maehara 引理：}
@@ -488,9 +491,10 @@ $R' \notin \Lang L$ 所得的理论。称~$\Gamma$ \emph{显式定义}~$R$，
     \Gamma, R(c_1,\dots,c_n) & \Sequent !A(c_1, \dots, c_n) \\
     \formula{A}(c_1, \dots, c_n), \Gamma' & \Sequent R'(c_1, \dots, c_n)
   \intertext{都有!!{proof}。Maehara 引理给出的准确语言界是
-  $\Lang L(!A) \subseteq
+  $\Lang L(!A(c_1,\dots,c_n)) \subseteq
   (\Lang L(\Gamma) \setminus \{R\}) \cup \{c_1,\dots,c_n\}$。
-  因而~$!A$ 不含~$R$；把其中的新常项 $c_i$ 一致改写为自由变元~$x_i$，
+  因而~$!A$ 既不含~$R$ 也不含~$R'$；先重命名约束变元以避免捕获，
+  再把其中的新常项 $c_i$ 同时替换为自由变元~$x_i$，
   即得所需公式~$!A(x_1,\dots,x_n)$。再把第二个相继式的!!{proof}中
   每个~$R'$ 都替换为~$R$，得到下式的!!a{proof}：}
     \formula{A}(c_1, \dots, c_n), \Gamma & \Sequent R(c_1, \dots, c_n)

@@ -16,6 +16,10 @@ $\Gamma \Proves !A \lif !B$。
 \end{thm}
 
 \begin{proof}
+为给定!!{derivation}选择有限前提支撑，并按 \olref[ptn]{prop:transitivity}
+对量词规则的特征常元改名，使得可以把 $!A$ 加作前提。只需对这个有限的其他前提集
+证明结论，仍将它记作 $\Gamma$；原始前提集的情形由单调性推出。
+
 仍按从 $\Gamma \cup \{!A\}$ 出发的 $!B$ 的!!{derivation}长度作归纳。
 
 归纳基的证明与~\olref[ded]{thm:deduction-thm} 的证明相同。
@@ -24,7 +28,7 @@ $\Gamma \Proves !A \lif !B$。
 ~$!B$ 结束，该步由某条推理规则得到论证。若这条规则是肯定前件式，就按
 \olref[ded]{thm:deduction-thm} 的证明处理。若规则是 \QR，则
 $!B \ident !C \lif \lforall[x][!D(x)]$，并且形如 $!C \lif !D(a)$ 的
-!!a{formula}已在!!{derivation}的前面出现，其中 $a$ 不出现在~$!C$、$!A$ 或
+!!a{formula}已在!!{derivation}的前面出现，其中 $a$ 不出现在~$!C$、$!A$、$!D(x)$ 或
 ~$\Gamma$ 中。因此有
 \begin{align*}
   \Gamma \cup \{!A\} & \Proves !C \lif !D(a),\\

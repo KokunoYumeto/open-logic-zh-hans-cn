@@ -12,7 +12,7 @@
 \olsection{规则的解释}
 
 回顾相继式的解释：相继式 $\Gamma \Sequent \Delta$ 在
-!!a{structure}~$\Struct{M}$ 中为真，当且仅当至少有一个
+!!a{structure}~$\Struct{M}$ 中在固定变元赋值下为真，当且仅当至少有一个
 $!A\in\Gamma$ 为假，或至少有一个~$!A\in\Delta$ 为真。可以把
 \Log{G3c} 的逻辑规则理解为对其主!!{formula}真值条件（principal-formula truth condition）的编码。考虑
 \RightR{\lif}。它的主!!{formula}为 $!A\lif !B$；该式为真，当且仅当
@@ -23,8 +23,8 @@ $\Delta$ 分别加入这些相继式的前件和后件，所得恰是
 $!A\lif !B$ 为假，当且仅当 $!A$ 为真且 $!B$ 为假。因此
 $!A\lif !B\Sequent\ $ 为真，当且仅当 $\ \Sequent !A$ 与
 $!B\Sequent\ $ 都为真。\LeftR{\lif} 的结论等价于其各前提的合取。
-这种模式保证 \Log{G3c} 的规则可靠（若所有前提都为真，则结论为真），
-同时也保证完备性。
+这种模式保证 \Log{G3c} 的命题规则在每个固定解释中保持真值，因而是可靠的。
+量词规则利用其特征变元条件保持有效性。真值条件的分解也用于证明完备性。
 
 事实上，任一真值函数联结词的真值条件，都能用一组相继式这样描述。这是
 因为经典逻辑中的每个真值函数都能由一个合取范式的!!a{formula}描述，
@@ -36,16 +36,17 @@ $(\lnot !A\lor !B)\land(!A\lor\lnot !B)$ 为真。因此可为 $\oplus$
 引入如下相继式演算规则：
 \begin{align*}
 &
+\Axiom$!A, \Gamma \fCenter \Delta, !B$
+\Axiom$!B, \Gamma \fCenter \Delta, !A$
+\RightLabel{\LeftR{\oplus}}
+\BinaryInf$!A \oplus !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\\
+&
 \Axiom$\Gamma \fCenter \Delta, !A, !B$
 \Axiom$!A, !B, \Gamma \fCenter \Delta$
 \RightLabel{\RightR{\oplus}}
 \BinaryInf$\Gamma \fCenter \Delta, !A \oplus !B$
-\DisplayProof
-\\
-& \Axiom$!A, \Gamma \fCenter \Delta, !B$
-\Axiom$!B, \Gamma \fCenter \Delta, !A$
-\RightLabel{\LeftR{\oplus}}
-\BinaryInf$!A \oplus !B, \Gamma \fCenter \Delta$
 \DisplayProof
 \end{align*}
 这些规则同样可靠且完备。其结论为真，当且仅当所有前提都为真。
@@ -58,7 +59,8 @@ $!A\downarrow !B$ 为真时同时为真的相继式，由此得到
 相继式，由此得到 \LeftR{\downarrow} 规则。）
 \end{prob}
 
-\Log{G3c} 中每个联结词和量词恰有两条规则：一条左规则和一条右规则。
+\Log{G3c} 中每个非常元的原始联结词和每个量词恰有两条规则：一条左规则和一条右规则。
+假则由其公理规定。
 但在 \Log{G1c} 中，$\LeftR{\land}$ 与 $\RightR{\lor}$ 各有两条规则。
 原因在于，\Log{G1c} 所仿照的 Gentzen 原始系统~\Log{LK}，有一个用于重要
 非经典逻辑——直觉主义逻辑——的变体~\Log{LJ}。为了得到对直觉主义逻辑
@@ -66,8 +68,8 @@ $!A\downarrow !B$ 为真时同时为真的相继式，由此得到
 !!{formula}。这使得 \Log{G3c} 的 \RightR{\lor} 规则无法使用，因为它的
 前提在后件中同时含有 $!A$ 与~$!B$。因此，Gentzen 为 \Log{LJ} 使用一对
 \RightR{\lor} 规则，并在~\Log{LK} 中沿用同一对规则。类似地，直觉主义
-版本~\Log{G1i} 就是把~\Log{G1c} 的所有后件都限制为至多含一个
-!!{formula}。（\Log{G3c} 也有直觉主义版本，但其中若干规则不同于
+版本~\Log{G1i} 把所有后件限制为至多含一个!!{formula}，并把
+$\LeftR{\lif}$ 的第一个前提改为 $\Gamma\Sequent !A$，去掉侧后件。（\Log{G3c} 也有直觉主义版本，但其中若干规则不同于
 \Log{G3c} 的对应规则；例如，它同样使用一对 \RightR{\lor} 规则。）
 
 \Log{G1c} 的结构规则显然可靠。例如，若 $\Gamma\Sequent\Delta$ 的前件
@@ -76,7 +78,7 @@ $\Gamma\Sequent\Delta,!A$ 也含有同一个真值见证；$!A$ 本身是真是�
 相关。因此，若~\RightR{\Weakening} 的前提为真，其结论也为真。注意，
 逆命题并不成立：结论可能因为 $!A$ 为真而为真，此时不能保证前提为真。
 
-为什么还要引入结构规则？例如，要!!{prove}
+为什么还要引入结构规则？设 $!A$ 是谓词原子式。例如，要!!{prove}
 $\ \Sequent !A\lor\lnot !A$，就需要收缩
 （$\RightR{\Contraction}$、$\LeftR{\Contraction}$）。从
 $!A\Sequent !A$ 出发，先用~\RightR{\lnot} 得到
@@ -99,10 +101,10 @@ $\ \Sequent !A\lor\lnot !A,!A\lor\lnot !A$。因此，要在~\Log{G1c} 中
 \DisplayProof
 \]
 事实上，有些有效相继式若不用弱化或收缩，就不能在~\Log{G1c} 中
-!!{prove}。例如，$!A\Sequent !B\lif !A$ 在~\Log{G1c} 中的
-!!a{proof}必以 \RightR{\lif} 结束（因为只有 $!B\lif !A$ 能作为主公式），
-而这要求以 $!B,!A\Sequent !A$ 为前提。反过来，要从公理
-$!A\Sequent !A$ 得到这个前提，就需要 \LeftR{\Weakening}：
+!!{prove}。例如，取 $!A$ 与 $!B$ 为不同的原子!!{formula}。
+仅使用公理与逻辑规则的 $!A\Sequent !B\lif !A$ 证明必须以
+\RightR{\lif} 结束，其前提为 $!B,!A\Sequent !A$。这个前提既不是公理，
+也不是逻辑规则的结论。使用 \LeftR{\Weakening}，可得如下证明：
 \[
 \Axiom$!A \fCenter !A$
 \RightLabel{\LeftR{\Weakening}}

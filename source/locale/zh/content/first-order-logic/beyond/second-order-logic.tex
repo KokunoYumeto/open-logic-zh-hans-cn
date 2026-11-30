@@ -44,7 +44,7 @@ x < y \Proves \lexists[R][\Atom{R}{x,y}]
 \lexists[R][!A]
 \]
 其中~$\Subst{!A}{\lambd[\vec x][!B(\vec x)]}{R}$ 表示把~$!A$ 中每个形如
-$\Obj{R}{t_1,\dots,t_k}$ 的原子!!{formula}都替换为
+$\Atom{R}{t_1,\dots,t_k}$ 的原子!!{formula}都替换为
 $!B(t_1, \dots, t_k)$ 所得的结果。最后这条规则等价于采用一个
 {\em 概括模式}，即如下形式的公理：
 \[
@@ -102,7 +102,7 @@ $!B(t_1, \dots, t_k)$ 所得的结果。最后这条规则等价于采用一个
 公理来描述它们的行为：
 \begin{enumerate}
 \item $\lforall[x][\lnot x' = \Obj 0]$
-\item $\lforall[x][\lforall[y][(s(x) = s(y) \lif x = y)]]$
+\item $\lforall[x][\lforall[y][(x' = y' \lif x = y)]]$
 \item $\lforall[x][(x + \Obj 0) = x]$
 \item $\lforall[x][\lforall[y][(x + y') = (x + y)']]$
 \item $\lforall[x][(x \times \Obj 0) = \Obj 0]$

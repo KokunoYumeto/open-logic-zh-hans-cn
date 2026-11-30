@@ -30,7 +30,7 @@ $\Bin^\omega$ 的一个枚举。
 要把枚举集合~$B$ 的问题归约到枚举集合~$A$ 的问题，需要给出一种方法，
 把~$A$ 的枚举转化为~$B$ 的枚举。最简单的做法是定义 !!{surjection}
 $f\colon A \to B$。若 $x_1$、$x_2$、\dots{} 枚举~$A$，那么
-$f(x_1)$、$f(x_2)$、\dots{} 就会枚举~$B$。在这里，我们要寻找
+$f(x_1)$、$f(x_2)$、\dots{} 在删去重复项后就会枚举~$B$。在这里，我们要寻找
 !!{surjection} $f\colon \Pow{\Nat} \to \Bin^\omega$。
 
 \begin{prob}
@@ -44,8 +44,8 @@ $f(x_1)$、$f(x_2)$、\dots{} 就会枚举~$B$。在这里，我们要寻找
 $N_{1}$、$N_{2}$、$N_{3}$、\dots
 
 定义函数 $f \colon \Pow{\Nat} \to \Bin^\omega$：令 $f(N)$ 为字符串
-$s_{k}$，使得 $s_{k}(n) = 1$ 当且仅当 $n \in N$，否则
-$s_k(n) = 0$。
+$s$，使得 $s(n) = 1$ 当且仅当 $n \in N$，否则
+$s(n) = 0$。
 
 这显然定义了一个函数，因为只要 $N \subseteq \Nat$，任意
 $n \in \Nat$ 要么是~$N$ 的 !!{element}，要么不是。例如，偶自然数集合
@@ -80,13 +80,13 @@ $\Bin^\omega$。
 %$g \colon \Bin^\omega \to X$ \emph{不能}说明 $X$ 是 !!{nonenumerable} 的。
 %（考虑 $g
 %\colon \Bin^\omega \to \Bin$，其定义为 $g(s) = s(1)$；这个函数
-%把由 $0$ 和 $1$ 构成的序列映到它的第一个 !!{element}。它是满射，因为有些
-%序列以 $0$ 开头，有些以 $1$ 开头，但 $\Bin$ 是有限集。）还要注意，函数
+%把由 $0$ 和 $1$ 构成的序列映到它的第二个 !!{element}。它是满射，因为有些
+%序列的第二项是 $0$，有些是 $1$，但 $\Bin$ 是有限集。）还要注意，函数
 %$f$ 必须是满射，否则论证无法成立：$f(x_1)$、$f(x_2)$、\dots{} 不能保证
-%包含~$Y$ 的所有 !!{element}。例如，由下式定义的 $h\colon \Nat \to
+%包含~$B$ 的所有 !!{element}。例如，由下式定义的 $h\colon \Nat \to
 %\Bin^\omega$
 %\[
-%h(n) = \underbrace{000\dots0}_{\text{$n$ 个 $0$}}
+%h(n) = \underbrace{000\dots0}_{\text{$n$ 个 $0$}}111\dots
 %\]
 %是一个函数，但 $\Nat$ 是 !!{enumerable} 的。
 %\end{explain}

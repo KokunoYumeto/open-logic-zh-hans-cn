@@ -113,7 +113,8 @@ $(!A \lor !B) \in \Gamma$ 当且仅当 $!A \in \Gamma$ 或 $!B \in \Gamma$。
 对正向证明其逆否命题。设 $!A \notin \Gamma$ 且 $!B \notin \Gamma$；
 要证 $(!A \lor !B) \notin \Gamma$。由于 $\Gamma$ 极大一致，
 $\Gamma \cup \{!A\} \Proves \lfalse$ 且
-$\Gamma \cup \{!B\} \Proves \lfalse$。由
+$\Gamma \cup \{!B\} \Proves \lfalse$。此外，由 \olref{prop:mcs-either-or}，
+$\lnot !A,\lnot !B\in\Gamma$。由传递性及
 \olref[fol][axd][prv]{prop:provability-lor-left},
 $\Gamma \cup \{(!A \lor !B)\}$ 不一致。因此
 $(!A \lor !B) \notin \Gamma$。

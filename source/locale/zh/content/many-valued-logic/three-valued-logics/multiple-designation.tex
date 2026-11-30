@@ -185,7 +185,8 @@ $\lnot !A,!A\Entails !B$ 一般不成立。（它对某些~$!A,!B$ 成立；
   \end{enumerate}
 \end{prob}
 
-如果把~$\Undef$ 也指定为~$\LogLuk[3]$ 的真值，会得到什么？
+如果在~$\LogLuk[3]$ 中把~$\Undef$ 也作为指定真值，并且改变~$\lif$
+的真值函数，会得到什么？
 
 \begin{defn}
   \emph{三值 R-Mingle 逻辑}~$\LogRM[3]$ 由下列矩阵定义：
@@ -195,7 +196,18 @@ $\lnot !A,!A\Entails !B$ 一般不成立。（它对某些~$!A,!B$ 成立；
     \item 真值集合~$V=\{\True,\Undef,\False\}$。
     \item $\True$ 与~$\Undef$ 都是指定真值，即
     $V^+=\{\True,\Undef\}$。
-    \item 真值函数与~\L ukasiewicz 逻辑~$\LogLuk[3]$ 中的相同。
+    \item 条件词的真值表为：
+\[
+\begin{array}{c|ccc}
+\tf{\lif} & \True & \Undef & \False\\
+\hline
+\True & \True & \False & \False\\
+\Undef & \True & \Undef & \False\\
+\False & \True & \True & \True
+\end{array}
+\]
+    其他联结词的真值函数与~\L ukasiewicz 逻辑~$\LogLuk[3]$ 中的相同，
+    并规定~$\tf{\lfalse}=\False$。
   \end{enumerate}
 \end{defn}
 

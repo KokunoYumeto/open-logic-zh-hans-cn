@@ -103,11 +103,15 @@ $\mSat{M}{[p]\CKnows_{\{a,b\}} p}[w_1]$。换言之，宣告~$p$ 后，$p$
 有些!!{formula}能够被如实宣告，却会在宣告后不再为真。例如，考察在
 \olref{fig:announcement-example} 的~$w_1$ 处宣告
 $p \land \lnot \Knows_b p$ 的效果。模型~$\mModel M \mid p$ 保留两个
-世界，而~$\mModel M \mid (p \land \lnot \Knows_b p)$ 只保留宣告前
-满足该合取式的世界；二者并不是同一个更新模型。不过，在后一个更新模型中，
+世界，而由于 $\mSat{M}{\Knows_b p}[w_3]$，
+$\mModel M \mid (p \land \lnot \Knows_b p)$ 是前一个模型去掉~$w'_3$
+所得的模型；二者并不是同一个更新模型。在这两个模型中，$w'_1$ 都是从
+$w'_1$ 出发唯一的 $b$-可达世界。因此，在后一个更新模型的~$w'_1$ 处，
 主体~$b$ 也已经知道~$p$；同时，前文的
 $\mSat{M \mid p}{\Knows_b p}[w'_1]$ 仍然成立。因此，
-$\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot
-(p \land \lnot \Knows_b p)}[w'_1]$；所以这个!!a{formula}一经宣告就变为假。
+\[
+\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot
+(p \land \lnot \Knows_b p)}[w'_1]
+\]；所以这个!!a{formula}一经宣告就变为假。
 
 \end{document}

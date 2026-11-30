@@ -14,6 +14,8 @@
 \end{lem}
 
 \begin{proof}
+先对全函数作为分量函数的情形证明。一般的部分函数情形由
+\olref[min]{sec}末尾独立完成的可计算性等价关系推出。
 设~$f$ 由~$h,g_0,\dots,g_{k-1}$ 通过复合定义，并设~$h,g_0,\dots,g_{k-1}$
 分别由~$H,G_0,\dots,G_{k-1}$ !!{lambda defined}。我们需要找出一个
 !!{lambda define}~$f$ 的项~$F$。只须定义
@@ -21,7 +23,9 @@
 F(x_0, \dots, x_{l-1}) = H(G_0(x_0, \dots, x_{l-1}),
 \dots, G_{k-1}(x_0, \dots, x_{l-1})).
 \]
-换言之，lambda 演算的语言非常适合表示复合。
+换言之，lambda 演算的语言非常适合表示全函数分量的复合。对于部分函数
+分量，这个项本身未必有效：外层的常零项可能抹去一个不能归一化（normalization）的内层项，
+尽管严格的数值复合在此时无定义。
 \end{proof}
 
 \end{document}

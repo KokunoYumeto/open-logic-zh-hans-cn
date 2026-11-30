@@ -18,7 +18,8 @@
 中出现的!!{propositional variable}~$\Obj p_i$。
 
 \begin{defn}
-  \emph{标准翻译}~$\ST_x(!A)$ 归纳定义如下：
+  \emph{标准翻译}~$\ST_x(!A)$ 归纳定义如下。在模态情形中，选择新的~$y$，
+  必要时重新命名约束变元：
   \begin{enumerate}
   \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \lfalse$.}}{}
   \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\ST_x(\indfrm) = \ltrue$.}}{}
@@ -31,7 +32,7 @@
   \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
       \lif \ST_x(!C))$.}}{}
   \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
-      \liff \ST_x(!C))}$.}{}
+      \liff \ST_x(!C))$.}}{}
   \tagitem{prvBox}{\indcase{!A}{\Box !B}{$\ST_x(\indfrm) =
       \lforall[y][(\Atom{Q}{x,y} \lif \ST_y(!B))]$.}}{}
   \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{$\ST_x(\indfrm) =
@@ -80,15 +81,15 @@ $V(\Obj p_i)$。因此，$!A$ 在模态模型中的满足与~$\ST_x(!A)$ 在相�
 
 \begin{proof}
   $\Sat{F'}{!A'}$ 当且仅当：对每个满足
-  $\Assign{P_i}{M'}\subseteq W$（$i=1$, \dots, $n$）的!!{structure}
-  $\mModel{M'}$，以及每个满足~$s(x)\in W$ 的~$s$，都有
+  $\Assign{P_i}{M'}\subseteq W$（$i=1$, \dots, $n$）的~$\Struct{F'}$
+  的扩展~$\Struct{M'}$，其中~$\Domain{M'}=W$ 且~$\Assign{Q}{M'}=R$，以及每个满足~$s(x)\in W$ 的~$s$，都有
   $\Sat{M'}{\ST_x(!A)}[s]$。由~\olref{prop:st}，这又当且仅当对每个模型
   $\mModel{M}$，只要它基于~$\mModel{F}$，并对每个世界~$w\in W$，都有
   $\mSat{M}{!A}[w]$，即~$\mModel{F}\Entails !A$。
 \end{proof}
 
 \begin{defn}
-  若在只对一元集合变量量化的二阶语言中存在!!a{sentence}~$!A$，且该语言
+  若在二阶量词只对一元集合变量量化的二阶语言中存在!!a{sentence}~$!A$，且该语言
   只含一个二元!!{predicate}~$P$，使~$\mModel{F}=\tuple{W,R}\in\mClass{F}$
   当且仅当满足~$\Domain{M}=W$ 与~$\Assign{P}{M}=R$ 的!!{structure}
   $\Struct{M}$ 有~$\Sat{M}{!A}$，就称框架类~$\mClass{F}$
@@ -115,7 +116,7 @@ $V(\Obj p_i)$。因此，$!A$ 在模态模型中的满足与~$\ST_x(!A)$ 在相�
 !!a{structure}~$\Struct{M}$ 中为真。由于~$x$ 与~$X$ 都受全称量化，余下
 部分必须对任意~$x\in W$ 和集合~$X\subseteq W$ 成立；例如可取
 $X=\Setabs{z}{Rxz}$，其中~$R=\Assign{Q}{M}$。因此，对任意满足
-$s(x)\in W$ 与~$s(X)=\Setabs{z}{Rxz}$ 的~$s$，都有
+$s(x)\in W$ 与~$s(X)=\Setabs{z}{R s(x) z}$ 的~$s$，都有
 $\Sat{M}{\lforall[y][(\Atom{Q}{x,y}\lif\Atom{X}{y})]
   \lif\Atom{X}{x}}[s]$。按~$s(X)$ 的选取方式，这意味着
 $\Sat{M}{\lforall[y][(\Atom{Q}{x,y}\lif\Atom{Q}{x,y})]

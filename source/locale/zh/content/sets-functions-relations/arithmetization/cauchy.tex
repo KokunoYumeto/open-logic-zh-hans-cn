@@ -101,7 +101,7 @@ $\Nat \to \Rat$ 的函数。
 \begin{prob}
 令 $f(n) = 0$ 对每个 $n$ 都成立。令 $g(n) = \frac{1}{(n+1)^2}$。证明二者
 都是柯西序列，而且两个函数的极限确实都是 $0$，所以还有
-$f \sim_\Real g$。
+$f \Realequiv g$。
 \end{prob}
 
 完成这些工作之后，按照惯例，用 $\equivrep{f}{\Realequiv}$ 表示以 $f$ 为
@@ -149,7 +149,7 @@ $\equivrep{f}{} < \equivrep{g}{}$，当且仅当 $\equivrep{(g - f)}{}$ 是正�
 
 \begin{proof}[证明概要] 任取由柯西序列组成的非空有上界集合 $S$。于是存在
 某个 $p \in \Rat$，使得 $p_{\Real}$ 是 $S$ 的上界。任取 $r \in S$；则存在
-某个 $q \in \Rat$，使得 $q_{\Real} < r$。因此，如果 $S$ 的上确界存在，它
+某个 $q \in \Rat$，使得 $q_{\Real} < \equivrep{r}{}$。因此，如果 $S$ 的上确界存在，它
 就在 $q_\Real$ 和 $p_\Real$ 之间（包括两端）。
 
 我们将同时从下方和上方逼近上确界。具体来说，定义两个函数
@@ -174,7 +174,7 @@ $f, g \colon \Nat \to \Rat$，目标是让 $f$ 从上方逼近上确界，让 $g
 	\end{cases}
 \end{align*}
 $f$ 和 $g$ 都是柯西序列。（这一点相当容易核验，但仍留作练习。）注意函数
-$(f-g)$ 趋于 $0$，因为 $f$ 与 $g$ 的差在每一步都会减半。因此
+$(f-g)$ 趋于 $0$，因为 $f$ 与 $g$ 的差在每一步都至多变为原来的一半。因此
 $\equivrep{f}{} = \equivrep{g}{}$。
 
 先证明 $\equivrep{f}{}$ 是 $S$ 的上界，也就是

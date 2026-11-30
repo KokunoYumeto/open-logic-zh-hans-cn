@@ -101,6 +101,11 @@ $\pi$ 是公理 $\lfalse \Sequent \ $。
   $!C$，而 $(\Gamma_1\cup\Gamma_2)'$ 中只有一个。加入适当的
   \LeftR{\Contraction} 推理即可修正这种差异。
 
+\item 对其余规则，用相应的右规则转换引入，用相应的左规则再接 \Cut
+  转换消去。与条件式的情形一样，假结论使用空后件；需要时用右弱化恢复
+  中间的假公式，用左弱化处理空解除。\FalseInt{} 转换为右弱化。
+  必要时收缩重复上下文，并在 \Log{G2c} 中收缩 \LeftR{\lor} 产生的
+  重复共同后件。去掉标签后，原特征变元条件仍然成立。
 \item 若 $R$ 为 \FalseCl，则 $\delta$ 结尾如下：
   \[
   \AxiomC{}
@@ -124,10 +129,14 @@ $\pi$ 是公理 $\lfalse \Sequent \ $。
   \BinaryInf$\Gamma' \fCenter \Delta$
   \DisplayProof
   \]
+  若 $\FalseCl$ 没有解除假设，则前提中没有 $x:\lnot !A$。归纳假设已给出
+  $\Gamma'\Sequent\ $ 的证明；当 $!A\ident\lfalse$ 时保留该证明，
+  否则用~$!A$ 应用 \RightR{\Weakening}。非空解除时，以上 $\Delta$ 的
+  约定已直接涵盖假结论的空后件情形。
 \end{enumerate}
-注意，只有转换 \FalseCl{} 时，所得!!a{proof}~$\pi$ 中才可能出现
-右侧含多个!!{formula}的相继式。因此，\Log{N2i}-!!{proof}的转换结果
-是 \Log{G2i}-!!{proof}。
+所有非经典情形都可直接在 $\Log{G2i}+\Cut$ 中完成，使用共享后件的
+\LeftR{\lor} 规则。\FalseCl 的构造可能使用右侧含两个公式的经典相继式。
+因此，\Log{N2i} 的!!{proof}转换为 $\Log{G2i}+\Cut$ 的!!{proof}。
 \end{proof}
 
 \end{document}

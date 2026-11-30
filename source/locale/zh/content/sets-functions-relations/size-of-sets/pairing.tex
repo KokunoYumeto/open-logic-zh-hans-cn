@@ -22,10 +22,10 @@ g(\tuple{1,2}) = 7, \; \dots
 \]
 就能准确算出 $\tuple{n, m}$ 会出现在枚举中的哪个位置。
 
-事实上，利用两个观察就能直接定义 $g$。第一，若第 $n$ 行第 $m$ 列的值
+事实上，利用两个观察就能直接定义 $g$。第一，若 $m>0$ 且第 $n$ 行第 $m$ 列的值
 为~$v$，则第 $(n+1)$ 行第 $(m-1)$ 列的值为 $v + 1$。第二，枚举的第一行
 由三角数（triangular number）组成，从 $0$、$1$、$3$、$6$ 等开始。第 $k$ 个三角数是所有
-$< k$ 的自然数之和，可以计算为 $k(k+1)/2$。把这两个观察结合起来，
+$\le k$ 的自然数之和，可以计算为 $k(k+1)/2$。把这两个观察结合起来，
 考察如下函数：
 \[
   g(n,m) = \frac{(n+m+1)(n+m)}{2} + n
@@ -90,8 +90,7 @@ $A_i$ 都是 !!{enumerable}，那么它们的并 $\bigcup_{i=1}^\infty A_i$
 \end{prob}
 
 \begin{prob}
-设 $f \colon A \times B \to \Nat$ 是任意配对函数。证明 $f$ 的逆是
-$A \times B$ 的一个枚举。
+设 $f \colon A \times B \to \Nat$ 是任意配对函数。利用~$f$ 的逆证明 $A \times B$ 是!!{enumerable}的。
 \end{prob}
 
 \begin{prob}

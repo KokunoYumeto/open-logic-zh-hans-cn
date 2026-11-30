@@ -15,10 +15,19 @@
 \setmainfont{Times New Roman}
 \setsansfont{Arial}
 \setmonofont{Courier New}
+% Main-volume references (30 Nov 2026): links into the ZH-OLP-PUB-0007 single-volume reader, whose first pages
+% are the main volume (physical page = printed page + 1); the assembler turns them into page links inside it.
 \newcommand{\OLMainRef}[1]{%
-  \ifstrequal{#1}{iso}{\href{https://zenodo.org/records/22001949/files/OpenLogic_zh-Hans-CN_Complete.pdf\#page=286}{主读本定理25.9}}{%
-  \ifstrequal{#1}{dlo}{\href{https://zenodo.org/records/22001949/files/OpenLogic_zh-Hans-CN_Complete.pdf\#page=290}{主读本定理25.26}}{%
-  \ifstrequal{#1}{sem}{\href{https://zenodo.org/records/22001949/files/OpenLogic_zh-Hans-CN_Complete.pdf\#page=89}{主读本命题7.20}}{\PackageError{supplement}{Unknown main reference #1}{}}}}}
+  \ifstrequal{#1}{iso}{\href{https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/download/ZH-OLP-PUB-0007/OpenLogic_zh-Hans-CN_Standalone722.pdf\#page=286}{主读本定理25.9}}{%
+  \ifstrequal{#1}{dlo}{\href{https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/download/ZH-OLP-PUB-0007/OpenLogic_zh-Hans-CN_Standalone722.pdf\#page=290}{主读本定理25.26}}{%
+  \ifstrequal{#1}{sem}{\href{https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/download/ZH-OLP-PUB-0007/OpenLogic_zh-Hans-CN_Standalone722.pdf\#page=89}{主读本命题7.20}}{%
+  \ifstrequal{#1}{provincons}{\href{https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/download/ZH-OLP-PUB-0007/OpenLogic_zh-Hans-CN_Standalone722.pdf\#page=141}{主读本命题12.23}}{%
+  \ifstrequal{#1}{provexhaustive}{\href{https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/download/ZH-OLP-PUB-0007/OpenLogic_zh-Hans-CN_Standalone722.pdf\#page=141}{主读本命题12.25}}{%
+  \ifstrequal{#1}{qua}{\href{https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/download/ZH-OLP-PUB-0007/OpenLogic_zh-Hans-CN_Standalone722.pdf\#page=252}{主读本第22.3节}}{%
+  \ifstrequal{#1}{alp}{\href{https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/download/ZH-OLP-PUB-0007/OpenLogic_zh-Hans-CN_Standalone722.pdf\#page=468}{主读本第42.6节}}{%
+  \ifstrequal{#1}{bet}{\href{https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/download/ZH-OLP-PUB-0007/OpenLogic_zh-Hans-CN_Standalone722.pdf\#page=472}{主读本第42.9节}}{%
+  \ifstrequal{#1}{eta}{\href{https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/download/ZH-OLP-PUB-0007/OpenLogic_zh-Hans-CN_Standalone722.pdf\#page=474}{主读本第42.10节}}{%
+  {\PackageError{supplement}{Unknown main reference #1}{}}}}}}}}}}}}
 \tagtrue{defIff,defTrue}
 \tagfalse{prvIff,prvTrue,probOr,probAnd,probIf,probAll,probDiamond}
 \setlrmarginsandblock{0.85in}{0.85in}{*}
@@ -51,6 +60,7 @@
 原作：Open Logic Project\par
 \vspace{0.4cm}
 冻结源代码提交：\texttt{9620cc73f9c8}\par
+英文修订同步：2026 年 11 月 30 日（上游 \texttt{2e19d095} 及向上游提议的修正）\par
 \vspace{0.8cm}
 \begin{minipage}{0.9\textwidth}
 本读本收录未由上游主读本驱动程序选择的 80 个已译内容单元，

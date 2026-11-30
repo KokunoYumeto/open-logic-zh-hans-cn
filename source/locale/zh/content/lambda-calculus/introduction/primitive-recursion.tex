@@ -9,22 +9,21 @@
 \olfileid[zh]{lam}{int}{pr}
 \olsection{\usetoken{S}{lambda definable}函数类对原始递归封闭}
 
-到了原始递归这里，终于需要做些工作了。我们必须分几个阶段进行。与前面一样，
-设已经有项~$G,H$ 分别!!{lambda define}函数~$g,h$；我们想找出一个
-!!{lambda define}由下式定义的函数~$f$ 的项~$F$：
+到了原始递归这里，终于需要做些工作了。先对全函数分量证明直接构造；
+一般的部分函数情形将在\olref[min]{sec}末尾得到。我们分几个阶段进行。
+设已有项~$G',H'$ 分别!!{lambda define}函数~$g,h$；我们要找出项~$F'$，
+使它!!{lambda define}由下式定义的函数~$f$：
 \begin{align*}
 f(0, \vec z) & = g(\vec z) \\
 f(x+1, \vec z) & = h(x, f(x,\vec z), \vec z).
 \end{align*}
-因此一般来说，给定 lambda 项~$G',H'$，只须找出项~$F$，使每个自然数~$n$
-都满足
+给定这些项~$G',H'$，我们寻找~$F'$，使每个自然数~$n$ 都满足
 \begin{align*}
-F(\num{0}, \vec z) & \equiv G(\vec z) \\
-F(\overline{n+1}, \vec z) & \equiv H(\num{n}, F(\num{n}, \vec z), \vec z).
+F'(\num{0}, \vec z) & \equiv G'(\vec z) \\
+F'(\overline{n+1}, \vec z) & \equiv H'(\num{n}, F'(\num{n}, \vec z), \vec z).
 \end{align*}
-$G',H'$ !!{lambda define}~$g,h$ 这一事实意味着：只要把数码
-$\num{\vec m}$ 代入~$\vec z$，$F(\num{n+1},\num{\vec m})$ 就会归约到
-正确答案。
+对全函数~$g,h$，关于~$n$ 的归纳表明，把数码~$\num{\vec m}$ 代入
+$\vec z$ 后，$F'(\num{n},\num{\vec m})$ 就会归一化为正确答案。
 
 而要做到这一点，只须找出项~$F$，使
 \begin{align*}
@@ -34,7 +33,7 @@ F(\overline {n+1}) & \equiv H(\num{n},F(\num{n}))
 G & = \lambd[\vec z][G'(\vec z)] \text{，且}\\
 H(u,v) & = \lambd[\vec z][H'(u,v(\vec z),\vec z)].
 \end{align*}
-换言之，利用 lambda 技巧，可以不必再操心额外参数~$\vec z$；它们直接被
+令 $F'(u,\vec z)=F(u)(\vec z)$。换言之，利用 lambda 技巧，可以不必再操心额外参数~$\vec z$；它们直接被
 吸收到 lambda 记号中。
 
 定义项~$F$ 之前，还需要一种处理有序对的机制。下一个引理给出了这种机制。
@@ -69,7 +68,9 @@ D(M,N,\num 1) & \red \num 1 (K(N)) M \red K(N) M \red N,
 \end{lem}
 
 \begin{proof}
-需要证明：给定任意项~$G,H$，都能找到项~$F$，使每个自然数~$n$ 都满足
+对于所考虑的全函数分量，只须构造下述迭代器。它的方程对任意项~$G,H$
+都成立，但本身并不保证严格保持无定义性：忽略前一结果的步骤可能抹去
+无定义的初始值。我们可以找出项~$F$，使每个自然数~$n$ 都满足
 \begin{align*}
 F(\num{0}) & \equiv G \\
 F(\num{n+1}) & \equiv H(\num{n}, F(\num{n})).
@@ -86,7 +87,7 @@ lambda 项~$T$。
 
 细节如下。把~$T(u)$ 定义为
 \[
-T(u) = \tuple{S((u)_0), H((u)_0,(u)_1)}.
+T(u) = \tuple{\fn{Succ}((u)_0), H((u)_0,(u)_1)}.
 \]
 现在不难验证，对任意自然数~$n$，
 \[

@@ -64,8 +64,8 @@ $X \cup Y = Z$ 与~$\Pow{X} = Y$：
 因为~$X \cup Y$ 的!!{element}恰好是~$X$ 的!!{element}或~$Y$ 的
 !!{element}，而~$\Pow{X}$ 的!!{element}恰好是~$X$ 的子集。不过，这并不
 允许我们把~$x \cup y$ 或~$\Pow{x}$ 当作项来使用；我们只能使用定义关系
-$X \cup Y = Z$ 和~$\Pow{X} = Y$ 的完整!!{formula}。事实上，我们还不知道
-这些关系是否会得到满足，也就是说，还不知道并集和幂集是否总是存在。例如，
+$X \cup Y = Z$ 和~$\Pow{X} = Y$ 的完整!!{formula}。事实上，仅凭这些定义，我们还不知道
+这些关系是否对每个输入都有满足关系的输出，也就是说，还不知道并集和幂集是否总是存在。例如，
 !!{sentence}~$\lforall[x][\lexists[y][\Pow{x} = y]]$ 是~$\Log{ZFC}$
 的另一条公理（幂集公理（axiom of power set））。
 
@@ -100,7 +100,7 @@ $\tuple{x, y}, \tuple{x, y'} \in f$ 时都有~$y = y'$（因为函数值必须�
  \lforall[x][(x \in X \lif {}] &
       (\lexists[y][(y \in Y \land \mathrm{maps}(f, x, y))] \land {}\\
 & (\lforall[y][\lforall[y'][((\mathrm{maps}(f, x, y) \land
-    \mathrm{maps}(f, x, y')) \lif y = y')]]))
+    \mathrm{maps}(f, x, y')) \lif y = y')]])))
 \end{align*}
 其中，$\mathrm{maps}(f, x, y)$ 是
 $\lexists[v][(v \in f \land \tuple{x, y} = v)]$ 的缩写（这个!!{formula}
@@ -123,8 +123,8 @@ $\mathrm{inj}(f, X, Y)$，我们就已经能够在集合论的语言中陈述康
 \]
 
 人们或许会认为，集合论还需要另一条公理，以保证每个定义性质都对应一个集合。
-如果~$!A(x)$ 是集合论的一个公式，其中变量~$x$ 自由出现，可以考虑
-!!{sentence}
+如果~$!A(x)$ 是集合论的一个公式，其中变量~$x$ 自由出现，选取不在
+$!A(x)$ 中出现的 $y$。可以考虑下列公式对其余自由参数的全称闭包这一!!{sentence}
 \[
 \lexists[y][\lforall[x][(x \in y \liff !A(x))]].
 \]
@@ -136,10 +136,10 @@ $\mathrm{inj}(f, X, Y)$，我们就已经能够在集合论的语言中陈述康
 \]
 即断言存在由所有不以自身为!!{element}的集合组成的集合。这样的集合不可能
 存在——这就是罗素悖论。事实上，$\Log{ZFC}$ 包含这个原则的一个受限而且
-相容的版本，即分离原则（separation principle）：
+相容的版本，即分离原则（separation principle）（同样对其余自由参数取全称闭包）：
 \[
 \lforall[z][\lexists[y][\lforall[x][(x \in y \liff (x \in z \land
-      !A(x))]]].
+      !A(x)))]]].
 \]
 
 \begin{prob}

@@ -159,7 +159,7 @@ $\Gamma \Entails !A$。
   $\Sat{M}{\lforall[x][!A(x)]}$。由于 $\lforall[x][!A(x)]$ 是一个!!{sentence}，
   这等价于证明对每个变元指派~$s$ 都有 $\Sat{M}{!A(x)}[s]$
   （\olref[syn][ass]{prop:sat-quant}）。由于 $\Gamma$ 全由句子组成，依
-  \olref[syn][sat]{defn:satisfaction}，对所有 $!B \in \Gamma$ 都有
+  \olref[syn][ass]{defn:sat} 和 \olref[syn][ass]{defn:satisfaction}，对所有 $!B \in \Gamma$ 都有
   $\Sat{M}{!B}[s]$。令 $\Struct{M'}$ 除 $\Assign{a}{M'} = s(x)$ 外与
   $\Struct{M}$ 相同。由于 $a$ 不出现在~$\Gamma$ 中，依
   \olref[syn][ext]{cor:extensionality-sent} 有 $\Sat{M'}{\Gamma}$。
@@ -179,7 +179,7 @@ $\Gamma \Entails !A$。
 \end{enumerate}
 
 现在考察有多个前提的各种推理：
-\Elim{\lor}、\Intro{\land}、\iftag{FOL}{\Elim{\lif} 和
+\Elim{\lor}、\Intro{\land}、\Elim{\lnot}、\iftag{FOL}{\Elim{\lif} 和
   \Elim{\lexists}}{\Elim{\lif}}。
 \begin{enumerate}
 

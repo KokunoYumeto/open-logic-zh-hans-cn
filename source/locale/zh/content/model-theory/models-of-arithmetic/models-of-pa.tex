@@ -49,7 +49,7 @@ $\Th{PA}$ 证明：
 \begin{enumerate}
 \item $\lforall[x][\lnot x < x]$；
 \item $\lforall[x][\lforall[y][\lforall[z][((x < y \land y < z) \lif x < z)]]]$；
-\item $\lforall[x][\lforall[y][((x < y \lor y < x) \lor \eq[x][y]))]]$。
+\item $\lforall[x][\lforall[y][((x < y \lor y < x) \lor \eq[x][y])]]$。
 \end{enumerate}
 \end{proof}
 
@@ -102,7 +102,7 @@ $x \nsplus n = y$ 或 $y \nsplus n = x$。
 
 \begin{proof}
 这样的集合~$[x]$ 显然总是存在：链中的每个非标准!!{element}~$y$
-都有唯一的后继~$y^\nssucc$ 和唯一的前驱~$^\nssucc y$。对相继的
+都有唯一的后继~$y^\nssucc$ 和唯一的前驱~$^\nssucc y$，二者也都是非标准的。对相继的
 !!{element} $y,y^\nssucc$，有 $y \nsless y^\nssucc$，且
 $y^\nssucc$ 是 $\Domain{M}$ 中使 $y$ 小于它的 $\nsless$-最小
 !!{element}。因为总有 $^\nssucc y \nsless y$ 和
@@ -157,7 +157,7 @@ $y \nsless x$ 时同理。
 
 \begin{explain}
 这意味着，区块本身也可按尊重~$\nsless$ 的方式排序：
-$[x] \nsless [y]$ 当且仅当 $x \nsless y$；等价地，对任意
+$[x] \nsless [y]$ 当且仅当 $[x]\neq[y]$ 且 $x \nsless y$；等价地，对任意
 $u \in [x]$ 和 $v \in [y]$ 都有 $u \nsless v$。显然，标准区块
 $[0]$ 是最小区块。它与任何非标准区块都不相交，任意两个非标准区块也不
 相交。具体地说，反复取后继或前驱都无法“到达”另一个区块。
@@ -194,7 +194,7 @@ $y \nsless x$ 且 $y \notin [x]$。
 \end{proof}
 
 \begin{prop}
-不存在最大区块。
+若 $\Struct{M}$ 非标准，则不存在最大区块。
 \end{prop}
 
 \begin{proof}
@@ -227,6 +227,7 @@ $[z] \neq [y]$？
 \end{prob}
 
 \begin{explain}
+任意非标准模型的非标准区块都构成无端点的稠密线性序。
 在可枚举非标准模型中，非标准区块因而像有理数一样排列：它们构成无端点的
 !!a{denumerable}稠密线性序。可以证明，任意两个这样的!!{denumerable}
 序都同构。因此，对真算术（true arithmetic）的任意两个!!{enumerable}非标准模型

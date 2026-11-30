@@ -7,7 +7,7 @@
 本章最后从替换原则中导出几项结果。第一项结果出自 \citet{Montague1961}；
 请注意，这不是 $\ZF$ \emph{内部}的证明，而是\emph{关于} $\ZF$ 的证明：
 \begin{thm}\ollabel{zfnotfinitely}
-	$\ZF$ 不可有限公理化。更一般地说：若 $\Th{T}$ 是有限的，并且
+	若~$\ZF$ 一致，则它不可有限公理化。更一般地说：若 $\Th{T}$ 是有限的，并且
 	$\Th{T}\Proves\ZF$，则 $\Th{T}$ 不一致。
 	
 	（这里默认只考察以 $\in$ 为唯一非逻辑初始符号的一阶句子；
@@ -17,32 +17,32 @@
 \begin{proof}
 	固定有限的 $\Th{T}$，使 $\Th{T}\Proves\ZF$。于是 $\Th{T}$ 证明反射
 	原理，即 \olref[sth][replacement][ref]{reflectionschema}。由于 $\Th{T}$
-	有限，可以把它改写为单个合取式 $\theta$。对这个公式应用反射，得到
-	$\Th{T}\Proves\exists\beta(\theta\liff\theta^{V_\beta})$。又显然有
+	有限，可以把它改写为单个合取式 $\theta$。对这个公式在阶段~$0$ 之上应用反射，得到
+	$\Th{T}\Proves\exists\beta(\beta>0\land(\theta\liff\theta^{V_\beta}))$。又显然有
 	$\Th{T}\Proves\theta$，所以
-	$\Th{T}\Proves\exists\beta\,\theta^{V_\beta}$。
+	$\Th{T}\Proves\exists\beta(\beta>0\land\theta^{V_\beta})$。
 	
 	现在令 $\psi(X)$ 缩写：
 	\[
-		\theta^X \land X\text{ 是传递幂闭集} \land
-		(\forall Y \in X)(Y\text{ 是传递幂闭集}\lif \lnot \theta^{Y})
+		\theta^X \land X\ne\emptyset \land X\text{ 是传递幂闭集} \land
+		(\forall Y \in X)((Y\ne\emptyset\land Y\text{ 是传递幂闭集})\lif \lnot \theta^{Y})
 	\]
 	粗略地说，这表示 $X$ 是 $\theta$ 的一个传递幂闭模型，并且在这类模型中
-	关于~$\in$ 极小。回忆 $\Th{T}\Proves\exists\beta\,\theta^{V_\beta}$；
+	关于~$\in$ 极小。回忆 $\Th{T}\Proves\exists\beta(\beta>0\land\theta^{V_\beta})$；
 	由 $\ZF$ 中、因而也由 $\Th{T}$ 中关于秩的基本事实，可得：
 	\begin{equation}
 		\Th{T} \Proves \exists M \psi(M). \tag{*}\label{Mpsi}
 	\end{equation}
-	利用 $\psi(X)$ 的第一个合取项，只要 $\Th{T}\Proves\sigma$，就有
+	利用 $\psi(X)$ 的前两个合取项，只要 $\Th{T}\Proves\sigma$，就有
 	$\Th{T}\Proves\forall X(\psi(X)\lif\sigma^X)$。所以，由 \eqref{Mpsi}：
 	\begin{align*}
 		\Th{T} &\Proves \forall X(\psi(X) \lif (\exists N \psi(N))^X)\\
 	\intertext{再使用这一点以及 \eqref{Mpsi}：}
 		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \psi(N))^M)
 	\intertext{因而特别有：}
-		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\text{ 是传递幂闭集})^M \land (\theta^N)^M))
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\ne\emptyset\land N\text{ 是传递幂闭集})^M \land (\theta^N)^M))
 	\intertext{于是，由关于传递性与幂闭性的基本推理：}
-		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\text{ 是传递幂闭集} \land \theta^N))
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\ne\emptyset\land N\text{ 是传递幂闭集} \land \theta^N))
 	\end{align*} 
 	这与 $\psi(M)$ 的极小性合取项矛盾，因此 $\Th{T}$ 不一致。\footnote{这里
 	所谓的“基本推理”，包括证明传递幂闭集的若干“绝对性事实”。}
@@ -73,7 +73,9 @@
 \end{proof}
 \begin{prob}
 	证明：对每条分离实例 $\sigma$，都有
-	$\Z\Proves\forall X(X\text{ 是传递幂闭集}\lif\sigma^X)$。（我们在
+	\[
+	\Z\Proves\forall X(X\text{ 是传递幂闭集}\lif\sigma^X)
+	\]。（我们在
 	\olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ} 中使用了
 	这个模式。）
 \end{prob}

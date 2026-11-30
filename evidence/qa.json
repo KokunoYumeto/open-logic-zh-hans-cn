@@ -1,7 +1,7 @@
 {
   "schema": "openlogic-zh-hans-cn-release-qa/v4",
-  "release_id": "ZH-OLP-PUB-0006",
-  "date": "2026-10-25",
+  "release_id": "ZH-OLP-PUB-0007",
+  "date": "2026-11-30",
   "identity": {
     "source_title": "The Open Logic Text",
     "locale": "zh-Hans-CN",
@@ -15,57 +15,57 @@
     "license": "CC BY 4.0",
     "units": 722,
     "main_reader_units": 642,
-    "supplement_units": 80
+    "supplement_units": 80,
+    "update": {
+      "english_revision": "https://github.com/OpenLogicProject/OpenLogic/tree/2e19d0957dca5effe1e739efb13018573bbc41ce",
+      "proposed_corrections": "https://github.com/OpenLogicProject/OpenLogic/pull/451 .. /pull/460 (154 corrections, 29 Nov 2026)",
+      "record": "evidence/sync-20261130/"
+    }
   },
   "pdf": {
     "name": "OpenLogic_zh-Hans-CN_Standalone722.pdf",
-    "bytes": 6062950,
-    "sha256": "C464A9F8BBEA55D10D913DBBB4FF7FDD3D5A600B00236D9923EC7B50899496E0",
-    "pages": 868,
+    "bytes": 6164253,
+    "sha256": "DCDE43464344D92163D9F72D3A7DA55228B140E615221F1649FF7F504115BFB2",
+    "pages": 873,
     "main_reader_pages": [
       1,
-      744
+      747
     ],
     "supplement_pages": [
-      745,
-      868
+      748,
+      873
     ],
     "tagged": false,
     "font_entries": 67,
     "font_entries_without_tounicode": 5
   },
   "main_reader": {
-    "pdf_sha256": "7110ACF6CD9FB3508D37F12842711546D286C18962CD2B20DACDF046AC2B595B",
-    "pages": 744,
+    "pdf_sha256": "7E8EC3D02C7CC61026346035061F621545D90AFBC4ABE237067E6B223CC4BC7C",
+    "pages": 747,
     "build_passes": [
       {
         "stage": "tex",
         "pass": 1,
-        "seconds": 54,
         "exit_code": 0
       },
       {
         "stage": "bib",
         "pass": 2,
-        "seconds": 0,
         "exit_code": 1
       },
       {
         "stage": "tex",
         "pass": 3,
-        "seconds": 57,
         "exit_code": 0
       },
       {
         "stage": "tex",
         "pass": 4,
-        "seconds": 57,
         "exit_code": 0
       },
       {
         "stage": "tex",
         "pass": 5,
-        "seconds": 57,
         "exit_code": 0
       }
     ],
@@ -76,13 +76,13 @@
       "missing_characters": 0,
       "multiply_defined_labels": 0,
       "rerun_requests": 0,
-      "overfull_hboxes": 44,
-      "overfull_hbox_max_pt": 8.01256
+      "overfull_hboxes": 11,
+      "overfull_hbox_max_pt": 7.95578
     }
   },
   "supplement": {
-    "pdf_sha256": "36625773FD455D33B03D2B922060CD71CE51C47082DFF1435B49D1F9DCD7A2C8",
-    "pages": 124,
+    "pdf_sha256": "E2791F653EBDCD2F8C7804F202596387CF2172C023923E6C6BFA3239B24207E2",
+    "pages": 126,
     "log": {
       "errors": 0,
       "undefined_references": 0,
@@ -97,39 +97,40 @@
       "mechanical_pass": true,
       "unit_markers": 80,
       "problems": 31,
-      "links": 216,
+      "links": 226,
       "bad_links": []
     }
   },
   "assembly": {
     "input_pages": [
-      744,
-      124
+      747,
+      126
     ],
-    "output_pages": 868,
+    "output_pages": 873,
     "page_sizes": {
-      "612.0x792.0": 868
+      "612.0x792.0": 873
     },
     "all_content_streams_byte_equal": true,
     "content_stream_mismatch_pages": [],
     "input_annotation_counts": [
-      2929,
-      216
+      2959,
+      226
     ],
-    "output_annotation_count": 3145,
-    "converted_supplement_internal_links": 207,
-    "shared_input_destination_names": 201,
+    "output_annotation_count": 3185,
+    "converted_supplement_internal_links": 208,
+    "main_volume_references_made_page_links": 12,
+    "shared_input_destination_names": 214,
     "links": {
       "counts": {
-        "annotation:/Link": 3145,
-        "link:uri": 80,
-        "link:named": 2858,
-        "link:direct": 207
+        "annotation:/Link": 3185,
+        "link:uri": 77,
+        "link:named": 2888,
+        "link:direct": 220
       },
       "unresolved_named": [],
       "unresolved_direct": [],
       "out_of_bounds_rectangles": [],
-      "direct_targets_all_in_supplement": true
+      "direct_targets_all_in_supplement": false
     },
     "page_mode": "/UseOutlines",
     "outline_parent_titles": [
@@ -138,29 +139,29 @@
     ],
     "outline_parent_pages_1_based": [
       1,
-      745
+      748
     ]
   },
   "glosses": {
-    "placements": 923,
-    "found_exactly_once": 923,
+    "placements": 920,
+    "found_exactly_once": 920,
     "not_found": [],
     "found_more_than_once": [],
-    "with_earlier_bare_occurrence": 234
+    "with_earlier_bare_occurrence": 238
   },
   "visual_check": {
     "dpi": 72,
     "pages": [
       "1-2",
       "25-26",
-      "259-260",
-      "281-282",
-      "380-381",
-      "403-404",
-      "449",
-      "744-745",
-      "779-780",
-      "867-868"
+      "93-98",
+      "124-133",
+      "311-332",
+      "695-696",
+      "747-748",
+      "788-808",
+      "838-846",
+      "872-873"
     ],
     "result": "no clipping, overlap, missing glyphs or lines outside the text block seen"
   }

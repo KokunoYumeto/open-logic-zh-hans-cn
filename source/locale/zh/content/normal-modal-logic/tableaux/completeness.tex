@@ -27,7 +27,7 @@
   $\sFmla{S}{!A}[\sigma]$ 时，还满足下列条件，就称该分支\emph{完备}：
   \begin{enumerate}
     \item 对命题叠加规则（stacking rule），分支含有该规则相应的全部前缀结论!!{formula}；
-    \item 对命题分支规则（branching rule），分支含有相应结论!!{formula}中的至少一个；
+    \item 对命题分支规则，分支含有相应结论!!{formula}中的至少一个；
     \item 对要求新前缀的模态规则，分支含有至少一个可能的结论；
     \item 对要求已用前缀（used prefix）的模态规则，分支对其上出现的每个相应前缀都含有结论。
   \end{enumerate}
@@ -53,7 +53,7 @@ $\sigma.n$，它还含有
 \end{explain}
 
 \begin{prop}\ollabel{prop:complete-tableau}
-  每个有限的~$\Gamma$ 都有一棵每个分支均完备的!!{tableau}。
+  每个有限的~$\Gamma$ 都有一棵每个分支均闭合或完备的!!{tableau}。
 \end{prop}
 
 \begin{proof}
@@ -62,9 +62,13 @@ $\sigma.n$，它还含有
   满足条件 (1)--(4) 的每个前缀!!{formula}，应用可用于它的规则来扩展分支。
   某些情形会产生分支；对所得各分支，在其末端依次处理其余前缀!!{formula}。
   由于前缀公式数有限，且分支上已用前缀数有限，这一步骤最终得到若干（可能
-  很多）扩展原分支的分支。对每个所得分支重复该步骤。由构造所得极限树的
-  每个分支都是完备的。
+  很多）扩展原分支的分支。对每个所得分支重复该步骤。由构造，仍然开放的每个分支
+  都是完备的。
 \end{proof}
+
+与\olref[rul]{sec}中一样，初始假设都带前缀~$1$。对这些假设的任意集合
+$\Gamma$，闭合表是指由~$\Gamma$ 的某个有限子集出发的有限闭合表；新前缀
+条件针对实际的有限分支检验。
 
 \begin{thm}[完备性]
   \ollabel{thm:tableau-completeness}
@@ -72,8 +76,9 @@ $\sigma.n$，它还含有
 \end{thm}
 
 \begin{proof}
-由该命题，$\Gamma$ 有一棵每个分支都完备的!!{tableau}。由于 $\Gamma$
-没有闭合!!{tableau}，这棵树至少有一个既开放又完备的分支。令 $\Delta$ 为
+先设~$\Gamma$ 有限。若它为空，则任意单世界模型连同空前缀解释都满足它。
+否则，由该命题，$\Gamma$ 有一棵每个分支都闭合或完备的!!{tableau}。由于
+$\Gamma$ 没有闭合!!{tableau}，至少有一个既开放又完备的分支。令 $\Delta$ 为
 该分支上的前缀!!{formula}集，$P(\Delta)$ 为其中出现的前缀集。
 
 定义模型
@@ -189,6 +194,14 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$。
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$。}}
 \end{enumerate}
 由于 $\Gamma\subseteq\Delta$，故 $\mSat{M(\Delta)}{\Gamma}$。
+
+对任意~$\Gamma$，由有限情形可知它的每个有限子集都可满足。把每个带真符号
+的初始公式换成公式本身，把带假符号的换成其否定。由可靠性和可推导性的
+有限前提定义，所得普通理论是~$\Log{K}$-一致的。由
+\olref[com][lin]{thm:lindenbaum}和\olref[com][tru]{prop:truthlemma}，
+它在某个典范世界处被满足；把共同初始前缀~$1$ 解释为该世界，就满足了
+整个~$\Gamma$。
+
 \end{proof}
 
 \begin{prob}

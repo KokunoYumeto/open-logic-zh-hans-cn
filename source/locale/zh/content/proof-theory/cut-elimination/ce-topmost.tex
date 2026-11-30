@@ -63,7 +63,10 @@ $\cutrank{\pi} > 0$（或二者都成立）。可以使用如下归纳假设：�
 $= \cutrank{\pi}$ 而切割!!{height} $< \cheight{\pi}$，或者其切割秩
 ~$< \cutrank{\pi}$，就可以消去最后一次~\CutCS{}。当
 $\cheight{\pi} = 0$ 时，两个前提都是公理，由情形~A 和~B 覆盖；
-当 $\cheight{\pi} > 0$ 时，由情形 C--D 覆盖。
+当 $\cheight{\pi} > 0$ 时，由情形 C--E 覆盖。
+
+情形 A 和 B 的第一种版本假设公理是原子同一公理；下面的另一种版本也涵盖
+假公理。
 
 \paragraph{情形 A：}
 某个~$!B$ 同时出现在 $\Gamma$ 和~$\Delta$ 中。
@@ -343,8 +346,9 @@ $\Gamma \fCenter \Delta', !B \land !C$ 的!!a{proof}。
 共有六种情形。
 
 在每种情形中，都把一次以~$!A$ 为切割!!{formula}的 \CutCS{}，
-变成一次或多次以~$!A$ 的子!!{formula}为切割公式的切割；这些子公式正是
-以~$!A$ 为主!!{formula}的推理中的作用!!{formula}。因此，这些情形通常称为
+变成一次或多次以~$!A$ 的真子!!{formula}或其量化母式的替换实例为切割
+公式的切割，它们的深度都更小；这些正是以~$!A$ 为主!!{formula}的推理
+中的作用!!{formula}。因此，这些情形通常称为
 切割推理的“约化”或“变换”。
 
 \begin{enumerate}
@@ -461,8 +465,8 @@ $\Gamma \fCenter \Delta, !B$ 的!!a{proof}~$\pi_1''$。再考察以
 \RightLabel{$\pi_1'$}
 \Deduce$!B, \Gamma \fCenter \Delta, !C$
 \AxiomC{}
-\RightLabel{$\pi_2''$}
-\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{$\pi_2''[!B \Sequent {}]$}
+\Deduce$!C, !B, \Gamma \fCenter \Delta$
 \RightLabel{\CutCS}
 \BinaryInf$!B, \Gamma \fCenter \Delta$
 \DisplayProof
@@ -524,8 +528,9 @@ $\Gamma \Sequent \Delta, !B(c)$，其中~$c$ 是一次
 ~$!B(x)$、$\Gamma$ 或~$\Delta$ 中。假设!!{proof}~$\pi$ 是正则的，
 所以~$c$ 只作为紧随其后的那次~\RightR{\lforall} 推理的特征变元，
 并且只出现在它上方；也就是说，$c$ 只出现在~$\pi_1'$ 中，而且不是
-~$\pi_1'$ 内某次推理的特征变元。由于 $c$ 不出现在~$\pi_2$ 中，它也
-不可能出现在~$t$ 中。由
+~$\pi_1'$ 内某次推理的特征变元。若 $x$ 不在~$!B(x)$ 中自由出现，就把
+$t$ 取为一个新常元；这不会改变~$!B(t)$。将 $\pi_1'$ 中出现在~$t$ 中的
+特征变元重命名为新常元，保持终相继式和高度不变。由
 \olref[seq][qua]{lem:subst-regular}，!!{proof}
 ~$\Subst{\pi_1'}{t}{c}$ 是
 $\Gamma \Sequent \Delta, !B(t)$ 的!!a{proof}。现在对下列!!{proof}
@@ -556,7 +561,7 @@ $!A$ 在~$\pi_1$ 的最后一次推理中不是主公式，而该推理以
 \end{prob}
 
 \begin{prob}
-验证 \olref{lem:cut-adm-G3c} 证明中情形~D 的如下子情形：
+验证 \olref{lem:cut-adm-G3c} 证明中情形~C 的如下子情形：
 $!A$ 在~$\pi_1$ 的最后一次推理中不是主公式，而该推理以
 ~\LeftR{\lforall} 结束。
 \end{prob}
@@ -586,8 +591,8 @@ $!A \ident (!B \lif !C)$ 的情形中，把 $\pi$ 变换成一个含两次
 \RightLabel{$\pi_1'$}
 \Deduce$!B, \Gamma \fCenter \Delta, !C$
 \AxiomC{}
-\RightLabel{$\pi_2''$}
-\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{$\pi_2''[!B \Sequent {}]$}
+\Deduce$!C, !B, \Gamma \fCenter \Delta$
 \RightLabel{\CutCS}
 \BinaryInf$!B, \Gamma \fCenter \Delta$
 \RightSubproofLabel{$\pi_1''$}
@@ -596,8 +601,8 @@ $!A \ident (!B \lif !C)$ 的情形中，把 $\pi$ 变换成一个含两次
 \DisplayProof
 \]
 $\pi_1'$ 与 $\pi_2''$ 之间的上方 \CutCS{}，其切割秩和切割
-!!{height}都低于~$\pi$。但是，对它应用归纳假设所得的
-!!{proof}~$\pi_1''$，其切割!!{height}不再必然低于~$\pi$。不过，
+!!{height}都低于~$\pi$。但是，消去上方切割后所得的!!{proof}可能有更大的高度，因此使用它的
+下方切割，其切割!!{height}不一定低于~$\pi$。不过，
 下方 \CutCS{} 的切割!!{formula}是~$!B$，所以它的切割\emph{秩}
 仍低于~$\pi$ 的切割秩。
 

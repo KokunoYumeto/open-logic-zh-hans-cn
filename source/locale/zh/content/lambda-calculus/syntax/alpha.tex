@@ -14,7 +14,7 @@ $\lambd[x][x]$ 与~$\lambd[y][y]$ 有什么关系？二者都表示恒等函数�
 “重命名”受约束变元而得。这称为\emph{$\alpha$-变换}。
 
 \begin{defn}[改变受约束变元，$\aconvone$]
-  设项~$M$ 含有~$\lambd[x][N]$ 的一次出现，$y\notin\FV{N}$，并且
+  设项~$M$ 含有~$\lambd[x][N]$ 的一次出现，$x\ne y$、$y\notin\FV{N}$，并且
   $\Subst{N}{y}{x}$ 有定义。把这次出现替换为
   \begin{equation*}
     \lambd[y][\Subst{N}{y}{x}]
@@ -66,7 +66,7 @@ $\lambd[x][x]$ 与~$\lambd[y][y]$ 有什么关系？二者都表示恒等函数�
   \emph{$\alpha$-变换}（$\aconv$）是包含~$\aconvone$ 的最小自反、传递项关系。
 \end{defn}
 
-同上，“最小”表示该关系只含有传递性和~$\aconvone$ 所要求的项对。由此得到下面
+同上，“最小”表示该关系只含有自反性、传递性和~$\aconvone$ 所要求的项对。由此得到下面
 这个等价定义。
 
 \begin{defn}[$\alpha$-变换，$\aconv$] \ollabel{defn:aconv}
@@ -210,35 +210,27 @@ $\lambd[x][x]$ 与~$\lambd[y][y]$ 有什么关系？二者都表示恒等函数�
 \end{thm}
 
 \begin{proof}
-  对~$M$ 的构成进行归纳：
-  \begin{enumerate}
-  \item $M$ 是变元~$z$：留作练习。
-  \item 设~$M$ 具有~$\lambd[x][N]$ 的形式。选择一个异于~$x,y$ 的变元~$z$，
-    使~$z\notin\FV{N}$ 且~$z\notin\FV{R}$。由归纳假设，存在~$N'$，使
-    $N'\aeq N$ 且~$\Subst{N'}{z}{x}$ 有定义。由
-    \olref{defn:aconvone}\olref{defn:aconvone1}所给的相容性，
-    $\lambd[x][N]\aeq\lambd[x][N']$。又由
-    \olref{defn:aconvone}\olref{defn:aconvone4}，
-    $\lambd[x][N']\aeq\lambd[z][\Subst{N'}{z}{x}]$。这是可行的，因为
-    $z\ne x$；由自由变元保持性有~$z\notin\FV{N'}$；并且
-    $\Subst{N'}{z}{x}$ 有定义。最后，
-    $\Subst{\lambd[z][\Subst{N'}{z}{x}]}{R}{y}$ 有定义，因为~$z\neq y$ 且
-    $z\notin\FV{R}$。
+用一棵记录约束关系的树表示一个项：应用和抽象结点保留其位置；每个
+变元叶结点的标记，要么是其自由变元名称，要么是指向约束它的最近抽象的
+指针。每次允许的受约束变元改变都保持这棵树，这由新变元条件和有定义性
+条件直接推出。
 
-    此外，若另有满足相同条件的~$N'',R''$，则
-    \begin{multline*}
-      \Subst{(\lambd[z][\Subst{N''}{z}{x}])}{R''}{y} \\
-    \begin{aligned}
-      &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R''}{y}] \\
-      &\aeq \lambd[z][\Subst{\Subst{N''}{z}{x}}{R}{y}] && \text{由
-        \olref{lem:sub:R}}\\
-      &\aeq\lambd[z][\Subst{\Subst{N'}{z}{x}}{R}{y}]
-      && \text{由归纳假设}\\
-      &=\Subst{(\lambd[z][\Subst{N'}{z}{x}])}{R}{y}
-    \end{aligned}
-    \end{multline*}
-    \item $M$ 具有~$(PQ)$ 的形式：留作练习。
-  \end{enumerate}
+反过来，具有同一棵树的项是~$\alpha$-等价的。对所有抽象位置，选择两两
+不同的新名称，并避开两个原项中的所有名称。在每个项中，按从最内层到
+最外层的顺序重命名约束者，在对应位置使用同一个新名称。每次改变都合法：
+内层约束者已经具有不同的新名称，因而所需的部分代入有定义，而新名称
+不在主体的任何位置出现。所得项在字面上完全相同。由~$\alpha$-变换的
+可逆性和传递性，得到所述结论。
+
+对于存在性，对~$M$ 应用这个选择新名称的过程，同时避开~$y$ 和~$R$ 中的
+所有名称。所得~$M'$ 的每个约束者都异于~$y$，且不在~$\FV{R}$ 中。利用
+代入条款对~$M'$ 归纳，便得到~$\Subst{M'}{R}{y}$ 有定义。
+
+对于唯一性，有定义的代入恰好把树中的自由~$y$ 叶结点替换为代入项的树的
+副本。内部约束指针仍指向内部，而有定义性条件防止代入项的自由名称被
+捕获。若~$M''\aeq M$ 且~$R''\aeq R$，它们各自的树相同。因此，定理中的
+两个有定义的代入具有同一棵树。由刚刚证明的逆向刻画，得到
+$\Subst{M'}{R}{y}\aeq\Subst{M''}{R''}{y}$。
 \end{proof}
 
 \begin{prob}

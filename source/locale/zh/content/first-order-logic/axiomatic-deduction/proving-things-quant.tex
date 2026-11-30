@@ -13,6 +13,8 @@
 \begin{ex}
 给出 $(\lforall[x][!A(x)] \land \lforall[y][!B(y)]) \lif
 \lforall[x][(!A(x) \land !B(x))]$ 的!!a{derivation}。
+假定 $!A(x)$ 和 $!B(y)$ 可能的自由变元分别只有 $x$ 和 $y$，并选择不出现在
+两个矩阵中的 $a$。
 
 首先注意，
 \begin{align*}
@@ -26,7 +28,7 @@
     \lforall[y][!B(y)] & \lif !B(a)\\
     \intertext{分别是 \olref[prp]{ax:land2} 和 \olref[qua]{ax:q1} 的实例，故}
     (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif !B(a)\\
-    \intertext{由 \olref[pro]{prop:chain} 可推导。再使用 \olref[prp]{ax:land3} 的适当实例并应用两次~\MP，可得}
+    \intertext{由 \olref[pro]{prop:chain} 可推导。由 \olref[prp]{ax:land3} 和 \olref[pro]{prop:chain}，上述第一个蕴涵给出以同一前件蕴涵 $!B(a) \lif (!A(a) \land !B(a))$ 的公式。再用 \olref[prp]{ax:lif2} 的相应实例并应用两次~\MP，将它与第二个蕴涵结合，可得}
     (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif (!A(a) \land !B(a))\\
     \intertext{可推导。现在应用 \QR{}，得到}
 (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[x][(!A(x) \land !B(x))].

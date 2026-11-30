@@ -1,5 +1,5 @@
 % Part: second-order-logic
-% Chapter: sol-and-sets
+% Chapter: sol-and-set-theory
 % Section: power-of-continuum
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -54,7 +54,7 @@ $\Pow{X}$。这当且仅当：对每个~$Z \subseteq X$，都有某个~$x \in Y$
   \fn{Pow}(Y, R, X) \ident \\
   \lforall[Z][(Z \subseteq X \lif \lexists[x][(Y(x) \land
     \fn{Codes}(x, R, Z))])] \land {} \\ \lforall[x][(Y(x) \lif
-  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)]]
+  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)])]
 \end{multline*}
 表达~$s(Y)$ 借助~$s(R)$ 编码~$s(X)$ 的幂集；也就是说，$s(Y)$ 的元素
 借助~$s(R)$ 编码的恰好是~$s(X)$ 的全部子集。
@@ -81,8 +81,8 @@ $X$ 的幂集的编码集到~$X$ 本身，不存在!!{injective}函数。
 !!a{denumerable}集合的幂集是!!{nonenumerable}的，因而其基数大于任何
 !!{denumerable}集合的基数（即~$\aleph_0$）。$\Pow{\Nat}$ 的大小称为
 “连续统的势”（power of the continuum），因为它与实数直线~$\Real$ 上点的集合等势。如果!!{domain}大到
-足以编码一个!!a{denumerable}集合的幂集，就可以说，某集合与任一个编码
-大小为~$\aleph_0$ 的集合~$X$ 之幂集的集合~$Y$ 等势，从而表达它具有连续统
+足以编码一个!!a{denumerable}集合的幂集，就可以说，某集合与任一个把
+大小为~$\aleph_0$ 的集合~$X$ 的每个子集恰好编码一次的集合~$Y$ 等势，从而表达它具有连续统
 大小。（若论域不够大，也就是它不含任何与~$\Real$ 等势的子集，那么也不可能有
 关系编码~$\Pow{X}$。）
 \end{explain}
@@ -94,7 +94,7 @@ $X$ 的幂集的编码集到~$X$ 本身，不存在!!{injective}函数。
 \lexists[X][\lexists[R][((\fn{Aleph}_0(X) \land
       \fn{Pow}(Y, R, X)) \land \\
       \lforall[x][\lforall[y][((Y(x) \land {}
-      Y(y) \land \lforall[z][R(x,z) \liff R(y,z)]) \lif \eq[x][y])]])]]
+      Y(y) \land \lforall[z][(R(x,z) \liff R(y,z))]) \lif \eq[x][y])]])]]
 \end{multline*}
 表达~$\cardeq{s(Y)}{\Real}$。
 \end{prop}

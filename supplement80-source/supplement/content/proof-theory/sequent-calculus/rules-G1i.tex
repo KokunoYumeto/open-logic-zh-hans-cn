@@ -109,8 +109,9 @@ $!A \Sequent !A$ & $\lfalse \Sequent \quad$
 $\RightR{\lforall}$ 与 $\LeftR{\lexists}$ 中，!!{constant}~$a$ 不得
 出现在结论相继式中。$\Gamma$ 是!!{formula}的多重集；$\Delta$ 可以为空，
 也可以只含一个!!{formula}。系统中没有 \RightR{\Contraction} 规则。
-\Log{G1m} 是从 \Log{G1i} 中删去~\RightR{\Weakening} 以及
-$\lfalse,\Gamma\Sequent\Delta$ 公理所得的系统。}
+\Log{G1m} 使用非空后件，并把 $\lnot !A$ 看作 $!A\lif\lfalse$ 的缩写。
+删去原始的否定规则；其余规则取自 \Log{G1i}，但删去
+\RightR{\Weakening} 和公理 $\lfalse\Sequent\quad$。}
 \ollabel{tab:G1i}
 \end{table}
 

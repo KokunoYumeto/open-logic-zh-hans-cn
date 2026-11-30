@@ -39,14 +39,14 @@ $\Char{=}$。该引理有多种证明方法，其中最简洁的方法之一仍�
 \end{defn}
 
 \begin{defn}
-自然数~$a$ 与~$b$ \emph{模~$c$ 同余}，记作
+对 $c>0$，自然数~$a$ 与~$b$ \emph{模~$c$ 同余}，记作
 $a\equiv b\mod c$，当且仅当~$c\mid(a-b)$（这里把差看作整数）；也就是说，
 $a$ 与~$b$ 除以~$c$ 所得的余数相同。
 \end{defn}
 
 孙子定理如下：
 \begin{thm}
-设~$x_0,\dots,x_n$ 两两互素，而~$y_0,\dots,y_n$ 是任意数。则存在数~$z$，
+设~$x_0,\dots,x_n$ 都为正数且两两互素，而~$y_0,\dots,y_n$ 是任意数。则存在数~$z$，
 使得
 \begin{align*}
 z & \equiv y_0 \mod x_0 \\
@@ -119,7 +119,7 @@ L(z) & = \bmin{y \leq z}{\bexists{x \leq z}{z = J(x,y)}};
 % \bforall{y \leq x}{(y \mid x \lif y = 1 \lor y = x)}.
 % \]
 \item 函数~$\fn{rem}(x,y)$；当~$x>0$ 时，它返回~$y$ 除以~$x$ 的余数，
-  并可在~$x=0$ 时指定任意固定值，使之成为全函数。
+  在~$x=0$ 时取值 $\fn{rem}(0,y)=0$，从而成为全函数。
 \end{enumerate}
 现在定义
 \begin{align*}

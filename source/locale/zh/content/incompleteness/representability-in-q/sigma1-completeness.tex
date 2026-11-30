@@ -21,11 +21,11 @@ $\lexists[x][!B(x)]$ 的形式，其中~$!B$ 只用命题联结词和有界量�
 \begin{defn}
 \ollabel{defn:bd-quant}
 一个\emph{有界存在!!{formula}}具有
-$\lexists[x][(x<t\land !A(x))]$ 的形式，其中~$t$ 是任意项；按照惯例，
+$\lexists[x][(x<t\land !A(x))]$ 的形式，其中~$t$ 是不含 $x$ 的项；按照惯例，
 把它写作~$\bexists{x<t}{!A(x)}$。
 %
 一个\emph{有界全称!!{formula}}具有
-$\lforall[x][(x<t\lif !A(x))]$ 的形式，其中~$t$ 是任意项；按照惯例，
+$\lforall[x][(x<t\lif !A(x))]$ 的形式，其中~$t$ 是不含 $x$ 的项；按照惯例，
 把它写作~$\bforall{x<t}{!A(x)}$。
 \end{defn}
 
@@ -184,7 +184,9 @@ $\Th{Q}\Proves !A$。
 \end{lem}
 
 \begin{proof}
-对!!{formula}的复杂度作归纳。
+先把其他命题联结词换成用 $\lnot$、$\land$ 和 $\lor$ 表示的通常形式；
+真值常项由逻辑处理。对这些联结词和有界量词的数量作归纳。
+代入数码不会改变这个数量。
 %
 基础情形由\olref{lem:atomic-completeness}给出，所以直接考虑归纳步骤。
 为方便起见，按照否定号所作用的!!{formula}的结构，把否定情形再分为若干

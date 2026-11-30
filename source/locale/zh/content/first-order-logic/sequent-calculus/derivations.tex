@@ -23,8 +23,8 @@
 \begin{enumerate}
 \item 树最上端的相继式都是初始相继式。
 \item 树最下端的相继式是~$S$。
-\item 树中除 $S$ 外的每个相继式，都是某次正确应用推理规则的前提；该次应用的
-  结论在树中紧邻这个相继式的下方。
+\item 在每个非叶节点处，全部直接前驱\iftag{notFOL}{（immediate predecessor）}{}相继式的有序列表与该节点一起构成
+  某条推理规则的一次正确应用，包括满足其特征变元条件\iftag{notFOL}{（eigenvariable condition）}{}。
 \end{enumerate}
 此时称 $S$ 为该!!{derivation}的\emph{终相继式}\iftag{notFOL}{（end-sequent）}{}，并称 $S$
 \emph{在 $\Log{LK}$ 中!!{derivable}}（或称为 $\Log{LK}$-!!{derivable}）。

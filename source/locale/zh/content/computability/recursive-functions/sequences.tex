@@ -103,6 +103,14 @@ $\fn{element}(s,i)$，并用 $\tuple{s_0,\dots,s_k}$ 简记
 注意，若 $s$ 的长度为~$k$，则 $s$ 的元素是
 $(s)_0,\dots,~(s)_{k-1}$。
 
+并非每个自然数都是序列的编码。原始递归谓词 $\fn{Seq}(s)$ 检验这一点：
+\[
+\fn{Seq}(s) \defiff s=0 \lor
+  s=\prod_{i<\len{s}} p_i^{(s)_i+1}.
+\]
+空积为 $1$，因此空序列的两种编码都包括在内。这个等式排除了额外的
+素因子以及素数初始序列中的缺口。
+
 \begin{prop}
 拼接两个序列的函数 $\fn{concat}(s,t)$ 是原始递归的。
 \end{prop}
@@ -140,11 +148,13 @@ $(s)_0,\dots,~(s)_{k-1}$。
 
 有了这样的序列界（sequence bound），就能用有界搜索来定义新函数。例如，可以用有界搜索
 定义 $\fn{concat}$。只须用原始递归条件\emph{刻画}所求对象（即拼接后
-序列的编码），并给出搜索范围的界。下面的定义可行：
+序列的编码），并给出搜索范围的界。若 $\len{t}=0$，令 $\fn{concat}(s,t)=s$。
+对 $\len{t}>0$，下面的定义可行：
 \begin{align*}
   \fn{concat}(s,t) = {} & \bmin{v < 1+\fn{sequenceBound}(s+t,\len{s} +
     \len{t})}{} \\
   & \quad(\len{v} = \len{s} + \len{t} \land {}\\
+  & \qquad \bforall{i < \len{v}}{(p_i \mid v)} \land {}\\
   & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i)} \land {} \\
   & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})
 \end{align*}
@@ -166,8 +176,8 @@ $(s)_0,\dots,~(s)_{k-1}$。
 
 \begin{prop}
   \ollabel{prop:subseq}
-  函数 $\fn{subseq}(s,i,n)$ 返回 $s$ 中从第 $i$ 个元素开始、长度为~$n$
-  的子序列；该函数是原始递归的。
+  函数 $\fn{subseq}(s,i,n)$ 在 $i+n\leq\len{s}$ 时返回 $s$ 中从第 $i$
+  个元素开始、长度为~$n$ 的子序列，否则返回 $0$；该函数是原始递归的。
 \end{prop}
 
 \begin{proof}

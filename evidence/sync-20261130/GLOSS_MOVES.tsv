@@ -1,0 +1,46 @@
+term	english	action	unit	context after the edit	reason
+递归函数	recursive function	restore	locale/zh/content/computability/recursive-functions/recursive-functions.tex	ditorial}   以下内容出自 Jeremy Avigad 的递归函数（recursive function）讲义，由 Richard Zach	released gloss was in the editorial note of computability.tex, whose sentence the English dropped; first occurrence now the chapter's editorial note
+初始函数	initial function	restore	locale/zh/content/lambda-calculus/introduction/computable-lambda.tex	t}{r(\vec x,t)}) \]。我们先表示初始函数（initial function）， 并对\emph{全}函数证明	sync rewrote the glossed sentence; the term's only occurrence now
+子证明	subproof	restore+move	locale/zh/content/proof-theory/sequent-calculus/proof-examples.tex	a\Sequent !A$，去掉侧后件。若子证明（subproof）~$\pi_1$ 的每个后件 至多含一个!!{	gloss lost in grafting.tex; the sync's new text in proof-examples.tex is now the first standalone occurrence (直接子证明 is its own glossed term)
+置换转换	permutation conversion	restore	locale/zh/content/proof-theory/normalization/permutations.tex	长度减少。  \begin{prob} 一次置换转换（permutation conversion）之后，至少有一个段缩短~$1$，并	the released place, kept by the sync without its gloss
+归约转换	reduction conversion	restore+move	locale/zh/content/proof-theory/normalization/permutations.tex	割秩降低，或者切割秩不变而切割长度减少。归约转换（reduction conversion）也将采用 同一选择次序。  \end	released gloss was in a reductions.tex sentence the English rewrote; first occurrence now the sync's new sentence ending permutations.tex
+弱 Church--Rosser 性质	weak Church--Rosser property	restore	locale/zh/content/proof-theory/propositions-as-types/normalization.tex	关系~$\redone[\beta]$ 强正规化且满足弱 Church--Rosser 性质（weak Church--Rosser property）， 则其自反传递闭包~$\red	first occurrence in running text (the earlier one is a proposition title)
+闭合分支	closed branch	move	locale/zh/content/first-order-logic/tableaux/soundness.tex	True}{\lfalse}$。}{} 因此每个闭合分支\iftag{notFOL}{（closed branch）}{}都不可满足。  设有一棵可满足!!{tab	new sentence printed in the propositional part (p. 133)
+闭合分支	closed branch	remove	locale/zh/content/first-order-logic/tableaux/proving-things-quant.tex	$b$。这里可以猜到， 选择 $a$ 更可能得到闭合分支。 \begin{oltable	old place
+有限可满足性	finite satisfiability	move	locale/zh/content/first-order-logic/completeness/compactness-direct.tex	^*$。$\Gamma^*$ 的完备性 和有限可满足性（finite satisfiability）保证自反性、对称性、传递性以及与函数、谓	new text (in an \iftag{FOL} branch: printed once, p. 272)
+有限可满足性	finite satisfiability	remove	locale/zh/content/turing-machines/undecidability/trakhtenbrot.tex	egin{proof}   假设存在一台判定有限可满足性问题的图灵机~$F$。那么，给	old place
+归一化	normalization	move	locale/zh/content/lambda-calculus/introduction/composition.tex	项本身未必有效：外层的常零项可能抹去一个不能归一化（normalization）的内层项， 尽管严格的数值复合在此时无	new sentence (p. 460)
+归一化	normalization	remove	locale/zh/content/lambda-calculus/lambda-definability/lambda-definable-recursive.tex	m{n_k}})\]   无定义。最后，仅在归一化成功后，才把~$\fn{fro	old place
+分支规则	branching rule	move	locale/zh/content/first-order-logic/tableaux/derivations.tex	分支作有限次完整规则应用而得到的有限树。分支规则\iftag{notFOL}{（branching rule）}{}须添加两个结果分支， 非分支规则须添加其全部结论	new sentence printed in the propositional part (p. 124)
+分支规则	branching rule	remove	locale/zh/content/normal-modal-logic/tableaux/completeness.tex	formula}；     \item 对命题分支规则，分支含有相应结论!!{for	old place
+判定程序	decision procedure	move	locale/zh/content/normal-modal-logic/filtrations/S5-decidable.tex	可靠性与完备性把 系统同模型类联系起来，则有限模型性质给出一个判定程序（decision procedure）。这些条件对 $\Log{S5}	new sentence (p. 566)
+判定程序	decision procedure	remove	locale/zh/content/normal-modal-logic/tableaux/countermodels.tex	og{K}$   而言，这种方法构成一个\emph{判定程序}。事实上，假设   $\Ent	old place
+直接前驱	immediate predecessor	move	locale/zh/content/first-order-logic/sequent-calculus/derivations.tex	$S$。 \item 在每个非叶节点处，全部直接前驱\iftag{notFOL}{（immediate predecessor）}{}相继式的有序列表与该节点一起构成  	new definition text printed in the propositional part (p. 98)
+直接前驱	immediate predecessor	remove	locale/zh/content/set-theory/z/infinity-again.tex	第一阶段，（b）之前有一些阶段，但（c）没有直接前驱。 \end{enumerat	old place
+特征变元条件	eigenvariable condition	move	locale/zh/content/first-order-logic/sequent-calculus/derivations.tex	起构成   某条推理规则的一次正确应用，包括满足其特征变元条件\iftag{notFOL}{（eigenvariable condition）}{}。 \end{enumerate	new text printed in the propositional part (p. 98); 特征变元 alone is still first at its gloss (p. 195)
+特征变元条件	eigenvariable condition	remove	locale/zh/content/first-order-logic/sequent-calculus/quantifier-rules.tex	s} 推理的下方相继式中， 这一条件称为\emph{特征变元条件}。  \begin{expl	old place
+测度	measure	move	locale/zh/content/set-theory/choice/banach.tex	测}（measurable）。粗略地说，无法在保持通常测度（measure）公理的同时，给所有这些部分 指派体	new sentence (p. 695), before vitali.tex
+测度	measure	remove	locale/zh/content/set-theory/choice/vitali.tex	（但这\emph{只是}梗概；读者可查阅关于\emph{测度}的教材）。 在集合 $X$ 上定	old place
+不可测	unmeasurable	move	locale/zh/content/set-theory/choice/banach.tex	）公理的同时，给所有这些部分 指派体积。至少有一个部分不可测（unmeasurable）；这并不意味着每个部分都不可测。	new sentence (p. 695), before vitali.tex
+不可测	unmeasurable	remove	locale/zh/content/set-theory/choice/vitali.tex	teyear{Vitali1905} 年构造不可测集的方法推出。不过， 维塔利悖论	old place
+联结词规则	connective rule	move	locale/zh/content/first-order-logic/proof-systems/tableaux.tex	mula}分别构成两个分支的末端。  命题联结词规则\iftag{notFOL}{（connective rule）}{}添加以其主公式\iftag{notFOL}{（principal formula）}{}的直接子!!{formula}\ift	new sentence printed in the propositional part (p. 93); this edit also carries 主公式
+联结词规则	connective rule	remove	locale/zh/content/proof-theory/proof-search/search-algorithm.tex	也都是~\Log{G3c} 的正确推理。对命题联结词规则，这一点显然成立。  再注意，	old place
+主公式	principal formula	move	locale/zh/content/first-order-logic/proof-systems/tableaux.tex	命题联结词规则…添加以其主公式（principal formula，在 notFOL 中）的直接子公式	carried by the 联结词规则 edit (the same new sentence, printed in the propositional part, p. 93)
+主公式	principal formula	remove	locale/zh/content/proof-theory/proof-search/search-algorithm.tex	出现最终都被“归约”，即被当作反向应用之推理规则的主公式，而且在必要时反复如此处理。我们	old place (moved with the edit above)
+代入实例	substitution instance	move	locale/zh/content/first-order-logic/proof-systems/tableaux.tex	ormula}。\iftag{FOL}{量词规则添加其量化矩阵的适当代入实例（substitution instance）。}{} 这些规则成对出现，两个	new sentence in an \iftag{FOL} branch (p. 191, printed once)
+代入实例	substitution instance	remove	locale/zh/content/normal-modal-logic/syntax-and-semantics/substitution.tex	}{p_n}}$ 称为~$!A$ 的一个\emph{代入实例}。 \end{defn}  \	old place
+读写头	read-write head	move	locale/zh/content/computability/computability-theory/coding-computations.tex	ion，机器状态和纸带（tape）   内容及读写头（read-write head）位置）所成的序列描述。 \item 	new text inside the configuration bracket (p. 332), where the edition already glosses 纸带（tape）
+读写头	read-write head	remove	locale/zh/content/turing-machines/machines-computations/introduction.tex	这种装置由一条 \emph{纸带}和一个\emph{读写头}组成。在我们采用的图灵机版本中	old place
+反证法	proof by contradiction	move	locale/zh/content/sets-functions-relations/relations/reflections.tex	认}这个集合存在。 \footnote{先透露理由。用反证法（proof by contradiction），假设 $I=\Setabs{\tu	new footnote (p. 34)
+反证法	proof by contradiction	remove	locale/zh/content/sets-functions-relations/relations/orders.tex	^+$。  为证明 $R^+$ 反对称，用反证法假设 $R^+xy$ 和 $R	old place
+无切推导	cut-free proof	move	locale/zh/content/proof-theory/cut-elimination/ce-largest.tex	$\lfalse$ 的所有出现，便得到 $\Gamma\Sequent\Delta$ 的无切推导（cut-free proof），因为 $\lfalse$ 从不在右	new text earlier in the same proof
+无切推导	cut-free proof	remove	locale/zh/content/proof-theory/cut-elimination/ce-largest.tex	ma \Sequent \Delta$ 有一个无切推导。若 $\pheight{\pi	old place
+证明项	proof term	move	locale/zh/content/proof-theory/propositions-as-types/proof-terms.tex	}  \olsection{证明项}  本章的证明项（proof term）对应限于含 $\lif$、$\land	new first sentence of the section
+证明项	proof term	remove	locale/zh/content/proof-theory/propositions-as-types/proof-terms.tex	la}~$x:!A$，而结论语境不含它，就必须在证明项中也表示这一点。与 这类规则对应	old place
+斯科伦标准形	Skolem normal form	replaced	locale/zh/content/first-order-logic/syntax-and-semantics/assignments.tex		the English term is now 'Skolemization'; the sync wrote and glossed 斯科伦化结果（Skolemization） in its place: the table row becomes 斯科伦化结果 / Skolemization
+一致收敛	uniform convergence	obsolete	locale/zh/content/history/set-theory/hilbert-curve.tex		the English proof was rewritten ('uniformly Cauchy', 'convergence is uniform'); the term no longer occurs in the book: row dropped
+最上方的最大秩切割	topmost maximal-rank cut	obsolete	locale/zh/content/proof-theory/normalization/permutations.tex		the English replaced the topmost-cut selection by an order of first occurrences; the term no longer occurs: row dropped
+最右的最大秩切割	rightmost maximal-rank cut	obsolete	locale/zh/content/proof-theory/normalization/reductions.tex		the English replaced the rightmost-cut selection likewise; the term no longer occurs: row dropped
+配置	configuration	kept	locale/zh/content/computability/computability-theory/coding-computations.tex		the sync's new tableaux sentence (p. 125) uses 配置 for the English 'closing configurations', the ordinary word; the glossed term is the Turing-machine configuration, whose bracket also explains it: gloss kept
+切割	cut	kept	locale/zh/content/first-order-logic/sequent-calculus/structural-rules.tex		the new p. 93 occurrence is the rule label \Cut{} (\ensuremath{\text{切割}}), like the other rule labels never glossed (44 uses): gloss kept where the rule is introduced
+自由出现 / 代入	free occurrence / substitution	kept			the sync's new text containing them is in \iftag branches the propositional part does not print: first printed occurrence unchanged
