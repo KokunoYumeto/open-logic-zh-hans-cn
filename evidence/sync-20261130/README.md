@@ -14,3 +14,12 @@
 `source/content/` 中的英文仍为 9620cc73 修订（参考文献 `source/bib/open-logic.bib` 除外，取自修正后的英文）。[`ENGLISH_ERRATA_NEW.tsv`](ENGLISH_ERRATA_NEW.tsv) 收有这次工作中发现的关于已修正英文的十条记录（十二种译文共用）。
 
 原作为 Open Logic Project 及其贡献者的作品（CC BY 4.0）；各章作者见书中。
+
+## ZH-OLP-PUB-0008：英文原文的两处旧错误
+
+[`ENGLISH_ERRATA_NEW.tsv`](ENGLISH_ERRATA_NEW.tsv) 的十条记录中，有六条（EN-002、EN-003、EN-007、EN-008、EN-009、EN-010）是我们的修正之前英文原文中已有的错误，已在 Open Logic Project 的拉取请求 [456](https://github.com/OpenLogicProject/OpenLogic/pull/456) 与 [460](https://github.com/OpenLogicProject/OpenLogic/pull/460) 中改正。中文译文沿袭了其中两处，ZH-OLP-PUB-0008 按英文的改正改正：
+
+- “证明示例”一节：形如 φ, Γ ⇒ Δ, φ 的是 G3c 的恒等公理，其余公理是形如 ⊥, Γ ⇒ Δ 的相继式（EN-002，`proof-theory/sequent-calculus/proof-examples.tex`）；
+- “正规 N2i-证明与 G2i 之间的转换”一节：主分支中除最后一个相继式（终相继式）外，每个相继式都是某消去规则的大前提，论证只需对第一个相继式用到这一点（EN-007，`proof-theory/normalization/translations.tex`）。
+
+其余四条，中文译文原已正确。两个单元都在补充读本中（主读本不排印它们），主读本未变；每个单元在 `source/` 与 `supplement80-source/` 中的各份副本都已改正。逐条记录见 [`ENGLISH_ERRATA_CARRIED.tsv`](ENGLISH_ERRATA_CARRIED.tsv)。改正：Claude Opus 5.5（Anthropic），effort max，2026 年 11 月 30 日。合订本仍为 873 页；920 处英文术语括注的位置与 ZH-OLP-PUB-0007 相同；补充读本无错误、无未定义引用、无 overfull hbox。

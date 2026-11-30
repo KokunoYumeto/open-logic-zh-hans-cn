@@ -662,9 +662,9 @@
     {
       "unit": "OLP-ZH-0678",
       "source_path": "work/locale/zh/content/proof-theory/normalization/translations.tex",
-      "source_sha256": "FF792B4F4EC52154B5FE87F64068614F9CCAF8AF99E49C67E39A79B616D9562B",
+      "source_sha256": "A2DAFBCBC7ADE15D216EDE192CBBBCE232C35047E7F8B9DDEE7C17DE910023A5",
       "overlay_path": "content/proof-theory/normalization/translations.tex",
-      "overlay_sha256": "10CC4DD262DC4D1135D325D4ED1C238E7F0B87F4C98ECFF19A401D44DB61941B",
+      "overlay_sha256": "BF5474E9C4DA19B0C6497C99E9E3267F3DD235940BEAF6793D77AD70DD2E21F4",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0678",
@@ -974,9 +974,9 @@
     {
       "unit": "OLP-ZH-0702",
       "source_path": "work/locale/zh/content/proof-theory/sequent-calculus/proof-examples.tex",
-      "source_sha256": "B674DA35F6CF79B0265EF750528720BF551FE892182593CDD906AD731F93BF07",
+      "source_sha256": "04EDFC62CF484F009A157F49507D3AD3BD4940B7F2D039E8BC35A1962D6C6AB6",
       "overlay_path": "content/proof-theory/sequent-calculus/proof-examples.tex",
-      "overlay_sha256": "90AD542C102F6925DD21A3F70AE93A882781B3B5C8468B4A9D7BB6E943B1EA50",
+      "overlay_sha256": "E62F8D78C89FBEE83427366EED1AA7CD645BCCFCFA4A98B6984172EB7BF0B1D9",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0702",
