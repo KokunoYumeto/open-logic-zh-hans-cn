@@ -1,0 +1,86 @@
+% Twenty-nine actually observed Chinese debug boundaries.
+% New code MIT; translated source and original argument tokens are retained.
+\ProvidesFile{zh-debug-boundary-v1.sty}[2026/12/03 OLP Chinese finite debug reserves V1]
+\makeatletter
+\newcommand*\OLPZhBoundaryUnitTF[5]{%
+ \ifboolexpr{test {\ifdefstring{\theolpart}{#1}} and
+  test {\ifdefstring{\theolchapter}{#2}} and
+  test {\ifdefstring{\theolsection}{#3}}}{#4}{#5}}
+\newcommand*\OLPZhBoundaryReserve[3]{%
+ \ifcsname OLPZhBoundaryDone:#1\endcsname\else
+  \expandafter\gdef\csname OLPZhBoundaryDone:#1\endcsname{1}%
+  \typeout{OLP-ZH-BOUNDARY #1 page=\thepage}%
+  \ifnum#3=1\relax
+   \vadjust pre{\Needspace{#2\baselineskip}}%
+  \else
+   \Needspace{#2\baselineskip}%
+  \fi
+ \fi}
+\newcommand*\OLPZhBoundaryAt[7]{%
+ \OLPZhBoundaryUnitTF{#1}{#2}{#3}{%
+  \ifnum\inputlineno=#4\relax
+   \OLPZhBoundaryReserve{#5}{#6}{#7}%
+  \fi}{}%
+}
+\AddToHook{begindocument/end}[olp-zh-finite-boundary-reserve]{%
+ \@ifpackageloaded{marginnote}{%
+  \AddToHook{cmd/subsection/before}[olp-zh-finite-subsection]{%
+   \OLPZhBoundaryAt{pl}{ntd}{prl}{96}{f2p0092}{14}{0}%
+   \OLPZhBoundaryAt{pl}{tab}{prl}{64}{f2p0104}{12}{0}%
+   \OLPZhBoundaryAt{fol}{seq}{srl}{20}{f2p0168}{10}{0}%
+   \OLPZhBoundaryAt{fol}{ntd}{prl}{79}{f2p0184}{14}{0}%
+  }%
+  \BeforeBeginEnvironment{prop}{%
+   \OLPZhBoundaryAt{pl}{ntd}{ppr}{93}{f2p0100}{8}{0}%
+   \OLPZhBoundaryAt{pl}{axd}{ptn}{112}{f2p0119}{9}{0}%
+   \OLPZhBoundaryAt{pl}{com}{ccs}{52}{f2p0124}{13}{0}%
+   \OLPZhBoundaryAt{fol}{com}{hen}{146}{f2p0234}{10}{0}%
+  }%
+  \AddToHook{para/begin}[olp-zh-finite-source-paragraphs]{%
+   \OLPZhBoundaryAt{pl}{tab}{pro}{338}{f2p0108}{28}{1}%
+   \OLPZhBoundaryAt{fol}{seq}{ide}{44}{f2p0182}{10}{1}%
+   \OLPZhBoundaryAt{fol}{ntd}{der}{66}{f2p0186}{11}{1}%
+   \OLPZhBoundaryAt{fol}{ntd}{sid}{22}{f2p0201}{10}{1}%
+  }%
+  \AddToHook{cmd/item/before}[olp-zh-finite-item]{%
+   \OLPZhBoundaryAt{pl}{tab}{ppr}{35}{f2p0112}{24}{0}%
+   \OLPZhBoundaryAt{fol}{tab}{ppr}{136}{f2p0216}{12}{0}%
+  }%
+  \BeforeBeginEnvironment{defn}{%
+   \OLPZhBoundaryAt{fol}{syn}{frm}{16}{f2p0135}{13}{0}%
+   \OLPZhBoundaryAt{fol}{syn}{str}{23}{f2p0145}{13}{0}%
+   \OLPZhBoundaryAt{fol}{seq}{rul}{52}{f2p0166}{9}{0}%
+  }%
+  \BeforeBeginEnvironment{lem}{%
+   \OLPZhBoundaryAt{fol}{syn}{frm}{166}{f2p0136}{15}{0}%
+  }%
+  \AddToHook{cmd/]/after}[olp-zh-finite-display-end]{%
+   \OLPZhBoundaryAt{fol}{prf}{tab}{44}{f2p0164}{13}{0}%
+   \ignorespaces%
+  }%
+  \BeforeBeginEnvironment{prob}{%
+   \OLPZhBoundaryAt{fol}{seq}{prq}{86}{f2p0174}{10}{0}%
+   \OLPZhBoundaryAt{fol}{tab}{pro}{401}{f2p0208}{8}{0}%
+  }%
+  \BeforeBeginEnvironment{proof}{%
+   \OLPZhBoundaryAt{fol}{seq}{ptn}{96}{f2p0175}{12}{0}%
+   \OLPZhBoundaryAt{fol}{ntd}{prv}{100}{f2p0195}{14}{0}%
+  }%
+  \AddToHook{cmd/olsection/before}[olp-zh-finite-olsection]{%
+   \OLPZhBoundaryAt{fol}{tab}{qrl}{11}{f2p0203}{14}{0}%
+   \OLPZhBoundaryAt{cmp}{rec}{ore}{10}{f2p0286}{12}{0}%
+  }%
+  \NewCommandCopy\OLPZhBoundaryOriginalChapter\olchapter
+  \RenewDocumentCommand\olchapter{o m m m}{%
+   \ifboolexpr{test {\ifstrequal{#2}{fol}} and test {\ifstrequal{#3}{mat}}}
+    {\OLPZhBoundaryReserve{f2p0155}{24}{0}}{}%
+   \ifboolexpr{test {\ifstrequal{#2}{fol}} and test {\ifstrequal{#3}{byd}}}
+    {\OLPZhBoundaryReserve{f2p0242}{24}{0}}{}%
+   \ifboolexpr{test {\ifstrequal{#2}{mod}} and test {\ifstrequal{#3}{mar}}}
+    {\OLPZhBoundaryReserve{f2p0256}{24}{0}}{}%
+   \ifboolexpr{test {\ifstrequal{#2}{mod}} and test {\ifstrequal{#3}{int}}}
+    {\OLPZhBoundaryReserve{f2p0264}{24}{0}}{}%
+   \IfNoValueTF{#1}{\OLPZhBoundaryOriginalChapter{#2}{#3}{#4}}{\OLPZhBoundaryOriginalChapter[#1]{#2}{#3}{#4}}}%
+ }{}%
+}
+\makeatother

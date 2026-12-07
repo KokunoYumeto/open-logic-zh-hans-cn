@@ -1,0 +1,75 @@
+{
+  "schema": "olp-bounded-reference-repairs/1",
+  "language": "zh",
+  "files": [
+    {
+      "path": "content/lambda-calculus/syntax/conversion.tex",
+      "origin": "source/locale/zh/content/lambda-calculus/syntax/conversion.tex",
+      "attached_sha256": "ddacd146e31c21981ba9f7f46b6f3e7561bfc9a032c91a37bfbf9c068a3b9555",
+      "sha256_before": "ddacd146e31c21981ba9f7f46b6f3e7561bfc9a032c91a37bfbf9c068a3b9555",
+      "sha256_after": "c32577f9b3dbdc3b59e24022f9fd307bbffc12332af48c91fc576be96051ac80",
+      "edits": [
+        {
+          "old": "\\olref[bet]{sec}",
+          "new": "\\olref[lam][syn][bet]{sec}",
+          "occurrences": 1,
+          "source_lines": [
+            17
+          ],
+          "reason": "Fully qualify the beta-reduction section namespace: the citing unit is lam/int/con, while the target declares lam/syn/bet and explicitly defines beta reduction.",
+          "statement_correspondence": "The cited sentence says that beta reduction is defined in this section. The target defines beta contraction by (lambda x.N)Q -> N[Q/x], then defines beta reduction as the least reflexive transitive relation containing that contraction. The citation now names this exact section, retaining its original formulas and all Chinese prose.",
+          "witnesses": [
+            "chinese-citing-context",
+            "chinese-beta-definition"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": {
+    "chinese-citing-context": {
+      "path": "content/lambda-calculus/syntax/conversion.tex",
+      "origin": "source/locale/zh/content/lambda-calculus/syntax/conversion.tex",
+      "sha256": "ddacd146e31c21981ba9f7f46b6f3e7561bfc9a032c91a37bfbf9c068a3b9555",
+      "exact_spans": [
+        {
+          "line": 9,
+          "literal": "\\olfileid[zh]{lam}{int}{con}"
+        },
+        {
+          "line": 17,
+          "literal": "另外两个概念，$\\beta$-归约和~$\\eta$-归约，分别在\\olref[bet]{sec}和"
+        }
+      ]
+    },
+    "chinese-beta-definition": {
+      "path": "content/lambda-calculus/syntax/beta.tex",
+      "origin": "source/locale/zh/content/lambda-calculus/syntax/beta.tex",
+      "sha256": "50317ff1b0fb4b9191521367d5058f72b673a4a30c483ea4f7982738ec15da7f",
+      "exact_spans": [
+        {
+          "line": 9,
+          "literal": "\\olfileid[zh]{lam}{syn}{bet}"
+        },
+        {
+          "line": 10,
+          "literal": "\\olsection{$\\beta$-归约}"
+        },
+        {
+          "line": 19,
+          "literal": "(\\lambd[x][N])Q \\bredone \\Subst{N}{Q}{x}"
+        },
+        {
+          "line": 30,
+          "literal": "\\begin{defn}[$\\beta$-归约，$\\bred$] \\ollabel{defn:betared}"
+        },
+        {
+          "line": 31,
+          "literal": "\\emph{$\\beta$-归约}（$\\bred$）是包含~$\\bredone$ 的最小自反、传递项关系。"
+        }
+      ]
+    }
+  },
+  "exact_source_spans_changed": 1,
+  "scope": "Finite citation namespace correction with exact definition witness. Native rerun is separately recorded."
+}

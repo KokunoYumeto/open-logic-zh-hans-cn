@@ -1,0 +1,12 @@
+english	translation	forms	token	set_in	uses	decision
+Stages-are-key	阶段是基础	"{""macro_body"": ""\\emph{阶段是基础}""}"	\stageshier	open-logic-native-helpers.sty	6	NATIVE_HELPERS.json:stageshier; new_editorial_rendering
+Stages-are-ordered	各阶段有序	"{""macro_body"": ""\\emph{各阶段有序}""}"	\stagesord	open-logic-native-helpers.sty	3	NATIVE_HELPERS.json:stagesord; new_editorial_rendering
+Stages-accumulate	阶段累积	"{""macro_body"": ""\\emph{阶段累积}""}"	\stagesacc	open-logic-native-helpers.sty	7	NATIVE_HELPERS.json:stagesacc; new_editorial_rendering
+Stages-keep-going	阶段不断继续	"{""macro_body"": ""\\emph{阶段不断继续}""}"	\stagessucc	open-logic-native-helpers.sty	5	NATIVE_HELPERS.json:stagessucc; new_editorial_rendering
+Stages-hit-infinity	阶段达到无穷	"{""macro_body"": ""\\emph{阶段达到无穷}""}"	\stagesinf	open-logic-native-helpers.sty	5	NATIVE_HELPERS.json:stagesinf; new_editorial_rendering
+Limitation-of-size	大小限制原则	"{""macro_body"": ""\\emph{大小限制原则}""}"	\limofsize	open-logic-native-helpers.sty	2	NATIVE_HELPERS.json:limofsize; exact_native_section_title
+Stages-are-inexhaustible	阶段不可穷尽	"{""macro_body"": ""\\emph{阶段不可穷尽}""}"	\stagesinex	open-logic-native-helpers.sty	2	NATIVE_HELPERS.json:stagesinex; new_editorial_rendering
+Stages-are-super-cofinal	阶段超越任意集合索引的阶段族	"{""macro_body"": ""\\emph{阶段超越任意集合索引的阶段族}""}"	\stagescofin	open-logic-native-helpers.sty	1	NATIVE_HELPERS.json:stagescofin; new_editorial_rendering
+is atomic	$#3$ 是原子公式：	"{""macro_body"": ""$#3$ 是原子公式：""}"	\indcase*	open-logic-config.sty	2	NATIVE_HELPERS.json:indcase*; preserved_active_definition
+exercise.	练习。	"{""macro_body"": ""练习。""}"	\indcase!	open-logic-config.sty	3	NATIVE_HELPERS.json:indcase!; preserved_active_definition
+equation	式	"{""singular"": ""式"", ""plural"": ""式"", ""capital_singular"": ""式"", ""capital_plural"": ""式""}"	\equation	open-logic-reference-ui.sty	7	NATIVE_HELPERS.json:equation; preserved_active_definition

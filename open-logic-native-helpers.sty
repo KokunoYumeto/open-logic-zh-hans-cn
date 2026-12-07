@@ -1,0 +1,14 @@
+% Native helper names; new adapter code MIT. Existing native words retain their source licence.
+\providecommand*\OLPNativeHelperNames{}
+\renewcommand*\OLPNativeHelperNames{%
+\renewcommand*\stageshier{\emph{阶段是基础}}%
+\renewcommand*\stagesord{\emph{各阶段有序}}%
+\renewcommand*\stagesacc{\emph{阶段累积}}%
+\renewcommand*\stagessucc{\emph{阶段不断继续}}%
+\renewcommand*\stagesinf{\emph{阶段达到无穷}}%
+\renewcommand*\limofsize{\emph{大小限制原则}}%
+\renewcommand*\stagesinex{\emph{阶段不可穷尽}}%
+\renewcommand*\stagescofin{\emph{阶段超越任意集合索引的阶段族}}%
+}
+\AddToHook{begindocument/end}[olp-native-helper-names]{\OLPNativeHelperNames}
+\expandafter\addto\csname extrasenglish\endcsname{\OLPNativeHelperNames}

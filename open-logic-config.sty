@@ -1,0 +1,113 @@
+% Open Logic Project locale configuration: mainland Simplified Chinese.
+% This file is loaded after the upstream English configuration.
+
+% Give mixed CJK/math paragraphs enough emergency flexibility to avoid
+% protruding into the margin while retaining normal justified setting.
+\setlength{\emergencystretch}{1em}
+
+% Chinese has no indefinite article.  The source-native !!a{token} and
+% !!^a{token} forms must therefore print only the localized token, never
+% the English fallback articles "a" or "an".  The token printer writes the
+% article followed by a tie, \article{token}~, so the tie is dropped too:
+% Chinese sets no space between words.
+\makeatletter
+\renewcommand{\article}[1]{\@ifnextchar~{\@gobble}{}}
+\renewcommand{\Article}[1]{\@ifnextchar~{\@gobble}{}}
+\makeatother
+
+\settexttoken{height}{高度}{高度}[高度][高度]
+\settexttoken{hp}{hp}{hp}[hp][hp]
+\settexttoken{depth}{深度}{深度}[深度][深度]
+\settexttoken{language}{语言}{语言}[语言][语言]
+\settexttoken{formula}{公式}{公式}[公式][公式]
+\settexttoken{subformula}{子公式}{子公式}[子公式][子公式]
+\settexttoken{sentence}{句子}{句子}[句子][句子]
+\settexttoken{variable}{变元}{变元}[变元][变元]
+\settexttoken{propositional variable}{命题变元}{命题变元}[命题变元][命题变元]
+\settexttoken{constant}{常元符号}{常元符号}[常元符号][常元符号]
+\settexttoken{predicate}{谓词符号}{谓词符号}[谓词符号][谓词符号]
+\settexttoken{function}{函数符号}{函数符号}[函数符号][函数符号]
+\settexttoken{operator}{逻辑联结词}{逻辑联结词}[逻辑联结词][逻辑联结词]
+\settexttoken{main operator}{主联结词}{主联结词}[主联结词][主联结词]
+\settexttoken{free for}{可自由代入}{可自由代入}[可自由代入][可自由代入]
+\settexttoken{identity}{等号谓词}{等号谓词}[等号谓词][等号谓词]
+\settexttoken{conditional}{条件联结词}{条件联结词}[条件联结词][条件联结词]
+\settexttoken{biconditional}{双条件联结词}{双条件联结词}[双条件联结词][双条件联结词]
+\settexttoken{falsity}{假}{假}[假][假]
+\settexttoken{truth}{真}{真}[真][真]
+\settexttoken{structure}{结构}{结构}[结构][结构]
+\settexttoken{valuation}{赋值}{赋值}[赋值][赋值]
+\settexttoken{domain}{论域}{论域}[论域][论域]
+\settexttoken{value}{值}{值}[值][值]
+\settexttoken{relational model}{关系模型}{关系模型}[关系模型][关系模型]
+\settexttoken{derivation}{推导}{推导}[推导][推导]
+\settexttoken{derive}{推导出}{推导出}[推导出][推导出]
+\settexttoken{derivable}{可推导}{可推导}[可推导][可推导]
+\settexttoken{derivability}{可推导性}{可推导性}[可推导性][可推导性]
+\settexttoken{nonderivability}{不可推导性}{不可推导性}[不可推导性][不可推导性]
+\settexttoken{proof}{推导}{推导}[推导][推导]
+\settexttoken{prove}{推导出}{推导出}[推导出][推导出]
+\settexttoken{proving}{推导}{推导}[推导][推导]
+\settexttoken{provable}{可推导}{可推导}[可推导][可推导]
+\settexttoken{provability}{可推导性}{可推导性}[可推导性][可推导性]
+\settexttoken{nonprovability}{不可推导性}{不可推导性}[不可推导性][不可推导性]
+\settexttoken{introduction}{引入}{引入}[引入][引入]
+\settexttoken{elimination}{消去}{消去}[消去][消去]
+\settexttoken{tableau}{语义树}{语义树}[语义树][语义树]
+\settexttoken{signed formula}{带符号公式}{带符号公式}[带符号公式][带符号公式]
+\settexttoken{complete}{完备}{完备}[完备][完备]
+\settexttoken{axiomatizable}{可公理化}{可公理化}[可公理化][可公理化]
+\settexttoken{axiomatized}{已公理化}{已公理化}[已公理化][已公理化]
+\settexttoken{axiomatizability}{可公理化性}{可公理化性}[可公理化性][可公理化性]
+\settexttoken{represents}{表示}{表示}[表示][表示]
+\settexttoken{representable}{可表示}{可表示}[可表示][可表示]
+\settexttoken{discharge}{解除}{解除}[解除][解除]
+\settexttoken{discharged}{已解除}{已解除}[已解除][已解除]
+\settexttoken{undischarged}{未解除}{未解除}[未解除][未解除]
+% Localize proof-rule annotations used as visible diagram labels.
+\RenewDocumentCommand \Intro { m o } {\ensuremath{{#1}\text{引入}\IfNoValueTF{#2}{}{_{#2}}}}
+\RenewDocumentCommand \Elim { m o } {\ensuremath{{#1}\text{消去}\IfNoValueTF{#2}{}{_{#2}}}}
+\RenewDocumentCommand \TAss {} {假设}
+\RenewDocumentCommand \Cut {} {\ensuremath{\text{切割}}}
+\settexttoken{enumerable}{可枚举}{可枚举}[可枚举][可枚举]
+\settexttoken{nonenumerable}{不可枚举}{不可枚举}[不可枚举][不可枚举]
+\settexttoken{denumerable}{可列}{可列}[可列][可列]
+\settexttoken{element}{元素}{元素}[元素][元素]
+\settexttoken{injective}{单射}{单射}[单射][单射]
+\settexttoken{injection}{单射}{单射}[单射][单射]
+\settexttoken{surjective}{满射}{满射}[满射][满射]
+\settexttoken{surjection}{满射}{满射}[满射][满射]
+\settexttoken{bijective}{双射}{双射}[双射][双射]
+\settexttoken{bijection}{双射}{双射}[双射][双射]
+\settexttoken{decidable}{可判定}{可判定}[可判定][可判定]
+\settexttoken{computably enumerable}{计算可枚举}{计算可枚举}[计算可枚举][计算可枚举]
+\settexttoken{c.e.}{计算可枚举}{计算可枚举}[计算可枚举][计算可枚举]
+\settexttoken{argument}{自变量}{自变量}[自变量][自变量]
+\settexttoken{parameter}{参数}{参数}[参数][参数]
+\settexttoken{lambda define}{$\lambd$-定义}{$\lambd$-定义}[$\lambd$-定义][$\lambd$-定义]
+\settexttoken{lambda defined}{$\lambd$-可定义}{$\lambd$-可定义}[$\lambd$-可定义][$\lambd$-可定义]
+\settexttoken{lambda definable}{$\lambd$-可定义}{$\lambd$-可定义}[$\lambd$-可定义][$\lambd$-可定义]
+\settexttoken{colorC}{红色}{红色}[红色][红色]
+\settexttoken{colorD}{蓝色}{蓝色}[蓝色][蓝色]
+\settexttoken{colorE}{绿色}{绿色}[绿色][绿色]
+
+% The upstream inductive-case formatter contains visible English prose.
+% Keep its argument contract and mathematical output, but localize every
+% formatter-owned word for the zh-Hans-CN branch.
+\RenewDocumentCommand \indcase { s t{!} m m +m }{%
+  \DeclareDocumentMacro \indfrm {#3}%
+  \DeclareDocumentMacro \indfrmp {#3}%
+  \DeclareDocumentMacro \indcomplex {#4}%
+  \IfBooleanTF{#1}
+     {$#3$ 是原子公式：}{$#3 \ident #4$：}
+  \IfBooleanTF{#2}
+     {练习。}
+     {#5}}
+
+% Open Logic sync, 30 November 2026: build-level layout fixes (text unchanged).
+\setlength{\emergencystretch}{3em}
+% end of the layout fixes
+
+% Layout settings apply to complete, debug and standalone drivers.
+\setlength{\emergencystretch}{3em}
+\ifdefined\setpnumwidth\setpnumwidth{3em}\setrmarg{4em}\fi

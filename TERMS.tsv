@@ -1,0 +1,133 @@
+english	translation	forms	token	set_in	uses	decision
+height	高度	"{""singular"": ""高度"", ""plural"": ""高度"", ""capital singular"": ""高度"", ""capital plural"": ""高度""}"	height	open-logic-config.sty:18	11	
+hp	hp	"{""singular"": ""hp"", ""plural"": ""hp"", ""capital singular"": ""hp"", ""capital plural"": ""hp""}"	hp	open-logic-config.sty:19	2	
+depth	深度	"{""singular"": ""深度"", ""plural"": ""深度"", ""capital singular"": ""深度"", ""capital plural"": ""深度""}"	depth	open-logic-config.sty:20	1	
+language	语言	"{""singular"": ""语言"", ""plural"": ""语言"", ""capital singular"": ""语言"", ""capital plural"": ""语言""}"	language	open-logic-config.sty:21	17	
+formula	公式	"{""singular"": ""公式"", ""plural"": ""公式"", ""capital singular"": ""公式"", ""capital plural"": ""公式""}"	formula	open-logic-config.sty:22	246	
+subformula	子公式	"{""singular"": ""子公式"", ""plural"": ""子公式"", ""capital singular"": ""子公式"", ""capital plural"": ""子公式""}"	subformula	open-logic-config.sty:23	4	
+sentence	句子	"{""singular"": ""句子"", ""plural"": ""句子"", ""capital singular"": ""句子"", ""capital plural"": ""句子""}"	sentence	open-logic-config.sty:24	119	
+variable	变元	"{""singular"": ""变元"", ""plural"": ""变元"", ""capital singular"": ""变元"", ""capital plural"": ""变元""}"	variable	open-logic-config.sty:25	42	
+propositional variable	命题变元	"{""singular"": ""命题变元"", ""plural"": ""命题变元"", ""capital singular"": ""命题变元"", ""capital plural"": ""命题变元""}"	propositional variable	open-logic-config.sty:26	37	
+constant symbol	常元符号	"{""singular"": ""常元符号"", ""plural"": ""常元符号"", ""capital singular"": ""常元符号"", ""capital plural"": ""常元符号""}"	constant	open-logic-config.sty:27	77	
+predicate symbol	谓词符号	"{""singular"": ""谓词符号"", ""plural"": ""谓词符号"", ""capital singular"": ""谓词符号"", ""capital plural"": ""谓词符号""}"	predicate	open-logic-config.sty:28	50	
+function symbol	函数符号	"{""singular"": ""函数符号"", ""plural"": ""函数符号"", ""capital singular"": ""函数符号"", ""capital plural"": ""函数符号""}"	function	open-logic-config.sty:29	46	
+logical operator	逻辑联结词	"{""singular"": ""逻辑联结词"", ""plural"": ""逻辑联结词"", ""capital singular"": ""逻辑联结词"", ""capital plural"": ""逻辑联结词""}"	operator	open-logic-config.sty:30	5	
+main operator	主联结词	"{""singular"": ""主联结词"", ""plural"": ""主联结词"", ""capital singular"": ""主联结词"", ""capital plural"": ""主联结词""}"	main operator	open-logic-config.sty:31	12	
+free for	可自由代入	"{""singular"": ""可自由代入"", ""plural"": ""可自由代入"", ""capital singular"": ""可自由代入"", ""capital plural"": ""可自由代入""}"	free for	open-logic-config.sty:32	4	
+identity predicate	等号谓词	"{""singular"": ""等号谓词"", ""plural"": ""等号谓词"", ""capital singular"": ""等号谓词"", ""capital plural"": ""等号谓词""}"	identity	open-logic-config.sty:33	14	
+conditional	条件联结词	"{""singular"": ""条件联结词"", ""plural"": ""条件联结词"", ""capital singular"": ""条件联结词"", ""capital plural"": ""条件联结词""}"	conditional	open-logic-config.sty:34	8	
+biconditional	双条件联结词	"{""singular"": ""双条件联结词"", ""plural"": ""双条件联结词"", ""capital singular"": ""双条件联结词"", ""capital plural"": ""双条件联结词""}"	biconditional	open-logic-config.sty:35	10	
+falsity	假	"{""singular"": ""假"", ""plural"": ""假"", ""capital singular"": ""假"", ""capital plural"": ""假""}"	falsity	open-logic-config.sty:36	8	
+truth	真	"{""singular"": ""真"", ""plural"": ""真"", ""capital singular"": ""真"", ""capital plural"": ""真""}"	truth	open-logic-config.sty:37	7	
+structure	结构	"{""singular"": ""结构"", ""plural"": ""结构"", ""capital singular"": ""结构"", ""capital plural"": ""结构""}"	structure	open-logic-config.sty:38	91	
+valuation	赋值	"{""singular"": ""赋值"", ""plural"": ""赋值"", ""capital singular"": ""赋值"", ""capital plural"": ""赋值""}"	valuation	open-logic-config.sty:39	27	
+domain	论域	"{""singular"": ""论域"", ""plural"": ""论域"", ""capital singular"": ""论域"", ""capital plural"": ""论域""}"	domain	open-logic-config.sty:40	33	
+value	值	"{""singular"": ""值"", ""plural"": ""值"", ""capital singular"": ""值"", ""capital plural"": ""值""}"	value	open-logic-config.sty:41	4	
+relational model	关系模型	"{""singular"": ""关系模型"", ""plural"": ""关系模型"", ""capital singular"": ""关系模型"", ""capital plural"": ""关系模型""}"	relational model	open-logic-config.sty:42	3	
+derivation	推导	"{""singular"": ""推导"", ""plural"": ""推导"", ""capital singular"": ""推导"", ""capital plural"": ""推导""}"	derivation	open-logic-config.sty:43	121	
+derive	推导出	"{""singular"": ""推导出"", ""plural"": ""推导出"", ""capital singular"": ""推导出"", ""capital plural"": ""推导出""}"	derive	open-logic-config.sty:44	36	
+derivable	可推导	"{""singular"": ""可推导"", ""plural"": ""可推导"", ""capital singular"": ""可推导"", ""capital plural"": ""可推导""}"	derivable	open-logic-config.sty:45	22	
+derivability	可推导性	"{""singular"": ""可推导性"", ""plural"": ""可推导性"", ""capital singular"": ""可推导性"", ""capital plural"": ""可推导性""}"	derivability	open-logic-config.sty:46	31	
+non-derivability	不可推导性	"{""singular"": ""不可推导性"", ""plural"": ""不可推导性"", ""capital singular"": ""不可推导性"", ""capital plural"": ""不可推导性""}"	nonderivability	open-logic-config.sty:47	4	
+derivation	推导	"{""singular"": ""推导"", ""plural"": ""推导"", ""capital singular"": ""推导"", ""capital plural"": ""推导""}"	proof	open-logic-config.sty:48	37	
+derive	推导出	"{""singular"": ""推导出"", ""plural"": ""推导出"", ""capital singular"": ""推导出"", ""capital plural"": ""推导出""}"	prove	open-logic-config.sty:49	13	
+deriving	推导	"{""singular"": ""推导"", ""plural"": ""推导"", ""capital singular"": ""推导"", ""capital plural"": ""推导""}"	proving	open-logic-config.sty:50	3	
+derivable	可推导	"{""singular"": ""可推导"", ""plural"": ""可推导"", ""capital singular"": ""可推导"", ""capital plural"": ""可推导""}"	provable	open-logic-config.sty:51	5	
+derivability	可推导性	"{""singular"": ""可推导性"", ""plural"": ""可推导性"", ""capital singular"": ""可推导性"", ""capital plural"": ""可推导性""}"	provability	open-logic-config.sty:52	0	
+non-derivability	不可推导性	"{""singular"": ""不可推导性"", ""plural"": ""不可推导性"", ""capital singular"": ""不可推导性"", ""capital plural"": ""不可推导性""}"	nonprovability	open-logic-config.sty:53	0	
+introduction	引入	"{""singular"": ""引入"", ""plural"": ""引入"", ""capital singular"": ""引入"", ""capital plural"": ""引入""}"	introduction	open-logic-config.sty:54	7	
+elimination	消去	"{""singular"": ""消去"", ""plural"": ""消去"", ""capital singular"": ""消去"", ""capital plural"": ""消去""}"	elimination	open-logic-config.sty:55	9	
+tableau	语义树	"{""singular"": ""语义树"", ""plural"": ""语义树"", ""capital singular"": ""语义树"", ""capital plural"": ""语义树""}"	tableau	open-logic-config.sty:56	27	
+signed formula	带符号公式	"{""singular"": ""带符号公式"", ""plural"": ""带符号公式"", ""capital singular"": ""带符号公式"", ""capital plural"": ""带符号公式""}"	signed formula	open-logic-config.sty:57	13	
+complete	完备	"{""singular"": ""完备"", ""plural"": ""完备"", ""capital singular"": ""完备"", ""capital plural"": ""完备""}"	complete	open-logic-config.sty:58	10	
+axiomatizable	可公理化	"{""singular"": ""可公理化"", ""plural"": ""可公理化"", ""capital singular"": ""可公理化"", ""capital plural"": ""可公理化""}"	axiomatizable	open-logic-config.sty:59	11	
+axiomatized	已公理化	"{""singular"": ""已公理化"", ""plural"": ""已公理化"", ""capital singular"": ""已公理化"", ""capital plural"": ""已公理化""}"	axiomatized	open-logic-config.sty:60	1	
+axiomatizability	可公理化性	"{""singular"": ""可公理化性"", ""plural"": ""可公理化性"", ""capital singular"": ""可公理化性"", ""capital plural"": ""可公理化性""}"	axiomatizability	open-logic-config.sty:61	2	
+represents	表示	"{""singular"": ""表示"", ""plural"": ""表示"", ""capital singular"": ""表示"", ""capital plural"": ""表示""}"	represents	open-logic-config.sty:62	3	
+representable	可表示	"{""singular"": ""可表示"", ""plural"": ""可表示"", ""capital singular"": ""可表示"", ""capital plural"": ""可表示""}"	representable	open-logic-config.sty:63	0	
+discharge	解除	"{""singular"": ""解除"", ""plural"": ""解除"", ""capital singular"": ""解除"", ""capital plural"": ""解除""}"	discharge	open-logic-config.sty:64	5	
+discharged	已解除	"{""singular"": ""已解除"", ""plural"": ""已解除"", ""capital singular"": ""已解除"", ""capital plural"": ""已解除""}"	discharged	open-logic-config.sty:65	8	
+undischarged	未解除	"{""singular"": ""未解除"", ""plural"": ""未解除"", ""capital singular"": ""未解除"", ""capital plural"": ""未解除""}"	undischarged	open-logic-config.sty:66	13	
+enumerable	可枚举	"{""singular"": ""可枚举"", ""plural"": ""可枚举"", ""capital singular"": ""可枚举"", ""capital plural"": ""可枚举""}"	enumerable	open-logic-config.sty:72	35	
+non-enumerable	不可枚举	"{""singular"": ""不可枚举"", ""plural"": ""不可枚举"", ""capital singular"": ""不可枚举"", ""capital plural"": ""不可枚举""}"	nonenumerable	open-logic-config.sty:73	18	
+denumerable	可列	"{""singular"": ""可列"", ""plural"": ""可列"", ""capital singular"": ""可列"", ""capital plural"": ""可列""}"	denumerable	open-logic-config.sty:74	19	
+element	元素	"{""singular"": ""元素"", ""plural"": ""元素"", ""capital singular"": ""元素"", ""capital plural"": ""元素""}"	element	open-logic-config.sty:75	110	
+injective	单射	"{""singular"": ""单射"", ""plural"": ""单射"", ""capital singular"": ""单射"", ""capital plural"": ""单射""}"	injective	open-logic-config.sty:76	20	
+injection	单射	"{""singular"": ""单射"", ""plural"": ""单射"", ""capital singular"": ""单射"", ""capital plural"": ""单射""}"	injection	open-logic-config.sty:77	15	
+surjective	满射	"{""singular"": ""满射"", ""plural"": ""满射"", ""capital singular"": ""满射"", ""capital plural"": ""满射""}"	surjective	open-logic-config.sty:78	18	
+surjection	满射	"{""singular"": ""满射"", ""plural"": ""满射"", ""capital singular"": ""满射"", ""capital plural"": ""满射""}"	surjection	open-logic-config.sty:79	7	
+bijective	双射	"{""singular"": ""双射"", ""plural"": ""双射"", ""capital singular"": ""双射"", ""capital plural"": ""双射""}"	bijective	open-logic-config.sty:80	7	
+bijection	双射	"{""singular"": ""双射"", ""plural"": ""双射"", ""capital singular"": ""双射"", ""capital plural"": ""双射""}"	bijection	open-logic-config.sty:81	23	
+decidable	可判定	"{""singular"": ""可判定"", ""plural"": ""可判定"", ""capital singular"": ""可判定"", ""capital plural"": ""可判定""}"	decidable	open-logic-config.sty:82	4	
+computably enumerable	计算可枚举	"{""singular"": ""计算可枚举"", ""plural"": ""计算可枚举"", ""capital singular"": ""计算可枚举"", ""capital plural"": ""计算可枚举""}"	computably enumerable	open-logic-config.sty:83	4	
+c.e.\@	计算可枚举	"{""singular"": ""计算可枚举"", ""plural"": ""计算可枚举"", ""capital singular"": ""计算可枚举"", ""capital plural"": ""计算可枚举""}"	c.e.	open-logic-config.sty:84	4	
+argument	自变量	"{""singular"": ""自变量"", ""plural"": ""自变量"", ""capital singular"": ""自变量"", ""capital plural"": ""自变量""}"	argument	open-logic-config.sty:85	0	
+parameter	参数	"{""singular"": ""参数"", ""plural"": ""参数"", ""capital singular"": ""参数"", ""capital plural"": ""参数""}"	parameter	open-logic-config.sty:86	1	
+$\lambd$-define	$\lambd$-定义	"{""singular"": ""$\\lambd$-定义"", ""plural"": ""$\\lambd$-定义"", ""capital singular"": ""$\\lambd$-定义"", ""capital plural"": ""$\\lambd$-定义""}"	lambda define	open-logic-config.sty:87	11	
+$\lambd$-defined	$\lambd$-可定义	"{""singular"": ""$\\lambd$-可定义"", ""plural"": ""$\\lambd$-可定义"", ""capital singular"": ""$\\lambd$-可定义"", ""capital plural"": ""$\\lambd$-可定义""}"	lambda defined	open-logic-config.sty:88	10	
+$\lambd$-definable	$\lambd$-可定义	"{""singular"": ""$\\lambd$-可定义"", ""plural"": ""$\\lambd$-可定义"", ""capital singular"": ""$\\lambd$-可定义"", ""capital plural"": ""$\\lambd$-可定义""}"	lambda definable	open-logic-config.sty:89	12	
+red	红色	"{""singular"": ""红色"", ""plural"": ""红色"", ""capital singular"": ""红色"", ""capital plural"": ""红色""}"	colorC	open-logic-config.sty:90	3	
+blue	蓝色	"{""singular"": ""蓝色"", ""plural"": ""蓝色"", ""capital singular"": ""蓝色"", ""capital plural"": ""蓝色""}"	colorD	open-logic-config.sty:91	1	
+green	绿色	"{""singular"": ""绿色"", ""plural"": ""绿色"", ""capital singular"": ""绿色"", ""capital plural"": ""绿色""}"	colorE	open-logic-config.sty:92	2	
+recursive function	递归函数				48	evidence/sync-20261130/GLOSS_MOVES.tsv:2
+initial function	初始函数				1	evidence/sync-20261130/GLOSS_MOVES.tsv:3
+subproof	子证明				6	evidence/sync-20261130/GLOSS_MOVES.tsv:4
+permutation conversion	置换转换				7	evidence/sync-20261130/GLOSS_MOVES.tsv:5
+reduction conversion	归约转换				5	evidence/sync-20261130/GLOSS_MOVES.tsv:6
+weak Church--Rosser property	弱 Church--Rosser 性质				1	evidence/sync-20261130/GLOSS_MOVES.tsv:7
+closed branch	闭合分支				6	evidence/sync-20261130/GLOSS_MOVES.tsv:8; evidence/sync-20261130/GLOSS_MOVES.tsv:9
+finite satisfiability	有限可满足性				2	evidence/sync-20261130/GLOSS_MOVES.tsv:10; evidence/sync-20261130/GLOSS_MOVES.tsv:11
+normalization	归一化				5	evidence/sync-20261130/GLOSS_MOVES.tsv:12; evidence/sync-20261130/GLOSS_MOVES.tsv:13
+branching rule	分支规则				2	evidence/sync-20261130/GLOSS_MOVES.tsv:14; evidence/sync-20261130/GLOSS_MOVES.tsv:15
+decision procedure	判定程序				2	evidence/sync-20261130/GLOSS_MOVES.tsv:16; evidence/sync-20261130/GLOSS_MOVES.tsv:17
+immediate predecessor	直接前驱				4	evidence/sync-20261130/GLOSS_MOVES.tsv:18; evidence/sync-20261130/GLOSS_MOVES.tsv:19
+eigenvariable condition	特征变元条件				29	evidence/sync-20261130/GLOSS_MOVES.tsv:20; evidence/sync-20261130/GLOSS_MOVES.tsv:21; evidence/sync-20261130/TERMS_USED.tsv:6; evidence/sync-20261130/TERMS_USED.tsv:26
+measure	测度				2	evidence/sync-20261130/GLOSS_MOVES.tsv:22; evidence/sync-20261130/GLOSS_MOVES.tsv:23
+unmeasurable	不可测				2	evidence/sync-20261130/GLOSS_MOVES.tsv:24; evidence/sync-20261130/GLOSS_MOVES.tsv:25
+connective rule	联结词规则				3	evidence/sync-20261130/GLOSS_MOVES.tsv:26; evidence/sync-20261130/GLOSS_MOVES.tsv:27
+principal formula	主公式				14	evidence/sync-20261130/GLOSS_MOVES.tsv:28; evidence/sync-20261130/GLOSS_MOVES.tsv:29
+substitution instance	代入实例				13	evidence/sync-20261130/GLOSS_MOVES.tsv:30; evidence/sync-20261130/GLOSS_MOVES.tsv:31
+read-write head	读写头				12	evidence/sync-20261130/GLOSS_MOVES.tsv:32; evidence/sync-20261130/GLOSS_MOVES.tsv:33
+proof by contradiction	反证法				15	evidence/sync-20261130/GLOSS_MOVES.tsv:34; evidence/sync-20261130/GLOSS_MOVES.tsv:35
+cut-free proof	无切推导				2	evidence/sync-20261130/GLOSS_MOVES.tsv:36; evidence/sync-20261130/GLOSS_MOVES.tsv:37
+proof term	证明项				7	evidence/sync-20261130/GLOSS_MOVES.tsv:38; evidence/sync-20261130/GLOSS_MOVES.tsv:39
+Skolem normal form	斯科伦标准形				0	evidence/sync-20261130/GLOSS_MOVES.tsv:40
+uniform convergence	一致收敛				0	evidence/sync-20261130/GLOSS_MOVES.tsv:41
+topmost maximal-rank cut	最上方的最大秩切割				0	evidence/sync-20261130/GLOSS_MOVES.tsv:42
+rightmost maximal-rank cut	最右的最大秩切割				0	evidence/sync-20261130/GLOSS_MOVES.tsv:43
+configuration	配置				11	evidence/sync-20261130/GLOSS_MOVES.tsv:44
+cut	切割				23	evidence/sync-20261130/GLOSS_MOVES.tsv:45
+free occurrence / substitution	自由出现 / 代入				0	evidence/sync-20261130/GLOSS_MOVES.tsv:46
+research fellowship	研究奖学金				1	evidence/sync-20261130/TERMS_USED.tsv:2; evidence/sync-20261130/TERMS_USED.tsv:14; evidence/sync-20261130/TERMS_USED.tsv:37
+punched tape	穿孔纸带				1	evidence/sync-20261130/TERMS_USED.tsv:3; evidence/sync-20261130/TERMS_USED.tsv:15; evidence/sync-20261130/TERMS_USED.tsv:38
+generator (free group)	生成元				1	evidence/sync-20261130/TERMS_USED.tsv:4; evidence/sync-20261130/TERMS_USED.tsv:16; evidence/sync-20261130/TERMS_USED.tsv:39
+reflexivity / substitution / substitution instance	自反性 / 代入 / 代入实例				0	evidence/sync-20261130/TERMS_USED.tsv:5; evidence/sync-20261130/TERMS_USED.tsv:25
+Skolemization	斯科伦化结果				1	evidence/sync-20261130/TERMS_USED.tsv:7; evidence/sync-20261130/TERMS_USED.tsv:35
+postorder	后序遍历				3	evidence/sync-20261130/TERMS_USED.tsv:8; evidence/sync-20261130/TERMS_USED.tsv:36
+codomain	陪域				8	evidence/sync-20261130/TERMS_USED.tsv:9; evidence/sync-20261130/TERMS_USED.tsv:27
+tagged copies	带有不同标记的互不相交副本				1	evidence/sync-20261130/TERMS_USED.tsv:10; evidence/sync-20261130/TERMS_USED.tsv:11; evidence/sync-20261130/TERMS_USED.tsv:24
+strict (evaluation / partial-function operations)	严格				76	evidence/sync-20261130/TERMS_USED.tsv:12; evidence/sync-20261130/TERMS_USED.tsv:19; evidence/sync-20261130/TERMS_USED.tsv:42
+leftmost-outermost reduction	最左最外归约				1	evidence/sync-20261130/TERMS_USED.tsv:13; evidence/sync-20261130/TERMS_USED.tsv:28
+Skolemization	斯科伦化				1	evidence/sync-20261130/TERMS_USED.tsv:17; evidence/sync-20261130/TERMS_USED.tsv:40
+postorder traversal	后序遍历				3	evidence/sync-20261130/TERMS_USED.tsv:18; evidence/sync-20261130/TERMS_USED.tsv:41
+linear interpolation	线性插值				1	evidence/sync-20261130/TERMS_USED.tsv:20; evidence/sync-20261130/TERMS_USED.tsv:43
+convex set / convexity	凸集 / 凸性				0	evidence/sync-20261130/TERMS_USED.tsv:21; evidence/sync-20261130/TERMS_USED.tsv:44
+electromechanical equipment	机电设备				1	evidence/sync-20261130/TERMS_USED.tsv:22; evidence/sync-20261130/TERMS_USED.tsv:45
+polygonal map	折线映射				1	evidence/sync-20261130/TERMS_USED.tsv:23; evidence/sync-20261130/TERMS_USED.tsv:46
+binding tree	记录约束关系的树				1	evidence/sync-20261130/TERMS_USED.tsv:29
+accessibility class	可达性类				1	evidence/sync-20261130/TERMS_USED.tsv:30
+absorption argument	吸收论证				0	evidence/sync-20261130/TERMS_USED.tsv:31
+parametrization	参数化				1	evidence/sync-20261130/TERMS_USED.tsv:32
+uniform Cauchy sequence / uniform convergence	一致柯西序列 / 一致收敛				0	evidence/sync-20261130/TERMS_USED.tsv:33
+compactness	紧致性				29	evidence/sync-20261130/TERMS_USED.tsv:34
+Stages-are-key	阶段是基础	"{""macro_body"": ""\\emph{阶段是基础}""}"	\stageshier	open-logic-native-helpers.sty	6	NATIVE_HELPERS.json:stageshier; new_editorial_rendering
+Stages-are-ordered	各阶段有序	"{""macro_body"": ""\\emph{各阶段有序}""}"	\stagesord	open-logic-native-helpers.sty	3	NATIVE_HELPERS.json:stagesord; new_editorial_rendering
+Stages-accumulate	阶段累积	"{""macro_body"": ""\\emph{阶段累积}""}"	\stagesacc	open-logic-native-helpers.sty	7	NATIVE_HELPERS.json:stagesacc; new_editorial_rendering
+Stages-keep-going	阶段不断继续	"{""macro_body"": ""\\emph{阶段不断继续}""}"	\stagessucc	open-logic-native-helpers.sty	5	NATIVE_HELPERS.json:stagessucc; new_editorial_rendering
+Stages-hit-infinity	阶段达到无穷	"{""macro_body"": ""\\emph{阶段达到无穷}""}"	\stagesinf	open-logic-native-helpers.sty	4	NATIVE_HELPERS.json:stagesinf; new_editorial_rendering
+Limitation-of-size	大小限制原则	"{""macro_body"": ""\\emph{大小限制原则}""}"	\limofsize	open-logic-native-helpers.sty	2	NATIVE_HELPERS.json:limofsize; exact_native_section_title
+Stages-are-inexhaustible	阶段不可穷尽	"{""macro_body"": ""\\emph{阶段不可穷尽}""}"	\stagesinex	open-logic-native-helpers.sty	2	NATIVE_HELPERS.json:stagesinex; new_editorial_rendering
+Stages-are-super-cofinal	阶段超越任意集合索引的阶段族	"{""macro_body"": ""\\emph{阶段超越任意集合索引的阶段族}""}"	\stagescofin	open-logic-native-helpers.sty	1	NATIVE_HELPERS.json:stagescofin; new_editorial_rendering
+is atomic	$#3$ 是原子公式：	"{""macro_body"": ""$#3$ 是原子公式：""}"	\indcase*	open-logic-config.sty	2	NATIVE_HELPERS.json:indcase*; preserved_active_definition
+exercise.	练习。	"{""macro_body"": ""练习。""}"	\indcase!	open-logic-config.sty	3	NATIVE_HELPERS.json:indcase!; preserved_active_definition
+equation	式	"{""singular"": ""式"", ""plural"": ""式"", ""capital_singular"": ""式"", ""capital_plural"": ""式""}"	\equation	open-logic-reference-ui.sty	7	NATIVE_HELPERS.json:equation; preserved_active_definition

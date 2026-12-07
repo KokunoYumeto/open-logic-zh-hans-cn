@@ -1,0 +1,11 @@
+\PassOptionsToPackage{provide=*}{babel}
+\usepackage[no-math]{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}
+\AddToHook{package/babel/after}{\babelprovide[import,onchar=ids fonts]{english}\babelfont[english]{rm}{TeX Gyre Pagella}\babelfont[english]{sf}{TeX Gyre Heros}\babelfont[english]{tt}{TeX Gyre Cursor}}
+
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}[AutoFakeBold=2]
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans CJK SC}

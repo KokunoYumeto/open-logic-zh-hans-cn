@@ -1,0 +1,110 @@
+% Open Logic Project localization: mainland Simplified Chinese (zh-Hans-CN).
+
+\setlocalecaption{english}{photocredits}{图片来源}
+\setlocalecaption{english}{history}{历史说明}
+\setlocalecaption{english}{reading}{延伸阅读}
+\setlocalecaption{english}{appendix}{附录}
+\setlocalecaption{english}{appendices}{附录}
+\setlocalecaption{english}{theorem}{定理}
+\setlocalecaption{english}{example}{例}
+\setlocalecaption{english}{definition}{定义}
+\setlocalecaption{english}{lemma}{引理}
+\setlocalecaption{english}{proposition}{命题}
+\setlocalecaption{english}{corollary}{推论}
+\setlocalecaption{english}{problem}{习题}
+\setlocalecaption{english}{problems}{习题}
+\setlocalecaption{english}{remark}{注}
+\setlocalecaption{english}{axiom}{公理}
+\setlocalecaption{english}{note}{说明}
+\setlocalecaption{english}{case}{情形}
+\setlocalecaption{english}{convention}{约定}
+\setlocalecaption{english}{OLP}{开放逻辑项目}
+\setlocalecaption{english}{OLT}{《开放逻辑文本》}
+\setlocalecaption{english}{OLTlink}{https://github.com/OpenLogicProject/OpenLogic}
+\setlocalecaption{english}{license}{知识共享署名 4.0 国际许可协议}
+\setlocalecaption{english}{instigator}{发起人}
+\setlocalecaption{english}{editorialboard}{编辑委员会}
+\setlocalecaption{english}{contributors}{贡献者}
+
+\addto\captionsenglish{%
+\renewcommand*{\chaptername}{章}%
+\renewcommand*{\partname}{部分}%
+\renewcommand*{\contentsname}{目录}%
+\renewcommand*{\bibname}{参考文献}%
+\renewcommand*{\figurename}{图}%
+\renewcommand*{\tablename}{表}%
+\renewcommand*{\proofname}{证明}%
+}
+
+% OLP uses stable textual chapter codes (for example, infinite and arith)
+% as chapter numbers.  Keep those identifiers, but give the surrounding
+% heading the natural Chinese order instead of printing "Chapter infinite".
+\renewcommand*{\printpartname}{}
+\renewcommand*{\printpartnum}{\partnumfont 第~\thepart~部分}
+\renewcommand*{\printchaptername}{}
+\renewcommand*{\printchapternum}{\chapnumfont 第~\thechapter~章}
+\renewcommand*{\chaptermark}[1]{\markboth{第~\thechapter~章\quad #1}{}}
+
+\addto\extrasenglish{%
+\crefname{section}{节}{节}%
+\Crefname{section}{节}{节}%
+\crefformat{section}{第~#2#1#3~节}%
+\Crefformat{section}{第~#2#1#3~节}%
+\crefname{equation}{式}{式}%
+\Crefname{equation}{式}{式}%
+\Crefname{page}{页}{页}%
+\Crefname{thm}{定理}{定理}%
+\Crefname{ex}{例}{例}%
+\Crefname{defn}{定义}{定义}%
+\Crefname{lem}{引理}{引理}%
+\Crefname{prop}{命题}{命题}%
+\Crefname{prob}{习题}{习题}%
+\Crefname{rem}{注}{注}%
+\Crefname{cor}{推论}{推论}%
+\Crefname{axiom}{公理}{公理}%
+\Crefname{note}{说明}{说明}%
+\Crefname{case}{情形}{情形}%
+\Crefname{conv}{约定}{约定}%
+\Crefname{figure}{图}{图}%
+\Crefname{table}{表}{表}%
+\def\crefrangeconjunction{至}%
+\def\crefpairconjunction{与}%
+\def\crefmiddleconjunction{、}%
+\def\creflastconjunction{与}%
+\def\crefpairgroupconjunction{与}%
+\def\crefmiddlegroupconjunction{、}%
+\def\creflastgroupconjunction{与}%
+}
+
+\renewcommand*{\ollicensetext}[3]
+  {\textit{#1}由 #2 创作，依 #3 许可。}
+\renewcommand*{\olshortlicensetext}[1]
+  {\textit{\href{\OLTlinkname}{\jobname}}\ifgitinfo\ 由 #1 创作，依
+  \href{http://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} 许可。}
+\renewcommand*{\oluselicensetext}
+  {本译本改编自\href{http://openlogicproject.org/}{\OLPname}的
+  \textit{\href{\OLTlinkname}{\OLTname}}，原作依
+  \href{http://creativecommons.org/licenses/by/4.0/}{\licensename}许可。
+  本 zh-Hans-CN 版本由 AI 翻译并调整排版，尚未经人工审校，也不表示原项目认可。}
+\renewcommand*{\olshortuselicensetext}[2]
+  {\textit{#1}，#2；改编自
+  \href{http://openlogicproject.org/}{OLP}，依
+  \href{http://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}许可。}
+
+\renewcommand*{\olremixedby}{改编者：\OLPauthor}
+\renewcommand*{\olacknowledgements}
+  {开放逻辑项目感谢卡尔加里大学
+  \href{https://taylorinstitute.ucalgary.ca/}{Taylor 教学与学习研究所}
+  以及由艾伯塔省政府投资支持的艾伯塔开放教育资源计划（ABOER）。}
+\renewcommand*{\olillustrations}
+  {封面插图由 \href{http://mattleadbeater.com}{Matthew Leadbeater} 创作，
+  依\href{https://creativecommons.org/licenses/by-nc/4.0/}{知识共享署名—非商业性使用 4.0 国际许可协议}使用。}
+\renewcommand*{\olcolophon}{使用 \LaTeX 排版；拉丁文字体为 Baskervald X 与 Nimbus Sans，中文正文字体为宋体，黑体为微软雅黑。}
+\renewcommand*{\olbookrevision}
+  {本版\emph{\OLPbooktitle}的修订号为 \gitAbbrevHash{}（\gitAuthorDate），内容源自
+  \emph{Open Logic Text} 修订版 \OLPrevision。免费下载地址：\\[.5ex]\url{\OLPsourcelink}}
+
+% Keep the repository URL directly expandable in footer hyperlinks.
+\usetikzlibrary{babel}
+\AddToHook{begindocument/end}{\def\OLTlinkname{https://github.com/OpenLogicProject/OpenLogic}}
+\expandafter\addto\csname extrasenglish\endcsname{\def\OLTlinkname{https://github.com/OpenLogicProject/OpenLogic}}

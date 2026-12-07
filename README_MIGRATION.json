@@ -1,0 +1,71 @@
+{
+  "schema": "olp-readme-migration/1",
+  "language": "zh",
+  "identity": "GPT-6 Astra, ChatGPT Pro mode, OLP_WHOLE_FINISH",
+  "guide_source": "CONTRIBUTING.md",
+  "guide_sha256": "e9812b60070cf63fde0516e295631d779f6a49b8ec045ce68868abf12b835703",
+  "primary_original_name": "README.md",
+  "originals": [
+    {
+      "old_path": "README.md",
+      "path": "edition/README.original.md",
+      "sha256": "b6a43716811ce2b2d9073b72f5be52e36aeedf1447fa82919724367df2c66aba",
+      "bytes": 8383,
+      "exact_original_move": true
+    }
+  ],
+  "prior_delivered": [
+    {
+      "former_path": "README.en.md",
+      "path": "edition/README.en.before-instruction-migration.md",
+      "sha256": "25739caaec4040e6cfd7ed24757113fa0ba6fa68483fe1cab1578aa1dda24133",
+      "bytes": 1250,
+      "original_move_claimed": false
+    },
+    {
+      "former_path": "README.md",
+      "path": "edition/README.before-instruction-migration.md",
+      "sha256": "ec58af0f0cf01fe6e3149d154318b863b90e258829dea63f9a7182aee6654aba",
+      "bytes": 8781,
+      "original_move_claimed": false
+    }
+  ],
+  "current": [
+    {
+      "path": "README.en.md",
+      "sha256": "d35ff8381f9b6252d6fd2537b70c0ca2974f7ecfb94d302549a929e82520c7bf",
+      "bytes": 2029
+    },
+    {
+      "path": "README.md",
+      "sha256": "4a29bfc5c0c6a52b137aa2007a1acb48f7f6f0edf28df17cd8876c05a9ecbe6a",
+      "bytes": 2488
+    }
+  ],
+  "prior_live_path_files": {
+    "LIVE_PATHS.tsv": {
+      "sha256": "daddf41df43fb1b0f48250745f525979f683144d2807779633f4ceda7c4c2d5c",
+      "utf8": "inventory\told_path\tnew_path\tdisposition\tsha256_before\tsha256_after\tedits\tdetail\nPATH_MENTIONS.tsv\tBUILD.md\tBUILD.md\tlive-documentation\te377591d22c73f5297e1fff22995110c51e5f6cf9bfb5d4982ffdc2addd7c3d6\te377591d22c73f5297e1fff22995110c51e5f6cf9bfb5d4982ffdc2addd7c3d6\t0\tCurrent build/source instructions; prose and release URLs are preserved\nPATH_MENTIONS.tsv\tREADME.md\tREADME.md\tlive-documentation\tb6a43716811ce2b2d9073b72f5be52e36aeedf1447fa82919724367df2c66aba\tec58af0f0cf01fe6e3149d154318b863b90e258829dea63f9a7182aee6654aba\t1\tCurrent build/source instructions; prose and release URLs are preserved\nadditional-live-reference-or-driver\tsource/locale/zh/Makefile\tedition/previous-drivers/source/locale/zh/Makefile\tarchived-driver\t316bf26fe304e78b7757b942cabc5b4c990b964d113c90673a8a868d7c4361db\t316bf26fe304e78b7757b942cabc5b4c990b964d113c90673a8a868d7c4361db\t1\tReplaced native driver/preamble retained byte for byte\nadditional-live-reference-or-driver\tsource/locale/zh/open-logic-standalone.sty\tedition/previous-drivers/source/locale/zh/open-logic-standalone.sty\tarchived-driver\te1f1c9555550530ddcd848e5e1a7cca36b15c593a6666dd3fd8cf8b791a8b1f1\te1f1c9555550530ddcd848e5e1a7cca36b15c593a6666dd3fd8cf8b791a8b1f1\t1\tReplaced native driver/preamble retained byte for byte\nadditional-live-reference-or-driver\tsupplement80-source/supplement/reader.tex\tedition/previous-drivers/supplement80-source/supplement/reader.tex\tarchived-driver\t6958858148e808955b0dab3fbc3b1fec94c2beff1642913ebfdb589e382c19ba\t6958858148e808955b0dab3fbc3b1fec94c2beff1642913ebfdb589e382c19ba\t1\tReplaced native driver/preamble retained byte for byte\n"
+    },
+    "LIVE_PATH_EDITS.tsv": {
+      "sha256": "173ae30ed663e0c59282e4fb36d317a0ee52b5ee8b6585c93d3acbc477d6c515",
+      "utf8": "file\tline\tkind\tbefore\tafter\treason\nedition/previous-drivers/source/locale/zh/open-logic-standalone.sty\t0\tarchive\tsource/locale/zh/open-logic-standalone.sty\tedition/previous-drivers/source/locale/zh/open-logic-standalone.sty\tCommon complete/debug/standalone drivers replace this reader or preamble\nedition/previous-drivers/source/locale/zh/Makefile\t0\tarchive\tsource/locale/zh/Makefile\tedition/previous-drivers/source/locale/zh/Makefile\tCommon complete/debug/standalone drivers replace this reader or preamble\nedition/previous-drivers/supplement80-source/supplement/reader.tex\t0\tarchive\tsupplement80-source/supplement/reader.tex\tedition/previous-drivers/supplement80-source/supplement/reader.tex\tCommon complete/debug/standalone drivers replace this reader or preamble\nREADME.md\t0\tdirectory-link\tsource/locale/zh/\t./\tEditable locale is the repository root; 2 links\n"
+    },
+    "LIVE_PATHS.json": {
+      "sha256": "f67056bef18e9ed03605194685a2805a16f66fd35e01c31f845441169d4db920",
+      "utf8": "{\n  \"schema\": \"olp-live-paths/1\",\n  \"language\": \"zh\",\n  \"inventory_rows\": 2,\n  \"audit_rows\": 5,\n  \"dispositions\": {\n    \"live-documentation\": 2,\n    \"archived-driver\": 3\n  },\n  \"changed_live_files\": [\n    \"README.md\"\n  ],\n  \"archived_drivers\": [\n    {\n      \"old_path\": \"source/locale/zh/open-logic-standalone.sty\",\n      \"new_path\": \"edition/previous-drivers/source/locale/zh/open-logic-standalone.sty\",\n      \"sha256\": \"e1f1c9555550530ddcd848e5e1a7cca36b15c593a6666dd3fd8cf8b791a8b1f1\"\n    },\n    {\n      \"old_path\": \"source/locale/zh/Makefile\",\n      \"new_path\": \"edition/previous-drivers/source/locale/zh/Makefile\",\n      \"sha256\": \"316bf26fe304e78b7757b942cabc5b4c990b964d113c90673a8a868d7c4361db\"\n    },\n    {\n      \"old_path\": \"supplement80-source/supplement/reader.tex\",\n      \"new_path\": \"edition/previous-drivers/supplement80-source/supplement/reader.tex\",\n      \"sha256\": \"6958858148e808955b0dab3fbc3b1fec94c2beff1642913ebfdb589e382c19ba\"\n    }\n  ],\n  \"historical_evidence_changed\": [],\n  \"unresolved_live_content_references\": [],\n  \"release_urls_policy\": \"All HTTP(S) URL bytes retained; local active paths are mapped independently\",\n  \"execution_scope\": \"Path/hash/source preservation checks only; these records do not claim execution of every legacy packaging tool\"\n}\n"
+    }
+  },
+  "scope": "Exact attached originals move separately from exact snapshots of earlier modified guidance. Current native and English command blocks are preserved from CONTRIBUTING.md. No native source/runtime input is edited.",
+  "changed_paths_before_receipt": [
+    "LIVE_PATHS.json",
+    "LIVE_PATHS.tsv",
+    "LIVE_PATH_EDITS.tsv",
+    "README.en.md",
+    "README.md",
+    "edition/README.before-instruction-migration.md",
+    "edition/README.en.before-instruction-migration.md",
+    "edition/README.original.md"
+  ],
+  "all_other_bytes_exact": true
+}

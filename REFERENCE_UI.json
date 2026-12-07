@@ -1,0 +1,151 @@
+{
+  "language": "zh",
+  "witnesses": [
+    {
+      "path": "open-logic-config.sty",
+      "sha256": "330ea2cf84150b6f95da48cc810008e97618087220d6df3559b45e0185e6a385",
+      "name_bindings": 0,
+      "caption_keys": [],
+      "conjunction_keys": []
+    },
+    {
+      "path": "open-logic-locale.sty",
+      "sha256": "6f4fd6717b062808b618bb5151c8113229322104363064ba34665652e58d29aa",
+      "name_bindings": 19,
+      "caption_keys": [
+        "photocredits",
+        "history",
+        "reading",
+        "appendix",
+        "appendices",
+        "theorem",
+        "example",
+        "definition",
+        "lemma",
+        "proposition",
+        "corollary",
+        "problem",
+        "problems",
+        "remark",
+        "axiom",
+        "note",
+        "case",
+        "convention",
+        "OLP",
+        "OLT",
+        "OLTlink",
+        "license",
+        "instigator",
+        "editorialboard",
+        "contributors",
+        "chapter",
+        "part"
+      ],
+      "conjunction_keys": [
+        "crefpairconjunction",
+        "crefmiddleconjunction",
+        "creflastconjunction",
+        "crefpairgroupconjunction",
+        "crefmiddlegroupconjunction",
+        "creflastgroupconjunction",
+        "crefrangeconjunction"
+      ]
+    }
+  ],
+  "exact_name_bindings": 40,
+  "caption_fallback_keys": [
+    "probd",
+    "part",
+    "chapter"
+  ],
+  "conjunctions": {
+    "crefpairconjunction": "与",
+    "crefmiddleconjunction": "、",
+    "creflastconjunction": "与",
+    "crefpairgroupconjunction": "与",
+    "crefmiddlegroupconjunction": "、",
+    "creflastgroupconjunction": "与",
+    "crefrangeconjunction": "至"
+  },
+  "new_pair_word": null,
+  "derived_forms": {},
+  "structural_reference_decisions": [
+    {
+      "command": "crefformat",
+      "type": "part",
+      "source_path": "open-logic-locale.sty",
+      "source_sha256": "6f4fd6717b062808b618bb5151c8113229322104363064ba34665652e58d29aa",
+      "before_section_formatter": "\\crefformat{section}{第~#2#1#3~节}",
+      "derived_formatter": "\\crefformat{part}{第~#2#1#3~部分}",
+      "exact_token_substitution": {
+        "reference_type": [
+          "section",
+          "part"
+        ],
+        "caption": [
+          "节",
+          "部分"
+        ]
+      },
+      "preserved_tokens": "第~#2#1#3~; counter value and both hyperlink boundary parameters retain their exact order"
+    },
+    {
+      "command": "crefformat",
+      "type": "chapter",
+      "source_path": "open-logic-locale.sty",
+      "source_sha256": "6f4fd6717b062808b618bb5151c8113229322104363064ba34665652e58d29aa",
+      "before_section_formatter": "\\crefformat{section}{第~#2#1#3~节}",
+      "derived_formatter": "\\crefformat{chapter}{第~#2#1#3~章}",
+      "exact_token_substitution": {
+        "reference_type": [
+          "section",
+          "chapter"
+        ],
+        "caption": [
+          "节",
+          "章"
+        ]
+      },
+      "preserved_tokens": "第~#2#1#3~; counter value and both hyperlink boundary parameters retain their exact order"
+    },
+    {
+      "command": "Crefformat",
+      "type": "part",
+      "source_path": "open-logic-locale.sty",
+      "source_sha256": "6f4fd6717b062808b618bb5151c8113229322104363064ba34665652e58d29aa",
+      "before_section_formatter": "\\Crefformat{section}{第~#2#1#3~节}",
+      "derived_formatter": "\\Crefformat{part}{第~#2#1#3~部分}",
+      "exact_token_substitution": {
+        "reference_type": [
+          "section",
+          "part"
+        ],
+        "caption": [
+          "节",
+          "部分"
+        ]
+      },
+      "preserved_tokens": "第~#2#1#3~; counter value and both hyperlink boundary parameters retain their exact order"
+    },
+    {
+      "command": "Crefformat",
+      "type": "chapter",
+      "source_path": "open-logic-locale.sty",
+      "source_sha256": "6f4fd6717b062808b618bb5151c8113229322104363064ba34665652e58d29aa",
+      "before_section_formatter": "\\Crefformat{section}{第~#2#1#3~节}",
+      "derived_formatter": "\\Crefformat{chapter}{第~#2#1#3~章}",
+      "exact_token_substitution": {
+        "reference_type": [
+          "section",
+          "chapter"
+        ],
+        "caption": [
+          "节",
+          "章"
+        ]
+      },
+      "preserved_tokens": "第~#2#1#3~; counter value and both hyperlink boundary parameters retain their exact order"
+    }
+  ],
+  "scope": "Names, finite source-derived structural formats and conjunction initialization only; labels, counters, target selection and translated source bytes are unchanged. Complete and standalone native fixtures test the emitted interface."
+}

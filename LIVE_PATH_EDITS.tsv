@@ -1,0 +1,6 @@
+file	line	kind	before	after	reason
+edition/previous-drivers/source/locale/zh/open-logic-standalone.sty	0	archive	source/locale/zh/open-logic-standalone.sty	edition/previous-drivers/source/locale/zh/open-logic-standalone.sty	Common complete/debug/standalone drivers replace this reader or preamble
+edition/previous-drivers/source/locale/zh/Makefile	0	archive	source/locale/zh/Makefile	edition/previous-drivers/source/locale/zh/Makefile	Common complete/debug/standalone drivers replace this reader or preamble
+edition/previous-drivers/supplement80-source/supplement/reader.tex	0	archive	supplement80-source/supplement/reader.tex	edition/previous-drivers/supplement80-source/supplement/reader.tex	Common complete/debug/standalone drivers replace this reader or preamble
+edition/README.before-instruction-migration.md	0	directory-link	source/locale/zh/	./	Editable locale is the repository root; 2 links
+edition/README.original.md	0	readme-original-archive	README.md	edition/README.original.md	Exact original SHA256 b6a43716811ce2b2d9073b72f5be52e36aeedf1447fa82919724367df2c66aba

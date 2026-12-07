@@ -1,0 +1,246 @@
+{
+  "language": "zh",
+  "bindings": [
+    {
+      "helper": "stageshier",
+      "english": "Stages-are-key",
+      "translation": "阶段是基础",
+      "macro_body": "\\emph{阶段是基础}",
+      "status": "new_editorial_rendering",
+      "source": null,
+      "definition": {
+        "path": "content/set-theory/z/story.tex",
+        "sha256": "33d6a774d9105a47be64f576e1a8b27bde05ebe4a23e7a19683a72172a6eaebc",
+        "line": 11,
+        "excerpt": "\\item[] \\stageshier. 每个集合都在某个阶段形成。\n",
+        "origin": "source/locale/zh/content/set-theory/z/story.tex",
+        "origin_sha256": "33d6a774d9105a47be64f576e1a8b27bde05ebe4a23e7a19683a72172a6eaebc"
+      },
+      "components": {
+        "stage_noun": "阶段",
+        "source_phrase_components": "stage(s); foundational role in the displayed account of set formation",
+        "native_label": "阶段是基础"
+      },
+      "mapping": "The same \\stageshier control sequence at every existing call site; the displayed definition, arguments and mathematical content retain their exact bytes."
+    },
+    {
+      "helper": "stagesord",
+      "english": "Stages-are-ordered",
+      "translation": "各阶段有序",
+      "macro_body": "\\emph{各阶段有序}",
+      "status": "new_editorial_rendering",
+      "source": null,
+      "definition": {
+        "path": "content/set-theory/z/story.tex",
+        "sha256": "33d6a774d9105a47be64f576e1a8b27bde05ebe4a23e7a19683a72172a6eaebc",
+        "line": 12,
+        "excerpt": "\\item[] \\stagesord. 各阶段有序：有些阶段\\emph{先于}另一些阶段。\n\\footnote{实际上，我们将默默假定各阶段是\\emph{良序}的。这一假定的含义在\n  \\olref[ordinals][]{chap} 中说明。这是一个实质性假定。事实上，利用\n  \\citet{Scott1974} 提出的一项非常巧妙的技术，可以先\\emph{避开}这一假定，\n  再把它\\emph{推导}出来。（这也会解释为什么应当认为存在一个初始阶段。）\n  此处无法展开；更多内容见 \\citet{ButtonLT1}。}\n",
+        "origin": "source/locale/zh/content/set-theory/z/story.tex",
+        "origin_sha256": "33d6a774d9105a47be64f576e1a8b27bde05ebe4a23e7a19683a72172a6eaebc"
+      },
+      "components": {
+        "stage_noun": "阶段",
+        "source_phrase_components": "stage(s); ordered, with the displayed before/after relation",
+        "native_label": "各阶段有序"
+      },
+      "mapping": "The same \\stagesord control sequence at every existing call site; the displayed definition, arguments and mathematical content retain their exact bytes."
+    },
+    {
+      "helper": "stagesacc",
+      "english": "Stages-accumulate",
+      "translation": "阶段累积",
+      "macro_body": "\\emph{阶段累积}",
+      "status": "new_editorial_rendering",
+      "source": null,
+      "definition": {
+        "path": "content/set-theory/z/story.tex",
+        "sha256": "33d6a774d9105a47be64f576e1a8b27bde05ebe4a23e7a19683a72172a6eaebc",
+        "line": 18,
+        "excerpt": "\\item[] \\stagesacc. 对任意阶段 $S$，以及任意一些在阶段~$S$\\emph{之前}\n形成的集合：在阶段~$S$ 会形成一个恰好以这些集合作为元素的集合；阶段~$S$\n不会形成其他集合。\n",
+        "origin": "source/locale/zh/content/set-theory/z/story.tex",
+        "origin_sha256": "33d6a774d9105a47be64f576e1a8b27bde05ebe4a23e7a19683a72172a6eaebc"
+      },
+      "components": {
+        "stage_noun": "阶段",
+        "source_phrase_components": "stage(s); accumulation of the displayed collections of earlier sets",
+        "native_label": "阶段累积"
+      },
+      "mapping": "The same \\stagesacc control sequence at every existing call site; the displayed definition, arguments and mathematical content retain their exact bytes."
+    },
+    {
+      "helper": "stagessucc",
+      "english": "Stages-keep-going",
+      "translation": "阶段不断继续",
+      "macro_body": "\\emph{阶段不断继续}",
+      "status": "new_editorial_rendering",
+      "source": null,
+      "definition": {
+        "path": "content/set-theory/z/pairs.tex",
+        "sha256": "d0c7ec8bfff36c9e47e246e58d3bcfb424e6783b53c404577d5175ce15cdb05a",
+        "line": 26,
+        "excerpt": "\\item[] \\stagessucc. 不存在最后阶段（no last stage）。\n",
+        "origin": "source/locale/zh/content/set-theory/z/pairs.tex",
+        "origin_sha256": "d0c7ec8bfff36c9e47e246e58d3bcfb424e6783b53c404577d5175ce15cdb05a"
+      },
+      "components": {
+        "stage_noun": "阶段",
+        "source_phrase_components": "stage(s); continuation, expressed by the source as absence of a last stage",
+        "native_label": "阶段不断继续"
+      },
+      "mapping": "The same \\stagessucc control sequence at every existing call site; the displayed definition, arguments and mathematical content retain their exact bytes."
+    },
+    {
+      "helper": "stagesinf",
+      "english": "Stages-hit-infinity",
+      "translation": "阶段达到无穷",
+      "macro_body": "\\emph{阶段达到无穷}",
+      "status": "new_editorial_rendering",
+      "source": null,
+      "definition": {
+        "path": "content/set-theory/z/infinity-again.tex",
+        "sha256": "4c9837c9a4add78bac9f5e11cb8095ba9a20f04a44e9d78ae2815ea1276364d4",
+        "line": 99,
+        "excerpt": "\\item[] \\stagesinf. 存在一个无限阶段（infinite stage）。也就是说，存在一个阶段，它（a）\n\t不是第一阶段，（b）之前有一些阶段，但（c）没有直接前驱。\n",
+        "origin": "source/locale/zh/content/set-theory/z/infinity-again.tex",
+        "origin_sha256": "4c9837c9a4add78bac9f5e11cb8095ba9a20f04a44e9d78ae2815ea1276364d4"
+      },
+      "components": {
+        "stage_noun": "阶段",
+        "source_phrase_components": "stage(s); reaching infinity, with the displayed definition of an infinite stage",
+        "native_label": "阶段达到无穷"
+      },
+      "mapping": "The same \\stagesinf control sequence at every existing call site; the displayed definition, arguments and mathematical content retain their exact bytes."
+    },
+    {
+      "helper": "limofsize",
+      "english": "Limitation-of-size",
+      "translation": "大小限制原则",
+      "macro_body": "\\emph{大小限制原则}",
+      "status": "exact_native_section_title",
+      "source": {
+        "path": "content/set-theory/replacement/limofsize.tex",
+        "sha256": "153b55e915af1596738c2236fffcfdc896be363376eb061b74642a5f002ba6dd",
+        "line": 6,
+        "excerpt": "\\olsection{大小限制原则}",
+        "origin": "source/locale/zh/content/set-theory/replacement/limofsize.tex",
+        "origin_sha256": "153b55e915af1596738c2236fffcfdc896be363376eb061b74642a5f002ba6dd"
+      },
+      "definition": {
+        "path": "content/set-theory/replacement/limofsize.tex",
+        "sha256": "153b55e915af1596738c2236fffcfdc896be363376eb061b74642a5f002ba6dd",
+        "line": 6,
+        "excerpt": "\\olsection{大小限制原则}",
+        "origin": "source/locale/zh/content/set-theory/replacement/limofsize.tex",
+        "origin_sha256": "153b55e915af1596738c2236fffcfdc896be363376eb061b74642a5f002ba6dd"
+      },
+      "components": {
+        "stage_noun": "阶段",
+        "source_phrase_components": "size; limitation; exact native section heading",
+        "native_label": "大小限制原则"
+      },
+      "mapping": "The same \\limofsize control sequence at every existing call site; the displayed definition, arguments and mathematical content retain their exact bytes."
+    },
+    {
+      "helper": "stagesinex",
+      "english": "Stages-are-inexhaustible",
+      "translation": "阶段不可穷尽",
+      "macro_body": "\\emph{阶段不可穷尽}",
+      "status": "new_editorial_rendering",
+      "source": null,
+      "definition": {
+        "path": "content/set-theory/replacement/absinf.tex",
+        "sha256": "1eb4276dc2dbaa0635ab24a3d181e5d34e074308226ff093b8a4a26968b6036d",
+        "line": 18,
+        "excerpt": "\\item[] \\stagesinex. 阶段的数目是绝对无穷（absolute infinity）的；这个层级已经达到一切可能的\n\t高度。\n",
+        "origin": "source/locale/zh/content/set-theory/replacement/absinf.tex",
+        "origin_sha256": "1eb4276dc2dbaa0635ab24a3d181e5d34e074308226ff093b8a4a26968b6036d"
+      },
+      "components": {
+        "stage_noun": "阶段",
+        "source_phrase_components": "stage(s); inexhaustibility, retaining the source statement about absolute infinity",
+        "native_label": "阶段不可穷尽"
+      },
+      "mapping": "The same \\stagesinex control sequence at every existing call site; the displayed definition, arguments and mathematical content retain their exact bytes."
+    },
+    {
+      "helper": "stagescofin",
+      "english": "Stages-are-super-cofinal",
+      "translation": "阶段超越任意集合索引的阶段族",
+      "macro_body": "\\emph{阶段超越任意集合索引的阶段族}",
+      "status": "new_editorial_rendering",
+      "source": null,
+      "definition": {
+        "path": "content/set-theory/replacement/absinf.tex",
+        "sha256": "1eb4276dc2dbaa0635ab24a3d181e5d34e074308226ff093b8a4a26968b6036d",
+        "line": 55,
+        "excerpt": "\\item[] \\stagescofin. 若 $A$ 是集合，并且对每个 $x\\in A$，$\\tau(x)$\n\t都是一个阶段，则存在一个晚于所有这些 $\\tau(x)$ 的阶段。\n",
+        "origin": "source/locale/zh/content/set-theory/replacement/absinf.tex",
+        "origin_sha256": "1eb4276dc2dbaa0635ab24a3d181e5d34e074308226ff093b8a4a26968b6036d"
+      },
+      "components": {
+        "stage_noun": "阶段",
+        "source_phrase_components": "stage(s); beyond every family of stages indexed by a set, retaining the exact displayed A/tau(x) statement",
+        "native_label": "阶段超越任意集合索引的阶段族"
+      },
+      "mapping": "The same \\stagescofin control sequence at every existing call site; the displayed definition, arguments and mathematical content retain their exact bytes."
+    },
+    {
+      "helper": "indcase*",
+      "english": "is atomic",
+      "translation": "$#3$ 是原子公式：",
+      "status": "preserved_active_definition",
+      "source": {
+        "path": "open-logic-config.sty",
+        "sha256": "330ea2cf84150b6f95da48cc810008e97618087220d6df3559b45e0185e6a385",
+        "line": 97,
+        "excerpt": "\\RenewDocumentCommand \\indcase { s t{!} m m +m }{%\n  \\DeclareDocumentMacro \\indfrm {#3}%\n  \\DeclareDocumentMacro \\indfrmp {#3}%\n  \\DeclareDocumentMacro \\indcomplex {#4}%\n  \\IfBooleanTF{#1}\n     {$#3$ 是原子公式：}{$#3 \\ident #4$：}\n  \\IfBooleanTF{#2}\n     {练习。}\n     {#5}}",
+        "origin": "source/locale/zh/open-logic-config.sty",
+        "origin_sha256": "f39fe297bcad64ca881b35b86731c8e879ed337b8f1c0d2e09ce745ac517105e"
+      },
+      "components": "Exact supplied native branch body; #3 remains the formula argument."
+    },
+    {
+      "helper": "indcase!",
+      "english": "exercise.",
+      "translation": "练习。",
+      "status": "preserved_active_definition",
+      "source": {
+        "path": "open-logic-config.sty",
+        "sha256": "330ea2cf84150b6f95da48cc810008e97618087220d6df3559b45e0185e6a385",
+        "line": 97,
+        "excerpt": "\\RenewDocumentCommand \\indcase { s t{!} m m +m }{%\n  \\DeclareDocumentMacro \\indfrm {#3}%\n  \\DeclareDocumentMacro \\indfrmp {#3}%\n  \\DeclareDocumentMacro \\indcomplex {#4}%\n  \\IfBooleanTF{#1}\n     {$#3$ 是原子公式：}{$#3 \\ident #4$：}\n  \\IfBooleanTF{#2}\n     {练习。}\n     {#5}}",
+        "origin": "source/locale/zh/open-logic-config.sty",
+        "origin_sha256": "f39fe297bcad64ca881b35b86731c8e879ed337b8f1c0d2e09ce745ac517105e"
+      },
+      "components": "Exact supplied native exercise branch, including punctuation."
+    },
+    {
+      "helper": "equation",
+      "english": "equation",
+      "translation": "式",
+      "forms": {
+        "singular": "式",
+        "plural": "式",
+        "capital_singular": "式",
+        "capital_plural": "式"
+      },
+      "status": "preserved_active_definition",
+      "source": {
+        "path": "open-logic-reference-ui.sty",
+        "sha256": "829930930e6b0ea981979c8a82302fbc23cc4046324d115d06b1f5f2468e81d5",
+        "line": 1,
+        "excerpt": "",
+        "origin": "new",
+        "origin_sha256": null
+      },
+      "components": "Exact existing native singular/plural declarations, both reference interfaces.",
+      "mapping": "Only cleveref equation name strings change. Existing equation labels, equation counter values and reference targets retain their exact bytes."
+    }
+  ],
+  "indcase_signature": " s t{!} m m +m ",
+  "content_files": 722,
+  "content_hash_mapping_identity": true,
+  "content_manifest_sha256": "3b76233957e7e1e6d2a86de7c987bd6abbfac38a3696fe6025c3350b459326cb",
+  "scope": "Configuration-only bindings. Native labels are preserved where supplied. Newly authored labels are identified individually and map to the exact same displayed source principle and macro. No assertion about a different theorem or about unexecuted native rendering is made.",
+  "validation": "Pending native fixture execution; this report records construction and exact source evidence."
+}
