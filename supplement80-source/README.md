@@ -6,9 +6,7 @@
 
 ## 阅读与覆盖
 
-- [主读本 PDF（736 页，642 单元）](https://zenodo.org/records/22001949/files/OpenLogic_zh-Hans-CN_Complete.pdf)
 - [补充读本 PDF（123 页，80 单元）](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/download/ZH-OLP-PUB-0004/OpenLogic_zh-Hans-CN_Supplement80.pdf)
-- [Zenodo 版本集合](https://doi.org/10.5281/zenodo.21987817)
 - [GitHub 项目](https://github.com/KokunoYumeto/open-logic-zh-hans-cn)
 
 这次增补不覆盖原主读本或旧版文件。补充册保留 80 个单元自身的文字、标题、说明和公式；已在主读本出现的重复导入不再重复排印。所有 31 道显式习题均在相关正文后排印。已有完整证明予以保留，不因习题选项而隐藏。指向主读本的三处引用链接到确切版本的页面。
