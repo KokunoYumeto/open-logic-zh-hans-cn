@@ -1,0 +1,14 @@
+{
+  "added_cross_reference_streams": 1,
+  "unchanged_physical_pages": 7,
+  "title_count": 1,
+  "xref_slots": 316,
+  "stream_count": 60,
+  "rectangle_input_bytes": 174428,
+  "rectangle_input_sha256": "908c3ddaa103f3d3a5728f26548f934c661bb861c4ab77496d844aeccc82759b",
+  "final_pdf_sha256": "6b0b112f8b8ef38aaae8d4c7163e06778d2d1fd44f1b26f032fe8d3d9bb79071",
+  "all_stream_bytes_equal": true,
+  "all_objects_equal_after_title_inverse": true,
+  "all_navigation_actions_equal": true,
+  "complete_input_prefix_verified": true
+}

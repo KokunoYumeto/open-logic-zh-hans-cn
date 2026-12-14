@@ -1,0 +1,13 @@
+{
+  "uris": [
+    "content/sets-functions-relations/sets/basics.tex",
+    "content/sets-functions-relations/sets/subsets.tex",
+    "content/sets-functions-relations/sets/important-sets.tex",
+    "content/sets-functions-relations/sets/unions-and-intersections.tex",
+    "content/sets-functions-relations/sets/pairs-and-products.tex",
+    "content/sets-functions-relations/sets/russells-paradox.tex"
+  ],
+  "pages": 7,
+  "missing_keys": 0,
+  "empty_lists": 0
+}

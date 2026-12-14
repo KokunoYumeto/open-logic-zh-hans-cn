@@ -1,0 +1,2 @@
+edition	job	stage	channel	pdf_sha256	converter_sha256	embedded_subsets
+zh-Hans	complete	sans-adjusted	native	3efacf18378a1331a7f01e89eeb779d52840a49cbc6bc52f8fe7cd6bc0b21113	14ecf00c0bbdc5d67243c7be8c2f215082bcd2a9de050c17d431606465f110b3	6

@@ -1,0 +1,101 @@
+01 35 31 The opening permits a partial computable candidate.
+02 63-67 57-60 The conclusion distinguishes a missing output from an incorrect answer on zero, conditional on a defined index.
+03 - - The Chinese comparative conveys the difficulty of intersection independently of an English spelling correction.
+04 21 17-18 The head position joins the configuration components.
+05 38-40 33-34 The test and the function in the formal criterion use the index of the original set.
+05 46-48 39-40 The informal parallel search tests the correct pair of indices and identifies the correct positive outcome.
+06 44 40 The comparison with the previous reduction proceeds from the pair halting set to the diagonal set, proving the latter complete.
+06 48 44 The exercise asks for the same corrected direction of reduction.
+07 55-57 50-52 The historical claim separates Post's earlier result from the later result for Turing reducibility.
+08 11-12 12 The editorial review request omits the claim that there are no exercises.
+09 31-32 29-30 The self-reference equation uses partial equality.
+10 57-59 49-51 The normal form uses equality appropriate to partial values.
+11 69-71 61-62 The machine description examines the projections of the argument directly.
+12 79-81 68-70 The computed function receives the first projection of the witnessing code.
+13 80-83 69-72 Both steps through the universal function allow undefined values.
+13 88-91 77-80 Both steps in the converse use partial equality too.
+14 186-189 164-166 The two pseudocode statements form one line of program text.
+15 214 186-187 The chosen variable has no free occurrence in the given term.
+16 77-80 67-74 The reduction now sends malformed pairs to a fixed index of the nowhere-defined function.
+17 12-13 12-13 The first function is universal for partial computable functions.
+18 24-26 23-25 Reconstruction tests that the argument is a pair code.
+19 46-47 42-43 The witness for the domain is explicitly partial computable.
+20 69-70 64-65 The function is on natural numbers. The reduction goes between the sets, as also specified in E39.
+21 42 34 In the ordered pair the index precedes the input.
+22 93-95 73-75 Membership applies to the unary function defined by specialization.
+22 99-100 79-80 The specialization equation uses partial equality.
+23 33-34 30-31 The returned program uses the original index parameter.
+23 35 32 The machine description names the same original index.
+24 43-49 38-44 The case definition permits undefined values in its equation.
+25 37-39 33-35 The coded unary function is partial recursive.
+26 14-20 13-18 The search distinguishes possible nontermination from bounded search with a primitive recursive predicate and a fallback.
+27 47-48 42-43 When there is no witness the vector argument remains the original one.
+27 50 45 The recursion defines the whole function.
+28 27 25 The composite's input list ends at the index determined by its input arity.
+29 38 33 The projection family has the indicated common input arity.
+30 - - The missing English pronoun is linguistic. The substantive constant subscript follows E53.
+31 51 43 The first code is assigned to the zero-function macro.
+31 52 44 The second code is assigned to the successor macro.
+32 60 50-51 The coding procedure assigns numbers to notations.
+33 70-71 57-59 The undecidable task is testing whether different notations denote the same function.
+34 43-44 38 The relation's name explicitly permits equality.
+35 15-17 13-15 Divisibility is defined by multiplication. Only for positive divisor is it explained by remainder. The separate negative clause follows English.
+35 19-20 16-17 The bound applies to a suitable witness rather than every possible witness.
+36 64-66 54-55 The proof treats numbers below two separately before choosing the largest prime. It leaves the small witness implicit.
+37 23-24 19-20 The current value is used to compute the next.
+38 117-119 104-112 Between the enumeration and the next proposition the new sequence-code test includes the two empty encodings.
+39 150-152 140-146 The bound at length zero is one.
+40 161 151-152 Concatenating the empty tail returns the initial argument.
+40 162-168 153-160 The search includes the prime-divisibility guard and separates the two element quantifiers. Its upper limit follows English.
+41 189-191 179-180 Out-of-range subsequences return zero.
+42 41-42 34-35 All subtrees at distance up to the argument are included.
+43 37-43 31-37 The first transition branch requires definedness.
+44 153-155 137-140 The composed machine's discipline is conditional on matching alphabets.
+44 161-163 146-147 The proof invokes alphabet agreement for the remaining conditions.
+45 53-55 42-44 A trailing blank is appended to the initial configuration.
+45 59-60 48-49 The input follows the left marker, and the added square accommodates empty input.
+46 43-45 36-37 The disciplined machine preserves output where present and nontermination otherwise as specified.
+47 53-54 44-45 The example restricts discipline to the specified numerical inputs.
+48 55-74 46-65 The caption states the restriction to numerical inputs.
+49 92-93 81-82 The copying task separates positive length from empty output at zero.
+50 42-43 30-31 The head scans the first input square, identified as the square immediately after the marker.
+51 119 81 Zuse's workshop in Berlin replaces the living room.
+51 120-121 82 Flowers built Colossus for Bletchley Park.
+51 125-127 85-87 Punched tape appears alongside manual rewiring.
+52 88 74-75 The diagram begins in the initial state with subscript zero.
+53 173-174 144-145 The description places the new symbol before the new state.
+54 232-233 210-211 Nontermination and halting without a single output block are distinguished.
+55 52-53 36-37 The simulated machine preserves a unique boundary marker.
+56 30-32 24-25 The function takes the values one and zero according to halting.
+57 148-150 121-122 The exercise requires simulation of a machine.
+58 67-69 59-60 Discipline ensures the head is scanning square one at termination.
+59 114 99 The conjunction is built from formulas.
+60 144-145 126-127 The unchanged-square condition starts at the successor position.
+61 35-37 28-30 The larger of input length and time is increased by one.
+62 69-70 57-58 The single transition uses the sole state as its target.
+62 71-72 59-61 Both successor evaluations are in the double-primed structure.
+63 117-118 103-104 The leftward clause tests the successor square and includes the next-time condition.
+64 182-183 165-166 The model construction uses the same increased bound as before.
+64 188-189 171-172 The exercise asks for satisfaction of the modified theory with the designated halting sentence.
+65 200-201 183-184 The assumed model satisfies the primed theory.
+65 203-205 186-189 The configuration consequence applies before halting and the separate time condition requires a positive step.
+65 203-207 189-191 For the never-halting machine the combined consequence is asserted at positive times.
+66 219-220 202-204 The exercise makes positive time explicit.
+67 87 64-66 A blank block is present initially and further blocks are appended as needed.
+68 111-113 82-84 Updating the counter allows a stay and preserves the zero position on a left move.
+69 123-130 92-96 When no instruction applies, the coded tape is tested for a numerical output including zero.
+69 131-136 96-99 A non-numerical result makes the simulator halt with a non-numerical pattern.
+70 25-26 22-23 The first machine halts scanning its first output square.
+71 52-53 40-41 The example runs the named machine from the hypothesis.
+72 68-71 54-57 The bound covers the whole input and every visited position including the initial square.
+73 95-98 79-83 The witness pair is distinguished from the bound disjunction indices and the symbol predicate uses the object-language macro.
+74 109-110 94-95 The configuration lemma applies if the machine has not halted before the step.
+74 114-115 99-103 The empty-input base uses a separate argument for the blank first square and the remaining tail.
+74 122-123 109-110 The induction step allows the starting index zero.
+75 165-166 148-149 The unchanged-square conjunction excludes the written square.
+76 206-207 183-184 The positive-position clause tests the successor square.
+76 208-211 185-188 The boundary clause names the actual transition states.
+77 217-218 193-194 The instantiated unchanged-square condition uses the successor numeral.
+77 221-223 196-198 The boundary instance names the current and next state from the transition.
+77 227-228 202-203 The left-move inference excludes the updated square from the unchanged positions.
+78 247-249 222-226 The exercise uses the two numeral terms and the order axioms from the theory.

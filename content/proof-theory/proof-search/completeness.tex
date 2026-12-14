@@ -46,7 +46,7 @@ $\Theta=\bigcup_n\Pi_n$、$\Xi=\bigcup_n\Lambda_n$（去掉指标，并删除
 \item $\Domain{M}$ 是由~$C$ 中的常项以及
   $\Gamma\Sequent\Delta$ 中出现的!!{function}（若有）构成、且不含
   !!{variable}的所有项所成的集合。
-\item 若 $c\in C$，则 $\Assign{c}{M}=c$。
+\item 若 $c\in\Domain{M}$，则 $\Assign{c}{M}=c$。
 \item 若~$f$ 是 $\Gamma\Sequent\Delta$ 中的一个 $m$ 元
   !!{function}，且 $t_1,\dots,t_m\in\Domain{M}$，则
   $\Assign{f}{M}(t_1,\dots,t_m)=f(t_1,\dots,t_m)$。
@@ -89,9 +89,9 @@ $!A\in\Lambda_n$，则 $!A\in\Lambda_{n+1}$。（这是证明搜索算法生成
 某个~$n$ 使 $!A\in\Pi_n\cap\Lambda_n$。这会使
 $\Pi_n\Sequent\Lambda_n$ 成为公理，而失败分支不含公理。所以对原子
 $!A$，构造保证 $!A\notin\Theta\cap\Xi$；特别地，若
-$!A\in\Xi$，则 $!A\notin\Theta$。当 $!A\ident\lfalse$ 时，它依语义
-为假；当 $!A\ident R(t_1,\dots,t_m)$ 时，这一结论由
-$\Struct{M}$ 对~$R$ 的定义给出。因此，若 $!A\in\Xi$，则
+$!A\in\Xi$，则 $!A\notin\Theta$。因此，由
+$\Struct{M}$ 的定义，若
+$!A\in\Xi$，则
 $\Sat/{M}{!A}$。
 
 归纳步骤中，假设 (1) 与 (2) 对所有!!{depth}小于~$!A$ 的!!{formula}
@@ -148,9 +148,9 @@ $\Lambda_n=\Lambda_n',!A^i$，且~$i$ 也是这样的最小指标。有限失败
   $\Lambda_n=\Lambda_n',\lexists[x][!B(x)]^i$。每当右侧的
   $\lexists[x][!B(x)]$ 被归约时，它都会带着新指标保留在前提相继式
   的右侧；所以，只要它出现在失败分支右侧，就会被归约无穷多次。
-  任取 $t\in\Domain{M}$。项~$t$ 只含有限多个来自~$C$ 的常项，故对
-  某个~$n$，这些常项全都属于~$C_n$。算法按固定枚举逐一选取尚未用于
-  该右侧存在公式归约的合格项；因此~$t$ 最终会被选中。于是对某个~$n$
+  在失败分支上，每个项 $t\in\Domain{M}$ 最终都会成为“只含~$C_n$
+  中的常项、且尚未用于在右侧归约 $\lexists[x][!B(x)]$ 的第一个项”。
+  于是对任意 $t\in\Domain{M}$，对某个~$n$
   有 $!B(t)\in\Lambda_n$，从而 $!B(t)\in\Xi$。由归纳假设，对每个
   $t\in\Domain{M}$ 都有 $\Sat/{M}{!B(t)}$；再由
   $\Sat{M}{}$ 的定义，$\Sat/{M}{\lexists[x][!B(x)]}$。

@@ -1,0 +1,32 @@
+25 At 54 the index must be defined before evaluating the program. This is implicit in the positive case, with the undefined-index alternative made explicit in 475-02.
+171,173 The prime successor operator takes the same argument in both mentions. The typeface command ends before the argument in Chinese.
+209 The antecedent is named in the description of the admitting sphere, as in English lines 95–96. The repetition at the intersection is covered by 481-12.
+217,218 Each rule has its own freshness test. Both occurrences of the matrix appear in the two separate additions of 474-01 even though one changed line ends inside a formula.
+245,246 The substitution with the constant is correct already in the lemma. The initial proof assumption at 267 repeats that substitution in accord with 474-18.
+288 The representatives refer to classes of closed terms under 473-21. The explanation about independence of the choice follows the two assignments.
+320 The bottom sequent is named in the second item. The next item gives the test on ordered immediate predecessors introduced in 474-49.
+382 The former branch construction is replaced by the split at the negated formula in 474-74. The final closed branch ends just before the end of the proof.
+417 Grid cells are superimposed on the unit square in both texts. Its further uses in the parametrization are governed by 470-05.
+453,454,455 The single-free-variable test disappears in 476-08. Both formulas must instead be checked for the absence of the code of the constant symbol, stated explicitly at 124–125.
+657 Two term values remain numerals with the original individual subscripts. Chinese encloses each numeral index in one group.
+668 E393 puts the entire matrix into the second argument of the bounded existential after negation.
+754 The corrected conjuncts are precisely the two formulas established by the subderivations in 481-28.
+776 The positive falsity formula bears the prefix required by 481-37. Its occurrence is in the unsatisfiable-set claim preceding the explanation.
+780 The negative disjunction exercise has the branch prefix of 481-38 on the formula immediately above the rule name.
+926,927,928,929,930,933 The binding-tree proof of 484-45 replaces the variable-by-variable argument, including its five internal references. Its last comparison of representatives is contiguous with the parameters of the corollary at 241. The old term name crosses the boundary of a changed line.
+1096 Both sides put the placeholder between ellipses. The translation includes both in the same math run.
+1376 The boxed formula is evaluated at the point without successors, 480-45. The matching negative diamond also names the point.
+1484 In the modal tableau exercise the disjunctive premise on the preceding line has the prefix required by 480-90.
+1501 The descriptive last rule avoids reusing the label of the rule inverted. It effects the disambiguation of 482-02 without introducing a separate letter, as the November propagation row for change 88 item two also notes.
+1506,1507,1508 Freshness for both proofs and renaming before the closed instance are the additions of 482-04. The later repetition of the second proof identifies whose terminal sequent is traced upward, as at English 225–227.
+1517 The comma removed after the left context before the turnstile is the exact punctuation correction in 482-09.
+1544 After the eigenvariable condition of 482-22 the language inclusion sentence repeats the name of the proposed interpolant as its subject.
+1574 The open assumption with its label first occurs in the original definition as well. Its later occurrences specify precisely which leaves are replaced under 483-02.
+1622 Both subproofs are named together before their sequents in the translated explanation. The second gains the empty-succedent qualification of 483-31.
+1630 The proof of the antecedent has its own label. The proof of the conditional is described without redeclaring that label, 483-34.
+1635 Conjunction in this premise agrees exactly with the connective for the second elimination in 483-39.
+1690,1691,1692 The maximum index is defined once and recalled before the two incremented indices in the conjunction reduction. The persistence argument and choice of the least eligible occurrence follow 482-42.
+1705 The sequent in the correctness assertion is unchanged at line 14. The algorithm now explicitly applies to finite equality-free sentence sequents under 482-47.
+1755 The example variables are followed by the same indication of further examples, with the ellipsis included in their math run.
+1938,1939,1940 One use of the interpreted set follows the countability predicate, a second identifies the subset shared by two codes and the final association replaces the wrong set as in 478-11. All three refer to the same countable side.
+2181,2182 The first zero was a text numeral at the start of induction. The second is the lower bound of the revised summation interval under 472-16.

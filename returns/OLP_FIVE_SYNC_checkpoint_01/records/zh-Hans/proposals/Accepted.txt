@@ -1,0 +1,361 @@
+12 Hintikka’s first name and the singular subject of the representation clause.
+14 The denumerable collection of letters has one adjective applied to the whole set.
+16 The transition from ordinary modal logic has no syntactic pause to translate.
+17 Introspection is the property under discussion in the final contrast.
+19 Knowledge is spelled out as the issue addressed by the examples.
+21 The end of the quotation follows the assertion about B.
+23 The announcement applies to the schematic formula B.
+27 Until refers to the condition at the indicated time.
+29 The ball and tomorrow examples use complete quoted sentences.
+30 The discussion proceeds into the frameworks for time.
+34 The future operator is the temporal symbol of this language.
+37 Semidecision proceeds by looking for membership evidence.
+38 The plural refers to the values of the halting machines.
+39 The test determines membership in the named set.
+40 A single function is being computed.
+41 The definitions heading has its intended spelling.
+42 The sentence concerns the computation itself.
+44 The construction refers to an existing object with the stated property.
+45 The comparative description accompanies transitivity of the reduction.
+47 The function takes the indicated pair as input.
+48 Both chapters supply exercises.
+49 The explanatory observation introduces the recursion equation.
+50 The conventions extend to partial functions in the plural.
+51 The recursive-function sentence ends at the close of the definition.
+52 The inner and outer parentheses close after the prime indices.
+54 The account requires an adequate means of representation.
+55 The children of the root give the immediate subtrees.
+56 The material produced by the source can be used for self-study.
+57 The conditional terminology is set off parenthetically.
+59 The symbolism is introduced as something to learn.
+60 Lewis is discussing the conditional connective.
+61 The additional example again illustrates the material conditional.
+62 The clause about the consequent remains a single construction.
+66 The description of Hoover as a traitor has its verb with the predicate.
+68 The propositional axiom set comprises the displayed forms.
+69 The quantifier axioms are enclosed as a numbered list.
+70 The outer implication in the quantified deduction closes after its matrix.
+71 The larger conditional now closes before the next step.
+73 The second conjunction projection points to the second axiom.
+74 The negation implication invokes the second negation axiom.
+75 Modus ponens names the rule applied in this line.
+76 The identifier belongs to the whole proposition.
+77 The exercise cites the complete proposition about provability.
+78 The derivation step uses the indexed formula token.
+79 The quantified conclusion uses the same schematic matrix throughout.
+80 The interpretation of the sentence uses the assignment-section definitions and the schematic matrix.
+81 The following theorem introduces the relation between the two systems.
+82 The introduction announces the recursive definition.
+84 Closing the inner quantifier argument leaves the outer one intact.
+85 The text describes modeling with another language.
+86 The construction allows a new deductive system.
+87 The final clause refers to features previously studied.
+88 The atomic predicate is applied to the full term tuple.
+90 The first-order problem guard includes the biconditional exercise.
+91 The propositional problem guard also includes that exercise.
+92 The existential instance clause uses its existential switch.
+93 The function-compatibility calculation groups both applications within the equality.
+94 The satisfaction condition applies to the selected structure or valuation.
+96 Both conjunction references resolve in the provability discussion.
+98 The implication alternatives cite their corresponding provability results.
+100 The quantified antecedent closes before the entailment question.
+101 The derivability example separates the closing brackets of premise and conclusion.
+102 The same grouping is preserved in the later semantic consequence formula.
+103 The object variable belongs inside the application of the predicate.
+104 The result is marked as the object-language variable with index two.
+105 Choice is part of the name attached to the set theory abbreviation.
+106 The singleton and doubleton alternatives describe their respective elements.
+107 The function uniqueness formula has its enclosing parenthesis.
+108 The comprehension formula closes before the enclosing quantifier brackets.
+109 The explanation introduces the relation of provability.
+110 The alternatives for defined connectives are guarded by their definition switches.
+111 The introduction concerns unsatisfiability.
+113 The connection to the proof system has a singular subject.
+116 The quantifier proof states sufficiency of the assignment condition.
+117 The implication case connects its premises to the conclusion directly.
+118 The premise set is introduced once in the definition.
+120 The defined truth clause has an empty alternative and a closed outer guard.
+121 The final names for falsity belong to one list.
+122 The construction is that of a formula.
+123 The introductory account of semantics allows different choices.
+124 The chapter introduction also allows different choices of basic symbols.
+125 The several semantic notions relate terms and formulas to interpretations.
+126 The example concerns a single binary relation.
+127 Expansion through disjunction includes the opening parenthesis.
+128 One interpretation is intended for each expression.
+130 The false sign and its formula have separate arguments at the first leaf.
+131 The other leaf likewise puts the formula outside the sign argument.
+132 The signed universal has its own closed argument before the explanation.
+133 Each premise has its own positive sign.
+135 The biographical account includes the revised wartime chronology and machine description.
+136 The film reference has the accepted spellings of both actors.
+137 The subject is Tarski’s single account of logical truth.
+138 The collection covers the published papers and abstracts.
+139 The computational characterization uses a Turing machine.
+140 The description of Russell concerns continued peace activism.
+141 Zermelo's account uses the revised appointment and withdrawal chronology.
+142 The biographical sentence separates the clauses with a pause.
+143 The account uses 1884 and connects the illness to its possible trigger with a qualification.
+144 The discussion of Gentzen distinguishes the roles of theory and writing.
+145 The text separates presentation of the systems from publication in 1935.
+146 The arrest by the new local authorities is dated May 7.
+147 The bibliographical distinction is between German texts and translations.
+148 The account describes the buildup affecting the heart.
+149 The appointment concerns the mathematical section of the academy.
+150 The dissertation and later result are dated separately.
+151 The citation supplies a full biography.
+152 The collection distinguishes translated writings and the correspondence volumes.
+153 The given name is Rózsa.
+154 The priority claim concerns a female mathematician.
+155 The atomic property is primitive recursive.
+157 The enumeration sentence joins functions to its other objects.
+158 The section describes substitution as one function.
+159 The rule list ends with modus ponens.
+166 Correctness in the derivation is the property tested.
+169 The exercise points to the free-for proposition.
+170 The construction starts with one number.
+171 Representability provides the required isolation step.
+173 The argument concerns the system under discussion.
+174 The section citation now points to the relevant proof conditions.
+175 The deduction uses the ninth earlier line.
+176 The last explanatory clause completes the argument.
+177 The justification gives the premise from condition P1.
+180 The argument steps outside the formal system.
+181 The dependence on computability follows that on the formal system.
+182 The eight sentences are the axioms of Q.
+183 The examples include the indicated two-variable function.
+184 The proof has more than one assumption.
+185 Peano's discussion concerns mathematical objects.
+186 Earlier work contributed to the introduction of the notation.
+187 The foundational description concerns what mathematics is based on.
+188 The construction makes the value depend on the specified argument.
+189 Gödel's proof requires arithmetization.
+190 The example identifies failure of satisfaction.
+191 The other branch has numerical value zero.
+192 The proof uses the first representability proposition.
+193 The beta function application closes within the numeral.
+194 The parenthetical qualification concerns omega-consistency.
+195 The following terminology introduces several items.
+196 Completeness concerns the relevant sentences of arithmetic.
+198 The relations theorem is cited parenthetically.
+199 The claim addresses formulas of Q.
+200 The former placement of the consistency label is withdrawn.
+201 The consistency theorem bears the relocated label.
+202 The propositional axiom collection consists of the stated forms.
+203 A negation amounts to a construction yielding falsity.
+204 The construction produces the specified formula C.
+205 The reasoning chapter uses the accepted class path and title.
+207 World satisfaction is expressed with the satisfaction predicate.
+209 The alternative definition uses the stated notion.
+213 The signed rules are the corresponding ordinary rules.
+214 The reduction relation has the Church–Rosser property.
+215 Inclusion and transitivity justify passing from the chain to reduction.
+216 Reduction of terms supplies the calculation.
+217 The indices locate each entry in the grid.
+220 The argument is used to define a function.
+222 Both endpoint subscripts belong to the numerals.
+223 The construction addresses functions and relations.
+225 The nested abstractions close before application to the following argument.
+226 The widest possible scope belongs to the abstraction.
+229 The predecessor explanation concerns numerals.
+231 The procedure maps natural inputs systematically.
+232 The summation example iterates over Church numerals.
+234 The minimization discussion has several functions in scope.
+236 Numerals have the role of iterators.
+237 Each operation returns the specified truth value.
+238 The syntax discussion gives abstraction the widest scope.
+239 The relationship is specified by the following conditions.
+240 The generated relation is the smallest one meeting the conditions.
+242 The explanation refers to the variable in the function.
+243 Substitution appears within the free-variable operator.
+244 The inverse steps reverse the listed conversions.
+246 The next reductions use the default strategy.
+248 The example assigns the stated de Bruijn indices under two binders.
+250 The variable is absent from the context.
+251 The structural condition is transitivity.
+252 Eta conversion applies on both sides.
+254 The example drops its first argument.
+256 The free-variable condition no longer has a trailing delimiter.
+259 The wording distinguishes a term from its equivalence class.
+262 The first line of the substitution calculation ends at its label.
+264 The syntactic case starts with one opening parenthesis.
+265 Both component terms are determined uniquely.
+266 The components are determined by the original term.
+268 The cases use numerical entries directly inside math mode.
+271 The inconsistency exercise cites its local proposition.
+274 The alternate premise set is separated from the following prose.
+277 The truth-constant branch supplies its empty alternative.
+278 Zero denotes falsity in the paired list of symbols.
+279 The text refers to the several semantic clauses.
+280 Designation concerns the role of the true value.
+281 A matrix includes operations for the connectives.
+282 The negation step uses the formula metavariable B.
+283 The explanation connects truth values to the computation.
+284 The conjunction description applies under the given condition.
+286 The construction excludes the stated alternative.
+287 The displayed implication ends with q.
+288 The proof of the first item uses the relevant side of the identity.
+289 The list gives more than one example of a term.
+290 The continuation joins the construction and its purpose.
+291 The concrete symbol b is distinguished typographically from a variable.
+292 The operation has the stated name.
+293 The description includes exercises and terminology.
+294 The proof starts by fixing the relevant objects.
+295 Both parentheses close in the subset assertion.
+296 The explanation gives one statement to be established.
+297 The informal proof has both starting and ending statements.
+298 The comparison uses a strict grammatical contrast.
+299 The second option is another way of proving the result.
+300 The obligation is to establish the stated claim.
+301 Both subset claims are used after the equality.
+302 Several claims about identity are distinguished.
+303 The definition identifies the required proof obligation.
+304 The resources heading uses the project section command.
+305 The reference extends to the following sections.
+306 The material in the following sections supplies the promised guidance.
+307 The identifier belongs to the methods part and proof chapter.
+311 Both directions are asserted in the structural characterization.
+312 The parenthetical example concerns finite or cofinite subsets.
+315 The partial-map argument refers to the same pair of structures.
+319 The separation argument keeps the two theories distinct.
+320 The existential matrix occupies the optional argument.
+322 The language is built using the specified disjunctions.
+327 The closing invitation concerns work on the problem.
+329 The equality alternative closes at the intended depth.
+331 The plural structures are models of the sentences.
+332 The reference to the interpretation in K closes parenthetically.
+333 The contradiction assumption states what the model contains.
+334 The arithmetic operations and relation are listed together.
+335 The preceding results make the derivation easier.
+336 The displayed substitution uses the schematic B and balanced grouping.
+337 Necessitation is described for one formula.
+338 The boxed implication example has the required grouping.
+339 The provability introduction cites the matching section.
+340 The visible T rule has the accepted derivability identifier.
+341 Validity is asserted of the instances as a class.
+342 The outer parenthesis follows the valuation name.
+343 The diamond argument cites the box–diamond equivalence lemma.
+344 The exercise includes the correctly cased primitive tags.
+354 The biconditional translation closes its math before the tag.
+355 The satisfaction comparison addresses the reader directly.
+357 The hypothetical statement describes a permitted alternative.
+358 The possibility clause continues within the same sentence.
+359 The disjunctive definition of the conditional is delimited.
+360 The biconditional induction branch has the biconditional guard.
+361 The negation computation uses the negation guard.
+362 The introduction concerns completion of an open branch.
+363 The failed consequence contains the schematic goal A.
+365 The initial set is treated as one tableau subject.
+366 The nested diamond selection includes its empty alternative.
+368 The rules for signed formulas have plural agreement.
+369 The prefix restriction describes the used prefix directly.
+370 The explanation of positive prefixes avoids a repeated connective.
+371 The definition refers to models and their prefixes.
+376 The first inversion application cites the maximal cut reduction result.
+377 The subsequent replacement of the cut cites the same reduction lemma.
+379 The premise begins with the correct formula token B.
+380 The primed context has no formula marker.
+381 The major premise is located within the inference.
+382 The occurrence notion has an explicit definition.
+384 There are alternative conjunction elimination versions.
+386 The passage counts occurrences relative to proof height.
+387 The labeled assumption uses the schematic formula B.
+390 The segment discussion identifies the targets of eliminations.
+403 The context convention follows from the previous explanation.
+404 The comparison concerns classical lambda terms.
+405 The construction takes an object of the stated type.
+406 The extra context is separated from the principal conjunction.
+407 The property being defined is admissibility.
+409 The proof display is completed.
+414 The quantified assumption is separated from the remaining context in the second-family rule.
+416 The third-family rule also separates the quantified assumption from the context.
+417 The LK table has the public LK label.
+421 The introduction separates stated results from exercises.
+422 The first consistency extension cites the propositional proof target.
+423 The stage argument follows the fully qualified exhaustive-extension reference.
+424 The inconsistency step cites the corresponding provability proposition.
+426 The truth-only primitive case joins its list with a conjunction.
+427 The truth branch closes before the explanatory definition block.
+428 The definition block is guarded by propositional options.
+429 The disjunction used to expand the implication has its initial parenthesis.
+431 The second category is a tautology.
+437 The relation in the set-theoretic example is binary.
+438 The biconditional is the complete matrix of the universal quantifier.
+439 Grouping preserves the variable and its assigned subset in the second-order clause.
+440 The passage refers to sentences with the specified symbols.
+441 The introduction allows several alternatives.
+442 The concern about powersets is explicit.
+443 The text identifies the objection to the proposed choice.
+444 The bound cites the Cantor corollary in the appropriate cardinal arithmetic chapter.
+445 The timing of the recorded days uses a single unit.
+447 Both operations belong to the discussion.
+450 The passage connects ordinal representatives to the earlier introduction.
+452 The axiom is introduced through several questions.
+453 The construction uses the collection available earlier.
+454 The geometric distinction is between two and three dimensions.
+455 The commented ordinal comparison opens in math mode.
+457 The appeal to axioms refers to those in use.
+458 The example belongs to a broader principle.
+459 The inactive statement closes its nested membership condition.
+461 The issue concerns what the theory leaves implicit.
+462 The instance ends with the matching variable application.
+463 The reference supplies the intended cardinal comparison.
+464 The contrast is between successor and limit stages.
+465 The recurrence discussion points to the induction section.
+466 The commented citations use the ordinals and hierarchy sections of set theory.
+467 The proof establishes the required definition by recursion.
+468 The account names Russell in the account of formulation.
+469 The source reference gives pages 39–40.
+471 The example concerns urelements in the plural.
+472 The inactive membership statement uses the defined uppercase class.
+473 The wording refers to the stipulation introduced earlier.
+474 The account identifies the next stage after M.
+476 The system avoids the indicated paradox.
+477 The account gives Shoenfield's name in the set construction discussion.
+478 The description concerns useful terminology in the literature.
+479 The first adjustment concerns the part before the decimal point.
+480 The expansion admits an encoding by a rational sequence.
+481 The construction begins with a Cauchy sequence and defines the next object.
+482 The limit exercise uses the defined relation on sequences.
+483 Each operation preserves the Cauchy property.
+485 The ordering definition supports the stated central result.
+486 The philosophical discussion refers to Cauchy sequences in general.
+487 The introduction selects the correct subfile class.
+488 The opening relates induction to mathematics and logic.
+489 The formula placeholder is consistent throughout the induction template.
+490 The example identifies what is necessary to characterize the hotel.
+491 The optional reference targets the set-theory part.
+492 The explanatory condition concerns when the relation must hold.
+493 The optional link for the irrational numbers uses the real-number section.
+494 The string is of the given length in the starred alphabet.
+495 The editorial identifies the current location of the section on proofs.
+496 The optional axiomatic treatment uses the set-theory identifier.
+497 The union caption relates the members of the family to their elements.
+498 The opening explains specification by enumeration.
+499 The guarded note targets the cardinal-arithmetic discussion.
+500 The diagonal explanation describes both omitting and including entries.
+501 The repeated instruction concerns the positions still free.
+502 The shorter binary notation is compared with application to a pair.
+504 The optional link to the cardinal argument uses the infinite sets chapter.
+505 The comparison indicates how the later discussion differs.
+507 The reference is to computing the specified function.
+508 The following material is a chapter.
+509 The two items remain in the same positions.
+512 The description concerns an attempt at the initial square.
+513 The instruction depends on the position of the symbol in the table.
+514 Both symbol classes are included in the ordering condition.
+518 The map has its source and destination explicitly distinguished.
+520 The exercise states the requested property of the modified string.
+521 The construction concerns what may be effectively decided.
+522 The subject of the enumerability claim is singular.
+523 The output is read on termination.
+524 The sentences describe the configuration conditions together.
+525 The time parameter counts steps already taken.
+526 The discussion refers to the interpretations in first-order logic.
+528 The description is used to compute an index.
+529 The first entry gives the number of states.
+530 The output condition has one machine subject.
+531 The sentence describing a move to the right uses the schematic letter.
+532 Eventual behavior is attributed to the already specified input.
+533 The final entailment uses the formula marker on the encoding.
+535 The statement closes after the last quantified argument.

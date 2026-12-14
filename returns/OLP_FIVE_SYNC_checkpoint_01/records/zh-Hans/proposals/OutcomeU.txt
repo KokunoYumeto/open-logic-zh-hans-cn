@@ -1,0 +1,120 @@
+2 A The self-membership paradox has the same class on each side of the equivalence.
+3 A Notation in the heading concerns primitive recursive functions as in the accepted title.
+4 A The chapter heading identifies the primitive recursive class.
+5 A The content sequence now has the proof theory import following set theory.
+6 A The deduction step retains the discharged antecedent in the concluding conditional.
+7 A In the axiom instance the quantifier binds the substituted antecedent alone.
+8 A The alternative choice of representative uses the primed term throughout.
+9 A Adjusting the English article leaves the description of the size unchanged.
+10 A The argument reaches contradiction by negation elimination, the rule shown in the accepted tree.
+11 A The exercise refers to the target within the same section.
+12 A The valid sequent in the conjunction case is identified with the full target, including its principal formula.
+13 A The math spacing before the second matrix has no bearing on the substitution.
+14 A The right implication conclusion identifies the resulting sequent with the one to prove.
+15 A The left universal rule similarly retains its quantified formula in the named result.
+16 A In the quantified case a line break does not change the explanation or formula.
+17 A The cut case uses the second premise with its actual succedent.
+18 A The conjunction explanation uses the ordinary sequent symbol in running text.
+19 A In both branches the existential witness instantiates the same matrix in the satisfaction predicate.
+20 A Interpretation of the relation alone supplies the set excluded by the tuple.
+21 A The negated universal examples preserve the grouping of the existential conjunction.
+22 A The example rules out the antecedent at the two counterexample values.
+23 A The case distinction identifies the assigned variable in each of the first two cases.
+24 A The final quantified example binds the value assigned to that same variable.
+25 A The witness for input one is four, and for input two it is one.
+26 A A single reference to the left branch carries the full direction of the proof.
+27 A The two-year research fellowship accounts for the interval before Church returned to Princeton.
+28 A The account gives August 11 and distinguishes the two topics in the reading list.
+29 A The induction base treats the empty conjunction as truth.
+30 A The proof uses existence of an axiomatization, the theorem's hypothesis.
+31 A The Presburger statement locates truth in the standard model.
+32 A The maps in the construction retain distinct first and second projections.
+33 A Failure at the conclusion, with the premises satisfied, gives a countermodel.
+34 A Both arithmetic operations have their own displayed definitions and the later exercise cites the proposition.
+35 A In the product example the recursive computation depends on the two given factors.
+36 A The name of the Church combinator is consistent in both comparison formulas.
+37 A The combinator and the argument keep their order across the formula break.
+38 A The mathematical function in the minimization example has a single name throughout.
+39 A The search recursively passes the function between the recursive operator and its numeric arguments.
+40 A The composition list terminates immediately before the arity.
+41 A The right side of the primitive-recursion equation uses the specified step function.
+42 A The relation has the same arity as its input tuple.
+43 A The variable designates a term regardless of the corrected spelling of the English verb.
+44 A The explanation of the example is unaffected by the English transposition.
+45 A The inner application is grouped within the outer abstraction.
+46 A The existential account of inference has its object in the translated clause.
+47 A The statement about independence from assumptions does not inherit an English spelling slip.
+48 A The reverse absorption inclusion places the original set inside the intersection.
+49 A The closing membership statement ends with the union and has no further delimiter.
+50 A The existing-domain case of the order argument needs no extension of the partial map.
+51 A The primed interpretation evaluates the compound term in the target structure.
+52 A The subsequence retains the index on the sequence of structures.
+53 A The negation case uses the completeness of the set for the missing formula.
+54 A The first diagram has the reflexive edge at world two in both texts. The second diagram is checked separately under PR 480.
+55 A The first exercise item concerns symmetry in the order used by the theorem.
+56 A The subsequent argument follows the theorem's ordering after the symmetry case.
+57 A The contrast between odd and even worlds does not depend on comma placement.
+58 A The connective headings remain visible regardless of whether the corresponding argument is assigned as an exercise.
+59 A The box case labels its induction step outside the exercise choice.
+60 A The diamond induction heading likewise precedes the choice of proof or exercise.
+61 A The preliminary partition remains a suggestion. Its separate size restriction is addressed under PR 480.
+62 A The initial tableau interpretation satisfies the premises and refutes the goal.
+63 A The inversion citation connects directly to its case without any repeated preposition.
+64 A The conclusion states implication after discharge in the natural deduction account.
+65 A The quantifier explanation preserves the occurrence condition through the transition.
+66 A The numerical bound used for induction is strict.
+67 A The conversion table preserves one complete implication example, followed by the distinct disjunction conversion.
+68 A The definition names these segments as cuts once.
+69 A The nonterminating case has the accepted conditional structure.
+70 A The sentence requiring fairness closes before the next algorithmic step.
+71 A Identity halts the branch when the common formula is atomic.
+72 A The next search premise takes a fresh index immediately following the maximum.
+73 A The search continuation assigns the next unused number to the new formula.
+74 A The two additions receive successive indices above the current maximum.
+75 A The rule for the existential on the right preserves the associated set of constants.
+76 A Successful search ends in atomic identity or an antecedent falsity axiom.
+77 A Both members of the decomposed pair bear negative signs on the initial list.
+78 A A positively signed falsity closes the branch, and the example starts in its width wrapper.
+79 A The environment that limits the example's width terminates together with the tableau.
+80 A Unchecked decomposable formulas exclude those quantifier cases for which the search revisits witnesses.
+81 A Saturation of a finite branch also accounts for the distinct quantifier procedure.
+82 A The reconstruction diagram begins with its fitted proof environment.
+83 A The reconstruction ends by closing the width environment around that proof.
+84 A The editorial retains the incomplete status of the material without excluding it from the book.
+85 A Domain and codomain are assigned their ordinary grammatical roles in the local text.
+86 A The third term-system table has the matching indexed label.
+87 A Injections and the two branches of case analysis maintain the intended term and binders.
+88 A The uniqueness assertion is conditional upon the term having a type.
+89 A The explanation points to the same third table as its caption.
+90 A The two exclusive disjunction rules appear in their respective left and right positions.
+91 A The contraction example ends with its stated universal rule.
+92 A The existential contraction step carries the instance into the induction argument.
+93 A The first intuitionistic family table bears its own identifier.
+94 482-89
+95 A The third intuitionistic family is identified correctly in the table label.
+96 A The occurrence condition refers back to the same formula.
+97 A The domain comparison finishes inside its math delimiters before the punctuation.
+98 A The satisfaction macro encloses its argument before leaving math mode.
+99 A The comparison map is injective on its specified source set.
+100 A Both variables of the equinumerosity test are restricted to the source before comparing images.
+101 A The proof of infinitude of the predecessor cites the earlier result on successors.
+102 A Ordered pairs in the lexicographic relation come from the square of the disjoint sum.
+103 A The tagged copies are combined by ordinary union in the expansion.
+104 A Ordinal addition with zero recovers the order on the first summand.
+105 A The second rank expression equates the stated ranks.
+106 A The replacement proof groups the whole defining formula inside its comprehension.
+107 A Real numbers are introduced via equivalence classes of sequences.
+108 A Positivity of a class is relative to the real zero.
+109 A The ordered-field assertion concerns the quotient under the given equivalence.
+110 A The ordered-field exercise follows the same quotient convention.
+111 A The account of verifying the details conveys the labor of the computation directly.
+112 A Nonemptiness supplies a cut in the family and hence a member of the union.
+113 A Juxtaposition denotes multiplication in the notation convention.
+114 A The difference used to define the order points in the same direction in both cases.
+115 A A nonempty source is required in both the assertion and the construction of the left inverse.
+116 472-20 The intermediate term B is supplied when the two equalities are separated.
+117 A The bijections named in the roadmap yield the two required cardinal equivalences.
+118 A The tree's own carrier is used when testing whether a chain is maximal.
+119 A The entry description gives a single equivalence for the condition defining the table.
+120 A The second entry advances the second coordinate by one.
+121 A The next row advances the first coordinate to three.

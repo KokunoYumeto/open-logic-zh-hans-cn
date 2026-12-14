@@ -1,0 +1,42 @@
+1 45-51 34-37 The model choices include branching and circular time as well as a line, both endpoints, and the discrete versus continuous distinction.
+2 34-36,42-43 28-30,33-34 One inline group gives the three initial values in order. The element selected in the nonempty case is shown with membership notation.
+3 29-39 24-29 Both enumerations, the universal partial function and the historical notation used by Kleene are present.
+4 21-23,33-38 19-21,30-35 Both arities, the fixed inputs and remaining inputs occur together in lists. The description parameter follows proposal 475.
+5 19,24,31-37 18-19,24,30-35 The universal quantification precedes the equation and grouped expressions give the two auxiliary functions and three enumeration terms. Ordinary equality in the second definition was restored in the text review.
+6 42-62 32-45 Definedness, simultaneous failure, composition with all arguments defined and the replacement of equality in both recursive schemes survive in full.
+7 43-51 37-41 Uniqueness and the two reasons for the name of the definition are present, including dependence on only the preceding value.
+8 23-44 19-29 The competing criteria of truth lead to logicism, its infinity and reducibility axioms and Quine’s objection to predicate quantification.
+9 22-36 19-25 The text gives each of the vague, uncertain, defeasible, epistemic, causal and deontic applications, then lists the fields in which these logics are studied.
+10 27-38 22-27 Both periods of unpaid teaching, Hilbert’s invitation, the theorem, the 1919 authorization and the reported reply are present.
+11 34-42 28-32 The appointments, illness, dispute over foundations and circumstances of the 1935 withdrawal are all retained.
+12 25-38 21-27 The transfer, marriage, departmental restriction, course attendance and subsequent medical prognosis end in the Reid citation.
+13 39-51 38-45 Proposal 470 replaces the failed endpoint counterexample with an attainable endpoint and a different missing value. The aligned pair therefore has no independent place in this proof.
+14 13-28 13-21 The formal system, primitive recursive relation, representation, role of sequence coding and the last two sections of the 1931 paper occur in order.
+15 35-43 27-31 The history continues one paragraph past the automatic anchor. It gives the medieval reception, Kant’s view, the limits of syllogisms and Leibniz’s calculus.
+16 38-44 29-31 The rational square of the radical precedes the question about the irrational exponent and its affirmative answer.
+17 17-19 19-20 The composition example groups the component functions and the realizing terms, with the final subscript included in each list.
+18 12-13,28,36,64 12,24,31,53-54 The variable names, constants and term letters are grouped by role. The scope clause names the binder of the very same variable under proposal 484.
+19 20 17 Four independent terms are named in one math span in the abbreviation convention.
+20 233-263 213-233 The tree argument of proposal 484 replaces the induction list and its multiline calculation. The paragraphs prove both implications of the characterization, existence and uniqueness.
+21 13-15,24 12-14,22 The object variables and the two kinds of metavariables are grouped separately, with the two terms together in the recursive clause.
+22 136,163-164 120,151-152 The localized label command prefixes the same file code to the biconditional exercise and the two De Morgan items.
+23 18-42 17-33 Four suggestions remain, including exchanging hints, returning the favor, seeking help from instructors, and taking time away before retrying.
+24 57-68 41-47 The examples of hypotheses are retained together with their role in restricting the claim and naming arbitrary objects.
+25 21-30 19-23 Both ways to flag an assumption are given. The last instruction asks readers to record and understand the definitions.
+26 44-54 41-50 The arbitrary choice for an empty map is made before the list. The other three choices are the lower, upper and intermediate cases inside it.
+27 126-145,151-185 119-135,139-169 The two reusable quantified forms are introduced before the saturation clause. Proposal 482 translates the closed tree by blocks with accumulated contexts and four generalized identities.
+28 132-159,227-250 127-131,181-188 The first argument invokes natural deduction normalization with reconstruction and weakening. The second uses well-founded induction on real successors. Proposal 483 replaces both nested enumerations and the aligned divergent chains.
+29 84 83 The multisuccedent table has its own key in proposal 482. Reusing the classical key would collide with the classical table.
+30 34-36 28-30 The statement denies compactness. E1062 gives it a distinct key instead of repeating the undecidability label.
+31 18-21 16-21 The equivalence of entailment and provability is a display. The range clause uses a pronoun for the named computable function.
+32 21-22,32-33,51-56 21-23,37-39,55-64 Definitions of infinity, enumerability and countable infinity are displayed. E1070 supplies the equinumerous uncountable subset condition for the next cardinal.
+33 15,21-22,27,69-70 15-18,24-27,32-35,81-85 Inclusion, equality, nonemptiness and mutual injections are displayed with both sides of each claim.
+34 13-21 13-17 The explanation specifies what it means to carry out set theory without special vocabulary and lists operations, size comparisons and Cantor’s theorem.
+35 34-41,68-70 27-37,61-66 The assignments form one pair. The diagonal and the chain of related elements are displayed with the direct-edge case in the following sentence.
+36 40-54 31-55 The three quantified examples move to separate displays. Arity one is written in words in the two interpretation clauses.
+37 26-33,54,71-72 22-29,46,61 The predicate and function variable series each use one math span. The terms are grouped in both formation clauses.
+38 64-93 59-87 The missing monotonicity proposition and proof have been translated, including both separately labeled numbered claims. Its later applications now have targets.
+39 103-124 106-125 The second calculation now bounds the product on both sides and invokes the new monotonicity result as well as the square theorem.
+40 17-23 15-18 The size argument now has the full footnote giving the inequality under the Well-Ordering principle after the surjection.
+41 106-108 94-96 The alternative reduction exercise uses its own section prefix. The ordinary section already owns the original label for the functions exercise.
+42 66-83 50-58 Machine descriptions as inputs, the quality-control example and the impossible total binary decision procedure all occur in the same order.

@@ -1,0 +1,15 @@
+{
+  "edition": "zh-Hans",
+  "driver": "open-logic-debug.tex",
+  "master_sha256": "32c4870829edf0edc91ac047c13a3ded98d100b6c3475059eb0c3fa1b65cae7d",
+  "tested_sha256": "1e231d9807da8a446633ebe0efc449d04aec1f5eb7c2bb68cc5b030b6bd182af",
+  "sha256": "15cd4dd42be5b63339e81fba3a6cc598955dc0c1fd4890e0c28af86912f34ecc",
+  "warning": false,
+  "page1_rgb108": "1c422e9b613c47c26cca17b42f2e9f96283ea7c9667fb13e6095393dec0e3a13",
+  "all_rgb108": [
+    "1c422e9b613c47c26cca17b42f2e9f96283ea7c9667fb13e6095393dec0e3a13",
+    "67dba92bfcfe193d3cf16b5c81641e7e747885d67cec82a134ebc6707bf0de4d"
+  ],
+  "fls": "807bef7cdf792e3ec61a55aac71b538797b3ba34855b39c200f8b2c1ee89e7bb",
+  "converter": "769922cd4edb3cde2953cecf9dd797bbd5660c0fec9a93e0455085a3bfe75cd1"
+}

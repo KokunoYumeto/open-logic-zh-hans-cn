@@ -1,0 +1,57 @@
+utc	step	disk_free_bytes	MemAvailable_kib	MemFree_kib	MemTotal_kib	memory_max
+2026-12-13T20:46:02Z	Begin five editions, verify shared inputs before restoring	15107981312	9341100	4004664	10206448	unavailable
+2026-12-13T20:46:14Z	Download compressed Gujarati input for integrity only	15107944448	9326352	2353004	10206448	unavailable
+2026-12-13T20:47:37Z	Chinese base, model and proposal index extraction	14926938112	9372036	2532768	10206448	unavailable
+2026-12-13T20:47:56Z	Read three pinned TeX archives and verify live installation	14878679040	9336948	2543756	10206448	unavailable
+2026-12-13T20:48:48Z	Chinese 13 December PR and errata mapping	14878662656	9357968	2889404	10206448	unavailable
+2026-12-13T20:50:48Z	Three TeX archive inputs, hashes and extraction of eight dependencies	14872137728	9337416	4663728	10206448	unavailable
+2026-12-13T20:53:40Z	zh-Hans sets independent source copy and coverage preflight	14871130112	9302960	6161240	10206448	unavailable
+2026-12-13T20:53:40Z	zh-Hans basics independent source copy and coverage preflight	14871130112	9302960	6161240	10206448	unavailable
+2026-12-13T20:53:41Z	zh-Hans basics xelatex convergence in temp/tex/trial-zh-Hans/basics	14858977280	9273628	6117064	10206448	unavailable
+2026-12-13T20:53:41Z	zh-Hans sets xelatex convergence in temp/tex/trial-zh-Hans/sets	14858944512	9273400	6116836	10206448	unavailable
+2026-12-13T20:53:48Z	zh-Hans sets xelatex convergence in temp/tex/trial-zh-Hans/sets	14858936320	9290880	6133944	10206448	unavailable
+2026-12-13T20:53:48Z	zh-Hans basics xelatex convergence in temp/tex/trial-zh-Hans/basics	14858936320	9290880	6133508	10206448	unavailable
+2026-12-13T20:53:57Z	zh-Hans basics convert XDV and trace opened files	14857605120	8934912	5699328	10206448	unavailable
+2026-12-13T20:54:15Z	zh-Hans sets convert XDV and trace opened files	14856343552	9253248	6226044	10206448	unavailable
+2026-12-13T20:56:02Z	zh-Hans basics independent source copy and coverage preflight	14855270400	9249332	6682516	10206448	unavailable
+2026-12-13T20:56:02Z	zh-Hans sets independent source copy and coverage preflight	14855270400	9248192	6681376	10206448	unavailable
+2026-12-13T20:56:03Z	zh-Hans basics xelatex convergence in temp/tex/check-zh-Hans/basics	14843195392	9222492	6641208	10206448	unavailable
+2026-12-13T20:56:03Z	zh-Hans sets xelatex convergence in temp/tex/check-zh-Hans/sets	14843084800	9222452	6641208	10206448	unavailable
+2026-12-13T20:56:11Z	zh-Hans basics convert XDV and trace opened files	14841745408	8950372	6451472	10206448	unavailable
+2026-12-13T20:56:28Z	zh-Hans sets convert XDV and trace opened files	14840356864	9259532	6757748	10206448	unavailable
+2026-12-13T20:57:40Z	zh-Hans sets independent source copy and coverage preflight	14840094720	9248436	6862544	10206448	unavailable
+2026-12-13T20:57:40Z	zh-Hans basics independent source copy and coverage preflight	14840094720	9248436	6862544	10206448	unavailable
+2026-12-13T20:57:41Z	zh-Hans basics xelatex convergence in temp/tex/faces-zh-Hans/basics	14828019712	9209648	6809188	10206448	unavailable
+2026-12-13T20:57:41Z	zh-Hans sets xelatex convergence in temp/tex/faces-zh-Hans/sets	14827909120	9201452	6801208	10206448	unavailable
+2026-12-13T20:57:49Z	zh-Hans basics convert XDV and trace opened files	14826569728	8880964	6478780	10206448	unavailable
+2026-12-13T20:58:07Z	zh-Hans sets convert XDV and trace opened files	14825181184	9222508	6819032	10206448	unavailable
+2026-12-13T21:04:29Z	zh-Hans sets XDV link ownership, 32-page worker blocks	14824714240	9361748	7282656	10206448	unavailable
+2026-12-13T21:05:14Z	zh-Hans sets XDV link ownership, 32-page worker blocks	14824415232	9304700	7240292	10206448	unavailable
+2026-12-13T21:05:26Z	zh-Hans basics independent source copy and coverage preflight	14824177664	9266852	7227924	10206448	unavailable
+2026-12-13T21:05:26Z	zh-Hans sets independent source copy and coverage preflight	14824177664	9266396	7227232	10206448	unavailable
+2026-12-13T21:05:27Z	zh-Hans basics xelatex convergence in temp/tex/zh-Hans/basics	14811992064	9254704	7199840	10206448	unavailable
+2026-12-13T21:05:27Z	zh-Hans sets xelatex convergence in temp/tex/zh-Hans/sets	14811992064	9254704	7199840	10206448	unavailable
+2026-12-13T21:05:36Z	zh-Hans basics convert XDV and trace opened files	14810238976	8964008	6861180	10206448	unavailable
+2026-12-13T21:05:52Z	zh-Hans sets convert XDV and trace opened files	14809268224	9180336	7078140	10206448	unavailable
+2026-12-13T21:06:37Z	zh-Hans sets recorder, font, coverage and final log gates	14808981504	9278068	7150184	10206448	unavailable
+2026-12-13T21:06:37Z	zh-Hans basics recorder, font, coverage and final log gates	14808539136	9280572	7152424	10206448	unavailable
+2026-12-13T21:07:05Z	zh-Hans sets XDV link ownership, 32-page worker blocks	14808121344	9341520	7215248	10206448	unavailable
+2026-12-13T21:07:05Z	zh-Hans basics XDV link ownership, 32-page worker blocks	14808121344	9337416	7211144	10206448	unavailable
+2026-12-13T21:11:35Z	zh-Hans basics link inverses, all-page render comparisons and health checks	14807121920	9342188	7245332	10206448	unavailable
+2026-12-13T21:11:35Z	zh-Hans sets link inverses, all-page render comparisons and health checks	14806773760	9291308	7194220	10206448	unavailable
+2026-12-13T21:17:14Z	zh-Hans candidate three-way comparison	14802735104	9290564	7271512	10206448	unavailable
+2026-12-13T21:20:00Z	zh-Hans formula grouping after repairs	14798778368	9337076	7368332	10206448	unavailable
+2026-12-13T21:22:25Z	Chinese proposal verification and register	14797545472	9362536	7405708	10206448	unavailable
+2026-12-13T21:22:33Z	zh-Hans frozen comparison	14796058624	9374300	7416012	10206448	unavailable
+2026-12-13T21:22:58Z	zh-Hans debug independent source copy and coverage preflight	14795636736	9325852	7371472	10206448	unavailable
+2026-12-13T21:22:58Z	zh-Hans complete independent source copy and coverage preflight	14795636736	9325624	7371016	10206448	unavailable
+2026-12-13T21:22:59Z	zh-Hans complete xelatex convergence in temp/tex/zh-Hans/complete	14783455232	9296628	7327404	10206448	unavailable
+2026-12-13T21:22:59Z	zh-Hans debug xelatex convergence in temp/tex/zh-Hans/debug	14783455232	9296628	7326948	10206448	unavailable
+2026-12-13T21:24:34Z	zh-Hans debug independent source copy and coverage preflight	14770417664	8624568	6551576	10206448	unavailable
+2026-12-13T21:24:34Z	zh-Hans complete independent source copy and coverage preflight	14770417664	8621148	6547928	10206448	unavailable
+2026-12-13T21:24:34Z	zh-Hans complete independent source copy and coverage preflight	14769156096	8619828	6545332	10206448	unavailable
+2026-12-13T21:24:34Z	zh-Hans debug independent source copy and coverage preflight	14759751680	8621972	6535964	10206448	unavailable
+2026-12-13T21:26:47Z	zh-Hans sets chunk-local glyph cache cross-check	14729482240	8663036	6529100	10206448	unavailable
+2026-12-13T21:27:22Z	zh-Hans font files and PDF subset tracing trial,sets,basics	14724579328	8653680	6441416	10206448	unavailable
+2026-12-13T21:27:37Z	zh-Hans font files and PDF subset tracing trial,sets,basics	14723125248	8632320	6412420	10206448	unavailable
+2026-12-13T21:31:02Z	Checkpoint 01, measured snapshot and streamed assembly	14699274240	8545768	6322572	10206448	unavailable

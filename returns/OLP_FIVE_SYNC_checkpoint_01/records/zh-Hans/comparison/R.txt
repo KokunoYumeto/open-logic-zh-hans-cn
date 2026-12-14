@@ -1,0 +1,291 @@
+200 The fifth line negates the strict conditional and retains non-entailment, 481-04. The following conjunction excludes that same conditional.
+201 fixed Retain the world subscript of 481-07. Remove the two unlicensed singleton assignments.
+202,203 E73 explicitly allows the model to keep its original subscript in both satisfaction judgments. Both match the model on line 26.
+207,208 The model of the satisfaction definition moves in front of the formula in Chinese. The braced argument and single token denote the same model. The change to propositional clauses is 481-11.
+210 The common intersection, central singleton and false antecedent are the additional restrictions in 481-12.
+212 The world is quantified and the slash removed exactly as in 481-13.
+214 The second consequent repeats the predicate elided by “some of them are.” The two-way classification has the same scope as English lines 49–51. The proposed existence hypothesis of E86 is absent.
+717 E413 groups the entire second implication as consequent in the double-negation proof.
+719 The second world is both introduced and referred to as the location of the knowledge claim in the same sentence.
+720 E415 supplies the missing map from the formula to its proposition before giving the domain and codomain.
+721,722 Worldwise truth precedes the name of model truth at line 14. Line 18 already places both satisfaction conditions before the definition of entailment.
+723 The second proof in 481-19 applies the local statement to each world and reaches global satisfaction, exactly as E417 specifies.
+724 fixed The two uses of topological space belong to 481-20. Removed the extra final explanation of the open family.
+725 The explicit set on line 47 is the antecedent of the English relative clause about the open subsets it contains.
+726 E420 includes equality for the truth sets in the derivability criterion.
+727 E421 keeps equality possible when inclusion is applied to the intersection in the implication argument.
+730 The final extension sequence identifies the endpoint for the suffix-length induction of 481-22.
+731 The theorem names the finite countermodel separately before stating its failure of satisfaction. This is the witness for E425.
+732,733 The initial model and world instantiate the hypothesis of invalidity in the filtration argument 481-23.
+734 The first theory in 481-23 ranges over the finite subformula set, with negation expanded as implication to falsity for its induction.
+735 E425 and 481-23 use the same inclusion relation and membership valuation. The extra case gives the empty valuation outside the closure.
+736 The displayed bound counts subsets of the filtration set in 481-23. The order and monotonicity certify the model.
+737 The induction on the filtration set and the witness argument prove E425. The restricted exercise in 481-23 uses the corrected calls of E426.
+738 The complete extension is named immediately after its containment relation on line 24.
+739,740 At 59 the conditional precedes the chosen disjunct. At 61 the two properties precede the least index.
+742,743 The two extensions and their derivations occur together at 88–89 before the disjunction is eliminated. The second mention of each in English restates those assumptions.
+744 fixed Removed the additional argument from falsity. The first prime condition now follows directly from nonderivability.
+745 The assumption occurs on 111. The reference to a finite proof selects a stage in the persistent-eligibility argument of E432.
+746,748 Both numbered conditions stand for the expanded tests on disjunct membership and derivability in 481-26. The permanent exclusions replace the old count of all eligible disjunctions.
+747 Line 124 names the doubled disjunction once and refers to it directly as the latter fact before deriving membership.
+751 The induction assumption in 481-27 is explicitly for positive length. Shorter is written in Chinese with the same strict bound.
+752 fixed Restored the unindexed conclusion of the English premise case and filed the index issue separately.
+753 The displayed supposition at 46 remains in force when the entailment is applied in that sentence.
+756 E437 concludes the whole disjunction after establishing local satisfaction by its second disjunct.
+758 fixed The English negation case has an empty proof argument. Removed the independent proof that invoked persistence and a canonical extension.
+759 The reference to the former at 49 designates precisely the satisfaction assertion for the first conjunct on 48.
+760,761 The assertion identifying a pair with its enumerated occurrence is written as one equality at 63.
+762 E441 concerns the kind of tableaux. Here the separators are punctuation, as confirmed by the adjacent sequence example.
+763 The extension and its resulting sequence form a single equality.
+767,768 The single range in the quantification over the indices replaces the two endpoints.
+769 Both prefixes are quantified and their extension is interpreted in 481-35.
+771 The empty extension also satisfies the displayed accessibility relation in 481-36.
+773,774 The model and the interpretation of the prefix set are the two witnesses in the definition of satisfiability at 55–57.
+777 In 481-37 the interpretation is explicitly of the prefix set of the branch.
+778 The accessibility target in 481-37 is evaluated under the interpretation and monotonicity yields truth there.
+783 In the conclusion of 481-40 the separate model and interpretation satisfy the corrected two-formula extension.
+784,785 The model relative to the interpretation is named at 163. The pronoun at 165 carries that same pair to the right branch.
+787,788 The finite index range in the unsatisfiability argument has one math span with both endpoints.
+965,969 The parameter is three in both comparisons with the earlier three-valued definition. It is also the argument of the logic name on each side.
+967 The positive denominator, finite parameter and strict numerator bound are precisely the two grids of 481-43.
+971 The left and right lists in the translated sequent have independent upper indices in 481-46.
+972 In the second case 481-47 restores the valuation argument. Braces do not change the first argument.
+975 The fully qualified reference names the same inconsistency proposition in the sequent chapter.
+977 The nullary connective is written with the Chinese word for zero.
+979 The other position is named explicitly as the indexed sequence before the primed context.
+980 The negative derivability mark indexes the very logic \(\Log{L}\) fixed by the same definition at lines 54–55. Both occurrences of three use Chinese numerals. The subsequent example supplies no finite-sequence hypothesis of E552.
+981 The display matcher crossed a row skip. The two positions satisfy the same inequality with an equivalent TeX command.
+982 The arity of the connective is expressed as unary in the running Chinese.
+983 fixed Removed the additional strict positivity assumption in the formula-formation clause.
+984,985 The abbreviated prefix and infix cases are described as unary and binary, respectively.
+986 The one-place triangle is described with the Chinese term for unary immediately before its name.
+987,988,989 In each sentence the formula is named at its introduction. This is the argument of the ensuing valuation, tautology or satisfaction test.
+990,991 The designated-value condition follows the quantified valuation at 46. The logic and the premise set are named where the Chinese word order first requires them.
+992 The colon preceding the domain is the spaced function-type command.
+993,994 The first predicate explicitly names the logic. Unsatisfiability refers to the absence of any such valuation, with the same predicate.
+995 The valuation is written with its assignment macro and precedes the explicitly indexed satisfaction assertion.
+996,997,998,999 Consequence carries the surrounding logic. The premise predicate comes before the conclusion in the translated conditional at 25–26.
+1000 The set-satisfaction argument is evaluated in the fixed logic of the definition.
+1001 The empty-premise formula uses the same explicit logic parameter.
+1002 The structural entailments specify the ambient logic. The subsequent classical cases name classical logic on the operator itself.
+1003 Both directions of the last displayed equivalence have the same explicit classical parameter.
+1004,1005,1006 The unary alternatives form a two-element membership test. The common two-place condition is repeated before each of the three binary identities.
+1007,1008 The four-connective restriction and valuation of each variable follow 481-52, with the logic parameter placed after the argument.
+1009 The atomic case uses an indexed object variable consistently on both sides of the valuation equality.
+1010 The negation calculation moves the logic suffix to the callable position after the parenthesized argument and keeps the induction step.
+1011 In the conjunction calculation both operand values are evaluated in the designated logic with the same trailing parameter syntax.
+1012,1013,1014 E556 restricts the common language of all premise and conclusion formulas to the four listed connectives.
+1015,1016 The classical assignment precedes its true premises and false conclusion at 98–100, with the parameter following each evaluation.
+1018,1019 Both Boolean values at 103–104 are carried across before applying satisfaction in 481-53.
+1021 The valuation function and the propositional variable clause show the same logic explicitly.
+1022 The constant clause annotates the evaluation with the logic used on its truth function.
+1023 fixed The positive arity restriction in the recursive clause was unrecorded. The retained value macros merely show the current logic.
+1024 The description of the three-valued Gödel system uses a Chinese numeral.
+1025 The constant-free wording is an allowed rendering of the four-connective restriction in 481-54 and E558.
+1026 The text between arrays includes the weak Kleene definition in 481-55. The row skip opens a false display span.
+1027 The English quoted digits for truth and falsity are set in math mode around the same values.
+1028 The second pair of inputs is reversed by 481-57, removing a duplicated calculation.
+1029 Both future contingents are named together before the Chinese predicate.
+1030 A row-space command has joined the table to its examples. The assignment condition moves before the evaluated result and the logic suffix follows its arguments.
+1031 The negated possibility is a separate display yielding false as in 481-59.
+1032 Three problem keys are given locally with the same effective namespace as the expanded source labels.
+1033 The explicit constant-free LP signature is the restricted language of 481-60 and E564.
+1034,1035,1036 The unary extension names its arity in Chinese and enumerates the inherited weak operations in 481-61.
+1037 The explicit common signature in the LP comparison is the same four-connective restriction listed under 481-60.
+1039 The implication for the false case is set apart in a display, with both strong Kleene and classical valuation parameters.
+1043 The two Boolean cases of the atomic assignment are separate, as in E565 and 481-62.
+1049 For falsity the second test is now on the second conjunct under 481-63.
+1051 The positive conjunction clause in 481-63 likewise depends on both operands.
+1053 The exercise uses the common language without the extra unary connective, as E568 directs.
+1058 The three values of the Gödel matrix are indicated in its named system.
+1059 Both directions of the false-value and the designated-value tests are set out as separate equivalences with the same primed classical assignment.
+791,792,795 The direct eta step in 484-01 uses its three premises, the reflexive parallel step and the cited eta rule to reach the required body.
+793,794 The three witnesses form one tuple in prose. E463 supplies the free-variable macro.
+796 The remaining cases refer to the prior parallel-to-ordinary lemma under E462.
+797,798 The witnesses of root contraction are grouped before the substituted term in 484-02.
+800,801 The abstraction binder, body and body reduct are listed together before their condition.
+802,803 Both application terms and both reducts are gathered in the witness list before the two reductions.
+804,805 The explicit body reduct is the witness supplied by 484-03. The substituted target agrees.
+807,809 The normal terms are grouped as a pair in the statement of convergence. The last triple spells out their identity.
+810 The two endpoint equalities are the first alternative in E468.
+811,812 The interior grid source and the two endpoint identifications supply the boundary of the diagram in E468.
+814 The free-variable set uses the named macro of E470.
+815 The ordinary abstraction equation is subject to the priority statement at 44–45 in 484-05. The eta side condition uses E470.
+816,817 The grouped list in 484-06 contains the missing body. The free-variable condition is the same as E470.
+818 fixed The extra freshness computation in the substitution proof has been removed. The three-witness amendment remains.
+821 The strong induction of 484-07 separates the overlapping cases. The body contraction, the non-abstraction and the smaller application each have their own branch.
+823 The name of the parallel relation is spelled out with a beta in the clause heading.
+825 The right-hand term substitutes the primed reduct under the binder in 484-09.
+826 The four witnesses are the components of the two applications and both component reductions shown immediately after them.
+827,828 The binder and bodies are quantified by the two occurrences of the Chinese indefinite modifier preceding the abstractions.
+829 The witness variables occur in the applied abstraction, its substituted target and both component reductions under the same condition.
+834 The two component lists and their representatives are grouped in three spans before the composite term in 484-11.
+836 The new normal form proof of 484-13 uses a test and a decoder and does not assume strict application.
+838 The term accepts two arguments, with the number in Chinese.
+839,840 Each pronoun in the description of the returned function is rendered with its function name.
+842,843 The first through last binders appear in one list in the freshness convention.
+844 The sequence of applications retains every input. The last substitution begins with the original body as required by 484-16.
+846 The computable function is named when it is introduced as the subject of the clause.
+850,851 The quantified numeral list precedes the defining reduction on a display. The arity is the corrected one of 484-19.
+853 The starting argument of the search function is named again in the prose of the search description.
+854 The definability assumption explicitly identifies the test function in 484-21.
+855,857 The numeral recurrence and the body of its realizing abstraction both use the named successor from 484-21.
+858,859 Both the unfolded recurrence and the nonzero case inherit the same successor in 484-22.
+860,861 The complete search argument of 484-22 includes normalization on failure and cites the independent computability directions for general partial closure.
+862 The concrete input two in the example is set in math mode as is the argument of the evaluation.
+863,864 The total-function construction distinguishes the component representatives and fixes the predecessor term in 484-23.
+865 The multivariate recursion is displayed separately with primed representatives. E492 identifies its relation to the unary wrapper.
+866 fixed Restored the successor index in the normalization example, preserving the explicit multivariate representative of E492.
+867 The step uses the previous value on the vector alone, as in 484-24.
+870,871 The iterator equations precede the series of ordered pairs. The zero-input pair uses the same numeral and the next pair the successor.
+872 The update advances the first projection by the named successor in 484-26.
+875,876 The two arguments of the reduction relation are introduced together before the definition.
+881 The calculation of each addition term uses the multistep reductions of 484-30.
+882 The numeral for the product shows the multiplication dot between the same two factors.
+883 fixed Restored the accepted order of iterator and argument. Church zero is independently authorized by 484-31.
+884 The lambda macro contributes only a binder, dot and body, with no closing glyph. The line break in the source and the regrouped Chinese alignment display the same application.
+885,886 E503 places the prime after the function name in the discussion of numeral agreement.
+888,889 The anaphoric subject of iteration is the displayed fixed-point application. The following paragraph names it twice at 89.
+890 The factorial iteration uses the prime as in E503. The parentheses in the final unfolding are the application correction 484-34.
+891 The domain power, codomain and arity are given in prose in the order of the function declaration.
+893 The output of the defining reduction is the value at the displayed numeric arguments.
+894,895 The defining equation is named before the realizing term and uses the matching subscript in 484-36.
+897,898 The minimization function is named consistently in the definition and its realizing term. The step definition is the one in 484-38.
+900 The role of the continuation in 484-38 precedes the application to the zero candidate.
+901 The local pair of names \(g,G\) for the minimized function and term is used from lines 21 and 32 to the final value. The separate bound parameter in Search is local to its abstraction.
+903 The binder cannot capture either component in 484-39.
+905,906 E512 types both coordinates of the starting pair and both of the result with Church numerals.
+907 The realizing terms precede their functions in the Chinese conditional on lines 17 to 19.
+908 The outer contraction drops the argument in the example in E513, with both numerals from 484-40.
+913 The introduction of \(P_m\) on lines 103–104 abbreviates exactly the ordered pair used in each projection and leaves the last two reductions intact.
+914 The initial abstraction is delimited as in 484-41 and the remainder still reduces to the value numeral.
+915,916 fixed A script letter separates the relation from its realizer. Removed an additional naming convention following the second case.
+920,921 The case split on membership is verbal at line 111 and symbolic using the free-variable macro at 113, E520.
+922 The negative branch repeats the macro form of E520.
+923 Variable excluded from the result agrees with 484-44.
+925 The theorem groups the term, substituend and variable in one formula. The preceding prose identifies equivalence by its Greek letter.
+931 The conclusion of the binding-tree proof 484-45 is followed by a separate corollary that groups the parameters and representatives and retains both conditions in 484-46.
+935 All three destinations are the ones in 484-47, with explicit book code for beta reduction.
+938 The eta proviso uses the book macro for the same free-variable set.
+939 The abstract body and its proviso are those in 484-50.
+940 Nonmembership concerns the application, typeset by the usual free-variable command.
+941 The extensionality rule is printed with the command used for that rule in the concluding line.
+942,943 E530 uses the extensionality command and puts the free-variable condition ahead of the two terms.
+944 The assigned argument precedes the body determining the value in the first explanation.
+945 The inner body is introduced on line 15 when the occurrence is related to the inner binder.
+946 The free occurrences end the paragraph on line 18. The corrected body in the next definition is 484-51.
+947 The two variable names are grouped before the assertion about scope.
+948 The freshness hypothesis comes from 484-52 and the condition on the body from E534.
+950 The two membership statements and the removal from the union are the corrections of 484-53.
+951 E536 requires the binder to be distinct from both names before the next substitution.
+952 The Chinese expression for continuation is prose following the two indexed representatives, 484-54.
+953 E538 typesets the three free-variable expressions with the project macro.
+955 The capture condition for the substituend uses its free-variable set in macro form.
+960 The pronoun describing the alternative construction is repeated as the name of the term.
+961,962 fixed The proper prefix argument now goes directly from an alternative construction to the contradiction. The terms remain grouped in the induction conclusion.
+963 The last item groups both factors of the application before asserting uniqueness.
+1502 The ambient calculus follows the proof name in the source and precedes it in Chinese.
+1503 The preliminary deletion argument covers principal falsity as required by E836 and 482-03.
+1505 The context left after removing the principal atom has the prime from 482-03.
+1509 The marked universal formula occurs on line 236 and again on line 239. Its deletion is followed by the shorter argument in 482-05.
+1510 The missing dual argument is present in 482-06.
+1512 The calculus command occurs twice at lines 33–34 with delimiters supplied by the macro.
+1513 The name of the cut formula is repeated as the subject of nonprincipality, already specified in the preceding sequent.
+1515 The rule whose principal formula is being discussed is explicitly named on line 124.
+1516 The formula command on line 140 gives the same cut formula as in the preceding display.
+1518 The two original deductions on line 160 precede their weakened results.
+1519 The contraction command on line 168 heads the final removal of the duplicate.
+1520 The closing alternatives begin the line after the name of the second deduction, line 178.
+1521 The existential carried over in the last antecedent is 482-10.
+1522 Right conjunction is the last rule on line 271 directly before the statement of analogy.
+1523 The new residual succedent in the second left premise is 482-11.
+1524 The two source proofs are given together once at 320. The English repeats both names in the same clause.
+1525 Right conjunction uses the primed succedent in 482-12.
+1526,1527 The explicit cut-rank command denotes the rank defined at line 28 in the source. The strict comparison is the same.
+1528 The altered proof annotation and added antecedent are the single weakening in 482-14.
+1529,1530 Right universal introduction occurs at lines 527 and 529, with the rule command supplying its own math context.
+1532 The implication exercise ends in the left rule named on line 559.
+1533 The next exercise uses universal left on line 566 and points to the corrected case in 482-16.
+1534 The upper weakening and the final removal from the context match 482-17.
+1536 The name of the chosen interpolant occurs at line 15 with the choice verb.
+1537 The second sequent on lines 68–69 is the referent of the second formula on line 70. The choice itself follows 482-20.
+1538,1539 The explicit formula command opens several cells of the negation alignments and produces the same metavariables, subscripts and polarities.
+1540 The first implication alignment uses the long formula command for its first antecedent and both right-hand interpolants.
+1541,1542 The paired induction premises write cell-initial metavariables in long form. Subscripts and the two partitions agree in both alignments.
+1545 E859 includes the variable term before handling the remaining constant case.
+1547 The language is repeated as the subject of the arity clause.
+1548 The predicate letter is repeated as the object of explicit definition.
+1549 The language inclusion, constants, interpolant and capture conditions are those recorded under 482-24.
+1550 The theory that witnesses explicit definition is on line 506 with the defining formula.
+1553 Chinese argues by inconsistency of the second theory, the corrected consequence of 482-26.
+1554 The final label in the opening display is the one in 482-27.
+1557 Both copies of the context in the result and the single occurrence in the second premise are required by 482-29 and 482-30. Rank uses the same macro as its definition.
+1558,1559 The sequent is named before the above and below clauses. The definition of the prefix names both formula and matrix at line 20 in 482-31.
+1560 General identity supplies the first two deductions in 482-32.
+1561 The right existential rule follows the principal-formula clause on line 72, as in 482-33.
+1563 The induction measure recurs immediately beside its zero case preceding 482-34.
+1564 The prime on the right premise is explained by the new weakening in 482-35 and 482-36.
+1566,1567 fixed Preserve the second weakening but return the eigenvariable argument to the implication and the constants of the instance in the original proof.
+1568,1569 The rule names occur at 165 and 170 without surrounding dollar delimiters. Both permutations have the same directions.
+1570 The new deduction is called the result of replacement at line 200, precisely the referent of the primed name.
+1571 The midsequent is named before the deduction instead of after it.
+1679 The two sets and stock of constants precede the structure name in 482-39.
+1680,1681 Each successor and the sequent associated with the constants have the uniform branch notation of 482-39.
+1682 Both components of the failure branch precede the unions and the removal of repetitions on lines 40–42.
+1683 fixed Membership now tests the domain of the structure as in the accepted constant clause, not the stock used to generate it.
+1684,1685,1686 The arity and argument lists match in both interpretations under 482-40.
+1687 E968 extends the arity repair to both occurrences in the atomic satisfaction statement.
+1688 Membership is expressed with a verb in the persistence assertion of 482-41.
+1689 fixed Removed a separate case argument for falsity and predicate atoms. The source invokes the definition directly.
+1693,1694 E972 supplies indices on both principal occurrences. The successor indices of the alternatives are the changes in 482-43.
+1695 The premise uses the next index, with its maximum identified, as in 482-44.
+1696 The repeated existential is the subject of both the retention and repeated-reduction clauses.
+1697,1698,1699 fixed Restored the precise first unused term criterion and full domain quantification in the step to non-satisfaction.
+1701 The context of the two-copy premise is carried into the next premise, which specifies three copies of the identical conjunction.
+1702,1703 Each pair of guessed contexts is grouped after its corresponding union equation.
+1706 The largest superscript is called the largest number, with the same example value.
+1708 E974 places the principal index on the existential in the prose as in the displayed conclusion.
+1709 The pronoun at line 125 refers to the eigenconstant just named.
+1710 The two reusable signs are expanded to quantified matrices and the universal symbol uses the command from the signed rule.
+1711 The first term is named once and then referred to by a pronoun before the stock of constants.
+1712 The ordinary checked formulas exclude the two reusable quantifiers introduced at 119–120. Their instances are all present on the saturated branch.
+1714,1715 The proof starts with two possible generalized identities for the first formula, the left pair of deductions in 482-50.
+1716,1717 The two conjunction branches also start with deductions by generalized identity under 482-50.
+1797 The premise list is grouped and the rule is named in the predicate of the definition.
+1801,1802,1803 The index interval comes first, then the premises, conclusion and rule name. The height subscript of the accepted text remains.
+1806 The two additional rules in the first calculus are named with math delimiters after the exception in 482-57.
+1808,1809 The assumed atom comes before the example and the two contraction rules follow it, 482-58.
+1814,1815 The operands are named together before multiset union. Multiplicity is typeset in math mode as in E1020.
+1816 The structural rule commands carry local math delimiters. Expansions precede the restricted soundness claim of 482-62.
+1817 The index range is grouped in both clauses and the single height bound is 482-63.
+1818 The rule is named as the subject at line 61 and the conclusion is specified before the deduction.
+1820 The two separate conjuncts occur in the desired sequent on line 66.
+1822 The additional axiom alternative is the first part of 482-64.
+1823,1824 The pronoun is rendered with the proof name and strict height comparison expressed in Chinese.
+1826,1827 The upper bound in the induction hypothesis uses the words for at most on line 83.
+1828,1829 The two inductive outputs precede their proof names with the separate conjuncts of 482-65.
+1831 The new constant is chosen under the conditions of the same lemma, English lines 158–159. The step spells out the two fixed restrictions before treating the varying succedent.
+1837,1838 The contraction hypothesis expresses the bound by the words for no greater than on line 236.
+1840 Principal status is stated using the name of the conjunction already identified in the clause.
+1844,1845,1846 The constant is given before the resulting proof. Both inequalities use verbal comparisons and the eigenvariable restriction is 482-68.
+1850 The displayed left implication label is 482-71.
+1851 The atom on the right after weakening is 482-72.
+1853 The name of the calculus in the outstanding derivability claim agrees with 482-73.
+1854 The formula name occurs on line 126 in the concessive clause about nonatomic instances.
+1856 Each binary case repeats the subject of the defining identity for depth.
+1857,1858 The equality of depths is placed after the universal term clause, with explicit formula styling on both sides.
+1859 The universal matrix in the induction is 482-75.
+1860 Both diagram corrections are accounted for by 482-76.
+1861,1862 The universal and its instance use the matrix command consistently in the induction and in the identity reached.
+1863,1869 The corresponding existential cases use the same formula macro for the body as in the induction statement.
+1866 The zero-depth condition is stated once on line 276 and referred to immediately by the expression for this case.
+1867 The antecedent remainder in the second substitution is 482-79.
+1870 The proof name replaces the subject pronoun in the axiom case.
+1871,1872 The two diagrams use the same left introduction, before and after substitution, 482-82 and 482-83.
+1873 Both original and transformed proofs are named to describe the sole permitted change of eigenvariables.
+1874 Strictly fewer dirty steps expresses the integer upper bound of 482-87.
+1884 E1047 lists all four sequence variables in the caption.
+1889 The bound in the definition of derivability is stated verbally as at most the displayed parameter.
+1891,1892 fixed The example computes height two but concludes with the weaker bound four. The final formula now gives the accepted bound.
+1894 The rule name reappears with the two quantifier cases supplied by 482-96.
+1895 Both inversely translated quantifier rules and their ensuing contractions are 482-98.

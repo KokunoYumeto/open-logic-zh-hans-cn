@@ -1,0 +1,15 @@
+path	sha256	passes
+content/sets-functions-relations/sets/.git/gitHeadInfo.gin	5f933407e2ed90afc5f97d6ab858f17a1f37f4c39e26125554f298386e2d5f44	1,2,3
+content/sets-functions-relations/sets/basics.tex	f11d576eeccaf2b3ce6dfbf9d0ee50efd201cacb3d444e156e84134c694fbe06	1,2,3
+include/open-logic-section.tex	e98d7923b6ec7094c25d596f93929e0648ee2a98717fcc5c1b2811604e0180c7	1,2,3
+open-logic-config.sty	330ea2cf84150b6f95da48cc810008e97618087220d6df3559b45e0185e6a385	1,2,3
+open-logic-debug-margin-flow.sty	0c6ecc1f25bae3848ecc6779f52b971269146507bd7b0e0993ec5c98c9831bb3	1,2,3
+open-logic-envs.sty	5c3a60944f7248faf40dce24314291c0038ab2654a73574b1057aabd89f7f72b	1,2,3
+open-logic-heading-adapter.sty	cc5cb4a9aba4d77a0d603fa4d7006b544163ab866729a98e1d9f4554ab0dd852	1,2,3
+open-logic-jobname.sty	15620a008b2acfad04369d323e678b29ae265ef92ce3e7fdc023f8db284458ea	1,2,3
+open-logic-layout-preamble.tex	f776d5998e9d898c2e06f762baa964759afc67896e71c6511338b50e9208aff3	1,2,3
+open-logic-locale.sty	ee9f6e4756b5f0e1e77e1f493c1755c40d7ac50c4d64292ee8b333ee305c407c	1,2,3
+open-logic-native-helpers.sty	857308fa748b045f3c785c2e779a76b33e1ac33c1311fbe0d6cfd3cee7ef32a9	1,2,3
+open-logic-page-layout.sty	dc4b78649f1a43ceebdd065505102baa50fcb3dafce1b8868c8b43940488542a	1,2,3
+open-logic-reference-ui.sty	829930930e6b0ea981979c8a82302fbc23cc4046324d115d06b1f5f2468e81d5	1,2,3
+open-logic-remaining-layout.sty	592a7cf2d01994f8781b756a05fc23bd9f6c144ea4b53a35ccf8f3cbd9ab90a3	1,2,3

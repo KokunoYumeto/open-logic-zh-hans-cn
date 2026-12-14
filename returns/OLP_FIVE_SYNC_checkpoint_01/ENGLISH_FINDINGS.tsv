@@ -1,0 +1,22 @@
+id	edition	file	line	english	defect	correction	proposal	reason
+zh-Hans-remainder	zh-Hans	content/computability/recursive-functions/primes.tex	17-18	"an integer multiple of~$x$.  (If it doesn't hold, i.e., the remainder
+when dividing $x$ by $y$ is $> 0$, we write $x \nmid y$.) In other"	The remainder interchanges the divisor and dividend.	For \(x>0\) take the remainder of \(y\) divided by \(x\).	#475	For \(x=2,y=4\), divisibility holds while division in the printed order has positive remainder. The existing Chinese text had neither version of that clause.
+zh-Hans-ax-premise	zh-Hans	content/intuitionistic-logic/soundness-completeness/soundness-axd.tex	40-42	"  \item $!A_n \in \Gamma$. Then for any $\mModel{M}$ and $w$, if
+    $\mSat{M}{\Gamma}[w]$, obviously $\mSat{M}{!A_n}[w]$,
+    i.e., $\Gamma \Entails !A$."	The last entailment loses the index of the premise.	Write \(\Gamma \Entails !A_n\) in this case.	No matching change in PR 481.	The assumption concerns \(!A_n\). A premise need not entail some different formula \(!A\).
+zh-Hans-bhk	zh-Hans	content/intuitionistic-logic/introduction/bhk-interpretation.tex	102-103	"function~$k_M$ from constructions~$N$ of~$!B$ to constructions
+of~$!C$. Let $k_{g,M}(N) = g(\tuple{M, N})$. Remember that $\tuple{M,"	The first occurrence omits the parameter of the curried function.	Use \(k_{g,M}\) for both occurrences.	#481	The subsequent evaluation depends on both the construction and the function. The current edition retains the shorter first occurrence.
+zh-Hans-recursive-index	zh-Hans	content/computability/recursive-functions/trees.tex	49-56	"  returning codes of sequences, then $g_f(s, k) = f((s)_0) \concat
+  \dots \concat f((s)_k)$ is also primitive recursive:
+    \begin{align*}
+      g(s, 0) & = f((s)_0)\\
+      g(s, k+1) & = g(s, k) \concat f((s)_{k+1})
+    \end{align*}
+    For instance, if $s$ is a sequence of trees, then
+    $h(s) = g_{\fn{ISubtrees}}(s, \len{s})$ gives the sequence of the"	The last index in the helper is inclusive but the application gives the length. The display also drops the subscript.	Use a count with an empty base, or adjust the last index and specify the empty case. Keep the function name consistent.	not proposed	Neither the level correction in PR 475 nor the parallel erratum alters the recursion. The release follows the accepted definition.
+zh-Hans-eigen-n1	zh-Hans	content/proof-theory/natural-deduction/rules-N1.tex	128-131	"\caption{Rules of \Log{N1i} and \Log{N1c}. In $\Intro{\lforall}$ the
+!!{constant}~$a$ must not occur in the conclusion or an open
+assumption. In $\Elim{\lexists}$, $a$~must not occur in the premises
+or an open assumption. \Log{N1i} does not include \FalseCl.}"	The displayed subproof typically starts from a witness instance, so an unrestricted ban on occurrence in open assumptions excludes intended applications.	Exclude the discharged witness assumptions and name the conclusion, major premise and remaining open assumptions.	not proposed for this caption	Erratum 896 addresses a distinct table with different rule statements. This caption retains the accepted wording.
+zh-Hans-tc-initial	zh-Hans	content/incompleteness/arithmetization-syntax/proofs-in-lk.tex	79-80	"  The G\""odel number of the initial sequent would be $p_0 = \tuple{0,
+    \Gn{!A \Sequent !A}}$.  The G\""odel number of the !!{derivation}"	The prose calls the paired leaf code the number of the initial sequent.	Describe the pair as the number of the derivation consisting of that initial sequent.	No corresponding change in the supplied proposals.	The first component is the arity marker for a leaf, and the second already holds the sequent code.

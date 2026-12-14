@@ -106,17 +106,17 @@ $\Th{Q}\Proves\eq[t_1+t_2][\num{n_1+n_2}]$。
 $\Th{Q}\Proves\eq[t_1][\num n]$ 且
 $\Th{Q}\Proves\eq[t_2][\num m]$。若~$n=m$，则
 $\Th{Q}\Proves\eq[\num n][\num m]$，再由相等的传递性，
-$\Th{Q}\Proves\eq[t_1][t_2]$。若~$n\neq m$，则由
-\olref[inc][req][bre]{lem:q-proves-neq}，
-$\Th{Q}\Proves\eq/[\num n][\num m]$；再运用相等规则，
+$\Th{Q}\Proves\eq[t_1][t_2]$。若~$n\neq m$，则
+$\Th{Q}\Proves\eq/[\num n][\num m]$；再由
+相等的传递性，
 $\Th{Q}\Proves\eq/[t_1][t_2]$。
 
 现在令~$!A\ident t_1<t_2$。两种情形都要使用公理~$!Q_8$；它断言对所有
 $x,y$，
 $x<y\liff\lexists[z][\eq[z'+x][y]]$。
 
-设~$\Sat{N}{t_1<t_2}$。则存在~$k\in\Nat$ 使~$n+k+1=m$。由本引理
-第一部分应用于闭项~${\num k}'+t_1$ 与~$t_2$，可得
+设~$\Sat{N}{t_1<t_2}$。则存在~$k\in\Nat$ 使~$n+k+1=m$。由\olref{lem:q-proves-clterm-id}，$\Th{Q}\Proves\eq[t_1][\num n]$ 且 $\Th{Q}\Proves\eq[t_2][\num m]$。
+由本引理第一部分，$\Th{Q}\Proves\eq[{\num k}' + \num n][\num m]$。由相等的传递性可得
 $\Th{Q}\Proves\eq[{\num k}'+t_1][t_2]$。所以
 $\Th{Q}\Proves\lexists[z][\eq[z'+t_1][t_2]]$。由~$!Q_8$ 从右到左的
 方向，$\Th{Q}\Proves t_1<t_2$。

@@ -1,0 +1,8 @@
+E686 87 74-75 Membership in the logic refers to its distribution axiom.
+E696 26-27 24 The seriality axiom is the theorem used to establish the inclusion.
+E697 66 61 The two failures of derivability name the transitivity and Euclidean axioms.
+E701 101-102 91-93 Both directions of disjunction membership are proved. The added converse applies deductive closure to a tautological conditional.
+E703 125-129 115-119 Joint absence of the two sides forces both negations and hence their biconditional, contradicting its assumed absence.
+E706 183-188 177-178 The two premise lists may be padded with truth so that neither conjunction requires an empty list.
+E712 108-109 102-103 The boxed inverse image derives the boxed conclusion in the same indexed system.
+E714 135-139 133-137 The induction hypothesis takes membership at the successor to satisfaction there, before using the diamond clause.

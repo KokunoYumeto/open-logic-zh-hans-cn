@@ -1,0 +1,167 @@
+01 29-31 28-30 Each rank has its own upper bound on the number of cuts in either transformed deduction.
+02 43-44 39-40 The generic reference to the same last rule avoids reusing the name of the rule under inversion, the distinction also recorded at C:88 in the November register.
+03 122-123 115-117 The induction on height is uniform over first deductions and contexts.
+03 122-125 118-119 Falsity in the antecedent is allowed as the nonprincipal alternative to atomic identity.
+03 124-125 109-111 The principal falsity case is handled before the atomic case by deleting ancestors on the right.
+03 126-128 121 The remainder of the succedent has its own prime.
+03 132-135 127-128 Weakening applies to the immediate subproof ending at the selected premise.
+04 221 217-218 The new constant is absent from both input proofs.
+04 221 221-222 Eigenvariables of the copied deduction avoid the instance term and added contexts.
+04 221 222-224 Closure and the preservation of cut depth justify substitution and weakening on the smaller cuts.
+05 242-244 239-240 A correct result suffices for replacement without the discarded assertion about the origin of every occurrence.
+06 272 266-268 The companion subproof is weakened at binary rules and fresh names avoid the added context.
+06 275 272-273 Contraction extends to the calculus with cut while controlling ranks.
+06 280-281 276 The bound holds for surviving copies of earlier cuts.
+06 281 277-280 The existential case inverts the second deduction and replaces marked right introductions by cuts on instances.
+07 69-70 66 Positive height includes the fifth case.
+07 69-70 68-69 The alternative formulations are identified as the ones that also cover falsity axioms.
+08 107 102 In the second contraction argument the doubled succedent comes from the first proof.
+09 167 157 The antecedent ends without a dangling comma.
+10 260 245 The cut conclusion retains the existential in the shared antecedent.
+11 323 308 The second copy of the first proof uses the primed residual succedent.
+12 352 336 The final binary inference keeps that residual succedent with both conjunctions.
+13 365 349-350 Proper parts and instances of quantified matrices both have smaller depth.
+14 484-485 468-469 The label and root sequent record the added antecedent used in weakening.
+15 548-549 531-532 A vacuous instance permits a fresh constant in place of the original term.
+15 548-549 532-533 Eigenvariables in the first subproof that occur in the term are renamed without affecting height or the end sequent.
+16 577 564 The exercise sends the reader to the third case.
+17 607-608 594-595 The upper cut uses the weakened second proof, including the added shared formula.
+17 613 600 The lower cut removes the last cut formula from the antecedent.
+17 618-619 604-605 The proof after eliminating the upper cut may be taller, defeating a direct decrease of height for the lower cut.
+18 13-14 14 The interpolant is a formula.
+19 73-76 61-64 The first axiom argument assumes atomic identity.
+20 84-85 70-71 Falsity is presented as one sufficient choice.
+20 91-92 77-79 The location of the common atom prevents the axioms from directly giving the required sequents.
+21 137-138 118-119 The induction hypothesis still applies to the alternative partition. Its interpolant does not immediately yield both sequents.
+22 354-355 322-323 Freshness for the conclusion and for the interpolant follow by distinct arguments.
+23 404 367 The variable replacing the constant must have no occurrences of either kind.
+24 518-519 476-477 The primed language is the renamed ambient language and contains the language of the renamed theory.
+24 524 483-484 The new constants are pairwise distinct as well as fresh.
+24 532-533 489-491 Maehara yields the interpolant with the new constants as arguments.
+24 532-535 492-495 Its language is bounded by the original vocabulary less the old predicate, together with the fresh constants.
+24 532-535 495-497 Renaming bound variables prevents capture in simultaneous replacement of the constants.
+24 538 501-502 Right implication in both directions and conjunction precede generalization.
+25 548-550 510-512 Completeness is for the full common vocabulary of the two theories.
+26 562-564 524-525 Contradiction is obtained inside the second theory from its two opposite consequences.
+27 95-101 71-77 The binary rule bears the context-sharing cut label.
+28 1 1-3 The prefatory paragraph derives the retained implication rule by weakening and contraction.
+29 53-54 57-58 Each side of the third proof has a single copy of its added context.
+30 62-63 66 The right cut premise matches the preceding claim without context duplication.
+30 65 68-69 The result drops the cut formula and combines the two pairs of contexts.
+30 68-69 72-73 The argument following the diagram doubles each context before contraction.
+31 22 20 The matrix after the prenex prefix is quantifier-free.
+32 48 42-43 The two top derivations rely on the generalized axiom proposition.
+32 50 45-46 The first term instance is the end of a subderivation.
+32 51 47-48 The second instance likewise uses a deduction above the disjunction inference.
+33 75 71 The existential is the principal formula of each of these rules.
+33 76 72 The deduction with no other quantifier inference is the original first subproof.
+34 106-108 98-100 The end sequent covers the zero-quantifier case and the highest quantifier premise covers the remaining case.
+35 152 140 The right subproof carries the prime after weakening.
+36 161 149 The new right-hand weakening adds the universal formula.
+37 172 159 The order may decrease under the invertibility transformation.
+37 174-176 160-162 The number of propositional inferences below each quantifier is bounded above.
+38 13 13 Completeness is proved for finite sequents of equality-free sentences.
+39 23 23 The two collections of formulas are sets.
+39 25-27 25-26 Failure branches may be finite or infinite.
+39 28-32 28-30 A next premise is required at each nonterminal position because otherwise the subtree would have closed.
+39 33-34 31 The set of constants is indexed by the sequent with the same right-side letter as the rest of the branch.
+40 60-61 52 The interpreting function takes the same number of inputs as the function symbol.
+40 62-64 53-57 The Cartesian power has the declared predicate arity.
+40 62-64 55-57 The membership condition has the full list of predicate arguments.
+41 93 86 Persistence of atoms is asserted only for nonterminal positions.
+42 107-116 100-109 The least index is selected among non-atomic occurrences, with fresh indices beyond the current maximum.
+42 116-118 109-110 Terminal failure excludes remaining non-atomic occurrences and the maximum is fixed before reduction.
+42 122-123 116-117 The two new left conjuncts take the next two indices.
+43 130-131 127 The first right-conjunction premise uses the next unused index.
+43 130-131 128 The other right-conjunction premise independently uses that same next index.
+44 141 140-141 The existential instance introduced on the left takes the successor of the maximum.
+45 13 13-15 Truth and the biconditional are expanded before search and the countermodel transfers to the input.
+46 103-104 83-84 The chapter restricts validity to finite sequents of equality-free first-order sentences, the passage singled out in message 001.
+47 13 13 The input to the search procedure is explicitly finite and excludes equality.
+47 20-22 19-20 Fairness concerns eligible non-atomic occurrences on a continuing open branch.
+48 120 112 Selection is restricted to open leaves.
+48 121-123 113-115 The first eligible unexpanded occurrence is processed on that branch only if one exists.
+48 123 115-116 The occurrence is marked once expansion has covered all open branches below it.
+49 138 128 If the stock of terms is exhausted this step adds nothing and later stages reconsider it.
+50 151-155 139-141 Closed tableaux are translated in blocks with the accumulated context and principal formulas retained.
+50 162-166 143 Closure on true falsity supplies the left falsity axiom.
+50 163-166 144-145 Opposite signs on a compound require the generalized identity proof.
+50 165-170 146-148 Contraction disposes of extra copies except where the quantifier rule itself retains the formula.
+50 172 152-153 The first top sequent can be a subderivation with a compound common formula.
+50 175 156-157 The second top sequent obtains identity for the same formula with the other disjunct.
+50 180 162-163 A deduction licenses the top of the first branch containing both conjuncts.
+50 185 168-169 The final top sequent uses generalized identity for the other conjunct.
+51 115 107 The biconditional is introduced on the left of the conclusion.
+52 124 116 In the third calculus the right rule is derivable and both rules are admissible.
+53 139 129 Eigenvariable renaming preserves height and avoids the added formula.
+53 141-142 130 Weakening adds a formula to each sequent in the proof.
+54 212-213 192 The base case recognizes falsity in the antecedent.
+55 13-14 14 Truth in the structure is evaluated under a fixed assignment.
+56 27-28 25 Propositional rules preserve truth in each fixed interpretation.
+56 28-29 26 Validity for quantifier rules uses the eigenvariable conditions. Decomposition also enters the completeness proof.
+57 68-69 61 Two rules are counted for each nonconstant primitive connective and quantifier.
+57 69 62 Falsity has an axiom of its own.
+58 79-80 70-71 The intuitionistic left implication loses its side succedent in the first premise.
+58 86-88 74-75 A false antecedent member or a true succedent member witnesses sequent truth.
+58 94-96 80-82 The contraction example assumes a predicate atom.
+59 116-117 103 The two atoms in the weakening example are distinct.
+59 117-120 104-106 With only logical rules the required premise would have no possible last inference and would not be an axiom.
+60 52 43 The interpretation of the associated implication uses a fixed variable assignment.
+61 60 49 Both operands of multiset union are multisets.
+62 92 75-77 Both abbreviations expand recursively before application of rules and syntactic measures.
+62 92 79-80 Soundness and completeness are restricted to sentence sequents without identity.
+63 24 23-24 Ordinary invertibility is stated without separate premise heights.
+63 26-27 24-25 A single universally quantified height bounds the conclusion and every premise.
+64 73-75 71-72 The bottom-left axiom is preserved before the proof considers atomic identity.
+65 118-119 111 The first inverted premise contains the two separate conjuncts.
+65 118-119 112 The other inverted premise also keeps those conjuncts separate.
+66 172 162 Internal eigenvariables avoid both constants of the substitution.
+67 233 223 The axiom argument for right contraction includes left falsity.
+67 235-236 226-227 Contracting duplicate falsities leaves one for the axiom.
+68 336-338 325 The regular proof used for contraction avoids both constants as eigenvariables.
+69 15 14 The backward step selects the principal formula.
+70 26-27 23 The context contains the implication with a conjunctive antecedent.
+70 33 29 The inner implication is then chosen as principal.
+71 65 61 The binary implication inference has the left rule label.
+72 108 100 The weakened identity retains the same right-hand atom.
+73 125-128 115-116 Identity axioms are distinguished from the left falsity family.
+73 125-130 117-119 Atomicity is sufficient in the given fragment.
+73 133-134 122-123 The conclusion about the pending proof identifies the third calculus.
+74 143 132 The universal case measures depth from the body formula.
+74 144 133 The existential case uses that same body in the increment.
+74 151-153 141-142 The strict decrease concerns logical rules and excludes retained principal copies.
+75 171-172 160 The induction case binds the matrix named in the subsequent instantiation.
+76 218 204 Both conjunctions appear on the left before contraction.
+76 220 206 The final identity still has the full conjunction on the right.
+77 264-265 249-250 The left implication premise has a single succedent with no side formulas.
+77 266-267 250-252 Every succedent in the first subproof must obey the restriction.
+77 272 255-256 The alleged order fails when the variable occurs free in the matrix.
+78 283 267 The eigenvariable violation is tied to that occurrence.
+79 301-306 285 The left context in the second instantiation uses the antecedent remainder.
+80 323 304-305 The chosen fresh constant is named explicitly.
+81 32 29 The term used in regular substitution must be closed.
+82 76-83 70-77 The original proof introduces the universal on the left.
+83 88-95 81-88 The same left rule labels the substituted proof.
+84 104-105 94-96 Equality of eigenvariable sets precedes the end-sequent argument.
+85 123 109 Regularization uses strong induction on the dirty count.
+85 126 111 The selected highest inference must itself be dirty.
+86 139 123-124 All eigenvariable steps above the selected one are clean.
+87 153 137 A strict decrease allows more than one dirty inference to disappear.
+88 111-113 111 Minimal sequents have a nonempty succedent and defined negation.
+88 112-113 112-113 Primitive negation rules and the empty-succedent falsity axiom are omitted alongside right weakening.
+89 42-44 42-44 The first disjunction alternative has no side succedent in premise or conclusion.
+89 47-49 47-49 The second disjunction alternative also has a single succedent.
+90 89-90 88 The matching minimal and intuitionistic calculi belong to the third family.
+90 89-90 88-90 Succedents must be nonempty and negation is defined after dropping its primitive rules and the falsity axioms.
+91 64 64 Universal introduction restores the succedent context of the multisuccedent version.
+92 81 80 The minimal multisuccedent system uses the third family with nonempty right multisets.
+92 81-83 81-82 This version defines negation and omits primitive negation rules and falsity axioms.
+92 84 83 Its label identifies the multisuccedent intuitionistic table.
+93 130-131 110-111 Height counts inference steps from the end sequent to an initial sequent.
+94 156 134 The antecedent permutation preserves the succedent atom.
+95 31-35 28-31 The base case rejects unrestricted identity as an axiom schema in the destination calculus and cites its derivability there.
+96 43-46 36-38 Missing conjuncts or disjuncts are introduced by admissible weakening.
+96 46 38-40 The retained quantified formula is added by weakening before the corresponding rule.
+97 78-79 70-72 The exceptions include both quantifier rules. The following diagrams establish derivability for the two propositional rules.
+98 99 92-93 The retained universal is part of the left context and left contraction follows.
+98 99 94-95 The existential case retains the formula on the right and contracts that side.

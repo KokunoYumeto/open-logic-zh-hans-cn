@@ -1,0 +1,22 @@
+01 - - The bound is any positive upper bound on indices in the finite subset, the explicit alternative E1063, so the particular maximum is absent.
+02 34-36 32-33 The model-size implication now explicitly applies to a set of sentences in an enumerable language.
+03 112-114 117-123 The tail inclusion is only necessary and the tail itself supplies the converse witness.
+04 120-123 128-134 The successor equation uses the variable of its own universal quantifier.
+05 31-33 31-34 The satisfaction test applies to every arithmetic structure.
+05 31-39 36-44 Bound names are moved away from all five parameters before the universal closure.
+06 - - The Chinese restriction of injectivity to the subset takes the explicit E1068 alternative alongside closure. The register uses that complete specification.
+07 - - The empty case and restriction of the universal set quantifier correspond together to E1069, avoiding a second count for the empty case.
+08 - - The Chinese uses countability and equinumerosity directly as in E1070, in place of the alternative division into finite and countably infinite subsets.
+09 59-64 53-58 The inner clause about every coded set is closed before the outer quantifier ends.
+10 95-96 84-86 The description of a code for the continuum now requires exactly one code per subset.
+11 118-120 105-107 The injective correspondence ranges over subsets of the set assigned to the input variable.
+11 124-128 111-117 The cardinality sentence uses the continuum predicate and an injection of the domain into its witness.
+12 63-65 63-65 The orbit characterization of enumerability excludes the empty set.
+12 68-70 67-70 Repeated iterates are deleted before the orbit is called an enumeration.
+13 86-88 86-88 A final element of a finite enumeration is sent to itself in the proof construction.
+14 69-72 64-70 The object assignment changes the specified individual variable and then evaluates the queried variable.
+14 73-79 71-80 The relation assignment now takes the relation variable as replacement site and makes evaluation explicit. Its local relation parameter has a consistent new name.
+14 80-86 81-90 The function case evaluates the updated assignment at the query after replacing the named function variable.
+15 123-125 130-131 Predication is expressed as a biconditional with the complement, including coverage of the domain.
+16 135-137 139-141 The assignment clause requires exactly one of the two sets to contain each object.
+17 202-204 219-223 The exercise places a freshness requirement on the quantified unary relation variable before giving the conjunction encoding.

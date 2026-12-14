@@ -1,0 +1,101 @@
+446 The argument invokes containment of parallel reduction and transitivity after the chain of intermediate terms.
+447 The reduction relation supplies the calculation rules, followed by the claim of a unique result despite different possible steps.
+448 The grid has height and width one greater than the respective path lengths and the entries are indexed by row and column.
+449 The introduction announces a proof that parallel beta reduction has the Church and Rosser property.
+450 The successor function leads directly to its defining abstraction without breaking the subject away from the predicate.
+451 The restriction to unary functions is presented as a limitation on expressing functions with multiple arguments.
+452 The first reduction arrow appears exactly once across the line break, at the end of the first line in Chinese.
+453 Each input index is included inside the numeral command before the search tree is built.
+454 The passage introduces a family of primitive recursive functions and relations for the reduction search.
+455 A thin space separates the term and its first numeral in the no-normal-form case.
+456 Both alternatives close the outer abstraction and its grouping in the correct order before the argument.
+457 The example specifies the widest possible scope in the convention for omitted parentheses.
+458 - The spelling of the lambda definability chapter identifier occurs in a comment above the arithmetic functions unit.
+459 The first addition term takes two numbers and returns a function of the iterator and initial value.
+460 The final paragraph refers to Church numerals in the discussion of predecessor and subtraction by pairs.
+461 The class of constant functions is the initial example, instantiated by the term for an arbitrary constant.
+462 The proof sketch assigns codes systematically using the prime power convention for sequences.
+463 The summation functional works on lists of Church numerals and starts with the numeral for zero.
+464 The recursive search application closes both parentheses inside the two nested abstraction arguments.
+465 Partial recursion is contrasted with the class of general recursive functions in terms of the regularity requirement.
+466 Undefinedness at the input is expressed as the applied term having no normal form before considering composition.
+467 Church numerals are explicitly described as iterators in the account of the step function.
+468 The selector interpretation specifies taking two arguments and returning one of them.
+469 The abbreviated syntax conventions give a sample reading of an abstraction with its full body.
+470 The compatibility definition introduces the list of conditions on a relation on terms.
+471 Change of bound variable is the least compatible relation with the rules about to be listed.
+472 Alpha conversion is defined by reflexivity and transitivity over the elementary change.
+473 The two abstractions are explained as applying the same function to the differently bound parameter.
+474 The free-variable command is properly invoked on the substitution before removing the newly bound variable.
+475 The symmetry argument recovers the old term by reversing the sequence of changes of bound variables.
+476 - The beta unit is classified under syntax by the corrected chapter comment.
+477 The natural reduction strategy is described as always contracting the leftmost redex.
+478 Three types of conversion or reduction are introduced before distinguishing one-way from two-way operations.
+479 The two different binders and the separated pair of indices appear in the example immediately before the inductive definition.
+480 The explanation describes the list resulting from pushing the variable at the head and gives its elements.
+481 The last defining equation permits an arbitrary variable outside the given list.
+482 Reflexivity and transitivity are named explicitly before the two additional rules for the joint reduction.
+483 Applying the eta rule on both sides yields the stated equality.
+484 - The free variables source locates its material in the syntax chapter in the second comment.
+485 The intended constant function discards the argument and returns the variable from its environment.
+486 The expression for free variables of the substituted abstraction ends the first display line without a duplicate equals sign.
+487 The occurrence condition in the theorem closes at the end of the free-variable expression.
+488 The second multiline free-variable calculation likewise starts with just the expression to be evaluated.
+489 - The revised chapter name for terms revisited lies above the document in the source header.
+490 The convention now interprets each written term as the alpha equivalence class to which it belongs.
+491 The two variable letters continue to designate variables when term letters are reassigned to classes. The class definition follows.
+492 The transition to substitution on classes expressly reuses the notation for terms.
+493 The first numbered row ends immediately after the substitution. Equality begins the second numbered row.
+494 - The unique readability file names the syntax chapter in its second comment.
+495 An application is distinguished by a single opening parenthesis before the argument about its construction.
+496 The two component terms and both of their constructions are uniquely determined.
+497 The abstracted variable and body and the two terms of an application are each covered by uniqueness.
+498 The conjunction exercise refers to the maximum cut reduction lemma in its own section.
+499 The application to a cut of largest rank invokes that same local reduction lemma, avoiding the old reference to the later result.
+500 The closing explicit definability claim leaves the relation letter outside the formula-token convention.
+501 The derived antecedent on the first branch contains the correctly marked formula before the context.
+502 The existential right conclusion begins with the primed context alone before the sequent sign.
+503 The major premise is the distinguished premise in an elimination inference, placed at the far left.
+504 The passage defines an open occurrence relative to an inference and then defines proofs inductively as finite trees of formulas.
+505 The three subproofs and their final formulas are followed by a consequent introducing the combined derivation.
+506 The two forms of conjunction elimination yield two separate proofs.
+507 Both final inferences share the single-node conjunction proof as their immediate subproof.
+508 The height calculation is followed by a count of two still open occurrences of the assumed conjunction.
+509 The implication introduction premise attaches the label to the configured formula token.
+510 The minor premise in the segment argument includes the formula marker before the superscripted label.
+511 - The normalization header correctly identifies the segments unit in the section comment.
+512 The successor formula carries its marker. Only segments targeted for elimination are called cuts.
+513 The preliminary terminology concerns antecedents in the paired natural deduction and sequent systems.
+514 The introduction case refers to one translation. A distinct list item introduces analysis of the elimination case.
+515 The model satisfies each named formula on the left and fails each on the right, with the first formula token complete.
+516 - The first comment correctly names the proof theory part in its own driver.
+517 The concluding cut rank is the type length, with no unmatched trailing parenthesis.
+518 - The deleted blank line has no textual counterpart. The normalization proof occupying this region follows 483-75.
+519 The description of strong normalization quantifies over every order of reducing subterms.
+520 - The proof terms unit begins with a part comment naming proof theory.
+521 Projection has a two-argument pair and the step is marked beta. The following discussion identifies the corresponding deduction.
+522 Sum reduction replaces every free occurrence of the indicated variable by the major proof term.
+523 - The two corrected comments classify the rules for the second typed system under propositions as types.
+524 - The third typed system likewise has its own section name and the propositions as types chapter in comments.
+525 The example with an unused declaration is presented as a consequence of the permissive context definition.
+526 The contrast with classical lambda terms lists variables, abstractions and applications as constructors.
+527 The explanation of typed operators refers to the kinds of things denoted by their arguments and results.
+528 A comma separates the conjunction from the context after contraction. Simulation is described as one way to show admissibility.
+529 The note states what suffices to establish admissibility with preservation of height.
+530 The induction hypothesis yields one named proof of the existential sequent before constructing the final proof.
+531 The final unary inference is followed by the command that prints the proof before the display ends.
+532 Both identity branches and both weakened sequents end their antecedents at a formula without a hanging separator.
+533 The induction hypothesis ranges over formulas with depth below the bound using a leading token marker.
+534 - The intuitionistic first rule table has the matching intuitionistic section identifier in its header.
+535 - The second classical rule table has its own section identifier in the third source comment.
+536 The classical third system separates the universal premise formula from its context with a comma.
+537 - The third intuitionistic system's identifier is corrected in the section comment.
+538 The third intuitionistic rule display has the separator after the quantified formula and before the context.
+539 The table caption for the original calculus is followed by its matching local table label.
+540 - The modified intuitionistic table has the modified section identifier in its header.
+541 The modified universal-left premise has a comma between the retained universal formula and the remaining antecedent.
+542 The repeated disjunction line ends at the second copy immediately before contraction.
+543 - The English change concerns whitespace after the eigenvariable exercise. The Chinese exercise closes before the next proposition.
+544 The displayed proof test starts with the derivation predicate after the alignment mark, without the repeated definition head.
+545 A period follows the bounded test of correctness over all indexed subtrees at the end of the natural deduction condition.
+546 The last natural deduction test begins with the derivation and final-formula conditions, omitting the duplicate left side.

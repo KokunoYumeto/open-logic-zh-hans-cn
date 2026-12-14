@@ -1,0 +1,2 @@
+edition	job	stage	channel	pdf_sha256	converter_sha256	embedded_subsets
+zh-Hans	sets	trial-zh-Hans	native	79589f4fa044a12d94a0b1c547af59e85d6195b2a8609e4b6b4c9a9ccb5fba06	9d6c8d5617a8fb9456ce671287edfe35017e2de5dffd617c1154daecdceaeb52	20

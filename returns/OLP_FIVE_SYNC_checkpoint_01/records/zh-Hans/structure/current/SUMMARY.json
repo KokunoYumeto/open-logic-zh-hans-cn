@@ -1,0 +1,23 @@
+{
+  "english": 722,
+  "edition": 722,
+  "metadata": 722,
+  "unpaired": 0,
+  "median": 0.48063122586561025,
+  "flags": {
+    "letters": 17,
+    "inlines": 15,
+    "environments": 3,
+    "disps": 3,
+    "items": 3,
+    "labels": 4,
+    "paras": 1
+  },
+  "files_flagged": 39,
+  "imports": {
+    "olimport": 726,
+    "subfile": 8
+  },
+  "missing_import_targets": [],
+  "missing_unit": []
+}

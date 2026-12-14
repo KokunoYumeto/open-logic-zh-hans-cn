@@ -1,0 +1,305 @@
+427 The explicit prime-power sequence bound and arity equality realize 476-01 and E305.
+430,432,434 In 476-02 and E306 the last subformula index uses the actual formation length, its bound cites the corresponding term proof.
+433 The formula-code conjunct added to the universal closure test is 476-03 and E307.
+435 The two optional symbol codes of 476-04 appear in conditional prose immediately after the table.
+436,437 The function and predicate symbols retain their subscripts. Chinese groups the arity explanation after each symbol instead of repeating its index.
+438 Explicitly supplies the subject of the strict inequality already stated in English.
+439 The number of the formation sequence is repeated as subject after the tuple equality.
+441 The two weak bounds are stated verbally before their right-hand values. The formation order is 476-06.
+442 Chinese repeats the arity parameter in the phrase for functions of that arity.
+443 The set of premises precedes the conclusion in the description of a derivation.
+444 The axiom formula appears on both sides of the Chinese conditional.
+445 Both subformulas are named before the line break and referred to as a pair after it.
+446 Formula tests in the axiom scheme implement 476-07.
+449,451,452 The earlier line is quantified, witnesses use the fresh constant bound even for vacuous substitution, and both formulas exclude the constant under 476-08 and E311–E313.
+456 The nonempty sequence and per-line formula guards implement the derivation test of 476-08 and E314.
+457 The proof predicate appears after its verbal description at line 151 in the certificate proposition of 476-09.
+458 Membership is expressed by taking the entire finite sentence list from the theory in 476-11.
+459 The conditional recursion and code tests are 476-13 and E315–E316. The certificate equivalence before the display is 476-12. The ordering note explains that each successive antecedent is outermost.
+460 Membership is in the words immediately preceding the antecedent letter.
+461,462 The sequent and leaf codes are both present. The Chinese display includes the derivation code on the left of the equality.
+463 The two proof tuples retain their order and alternatives. The premise-count distinction appears before the display under 476-14.
+464 fixed The prose at line 72 again names the initial sequent as in English. The row skips are layout. The two inference codes and all three numerical tuples agree.
+466,468 Sequence and node shape predicates enforce both component checks in E319, using the 476-15 selector.
+467 The goal names the premises before the conclusion of the proof.
+469 A repeated proof code is the subject of the transition to the rule checks.
+470 Closed-term and tagged truth-constant initial sequents implement E320 and E321.
+471 The right conjunction rule is explicitly typeset at its introduction.
+472 Both immediate children and the parent pass the E319 shape test. The projected contexts and formulas are valid sequent components in that test.
+473 The second context code appears with the first at line 177.
+474,475 The witness is closed under E321, hence free for the variable. The remaining argument guards instantiate E319 on the one-premise branch.
+476 The shared node predicate in E319 supplies the former sequent test and validates the tuple. The explanatory argument is corrected under 476-16.
+478 Membership is written out as belonging to the set of premises.
+479 The last sentence has the output code in 476-18 and E329.
+480,481 Positive labels are distinguished from the open case as in E330 and E335. The leaf tuple is given as an equality with zero in the undischarged case.
+482 The four arities are introduced as corresponding cases before the display. All tuple components are preserved.
+483 The concluding derivation is implicit in the reference to its last rule.
+484 Spacing directives entered the display comparison. The numerical codes, rule labels, discharge annotation and nested example tuple match.
+485 The initial assumptions enter the description of what the proof establishes.
+486 E331 gives the explicit arity and tuple consistency checks for the parent and each immediate child.
+487,488 Lines 107–108 keep both the derivation and label variables in the labeled assumption clause and its discharge paraphrase.
+489,490 The same assumption search is wrapped across lines, with the subtree sequence length as bound per E332.
+491 The conjunction introduction macro has explicit math delimiters.
+492 The equality introduction check uses the designated last-rule code under E331.
+493,494 E330 and E334 distinguish a zero label from a positive open occurrence in the immediate subproof. E331 accounts for the rule code.
+495 The existential introduction rule is identified in the transition and has its own delimiters.
+496,497 The formula and last-rule tests, node validity and grouped disjunction implement E331.
+498 Label checking realizes the open-assumption and allowed discharge-branch requirements of E330 and E335. Its path enumeration distinguishes repeated subtree occurrences.
+499 Only a positive label can discharge an assumption under E334 and E335.
+500,501,502 The bounded membership predicate, one-based child index, non-strict path bound and zero-label exception implement E332–E335.
+503 Membership is verbalized with the code of the sentence named first.
+504 Both the fixed theory and the proof predicate occur on lines 20–22, with the predicate placed after its description.
+507 The substituted fixed point is one displayed identity rather than two inline expressions.
+508,509 The equality command is used for both the computed diagonal numeral and the substitution into the quantified formula.
+513 Theory typography is consistent in the four derivability steps under E341.
+514 The induction basis uses object zero and the formula letter is in the surrounding description.
+516 Both formula arguments of the second condition share one math run.
+517 Lines 27–29 retain both proof and sentence numbers, with the theory placed before the description of a derivation.
+518,519,520 The source theory is named at line 64 under E346 and the proof-code assertion spans lines 67–68.
+524,528 fixed Removed the supplementary zero-case proof and reference absent from the accepted Rosser text. The strict comparison and refutation conjunction remain.
+526 Set complement and the corresponding difference are one defining equality.
+529,530 Object zero and the numeral for one encode the same contradiction in both occurrences.
+531 The negated object-language predicate implements 476-24.
+532 The preliminary equivalence and its use instead of syntactic identity implement 476-25 and 476-26.
+534 Uses the theory macro as the parameter to consistency under E350.
+535 The preceding clause supplies the theory whose consistency is in question.
+537,538 The normal-form equation is set on its own line with the same minimization arguments.
+539 Both standard-model satisfaction statements share one display after the arbitrary sentence is named.
+540 The liar example uses Chinese quotation marks inside the truth predicate.
+541 Makes explicit that the successor belongs to the set being tested for inductivity.
+542 The theory of representation occurs before the word for function in Chinese.
+543 The two Greek symbols spell the named epsilon and delta method.
+544 The closing parenthesis is outside math under E354. The independence caveat follows 476-33.
+545 Repeats the subject of the strength condition in 476-34.
+546,547 Both positive and negated object-language predicates follow 476-36.
+550 The surrounding representation claim places the theory before the formula list.
+555 Both characteristic values and the equality condition are unchanged. The equality name is given in words.
+557 The theory name is typeset with the standard theory macro in the numeral inequality.
+558 The verbal statement that the index is nonzero appears as a single inequality.
+559,560 Object zero and the successor numeral are the same in the axiom and its instance.
+562,563 The two numeral outputs now consistently use the characteristic-function subscript of 476-41.
+564,565,566 The uniqueness proof uses the same indexed symbol in both cases under 476-41 and 476-42. The numeral disequality reappears at line 133 before the zero conclusion.
+573,574 The output numeral remains at line 168. Chinese invokes symmetry to put the sum's value on the left as in the representing formula.
+575 The same equality is read in reverse throughout the uniqueness step, with transitivity yielding the displayed consequent.
+576 The multiplication identity uses the equation macro without changing operands or the product numeral.
+578 The binary arity is stated in words in the continuation explaining addition between terms.
+581,582 A single tuple expression names the initial and last entries of the sequence.
+587 Divisibility and the estimate on the difference are expressed as formulas. The vertical bars delimit absolute value.
+589 The default at zero divisor is the extra clause of 476-44.
+591 The strict comparison of the first modulus and the entry is stated symbolically.
+593,594 Both numeral inequality notations retain the same theory, here set by the theory macro.
+595 Both texts split the parenthesized conjunction after the same nested quantifiers. The final formula uses the explicit formula macro in Chinese.
+596 The intermediate double successor isolates the induction step from axiom five under 476-46.
+597,598 The input functions share math runs in the primitive-recursion comparison of 476-49.
+599,600 The outer and inner functions are grouped before the corresponding representing formulas.
+601 Unary arity is expressed by the word 一元.
+604 The uniqueness consequent uses the equation command for the same value.
+605 Renaming the bound output consistently leaves the universal formula unchanged.
+606 The repeated index range is the range of inner functions already enumerated.
+607 The base theory occurs before the induction schema at line 47.
+608 The preceding line identifies the represented function. Its application follows the representing formula.
+610,611 The successor sum equality is derived by explicit intermediate steps inside the display under 476-51. The following universal sentence retains the variables in order.
+612 The arbitrary element is named first in Chinese.
+613 An axiom name is marked for the book's math font.
+614,615 The disjunction over successors becomes the disjunction for the original argument on line 129.
+616 Identity substitution is described in prose before the resulting sum equality.
+617 The two strict inequalities are alternative disjuncts in the same trichotomy statement.
+618,619 The successor numeral equation occurs at the end of the aligned passage with identical operands.
+620,621 The three-way induction hypothesis appears at lines 167–169 just before the existential instance.
+623,624 The predecessor witness and numeral rewrite occur together under 476-52.
+630 The two pairs of induction parameters share math runs. The next function belongs to the new proposition starting on line 194.
+631 The complementary case to zero is positive, and its smaller indices are those of the preceding argument.
+633,634 The representing instance precedes the smaller-value exclusion in the next line group. Equality is the remaining alternative.
+635 fixed Restored the direct nonzero-value argument and removed an unsupported additional reference to the numeral inequality.
+640 The universal uniqueness condition is asserted as provable in Robinson arithmetic under E382.
+641,642 The derivation and the representing formula now explicitly identify the underlying theory under E383.
+646 fixed Restored the standard-model definition reference present in the accepted English and available in this edition.
+649 The second proof has the same theory as subject, shared across the Chinese clauses.
+650 The uniqueness display uses the identity command for zero.
+652 The standard model is named before the word for sentence in Chinese.
+655 The defined formula letter is repeated as the subject of classification.
+658,659 Bracing the subscripted numeral and moving the equality by one line preserves the successor instance.
+661 Both closed terms share an expression. The second value is kept distinct under 476-59.
+663,673 fixed Restored the omitted closed-term lemma reference, evaluations and transitivity step, retaining the successor-first addition of 476-60. The extra reference in the unequal case is removed.
+669,670,671,672 The existential instance uses the bracketed arguments of E394 and consistently calls the matrix by a distinct letter through generalization.
+674 The proof predicate and its number argument occur in line 17 itself.
+678,679 The negative instance spans lines ending at 38 with the same three numerals.
+680 A fresh external variable names the arbitrary natural number in the consistency condition.
+683 Chinese repeats the source theory for the second derivation where English lets the first search supply it. Neither search specifies an alternative axiom set.
+685,686 The finite list is grouped and its conjunction stated before the corresponding implication. The search follows 476-64. Neither version specifies an empty case.
+688,689,690,691 The three membership and exclusion arguments write membership directly in math and repeat the relevant sets. The separator and its complement retain their roles.
+692 The set-builder clause is translated in its text field. The empty premise set is named in the ensuing proof.
+693,694 Both cases use the external natural number and a numeral only within the proof formula under 476-65.
+695 The satisfaction command receives the model name as in E402.
+696 Both occurrences of zero use the object-language form.
+698 The two sets in the separation definition share one math run.
+699 The code of the numeral instance belongs to the separator, written as a membership relation.
+700 The positive and negative implications use external inputs as in 476-66.
+702 The named set theory is introduced with its expanded name in Chinese.
+703,704 Theory notation uses the book macro. The statement that the sentence belongs to the theory is typeset as membership.
+706 The existential statement is printed at line 40 and then referred to as that existential on line 41.
+708 The halting condition uses the partial-function notation of 476-68.
+709,710,711,712 E408 and 476-69 distinguish the standard model from formal proof of negative instances, then apply convergence to the diagonal input.
+714,715 The actual mapped formula is displayed before its repetition in the reduction, using the representing formula under 476-69 and E409.
+1130,1131 The existing-domain and empty-map cases precede sorting the remaining arguments. The empty map is the first English item and the same arbitrary image is chosen.
+1132,1133 Both definitions name the arithmetic language before the corresponding structure in Chinese.
+1134,1136,1137 The convention in 477-01 explicitly names the reduct at line 44 and retains the expanded interpretation of the constant. The order lives on the domain square.
+1138 E582 supplies the strict inequality with the successor.
+1139,1140 The elements of the two equivalence classes are the subjects of the verbal strict order assertion before 477-02 restricts the chain claim.
+1141 The remainder alternatives use an existential half under 477-04.
+1142 fixed Removed the extra nonzero argument between the witness and the distinct-block conclusion.
+1143 The divisor two is in numerals before the two average cases of 477-05.
+1146,1147,1148 The paired model subscripts are outside the structure macro and each occurs on its own line.
+1149 The two possible positions are counted in numerals.
+1150 The defining formula is stated before the finite or cofinite condition.
+1152 The family is introduced before the structures are characterized.
+1154 The map is named after its two structures on line 71.
+1163 The implicitly determined predicate is repeated in the conclusion.
+1164 The primed atom receives all arguments under E609, with the distinguished predicates named in 477-17.
+1165 Both texts retain the extra alignment character after the entailment sign. The formulas on each side agree.
+1166,1167 Satisfaction is stated in words for the two corresponding expansions on lines 108–109.
+1169 The grouped enumerations use the two expanded languages of 477-19.
+1174,1175,1176 The language difference uses primes outside the language command. The isomorphism is the subject of the next step.
+1181,1182,1183 The two reduct languages appear at the end of one clause and start of the next after forming the union in 477-21.
+1185 The separating sentence is named in words under 477-24.
+1187,1188 The conjunction is negated with the corrected name under 477-25. The last pair of consequences ends with a period.
+1190 The language is stated before the pair of structures.
+1192,1193,1196 Extension and dependence on the finite reduct explicitly include the sentence in the smaller language under 477-26.
+1198 The renamed expression is identified as the image of the original sentence under 477-27.
+1202,1203 The parameter list moves its separating comma outside math in the interpretation clause of 477-29.
+1204 Both ordered logic pairs occur in the comparison notation across lines 110–113 after the verbal former and latter distinction.
+1205 The abstract logic is referred to as an ordered pair before the finite-language assertion.
+1208,1209,1210,1212 The finite representative conjunction and first-order disjunction in 477-32 separate bounded rank agreement from abstract satisfaction.
+1214 The two structures named on line 61 are the arguments in the rank agreement equation on line 62.
+1216 The positive component index occurs one line before the negative one. Disjoint copies and the paired subsequence appear in E634 and 477-33.
+1218,1219 The same weak order uses its longer command within 477-33.
+1220 The two component domains are delimited as in the indexed construction of 477-34.
+1222,1223,1224 The four-place relation in 477-34 separates component and rank and fixes atomic agreement. The component satisfaction assertions are now explicitly in the abstract logic.
+1225 The compactness argument in 477-34 identifies the new element as the value of the added constant in the ambient model.
+1226,1227,1228 Membership in the family is a display in 477-34 with constant component and a rank reduced by tuple length.
+1229 The set of sentences is named explicitly in the countability statement.
+1230 The finite sequence domain is defined at line 52 and reused as the domain of the concatenation arguments on line 54.
+1233 Both starred domains and the distinct ambient structure name belong to 477-37 and 477-38.
+1236 The first assertion uses abstract satisfaction in the ambient model under 477-39.
+1239,1240,1241 The comprehension binds its own variable and the positive branch maps to the predecessor under 477-41.
+1242 The exceptional point is named before explaining the successor fixed point.
+1243 The two operations by cases have the same alternatives and a final full stop.
+1244 The primed structure is repeated as the subject of the isomorphism requirement at line 96.
+1245 The arithmetic theory appears explicitly in the claim about computable presentations.
+1246 Addition and multiplication receive represented words, and exponent comparison supplies the order under 477-42.
+1247 The standard domain identity is followed by the restricted model claim of 477-43.
+1250 The nonzero condition is symbolic in the predecessor assertion of 477-45.
+1251 The two-sided chain keeps the same three displayed predecessor and successor positions with a period.
+1253 The nonstandard neighbors are ordered by the interpreted strict order on line 106 under 477-46.
+1254,1255,1256 Chinese supplies both comparison subjects explicitly. The final transitivity case appears at line 144 before the proof closes.
+1259 fixed Restored the single universal binder. The assumed nonstandard parameter remains fixed.
+1261,1262 Two is written as a numeral and the parity alternatives use interpreted addition under 477-49.
+1265,1266,1267 The two countable models have their indices outside the structure command in one clause.
+1268 Numeral two states the number of choices in the block comparison.
+1269 The operation tables preserve the exceptional element and case split, with terminal punctuation.
+1270,1271 The natural number arguments share one membership expression.
+1272 The cases for ordinary and adjoined arguments use the actual exceptional element in 477-51.
+1273,1279 Both displays keep the multiplication and order axioms and tags, with a period following the last tag.
+1276 Chinese gives the domain and then describes each of its nonzero members.
+1278 The two displayed arguments are named together and the corrected penultimate sum uses the intended element under 477-53.
+1280,1281 Being the value of a numeral is expressed by equality. The ensuing converse is limited to Robinson models in 477-54.
+1282 The successor axiom list ends with punctuation after the third tag.
+1283 The last numeral includes its index on line 66. The argument quantifies over all such numeral values.
+1285,1286,1287 The expansion carries the new constant through both comparisons and the empty finite list uses the declared default under 477-55.
+1290,1291 The successor and addition computations use equality in the surrounding verbal clause before the displayed application terms.
+1292 The induction chain ends in the same image of the next number, followed by sentence punctuation.
+1293,1294 Uses the successor range criterion under 477-56. The complement of the distinguished point is specified on line 160.
+1996 The two limit rows agree apart from end punctuation.
+1997,1998 The cardinal variable stays with the preceding successor argument. The two transfinite sequences are named separately in 479-01.
+1999 Places the uniqueness quantifier and the ordinal witness before the displayed representation.
+2000,2001 Restriction to smaller infinite cardinals with the countable base and separate successor and limit cases is 479-02 and E1082.
+2002 The smaller exponent must be positive under 479-03.
+2003 Pairs the two restricted functions under 479-04.
+2004 The product of the domains is Cartesian before passing to cardinality under 479-05.
+2006 fixed Restored the reference to the power-set exponential lemma at the upper estimate. The later appeal to the Cantor corollary remains distinct.
+2007 Ellipsis inside the third comparison and the ordinal variable in the following conjecture are on the same Chinese line pair.
+2009 The dedicated ordinal addition command denotes the same addition.
+2010 The fixed point is named after the reference in Chinese.
+2011 The starting iterate uses the successor cardinal under 479-07 and E1089. The hierarchy symbol recurs in the following explanation.
+2012,2013,2014 The exception at zero and identification of the nonzero fixed points implement 479-08.
+2015,2016 The two underlying sets share one math span before the operation.
+2017,2018 The function space exercise groups both arguments in one span. Its request for rank bounds is 479-09.
+2019,2021,2022 fixed Restored the missing monotonicity proposition, its two numbered cases, proof and references.
+2023 The ordinal is named first in the well-ordering assertion.
+2024 The infinitude hypothesis precedes the product comparison.
+2025 The minimality hypothesis applies to the smaller cardinal, explicitly noted to be infinite.
+2026 fixed Restored both ordinal products in the segment estimate. The finite case is covered by E1094. The proof names the order type when deducing the same upper bound from all its proper segments.
+2027 fixed Restored nonzero factors with at least one infinite, allowing finite positive values for the second.
+2028,2029,2030 fixed Both upper and lower bounds for the product and the monotonicity reference are back in the two-operation calculation.
+2031 The cardinal of the set is tested against the natural numbers under 479-10.
+2032 The quantified natural number is named where the finite alternative begins.
+2033,2034 The predecessor is introduced first and the successor equation follows on the next line.
+2035,2036 The cardinality of the predecessor is at most that predecessor, yielding the same inequality with the purported initial ordinal.
+2037 The generalization repeats the membership condition for the ordinals of the union.
+2039,2040 Chinese uses both predicates to identify the two collections before stating the bijection in words.
+2041 The union runs through its own index under 479-12.
+2042 The countable sequence is grouped in one expression and the injection explicitly named.
+2048 Fresh source arguments prevent shadowing the ordinal in the transported order under 479-15.
+2049 The comparison names both sets together.
+2050,2051,2052 Both relations are introduced as well-orders on the carriers before writing the order isomorphisms to those carriers.
+2053,2054 The nested equinumerosity chain becomes two comparisons with the same third set.
+2058 The object variable is repeated when explaining the empty extension.
+2059 Splits off the universal clause for each earlier stage as in E1108.
+2060 Rational fractions of a turn are the angles of 479-18.
+2061,2062 In the units of 479-18 the complementary turn gives the inverse. The identity is represented by zero in the half-open interval.
+2064,2065 Under 479-19 the half rotation family uses fractions below one half and the doubling argument works modulo one.
+2066 The same orbit relation is stated with a translated biconditional.
+2068,2069 The common image is already named in the preceding equality. Identifying representatives leaves the two equal rotations at that point.
+2070,2071 The two pieces are named as a pair. Both indexed image unions and their original order are present.
+2072,2073 Uses the first rotation family in decomposing the pieces under 479-20.
+2075 Repeats both piece names in the resulting assertion.
+2076 The exceptional orbit set and its absorption implement the two-stage decomposition of 479-22.
+2077 The assigned measure is nonnegative on the designated sigma algebra under 479-23.
+2078,2079,2080 States invariance directly for the rotated set and its measure under 479-23.
+2081 Transfers measurability between rotations and quantifies over the group under 479-24.
+2083,2084,2085 The display already identifies the sum of the common measures. The two cases refer back to this sum as zero or infinite, contradicting normalization under 479-24.
+2086 The choice function is introduced on the adjacent line and defined by its value condition and domain.
+2087 The least-member definition retains the order and argument with Chinese word order.
+2088,2089 Separate the empty case and use the full set as a stop marker in positive stages under 479-25.
+2090,2091,2092,2093 Under 479-25 and E1128 the restrictions before exhaustion are injective and the least exhaustive restriction is bijective onto the given set.
+2095,2096 Names both ordinal summands together in the statement.
+2097 The least pair is explicitly named as the minimum in reverse lexicographic order.
+2098 The zero summand gives the starting bound. The preceding cofinality argument supplies the same limit sum.
+2101 The support-function argument order is that of 479-27 and 479-29. The limit recursion singles out zero as in 479-28.
+2102 Uses the domain-first finite-support convention in 479-29.
+2103 The multiplication factors precede the description of the rectangular grid.
+2104,2105 The two ordinal factors occur together before the product law.
+2106 The limit product uses ordinary union under 479-30.
+2109 Uses the two power steps and union estimate under E1135.
+2110 Names the ordinal when restricting its well-order to a subset.
+2111 The induction scheme is at Chinese lines 61–64. Line 84 repeats the ordinal from the immediately preceding membership hypothesis in the comparability argument.
+2113 The image belongs to the target segment under 479-31.
+2114 Names the least counterexample again when closing the three-way contrapositive argument.
+2115,2116 The strict upper bound is given a name and the same leastness conclusion written as containment in any such bound.
+2117 Names the ordinal involved in the proposed isomorphism.
+2118 fixed Restored both corollary comparisons. The isomorphism equivalences of 479-32 are in the proof immediately following them.
+2119 The indicated order remains the order of the carrier used as target in 479-32.
+2121 Excludes equality and reverse order because either contradicts existence of the least of the three elements, the same transitivity argument.
+2122 Membership is given before the term with the bound argument.
+2123 States the membership in the chosen stage obtained by subset closure before applying Separation.
+2126 The nonemptiness requirement applies to the model and to its inner minimality comparison under 479-35.
+2128 Relativization to the ambient model and preservation of its defining condition follow 479-35.
+2130 The addition of the ordinal representation statement to the base theory places the plus sign inside the math span.
+2131,2132 fixed The surjection and the footnote using the well-ordering principle are restored without the previous domain-only hypothesis.
+2134 Renames the union index consistently throughout as in 479-37.
+2137,2138,2139,2140 fixed Restored the full complexity-ordered list of subformulas, the induction indexed by this list and the identification of its last member with the original formula.
+2141 The theorem title puts the translated weak reflection assumption in the math expression.
+2144 Both comparisons and parity tests are present in the translated two-line definition.
+2145 The least witnessing stage index is named in consecutive clauses.
+2147 The quantified variable ranges over the uppercase set under 479-42.
+2148 Repeats the transitive closure as subject of the transitivity clause.
+2149,2150 The forward and reverse implications both use the translated axiom names.
+2151 The variable precedes the existence claim for its rank.
+2152 The argument excludes equality with the least stage and concludes strict rank comparison under 479-43.
+2153 The commented reverse implication has the translated axiom names.
+2154,2155 The member of least rank is named in words and disjointness stated as the empty intersection after excluding common elements.
+2156 The union function is the explicit subject after agreement of its restrictions.
+2157 Acknowledges reflexive containment when the two indices coincide.
+2161 Names the collection of non-self-members in the description from 479-48.
+2162,2163,2164 The injection uses successor on the inductive closure and the identity elsewhere as in E1159.
+2165 The last appeal to the first case names the function whose range is strictly smaller than its domain.

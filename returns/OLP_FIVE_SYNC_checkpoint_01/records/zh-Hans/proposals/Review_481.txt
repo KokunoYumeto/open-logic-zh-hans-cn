@@ -1,0 +1,93 @@
+01 36-37 29-30 The Chinese conspiracy is one way the conditional could be true.
+02 49-50 36-37 The added supposition rules out another killer in case Oswald fails.
+03 66-69 47-48 Stalnaker selects one closest world where the possible antecedent holds.
+03 66-69 48-50 Lewis allows ties and deals with the absence of a closest world.
+04 33 31 The negated connective in the fifth row is strict.
+05 19 16 The space example distinguishes striking the match from the flame.
+06 28 24 The outer-space comparison uses the action of striking.
+06 30 25 The nearer alternative also has the striking as antecedent.
+07 29-30 28 The nested family belongs to the actual world in the Goethe example.
+08 19-20 16-17 Existence is explicit before the universal test of the consequent.
+09 63-65 49-50 The gray region must admit the antecedent and have a least sphere.
+10 36 34 The singleton center belongs to the first nonempty layer.
+11 78 69-70 The extension starts with propositional formulas.
+12 102-103 91-92 Restriction to smaller spheres keeps the antecedent admission requirement.
+12 105-109 95-97 The nested intersection contains just the center and the antecedent fails there.
+13 57-60 46-47 Positive satisfaction is asserted separately for every world in the second sphere.
+14 13 13 The nonvacuous diagrams assume a least sphere admitting the antecedent.
+15 87-88 88-89 The strict conditional is constant within an S5 class, while a change of center may affect the counterfactual.
+16 - - The first function still has only the construction index, followed by the two-index definition.
+17 59 52 The BHK pair has a first and a second conjunct with distinct indices.
+18 36-38 28-29 Constructive verification provides a stipulated local conjunction clause.
+18 39-43 29-32 The local disjunction is explicitly distinguished from universal epistemic truth.
+19 33-36 34-35 The first case starts with the single-world premise and invokes the definition of entailment.
+19 35-37 36-38 The second case applies the first at an arbitrary world, as made explicit in E417.
+20 33-34 28 The abbreviation denotes the whole topological space.
+20 34-35 29 The second use likewise endows the set with a topology to obtain a space.
+21 24 26 The list of pairs starts at index zero.
+22 60-63 62-64 The induction uses the length of the suffix extending the first sequence.
+23 24-25 23-27 The countermodel chooses a witness and collects the finite subformula closure in place of atoms.
+23 26-27 28-38 Worlds are their true subformula sets ordered by inclusion.
+23 28-29 39-49 The induced valuation and finite powerset bound are computed on those theories.
+23 31-36 51-55 The induction is restricted to the subformulas that define the worlds.
+23 40-42 74-76 The exercise asks for the restricted filtration result, with the two satisfaction arguments in their proper slots.
+24 54 50-51 The next stage can add at most one formula.
+25 82 77-79 The unrestricted induction step includes the successor of zero, the alternative in E429.
+26 115-123 114-116 The chosen disjunction remains eligible as the sets grow.
+26 123-125 116-119 Only finitely many smaller indices can intervene, each permanently exhausted by the addition of a disjunct.
+27 30 28-29 Derivation prefixes have positive length.
+27 33-34 31-32 The empty case is vacuous. The shorter derivations are now an explicit induction hypothesis.
+28 39 37 The target of conjunction introduction now joins precisely the two established conjuncts.
+29 85 86 The third entailment uses the singleton containing the second disjunct.
+30 40 33-34 The prefixed signed expressions belong to intuitionistic tableaux.
+31 32 32 The left closing reason refers to the seventh line.
+31 34 34 The right closing reason also uses the seventh formula.
+32 19 17-18 Conjunction records both facts at the same prefix without restricting truth elsewhere.
+33 90 84 The sign is the first argument of the positive implication rule.
+33 92 86-87 At the extended prefix the split uses false antecedent and true consequent.
+33 97-98 91 The same signs apply at the original prefix.
+33 100 93 The negative implication label also places the sign first.
+34 31 27 The strategy is explicitly intuitionistic.
+34 32 27-28 The extension of satisfiability includes relational models and prefixes.
+35 40-41 34-36 A prefix extension of any length is covered if both prefixes occur.
+36 52-54 47-48 The reflexive case of this accessibility claim uses an empty extension.
+37 75 69 The truth assertion of falsity now includes its prefix.
+37 77-78 71-73 The interpretation would need to satisfy both opposing signed assertions.
+37 79-81 74-77 Monotonicity uses the interpreted longer prefix and reaches satisfaction there.
+38 141 124-125 The exercise attaches the prefix to the false disjunction.
+39 151 135-136 The satisfiable extension includes both newly signed formulas.
+40 159-161 143-146 The presence of intermediate prefixes and freshness of the child justify the extended interpretation.
+40 162-164 150-152 The conclusion preserves the true antecedent and false consequent at the fresh prefix.
+40 166 154 The next cases divide one branch in two.
+41 205 191 The contradiction establishes semantic consequence.
+42 99 101 The converse for Gödel logic now assumes finite premises.
+43 18 17-18 The rational denominator is strictly positive.
+43 19-21 19-21 The finite grid starts at two values and divides by one less than its size.
+43 27 26 Zero is explicitly assigned the role of absolute falsity.
+44 21 20 The language is restricted to the four listed connectives.
+45 96 96 The Łukasiewicz converse is likewise stated for finite premises.
+46 22 19 The antecedent sequence ends at the independent first index.
+47 31-32 28-29 The false evaluation includes the same valuation as the true alternative.
+48 21 20 The sequence at each position has its own index.
+49 41 37-38 Both structural and logical rules justify internal sequents.
+49 48-49 42-43 The theorem sequent leaves every nondesignated position empty.
+50 14 13-14 Each sequent position has a corresponding structural rule.
+51 27 26 The language choice collects just the seven propositional switches.
+52 36-38 37 The proposition is restricted to the four indicated connectives.
+52 36-38 38-42 The classical assignment condition ranges over every variable.
+53 86-87 104-106 Satisfaction of the premises and failure at the conclusion use the assignment predicates.
+54 48-49 38 Strong Kleene is specified by the constant-free four-connective language, also allowed by E558.
+55 92-93 81 Weak Kleene has the same explicit exclusion of constants.
+56 14 14 The historical attribution gives 1920.
+57 54-55 42-45 The second conjunction interchanges the two arguments.
+58 80 64 The four listed Łukasiewicz connectives form a sublanguage.
+59 234-237 220-223 The negated possibility evaluates to false.
+59 234-239 224-225 The insufficiency of two values is qualified by truth functionality of the modal operators.
+60 22 21 LP excludes constants in its four-connective signature.
+61 33-34 32-33 The constant-free base is extended with a unary plus.
+62 87-89 98-104 The two Boolean cases agree with the classical assignment. Neither antecedent holds at the third value.
+63 107-108 128-129 The second disjunct of the falsity condition uses the other conjunct.
+63 113-114 136-137 The truth condition also tests the second conjunct separately.
+64 159 188-189 The question changes the implication operation as well as designation.
+65 168 199-208 The supplied three-row conditional table distinguishes this matrix from the Łukasiewicz one.
+65 168 209-210 The other operations are retained and the value of the falsity constant is specified.

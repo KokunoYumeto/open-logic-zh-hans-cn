@@ -1,0 +1,437 @@
+kdebug:fopen(/etc/texmf/web2c/texmf.cnf, r) => 0x55fe784a8a00
+kdebug:fclose(0x55fe784a8a00) => 0
+kdebug:fopen(/usr/share/texmf/web2c/texmf.cnf, r) => 0x55fe784a8a00
+kdebug:fclose(0x55fe784a8a00) => 0
+kdebug:fopen(/usr/share/texlive/texmf-dist/web2c/texmf.cnf, r) => 0x55fe784a8a00
+kdebug:fclose(0x55fe784a8a00) => 0
+kdebug:fopen(tex-runtime/texmf-config/ls-R, r) => 0x55fe784a8a00
+kdebug:fclose(0x55fe784a8a00) => 0
+kdebug:fopen(tex-runtime/texmf-var/ls-R, r) => 0x55fe784a8a00
+kdebug:fclose(0x55fe784a8a00) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/ls-R, r) => 0x55fe784a8a00
+kdebug:fclose(0x55fe784a8a00) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/ls-R, r) => 0x55fe784a8a00
+kdebug:fclose(0x55fe784a8a00) => 0
+kdebug:fopen(tex-runtime/texmf-system/ls-R, r) => 0x55fe784a8a00
+kdebug:fclose(0x55fe784a8a00) => 0
+kdebug:fopen(tex-runtime/texmf-system-extra/ls-R, r) => 0x55fe784a8a00
+kdebug:fclose(0x55fe784a8a00) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/dvipdfmx/dvipdfmx.cfg, rb) => 0x55fe784a8a00
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/dvipdfmx/dvipdfmx-paper.cfg, rb) => 0x55fe790b08b0
+kdebug:fclose(0x55fe790b08b0) => 0
+<FONTMAP:tex-runtime/texmf-var/fonts/map/pdftex/updmap/pdftex.mapkdebug:fopen(tex-runtime/texmf-var/fonts/map/pdftex/updmap/pdftex.map, rb) => 0x55fe790b08b0
+kdebug:fclose(0x55fe790b08b0) => 0
+><FONTMAP:tex-runtime/texmf-var/fonts/map/dvipdfmx/updmap/kanjix.mapkdebug:fopen(tex-runtime/texmf-var/fonts/map/dvipdfmx/updmap/kanjix.map, rb) => 0x55fe790b08b0
+kdebug:fclose(0x55fe790b08b0) => 0
+><FONTMAP:tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/map/dvipdfmx/ckx.mapkdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/map/dvipdfmx/ckx.map, rb) => 0x55fe790b08b0
+kdebug:fclose(0x55fe790b08b0) => 0
+>kdebug:fclose(0x55fe784a8a00) => 0
+kdebug:fopen(basics-zh.xdv, rb) => 0x55fe784a8a00
+DVI Comment:  XeTeX output 2026.12.13:2205
+basics-zh.xdv -> basics-zh.pdf
+kdebug:fopen(basics-zh.pdf, wb) => 0x55fe790b08b0
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/map/glyphlist/texglyphlist.txt, rb) => 0x55fe79bb6c50
+<AGL:texglyphlist.txtkdebug:fclose(0x55fe79bb6c50) => 0
+>kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/map/glyphlist/pdfglyphlist.txt, rb) => 0x55fe79bb6c50
+<AGL:pdfglyphlist.txtkdebug:fclose(0x55fe79bb6c50) => 0
+>kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/map/glyphlist/glyphlist.txt, rb) => 0x55fe79bb6c50
+<AGL:glyphlist.txtkdebug:fclose(0x55fe79bb6c50) => 0
+>kdebug:fopen(local/dvipdfmx.TjH8O2, wb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+[1<tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/[contact]:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79bb6c50
+<NATIVE-FONTMAP:tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf/0/H/65536/0/0>
+fontmap: tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf/0/H/65536/0/0 -> tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf(Identity-H)
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+(CID:TeXGyreCursor-Regular)
+pdf_font>> Type0 font "tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf" cmap_id=<Identity-H,0> font_id=<tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf/0/H/65536/0/0,1>.
+kdebug:fclose(0x55fe79bb6c50) => 0
+><tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/[contact]:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79bb6c50
+<NATIVE-FONTMAP:tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf/0/H/65536/0/0>
+fontmap: tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf/0/H/65536/0/0 -> tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf(Identity-H)
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+(CID:TeXGyrePagella-Bold)
+pdf_font>> Type0 font "tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf" cmap_id=<Identity-H,0> font_id=<tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf/0/H/65536/0/0,3>.
+kdebug:fclose(0x55fe79bb6c50) => 0
+><tex-runtime/texroot/usr/share/fonts/opentype/noto/[contact]:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79bb6c50
+<NATIVE-FONTMAP:tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc/2/H/65536/0/15729>
+fontmap: tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc/2/H/65536/0/15729 -> tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc(Identity-H)[bold:0.240005][index:2]
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+(CID:NotoSerifCJKjp-Regular)
+pdf_font>> Type0 font "tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc" cmap_id=<Identity-H,0> font_id=<tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc/2/H/65536/0/15729,5>.
+kdebug:fclose(0x55fe79bb6c50) => 0
+><tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/[contact]:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79bb6c50
+
+fontmap: tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf/0/H/65536/0/0 -> tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf(Identity-H)
+
+pdf_font>> Font "tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf/0/H/65536/0/0" (enc_id=0) found at id=1.
+kdebug:fclose(0x55fe79bb6c50) => 0
+><tex-runtime/texroot/usr/share/fonts/opentype/noto/[contact]:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79bb6c50
+<NATIVE-FONTMAP:tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc/2/H/65536/0/0>
+fontmap: tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc/2/H/65536/0/0 -> tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc(Identity-H)[index:2]
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+
+pdf_font>> Type0 font "tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc" cmap_id=<Identity-H,0> found at font_id=<tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc/2/H/65536/0/15729,5>.
+kdebug:fclose(0x55fe79bb6c50) => 0
+><tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/[contact]:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf, rb) => 0x55fe79bb6c50
+<NATIVE-FONTMAP:tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf/0/H/65536/0/0>
+fontmap: tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf/0/H/65536/0/0 -> tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf(Identity-H)
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+(CID:TeXGyrePagella-Regular)
+pdf_font>> Type0 font "tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf" cmap_id=<Identity-H,0> font_id=<tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf/0/H/65536/0/0,8>.
+kdebug:fclose(0x55fe79bb6c50) => 0
+><[contact]:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map, r) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi10.tfm, rb) => 0x55fe79bb6c50
+(TFM:cmmi10[tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi10.tfm]kdebug:fclose(0x55fe79bb6c50) => 0
+)
+fontmap: cmmi10 -> cmmi10.pfb
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+
+pdf_font>> Simple font "cmmi10.pfb" enc_id=<builtin,-1> font_id=<cmmi10,9>.
+><[contact]:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm, rb) => 0x55fe79bb6c50
+(TFM:cmsy10[tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm]kdebug:fclose(0x55fe79bb6c50) => 0
+)
+fontmap: cmsy10 -> cmsy10.pfb
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+
+pdf_font>> Simple font "cmsy10.pfb" enc_id=<builtin,-1> font_id=<cmsy10,10>.
+><tex-runtime/texroot/usr/share/fonts/opentype/noto/[contact]:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79bb6c50
+<NATIVE-FONTMAP:tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc/2/H/65536/0/13107>
+fontmap: tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc/2/H/65536/0/13107 -> tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc(Identity-H)[bold:0.199997][index:2]
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+
+pdf_font>> Type0 font "tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc" cmap_id=<Identity-H,0> found at font_id=<tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc/2/H/65536/0/15729,5>.
+kdebug:fclose(0x55fe79bb6c50) => 0
+><tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/[contact]:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79bb6c50
+
+fontmap: tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf/0/H/65536/0/0 -> tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf(Identity-H)
+
+pdf_font>> Font "tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf/0/H/65536/0/0" (enc_id=0) found at id=3.
+kdebug:fclose(0x55fe79bb6c50) => 0
+><[contact]:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr10.tfm, rb) => 0x55fe79bb6c50
+(TFM:cmr10[tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr10.tfm]kdebug:fclose(0x55fe79bb6c50) => 0
+)
+fontmap: cmr10 -> cmr10.pfb
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+
+pdf_font>> Simple font "cmr10.pfb" enc_id=<builtin,-1> font_id=<cmr10,12>.
+><[contact]:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr7.tfm, rb) => 0x55fe79bb6c50
+(TFM:cmr7[tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr7.tfm]kdebug:fclose(0x55fe79bb6c50) => 0
+)
+fontmap: cmr7 -> cmr7.pfb
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+
+pdf_font>> Simple font "cmr7.pfb" enc_id=<builtin,-1> font_id=<cmr7,13>.
+><[contact]:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi7.tfm, rb) => 0x55fe79bb6c50
+(TFM:cmmi7[tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi7.tfm]kdebug:fclose(0x55fe79bb6c50) => 0
+)
+fontmap: cmmi7 -> cmmi7.pfb
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+
+pdf_font>> Simple font "cmmi7.pfb" enc_id=<builtin,-1> font_id=<cmmi7,14>.
+><tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/[contact]:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf, rb) => 0x55fe79bb6c50
+<NATIVE-FONTMAP:tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf/0/H/65536/0/0>
+fontmap: tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf/0/H/65536/0/0 -> tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf(Identity-H)
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf, rb) => 0x55fe79cdf7a0
+kdebug:fclose(0x55fe79cdf7a0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf, rb) => 0x55fe79d41c80
+kdebug:fclose(0x55fe79d41c80) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf, rb) => 0x55fe79d41c80
+kdebug:fclose(0x55fe79d41c80) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf, rb) => 0x55fe79d41c80
+kdebug:fclose(0x55fe79d41c80) => 0
+(CID:TeXGyreHeros-Italic)
+pdf_font>> Type0 font "tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf" cmap_id=<Identity-H,0> font_id=<tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf/0/H/65536/0/0,16>.
+kdebug:fclose(0x55fe79bb6c50) => 0
+></usr/share/fonts/opentype/noto/[contact]:fopen(/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc, rb) => 0x55fe79bb6c50
+<NATIVE-FONTMAP:/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc/2/H/65536/0/0>
+fontmap: /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc/2/H/65536/0/0 -> /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc(Identity-H)[index:2]
+kdebug:fopen(/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc, rb) => 0x55fe79d41c80
+kdebug:fclose(0x55fe79d41c80) => 0
+kdebug:fopen(/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc, rb) => 0x55fe79d41c80
+kdebug:fclose(0x55fe79d41c80) => 0
+kdebug:fopen(/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc, rb) => 0x55fe79d41c80
+kdebug:fclose(0x55fe79d41c80) => 0
+kdebug:fopen(/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc, rb) => 0x55fe79d41c80
+kdebug:fclose(0x55fe79d41c80) => 0
+kdebug:fopen(/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc, rb) => 0x55fe79d41c80
+kdebug:fclose(0x55fe79d41c80) => 0
+(CID:NotoSansCJKjp-Regular)
+pdf_font>> Type0 font "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc" cmap_id=<Identity-H,0> font_id=</usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc/2/H/65536/0/0,18>.
+kdebug:fclose(0x55fe79bb6c50) => 0
+><tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/[contact]:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf, rb) => 0x55fe79bb6c50
+<NATIVE-FONTMAP:tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf/0/H/65536/0/0>
+fontmap: tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf/0/H/65536/0/0 -> tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf(Identity-H)
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf, rb) => 0x55fe79d41c80
+kdebug:fclose(0x55fe79d41c80) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf, rb) => 0x55fe79d41c80
+kdebug:fclose(0x55fe79d41c80) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf, rb) => 0x55fe79d41c80
+kdebug:fclose(0x55fe79d41c80) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf, rb) => 0x55fe79d41c80
+kdebug:fclose(0x55fe79d41c80) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf, rb) => 0x55fe79d41c80
+kdebug:fclose(0x55fe79d41c80) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf, rb) => 0x55fe79d41c80
+kdebug:fclose(0x55fe79d41c80) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf, rb) => 0x55fe79d41c80
+kdebug:fclose(0x55fe79d41c80) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf, rb) => 0x55fe79d41c80
+kdebug:fclose(0x55fe79d41c80) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf, rb) => 0x55fe79d41c80
+kdebug:fclose(0x55fe79d41c80) => 0
+(CID:TeXGyreHeros-Regular)
+pdf_font>> Type0 font "tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf" cmap_id=<Identity-H,0> font_id=<tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf/0/H/65536/0/0,20>.
+kdebug:fclose(0x55fe79bb6c50) => 0
+>][Type0]
+otf_cmap>> Creating ToUnicode CMap for "tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf"...
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+[Type0]
+otf_cmap>> Creating ToUnicode CMap for "tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf"...
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+[Type0]
+otf_cmap>> Creating ToUnicode CMap for "tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc"...
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+[Type0]
+otf_cmap>> Creating ToUnicode CMap for "tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf"...
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+(cmmi10.pfb[CMMI10][built-in][Type1]kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+[12 glyphs][1857 bytes])(cmsy10.pfb[CMSY10][built-in][Type1]kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb, rb) => 0x55fe79bb6c50
+kdebug:fclose(0x55fe79bb6c50) => 0
+[6 glyphs][1027 bytes])(cmr10.pfb[CMR10][built-in][Type1]kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb, rb) => 0x55fe79f502b0
+kdebug:fclose(0x55fe79f502b0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb, rb) => 0x55fe79f502b0
+kdebug:fclose(0x55fe79f502b0) => 0
+[12 glyphs][1420 bytes])(cmr7.pfb[CMR7][built-in][Type1]kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb, rb) => 0x55fe79f55cf0
+kdebug:fclose(0x55fe79f55cf0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb, rb) => 0x55fe79f55cf0
+kdebug:fclose(0x55fe79f55cf0) => 0
+[2 glyphs][347 bytes])(cmmi7.pfb[CMMI7][built-in][Type1]kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb, rb) => 0x55fe79f55cf0
+kdebug:fclose(0x55fe79f55cf0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb, rb) => 0x55fe79f55cf0
+kdebug:fclose(0x55fe79f55cf0) => 0
+[2 glyphs][485 bytes])[Type0]
+otf_cmap>> Creating ToUnicode CMap for "tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf"...
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf, rb) => 0x55fe79f55cf0
+kdebug:fclose(0x55fe79f55cf0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf, rb) => 0x55fe79f55cf0
+kdebug:fclose(0x55fe79f55cf0) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf, rb) => 0x55fe79f55cf0
+kdebug:fclose(0x55fe79f55cf0) => 0
+[Type0]
+otf_cmap>> Creating ToUnicode CMap for "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"...
+kdebug:fopen(/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc, rb) => 0x55fe79f48140
+kdebug:fclose(0x55fe79f48140) => 0
+kdebug:fopen(/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc, rb) => 0x55fe79f48140
+kdebug:fclose(0x55fe79f48140) => 0
+[Type0]
+otf_cmap>> Creating ToUnicode CMap for "tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf"...
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf, rb) => 0x55fe79cced40
+kdebug:fclose(0x55fe79cced40) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf, rb) => 0x55fe79cced40
+kdebug:fclose(0x55fe79cced40) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf, rb) => 0x55fe79cced40
+kdebug:fclose(0x55fe79cced40) => 0
+:tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf[TeXGyreCursor-Regular][CIDFontType0]kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79f90740
+kdebug:fclose(0x55fe79f90740) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf, rb) => 0x55fe79f90740
+kdebug:fclose(0x55fe79f90740) => 0
+[22 glyphs][2588 bytes]:tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf[TeXGyrePagella-Bold][CIDFontType0]kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79f90740
+kdebug:fclose(0x55fe79f90740) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-bold.otf, rb) => 0x55fe79f90740
+kdebug:fclose(0x55fe79f90740) => 0
+[11 glyphs][1514 bytes]:tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc[NotoSerifCJKjp-Regular][CIDFontType0]kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79f90740
+kdebug:fclose(0x55fe79f90740) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79f90740
+kdebug:fclose(0x55fe79f90740) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc, rb) => 0x55fe79f90740
+kdebug:fclose(0x55fe79f90740) => 0
+[191/65535 glyphs][49058 bytes]:tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf[TeXGyrePagella-Regular][CIDFontType0]kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf, rb) => 0x55fe79f90740
+kdebug:fclose(0x55fe79f90740) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf, rb) => 0x55fe79f90740
+kdebug:fclose(0x55fe79f90740) => 0
+[22 glyphs][3329 bytes]:tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf[TeXGyreHeros-Italic][CIDFontType0]kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf, rb) => 0x55fe79f90740
+kdebug:fclose(0x55fe79f90740) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-italic.otf, rb) => 0x55fe79f90740
+kdebug:fclose(0x55fe79f90740) => 0
+[9 glyphs][1171 bytes]:/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc[NotoSansCJKjp-Regular][CIDFontType0]kdebug:fopen(/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc, rb) => 0x55fe79f90740
+kdebug:fclose(0x55fe79f90740) => 0
+kdebug:fopen(/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc, rb) => 0x55fe79f90740
+kdebug:fclose(0x55fe79f90740) => 0
+kdebug:fopen(/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc, rb) => 0x55fe79f90740
+kdebug:fclose(0x55fe79f90740) => 0
+[9/65535 glyphs][2775 bytes]:tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf[TeXGyreHeros-Regular][CIDFontType0]kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf, rb) => 0x55fe79f90740
+kdebug:fclose(0x55fe79f90740) => 0
+kdebug:fopen(tex-runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf, rb) => 0x55fe79f90740
+kdebug:fclose(0x55fe79f90740) => 0
+[10 glyphs][1096 bytes]
+Compression saved 49100 bytes
+70783 bytes writtenkdebug:fclose(0x55fe790b08b0) => 0
+kdebug:fclose(0x55fe784a8a00) => 0
+

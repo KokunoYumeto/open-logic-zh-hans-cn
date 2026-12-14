@@ -54,22 +54,22 @@ $V_\beta$。
 
 \begin{proof}[证明]
 固定 $\alpha$。不失一般性，可以假设 $\phi$ 只使用 $\exists$、$\lnot$ 和
-$\land$（因为这三个联结词在表达上已经充分）。把 $\phi$ 的所有存在量词
-子公式的矩阵列为
-$\psi_1(\overline{v}_1,x),\ldots,\psi_k(\overline{v}_k,x)$。由
+$\land$（因为这三个联结词在表达上已经充分）。令 $\psi_1,\ldots,\psi_k$
+依复杂度枚举 $\phi$ 的所有子公式，使得
+$\psi_k=\phi$。由
 \olref{lemreflection}，存在 $\beta>\alpha$，使得对每个
 $1\leq i\leq k$ 和任意 $\overline{a}_i\in V_\beta$，都有：
 \begin{align}\label{reflectionnicelybehaved}
 	\exists x\psi_i(\overline{a}_i, x) \rightarrow 
 	(\exists x \in V_\beta) \psi_i(\overline{a}_i, x)\tag{*}
 \end{align}
-我们对复杂度作结构归纳，证明 $\phi$ 的每个子公式
-$\theta(\overline{a})$ 在任意 $\overline{a}\in V_\beta$ 上都满足
-$\theta(\overline{a})\leftrightarrow
-\theta^{V_\beta}(\overline{a})$。若 $\theta$ 是原子公式，结论显然成立；若
-$\theta$ 是满足该性质的子公式之否定或合取，双条件也立即保留。唯一需要
-处理的情形是量化。设
-$\theta(\overline{a}_i)=\exists x\psi_i(\overline{a}_i,x)$，其中
+我们对 $\psi_i$ 的复杂度作归纳，证明对任意 $\overline{a}_i\in V_\beta$，
+都有
+$\psi_i(\overline{a}_i)\leftrightarrow
+\psi_i^{V_\beta}(\overline{a}_i)$。若 $\psi_i$ 是原子公式，结论显然成立。
+这个双条件还表明，若 $\psi_i$ 是满足该性质的子公式之否定或合取，
+则 $\psi_i$ 本身也满足该性质。因此，唯一需要
+处理的情形是量化。固定
 $\overline{a}_i\in V_\beta$，则：
 \begin{align*}
 	(\exists x \psi_i(\overline{a}_i, x))^{V_\beta}
@@ -83,7 +83,7 @@ $\overline{a}_i\in V_\beta$，则：
 	\exists x \psi_i(\overline{a}_i, x)
 	&&\text{由 \eqref{reflectionnicelybehaved}}
 \end{align*}
-归纳至此完成；把 $\theta$ 取为 $\phi$ 即得结论。
+归纳至此完成；由 $\psi_k=\phi$ 即得结论。
 \end{proof}
 
 我们已经在 $\ZF$ 中证明了反射原理。这个证明基本遵循

@@ -1,0 +1,8 @@
+family	source	sha256	index	postscript	cff
+Noto Serif CJK SC	host/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc	5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d	2	NotoSerifCJKsc-Regular	NotoSerifCJKjp-Regular
+Noto Sans CJK SC	host/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc	b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a	2	NotoSansCJKsc-Regular	NotoSansCJKjp-Regular
+TeX Gyre Heros	runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-regular.otf	6ae1a09d5a940367b7aaaa91ee8bd8a2c333bfe193e7096e23f931357d62081f	0	TeXGyreHeros-Regular	TeXGyreHeros-Regular
+TeX Gyre Cursor	runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrecursor-regular.otf	0667deb48aa0e88be8f499c4d308e8b9116f290e7f969b0f5a34ee15c9644272	0	TeXGyreCursor-Regular	TeXGyreCursor-Regular
+TeX Gyre Pagella	runtime/texroot/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrepagella-regular.otf	44e64260716d8f2bbe412baa1ee99b7c995190ac4573177c24def0b9200438c7	0	TeXGyrePagella-Regular	TeXGyrePagella-Regular
+Noto Serif CJK SC:style=Bold	host/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc	1505ee3b9c0890fae6302ee0e9c6fd74d690f4a55a6ace1d9944f3f6352d622d	2	NotoSerifCJKsc-Bold	NotoSerifCJKjp-Bold
+Noto Sans CJK SC:style=Bold	host/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc	faa5f3656a78b2e2d450d27fe8382c778bc2b6bb5ea29c986664a6a435056ceb	2	NotoSansCJKsc-Bold	NotoSansCJKjp-Bold

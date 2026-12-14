@@ -1,0 +1,107 @@
+E73 57-60 55-57 The first evaluation uses the subscripted model chosen in the definition, following the consistency alternative.
+E73 61 58 The negative evaluation at the second named world keeps the same model subscript.
+E572 60-61 49-50 The induction list considers the empty throw separately before the single-die claim.
+E572 65-68 54-55 The empty throw is justified by its unique sum before the distinct proof by inspecting a die.
+E572 82-85 65-67 The parenthetical observation about rolling no initial dice extends the same zero convention to the inductive construction.
+E1062 34 28 The theorem label now describes failure of compactness, separating it from undecidability.
+E1063 55-59 51-54 A positive upper bound on all relevant indices of the chosen finite subset works even when there are no lower-bound sentences.
+E1068 21-26 21-31 The infinitude condition requires both closure under the function and injectivity restricted to the chosen set.
+E1069 32-37 37-47 The countability definition permits the empty set and limits the equality conclusion to closed subsets of the given set.
+E1070 52-57 59-68 The next cardinal requires uncountability, with all uncountable subsets equinumerous with the whole.
+E1188 54 46 The closure lemma explicitly takes a self-map of the underlying set.
+E1235 106 94 A distinct alternative-reduction label preserves both exercise targets.
+E99 28-31 27-29 The quantifier rule uses the project's truth constant in both premise and conclusion.
+E107 135 161-162 The second derivability premise has a finite support of its own.
+E108 138-140 165-167 In the derivation the second assumption uses the second support and the result uses their union.
+E238 46 38-39 The argument list starts at zero and ends immediately before the arity.
+E241 184-185 163-164 Strong induction uses the last index of the formation sequence.
+E425 31-36 56-70 The truth induction is proved for the filtration, including both directions for implication and the resulting countermodel.
+E1162 177-178 147 The completeness statement explicitly interprets the sequences as equivalence classes. It retains the nonemptiness already present in English.
+E14 35-37 31-32 The construction target allows failure by an undefined index as well as by a noncharacteristic function.
+E33 72-75 67-68 The definition requires the test to return zero for definedness. The incorrect parenthetical restriction on the test itself is omitted.
+E53 20-22 17-18 The constant multiplier has subscript two as in the display.
+E54 47-48 42 The definition drops the separate non-index disjunct.
+E54 69 61 Definedness of the diagonal function now depends on the corresponding undefined computation alone.
+E54 81-84 71-73 The zero branch removes the purported non-index alternative while retaining the accepted second test.
+E67 43-47 35-37 The recursion uses levels up to each indicated distance in the base and the step.
+E564 54-55 54-55 The coincidence theorem states the common four-connective fragment explicitly, without the falsity constant.
+E1246 85-87 73-75 A run may be finite or infinite. The transition condition is imposed only when the following term exists.
+E284 128 108 The true universal premise names the same matrix as the instance.
+E284 136 115 The false universal premise names the matrix used in the witness extension.
+E284 140 119 The countermodel condition uses the same false universal.
+E284 144 123 The appeal to quantified satisfaction uses that universal.
+E284 145 124 The assignment witnesses failure of the same matrix.
+E1241 75 63 The upper loop of the initial diagram has its endpoint at the initial state.
+E1241 98 84 The upper loop in the next diagram also returns to its start.
+E1241 128 112 In the combined diagram the first loop stays at the first state.
+E1250 67 58 The lower edge returns to the same state in the numerical adder.
+E1258 56 50 The upper edge of the unary-number adder is a self-loop.
+E983 43-44 41-42 The maximum includes zero, defined even if the set of redex ranks is empty.
+E1003 98-99 96-97 The substitution replaces the free occurrences of the selected branch variable by the injected term.
+E320 127-128 127-128 The reflexivity code requires a closed term in the numeric test as well as in the description.
+E320 122-129 129-130 The truth branch adds the empty-antecedent truth sequent to the initial test when its tag is on.
+E320 122-129 131-132 The falsity branch adds its dual with empty succedent under the matching tag.
+E320 118-122 134-135 The verbal description states the two additional initial alternatives under their respective tags.
+E333 292-294 288-290 The first component stores arity. The immediate subderivations thus begin at the next component.
+E534 75-76 71-72 Nonoccurrence of the substituted variable descends from the original abstraction to its body. This is a separate assertion from freshness of the binder for the argument.
+E76 9 9 The file identifier uses the counterfactual part code in the spherical semantics section.
+E85 9 9 The truth and falsity discussion uses the same part code as its parent chapter.
+E189 90-93 76-78 The existential elimination label uses the project's logical quantifier macro. The verification of its side conditions is a separate change.
+E341 145 142-143 In the first exercise statement the antecedent and consequent name the theory in its designated style.
+E341 146 144 The internalized implication uses the styled theory at the turnstile.
+E341 147 145-146 The two external derivability claims in the converse both name the theory consistently.
+E341 148 147 The last proposed reflection principle carries the same theory macro.
+E346 66-67 63-64 The theory from which the Rosser sentence is purportedly derived has its theory designation.
+E350 102 104 The consistency predicate takes the designated theory itself as argument.
+E351 281-282 230-231 The formula represents the relation relative to the named premise set.
+E382 34-38 32-34 The uniqueness implication under the universal quantifier is expressly derivable in the arithmetic theory.
+E393 258 230 The whole matrix is a single argument to the bounded existential macro.
+E394 289-290 256-257 The existential binder and matrix use both optional arguments. The matrix has its own schematic letter throughout the proof.
+E402 75 65 The satisfaction predicate for true arithmetic names the standard structure.
+E406 32-34 27-28 The interpretation of each arithmetic axiom is provable in the set theory.
+E408 40-42 37-39 Standard truth of the axioms and hence of their consequences justifies the inference to a witness.
+E413 179 162 Explicit grouping keeps both negations inside the consequent of the axiom.
+E415 19-20 18-19 The arrow from formulas to propositions specifies the function, as distinct from a single value.
+E421 74-79 63-65 Inclusion between propositions allows equality in the entailment criterion.
+E421 88-93 80-82 The greatest open set for the conditional likewise uses weak inclusion.
+E436 62-64 59-61 The second premise case continues to satisfaction of the disjunction and the required entailment.
+E1094 84-96 91-94 An initial segment with finite maximum lies inside a finite square, which also bounds its cardinal below the infinite cardinal.
+E463 35-36 39-41 The eta case in the parallel reduction argument uses the free-variable operator.
+E468 58-62 47-51 Both endpoints of the two finite chains are identified with the letters used at the end of the grid proof.
+E470 28-29 26-27 The binder occurrence restriction in the eta rule uses the free-variable operator.
+E470 55-56 53-54 Complete development of the abstraction uses the same operator in its condition.
+E470 70-71 68-69 The parallel contraction proof applies the free-variable operator to the original body.
+E470 86-89 90 The later case uses the operator when naming the body of the abstraction by the letter P.
+E505 62-63 49-50 The declared function is explicitly partial, with the defined and undefined cases preserved.
+E511 45 42 The seed pair consists of two Church numerals.
+E511 46 43 The result at zero is written with the same two numerals.
+E520 125 113 The positive membership case uses the free-variable operator for the original body.
+E520 134 122 The negative membership case also uses that operator.
+E527 9 9 The beta section identifier reflects its location in syntax.
+E530 23 21 The rule for eta contraction uses the free variables of its function.
+E530 53 48 The extensionality condition applies the operator to the entire application.
+E530 71 63 The proof names the extensionality rule by its macro.
+E530 81-84 72 The equivalence notation takes the rule macro in its index.
+E530 81-84 73 The concluding application again excludes the variable from the free variables of the function.
+E536 163-165 158-160 The binder differs from the substituted variable as well as the replacing one.
+E538 41-42 34 The definition uses the free-variable operator for both class and representative.
+E538 45-46 37 The argument for independence uses it for both representatives.
+E538 76 63 The substitution restriction uses it for the replacing term.
+E556 71-74 87-92 The consequence inclusion is restricted to premises and conclusion in the common four-connective language.
+E568 136 165-166 The comparison exercise uses the common fragment so the extra unary operation is excluded.
+E568 139-140 169-170 The tautology comparison preceding paraconsistency stays within that fragment.
+E775 154 142 The caption identifies the valid and the invalid schemas without the editorial question.
+E859 396-397 359-361 Variables do not alter the nonlogical vocabulary. Only the constant case requires the following distinction.
+E972 126-129 122-123 The formula in the decomposition of the succedent keeps its search index.
+E972 126-129 124-125 The conjunction in the conclusion of the inference keeps that same index.
+E974 109-110 98-100 The displayed existential in the description is indexed as it is in the rule.
+E1047 123-124 123 The explanatory list names all four context sequences, including the last succedent sequence.
+E462 35-39 43-44 The remaining induction cases invoke the earlier parallel reduction lemma after treating eta.
+E492 27-30 25-26 The numerical normalization claim uses the multivariate representative at the successor, preserving the accepted index.
+E492 38-40 36 The original multivariate function is recovered by applying the unary result to the extra tuple.
+E503 56 46 The numerical agreement formula puts the prime outside the factorial function name.
+E503 109-110 94-95 The same prime convention identifies the operator whose fixed point represents the factorial.
+E503 139 124 The concluding generalization uses the primed function consistently.
+E513 26-29 22-23 The reduction exposes the outer contraction which can discard its undefined argument.
+E968 69-71 61-63 Both occurrences in the atomic satisfaction equivalence use the arity of the relation.
+E1020 60-61 49-50 The first multiplicity is itself set as a mathematical variable.

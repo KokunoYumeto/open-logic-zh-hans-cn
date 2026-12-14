@@ -1,0 +1,2 @@
+edition	job	stage	channel	pdf_sha256	converter_sha256	embedded_subsets
+zh-Hans	debug	sans-control	native	15cd4dd42be5b63339e81fba3a6cc598955dc0c1fd4890e0c28af86912f34ecc	b4c01426d3f03f9e2b23a1975737fade156e011715fb44985ac746648cba8e15	6

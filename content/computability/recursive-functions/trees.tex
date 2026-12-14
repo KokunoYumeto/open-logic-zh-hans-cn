@@ -37,11 +37,11 @@ $\tuple{2,\tuple{0,l_2},\tuple{0,l_3},l_1}$。
   每棵子树的所有直接子树所成的序列拼接起来。
 
   为列出后一个序列，注意：若 $f(x)$ 是返回序列编码的原始递归函数，则
-  拼接 $s$ 的前 $k$ 个元素对应的各个 $f$ 值所得的函数 $g_f(s,k)$ 也是
+  $g_f(s,k)=f((s)_0)\concat\dots\concat f((s)_k)$ 也是
   原始递归的：
     \begin{align*}
-      g_f(s,0) & = \emptyseq\\
-      g_f(s,k+1) & = g_f(s,k) \concat f((s)_k).
+      g(s,0) & = f((s)_0)\\
+      g(s,k+1) & = g(s,k)\concat f((s)_{k+1})
     \end{align*}
     例如，若 $s$ 是树的序列，则
     $h(s)=g_{\fn{ISubtrees}}(s,\len{s})$ 给出~$s$ 中各树的全部直接子树

@@ -1,0 +1,171 @@
+275 The definition avoids presupposing ordinary sentence formation and allows infinitely long conjunctions or disjunctions.
+276 The inclusion of first-order logic follows by induction, with a single modal expression of possibility in the Chinese text.
+277 The introductory section of the Lindström chapter has the model theory part identifier.
+278 The Lindström proof header now agrees with its model theory placement.
+279 The Löwenheim–Skolem property section is filed under model theory in its comment.
+280 The editorial note says Andy Arana plans to work on this part and retains the issue reference.
+281 The Peano arithmetic models section belongs to model theory in the header.
+282 The third consequence ends the quantified trichotomy with a single closing parenthesis after equality.
+283 The source header correctly identifies the section on models of Robinson arithmetic.
+284 The plural nonstandard structures mentioned are models of true arithmetic.
+285 The sum explanation closes before the product symbol is introduced.
+286 The reductio supposes the structure is standard and still contains a nonstandard element.
+287 The interpretations of addition, multiplication and order are determined together.
+288 The metadata identifies the Löwenheim–Skolem section in second-order metatheory.
+289 The cardinalities section header names the second-order set theory chapter.
+290 The comparing sets file uses the full set theory chapter identifier.
+291 The chapter introduction has the same second-order logic and set theory path.
+292 The continuum power header records the full name of its set theory chapter.
+293 One binary relation simulates quantification over collections of subsets.
+294 Parentheses put both sides of the relational biconditional inside the innermost universal quantifier.
+295 The object variable has identical braced formatting in the positive and negative predicate occurrences.
+296 The singular sentence macro plus its plural suffix appears in the clause on sentences without nonlogical symbols.
+297 The editorial note identifies several subtleties of substitution for second-order variables.
+298 Chinese relates infinite cardinals to the power-set operation in the warning about exponentiation.
+299 The question asks how to regard truth given independence, then describes ensuing research.
+300 The strict inequality after the proof cites the Cantor corollary at Chinese line 70. The earlier upper-bound lemma is a separate reference.
+301 Tristram has 364 unrecorded days after a year, with the unit stated once.
+302 Both transfinite operations share the assertion of simplicity.
+303 The usefulness of representing well-orders motivates introduction of the ordinals.
+304 The tangent argument closes the subtraction and the outer argument exactly once each.
+305 Two questions about the axiom of choice are introduced together.
+306 Each possible collection of earlier sets is taken singly in the stage argument.
+307 The comparison expressly distinguishes work in two and three dimensions.
+308 The commented comparison of the ordinal and its successor has paired math delimiters.
+309 The chapter source annotation identifies ordinals.
+310 The impossibility is relative to the axioms introduced so far.
+311 The two principles are presented as instances of a broader principle.
+312 The commented Separation equivalence closes both the inner conjunction and outer biconditional.
+313 The difficulty goes beyond earlier silence about limitation of size.
+314 The witness conditional ends at the argument list of its consequent, without a further parenthesis.
+315 The Chinese uses one comparative for understanding the height forced by Replacement.
+316 The successor and limit notions lead directly to the displayed hierarchy definition.
+317 The footnote points to arithmetic by induction for all three operations.
+318 Both commented references, to ordinal members and the stage properties, have the set theory part prefix.
+319 The passage speaks of giving a definition by transfinite recursion.
+320 Russell is the agent formulating the paradox about Frege’s system.
+321 The vicious-circle quotation cites pages 39–40 of Whitehead and Russell.
+322 The historical chapter bears the source identifier story.
+323 The passage concerns excluding urelements generally from set theory.
+324 The commented reverse direction concludes membership in the uppercase set.
+325 The transition explicitly points to the significance of the convention for numbers.
+326 The later of the two stages is named once before the availability conclusion.
+327 The cumulative iterative conception directly motivates Separation.
+328 The comparison with naive comprehension says Separation avoids Russell’s paradox.
+329 The passage spells Shoenfield correctly and describes the process of forming sets.
+330 The names are said to be chosen for their usefulness.
+331 The bisimulation metadata identifies the singular applied modal logic part.
+332 The epistemic chapter driver specifies the matching applied modal logic part name.
+333 The epistemic logic driver invokes its chapter closing hook.
+334 The epistemic introduction uses the current applied modal part identifier.
+335 Jaakko Hintikka is named correctly and accessibility is the single relation representing epistemic possibility.
+336 The epistemic language file names its applied modal parent precisely.
+337 The list identifies a denumerably infinite set of propositional variables.
+338 The header links epistemic accessibility to the applied modal logic part.
+339 A Chinese topic introduction leads directly into the properties characterized by modal formulas.
+340 The contested principles include closure and both forms of introspection.
+341 The public announcement language header identifies its own section and the singular applied modal part.
+342 The description of dynamic epistemic logic refers to agents’ changing knowledge.
+343 The announcement vocabulary includes a countably infinite stock of propositional variables.
+344 The intended reading of a truthful announcement has a matching closing Chinese quotation mark.
+345 The announcement semantics header has the applied modal logic part key.
+346 The vacuous truth example uses the formula marker for both the announcement and its scope.
+347 The relational models header points to applied modal logic.
+348 Truth at a world is filed under the epistemic chapter of the singular applied modal part.
+349 The additional temporal operators share the corrected part name in the header.
+350 The Chinese future wording marks the endpoint of the interval in the reading of until. The main condition continues up to that point.
+351 The temporal introduction names the same applied modal logic part as its chapter.
+352 Paired Chinese quotation marks surround both Beezie sentences and the example about tomorrow’s shopping.
+353 The commitments are built into the choice of temporal models and frames.
+354 The possible histories source header records the applied modal parent.
+355 The temporal accessibility header has the singular applied modal part name.
+356 Both the applied modal part and the specific semantics section for temporal logic are identified.
+357 The formation rule uses the future operator command alongside the other three temporal operators.
+358 The temporal chapter driver uses the corrected applied modal part metadata.
+359 The histories import is followed by the chapter end hook.
+360 The parenthetical name for a subjunctive conditional closes before the contrast with indicative forms.
+361 The question of which logic applies is embedded in the statement that the issue remains disputed.
+362 The text says students learn to symbolize conditionals in introductory logic.
+363 Lewis objects to the material reading of the English conditional.
+364 The tautology is introduced directly as another example before the newspaper sentences.
+365 The false antecedent and true consequent examples share both possibilities of truth value.
+366 The section identifier names contraposition.
+367 The sphere models file belongs to the counterfactuals part.
+368 Worlds in the larger sphere outside the smaller one are described as farther away.
+369 The quotation gives both Russian-birth counterfactuals with a single birth condition in each.
+370 The truth and falsity discussion uses the counterfactuals part key.
+371 The set of propositional axioms is defined by listing all formulas of the given forms.
+372 The negation clause describes a construction as a function leading to absurdity.
+373 The codomain of the conjunction construction explicitly uses the formula marker.
+374 Constructive reasoning loads the section template, the three-part file identifier and the localized section command.
+375 The pair forms a construction of the conjunction of the two premises.
+376 The world satisfies the formula exactly on membership in its proposition, using the satisfaction macro.
+377 The definition describes the concatenation of both sequences.
+378 The proof introduces prime formula sets as the concept it will use.
+379 The consequence of satisfying the assumptions is satisfaction of the last formula alone at that world.
+380 The first case keeps the world argument inside the satisfaction formula and unions with a singleton.
+381 Chinese states directly that the tuple delimiters are omitted when writing prefixes.
+382 The assumption rules match ordinary tableaux except for the common initial prefix.
+383 The Gödel header gives both its own section key and the infinite-valued chapter.
+384 The two outcomes of negation are bare numerals inside the cases environment.
+385 The infinite-valued chapter driver carries its own chapter identifier.
+386 The Łukasiewicz section in this directory names the infinite-valued chapter.
+387 The qualified reference uses the same three codes as the local file identifier, targeting the inconsistency proposition in this section.
+388 The propositional rules section carries the many-valued part key.
+389 The rules and proofs header identifies many-valued logic as the parent part.
+390 Chinese places the alternative marker before the default sequent value.
+391 The sequent calculus chapter driver names that chapter in its metadata.
+392 The structural rules header has the singular many-valued logic part path.
+393 Both truth constant tag branches have their arguments and the sentence ends after the last branch.
+394 In the list of connectives a Chinese separator follows the zero-place constant and the final binary entry completes the list.
+395 The semantic components collectively support the definitions of tautology, consequence and satisfiability.
+396 The introduction describes designated values as playing the role of truth.
+397 A matrix includes the truth functions of all the connectives.
+398 The induction clause for negation treats the operand as a formula.
+399 Kleene’s motivation takes truth values as outcomes of computation.
+400 The disjunction case follows the conjunction discussion without an intervening determiner.
+401 Chinese integrates the two determined truth values directly into the sentence, so no unmatched parenthesis arises.
+402 Łukasiewicz is described as having no difficulty giving up the two principles.
+403 The first exercise has matching parentheses around the contradictory antecedent and ends at the consequent.
+404 The transition explains how derived rules help establish derivability claims.
+405 The boxed conjunction line closes both inner groups and the rewriting result uses the new formula in the substitution.
+406 Necessitation is defined for a single premise formula.
+407 + The scope of the nested implication in line six is restored, and the next two conclusions use the same groupings as the accepted derivation.
+408 The opening cross-reference points to the proof section under the proof systems chapter.
+409 The rule label directly precedes the emphasized name in the same item.
+410 The statement about validity in an arbitrary class covers tautological instances generally.
+411 The closing parenthesis is Chinese punctuation after the valuation symbol.
+412 The reverse modal step cites the box and diamond equivalence lemma.
+413 The proof completion exercise includes the correctly capitalized conjunction tag.
+414 The filtration chapter driver specifies the normal modal logic part.
+415 Chinese makes the relation count an independent clause after identifying the power set, with no open parenthesis to close.
+416 The example of an empty valuation closes its parenthesis outside the displayed value.
+417 The equivalence section for the fifth modal system is under frame definability.
+418 The first-order frame discussion has the definability chapter key.
+419 The frames section names frame definability as its chapter.
+420 The introductory section header identifies the frame definability chapter.
+421 Accessibility properties are filed under frame definability in this header.
+422 Both the chapter and the second-order definability section use their current path names.
+423 The biconditional translation closes its formula before punctuation and the case and tag braces.
+424 The predicted agreement between modal and translated satisfaction is described as unsurprising.
+425 The retained source comment identifies the branch with only diamond primitive.
+426 The hypothetical rule allowing multiple formulas follows a statement of the single-formula restriction.
+427 The possibility claim is the conditional clause of the historical observation about conjunction.
+428 Chinese gives the entire disjunction as the standalone abbreviation for a conditional. The redundant outer pair is omitted together, preserving scope.
+429 The substitution case for the biconditional is guarded by its own primitive tag.
+430 The induction clause for negation appears under the primitive negation tag.
+431 An open branch supplies the model’s worlds through its prefixes.
+432 The nonvalidity statement and the countermodel conclusion use the same formula token.
+433 The completeness proof explicitly supplies a model for the original prefixed formulas.
+434 A single set of signed starting formulas is described as unsatisfiable.
+435 The conditional diamond branch supplies its empty alternative. The following sentence introduces prefixes directly.
+436 The evaluation map is applied to the whole extended prefix in the false diamond argument.
+437 The tableau assumption rules share the initial prefix by convention.
+438 The explanation states the requirement for a previously used prefix once and illustrates the danger of dropping it.
+439 Universal accessibility removes the need to record the extra information and leaves positive integer prefixes.
+440 The satisfiability definition is extended to modal models and prefixes.
+441 The branching case asks for at least one satisfiable result of a split.
+442 The false box argument uses the modal model and satisfaction commands with the prefix interpretation.
+443 The true diamond argument likewise uses modal satisfaction of the signed set relative to an interpretation.
+444 The modal tableaux chapter driver uses its own tableaux identifier.
+445 The theorem attributes the Church–Rosser property to the specified reduction.

@@ -1,0 +1,124 @@
+01 25-27 23 The chosen constant is tested against a finite support for the derivation.
+01 25-27 25-26 The universal step requires absence of the constant from the matrix as well.
+01 28-30 27-28 The existential step imposes the parallel restriction on its matrix.
+02 19-20 19-21 The support is made finite and eigenconstants renamed before adjoining the extra premise.
+03 31 31-32 The freshness list includes the matrix of the quantified consequent.
+04 71-72 65-66 The concluding conditional is classified as a formula in the identity case.
+04 75-78 68-72 The text directs the other inference cases to the quantifier proof and excludes them from the immediate cases.
+05 39 38 Reflexivity is asserted for closed terms.
+05 43-44 42-43 The identity transfer proposition assumes two closed terms.
+06 28-30 28-30 Derivability uses a finite supporting subset. The language can be expanded finitely to make constants fresh for that subset.
+07 59-60 57-60 The first-order monotonicity argument reuses the same finite subset of the larger premise set.
+08 70 75-78 Before concatenation the derivations are copied and their quantifier constants freshened over the union of the chosen supports.
+09 82 84 The indexed premise has a formula token and its justification comes from the matching line of the first derivation.
+10 127-128 125-126 The finite support comprises actual premise steps while other lines may use any inference rule.
+11 29-31 29-31 The truth axiom and modus ponens discharge the antecedent of the universal conditional.
+11 34-36 35-36 The following two quantifier instances are for arbitrary closed terms.
+12 18-19 17-23 The separate classical presentation lists the tautologies, quantifier axioms, universal closures and the primitive existential case.
+12 18-19 24-27 The note states the sole inference rule and distinguishes this presentation from the earlier quantifier rules.
+13 76-82 99-105 The proof starts with the unnegated premise and derives its negation in four lines.
+13 85 108 The first finite subset carries its zero subscript in the next hypothesis.
+14 124 149 The last line of the projection derives the first conjunct.
+15 - - The version with two finite supports from E107 is used instead of choosing one common subset.
+16 - - E108 supplies the second support in the derivation, making the final union meaningful without deleting it.
+17 197-198 237 The substitution proof tests the individual indexed axiom.
+18 226 267 The opening assumption replaces the constant rather than a different variable.
+19 17 16-17 Each matrix is restricted to its indicated free variable and the chosen constant is absent from both.
+20 29 31 The first conditional is chained with conjunction introduction and then combined via the second implication axiom and two inferences.
+21 - - The second occurrence still spells out MP in text, matching the original expression.
+22 85-87 76-78 The rules discussion specifies finite support and fresh constants in a finite extension.
+23 56-57 48-50 The first-order soundness statement explicitly concerns sentences.
+23 59-61 53-57 Free variables are replaced by distinct fresh names on a finite derivation and interpreted by expansion of the original model.
+24 68 63 A last axiom or premise is dealt with directly even after earlier inferences.
+25 122 111 The validity corollary includes the sentence condition.
+25 127 116 The consistency corollary specifies a satisfiable set of sentences.
+26 19 17 An inference with no premises may itself conclude the first line of a derivation.
+27 28-30 26-27 The top nodes may be justified without premises and each assumption must be accounted for along its own branch.
+27 31-35 29-30 The conditions on discharge and eigenvariables are part of correct rule application.
+27 36-37 32 Remaining assumptions belong to the allowed set.
+28 66 64 Three distinct fresh names are chosen outside both premise and matrix.
+29 113 112 Classical falsity elimination yields the formula itself without asserting positivity.
+30 39-40 33-34 The existential premise contains the negated matrix. Its eigenconstant is excluded from the conclusion, matrix and remaining assumptions.
+31 92 77-78 The verification separately considers existential premise, conclusion and still open assumptions.
+32 115-116 95-96 A new constant distinct from the fixed one is chosen outside both original hypotheses and the proposed conclusion.
+33 67 56-57 The main operator is identified in the conclusion.
+34 117-119 100 The second missing subderivation is placed at the right.
+35 58-61 54-55 The two distinct restrictions on the quantifier inferences are called eigenvariable conditions.
+36 100 86 The existential elimination label identifies the assumption it discharges.
+37 20 15-17 Truth and the biconditional are supplied as abbreviations to expand recursively.
+37 20-23 21-23 The classical falsity rule is included in the list that can discharge an assumption.
+37 27-28 27 A conclusion reached without premises is excluded from the definition of an assumption.
+37 31-33 30-31 Leaves may also be nullary conclusions and the predecessors are sentences.
+38 45 42 Interchanging the two terms proves soundness of the companion identity rule.
+39 98 80 The propositional case chooses a valuation and the first-order case a structure.
+40 191 162 The argument cites both satisfaction definitions under assignments.
+41 212 182 Negation elimination is among the cases named for verification.
+42 15-16 15-16 The description now refers to derivation systems, with the following pronoun plural.
+43 48-49 40-41 Each sentence used as a premise belongs to the given set. The proof need not use every member.
+44 25-27 20-21 Many rules are introductions or eliminations, with quantifiers named only under the first-order tag.
+45 19 18 The right side finishes with the index chosen for that sequence.
+46 24-26 22-24 Branch extensions require complete applications, with separate premise counts for cut and identity.
+46 31-33 28-30 The immediate-subformula description applies to connectives. Quantifiers contribute substitution instances.
+46 37-38 33-34 The branching rule bears the false conjunction sign alone.
+47 57-58 50-51 Both children cite true conjunction on line two of the tableau.
+48 80-81 70-71 The object sought is a valuation in the propositional setting.
+48 83 73 An open branch also yields a valuation under that tag.
+49 29-31 26-27 The complete ordered predecessor list and the conclusion must form one legal inference, including variable restrictions.
+50 11 10 The editorial heading names sequent calculus as the subject.
+51 51-54 49-52 The direct argument picks a finite witness and keeps its antecedent under negation left.
+51 56-58 54-57 For the converse, weakening and exchange place the negation first in a finite witness. The conclusion gives provability from the original set.
+51 65-67 64-66 The right premise of cut and the result both retain the finite antecedent.
+52 50 48-52 Left weakening and exchange put the first axiom into the required order.
+52 51 53-55 The second premise receives left weakening so that both antecedents agree.
+53 26 21 Both quantifier rules use one constant absent from the matrix.
+54 107 93 The hint describes right contraction as useful for these quantifier exercises.
+55 86 74 The first exchange swaps antecedent occurrences and bears the left label.
+56 104 91 The following tree repeats the swap on the left.
+57 125 111 The third occurrence of the permutation is marked exchange left.
+58 147 132 The completed derivation retains that left exchange justification.
+59 177-179 158-159 Each alternative starting sequent negates both disjuncts.
+60 340 315 The propositional exercise hint recommends contraction without asserting necessity.
+61 15 17-18 The biconditional is an abbreviation for a conjunction of conditionals, recursively expanded before sequent inference.
+62 14 15 The chapter description switches between first-order and propositional logic according to the tag.
+63 23 22 The opening case specifies the first equality rule.
+64 42 39 The concluding sentence swaps the two terms to handle the second rule.
+65 98 88 The antecedent in the weakening argument depends on which side gains a formula.
+66 26 23-25 Tableau construction starts with a nonempty branch and adds all conclusions of every selected rule.
+66 30-32 29-31 A branch supplies the requisite premises, with exceptions and counts for cut and identity.
+66 34-36 33-36 The closure conditions include false truth and true falsity under their respective tags.
+66 43-46 43-44 The example restricts the initial set to finite nonempty sets and allows all stated closing configurations.
+66 49-51 46-47 The application is located by the chosen occurrence including its sign.
+67 80-81 73-74 The example identifies one applicable negation step without claiming there is only one possible application.
+68 69 66 The second premise instantiates the matrix at the first term.
+69 89 84 The identity premise uses the same pair of term names as the surrounding account.
+70 105 98 The listed sentences belong individually to the premise set.
+71 124-125 117-120 Renaming eigenconstants before attachment preserves both original assumptions and rule applications.
+72 15 15-16 Recursive expansion of the biconditional precedes application of tableau rules.
+73 25-26 23-24 The second finite subset has its own final index, as in the following display.
+73 33 31-34 The fresh constants avoid the combined assumptions and cut formula before the tableaux are combined.
+74 59-72 57-62 The reverse argument cuts on the negation, attaching the given tree on one branch and closing the other by false negation.
+75 92 80-81 True negation is applied to the positively signed negated sentence.
+75 94-95 82 The moved first justification points two lines past the original assumption count.
+76 128 107-109 The first-order qualification protects both attachments by uniform freshening.
+76 128-147 115-120 The right branch cuts again, carrying the second tree intact on one side and using complementary signs to close the other.
+77 43-44 42-43 The first conjunction tree passes the sign and formula as separate arguments at both children.
+78 53-54 52-53 The repeated conjunction tree uses the same two-argument syntax before closure.
+79 40-41 36-37 The first witness is fresh throughout the actual branch, including the matrix.
+80 115-116 110-111 Witness choice takes account of all three represented formulas and the named constant in the assumptions.
+81 260-261 249-250 Both newly chosen constants must be absent from the assumptions.
+82 281 269 The closure instruction pairs the first line with the fourth.
+83 16 15 The introductory description allows truth or falsity under a valuation for propositional logic.
+84 31 28 The reading of negative signs likewise permits valuations.
+84 32-36 30-32 Rule premises are taken from the branch, including the two required for identity substitution.
+85 45 38-40 Each enabled truth constant supplies an additional closing pattern with the inappropriate sign.
+86 55 48 The negatively signed sentence is the sole assumption of the specified closed tableau.
+86 57 50 The resulting truth claim quantifies over valuations when first-order language is disabled.
+87 14-15 14-15 Soundness is formulated as unsatisfiability of a signed set admitting a closed tableau.
+88 31 28 The substituted result carries the positive sign used in the contradiction.
+89 36 28 The semantic definition names valuations under the propositional configuration.
+89 37 29 The corresponding impossibility of satisfying every assumption uses that same choice of semantic object.
+90 69-71 58-62 Each way of closing a branch is excluded semantically, including the two truth-constant cases.
+91 83 69-70 Selection of a principal signed formula exempts cut.
+92 - - The universal-rule cases retain the English matrix letter through the instantiated formulas.
+93 - - The extension argument continues with the same original matrix letter even after changing the assignment.
+94 15 17 The editorial instruction correctly associates the control tag with tableaux.

@@ -1,0 +1,669 @@
+id	edition	file	english_location	edition_location	case	english	before	after	reason
+zh-Hans-limit	zh-Hans	content/set-theory/replacement/limofsize.tex	17-23	15-17	changed hypothesis and missing footnote	"$\funimage{\tau}{A} = \Setabs{\tau(x)}{x \in A}$ using Replacement;
+then $\tau$ yields a surjection from $A$ to
+$\funimage{\tau}{A}$;\footnote{In the presence of Well-Ordering, it
+follows from this that $\cardle{\funimage{\tau}{A}}{A}$.} so if the
+!!{element}s of $A$
+were not too numerous to form a set, their images are not too numerous
+to form $\funimage{\tau}{A}$. "	"映射
+$x\mapsto\tau(x)$ 把 $A$ 满射到 $\funimage{\tau}{A}$（特别地，若 $A$
+可良序化（well-orderable），则 $\cardle{\funimage{\tau}{A}}{A}$）。"	"于是 $\tau$ 给出从 $A$ 到
+$\funimage{\tau}{A}$ 的满射。\footnote{在良序原则成立的条件下，由此可得
+$\cardle{\funimage{\tau}{A}}{A}$。}"	The parenthesis assumed a well-order of the particular domain. The new footnote states the Well-Ordering principle and derives the bound from the surjection.
+zh-Hans-monotone	zh-Hans	content/set-theory/card-arithmetic/opps.tex	64-93	59-60	omitted passage	"\begin{prop}\ollabel{cardopsmonotone}
+Let $\cardfont{a}, \cardfont{b}, \cardfont{c}$ be cardinals.
+\begin{enumerate}
+	\item\ollabel{cardopsmonotone1} If $\cardfont{b} \leq \cardfont{c}$,
+	then $\cardfont{a} \cardplus \cardfont{b} \leq \cardfont{a}
+	\cardplus \cardfont{c}$ and $\cardfont{a} \cardtimes \cardfont{b}
+	\leq \cardfont{a} \cardtimes \cardfont{c}$.
+	\item\ollabel{cardopsmonotone2} If $2 \leq \cardfont{b} \leq
+	\cardfont{a}$, then $\cardfont{a} \cardplus \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{b}$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+For \olref{cardopsmonotone1}, suppose $\cardfont{b} \leq
+\cardfont{c}$. Since cardinals are ordinals, $\cardfont{b} \subseteq
+\cardfont{c}$, so that $\cardfont{a} \disjointsum \cardfont{b}
+\subseteq \cardfont{a} \disjointsum \cardfont{c}$ and $\cardfont{a}
+\times \cardfont{b} \subseteq \cardfont{a} \times \cardfont{c}$. The
+claim follows by
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
+
+For \olref{cardopsmonotone2}, suppose $2 \leq \cardfont{b} \leq
+\cardfont{a}$. By \olref{cardopsmonotone1}, $\cardfont{a} \cardplus
+\cardfont{b} \leq \cardfont{a} \cardplus \cardfont{a}$. Since
+$2 = \{0, 1\}$, we have $\cardfont{a} \disjointsum \cardfont{a} =
+\cardfont{a} \times 2$, so that $\cardfont{a} \cardplus \cardfont{a} =
+\cardfont{a} \cardtimes 2$. Finally, $\cardfont{a} \cardtimes 2 \leq \cardfont{a} \cardtimes
+\cardfont{b}$, by \olref{cardopsmonotone1} again.
+\end{proof}"	"\begin{prop}
+$A$ 是无限集，当且仅当"	"\begin{prop}\ollabel{cardopsmonotone}
+设 $\cardfont{a}, \cardfont{b}, \cardfont{c}$ 为基数。
+\begin{enumerate}
+	\item\ollabel{cardopsmonotone1} 若 $\cardfont{b} \leq \cardfont{c}$，
+	则 $\cardfont{a} \cardplus \cardfont{b} \leq \cardfont{a}
+	\cardplus \cardfont{c}$ 且 $\cardfont{a} \cardtimes \cardfont{b}
+	\leq \cardfont{a} \cardtimes \cardfont{c}$。
+	\item\ollabel{cardopsmonotone2} 若 $2 \leq \cardfont{b} \leq
+	\cardfont{a}$，则 $\cardfont{a} \cardplus \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{b}$。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+对于 \olref{cardopsmonotone1}，假设 $\cardfont{b} \leq
+\cardfont{c}$。由于基数是序数，$\cardfont{b} \subseteq
+\cardfont{c}$，所以 $\cardfont{a} \disjointsum \cardfont{b}
+\subseteq \cardfont{a} \disjointsum \cardfont{c}$ 且 $\cardfont{a}
+\times \cardfont{b} \subseteq \cardfont{a} \times \cardfont{c}$。由
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} 即得结论。
+
+对于 \olref{cardopsmonotone2}，假设 $2 \leq \cardfont{b} \leq
+\cardfont{a}$。由 \olref{cardopsmonotone1}，$\cardfont{a} \cardplus
+\cardfont{b} \leq \cardfont{a} \cardplus \cardfont{a}$。由于
+$2 = \{0, 1\}$，有 $\cardfont{a} \disjointsum \cardfont{a} =
+\cardfont{a} \times 2$，所以 $\cardfont{a} \cardplus \cardfont{a} =
+\cardfont{a} \cardtimes 2$。最后，再由 \olref{cardopsmonotone1} 得
+$\cardfont{a} \cardtimes 2 \leq \cardfont{a} \cardtimes \cardfont{b}$。
+\end{proof}
+
+\begin{prop}
+$A$ 是无限集，当且仅当"	The associativity exercise went straight to the infinite-set criterion. Insert both labeled monotonicity claims and the arguments by inclusion and disjoint sum at that boundary.
+zh-Hans-maximum	zh-Hans	content/set-theory/card-arithmetic/simp.tex	103-104	106	missing or incomplete translation	"If $\cardfont{a}, \cardfont{b}$ are cardinals other than~$0$, and at
+least one of them is infinite, then:"	若 $\cardfont{a},\cardfont{b}$ 是无限基数，则：	若 $\cardfont{a}, \cardfont{b}$ 是非零基数，且其中至少有一个是无限的，则：	The former statement excluded a finite second factor. Both factors must be nonzero and at least one infinite.
+zh-Hans-product	zh-Hans	content/set-theory/card-arithmetic/simp.tex	113-124	116-121	incomplete proof	"Without loss of generality, suppose $\cardfont{a} = \max(\cardfont{a},
+\cardfont{b})$. Then $\cardfont{a}$ is infinite and $1 \leq \cardfont{b}
+\leq \cardfont{a}$. So, invoking \olref[opps]{cardopsmonotone} and
+\olref{alphatimesalpha}:
+\begin{align*}
+	\cardfont{a} &\leq \cardfont{a} \cardplus \cardfont{b} \leq
+	\cardfont{a} \cardplus \cardfont{a} \leq \cardfont{a} \cardtimes
+	\cardfont{a} = \cardfont{a}\\
+	\cardfont{a} &= \cardfont{a} \cardtimes 1 \leq \cardfont{a} \cardtimes \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{a} = \cardfont{a}
+\end{align*}
+\end{proof}\noindent Similarly,"	"$\cardfont{a}=\max(\cardfont{a},\cardfont{b})$。由
+\olref{alphatimesalpha}，
+$\cardfont{a}\cardtimes\cardfont{a}=\cardfont{a}\leq
+\cardfont{a}\cardplus\cardfont{b}\leq
+\cardfont{a}\cardplus\cardfont{a}\leq
+\cardfont{a}\cardtimes\cardfont{a}$。\end{proof}\noindent"	"$\cardfont{a}=\max(\cardfont{a},\cardfont{b})$。于是 $\cardfont{a}$ 是无限的，且
+$1 \leq \cardfont{b} \leq \cardfont{a}$。因此，由
+\olref[opps]{cardopsmonotone} 和 \olref{alphatimesalpha} 得：
+\begin{align*}
+	\cardfont{a} &\leq \cardfont{a} \cardplus \cardfont{b} \leq
+	\cardfont{a} \cardplus \cardfont{a} \leq \cardfont{a} \cardtimes
+	\cardfont{a} = \cardfont{a}\\
+	\cardfont{a} &= \cardfont{a} \cardtimes 1 \leq \cardfont{a} \cardtimes \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{a} = \cardfont{a}
+\end{align*}
+\end{proof}\noindent"	The argument for the sum did not supply the lower and upper bounds for the product. Use both lines of the accepted calculation and its two references.
+zh-Hans-powerset	zh-Hans	content/set-theory/card-arithmetic/expotough.tex	59-60	61	wrong reference	"	&\leq \cardexpo{(2^\cardfont{a})}{\cardfont{b}}
+	\text{, by \olref[opps]{lem:SizePowerset2Exp}}\\"	\olref[opps]{cantorcor}	\olref[opps]{lem:SizePowerset2Exp}	The upper estimate cites the powerset exponential lemma. The subsequent strict inequality still cites the Cantor corollary.
+zh-Hans-remainder	zh-Hans	content/computability/recursive-functions/primes.tex	17-18	15	omitted passage	"an integer multiple of~$x$.  (If it doesn't hold, i.e., the remainder
+when dividing $x$ by $y$ is $> 0$, we write $x \nmid y$.) In other"	若 $x\mid y$ 不成立，就写作	若 $x\mid y$ 不成立，即 $x$ 除以 $y$ 的余数 $> 0$，就写作	The parenthesis went directly from failure of divisibility to its notation. Restore the omitted remainder clause with its accepted operand order.
+zh-Hans-dicebasis	zh-Hans	content/methods/induction/induction-on-N.tex	60-61	49-50	missing or incomplete translation	"\item The \emph{induction basis} $P(1)$, i.e., with just one die,
+  you can throw any number between $1$ and $6$."	"\item \emph{归纳奠基} $P(0)$，即没有骰子时可以掷出 $0$ 与 $0$ 之间的
+  任何整数；"	"\item \emph{归纳奠基}：先单独考虑 $P(0)$，即没有骰子时点数和为 $0$；再证
+  $P(1)$，即只用一个骰子就可以掷出 $1$ 与 $6$ 之间的任何整数；"	The empty throw of erratum 572 remains a separate case. The induction list also needs the accepted one-die claim.
+zh-Hans-diceproof	zh-Hans	content/methods/induction/induction-on-N.tex	65-68	54-55	missing or incomplete translation	"(1) is proved by inspecting a $6$-sided die. It has all 6 sides, and
+every number between $1$ and~$6$ shows up on one of the sides. So it
+is possible to throw any number between $1$ and~$6$ using a single
+die."	"（1）直接成立：没有骰子时唯一的点数和是 $0$，它正是 $0$ 与 $0$ 之间唯一
+的整数。"	"（1）中，没有骰子时唯一的点数和是 $0$，它正是 $0$ 与 $0$ 之间唯一的整数。
+观察一个六面骰子，它有六个面，$1$ 到 $6$ 的每个数都出现在其中一面上。因此，只用一个骰子就能掷出 $1$ 与 $6$ 之间的任何整数。"	The old paragraph ends with the empty sum and lacks the proof by inspecting all six faces. This restores that proof after the retained zero case.
+zh-Hans-cantor-injection	zh-Hans	content/second-order-logic/sol-and-set-theory/power-of-continuum.tex	79-84	71-76	formula with different scope	"\begin{multline*}
+  \lforall[X][\lforall[Y][\lforall[R][(\fn{Pow}(Y, R, X) \lif \\
+      \lnot \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif
+            \eq[x][y])]] \land {}\\
+        \lforall[x][(Y(x) \lif X(u(x)))])])]]]
+\end{multline*}"	"\begin{multline*}
+  \lforall[X][\lforall[Y][\lforall[R][(\fn{Pow}(Y, R, X) \lif \\
+      \lnot \lexists[u][(\lforall[x][(Y(x) \lif X(u(x)))] \land {}\\
+        \lforall[x][\lforall[y][((Y(x) \land Y(y) \land
+          \eq[u(x)][u(y)]) \lif \eq[x][y])]])])]]]
+\end{multline*}"	"\begin{multline*}
+  \lforall[X][\lforall[Y][\lforall[R][(\fn{Pow}(Y, R, X) \lif \\
+      \lnot \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif
+            \eq[x][y])]] \land {}\\
+        \lforall[x][(Y(x) \lif X(u(x)))])])]]]
+\end{multline*}"	The translated display tested injectivity only on pairs of codes. The accepted display quantifies over all pairs. The restricted version proposed for the distinct infinitude predicate has no counterpart at this Cantor sentence.
+zh-Hans-arithmetic-appeal	zh-Hans	content/second-order-logic/metatheory/undecidability-and-axiomatizability.tex	30-31	29	unrecorded addition	"Let $!A$ be !!a{sentence} in the language of arithmetic.  $\Sat{N}{!A}$
+iff $\Th{PA^2} \Entails !A$. Let $!P$ be the conjunction of the nine"	令~$!A$ 为算术语言中的!!a{sentence}。由~$\Th{PA^2}$ 的范畴性，	令~$!A$ 为算术语言中的!!a{sentence}。	The accepted implication starts immediately after the choice of the arithmetic sentence. The explicit appeal to categoricity was an added justification, distinct from the proposed changes to quantified variables below.
+zh-Hans-math-cauchy-1	zh-Hans	content/sets-functions-relations/arithmetization/cauchy.tex	162	132-133	missing or incomplete translation	The equivalence classes of Cauchy sequences under $\Realequiv$ constitute an ordered field.	"\begin{thm}\ollabel{thm:cauchyorderedfield}
+柯西序列的等价类构成有序域。"	"\begin{thm}\ollabel{thm:cauchyorderedfield}
+柯西序列在 $\Realequiv$ 下的等价类构成有序域。"	The equivalence relation was implicit in the theorem. Restore its explicit symbol at the point where classes are formed.
+zh-Hans-math-cauchy-2	zh-Hans	content/sets-functions-relations/arithmetization/cauchy.tex	170	141	missing or incomplete translation	Prove that the equivalence classes of Cauchy sequences under $\Realequiv$ constitute an ordered field.	证明：柯西序列的等价类构成有序域。	证明：柯西序列在 $\Realequiv$ 下的等价类构成有序域。	The equivalence relation was implicit in its associated exercise. Restore its explicit symbol at the point where classes are formed.
+zh-Hans-math-card-sb	zh-Hans	content/sets-functions-relations/infinite/card-sb.tex	80-81	73-78	unrecorded departure	"It remains to show that $\ran{g} = B$. So fix $x \in B \subseteq C$.
+If $x \notin F$, then $g(x) = x$. If $x \in F$, then $x = f(y)$ for"	"还须证明 $\ran{g} = B$。先证 $\ran{g} \subseteq B$。固定 $x \in C$。若
+$x \in F$，则 $g(x)=f(x)\in A\subseteq B$。若 $x\notin F$，则由
+$C\setminus B\subseteq F$ 可知 $x\in B$，而 $g(x)=x$。所以
+$\ran{g}\subseteq B$。
+
+反过来，固定 $x \in B \subseteq C$。若 $x \notin F$，则 $g(x) = x$。若"	还须证明 $\ran{g} = B$。固定 $x \in B \subseteq C$。若 $x \notin F$，则 $g(x) = x$。若	Remove the additional paragraph proving the first inclusion. The source proceeds immediately to a point of the middle set and neither the closure correction nor the cardinality correction supplies that paragraph.
+zh-Hans-goethe	zh-Hans	content/counterfactuals/minimal-change-semantics/contraposition.tex	29-31	28-30	unrecorded extra formulas	"  capture this in a model $\mModel{M_1} = \tuple{W, O, V}$ with $W =
+  \{w, w_1, w_2\}$, $O = \{\{w\}, \{w, w_1\}, \{w, w_1, w_2\}\}$,
+  $V(p) = \{w_1, w_2\}$ and $V(q) = \{w, w_1\}$. So $w$ is the actual"	"  $O_w=\{\{w\},\{w,w_1\},\{w,w_1,w_2\}\}$，
+  $O_{w_1}=\{\{w_1\}\}$，$O_{w_2}=\{\{w_2\}\}$，
+  $V(p)=\{w_1,w_2\}$，且 $V(q)=\{w,w_1\}$。因此，$w$ 是歌德死于"	"  $O_w=\{\{w\},\{w,w_1\},\{w,w_1,w_2\}\}$，
+  $V(p)=\{w_1,w_2\}$，且 $V(q)=\{w,w_1\}$。因此，$w$ 是歌德死于"	The indexed family for the center and consistent model name are recorded. The two other singleton assignments do not occur in the English or PR 481 or E74.
+zh-Hans-topology	zh-Hans	content/intuitionistic-logic/semantics/topological-semantics.tex	33-35	29-30	extra definition	"We may write $X$ for a topology if the collection of open sets can be
+inferred from the context; note that, still, only after $X$ is endowed
+with open sets can it be called a topology."	"为~$X$ 指定了开集族以后，$X$ 才构成一个拓扑空间。拓扑本身仍是开集族
+$\Top{O}$。"	为~$X$ 指定了开集族以后，$X$ 才构成一个拓扑空间。	The two changes from topology to topological space stay under PR 481. The further restatement of the definition after them is absent from both readings.
+zh-Hans-consistent	zh-Hans	content/intuitionistic-logic/soundness-completeness/lindenbaum.tex	110-111	103-104	unrecorded proof interpolation	"  First, $\Gamma^* \Proves/ !A$, so $\Gamma^*$ is
+  consistent, so \olref{defn:prime1} holds."	"  首先，$\Gamma^* \Proves/ !A$；若~$\Gamma^*$ 不一致，就可由
+  $\lfalse$ 推出~$!A$，故~$\Gamma^*$ 必一致。因此"	  首先，$\Gamma^* \Proves/ !A$，所以~$\Gamma^*$ 一致。因此	The consistency step is immediate in the source. The additional derivation from falsity concerns neither the enumeration nor its registered eligibility amendment.
+zh-Hans-negcase	zh-Hans	content/intuitionistic-logic/soundness-completeness/truth-lemma.tex	30	30-45	unrecorded proof interpolation	      \item \indcase!{!A}{\lnot !B}{}	"    \item \indcase!{!A}{\lnot !B}{先假设
+      $\Delta(\sigma) \Proves \lnot !B$。若~$R\sigma\sigma'$，则
+      $\Delta(\sigma) \subseteq \Delta(\sigma')$，故
+      $\Delta(\sigma') \Proves \lnot !B$。由于~$\Delta(\sigma')$ 一致，
+      它不可能也证明~$!B$；由归纳假设，
+      $\mSat/{M(\Delta)}{!B}[\sigma']$。所以
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$。
+
+      反过来，假设~$\Delta(\sigma) \Proves/ \lnot !B$。由演绎定理，
+      $\Delta(\sigma) \cup \{!B\} \Proves/ \lfalse$。枚举中某个~$n$
+      满足~$\tuple{!B_n, !C_n}=\tuple{!B, \lfalse}$；于是
+      $\Delta(\sigma.n)=(\Delta(\sigma)\cup\{!B\})^*$，
+      $\Delta(\sigma.n) \Proves !B$ 且
+      $\Delta(\sigma.n) \Proves/ \lfalse$。由归纳假设，
+      $\mSat{M(\Delta)}{!B}[\sigma.n]$。又有~$R\sigma(\sigma.n)$，
+      所以~$\mSat/{M(\Delta)}{\indfrm}[\sigma]$。}"	    \item \indcase!{!A}{\lnot !B}{}	The starred induction clause has an empty proof argument. The added two-direction proof of the negation case has no corresponding proposal. E440 concerns the introductory sentence.
+zh-Hans-ax-premise	zh-Hans	content/intuitionistic-logic/soundness-completeness/soundness-axd.tex	41-42	39-40	unrecorded formula correction	"    $\mSat{M}{\Gamma}[w]$, obviously $\mSat{M}{!A_n}[w]$,
+    i.e., $\Gamma \Entails !A$."	"    $\mSat{M}{\Gamma}[w]$，显然有~$\mSat{M}{!A_n}[w]$；也就是说，
+    $\Gamma \Entails !A_n$。"	"    $\mSat{M}{\Gamma}[w]$，显然有~$\mSat{M}{!A_n}[w]$；也就是说，
+    $\Gamma \Entails !A$。"	The premise case concludes with the unsubscripted formula. PR 481 changes the prefix range and the induction hypothesis only.
+zh-Hans-tc-term	zh-Hans	content/incompleteness/arithmetization-syntax/coding-terms.tex	84-86	72-73	missing or incomplete translation	"recursive bound on~$y$.  But if $x$ is the G\""odel number of a term,
+it must have a formation sequence with at most $\len{x}$ terms (since
+every term in the formation sequence of~$s$ must start at some place"	"如果~$x$ 是某个项的哥德尔数，那么该项
+选择一条"	"如果~$x$ 是某个项~$s$ 的哥德尔数，那么可为该项
+选择一条"	The opening condition lost the name of the term and the construction by which a sequence can be selected for it. The next line uses that name.
+zh-Hans-arity-formulas	zh-Hans	content/many-valued-logic/syntax-and-semantics/formulas.tex	22	19	unregistered hypothesis	\item If $\star$ is an $n$-place connective of~$\Lang L$, and $!A_1$,	元数~$n>0$	元数~$n$	The formation rule follows the special atomic clause. The variable arity in the general clause has no explicit lower bound in the accepted text.
+zh-Hans-arity-valuations-sat	zh-Hans	content/many-valued-logic/syntax-and-semantics/valuations-sat.tex	28	28	unregistered hypothesis	    \item If $\star$ is an $n$-place connective, then 	元数~$n>0$	元数~$n$	The valuation recursion states the arity without a strict bound after the nullary case. No registered edit restricts this quantifier.
+zh-Hans-reduction-direction	zh-Hans	content/computability/computability-theory/complete-ce-sets.tex	44	40-46	unrecorded expansion	$K$ can be reduced to $K_0$ in much the same way.	"同一个构造也把 $K_0$ 归约到 $K$：该构造给出的 $g(w)$ 是一个忽略自身
+输入、转而模拟由~$w$ 编码的计算的程序指标。因此
+\[
+w\in K_0 \quad\text{当且仅当}\quad
+\cfind{g(w)}(g(w))\fdefined \quad\text{当且仅当}\quad g(w)\in K.
+\]
+由 $K_0$ 的完全性和归约的传递性，$K$ 也完全。"	同样，按照先前把 $K_0$ 归约到 $K_1$ 的办法，也能把 $K_0$ 归约到 $K$。因此 $K$ 也完全。	The proposed comparison with the earlier reduction and the completeness conclusion remain. The added simulation argument and its display are absent from the proposal.
+zh-Hans-uniform-definition	zh-Hans	content/computability/computability-theory/universal-part-function.tex	31	30	unregistered equality change	we write $f_e$ for the function defined by $f_e(x) = \fn{Un}(e,x)$,	f_e(x)\simeq\fn{Un}(e,x)	f_e(x)=\fn{Un}(e,x)	The local proposal for partial recursiveness of a coded ternary function leaves this earlier enumeration definition untouched.
+zh-Hans-sub-fresh	zh-Hans	content/lambda-calculus/church-rosser/parallel-beta-eta-reduction.tex	73-75	72-74	extra proof steps	"  $\lambd[x][\Subst{N}{R}{y} x] \beredpar \Subst{N'}{R'}{y}$. It
+  follows by \olref{defn:beredpar}\olref{defn:beredpar5} and the
+  induction hypothesis."	"  选取使所列代入有定义的代表元；于是~$x\neq y$ 且~$x\notin\FV{R}$。
+  再结合~$x\notin\FV{N}$，自由变元公式给出
+  $x\notin\FV{\Subst{N}{R}{y}}$。因此，由归纳假设及"	  因此，由归纳假设及	The final substitution step invokes the induction hypothesis and the cited eta clause. The additional argument about representatives is outside PR 484 and the witness correction in E473.
+zh-Hans-subtree-recursion	zh-Hans	content/computability/recursive-functions/trees.tex	49-54	40-45	unregistered change to a recursion	"  returning codes of sequences, then $g_f(s, k) = f((s)_0) \concat
+  \dots \concat f((s)_k)$ is also primitive recursive:
+    \begin{align*}
+      g(s, 0) & = f((s)_0)\\
+      g(s, k+1) & = g(s, k) \concat f((s)_{k+1})
+    \end{align*}"	"  拼接 $s$ 的前 $k$ 个元素对应的各个 $f$ 值所得的函数 $g_f(s,k)$ 也是
+  原始递归的：
+    \begin{align*}
+      g_f(s,0) & = \emptyseq\\
+      g_f(s,k+1) & = g_f(s,k) \concat f((s)_k).
+    \end{align*}"	"则 $g_f(s,k)=f((s)_0)\concat\dots\concat f((s)_k)$ 也是
+  原始递归的：
+    \begin{align*}
+      g(s,0) & = f((s)_0)\\
+      g(s,k+1) & = g(s,k)\concat f((s)_{k+1})
+    \end{align*}"	The proposal concerns levels alone. Restore the accepted inclusive last index, its base element and both occurrences of the unsubscripted function in the display.
+zh-Hans-concatenation-bound	zh-Hans	content/computability/recursive-functions/sequences.tex	163-164	154	unregistered change of bound	"  \fn{concat}(s,t) = {} & \bmin{v < \fn{sequenceBound}(s+t,\len{s} +
+    \len{t})}{} \\"	\bmin{v < 1+\fn{sequenceBound}	\bmin{v < \fn{sequenceBound}	The proposed search adds a factor test and separates bounded quantifiers. It leaves the strict search bound unchanged.
+zh-Hans-conditional-index	zh-Hans	content/computability/recursive-functions/halting-problem.tex	73-75	64	altered justification	"If $h$ were partial recursive, then $d$ would be partial recursive as
+well.  Thus, by the Kleene normal form theorem, it has an index~$e_d$.
+Consider the value of $h(e_d, e_d)$. There are two possible cases, $0$"	由对部分递归函数的分情况定义，$d$ 也是部分递归的。因此，Kleene 范式	如果 $h$ 是部分递归的，则 $d$ 也是部分递归的。因此，Kleene 范式	The conditional dependence on the assumed partial recursiveness was replaced by an unrequested argument from cases.
+zh-Hans-halting-branches	zh-Hans	content/computability/recursive-functions/halting-problem.tex	78-86	68-73	altered branch conclusions	"\item If $h(e_d, e_d) = 1$ then $\cfind{e_d}(e_d) \fdefined$.  But
+  $\cfind{e_d} \simeq d$, and $d(e_d)$ is defined iff $h(e_d, e_d) = 0$.
+  So $h(e_d, e_d) \neq 1$.
+\item If $h(e_d, e_d) = 0$ then either $e_d$ is not the index of a
+  partial recursive function, or it is and $\cfind{e_d}(e_d)
+  \fundefined$. But again, $\cfind{e_d} \simeq d$, and $d(e_d)$ is undefined
+  iff $\cfind{e_d}(e_d) \fdefined$.
+\end{enumerate}
+The upshot is that $e_d$ cannot, after all, be the index of a partial"	"\item 若 $h(e_d,e_d)=1$，则 $\cfind{e_d}(e_d)\fdefined$。由于
+  $\cfind{e_d}\simeq d$，也有 $d(e_d)\fdefined$；但 $d$ 的定义又说明
+  $d(e_d)\fdefined$ 当且仅当 $h(e_d,e_d)=0$，矛盾。
+\item 若 $h(e_d,e_d)=0$，则 $\cfind{e_d}(e_d)\fundefined$。由于
+  $\cfind{e_d}\simeq d$，也有 $d(e_d)\fundefined$；但 $d$ 的定义又说明
+  $d(e_d)\fundefined$ 当且仅当 $h(e_d,e_d)=1$，仍然矛盾。"	"\item 若 $h(e_d,e_d)=1$，则 $\cfind{e_d}(e_d)\fdefined$。但
+  $\cfind{e_d}\simeq d$，而 $d(e_d)$ 有定义当且仅当
+  $h(e_d,e_d)=0$。所以 $h(e_d,e_d)\neq 1$。
+\item 若 $h(e_d,e_d)=0$，则 $\cfind{e_d}(e_d)\fundefined$。然而仍有
+  $\cfind{e_d}\simeq d$，而 $d(e_d)$ 没有定义当且仅当
+  $\cfind{e_d}(e_d)\fdefined$。"	Keep the elimination of the non-index case under erratum 54, restoring both accepted branch conclusions and the definedness test in the second.
+zh-Hans-halting-conclusion	zh-Hans	content/computability/recursive-functions/halting-problem.tex	88-91	75	missing or incomplete translation	"too, and so our definition of $e_d$ as an index of it would be
+admissible.  We must conclude that $h$ cannot be partial recursive.
+\end{proof}
+"	两种情形都不可能。因此，停机函数~$h$ 不是部分递归的。	由此可见，$e_d$ 毕竟不可能是部分递归函数的指标。但若 $h$ 是部分递归的，$d$ 也将是部分递归的，因而把 $e_d$ 定义为它的一个指标就是允许的。我们只好断定 $h$ 不可能是部分递归的。	Restore the reasoning from the two contradictory cases through admissibility of the index. Erratum 54 removes only the spurious additional disjunct earlier in the proof.
+zh-Hans-subtree-syntax	zh-Hans	content/computability/recursive-functions/trees.tex	48-49	39-40	duplicated connective	"  these, note that if $f(x)$ is a primitive recursive function
+  returning codes of sequences, then $g_f(s, k) = f((s)_0) \concat"	"，则
+则 $g_f(s,k)"	"，则
+  $g_f(s,k)"	The repaired sentence has a single consequent marker at the end of the preceding line.
+zh-Hans-diagonal-anchor	zh-Hans	content/computability/recursive-functions/halting-problem.tex	86-89	75	context of restored conclusion	"The upshot is that $e_d$ cannot, after all, be the index of a partial
+recursive function.  But if $h$ were partial recursive, $d$ would be
+too, and so our definition of $e_d$ as an index of it would be
+admissible.  We must conclude that $h$ cannot be partial recursive."	由此可见，$e_d$ 毕竟不可能是部分递归函数的指标。	由此可见，$e_d$ 终究不可能是部分递归函数的指标。	The restored last paragraph begins at English line 86. This locator includes its entire argument and supersedes the shorter line window in the preceding repair.
+zh-Hans-mult	zh-Hans	content/lambda-calculus/lambda-definability/fixpoints.tex	24	21	different lambda term	\fn{Mult} \ident \lambd[ab][a (\fn{Add}\, b) 0]	\lambd[ab][b (\fn{Add}\, a) \num0]	\lambd[ab][a (\fn{Add}\, b) \num0]	Swapping the iterator and argument computes the same numerical product but gives a different defining term. Restore the displayed term while retaining the recorded Church zero.
+zh-Hans-successor	zh-Hans	content/lambda-calculus/introduction/primitive-recursion.tex	29	26	different argument	for $\vec z$, $F(\num{n+1}, \num{\vec m})$ will normalize to the	F'(\num{n},\num{\vec m})	F'(\num{n+1},\num{\vec m})	The normalization example specializes the successor equation. Keep the registered distinction between multivariate representative and wrapper, and restore the successor input.
+zh-Hans-tc-rosser	zh-Hans	content/incompleteness/incompleteness-provability/rosser-thm.tex	109-112	127-132	unrecorded change	"for every $k$ it follows that $\eq/[x][\num{k}]$. In particular, we
+have (a) that $\eq/[x][\num{n}]$.  We also have $\lnot(\eq[x][\num{0}]
+\lor \eq[x][\num{1}] \lor \dots \lor \eq[x][\num{n-1}])$ and so by
+\olref[req][min]{lem:less-nsucc}, (b) $\lnot(x < \num{n})$. By"	"$\eq/[x][\num n]$。若~$n=0$，由
+\olref[req][min]{lem:less-zero}直接得到（b）$\lnot(x<\num n)$。
+若~$n>0$，则
+$\lnot(\eq[x][\num 0]\lor\eq[x][\num 1]\lor\dots\lor
+\eq[x][\num{n-1}])$；由
+\olref[req][min]{lem:less-nsucc}仍得到（b）$\lnot(x<\num n)$。"	"$\eq/[x][\num n]$。我们还有
+$\lnot(\eq[x][\num 0]\lor
+\eq[x][\num 1]\lor
+\dots\lor
+\eq[x][\num{n-1}])$；由
+\olref[req][min]{lem:less-nsucc}得到（b）$\lnot(x<\num n)$。"	The extra zero branch and reference to a different lemma occur in neither the English disjunction argument nor the recorded Rosser proposals. Both branches are replaced by the sole argument present in the accepted text.
+zh-Hans-doubler-target	zh-Hans	content/turing-machines/machines-computations/unary-numbers.tex	190	171	wrong reference target	\olref[tur][mac][rep]{ex:doubler} and the mover machine from	\olref[tur][mac][rep]{fig:doubler}	\olref[tur][mac][rep]{ex:doubler}	The cited example and figure have separate valid labels. Restore the reference to the example as the English does.
+zh-Hans-math-gate-101	zh-Hans	content/first-order-logic/axiomatic-deduction/provability.tex	100-101	124-125	unrecorded departure	"% prop:provability-lor-left 
+\tagitem{defOr}{}{"	"% prop:provability-lor-left
+\tagitem{prvOr}{}{"	"% prop:provability-lor-left
+\tagitem{defOr}{}{"	The empty first arm caused the proof item for left disjunction to disappear when the connective was primitive. Restore the source selection for that item.
+zh-Hans-math-gate-105	zh-Hans	content/first-order-logic/axiomatic-deduction/provability.tex	104-105	128-129	unrecorded departure	"% prop:provability-lor-right 
+\tagitem{defOr}{}{ \iftag{probOr}{Exercise.}{"	"% prop:provability-lor-right
+\tagitem{prvOr}{}{"	"% prop:provability-lor-right
+\tagitem{defOr}{}{"	The empty first arm caused the proof item for right disjunction to disappear when the connective was primitive. Restore the source selection for that item.
+zh-Hans-math-gate-118	zh-Hans	content/first-order-logic/axiomatic-deduction/provability.tex	117-118	141-142	unrecorded departure	"% prop:provability-land-left 
+\tagitem{defAnd}{}{ \iftag{probAnd}{Exercise}{"	"% prop:provability-land-left
+\tagitem{prvAnd}{}{"	"% prop:provability-land-left
+\tagitem{defAnd}{}{"	The empty first arm caused the proof item for left conjunction to disappear when the connective was primitive. Restore the source selection for that item.
+zh-Hans-math-gate-131	zh-Hans	content/first-order-logic/axiomatic-deduction/provability.tex	130-131	155-156	unrecorded departure	"% prop:provability-land-right
+\tagitem{defAnd}{}{\iftag{probAnd}{Exercise.}{Exercise.}}"	"% prop:provability-land-right
+\tagitem{prvAnd}{}{\iftag{probAnd}{习题。}{习题。}}"	"% prop:provability-land-right
+\tagitem{defAnd}{}{\iftag{probAnd}{习题。}{习题。}}"	The empty first arm caused the proof item for right conjunction to disappear when the connective was primitive. Restore the source selection for that item.
+zh-Hans-math-gate-134	zh-Hans	content/first-order-logic/axiomatic-deduction/provability.tex	133-134	158-159	unrecorded departure	"% prop:provability-mp 
+\tagitem{defIf}{}{ \iftag{probIf}{Exercise.}{ We"	"% prop:provability-mp
+\tagitem{prvIf}{}{"	"% prop:provability-mp
+\tagitem{defIf}{}{"	The empty first arm caused the proof item for modus ponens to disappear when the connective was primitive. Restore the source selection for that item.
+zh-Hans-math-gate-147	zh-Hans	content/first-order-logic/axiomatic-deduction/provability.tex	146-147	173-174	unrecorded departure	"% prop:provability-lif 
+\tagitem{defIf}{}{\iftag{probIf}{Exercise.}{First"	"% prop:provability-lif
+\tagitem{prvIf}{}{"	"% prop:provability-lif
+\tagitem{defIf}{}{"	The empty first arm caused the proof item for the conditional to disappear when the connective was primitive. Restore the source selection for that item.
+zh-Hans-math-scope	zh-Hans	content/normal-modal-logic/axioms-systems/proofs-in-K.tex	73-74	72-73	incomplete formula	"    & \qquad $((\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\
+    & \qquad $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))))$ & \Taut\\"	"    & \qquad $(\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\
+    & \qquad $(\Box!A \lif (\Box !B \lif \Box(!A \land !B)))$ & \Taut\\"	"    & \qquad $((\Box(!B \lif (!A \land !B)) \lif (\Box!B \lif \Box(!A \land !B))) \lif {}$\\
+    & \qquad $(\Box!A \lif (\Box !B \lif \Box(!A \land !B))))$ & \Taut\\"	The second and third lines of step six lacked the matching outer parentheses identifying the consequent used in step seven.
+zh-Hans-math-premise	zh-Hans	content/normal-modal-logic/completeness/introduction.tex	44-45	35	incomplete formula	"\lnot !A$ iff $!A$ is $\Sigma$-consistent.  (Recall that $\Sigma
+\Proves/[\Sigma] \lnot !A$ and $!A \Proves/[\Sigma] \lfalse$ are"	（回忆：$\Proves/[\Sigma]\lnot !A$ 与~$!A\Proves/[\Sigma]\lfalse$ 等价。）	（回忆：$\Sigma\Proves/[\Sigma]\lnot !A$ 与~$!A\Proves/[\Sigma]\lfalse$ 等价。）	The recalled equivalence dropped the premise on the left of the first provability sign. Restore it even though the system also appears as a parameter.
+zh-Hans-math-trans-box	zh-Hans	content/normal-modal-logic/filtrations/euclidean-filtrations.tex	114-115	113-114	unrecorded departure	"    $C_1(u,w)$. \iftag{prvBox}{Suppose $\mSat{M}{\Box !A}[u]$; then
+      $\mSat{M}{\Box\Box!A}[u]$ since \Ax{4} is valid in all"	"    \iftag{prvBox}{设 $\Box!A\in\Gamma$ 且
+      $\mSat{M}{\Box!A}[u]$。由于 \Ax{4} 在所有传递模型中有效，"	"    \iftag{prvBox}{设
+      $\mSat{M}{\Box!A}[u]$。由于 \Ax{4} 在所有传递模型中有效，"	The box case introduced membership as an additional assumption before the satisfaction premise. The source appeals to modal closure within the proof.
+zh-Hans-math-trans-diamond	zh-Hans	content/normal-modal-logic/filtrations/euclidean-filtrations.tex	118-122	119-121	unrecorded departure	"      also $\mSat{M}{!A}[w]$. }{}\iftag{prvDiamond}{Suppose
+      $\mSat{M}{!A}[w]$; then $\mSat{M}{\Diamond !A}[v]$ by
+      $C_1(v,w)$, since $\Diamond !A \in \Gamma$ by modal closure. By
+      $C_1(u,v)$, we get $\mSat{M}{\Diamond\Diamond !A}[u]$ since
+      $\Diamond\Diamond!A \in \Gamma$ by modal closure. Since"	"    \iftag{prvDiamond}{设 $\Diamond!A\in\Gamma$ 且
+      $\mSat{M}{!A}[w]$。由 $C_1(v,w)$，
+      $\mSat{M}{\Diamond!A}[v]$。由模态封闭性，"	"    \iftag{prvDiamond}{设
+      $\mSat{M}{!A}[w]$。由模态封闭性，$\Diamond !A \in \Gamma$，故由 $C_1(v,w)$，
+      $\mSat{M}{\Diamond!A}[v]$。由模态封闭性，"	The diamond case made membership a premise instead of deriving it from modal closure. Restore that reason at the inference where it is used.
+zh-Hans-math-conclusion	zh-Hans	content/normal-modal-logic/completeness/frame-completeness.tex	220-224	214-217	unrecorded departure	"      & \lnot (!B_1 \land \dots \land !B_m) \in \Delta_2\\
+      &\qquad \text{since }
+      R^\Sigma \Delta_1\Delta_2. 
+    \end{align*}
+  \end{enumerate}"	"    \end{align*}
+    另一方面，$!B_1,\dots,!B_m\in\Delta_2$，所以由演绎封闭性
+    $!B_1\land\dots\land!B_m\in\Delta_2$。这与上式一起使~$\Delta_2$
+    不一致，矛盾。"	    \end{align*}	The English stops after deriving membership of the negated conjunction. A separate argument for the positive conjunction had been appended without a corresponding proposal.
+zh-Hans-math-variables	zh-Hans	content/normal-modal-logic/syntax-and-semantics/truth-in-model.tex	72-74	73-74	unrecorded departure	"  Are the following !!{formula}s and schemas true in the model $\mModel{M}$,
+  i.e., true at every world in $\mModel{M}$? Explain.
+  \begin{enumerate}"	"  $\mModel{M}$ 的每个世界处都为真？请说明理由。以下各项中的原子变元~$p$
+  取~$p_1$, $p_2$, $p_3$ 之一。"	  $\mModel{M}$ 的每个世界处都为真？请说明理由。	The language already has exactly three atoms in the opening sentence. Remove the additional instruction restricting the exercise letter to those atoms, which has no English counterpart.
+zh-Hans-represents	zh-Hans	content/lambda-calculus/lambda-definability/truth-values.tex	25-32	29	extra convention	"We call a relation $R \subseteq \Nat^k$ !!{lambda definable} if there is
+a term~$R$ such that
+\begin{align*}
+  R\, \num{n_1} \dots \num{n_k} & \bred \fn{true}
+  \intertext{whenever $R(n_1, \dots, n_k)$ and}
+  R\, \num{n_1} \dots \num{n_k} & \bred \fn{false}
+\end{align*}
+otherwise."	!!{lambda definable}，并称项~$R$ 表示它。	!!{lambda definable}。	The definition ends with the two cases for the relation. Remove a second naming convention introduced only in the translation. The local script letter distinguishes the relation from its realizing term.
+zh-Hans-prefix-app	zh-Hans	content/lambda-calculus/syntax/unique-readability.tex	78-81	63-66	extra proof steps	"      it is also of the form $(P'Q')$. Then $P$ is a proper initial
+      segment of $P'$ (or vice versa), and this is impossible by
+      \olref{lem:initial}. So $P$ and $Q$ are uniquely
+      determined, and by inductive hypothesis we know that formations"	"      $(P'Q')$ 的形式。若~$P$ 与~$P'$ 不同，则~$P$ 是~$P'$ 的真前段，或反之；
+      由\olref{lem:initial}，这是不可能的。因此二者相同，继而~$Q$ 与~$Q'$
+      也相同，所以
+      $P,Q$ 都由~$M$ 唯一确定。再由归纳假设，$P,Q$ 的构成过程各自唯一。"	"      $(P'Q')$ 的形式。那么~$P$ 是~$P'$ 的真前段，或反之；
+      由\olref{lem:initial}，这是不可能的。因此
+      $P,Q$ 都由~$M$ 唯一确定。再由归纳假设，$P,Q$ 的构成过程各自唯一。"	The source proceeds from an alternative construction directly to the proper prefix contradiction. Chinese interposed an extra inequality hypothesis and an explicit second-factor equality. Neither appears in the proposal set.
+zh-Hans-eigen-n1	zh-Hans	content/proof-theory/natural-deduction/rules-N1.tex	130-131	130-131	unregistered alteration of side condition	"assumption. In $\Elim{\lexists}$, $a$~must not occur in the premises
+or an open assumption. \Log{N1i} does not include \FalseCl.}"	"$\Elim{\lexists}$ 中，$a$ 不得出现在~$!A$、$!C$，或除本次推理
+所解除的~$!A(a)$ 之外的任何未解除假设中。\Log{N1i} 不包含"	"$\Elim{\lexists}$ 中，$a$ 不得出现在前提
+或任何未解除假设中。\Log{N1i} 不包含"	The proposed condition in the table for the sequent presentation does not amend the caption for the formula presentation. The accepted restriction is reinstated here.
+zh-Hans-false-labels	zh-Hans	content/proof-theory/normalization/reductions.tex	272-291	249-270	two unregistered diagram additions	"\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\quad\text{by}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\UnaryInfC{$!C$}
+\DisplayProof
+\]"	"\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\quad\text{替换为}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!C$}
+\DisplayProof
+\]"	"\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\quad\text{替换为}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+
+\UnaryInfC{$!C$}
+\DisplayProof
+\]"	The juxtaposed diagrams have two extra labels. Neither the disjunction discharge proposal nor the new definition of a cut adds labels to this implication diagram.
+zh-Hans-tc-min	zh-Hans	content/incompleteness/representability-in-q/minimization-representable.tex	215	211-212	unrecorded change	\intertext{If $f(n) = m$, then for every $k < m$, $g(k, n) \neq 0$. So}	"\intertext{若~$k<m$，令~$l=g(k,n)$，则~$l\neq0$。由~$!A_g$ 的表示
+  唯一性条件和\olref[bre]{lem:q-proves-neq}，所以}"	"\intertext{若~$f(n)=m$，则对每个~$k<m$ 都有
+  $g(k,n)\neq 0$。所以}"	The accepted step states the nonzero value directly. The local auxiliary variable, uniqueness explanation and extra reference have no corresponding proposal.
+zh-Hans-tc-standard	zh-Hans	content/incompleteness/representability-in-q/representable-comp.tex	41-42	41	unrecorded change	"impossible, since $\Th{Q}$ is satisfied by the standard model (see
+\olref[int][def]{def:standard-model}), $\Sat{N}{\Th{Q}}$, and"	\olref[mod][mar][stm]{prop:thq-standard}	\olref[int][def]{def:standard-model}	The named definition is available at the original address. The alternative reference to another chapter belongs to a different argument.
+zh-Hans-tc-neq	zh-Hans	content/incompleteness/representability-in-q/sigma1-completeness.tex	119-121	109-111	unrecorded change	"If $n \neq m$ then $\Th{Q} \Proves \eq/[\num n][\num m]$,
+and by the transitivity of identity again,
+$\Th{Q} \Proves \eq/[t_1][t_2]$."	"$\Th{Q}\Proves\eq[t_1][t_2]$。若~$n\neq m$，则由
+\olref[inc][req][bre]{lem:q-proves-neq}，
+$\Th{Q}\Proves\eq/[\num n][\num m]$；再运用相等规则，"	"$\Th{Q}\Proves\eq[t_1][t_2]$。若~$n\neq m$，则
+$\Th{Q}\Proves\eq/[\num n][\num m]$；再由
+相等的传递性，"	The numeral inequality has no cross-reference in this argument. Restore the stated second appeal to transitivity and remove the additional attribution.
+zh-Hans-tc-add	zh-Hans	content/incompleteness/representability-in-q/sigma1-completeness.tex	127-133	118-120	omitted passage	"Suppose $\Sat{N}{t_1 < t_2}$. Then there exists some $k \in \Nat$
+such that $n + k + 1 = m$. By \olref{lem:q-proves-clterm-id},
+$\Th{Q} \Proves \eq[t_1][\num n]$ and $\Th{Q} \Proves \eq[t_2][\num m]$,
+and by the first part of this lemma,
+$\Th{Q} \Proves \eq[\num n + {\num k}'][\num m]$.
+By the transitivity of identity it follows that
+$\Th{Q} \Proves \eq[{\num k}' + t_1][t_2]$,"	"设~$\Sat{N}{t_1<t_2}$。则存在~$k\in\Nat$ 使~$n+k+1=m$。由本引理
+第一部分应用于闭项~${\num k}'+t_1$ 与~$t_2$，可得
+$\Th{Q}\Proves\eq[{\num k}'+t_1][t_2]$。所以"	"设~$\Sat{N}{t_1<t_2}$。则存在~$k\in\Nat$ 使~$n+k+1=m$。由\olref{lem:q-proves-clterm-id}，$\Th{Q}\Proves\eq[t_1][\num n]$ 且 $\Th{Q}\Proves\eq[t_2][\num m]$。
+由本引理第一部分，$\Th{Q}\Proves\eq[{\num k}' + \num n][\num m]$。由相等的传递性可得
+$\Th{Q}\Proves\eq[{\num k}'+t_1][t_2]$。所以"	Restore the omitted evaluations of both closed terms, their lemma reference and the intervening numeral equality used in the transitivity step. The successor stays on the left under 476-60 and E390.
+zh-Hans-tc-half	zh-Hans	content/model-theory/basics/nonstandard-arithmetic.tex	143-146	128-130	unrecorded change	"  then so would be $y$; so $x$ is non-standard. Furthermore, $x$ and
+  $y$ belong to different blocks, i.e, $x \not\approx y$.  To see
+  this, assume they did belong to the same block, i.e., $x \oplus n =
+  y$ for some standard $n$. If $y = x \oplus x$, then $x \oplus n = x"	"  $x$ 非标准。又因为非标准的~$x$ 不是~$\mathbf{z}$，算术序的相应性质给出
+  $x \prec y$。此外，$x$ 与~$y$ 属于不同区块，即 $x \not\approx y$。
+  为此，反设二者属于同一区块；由于 $x \prec y$，就有"	"  $x$ 非标准。此外，$x$ 与~$y$ 属于不同区块，
+  即 $x \not\approx y$。
+  为此，反设二者属于同一区块，即"	The separate nonzero argument inserted between nonstandardness and the block comparison is absent from the accepted proof and its recorded existential correction.
+zh-Hans-tc-quant	zh-Hans	content/model-theory/models-of-arithmetic/models-of-pa.tex	179-180	173	formula mismatch	"If $y$ is nonstandard, then $y \neq \nszero$. $\Th{PA} \Proves
+\lforall[x][(y \neq \Obj{0} \lif x < (x+y))]$.  Now suppose $x"	$\lforall[x][\lforall[y][(y \neq \Obj{0} \lif x < (x+y))]]$	$\lforall[x][(y \neq \Obj{0} \lif x < (x+y))]$	The accepted proof uses the fixed nonstandard parameter in this formula. The second quantifier was an unrecorded change to its scope.
+zh-Hans-midfresh	zh-Hans	content/proof-theory/cut-elimination/midsequent.tex	161-166	151-154	additional hypotheses	"the right. (This does not add any inferences, in particular, no
+quantifier inferences which might affect the order. It also does not
+violate any eigenvariable conditions in~$\pi_2$, since no constants
+in~$!A(c)$ are used as eigenvariables in~$\pi_2$.) The eigenvariable
+condition on \RightR{\lforall} is still satisfied, since $c$ does not
+occur in~$!B \lif !C$."	"不会破坏~$\pi_2$ 或~$\pi_3$ 中的特征变元条件，因为正则化已经使这些
+推理的特征变元避开被加入的公式。\RightR{\lforall} 的特征变元条件仍然
+成立：$c$ 不在其结论的语境 $!B \lif !C,\Gamma',\Delta'$ 中出现，也不在
+$\lforall[x][!A(x)]$ 中自由出现。"	"不会破坏~$\pi_2$ 中的特征变元条件，因为~$!A(c)$ 中的常项
+都没有在~$\pi_2$ 中用作特征变元。\RightR{\lforall} 的特征变元条件仍然
+成立，因为~$c$ 不在
+$!B \lif !C$ 中出现。"	The extra subproof remains weakened as specified in 482-36. The source checks eigenvariables in the second proof and absence from the implication. The translation added a regularization premise and two more freshness tests.
+zh-Hans-cterm	zh-Hans	content/proof-theory/proof-search/completeness.tex	58	49	different domain	\item If $c \in \Domain{M}$, $\Assign{c}{M} = c$.	\item 若 $c\in C$，则 $\Assign{c}{M}=c$。	\item 若 $c\in\Domain{M}$，则 $\Assign{c}{M}=c$。	The membership test in the assignment clause uses the model domain. The constant stock is separately defined before the clause and is not the stated test. E966 concerns arity.
+zh-Hans-caseatom	zh-Hans	content/proof-theory/proof-search/completeness.tex	100-101	92-95	extra argument	"\Xi$ then $!A \notin \Theta$. This implies that if $!A \in \Xi$ then
+$\Sat/{M}{!A}$ by definition of~$\Struct{M}$."	"$!A\in\Xi$，则 $!A\notin\Theta$。当 $!A\ident\lfalse$ 时，它依语义
+为假；当 $!A\ident R(t_1,\dots,t_m)$ 时，这一结论由
+$\Struct{M}$ 对~$R$ 的定义给出。因此，若 $!A\in\Xi$，则
+$\Sat/{M}{!A}$。"	"$!A\in\Xi$，则 $!A\notin\Theta$。因此，由
+$\Struct{M}$ 的定义，若
+$!A\in\Xi$，则
+$\Sat/{M}{!A}$。"	The source concludes from the definition of the structure. A further case division into falsity and predicate atoms was supplied only in the Chinese proof.
+zh-Hans-termfirst	zh-Hans	content/proof-theory/proof-search/completeness.tex	151-154	151-153	different justification	"  in a failure branch if it occurs there. Every term $t \in
+  \Domain{M}$ eventually is ``the first term only containing constants
+  in~$C_n$ not already used in a reduction of $\lexists[x][!B(x)]$ on
+  the right'' on a failure branch. Hence, for all $t \in \Domain{M}$,"	"  任取 $t\in\Domain{M}$。项~$t$ 只含有限多个来自~$C$ 的常项，故对
+  某个~$n$，这些常项全都属于~$C_n$。算法按固定枚举逐一选取尚未用于
+  该右侧存在公式归约的合格项；因此~$t$ 最终会被选中。于是对某个~$n$"	"  在失败分支上，每个项 $t\in\Domain{M}$ 最终都会成为“只含~$C_n$
+  中的常项、且尚未用于在右侧归约 $\lexists[x][!B(x)]$ 的第一个项”。
+  于是对任意 $t\in\Domain{M}$，对某个~$n$"	The source quotes the first unused term condition. The translation substituted a separate finiteness and enumeration explanation for that condition.
+zh-Hans-N1i-corollary	zh-Hans	content/proof-theory/normalization/translations.tex	321-326	317-323	unrecorded extra argument	"  By \olref{prop:normal-N2i-to-G2i}, every normal \Log{N2i}-!!{proof}
+  can be translated into a \Log{G2i}-!!{proof}. An inspection of the proof
+  shows that every !!{formula} occurring in the \Log{N2i}-!!{proof}
+  also occurs in the \Log{G2i}-!!{proof}. \Log{G2i}, lacking the
+  \Cut{} rule, has the sub-!!{formula} property.
+\end{proof}"	"  这证明了 \Log{N2i} 的情形。
+
+  对于 \Log{N1i}，先采用前文给出的保持公式的
+  \Log{N1i} 到 \Log{N2i} 对应转换：它只把未解除假设记录为带标号语境，
+  并逐条保留推理规则，故保持正规性。再应用刚证明的 \Log{N2i} 情形；
+  终相继式左侧的公式恰来自未解除假设，右侧公式则是原终!!{formula}，
+  所以得到所述结论。"		The final corollary keeps both qualified statements and the proposed proof by preservation for the sequent presentation. The additional paragraph arguing separately via the formula presentation occurs in neither accepted nor proposed proof.
+zh-Hans-classical-target	zh-Hans	content/proof-theory/natural-deduction/translation-N2i.tex	105-117	119-120	unregistered convention in classical case	"  By inductive hypothesis, there is !!a{proof} $\pi_1$ of $\lnot !A,
+  \Gamma' \Sequent \ $. We take the !!{proof}~$\pi$ to be
+  \[
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter !A, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$x: \lnot !A, \Gamma' \fCenter $
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma' \fCenter !A$
+  \DisplayProof
+  \]"	"  !!a{proof}~$\pi_1$。仍按命题中的~$\Delta$ 约定，取
+  !!{proof}~$\pi$ 为"	"  !!a{proof}~$\pi_1$。取
+  !!{proof}~$\pi$ 为"	The previously introduced uniform succedent convention concerns the implication case. The classical derivation has a specific target.
+zh-Hans-classical-display	zh-Hans	content/proof-theory/natural-deduction/translation-N2i.tex	107-117	121-131	unregistered empty-succedent shortcut	"  \[
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter !A, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$x: \lnot !A, \Gamma' \fCenter $
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma' \fCenter !A$
+  \DisplayProof
+  \]"	"  \[
+  \Axiom$!A \fCenter \Delta$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter \Delta, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\lnot !A, \Gamma' \fCenter $
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma' \fCenter \Delta$
+  \DisplayProof
+  \]"	"  \[
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter !A, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\lnot !A, \Gamma' \fCenter $
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma' \fCenter !A$
+  \DisplayProof
+  \]"	Keep the unlabeled premise specified by the proposal. Restore the explicit result formula in the axiom and both inferences of the classical derivation.
+zh-Hans-classical-remainder	zh-Hans	content/proof-theory/natural-deduction/translation-N2i.tex	115-119	134-135	extra justification	"  \BinaryInf$\Gamma' \fCenter !A$
+  \DisplayProof
+  \]
+\end{enumerate}
+Note that only the translation of \FalseCl{} results in"	"  否则用~$!A$ 应用 \RightR{\Weakening}。非空解除时，以上 $\Delta$ 的
+  约定已直接涵盖假结论的空后件情形。"	"  否则用~$!A$ 应用 \RightR{\Weakening}。
+"	Keep the separate vacuous-discharge case and remove the extra claim that a different cut convention also proves the nonvacuous case.
+zh-Hans-loose-bound	zh-Hans	content/proof-theory/sequent-calculus/rules-proofs.tex	192-193	168	different conclusion	"We have shown that $\Log{G3c} \Proves[4] !D \land !E  \fCenter !D
+\land !E$ for any atomic $!D$ and~$!E$."	\Proves[2] !D\land !E\Sequent !D\land !E	\Proves[4] !D\land !E\Sequent !D\land !E	The example actually has height two. The English concludes only the weaker bound four, which is also true by its definition of bounded provability. The stronger numerical assertion is not a recorded proposal.
+zh-Hans-gentzen-date	zh-Hans	content/history/biographies/gerhard-gentzen.tex	49-50	35	missing or incomplete translation	"German occupation. On May 7, 1945, the new local authorities took
+Gentzen and other members of the university into custody.  Because of his membership in Nazi"	布拉格市民发动反抗德国占领的起义。当地的新当局拘押了根岑及大学的其他教授。由于曾参加纳粹组织，根岑被送入强制劳动营。1945年8月4日，他在牢房中	布拉格市民发动反抗德国占领的起义。1945年5月7日，当地的新当局拘押了根岑及大学的其他成员。由于曾参加纳粹组织，根岑被送入强制劳动营。1945年8月4日，他在牢房中	The arrest account omitted the specified day and month and restricted other members of the university to professors. Match the dated custody sentence in hunk 158.
+zh-Hans-tc-orderstatement	zh-Hans	content/set-theory/ordinals/ordtype.tex	58-61	51-56	missing or incomplete translation	"\begin{align*}
+	\ordtype{A, <} = \ordtype{B, \lessdot}&\text{ iff }\ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}\\
+	\ordtype{A, <} \in \ordtype{B, \lessdot}&\text{ iff }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ for some }b \in B
+\end{align*}"	"\begin{align*}
+\alpha\in\beta &\text{ 当且仅当对某个 $b\in B$，}
+  \ordeq{\alpha}{\tuple{B_b,\lessdot_b}}\\
+&\text{ 当且仅当对某个 $b\in B$，}
+  \ordeq{\tuple{A,<}}{\tuple{B_b,\lessdot_b}}
+\end{align*}"	"\begin{align*}
+    \ordtype{A, <} = \ordtype{B, \lessdot}&\text{ 当且仅当 }
+      \ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}\\
+    \ordtype{A, <} \in \ordtype{B, \lessdot}&\text{ 当且仅当 }
+      \ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ 对某个 }b \in B
+\end{align*}"	The proof display for 479-32 had displaced both clauses of the corollary. Restore the order-type equality and membership statements with their original arguments.
+zh-Hans-tc-orderproof	zh-Hans	content/set-theory/ordinals/ordtype.tex	69-76	63-67	misplaced passage	"\begin{align*}
+	\alpha \in \beta&\text{ iff }\funrestrictionto{f}{\alpha} \colon \alpha \to B_{f(\alpha)}\text{ is an isomorphism}\\
+	&\text{ iff }\ordeq{\tuple{A, <}}{\tuple{B_{f(\alpha)}, \lessdot_{f(\alpha)}}}\\
+	&\text{ iff }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ for some $b \in B$}
+\end{align*}
+by \olref[iso]{ordisounique},
+\olref[iso]{wellordinitialsegment}, and
+\olref[basic]{ordissetofsmallerord}."	"\begin{align*}
+	\alpha \in \beta&\text{ 当且仅当 }\funrestrictionto{f}{\alpha} \colon \alpha \to B_{f(\alpha)}\text{ 是同构}\\
+	&\text{ 当且仅当 }\ordeq{\tuple{A, <}}{\tuple{B_{f(\alpha)}, \lessdot_{f(\alpha)}}}\\
+	&\text{ 当且仅当 }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ 对某个 $b \in B$}
+\end{align*}"	"\begin{align*}
+\alpha\in\beta &\text{ 当且仅当对某个 $b\in B$，}\ordeq{\alpha}{\tuple{B_b,\lessdot_b}}\\
+&\text{ 当且仅当对某个 $b\in B$，}
+  \ordeq{\tuple{A,<}}{\tuple{B_b,\lessdot_b}}
+\end{align*}"	Keep the already translated 479-32 equivalences in their proper location directly before the two directions of the proof that refer to them.
+zh-Hans-tc-reflect-list	zh-Hans	content/set-theory/replacement/refproofs.tex	58-61	57-59	missing or incomplete translation	"Fix $\alpha$. Without loss of generality, we can assume $\phi$'s only
+connectives are $\exists$, $\lnot$ and $\land$ (since these are
+expressively adequate). Let $\psi_1, \ldots, \psi_k$ enumerate each of
+$\phi$'s subformulas according to complexity, so that $\psi_k = \phi$."	"$\land$（因为这三个联结词在表达上已经充分）。把 $\phi$ 的所有存在量词
+子公式的矩阵列为
+$\psi_1(\overline{v}_1,x),\ldots,\psi_k(\overline{v}_k,x)$。由"	"\land$（因为这三个联结词在表达上已经充分）。令 $\psi_1,\ldots,\psi_k$
+依复杂度枚举 $\phi$ 的所有子公式，使得
+$\psi_k=\phi$。由"	The accepted proof enumerates all subformulas in complexity order with the original formula last. The local list of existential matrices alone omitted that condition.
+zh-Hans-tc-reflect-ind	zh-Hans	content/set-theory/replacement/refproofs.tex	68-75	66-73	unrecorded change	"By induction on complexity of $\psi_i$, we will show that
+$\psi_i(\overline{a}_i) \leftrightarrow
+\psi_i^{V_\beta}(\overline{a}_i)$, for any  $\overline{a}_i \in
+V_\beta$. 	If $\psi_i$ is atomic, this is trivial. The biconditional
+also establishes that, when $\psi_i$ is a negation or conjunction of
+subformulas satisfying this property, $\psi_i$ itself satisfies this
+property. So the only interesting case concerns quantification. Fix
+$\overline{a}_i \in V_\beta$; then:"	"我们对复杂度作结构归纳，证明 $\phi$ 的每个子公式
+$\theta(\overline{a})$ 在任意 $\overline{a}\in V_\beta$ 上都满足
+$\theta(\overline{a})\leftrightarrow
+\theta^{V_\beta}(\overline{a})$。若 $\theta$ 是原子公式，结论显然成立；若
+$\theta$ 是满足该性质的子公式之否定或合取，双条件也立即保留。唯一需要
+处理的情形是量化。设
+$\theta(\overline{a}_i)=\exists x\psi_i(\overline{a}_i,x)$，其中
+$\overline{a}_i\in V_\beta$，则："	"我们对 $\psi_i$ 的复杂度作归纳，证明对任意 $\overline{a}_i\in V_\beta$，
+都有
+$\psi_i(\overline{a}_i)\leftrightarrow
+\psi_i^{V_\beta}(\overline{a}_i)$。若 $\psi_i$ 是原子公式，结论显然成立。
+这个双条件还表明，若 $\psi_i$ 是满足该性质的子公式之否定或合取，
+则 $\psi_i$ 本身也满足该性质。因此，唯一需要
+处理的情形是量化。固定
+$\overline{a}_i\in V_\beta$，则："	The induction must refer to the same indexed list as the witness property. The alternative matrix enumeration had introduced a separate variable and a different quantifier case.
+zh-Hans-tc-reflect-end	zh-Hans	content/set-theory/replacement/refproofs.tex	88	86	formula mismatch	This completes the induction; the result follows as $\psi_k = \phi$.	归纳至此完成；把 $\theta$ 取为 $\phi$ 即得结论。	归纳至此完成；由 $\psi_k=\phi$ 即得结论。	The last equality is supplied by the ordering of the subformulas, as stated in the accepted final line.
+zh-Hans-true-tag	zh-Hans	content/first-order-logic/syntax-and-semantics/first-order-languages.tex	104	93	extraneous output in empty branch	  \iftag{defTrue}{\ycomma !!{truth}~$\ltrue$}{}.}{}	\iftag{defTrue}{\ycomma !!{truth}~$\ltrue$}{}}{}.	\iftag{defTrue}{\ycomma !!{truth}~$\ltrue$}{}.}{}	With no defined symbol selected, an extra full stop survived outside the list. Move it inside the enclosing conditional exactly as in the last accepted hunk.
+zh-Hans-mp-scope	zh-Hans	content/first-order-logic/axiomatic-deduction/proving-things.tex	19	18	unregistered restriction	have to use the \MP{} rule to !!{derive} it. Our only rule is~MP, which	这里唯一需要的规则是~MP	唯一的规则是~MP	The old propagation log restricted the claim to the rules needed here. English instead describes the whole system. The recorded proposal concerns the spelling of MP, not that new scope.
+zh-Hans-tc-segment-product	zh-Hans	content/set-theory/card-arithmetic/simp.tex	87-88	84-85	formula mismatch	"	\precsim ((\gamma \ordplus 1)\ordtimes (\gamma \ordplus 1))\\
+	&\approx (\gamma \ordtimes \gamma)"	"	\precsim ((\gamma\ordplus1)\times(\gamma\ordplus1))\\
+	&\approx (\gamma\times\gamma)"	"	\precsim ((\gamma\ordplus1)\ordtimes (\gamma\ordplus1))\\
+	&\approx (\gamma\ordtimes \gamma)"	The segment estimate substituted Cartesian products for the two ordinal products in the source. Their sizes agree but the displayed operations differ. E1094 concerns only the following finite case.
+zh-Hans-tc-reflect-open	zh-Hans	content/set-theory/replacement/refproofs.tex	59	57	formula mismatch	connectives are $\exists$, $\lnot$ and $\land$ (since these are	\land$（因为这三个联结词	$\land$（因为这三个联结词	Restore the opening math delimiter before conjunction omitted in the preceding subformula-list repair.
+zh-Hans-tc-initial	zh-Hans	content/incompleteness/arithmetization-syntax/proofs-in-lk.tex	79-80	72	changed mathematical object	"  The G\""odel number of the initial sequent would be $p_0 = \tuple{0,
+    \Gn{!A \Sequent !A}}$.  The G\""odel number of the !!{derivation}"	单节点!!{derivation}的哥德尔数为	初始相继式的哥德尔数为	The unsponsored replacement described a one-node derivation where the accepted sentence describes the initial sequent. Restore the named object and preserve the displayed code.
+zh-Hans-proof-paragraph	zh-Hans	content/proof-theory/normalization/reductions.tex	272-291	249-270	compile exception	"\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\quad\text{by}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\UnaryInfC{$!C$}
+\DisplayProof
+\]"	"\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\quad\text{替换为}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+
+\UnaryInfC{$!C$}
+\DisplayProof
+\]"	"\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+%
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\quad\text{替换为}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+%
+\UnaryInfC{$!C$}
+\DisplayProof
+\]"	Two labels removed from a proof left paragraph breaks inside a display. Use comment lines to keep the exact source coordinates without a paragraph token or printed addition.

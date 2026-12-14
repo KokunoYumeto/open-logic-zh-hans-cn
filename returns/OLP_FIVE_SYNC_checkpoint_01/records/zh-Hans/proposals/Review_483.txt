@@ -1,0 +1,149 @@
+01 25 24 The conditional concludes with the formula delivered by the subproof.
+02 50-53 47-50 The first proof must preserve the second proof's open labels.
+02 54-55 50-52 Replaced assumption occurrences are excluded from the result.
+02 56-59 52-54 The renaming procedure covers discharged labels and the internal labels of inserted copies.
+02 65-66 60-61 The inserted derivation also belongs to the sequent-style natural deduction system.
+02 67-69 62-65 Grafting replaces the designated open hypotheses and replaces their contexts below the affected axioms, renaming discharge labels first.
+02 73-76 69-74 The substitution proposition requires compatible labels and prevents discharge capture.
+02 81 79-82 The proof gives the induction on the first derivation's height, covering the axiom and inference cases.
+03 32 28-29 The term substituted into the regular proof must be closed.
+04 113-114 103-104 Both the existential formula and minor conclusion reflect the substitution.
+04 117-124 107-117 The replacement display is an existential elimination with two substituted subderivations and discharge.
+04 125 118-120 The freshness test applies to the substituted conclusion.
+05 132-133 126-127 Regularization permits consistent renaming of discharged labels.
+05 136 131-133 The proof prepares discharge labels before substitutions.
+05 137-140 135-138 The clean-inference test uses the subproof leading to the minor premise for existential elimination.
+05 145 141-142 Selection is among the highest dirty eigenvariable inferences.
+06 157-158 153-154 Regularity follows from absence of dirty inferences above the chosen one.
+07 181-183 174-175 The exercise specifies the highest dirty existential elimination.
+08 68 57 The example illustrates omission of a discharge label.
+09 131-132 111-112 A proof is a tree of formula occurrences generated from assumptions.
+10 178 155 The last of three premise derivations gives the third formula.
+11 191 166 Classical reductio is included among discharging inferences.
+12 202-203 175 The rule table is identified with the first natural deduction systems.
+13 221 192 The height notation applies to a formula.
+14 247 217 Height one is assigned to the second and third subproofs.
+15 13 13 The first natural deduction calculi replace the sequent calculi in the opening characterization.
+16 44-46 36-37 Vacuous discharge is also permitted for classical reductio.
+17 137-140 124-126 The induction result is given its own primed name and is the proof tested for discharge.
+17 144 130 The first branch displays that primed subproof.
+18 152 138 The second branch also displays the primed subproof.
+19 11-14 13-23 The intuitionistic sequent system restricts succedents and specifies the shared-succedent left disjunction rule.
+20 23-26 35-36 Identifying the conclusion with the unique succedent formula implements the singleton correction.
+20 30-31 40-41 The proof translates from the intuitionistic sequent calculus with cut.
+21 40-42 53-54 The induction results are intuitionistic natural deductions.
+22 67 78 The rule adding an antecedent formula is left weakening.
+23 86-92 96-104 The translated proof is named and is the object of all the label replacements in the contraction case.
+24 103-106 115-119 The induction proof is extended by implication introduction to obtain the full result.
+25 122-123 136-138 Relabel the first translated natural deduction proof.
+26 135 150 The elimination conclusion retains the first premise context.
+26 138-140 153-158 Each graft updates affected contexts and freshens the internal variables and discharge labels.
+27 153-154 173 The second induction result proves the second conjunct.
+27 153-155 173-174 Relabeling applies to the second translated derivation.
+28 203-204 225-229 The remaining logical cases specify introduction, elimination and grafting with label and eigenvariable safeguards.
+29 13-15 14-15 The target in the intuitionistic case is the sequent calculus with cut.
+30 54-56 55-60 A false consequent may give an empty succedent and require right weakening.
+31 69-71 75-78 A false antecedent yields an empty succedent and is supplied by right weakening.
+32 92-95 80-83 The alternative axiom with empty succedent is selected when the result is falsity.
+32 79-83 91-95 A shared succedent symbol implements this alternative through the left rule and cut.
+32 95-96 104-108 Translation of the remaining rules includes weakening, contraction and the eigenvariable conditions.
+33 113 127 A sequent-calculus context omits the natural deduction label.
+33 115-116 132-134 Vacuous discharge retains the empty result for falsity or weakens to the desired formula.
+33 119-121 137-139 The final argument uses the shared-succedent rule and includes cut in the intuitionistic target.
+34 16 16 The introductory text leaves the complete proof unnamed.
+35 27 26 The second proof label identifies the argument proof.
+36 54-58 47-50 The subformula claim distinguishes intuitionistic and classical systems, open assumptions, quantified instances and falsity.
+37 31-33 28-30 The maximal segment starts earliest in the specified postorder.
+38 40-41 35 The summary of the strategy uses that same order.
+39 22 19 The second elimination in the example is conjunction elimination.
+40 68-74 62-67 A shortened segment may cease to contribute a cut.
+40 75-85 68-75 The descent argument distinguishes decreasing rank from decreasing length and revises the exercise accordingly.
+41 320 306 The observation about eigenvariables refers to the case just presented.
+42 345 329-330 Discharge labels avoid open labels moved into scope.
+43 353-364 330-332 The copied existential branch receives its own fresh eigenvariable and discharge label.
+43 353-364 340-351 The two displayed minor derivations are distinguished by the fresh names on the copy.
+43 364 368-372 The internal labels and eigenvariables in the two branches are freshened while open labels remain fixed.
+44 383-386 374-376 A cut beginning inside a duplicated proof can extend beyond it.
+44 387-392 378-389 The first occurrence in a minor-first postorder determines selection and explains why copied side proofs cannot duplicate a maximal start.
+45 15-16 14-16 Falsity elimination can initiate the single-occurrence cut.
+46 53-57 47-51 Grafting is limited to the discharged occurrences and avoids label and eigenvariable capture.
+46 58-72 52-61 The revised rank argument takes account of copied occurrences and changes at the graft boundary.
+47 80-94 67-79 Reduction uses the same minor-first order to exclude maximal starts in copied proofs.
+48 113 91-94 The quantifier conversion freshens variables away from the witness term before copying.
+49 304-307 283-286 The second branch has its own label and the rule discharges both branches.
+50 66-67 62-63 The conclusion follows a minor premise in a segment.
+51 96-97 87-88 A falsity inference may supply the initial conclusion.
+52 104-105 94-95 Both measures are defined as zero without cuts.
+53 15 14 The source calculus is the intuitionistic sequent system.
+54 27-31 25-29 The translated conclusion is falsity for an empty succedent and the unique formula otherwise.
+55 37-40 33-36 Fresh major assumptions and translated minor premises explain why the converted proof is normal.
+55 44 40 A derivation ending with cut is explicitly in the system extended by cut.
+56 58-59 52-53 The translation's target includes cut and its avoidance requires a normal starting proof.
+56 61-64 55-58 A branch is maximal and each occurrence before the end is a major premise with the next occurrence as conclusion.
+57 73 64-67 Classical cut elimination is justified separately through structural simulation.
+57 73-75 70-74 The direct translation proposition concerns normal intuitionistic proofs.
+58 83 79-82 Separate globally open occurrences before substitution and contract the extra copies at the end.
+59 110-112 106-108 Elimination may add assumptions even when it removes none.
+60 121-123 117-119 The main-branch claim excludes the end sequent and applies in particular to the first sequent.
+61 133-136 129-132 The labeled conjunction is a single persistent context formula.
+62 157-158 150-151 The counted smaller proof is the first derivation.
+62 160-162 153-155 The induction result uses a label-free antecedent and the required succedent.
+62 163-170 156-163 The left conjunction rule preserves that succedent.
+62 173-182 164-173 The special falsity case leaves the succedent empty without right weakening.
+63 198-201 191-194 Both induction results share their succedent.
+63 202-213 195-205 The disjunction rule preserves the shared succedent in the display.
+63 215-234 206-225 Missing assumptions are supplied on the left. The falsity case keeps the empty succedent and extra antecedents are contracted.
+64 274-276 263-264 It is the second proof that may have no inferences.
+64 278-280 266-269 The implication premises use the two respective primed contexts and allow an empty succedent.
+64 281-291 270-280 The left implication rule retains the final succedent.
+64 292-308 281-298 Only a required intermediate falsity is supplied by weakening. The final empty succedent remains empty.
+64 315-317 305-308 The subformula bound includes open assumptions, quantified instances with fixed free parameters and falsity.
+64 321-325 312-316 The argument tracks nonfalsity formulas through the translation and permits falsity to be represented by an empty succedent.
+65 16-17 15-16 Only free occurrences become bound by the new abstraction.
+65 18-20 17-19 Substitution avoids capture by freshening binders.
+66 39-40 32-33 Function types specify codomains independent of attained values.
+67 57 47 A closed implication derivation ends in introduction with no open assumptions left.
+68 75 64 Implication elimination corresponds to application.
+69 13-19 13-19 The statement of scope separates principal beta contractions from full proof conversions.
+69 23 22 Falsity has length zero.
+70 35-37 33-35 The injection annotation uses the other summand.
+70 38 36 The rank sums the lengths of the two indexed summands and one.
+70 40-41 38-39 Complexity counts principal beta redexes and is zero on beta-normal terms.
+70 42-45 40-43 The maximum in the display ranges over principal beta redex subterms.
+71 54 51 The scrutinized occurrence is the substituted variable.
+71 57 53 The abstraction binder is chosen fresh when needed.
+72 85-86 82 The projection's rank is given directly by type length.
+73 107-108 102-103 A redex may be copied from the substituted argument.
+74 118-119 113-114 A copied redex from the injected term is also considered.
+75 127-130 122-125 The full weak normalization theorem is restricted to well-typed proofs in the stated fragment.
+75 132-159 127-130 The proof uses normalization of the corresponding deduction and restores any extra typing context by weakening.
+75 161-164 133-136 The discussion of halting concerns weak beta normalization.
+76 180-192 145-151 Termination concerns the one-step relation. Beta confluence gives the same normal form up to bound renaming.
+76 199-202 155-157 The weak Church–Rosser property compares two one-step beta reductions.
+77 219-221 171-173 Reducing under the projection first reaches the contracted first component.
+77 224-226 176-179 Newman’s lemma distinguishes the one-step relation from its closure.
+77 227-250 181-188 The proof compares normal forms by well-founded induction on immediate reducts.
+78 14-15 13-16 The chapter restricts its proof-term correspondence to the propositional fragment with abbreviation for negation.
+78 15 19-20 The variable assignment context is a compatible set.
+79 41 40 Pair formation copies the actual second premise term.
+80 78 69 The first injection applies its constructor to the premise term.
+81 113 99 The grammar uses the given subterm as injection argument.
+82 23-25 20-24 The proof-to-term claim is restricted to the fragment and allows consistent bound renaming.
+83 14-15 12-13 The editorial inventory acknowledges the existing product and permutation examples.
+84 13-14 13-14 The relevant introduction concludes with the major premise of the matching elimination.
+85 62-63 53-54 The injection uses the constructor's optional type argument.
+85 63 56-58 Principal beta reduction closes precisely the three contractions under subterms.
+85 62-63 60-62 The full conversion relation includes permutation and falsity conversions, with capture avoidance.
+86 93-95 92-94 The injected value records the other summand and contracts by a principal beta step.
+87 129 126 Application to an abstraction is a principal beta contraction.
+88 175 171 The term belongs to the entire disjunction-introduction proof.
+89 185-187 179-181 Term conversions are closed under replacement in subterms.
+89 188-190 182-183 The chain advances to the third term after the second.
+89 191-195 184-188 Beta normality and full normality are distinguished.
+90 20-22 20-21 The premise sequent and end formula have distinct first and second conjuncts.
+91 115-125 109-119 The two auxiliary axioms precede the first premise and the contexts omit stray connective and parenthesis tokens.
+92 16-21 16-18 Conversion preserves type for the full relation and its beta subrelation.
+93 90-93 81-82 The abstraction and intervening binders are fresh for the argument and context.
+93 90-95 82-86 The argument proof is weakened for each replacement, deleting the bound assumption in affected contexts.
+94 105-107 95-96 Progress supplies a term-conversion step.
+94 109-111 98-99 Type preservation and progress refer to the declared conversions.

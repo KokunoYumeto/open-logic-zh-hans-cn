@@ -1,0 +1,25 @@
+{
+  "phase": "final",
+  "edition": "zh-Hans",
+  "files": 722,
+  "objects": {
+    "formula en": 38148,
+    "formula zh-Hans": 38598,
+    "label en": 1037,
+    "label zh-Hans": 1037,
+    "ref en": 1704,
+    "ref zh-Hans": 1744
+  },
+  "groups": {
+    "formula same": 220,
+    "label same": 718,
+    "ref same": 682,
+    "formula mismatch": 434,
+    "formula reordered": 68,
+    "ref mismatch": 39,
+    "label mismatch": 4,
+    "ref reordered": 1
+  },
+  "gaps": 2278,
+  "outside": 0
+}

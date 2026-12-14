@@ -1,0 +1,10 @@
+{
+  "edition": "zh-Hans",
+  "target": "sets",
+  "printed": "79589f4fa044a12d94a0b1c547af59e85d6195b2a8609e4b6b4c9a9ccb5fba06",
+  "manifest": "c2d4497baa1e0794d9f59758e2d9fe74f8fa78d5799da2c82c982e540de3548b",
+  "engine_log": "b44422c942fcba9536ec5fbaf4594a83b077b32fde7451f5f3054468d7b63df8",
+  "xdv": "f679ca1260277334554c0ec676c685be42076f56a37f5ba5b04234a49338f096",
+  "recorder": "df94cfce265fd2cb4922b8f06ae61386a538397f222e06414ff80605d0e9df1a",
+  "passes": 3
+}

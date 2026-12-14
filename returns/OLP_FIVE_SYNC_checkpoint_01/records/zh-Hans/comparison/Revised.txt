@@ -1,0 +1,31 @@
+38 The final comparison with the earlier reduction names both sets explicitly. The direction of the last reduction is the one in 475-06.
+109 The opening three functions occupy a single ordered list with an ellipsis attached at the end.
+171 Chinese states the inclusive upper bound on primes in words just before the variable, then says that none divides the successor of their product.
+185 Concatenating an empty second sequence returns its first argument. For positive length the two component bounds are separate and every initial prime is required to divide the code, as in 475-40.
+194 The three nested spheres are the original three. Their family bears the subscript of the designated world under 481-07.
+434 The witness term receives a name, reused for its immediate subterms in the formation sequence of 476-06.
+458 The table line skips belong to the alignment. The initial derivation and both tuple codes match after restoring the description of the initial sequent. The last code embeds the conjunction deduction before implication introduction.
+518 Both unequal-numeral statements, the negated disjunction and the two order steps have the source operands. Single-token numeral arguments and the placement of punctuation account for the changed grouping.
+652 Both terms precede their values as a single pair in the Chinese calculation.
+653 The second term is identified with its own numeral, 476-59.
+654 In 476-60 the successor is the left summand in the intermediate equality.
+714 The abbreviation names the space after specifying its open sets. The repeated carrier is part of the explanation in 481-20.
+852 The prime distinguishes the multivariate representative in the normalization claim, E492. Its index remains the successor.
+869 The initial accumulator in multiplication is a Church numeral under 484-31.
+902 The relation is the subject of the definability conclusion following both alternatives of the alignment.
+947 Both components of the application are listed together twice, with the whole term named as what determines them.
+1007 The valuation and all its argument values carry the same logic index as the truth function. The connective, arity and equation are retained.
+1045,1046 The empty throw has sum zero and precedes the single-die check in both claim and proof, E572. Six faces are then counted in words.
+1122 The strict comparison in the conclusion has the successor on the left, E582.
+1125 The requirement of being nonstandard immediately qualifies the smaller witness in Chinese, without a second mention of its name.
+1243 A Chinese verb between the names of the theory and the quantified claim renders the provability sign.
+1309 The three complete sets occur together in one membership list.
+1311 The first premise is grouped locally for alignment. The last two membership steps now have exactly the source premises, in the same order, with the separator in translated prose.
+1313 The soundness condition places truth of the logic before impossibility of a model. Its name is also present in the consistency equivalence on the following line.
+1605 The classical cut has an unlabelled negated premise. The vacuous discharge case specifies right weakening and the final intuitionistic calculus includes cut, all three changes in 483-33.
+1654,1656 The pair of sets and set of constants are collectively described as these sets. The successor premise, reason for existence and associated constant set use the failure branch of 482-39 throughout.
+1658 The term assignment is unchanged except for the last argument now matching the function arity, 482-40. Its domain tuple is grouped together.
+1862 The proof concludes with height bound four as in English. Both occurrences of the conjunction are separated by the ordinary sequent macro instead of the tree alignment command.
+1990 The finite initial segment is treated by E1094. Naming the order type makes explicit that a larger order type would contradict the strict initial-segment bound, hence the same weak inequality.
+1992 Both the individual cardinalities and their union use the inclusive upper bound expressed by Chinese words preceding the cardinal.
+2080 The codomain is the same ordered carrier. The image point and its inverse are used in the separate directions, each when defined, as in 479-32.

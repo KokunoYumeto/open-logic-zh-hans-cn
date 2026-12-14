@@ -1,0 +1,86 @@
+01 14-16 14-15 The combined single-step relation is introduced as the union of the two compatible contractions.
+01 21-22 22-25 The last step of the second kind is an eta contraction with a fresh variable.
+01 23-24 26-28 Reflexivity is followed by the parallel eta clause and the reduction to the earlier argument.
+02 16-18 17-21 The proof now starts by induction on the compatible step and proves root contraction by reflexivity.
+02 16-20 23-26 Abstraction and both application positions lift the induction result.
+03 42-43 49-50 The witness list names the reduct of the body.
+04 22-23 20-21 Abstraction lifts a parallel beta-eta step.
+05 50 44-45 The final eta case has priority, which excludes it from the ordinary abstraction clause.
+06 69-71 67-69 All three witnesses include the original body as well as its reduct.
+07 83 81-84 Strong induction on term size is supported by free-variable preservation and the development step.
+07 85-86 86-88 A non-eta abstraction lifts the reduction of its body.
+07 86-90 90-99 The eta abstraction includes the case where the body contracts a beta redex.
+07 85-90 101-110 The application cases distinguish an ordinary head, substitution at the root and a reduced abstraction.
+07 87-90 112-118 The remaining overlap is handled by induction on the strictly smaller application.
+08 20-21 19-20 The abstraction clause uses parallel beta reduction in its premise.
+09 88-89 82-83 The substitution in the target uses the reduct of the substituend.
+10 17-18 17 A unary argument is abstracted before the two numeral binders of zero.
+11 17 17-18 Composition starts with total components. The partial version is deferred to the independent equivalence.
+12 27 26-28 A constant outer term can erase an undefined argument in ordinary application.
+13 18-21 18-22 The normal form argument introduces primitive recursive test and decoding functions.
+13 21-24 23-25 The search decodes only the success branch and uses absence of normal form on failure.
+13 25-27 27-29 Strict partial closure is derived after the computability equivalence.
+14 44 32 The discarded second binder is chosen fresh for the first input.
+15 54 42-43 All binders are pairwise distinct and fresh for every supplied argument.
+16 63 52 The substitution chain now begins with the stated body.
+17 13 13 The diagonal variable is chosen outside the free variables of the function.
+18 20-21 18 Only occurrences in the body count toward the Church numeral.
+19 30 26 The same arity determines both the argument list and the Cartesian power in the domain.
+20 21 21-23 Totality and selection of a closed representative precede the search.
+21 33 35-36 The representative exists by the definability hypothesis.
+21 38-40 39-41 The recurrence invokes the named successor.
+21 42 42 The fixed point is specifically Turing’s term with one-way unfolding.
+21 43-45 43-45 The body of the functional applies the same successor to its bound input.
+22 56-57 54-57 The unfolded discriminator contains the corrected successor in the recursive call.
+22 59-60 60-61 A nonzero test continues at the successor numeral.
+22 63-66 63-69 The least successful index takes finitely many steps. Divergence is tested by the leftmost outermost strategy and the normalization theorem.
+22 63-66 71-82 Decoding inside the successful branch prevents loss of undefinedness.
+22 63-66 84-89 The strictly evaluated partial operations follow by translating the corresponding computable procedures.
+23 13-15 12-15 The direct recursion construction uses total components and distinct symbols for the defining terms.
+23 19 18 The scalar recursion argument agrees with the predecessor index.
+23 24-25 20-24 The two defining equations use the given primed components.
+24 38 34 The previous value is applied only to the vector of extra arguments.
+25 79 71-73 The iterator equations alone do not enforce strict evaluation if the step drops an undefined base.
+26 97-99 89-91 The first projection in the iteration pair is advanced by the successor function.
+27 129-130 120 The indicated application of induction is the transition from the second to the third line.
+28 64-65 53-54 Binding concerns an occurrence under a binder of that very variable.
+29 29 28 The applied numeral contains the redexes involved in successive contractions.
+29 30 29 The evaluation of the embedded numeral is a multistep reduction.
+30 72-73 69-70 Application of the first addition term to two numerals is multistep.
+30 74-75 71-72 The inner then outer numeral applications have unrestricted reduction arrows.
+30 80 75-76 The second definition unfolds by a reduction sequence.
+31 23-25 20-22 The seed of the multiplication iterator is Church zero.
+32 55-56 45-46 The agreement of representatives is on numeral inputs.
+32 57-59 47-49 The fixed point needs beta equivalence in addition to numerical agreement.
+33 89 78 The application contains a redex, allowing continued reduction.
+33 96-97 85-86 The intuition is indefinite nesting of applications.
+34 148 131 Parentheses close the outer abstraction before the fixed point argument.
+35 158 140-141 The second construction is attributed to Curry.
+35 163-164 145 The following comparison likewise names Curry’s combinator.
+36 73-76 60-62 The constant function and its realizing term share the parameter index.
+37 16 12 The list constructor uses distinct binders fresh for all members.
+38 37 34 The term is the Turing combinator of the cited definition.
+38 38-42 35-38 One search step invokes its parameter on the function, arguments and next candidate.
+39 14-16 14-16 Constructor binds a variable absent from both component free-variable sets.
+40 28 22 The ignoring function returns the Church numeral for zero.
+40 28-29 24 The resulting normal form is the numeral for zero as well.
+41 126-128 123-125 Parentheses isolate the whole two-argument abstraction before numeral application.
+42 19-20 17 The first bound-variable change requires distinct names.
+43 78 69 The description of least closure requires reflexivity.
+44 161-162 149 Freshness after substitution concerns the variable that was replaced.
+45 233-263 213-233 The new proof establishes both directions of binding-tree equality, chooses fresh binders, then uses equality of the substituted trees for uniqueness.
+46 273 242 The other substituend must be alpha equivalent to the initial one.
+46 274-275 243-244 The second pair supplies the defined substitution in the second hypothesis.
+47 18 16 The reference to renaming bound variables supplies the formal account of alpha conversion.
+47 18 17-18 Two references take the reader to the beta and eta definitions.
+48 49 42 The first occurrence determines the index of a variable in the list.
+49 15 14 Parentheses delimit the function being applied to the external argument.
+50 41-43 37-39 Conversion is stated for a term with the bound variable absent from its free variables.
+51 24 21 The scope is the occurrence of the body of the abstraction.
+52 76 71 The variable bound in the abstraction must be fresh for the substituted term.
+53 105 100 The substituted variable in the application is consistent with both component substitutions.
+53 112-113 107-108 The same free variable occurs in the abstraction and consequently its body.
+53 119 114 The inductive equation removes the substituted name first, and the binder from the union last.
+53 122 117 The last simplification uses freshness of the binder.
+54 24 21 The continuation of the list of representatives is outside mathematics.
+55 51-52 43-44 The result is the class containing the substitution of the representatives.

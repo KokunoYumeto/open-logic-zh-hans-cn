@@ -1,0 +1,4 @@
+source	locator	sha256	role	basis
+edition/README.original.md	45	b6a43716811ce2b2d9073b72f5be52e36aeedf1447fa82919724367df2c66aba	Chinese translation, glosses and typesetting	The original identifies AI production and disclaims human Chinese review. No specific initial translator model is attributed.
+history/zh-Hans/RELEASES.json	ZH-OLP-PUB-0009	68b86e771c2c1fa6cd319ac2545ee5a8384a18b1063f2235b9d5c4658aebb559	November update	GPT-6 Astra (OpenAI), ChatGPT Pro mode applied the English revisions. Claude Opus 5.5 (Anthropic) at effort max integrated, built and checked the changes.
+history/zh-Hans/RELEASES.json	ZH-OLP-PUB-0010	68b86e771c2c1fa6cd319ac2545ee5a8384a18b1063f2235b9d5c4658aebb559	26.12 migration	GPT-6 Astra (OpenAI), ChatGPT Pro mode prepared and checked the migration. Claude Opus 5.5 (Anthropic) at effort max applied, built and published it.

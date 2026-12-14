@@ -1,0 +1,15 @@
+{
+  "target": "sets",
+  "pdf": "sets-zh.pdf",
+  "pdf_sha256": "908c3ddaa103f3d3a5728f26548f934c661bb861c4ab77496d844aeccc82759b",
+  "pages": 7,
+  "pages_reviewed": 7,
+  "findings": 0,
+  "automatic_gate": true,
+  "gates_sha256": "b7fd5381de4dfc9dc4597bba053ad0a3f066ed767a022db41e2dd6d674d5c103",
+  "page_health_sha256": "f4d403a02827469919a5c059665e3205164497d720c4de8fe9ab3eaaf8c66c29",
+  "views_sha256": "4b42748d27251721762bfea76d389d10b2141c8840460d334c6c27f7f407eff5",
+  "sheets_sha256": "7f6fcfb20333683364dd77798b6e337c443ca6663692bdf6781c8b85a27a2a9c",
+  "page_records_sha256": "b14dafc7553171811c711a87c7325bc726ce697ef3847890c03cd6e5068b2729",
+  "pass": true
+}

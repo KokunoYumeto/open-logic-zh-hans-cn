@@ -1,0 +1,3 @@
+file	before	after	reason
+include/open-logic-chapter.tex	3a8fb99f9fa8482348b1e93440b59adb45f83833b5b93eeaa9fd01ea27cfdb8a	fafc180f8e5b2ba47432a32a13ba0a985d277e2db75c5527b45d7554485b80f2	Initialize the chapter key before printing its heading. Include the upstream content directory in the six links and gate vacant photo and bibliography lists.
+include/open-logic-section.tex	f15bcc992642abfcad30d064ce6cb871cb89782780d60321341a7730d1c7c377	e98d7923b6ec7094c25d596f93929e0648ee2a98717fcc5c1b2811604e0180c7	Use the unsuffixed section source in its actual subdirectory and skip the two headings whose lists are empty.

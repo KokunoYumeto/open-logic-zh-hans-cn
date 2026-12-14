@@ -1,0 +1,22 @@
+file	reason
+BUILD.md	Separate the current XeLaTeX build and four named outputs from the superseded two-volume assembly instructions.
+CITATION.cff	Identify publication 0011 and its 722-unit reader in citation exports. Publication date will be determined by the live release.
+CONTRIBUTING.md	Point correction authors to the new English inventory, name the migration mode and retain the terminology workflow.
+COVERAGE.json	Recompute the ordered map of Chinese source bytes and the accepted upstream hashes for each imported unit.
+EDITIONS.tsv	Replace the earlier split downloads and separate gloss list with the three files of the complete publication.
+PROPOSED_CORRECTIONS_CARRIED.tsv	Identify the exact English and Chinese passages for each carried edit and its PR or errata identifier.
+README.en.md	Specify the accepted English baseline and revision responsibilities for English readers of the Chinese repository.
+README.md	Give the bilingual scope, build path, correction register and the Chinese edition’s own translation and update credits.
+STATUS.tsv	Bind each of the 722 identifiers to the aligned English and current Simplified Chinese files with byte-level SHA-256 digests.
+evidence/sync-20261130/CHECKS.tsv	Use relative references to the tools and dated English trees in thirty historical traceback locations. Preserve the errors, line numbers and status.
+evidence/sync-20261130/OPEN_DECISIONS.md	Keep the reviewer identifier in the two decision entries without its absolute prefix.
+open-logic-complete.tex	Choose the actual CJK sans face explicitly for italic context in the full reader. The paired title test preserves the output bytes.
+open-logic-debug.tex	Apply the verified xeCJK hook to the diagnostic reader so its font selection agrees with the shipped reader.
+source/sty/bussproofs-extra.sty	Remove the contact address from the style header in the earlier main source tree. Preserve Richard Zach’s name, the 2019 copyright and every executable line.
+supplement80-source/README.md	Explain the two checksum namespaces and original volume split. Locate the driver in the previous-drivers archive and point to the current build instructions.
+supplement80-source/SOURCE_INVENTORY.json	Index every retained supplement file. Account for the contact field removal and point readers to the former driver now preserved outside the supplement.
+supplement80-source/UNITS.jsonl	Pair every active Chinese source hash with the same file in the accepted English. Keep the original unit keys and former split indicator for the legacy import map.
+supplement80-source/supplement/overlay.json	Distinguish each historical Chinese source from its typeset overlay and verify both against files in this subdirectory.
+supplement80-source/supplement/repairs.json	Bind the active historical replacement preconditions to the retained masters used by prepare.py. Leave withdrawn decisions in the dated record.
+supplement80-source/supplement/units.json	Bind the independent supplement index to its own eighty archived English and Chinese masters in the retained work tree.
+supplement80-source/work/sty/bussproofs-extra.sty	Remove the contact address from the style header in the archived supplement working tree. Preserve Richard Zach’s name, the 2019 copyright and every executable line.

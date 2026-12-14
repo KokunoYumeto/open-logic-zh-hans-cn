@@ -61,18 +61,18 @@ $d(y)\fundefined$ 当且仅当 $h(y,y)\neq0$。由定义可得：
 \item $d(y)\fdefined$ 当且仅当 $\cfind{y}(y)\fundefined$。
 \item $d(y)\fundefined$ 当且仅当 $\cfind{y}(y)\fdefined$。
 \end{enumerate}
-由对部分递归函数的分情况定义，$d$ 也是部分递归的。因此，Kleene 范式
+如果 $h$ 是部分递归的，则 $d$ 也是部分递归的。因此，Kleene 范式
 定理给出它的某个指标~$e_d$。考察 $h(e_d,e_d)$ 的值，只有 $0$ 与~$1$
 两种可能。
 \begin{enumerate}
-\item 若 $h(e_d,e_d)=1$，则 $\cfind{e_d}(e_d)\fdefined$。由于
-  $\cfind{e_d}\simeq d$，也有 $d(e_d)\fdefined$；但 $d$ 的定义又说明
-  $d(e_d)\fdefined$ 当且仅当 $h(e_d,e_d)=0$，矛盾。
-\item 若 $h(e_d,e_d)=0$，则 $\cfind{e_d}(e_d)\fundefined$。由于
-  $\cfind{e_d}\simeq d$，也有 $d(e_d)\fundefined$；但 $d$ 的定义又说明
-  $d(e_d)\fundefined$ 当且仅当 $h(e_d,e_d)=1$，仍然矛盾。
+\item 若 $h(e_d,e_d)=1$，则 $\cfind{e_d}(e_d)\fdefined$。但
+  $\cfind{e_d}\simeq d$，而 $d(e_d)$ 有定义当且仅当
+  $h(e_d,e_d)=0$。所以 $h(e_d,e_d)\neq 1$。
+\item 若 $h(e_d,e_d)=0$，则 $\cfind{e_d}(e_d)\fundefined$。然而仍有
+  $\cfind{e_d}\simeq d$，而 $d(e_d)$ 没有定义当且仅当
+  $\cfind{e_d}(e_d)\fdefined$。
 \end{enumerate}
-两种情形都不可能。因此，停机函数~$h$ 不是部分递归的。
+由此可见，$e_d$ 终究不可能是部分递归函数的指标。但若 $h$ 是部分递归的，$d$ 也将是部分递归的，因而把 $e_d$ 定义为它的一个指标就是允许的。我们只好断定 $h$ 不可能是部分递归的。
 \end{proof}
 
 \end{document}

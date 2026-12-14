@@ -70,12 +70,7 @@ $x, y \in F$，则 $f(x) = g (x) = g(y) = f(y)$；由于 $f$ 是!!{bijection}，
 故 $x = y$。若 $x, y \notin F$，则 $x = g(x) = g(y) = y$。因此，$g$ 是
 !!{injection}。
 
-还须证明 $\ran{g} = B$。先证 $\ran{g} \subseteq B$。固定 $x \in C$。若
-$x \in F$，则 $g(x)=f(x)\in A\subseteq B$。若 $x\notin F$，则由
-$C\setminus B\subseteq F$ 可知 $x\in B$，而 $g(x)=x$。所以
-$\ran{g}\subseteq B$。
-
-反过来，固定 $x \in B \subseteq C$。若 $x \notin F$，则 $g(x) = x$。若
+还须证明 $\ran{g} = B$。固定 $x \in B \subseteq C$。若 $x \notin F$，则 $g(x) = x$。若
 $x \in F$，则存在某个 $y \in F$ 使 $x = f(y)$；否则，
 $F \setminus \{x\}$ 将对 $f$ 封闭且仍包含 $C\setminus B$，这与
 \olref{Closureprops} 矛盾。于是 $g(y) = f(y) = x$。

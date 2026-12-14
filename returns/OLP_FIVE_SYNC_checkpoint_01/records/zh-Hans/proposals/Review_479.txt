@@ -1,0 +1,66 @@
+01 36 32 Addresses both transfinite cardinal sequences.
+02 70-75 63-66 Starts at countable infinity and assumes the representation only for smaller infinite cardinals.
+02 71-80 67-82 Separates successors from the limit case and recovers the unique index by cofinality and strict increase.
+03 95-96 94-97 Requires an infinite base and a positive smaller exponent.
+04 29-30 29 Pairs the two restricted functions in the bijection.
+05 41-42 41-44 The uncurried map has product domain before applying equinumerosity.
+06 77 77 Excludes the zero finite exponent.
+07 148 128 Starts above the size of the given set using the successor cardinal version in E1089.
+08 160 140-143 Limits the fixed-point conclusion to nonzero indices.
+09 29-30 28-30 Asks for bounds on the rank of a function space.
+10 42 37 Describes the cardinal as outside the natural numbers.
+11 66-68 53-55 The impossibility concerns simultaneous measurement of all pieces under the measure axioms.
+12 64 58 The union uses its own running index.
+13 118-119 105-106 States equinumerosity with the power set under the consistency qualification.
+14 33-34 30-32 The well-ordered subset lies in the original set.
+15 41 37 The transported order uses fresh image arguments.
+16 43-44 36-37 Intersects the choice set with the union before identifying the range.
+17 28-30 23-25 Places a new singleton above the stage and distinguishes rank from first appearance.
+18 29-31 22-23 Attributes the quoted assessment to the circle example with its page.
+18 34-37 25-28 Uses rational multiples of a full turn.
+19 73-75 65-67 Selects rotations by rational fractions below a half-turn.
+20 159 151 Uses the actual first rotation class.
+21 183 175 Restricts the free group assertion to at least two generators.
+22 196-200 184-191 Removes the countable exceptional set before the four-piece decomposition and absorbs it afterwards.
+23 230-234 213-216 Distinguishes failure of joint measurability on the sphere from each individual Vitali piece.
+23 237-242 218-222 The measure is defined on the indicated sigma algebra and is nonnegative.
+23 248-249 228-231 Gives the rotation-invariance hypothesis on the domain and on measure values.
+24 257-260 235-240 Quantifies over rotations and transfers measurability from a single image.
+25 48 43-45 Separates the empty underlying set before choosing.
+25 51-66 47-58 Recurses with an explicit exhaustion marker for positive stages.
+25 64-70 60-64 Distinct choices give injective restrictions before the first stop.
+25 72-75 66-73 Applies Hartogs to the restrictions and takes the bijection at the least stopping ordinal.
+26 129 121 Attributes the recursive determination to transfinite induction.
+27 19 18 Lists the argument domain first in finite-support maps.
+28 36-40 32-41 Treats a zero base separately at limit exponents.
+29 54-55 53-54 The exercise uses the same domain-first convention.
+30 45 42 Limits of ordinal products use the union.
+31 134 126 Places the image in the target segment of the isomorphism.
+32 69-73 63-67 The equivalence uses existence of a suitable segment before choosing an index.
+32 76 70-73 The two directions use restriction and inverse image separately.
+33 46 34-35 Makes the hierarchy and rank assumption explicit.
+34 80-81 60-62 Separates definability of a candidate graph from existence of all its stages.
+35 9 10-11 Assumes consistency for the finite axiomatization conclusion.
+35 14 18-23 Reflects above zero for a nonempty witness.
+35 17-20 26-32 The model and inner minimality test both include nonemptiness.
+35 25-33 38-46 Relativizes the inner condition to the outer model and retains minimality.
+36 43 59-61 Reuses the strengthened predicate for the finite extension argument.
+36 47 68-72 The separation schema invokes subset closure as well as transitivity.
+36 50 75-78 The exercise carries the same closure requirement.
+37 42 40 The collected family uses the union index in its entries.
+38 98-100 94-96 Distinguishes defining a stage from proving totality and names weaker reflection.
+39 8 8 Makes the consistency assumption explicit before the strength comparison.
+40 20-21 23-25 Applies the relative consistency qualification to nonexistence of the ordinal sum.
+41 17-19 17-21 Ends the set theory part with its hook.
+42 82 77 Binds the witness in the uppercase collection.
+43 35 36-39 Concludes strict rank comparison by excluding equality with the least stage.
+44 107-108 109-110 The empty-domain case supplies the initial value.
+45 60-68 62-71 The successor reasoning is a contrapositive and includes the limit step.
+46 33-41 28-36 States the differing background theories for equivalence of foundation and regularity.
+47 84 71 The retained commented comparison names the next level for the constructed collection.
+48 11 10 Describes exactly the sets that do not belong to themselves.
+49 39 30 Accepts the vicious-circle principle when excluding impredicative definitions.
+50 10 9-10 The proposed check covers constructions independent of extra axioms and retains the earlier Choice requirement.
+51 26 22-24 Limits the milestone to work without further axioms and sets aside choice.
+52 61-63 63 Counts three applications of pairing in the retained proof comment.
+53 27-28 25-26 The parameter convention is stated directly for separation formulas.

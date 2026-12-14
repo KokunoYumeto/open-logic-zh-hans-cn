@@ -1,0 +1,28 @@
+E319 101-103 93-95 The pair and both component sequences must have valid sequence codes.
+E319 110-113 101-109 Defines valid sentence sequences and checks all three proof tuple lengths.
+E319 163-171 165-176 Applies structural checks to the conjunction node, its two children, contexts and final formulas.
+E319 205-211 210-216 Requires the valid node predicate for each alternative of the correctness test.
+E321 182-187 185-189 The existential witness is closed and hence free for substitution.
+E321 190-203 191-208 The existential introduction test checks the witness, syntax and resulting nodes, using the same structure condition as E319.
+E330 191-194 183-187 The positive discharge label must identify a matching assumption in the immediate subproof.
+E330 195-200 188-196 Conditional introduction allows label zero and checks the sentence and matching occurrence when discharging.
+E331 100-101 93-101 Enforces the two possible node encodings before examining the rules and children.
+E331 183-188 176-181 Equality introduction carries its actual rule code.
+E331 209-215 204-210 The existential test checks both the numbered inference and well-formedness of its matrix.
+E331 218-224 213-219 The grouped branches share the checks for a sentence and a valid tuple.
+E332 127-130 123-127 The occurrence index ranges over the length of the subtree list.
+E332 287-292 284-288 Defines membership of path elements in the subtree list. The original existential spelling remains here.
+E335 25-26 21-24 Standardizes positive labels so they identify the discharging inference and its eligible branches.
+E335 260-262 249-260 Uses occurrence paths to test positive labels against the premises where a rule can discharge assumptions.
+E335 282-285 277-282 Excludes zero from the prohibition on matching positive discharge labels.
+E335 296-302 292-303 Admits the whole subtree listing as a path bound and lets an open zero label pass.
+E321 118-122 118-122 States the closed-term restriction of the reflexive initial sequent before encoding it.
+E1128 72-73 66-69 Every ordinal injects into the original set if selection never stops, the weak bound stated via its witnessing map.
+E354 40-41 31-32 The parenthesized description of independence keeps its punctuation outside the theory expression.
+E383 57-61 54-59 Tests derivability from the specified arithmetic theory when enumerating candidate proofs.
+E582 118-122 107-109 The strict comparison following exclusion of equality concerns the successor.
+E609 95-96 90-91 Supplies the arguments of the primed atom through the same predicate macro as the unprimed one.
+E634 69-75 74-79 Uses copies disjoint outside common constant interpretations. The order of selecting those copies and the subsequence remains as in English.
+E1108 44-46 38-41 Takes the earlier-stage condition as a consequence of minimality.
+E1135 43-44 43-45 Cites the power-set rank bound twice and then the union estimate for the product inclusion.
+E1159 48-51 42-46 Uses successor on the inductive closure and identity on its complement to inject into the proper subset.

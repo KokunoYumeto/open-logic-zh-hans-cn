@@ -1,0 +1,8 @@
+{
+  "target": "basics",
+  "sha256": "49dd1cfb704c3bc4b8dfd116c9e4b1baaf532978fe4e9782e46c785fb860cb3c",
+  "edition_inputs": 14,
+  "content_files": 1,
+  "checked_all_passes": true,
+  "bindings": "36ab767e844c1a95d5aa56e4b25d800bc9ebc3fc9e38e6faf90ca014f043469f"
+}

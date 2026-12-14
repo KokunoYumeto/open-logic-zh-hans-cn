@@ -1,0 +1,2 @@
+edition	job	stage	channel	pdf_sha256	converter_sha256	embedded_subsets
+zh-Hans	basics	check-zh-Hans	native	722dd7800627b39ea0b6d67f56aa80437e02631ad0c3fd39af810db3ec3ab3f0	dd7b7b83676f7ffab73b15dc90ef62d9d267fa1ffbd048dcf573d162305deeb1	12

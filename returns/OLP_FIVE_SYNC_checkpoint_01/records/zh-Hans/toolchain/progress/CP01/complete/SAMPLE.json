@@ -1,0 +1,36 @@
+{
+  "time": "2026-12-13T21:28:50+00:00",
+  "target": "complete",
+  "raw_bytes": 352694,
+  "raw_sum": "039dc50c3a9403fd9a309d58dc30836890609da2f3552f3a56008f1b030464d5",
+  "partial_console": "d20d33d0f8fa8ce63da325c8dc265b7277993540b88ebdee5263681f5d4df585",
+  "complete_passes": [
+    {
+      "pass_number": 1,
+      "log": "df763c84be03b112216ab92dd63a786471108fda30406443cf9f9e68aa76d8cd",
+      "fls": "b29c3bb5fb07a99ffd2736f29b0f9da8c4f0c0c93e00cbc3cab30bc3e3d6f4c3",
+      "xdv": "074e8e4e125dd244a03ed0a93142a2ff683c55631b10b247ac2413fb7d707af1",
+      "stored_log": "e37b4a27fd1ef225cb11ca137cdecef0fe850adc2c863f19e01f804615e6515a",
+      "tex_errors": 1,
+      "missing_character": 0,
+      "missing_glyphs": 0,
+      "undefined_ref": 1858,
+      "undefined_citation": 105,
+      "duplicate_label": 0,
+      "need_rerun": 1,
+      "overfull": 2,
+      "max_pt": 0.87598,
+      "over_2pt": 0,
+      "shape_fallback": 1,
+      "undefined_references": 1858,
+      "undefined_citations": 105,
+      "multiply_defined_labels": 0,
+      "overfull_gt_2pt": 0,
+      "overfull_max_pt": 0.87598
+    }
+  ],
+  "first_inventory": "e834f664620cfa650417ac2960584a7dc492adfde0ffd4430b99053c32d432b0",
+  "later_inventory": "1323bd636c4b5296e048731752b632fbcf3708f341d227d7015ba931043cac87",
+  "page": 176,
+  "lap": 2
+}

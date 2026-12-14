@@ -1,0 +1,9 @@
+01 30-31 27-28 The second substitution uses the variable bound in the induction step.
+02 27-30 22-24 The term grammar names the surrounding square brackets.
+03 33-35 32-35 The middle alternative marks the same upright object symbol as the compound term.
+04 42-43 33-34 The vacuous universal statement evaluates its predicate at the quantified argument.
+05 68-70 57-58 A proper initial segment is required to be nonempty.
+06 222-224 161-162 The first case names the disjunction subsection directly.
+07 290-292 213-215 The conclusion retains the other hypotheses used in the derivation after the local name drops out.
+08 309-311 230-232 The set is compared with the empty set before introducing an element.
+09 133-134 100-101 The counterexample to universal inclusion must fail membership of the same union.

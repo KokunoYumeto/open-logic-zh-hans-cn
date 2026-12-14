@@ -1,0 +1,15 @@
+{
+  "reference_pdf": "908c3ddaa103f3d3a5728f26548f934c661bb861c4ab77496d844aeccc82759b",
+  "reference_marked_pdf": "678b4358b1bd7b29615581ae5a768090d1536a953ff22e130c2ced00d40ec20e",
+  "old_worker": "ba6d816237500f54cfb91f9a06e04176adaa9b9bd9c7ab966176f254fdbbabba",
+  "current_worker": "f39e9b8c57ed815b48507d9ee58a4eef1794d0852ab171ba40ffca76ab302e98",
+  "pages": 7,
+  "counts": {
+    "glyphs": 7737,
+    "original_link_rectangles": 29,
+    "linked_glyphs": 470
+  },
+  "original_typed_report": "1b108ca074c1ef1a444f7d7994031ee7508a773add39281a1e19972f4f7fe96a",
+  "new_typed_report": "1b108ca074c1ef1a444f7d7994031ee7508a773add39281a1e19972f4f7fe96a",
+  "identical": true
+}

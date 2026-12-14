@@ -1,4 +1,26 @@
-# 可重复构建
+# 编译简体中文版 / Building the Simplified Chinese edition
+
+在 Open Logic 的 `a699128f` 工作树内，将本仓库放在 `locale/zh`。从该目录执行以下命令。主读本和调试本共用 722 个单元，调试本只供核查。
+
+Use OpenLogic at `a699128f273f258ed289b7219c29db3a037c4877`. Put this repository in `locale/zh` and start there. Install Python 3, TeX Live with XeLaTeX, BibTeX, latexmk, the upstream Open Logic packages, xeCJK and the TeX Gyre and Noto CJK families named in the preamble.
+
+```sh
+latexmk -xelatex open-logic-complete
+latexmk -xelatex open-logic-debug
+cd content/sets-functions-relations/sets
+latexmk -xelatex sets
+latexmk -xelatex basics
+```
+
+The complete output is `open-logic-complete-zh.pdf`. The diagnostic output is `open-logic-debug-zh.pdf`. The chapter and section outputs are `sets-zh.pdf` and `basics-zh.pdf`. The release PDF is a byte-for-byte copy of the complete output with a distribution filename.
+
+代码与正文的入口在仓库根目录、`include/` 和 `content/`。旧版的 `source/` 和 `supplement80-source/` 仅保留早期分卷资料。旧版构建记录和校验值只适用于其原发行版。
+
+The current build uses the root drivers and editable units in `content/`. The earlier split readers under `source/` and `supplement80-source/` are historical material. Their old assembly instructions, checksums and page counts apply only to the earlier releases.
+
+## 历史说明 / Historical instructions for the former two-volume build
+
+### 早期合订本
 
 源文件也已解压在本仓库中：主读本在 `source/`（在 `source/locale/zh` 中构建），补充读本在 `supplement80-source/`（在 `supplement80-source/supplement/` 中构建）。The sources are also unpacked in this repository: `source/` and `supplement80-source/`.
 

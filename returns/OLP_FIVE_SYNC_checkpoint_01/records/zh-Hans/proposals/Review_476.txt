@@ -1,0 +1,91 @@
+01 25-26 23-24 Explicit prime power bounds the coding witness and length matches arity.
+02 47-53 45-52 Selects subformulas and bounds the count of formation entries separately from the number of symbols.
+03 86-89 82-86 Closedness first checks well-formedness.
+04 37-46 40 The two conditional primitive symbols receive distinct additional code pairs after the array.
+05 66 57 Binds the function index as well as the arity.
+06 84-90 72-76 Counts distinct subterm starts in a chosen formation order.
+07 90 79 Tests the substituends as formulas in the axiom pattern.
+08 110-111 94-96 The quantifier constant must also be fresh for the formula under the quantifier.
+08 112-118 97-104 Accepts formulas with a quantified variable and names the earlier instantiation line.
+08 119-122 105-109 Covers the vacuous substitution case by bounding a fresh constant from the derivation code.
+08 123-134 110-122 Binds the premise index and checks formula codes and both freshness clauses.
+08 145-148 129-134 Requires a nonempty sequence of formulas before the justification test.
+09 164-166 148-151 The proposition codes a proof from no assumptions of the nested conditional.
+10 172-174 156-158 The proof restates the certificate with the finite assumptions as antecedents.
+11 182-183 164-165 Applies the quantifier side condition only to assumptions actually used.
+12 193 171-173 The deduction theorem supplies both directions of certificate existence.
+13 199-201 178-180 Uses the helper itself in the successor step.
+13 204-208 183-187 Checks a sequence of antecedents and a sentence conclusion in the proof predicate.
+14 42-43 36-37 Differentiates the single immediate subproof from the pair for two premises.
+15 98 90 Spells out the end-sequent selector to match its later uses.
+16 212 217 Refers to the same proof argument as the node test.
+17 243 242-243 Evaluates the derivation predicate on the proof being examined.
+18 273-274 269-270 Compares the single succedent with the sentence code.
+19 131-133 128-130 Makes primitive recursiveness explicit for the discharge predicate.
+20 33 24-26 Adds consistency and axiomatizability and restricts the provability predicate.
+21 18 18 Makes the nonderivability of the fixed point conditional on consistency.
+22 35 29 Quantifies over the object-language proof relation.
+23 43 43-44 Orders refutations by code.
+23 48-52 47-52 Qualifies agreement in the inconsistent case by dependence on the coding.
+24 42-43 38-40 Uses the object-language provability predicate for the negated assertion.
+25 57 50-52 Connects consistency to the negation of provable falsity by the first two derivability conditions.
+
+26 83 81-82 The justification invokes a provable biconditional after contraposition.
+27 90-91 69-71 Requires the decidable axiom test for the effective presentations under consideration.
+28 65-66 43-44 Limits the aim attributed to Frege to arithmetic.
+29 122 78-79 Separates discovery in 1901 from communication in 1902.
+30 186 114 Calls settlement of every question another aim without numbering it.
+31 199 121-122 Avoids ranking the mechanical requirement as stronger.
+31 202-207 123-127 Gives the modern scope of incompleteness and the further soundness condition on irrefutability.
+32 216-217 132-133 Restricts failure of completeness to effective consistent systems with sufficient arithmetic.
+33 44-45 33-35 Separates the original stronger hypothesis from the one in Rosser's refinement.
+34 67 50 Treats strength as an application condition instead of prescribing the order of chapters.
+35 77-78 55-56 Locates recursive functions earlier and representation after the coding of syntax.
+36 87-88 61-62 Uses the object-level predicate in the consequence about proof codes.
+36 92 65 Expresses consistency by negating object-level provability of a contradiction.
+37 38 34 Keeps the index of the diagonal formula under negation.
+37 40 36 Tests the indexed instance for membership in the theory.
+38 63-65 54-55 Restricts undecidability to consistent extensions and names the three true theories.
+39 89 75-76 Supplies the sentence variable for the criterion using its negation.
+40 19 17 Describes the representing expression as a formula.
+41 112-114 109-110 Uses the characteristic-function subscript for the positive output.
+41 116-117 113-114 Uses the same subscript on the zero output.
+41 120-122 117-119 Keeps the characteristic-function index in the uniqueness argument.
+42 130-131 127 Uses the indexed characteristic formula also for unequal inputs.
+43 55-56 42-44 Requires a positive modulus.
+43 62 49 The simultaneous congruences use positive pairwise coprime moduli.
+44 142-143 121-122 Makes remainder total at zero divisor by assigning zero.
+45 54 48 The earlier representability explanation speaks of a formula for the zero function.
+46 127-130 117-121 Displays the second use of axiom five as its own equality after induction.
+47 153-156 143-146 Moves the universal conclusion after the nonzero case.
+48 178 163 Qualifies the converse by consistency of the representing theory.
+49 23 20 Names primitive recursion as the starting construction.
+
+50 47-48 38-39 Requires consistency and distinguishable numerals in the converse.
+50 49-51 40-42 States the consistency and interpretation hypotheses for the arithmetic and set theory examples.
+50 54-56 44-45 Compares stronger theories under consistency and axiomatizability.
+51 58-59 53-60 Separates induction from the second use of the addition axiom and combines the equalities.
+52 179-180 173-174 Generalizes with the predecessor as witness for the displayed successor.
+53 14-15 13-14 Uses the parameter tuple followed by the recursion argument.
+54 41-42 36-37 Returns a code of the finite list of values.
+55 55 50 Retains both original functions together with the basic ones in the construction.
+56 19 17 Adds the represented function to the formula name.
+57 99-100 94-95 Supplies the output numeral as the final argument of the represented formula.
+58 26 24 The existential bound excludes the bound variable.
+58 30 28 Carries the same independence condition in the universal abbreviation.
+59 116 106-107 The second term receives its own value numeral.
+60 131 119 Places the successor witness to the left in the intermediate numeral sum for the order test.
+61 144 132-133 Uses injectivity along with the addition axiom for cancellation.
+61 146-148 133-135 Handles equality of the indices with addition at zero and obtains the successor contradiction in both branches.
+62 207 187-189 Reduces connectives and counts them together with bounded quantifiers, which numeral substitution preserves.
+63 34-36 30-34 Uses sentence codes and adds the decidable set of all other codes to the complement.
+64 26-27 24-26 The search recognizes theoremhood without promising rejection in finite time.
+65 59-62 50-53 Tests an external number positively and uses its numeral inside the formal derivation.
+65 64-69 55-60 The negative chain uses the same number and derives nonprovability from consistency.
+66 35-38 32-35 Takes the external input in the positive half of the separation argument.
+66 40-45 37-42 Uses the external argument for the negative case and gives the concluding equivalence.
+67 37 31 Rules out consistent decidable extensions of set theory.
+68 29-30 26-27 Defines the diagonal halting set by convergence of the indexed partial function.
+69 46 44 Reuses the same convergence notation in the reduction.
+69 47-51 45-52 The reduction outputs the code of the existential sentence using the representing formula.
+

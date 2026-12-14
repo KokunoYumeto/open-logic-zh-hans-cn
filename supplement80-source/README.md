@@ -1,3 +1,15 @@
+# 早期补充读本资料 / Former supplement
+
+现行版使用仓库根目录的主文件与全部 722 个单元。下文说明早期分卷版，旧版的 supplement/reader.tex 已移至仓库的 edition/previous-drivers/supplement80-source/supplement/reader.tex。请按根目录的 BUILD.md 编译现行版。
+
+UNITS.jsonl 的 path 以本仓库根目录为基准，源文件与译文的散列值分别对应现行英文与中文。原来的编号、顺序和 rendered_in_complete 字段说明当年 642 与 80 个单元的分卷方式。两卷的内容现已合并。supplement/units.json 则独立记录本目录 work 中保存的旧文件。
+
+Use BUILD.md at the repository root for the current book. The earlier split edition described below survives here in part. The archived driver formerly at supplement/reader.tex is now at edition/previous-drivers/supplement80-source/supplement/reader.tex relative to the repository root. SOURCE_INVENTORY.json covers every regular file here except itself.
+
+For UNITS.jsonl resolve path in the current English and Chinese repositories. The source and target hashes correspond to the current files, as in STATUS.tsv. Unit IDs, order and rendered_in_complete describe the former division of 642 and 80 units for prepare.py. The separate supplement/units.json indexes the archived work tree here. Its overlay records distinguish the archived Chinese masters from the copies in supplement/content. Both unit lists count source bytes on disk, logical source lines and runs of Unicode word characters.
+
+---
+
 # 《开放逻辑文本》大陆简体中文版：80 单元补充读本
 
 本补充读本将原先只随可编辑源包提供的 80 个中文内容单元排成可检索的 123 页 PDF，与原有 736 页主读本配套使用。主读本选择 642 个来源单元；两册合计覆盖冻结清单中的全部 722 个来源单元。单元是源文件，不是页数，其中包括章节组织文件。

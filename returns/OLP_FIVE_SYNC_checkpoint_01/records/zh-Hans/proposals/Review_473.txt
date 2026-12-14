@@ -1,0 +1,86 @@
+01 87 70 The quantified object bears the type used in clause six.
+02 100 78 The introduction of simple type theory is dated to 1940.
+03 143 100 The clause for negation translates its immediate subformula recursively.
+03 143 101 The biconditional clause conjoins both translated conditionals.
+04 207 151 The forcing convention reads negation as implication to falsity.
+04 207 152 Both directions of implication supply the forcing interpretation of equivalence.
+04 207 152-153 Truth is read as the conditional from falsity to itself.
+05 24 20 The text specifies the result sort of a function and nonempty domains for sorts.
+06 58 46-47 Each sort has an existence axiom and constants and well-sorted applications are constrained to the specified sorts.
+07 142 105 The injectivity axiom uses the same successor primes as the surrounding arithmetic.
+08 139 127-128 The identity case refers to the quotient model and its relation on closed terms.
+08 139 128-131 Finite satisfiability and completeness establish equivalence and compatibility for the quotient operations.
+08 139 131-133 The model is covered and equality of classes supplies the atomic identity case for the adjusted truth lemma.
+09 35 30 Both premises and conclusion are specified as sentences.
+10 92-95 84-86 The coverage question asks about denotations of closed terms in both directions.
+10 100-104 90-94 The new constant is compared only with closed terms in both prose and the set builder.
+11 118-120 107-109 The reduct in the original language is a model that misses an element among the closed-term values.
+12 145 130 A positive integer bounds the size requirement of the finite fragment.
+13 188-191 166-167 The empty fragment gets bound one before the maximum is considered.
+14 41 36 The complete consistent extension must also be saturated in the expanded language.
+15 134 122 The term witnessing the existential statement occurs with an explicit assignment.
+16 146-147 134-136 A suitable assignment exists for each closed term. The displayed equality specifies its value.
+17 238-241 224-233 The previously absent biconditional case checks the two possible common truth values using the two conditional directions.
+17 243-245 240-242 Both universal steps quantify over closed instances.
+17 245-247 242-244 The universal conclusion retains the matrix letter used in the instances.
+17 253-255 250-252 Existence is likewise witnessed by a closed term before and after applying induction.
+18 43-45 36-37 The domain for the downward theorem is the set of closed terms.
+19 89-93 82-86 A separate closed-term set supplies both the representatives and all classes in the quotient.
+20 102 95 The new domain is the quotient of that closed-term set.
+21 115-116 107-109 The explanation of how representatives stand for elements uses the same restricted quotient.
+22 63 46 The propositional branch constructs a valuation and the first-order branch a structure.
+23 78 70 Zero replaces an undefined maximum for an empty family of indices.
+24 126-127 115-116 The proof explicitly obtains both negations from the alternative for maximal consistent sets.
+24 127 116-117 Transitivity is combined with the two matching disjunction references.
+25 68-69 52 The decision requirement applies to every sentence including compounds.
+25 72-73 54-55 The extension includes the original set together with all additions.
+26 107-111 77-80 The model takes closed terms as its domain and uses them as function arguments.
+26 116-117 83-84 The self-value claim is confined to closed terms.
+26 124-127 89-90 The replacement for the closed-term domain uses equalities forced by the enlarged set.
+27 24-25 19-20 The defining sentences single out exactly the structures satisfying the whole collection.
+28 34 27-28 Both the example and the domain of its relation require a nonempty underlying set.
+29 24 21 Arity greater than one is attributed to predicates.
+30 63 52-53 The possible values now start at zero and end at two.
+31 29 23-24 The sentence purporting to fix the domain must itself be satisfiable.
+32 85-86 73 The defining condition on a prime excludes zero and one.
+33 87-88 67-68 The definitions by themselves do not supply a union or power set for every input.
+34 151-152 126-127 The comprehension axiom chooses a fresh output variable and closes all remaining parameters.
+35 167 139 Separation also takes universal closure over free parameters.
+36 23-26 22-25 The strict linear order example uses a nonempty carrier and states the converse for models of the axioms.
+37 59 55 The explicit definition of the order symbol is located before the induction schema.
+38 81 73 The collection consists of universal closures, subject to the variable restriction.
+39 91-92 86-87 The tuple under the second assignment starts with the value of the first term.
+40 107-108 104-106 The hypothesis ranges over all assignments agreeing on the free variables of the subformula.
+41 181-182 178-179 The primed assignments are each formed from their respective original assignment.
+42 280 269 New constants may be introduced by expanding the language.
+42 281-283 270-271 The interpretation clause explicitly handles a fresh constant by enlarging the signature.
+43 332 320 The names for the free variables are required to be pairwise distinct.
+44 349 335-336 The transformed formula is called a Skolemization.
+45 48 46 Applying the addition function to the example pair yields the number five directly.
+45 54 51 The long computation starts without duplicating the equality on the next line.
+46 17 15-16 Satisfaction depends on the domain itself.
+47 40 37-38 The preliminary induction is restricted to terms whose symbols occur in the formula.
+48 88 87 The initial substitution-value line no longer has a second equality before the continuation.
+49 - - The argument list is counted from zero through the preceding index in E238, rather than from one through the arity.
+50 - - The bound is expressed in terms of a final index using E241.
+51 199 176 The atomic case belongs to the first-order language.
+51 200 177 The conjunction case now uses syntactic identity.
+51 204-205 180-181 Both proper prefixes have smaller final indices, equivalently at most the stated bound on length.
+51 206 181 The conclusion for both subformulas uses the same first-order language.
+52 19 16 The interpretation takes the appropriate number of domain elements as arguments of a function.
+53 39 28 The introductory synopsis specifies function arity in the same way.
+54 59 55 The definition of main operator is identified as explicit by cases.
+55 33 24 The occurrence of a free variable in the immediate subformula is only a possibility.
+56 216-218 192-193 The appropriate semantic clause can concern a quantifier as well as a connective.
+57 55-56 50-51 The empty premise set gives the required model independently of a truth constant.
+58 83 75 The optional falsity abbreviation is the negation of a universally closed tautology.
+59 167 150 The unary function name has the object-language prefix in its abbreviation.
+60 52 42-43 Both the domain of the main operator function and uniqueness claim exclude atoms.
+61 36 32-33 The example now opens under a guard on its three primitive connectives.
+62 61-63 56-59 The closing brace confines that guard to the example.
+63 129 114 The propositional induction hypothesis compares the final index of the sequence.
+64 146 128 The two proper prefixes also use final indices in the induction step.
+65 37 35 The propositional guard lists only the defined connectives and constants.
+66 17-18 16-17 Determination of truth depends on the values of all propositional variables in the formula.
+67 20-21 19-20 The soundness proof proceeds by induction on derivation length.
+67 24-25 23-24 The modus ponens step uses the second semantic fact and gives its full reference.

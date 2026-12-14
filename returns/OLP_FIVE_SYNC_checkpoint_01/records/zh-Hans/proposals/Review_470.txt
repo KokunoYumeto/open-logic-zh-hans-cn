@@ -1,0 +1,19 @@
+01 11-12 10-11 The opening explicitly labels the coming reconstruction as binary.
+02 25-27 23-25 The expansion convention excludes trailing ones below the endpoint and specifies the expansion of one separately.
+02 34-36 32-35 Injectivity uses uniqueness after interleaving, including the exceptional pair of endpoints.
+02 39-51 38-45 The alternating expansion now has a preimage. The replacement example would force a forbidden expansion of one half.
+02 53-55 47-48 The recap describes recurring binary expansions.
+03 73-75 64-66 Dedekind’s unpublished proof and its later publication replace the claim about first proof in 1897.
+04 9 9 The bare typed reference supplies the section designation without calling the target a chapter.
+05 83-89 88-102 Four ordered similarities and midpoint interpolation fix the parameterization, including both endpoints.
+05 84-89 104-118 Containment of finer images in a closed cell gives a uniform Cauchy estimate and establishes the limit on the interval.
+05 96-106 125-137 The proof takes a convergent subsequence of parameters and bounds three errors to obtain an actual preimage.
+06 117-126 146-151 The curve definition uses continuity. Its neighborhood condition fixes the input point before choosing a tolerance.
+06 128-148 153-163 The continuity proof uses one polygonal approximation and two uniform error bounds, including at the endpoints.
+07 72-74 60-61 The Berkeley locator for the sophism quotation now identifies section XV.
+08 16-20 15-18 The varying quantity is called the difference quotient at both mentions. The Chinese names it without spelling out its formula.
+09 36-38 32-35 The positive lower bound explicitly punctures the neighborhood in the limit definition.
+10 47 43 The negative unit tick has a matching negative label in the graph loop.
+11 56-59 52-54 The explanatory sentence excludes the center and makes the upper distance bound strict.
+12 - - The same January date is expressed without an English preposition, so the change of preposition has no Chinese counterpart.
+13 52-53 38 The account of Peano’s question specifies continuity of the map onto the plane.

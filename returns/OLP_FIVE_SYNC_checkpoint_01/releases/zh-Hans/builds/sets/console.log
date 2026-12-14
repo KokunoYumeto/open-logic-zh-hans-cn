@@ -1,0 +1,425 @@
+Rc files read:
+  /etc/LatexMk
+  latexmkrc
+Latexmk: This is Latexmk, John Collins, 11 Dec. 2024. Version 4.86.
+No existing .aux file, so I'll make a simple one, and require run of *latex.
+Force everything to be remade.
+Latexmk: applying rule 'xelatex'...
+Rule 'xelatex':  Reasons for rerun
+Category 'other':
+  Rerun of 'xelatex' forced or previously required:
+    Reason or flag: 'go_mode'
+
+------------
+Run number 1 of rule 'xelatex'
+------------
+------------
+Running 'xelatex -no-pdf -interaction=nonstopmode -halt-on-error -recorder --jobname="sets-zh"  "sets.tex"'
+------------
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian) (preloaded format=xelatex)
+ restricted \write18 enabled.
+entering extended mode
+(./sets.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(tex-runtime/texmf-system/tex/latex/subfiles/subfiles.cls
+Document Class: subfiles 2020/11/14 v2.2 Multi-file projects (class)
+Preamble taken from file `../../../include/open-logic-chapter'
+(tex-runtime/texmf-system/tex/latex/import/import.sty) (../../../include/open-logic-chapter.tex (tex-runtime/texmf-system/tex/latex/memoir/memoir.cls
+Document Class: memoir 2025/03/06 v3.8.3 configurable book, report, article document class
+(tex-runtime/texmf-system/tex/latex/xpatch/xpatch.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-xetex.def)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty) (tex-runtime/texmf-system/tex/latex/memoir/mem10.clo) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/dcolumn.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/delarray.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty) (tex-runtime/texmf-system/tex/latex/booktabs/booktabs.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)))) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/verbatim.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/base/shortvrb.sty) (tex-runtime/texmf-system/tex/latex/textcase/textcase.sty)) (tex-runtime/texmf-system/tex/latex/subfiles/subfiles.sty) (../../../../../locale/zh/open-logic-layout-preamble.tex (tex-runtime/texmf-system/tex/latex/fontspec/fontspec.sty (tex-runtime/texmf-system/tex/latex/fontspec/fontspec-xetex.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty) (tex-runtime/texmf-system/tex/latex/fontspec/fontspec.cfg))) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/xelatex/xecjk/xeCJK.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/ctex/ctexhook.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/l3packages/xtemplate/xtemplate.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/xelatex/xecjk/xeCJK.cfg))) (../../../../../locale/zh/open-logic-jobname.sty) (../../../../../sty/open-logic.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/babel/xebabel.def) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/babel/locale/en/babel-english.tex)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/babel/locale/en/babel-english.tex) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/extarrows/extarrows.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/mathdots/mathdots.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/isomath/isomath.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/fixmath/fixmath.sty)) (tex-runtime/texmf-system/tex/latex/mfirstuc/mfirstuc.sty) (tex-runtime/texmf-system/tex/latex/framed/framed.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics-def/xetex.def))) (tex-runtime/texmf-system/tex/latex/multirow/multirow.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty) (tex-runtime/texmf-system/tex/latex/units/nicefrac.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics/rotating.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty) (tex-runtime/texmf-system/tex/latex/pgf/frontendlayer/tikz.sty (tex-runtime/texmf-system/tex/latex/pgf/basiclayer/pgf.sty (tex-runtime/texmf-system/tex/latex/pgf/utilities/pgfrcs.sty (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgfutil-common.tex) (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgfutil-latex.def) (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgfrcs.code.tex (tex-runtime/texmf-system/tex/generic/pgf/pgf.revision.tex))) (tex-runtime/texmf-system/tex/latex/pgf/basiclayer/pgfcore.sty (tex-runtime/texmf-system/tex/latex/pgf/systemlayer/pgfsys.sty (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgfsys.code.tex (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgfkeys.code.tex (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgf.cfg) (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgfsys-xetex.def (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgfsys-dvipdfmx.def (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def)))) (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex)) (tex-runtime/texmf-system/tex/latex/xcolor/xcolor.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcore.code.tex (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmath.code.tex (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathutil.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathparser.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathcalc.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfloat.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfint.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorequick.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))) (tex-runtime/texmf-system/tex/generic/pgf/modules/pgfmoduleshapes.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/modules/pgfmoduleplot.code.tex) (tex-runtime/texmf-system/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty) (tex-runtime/texmf-system/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty)) (tex-runtime/texmf-system/tex/latex/pgf/utilities/pgffor.sty (tex-runtime/texmf-system/tex/latex/pgf/utilities/pgfkeys.sty (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgfkeys.code.tex)) (tex-runtime/texmf-system/tex/latex/pgf/math/pgfmath.sty (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmath.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgffor.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/modules/pgfmodulematrix.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex))) (tex-runtime/texmf-system/tex/latex/tikzscale/tikzscale.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/letltxmacro/letltxmacro.sty) (tex-runtime/texmf-system/tex/generic/xstring/xstring.sty (tex-runtime/texmf-system/tex/generic/xstring/xstring.tex))) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryarrows.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/pgflibraryarrows.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryautomata.code.tex (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.multipart.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/shapes/pgflibraryshapes.multipart.code.tex))) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryintersections.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/pgflibraryintersections.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/pgflibraryfpu.code.tex))) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex) (tex-runtime/texmf-system/tex/latex/adjustbox/adjustbox.sty (tex-runtime/texmf-system/tex/latex/xkeyval/xkeyval.sty (tex-runtime/texmf-system/tex/generic/xkeyval/xkeyval.tex (tex-runtime/texmf-system/tex/generic/xkeyval/xkvutils.tex))) (tex-runtime/texmf-system/tex/latex/adjustbox/adjcalc.sty) (tex-runtime/texmf-system/tex/latex/adjustbox/trimclip.sty
+(tex-runtime/texmf-system/tex/latex/collectbox/collectbox.sty) (tex-runtime/texmf-system/tex/latex/adjustbox/tc-xetex.def)) (tex-runtime/texmf-system/tex/latex/ifoddpage/ifoddpage.sty) (tex-runtime/texmf-system/tex/latex/varwidth/varwidth.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/bussproofs/bussproofs.sty
+Proof Tree (bussproofs) style macros. Version 1.1.
+) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/prooftrees/prooftrees.sty (tex-runtime/texmf-system/tex/latex/svn-prov/svn-prov.sty) (tex-runtime/texmf-system/tex/latex/forest/forest.sty (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.code.tex (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.geometric.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/shapes/pgflibraryshapes.geometric.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.misc.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/shapes/pgflibraryshapes.misc.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.symbols.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/shapes/pgflibraryshapes.symbols.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.arrows.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/shapes/pgflibraryshapes.arrows.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.callouts.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/shapes/pgflibraryshapes.callouts.code.tex))) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfit.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarycalc.code.tex) (tex-runtime/texmf-system/tex/latex/pgfopts/pgfopts.sty) (tex-runtime/texmf-system/tex/latex/elocalloc/elocalloc.sty) (tex-runtime/texmf-system/tex/latex/environ/environ.sty (tex-runtime/texmf-system/tex/latex/trimspaces/trimspaces.sty)) (tex-runtime/texmf-system/tex/latex/inlinedef/inlinedef.sty))) (tex-runtime/texmf-system/tex/latex/wrapfig/wrapfig.sty) (tex-runtime/texmf-system/tex/generic/catchfile/catchfile.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/etexcmds/etexcmds.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/url/url.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/hyperref/hxetex.def (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (tex-runtime/texmf-system/tex/latex/memoir/memhfixc.sty)
+
+Package hyperref Warning: Option `bookmarks' has already been used,
+(hyperref)                setting the option has no effect on input line 75.
+
+(tex-runtime/texmf-system/tex/latex/ntheorem/ntheorem.sty
+Style `ntheorem', Version 1.33 <2011/08/15>
+) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thmtools.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thm-patch.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/parseargs.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thm-kv.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thm-autoref.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/aliasctr.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thm-listof.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thm-restate.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thm-ntheorem.sty)) (tex-runtime/texmf-system/tex/latex/cleveref/cleveref.sty) (../../../../../open-logic-locale.sty) (../../../../../locale/zh/open-logic-locale.sty (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarybabel.code.tex)) (../../../../../sty/open-logic-referencing.sty) (../../../../../sty/open-logic-formulas.sty) (../../../../../sty/open-logic-tokenize.sty) (../../../../../sty/open-logic-selective.sty (tex-runtime/texmf-system/tex/latex/xpunctuate/xpunctuate.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/xspace.sty))) (../../../../../sty/bussproofs-extra.sty
+
+LaTeX Warning: You have requested document class `subfiles',
+               but the document class provides `bussproofs-extra'.
+
+Document Class: bussproofs-extra 2019/05/31 0.4 Extra commands for bussproofs.sty
+) (../../../../../sty/ptolemaicastronomy.sty
+
+LaTeX Warning: You have requested document class `subfiles',
+               but the document class provides `ptolemaicastronomy'.
+
+Document Class: ptolemaicastronomy 
+) (../../../../../open-logic-config.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/stmaryrd/stmaryrd.sty) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarylindenmayersystems.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/pgflibrarylindenmayersystems.code.tex))) (../../../../../locale/zh/open-logic-config.sty) (../../../../../locale/zh/open-logic-envs.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/stmaryrd/Ustmry.fd)) (../../../../../locale/zh/open-logic-page-layout.sty (tex-runtime/texmf-system/tex/latex/float/float.sty) (tex-runtime/texmf-system/tex/latex/xurl/xurl.sty) (../../../../../locale/zh/open-logic-remaining-layout.sty) (../../../../../locale/zh/open-logic-heading-adapter.sty) (../../../../../locale/zh/open-logic-reference-ui.sty) (../../../../../locale/zh/open-logic-native-helpers.sty)) (../../../../../sty/open-logic-debug.sty (tex-runtime/texmf-system/tex/latex/marginnote/marginnote.sty) (../../../../../locale/zh/open-logic-debug-margin-flow.sty (tex-runtime/texmf-system/tex/latex/zref/zref-savepos.sty (tex-runtime/texmf-system/tex/latex/zref/zref-base.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty))) (tex-runtime/texmf-system/tex/latex/zref/zref-abspage.sty)) (tex-runtime/texmf-system/tex/latex/gitinfo2/gitinfo2.sty (tex-runtime/texmf-system/tex/latex/eso-pic/eso-pic.sty) (./.git/gitHeadInfo.gin))
+OK!
+)))
+
+******************************************************
+Stock height and width: 794.96999pt by 614.295pt
+Top and edge trims: 0pt and 0pt
+Page height and width: 794.96999pt by 614.295pt
+Text height and width: 649.99998pt by 468pt
+Spine and edge margins: 73.1474pt and 73.1474pt
+Upper and lower margins: 72.485pt and 72.485pt
+Headheight and headsep: 30pt and 28.32484pt
+Footskip: 35pt
+Columnsep and columnseprule: 0pt and 0pt
+Marginparsep and marginparwidth: 7pt and 59.1474pt
+Sidecapsep and sidecapwidth: 7pt and 128pt
+Sidebarhsep and sidebarwidth: 7pt and 128pt
+Sidebarvsep and sidebartopsep: 12pt and 0pt
+Sidebarheight: 548.39996pt
+Sidefoothsep and sidefootwidth: 7pt and 128pt
+Sidefootvsep and sidefootheight: 12pt and 548.39996pt
+******************************************************
+
+(./sets-zh.aux)
+
+Class memoir Warning: \addtodef is marked deprecated and will be
+(memoir)              removed in 2026, use instead \patchcmd,
+(memoir)              \pretocmd or \apptocmd from the etoolbox package
+(memoir)              (which is autoloaded by the class) on input line 6.
+
+
+Package babel Info: The following font families will use the default
+(babel)             settings for all or some languages:
+(babel)             * \rmfamily = TeXGyrePagella(0)
+(babel)               "TeXGyrePagella-Regular/OT:script=latn;language=dflt;mapping=tex-text;" at 10.0pt
+(babel)             * \sffamily = TeXGyreHeros(0)
+(babel)               "TeX Gyre Heros/OT:script=latn;language=dflt;mapping=tex-text;" at 10.0pt
+(babel)             * \ttfamily = TeXGyreCursor(0)
+(babel)               "TeX Gyre Cursor/OT:script=latn;language=dflt;" at 10.0pt
+(babel)             There is nothing intrinsically wrong with it, but
+(babel)             'babel' will no set Script and Language, which could
+(babel)             be relevant in some languages. If your document uses
+(babel)             these families, consider redefining them with \babelfont.
+(babel)             Reported on input line 6.
+
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
+
+(./basics.tex (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/newtx/untxsyc.fd)) (./subsets.tex
+[1]) (./important-sets.tex
+[2]) (./unions-and-intersections.tex
+
+LaTeX Warning: Reference `sfr:set:bas:sec' on page 1 undefined on input line 13.
+
+
+LaTeX Warning: Reference `sfr:set:uni:fig:union' on page 1 undefined on input line 17.
+
+(../../../../../assets/diagrams/union.tikz) (../../../../../assets/diagrams/union.tikz) (../../../../../assets/diagrams/union.tikz) (../../../../../assets/diagrams/union.tikz) (../../../../../assets/diagrams/union.tikz)
+
+LaTeX Warning: Reference `sfr:set:uni:fig:intersection' on page 1 undefined on input line 57.
+
+(../../../../../assets/diagrams/intersection.tikz) (../../../../../assets/diagrams/intersection.tikz) (../../../../../assets/diagrams/intersection.tikz) (../../../../../assets/diagrams/intersection.tikz) (../../../../../assets/diagrams/intersection.tikz)
+[3]
+[4]
+
+LaTeX Warning: Reference `sfr:set:uni:difference' on page 1 undefined on input line 142.
+
+(../../../../../assets/diagrams/difference.tikz) (../../../../../assets/diagrams/difference.tikz) (../../../../../assets/diagrams/difference.tikz) (../../../../../assets/diagrams/difference.tikz) (../../../../../assets/diagrams/difference.tikz)) (./pairs-and-products.tex
+
+LaTeX Warning: Reference `sfr:set:pai:wienerkuratowski' on page 1 undefined on input line 31.
+
+
+[5]) (./russells-paradox.tex
+[6])
+No file sets-zh.bbl.
+
+[7] (./sets-zh.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `sets-zh.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+Output written on sets-zh.xdv (7 pages, 146796 bytes).
+Transcript written on sets-zh.log.
+Latexmk: Getting log file 'sets-zh.log'
+Latexmk: Examining 'sets-zh.fls'
+Latexmk: Examining 'sets-zh.log'
+Latexmk: References changed.
+Latexmk: Missing bbl file 'sets-zh.bbl' in following:
+ No file sets-zh.bbl.
+Latexmk: References changed.
+Latexmk: References changed.
+Latexmk: Log file says output to 'sets-zh.xdv'
+Latexmk: Found bibliography file(s):
+  ../../../../../bib/open-logic.bib
+Latexmk: applying rule 'bibtex sets-zh'...
+Rule 'bibtex sets-zh':  Reasons for rerun
+Category 'other':
+  Rerun of 'bibtex sets-zh' forced or previously required:
+    Reason or flag: 'Initial set up of rule'
+
+------------
+Run number 1 of rule 'bibtex sets-zh'
+------------
+------------
+Running 'bibtex  "sets-zh.aux"'
+------------
+This is BibTeX, Version 0.99d (TeX Live 2025/dev/Debian)
+The top-level auxiliary file: sets-zh.aux
+The style file: ../../../../../bib/natbib-oup.bst
+I found no \citation commands---while reading file sets-zh.aux
+Database file #1: ../../../../../bib/open-logic.bib
+(There was 1 error message)
+Latexmk: applying rule 'xelatex'...
+Rule 'xelatex':  Reasons for rerun
+Changed files or newly in use/created:
+  sets-zh.aux
+  sets-zh.bbl
+  sets-zh.out
+
+------------
+Run number 2 of rule 'xelatex'
+------------
+------------
+Running 'xelatex -no-pdf -interaction=nonstopmode -halt-on-error -recorder --jobname="sets-zh"  "sets.tex"'
+------------
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian) (preloaded format=xelatex)
+ restricted \write18 enabled.
+entering extended mode
+(./sets.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(tex-runtime/texmf-system/tex/latex/subfiles/subfiles.cls
+Document Class: subfiles 2020/11/14 v2.2 Multi-file projects (class)
+Preamble taken from file `../../../include/open-logic-chapter'
+(tex-runtime/texmf-system/tex/latex/import/import.sty) (../../../include/open-logic-chapter.tex (tex-runtime/texmf-system/tex/latex/memoir/memoir.cls
+Document Class: memoir 2025/03/06 v3.8.3 configurable book, report, article document class
+(tex-runtime/texmf-system/tex/latex/xpatch/xpatch.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-xetex.def)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty) (tex-runtime/texmf-system/tex/latex/memoir/mem10.clo) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/dcolumn.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/delarray.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty) (tex-runtime/texmf-system/tex/latex/booktabs/booktabs.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)))) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/verbatim.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/base/shortvrb.sty) (tex-runtime/texmf-system/tex/latex/textcase/textcase.sty)) (tex-runtime/texmf-system/tex/latex/subfiles/subfiles.sty) (../../../../../locale/zh/open-logic-layout-preamble.tex (tex-runtime/texmf-system/tex/latex/fontspec/fontspec.sty (tex-runtime/texmf-system/tex/latex/fontspec/fontspec-xetex.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty) (tex-runtime/texmf-system/tex/latex/fontspec/fontspec.cfg))) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/xelatex/xecjk/xeCJK.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/ctex/ctexhook.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/l3packages/xtemplate/xtemplate.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/xelatex/xecjk/xeCJK.cfg))) (../../../../../locale/zh/open-logic-jobname.sty) (../../../../../sty/open-logic.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/babel/xebabel.def) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/babel/locale/en/babel-english.tex)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/babel/locale/en/babel-english.tex) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/extarrows/extarrows.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/mathdots/mathdots.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/isomath/isomath.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/fixmath/fixmath.sty)) (tex-runtime/texmf-system/tex/latex/mfirstuc/mfirstuc.sty) (tex-runtime/texmf-system/tex/latex/framed/framed.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics-def/xetex.def))) (tex-runtime/texmf-system/tex/latex/multirow/multirow.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty) (tex-runtime/texmf-system/tex/latex/units/nicefrac.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics/rotating.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty) (tex-runtime/texmf-system/tex/latex/pgf/frontendlayer/tikz.sty (tex-runtime/texmf-system/tex/latex/pgf/basiclayer/pgf.sty (tex-runtime/texmf-system/tex/latex/pgf/utilities/pgfrcs.sty (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgfutil-common.tex) (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgfutil-latex.def) (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgfrcs.code.tex (tex-runtime/texmf-system/tex/generic/pgf/pgf.revision.tex))) (tex-runtime/texmf-system/tex/latex/pgf/basiclayer/pgfcore.sty (tex-runtime/texmf-system/tex/latex/pgf/systemlayer/pgfsys.sty (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgfsys.code.tex (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgfkeys.code.tex (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgf.cfg) (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgfsys-xetex.def (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgfsys-dvipdfmx.def (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def)))) (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex)) (tex-runtime/texmf-system/tex/latex/xcolor/xcolor.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcore.code.tex (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmath.code.tex (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathutil.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathparser.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathcalc.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfloat.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfint.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorequick.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))) (tex-runtime/texmf-system/tex/generic/pgf/modules/pgfmoduleshapes.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/modules/pgfmoduleplot.code.tex) (tex-runtime/texmf-system/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty) (tex-runtime/texmf-system/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty)) (tex-runtime/texmf-system/tex/latex/pgf/utilities/pgffor.sty (tex-runtime/texmf-system/tex/latex/pgf/utilities/pgfkeys.sty (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgfkeys.code.tex)) (tex-runtime/texmf-system/tex/latex/pgf/math/pgfmath.sty (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmath.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgffor.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/modules/pgfmodulematrix.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex))) (tex-runtime/texmf-system/tex/latex/tikzscale/tikzscale.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/letltxmacro/letltxmacro.sty) (tex-runtime/texmf-system/tex/generic/xstring/xstring.sty (tex-runtime/texmf-system/tex/generic/xstring/xstring.tex))) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryarrows.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/pgflibraryarrows.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryautomata.code.tex (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.multipart.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/shapes/pgflibraryshapes.multipart.code.tex))) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryintersections.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/pgflibraryintersections.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/pgflibraryfpu.code.tex))) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex) (tex-runtime/texmf-system/tex/latex/adjustbox/adjustbox.sty (tex-runtime/texmf-system/tex/latex/xkeyval/xkeyval.sty (tex-runtime/texmf-system/tex/generic/xkeyval/xkeyval.tex (tex-runtime/texmf-system/tex/generic/xkeyval/xkvutils.tex))) (tex-runtime/texmf-system/tex/latex/adjustbox/adjcalc.sty) (tex-runtime/texmf-system/tex/latex/adjustbox/trimclip.sty
+(tex-runtime/texmf-system/tex/latex/collectbox/collectbox.sty) (tex-runtime/texmf-system/tex/latex/adjustbox/tc-xetex.def)) (tex-runtime/texmf-system/tex/latex/ifoddpage/ifoddpage.sty) (tex-runtime/texmf-system/tex/latex/varwidth/varwidth.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/bussproofs/bussproofs.sty
+Proof Tree (bussproofs) style macros. Version 1.1.
+) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/prooftrees/prooftrees.sty (tex-runtime/texmf-system/tex/latex/svn-prov/svn-prov.sty) (tex-runtime/texmf-system/tex/latex/forest/forest.sty (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.code.tex (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.geometric.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/shapes/pgflibraryshapes.geometric.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.misc.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/shapes/pgflibraryshapes.misc.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.symbols.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/shapes/pgflibraryshapes.symbols.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.arrows.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/shapes/pgflibraryshapes.arrows.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.callouts.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/shapes/pgflibraryshapes.callouts.code.tex))) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfit.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarycalc.code.tex) (tex-runtime/texmf-system/tex/latex/pgfopts/pgfopts.sty) (tex-runtime/texmf-system/tex/latex/elocalloc/elocalloc.sty) (tex-runtime/texmf-system/tex/latex/environ/environ.sty (tex-runtime/texmf-system/tex/latex/trimspaces/trimspaces.sty)) (tex-runtime/texmf-system/tex/latex/inlinedef/inlinedef.sty))) (tex-runtime/texmf-system/tex/latex/wrapfig/wrapfig.sty) (tex-runtime/texmf-system/tex/generic/catchfile/catchfile.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/etexcmds/etexcmds.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/url/url.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/hyperref/hxetex.def (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (tex-runtime/texmf-system/tex/latex/memoir/memhfixc.sty)
+
+Package hyperref Warning: Option `bookmarks' has already been used,
+(hyperref)                setting the option has no effect on input line 75.
+
+(tex-runtime/texmf-system/tex/latex/ntheorem/ntheorem.sty
+Style `ntheorem', Version 1.33 <2011/08/15>
+) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thmtools.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thm-patch.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/parseargs.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thm-kv.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thm-autoref.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/aliasctr.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thm-listof.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thm-restate.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thm-ntheorem.sty)) (tex-runtime/texmf-system/tex/latex/cleveref/cleveref.sty) (../../../../../open-logic-locale.sty) (../../../../../locale/zh/open-logic-locale.sty (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarybabel.code.tex)) (../../../../../sty/open-logic-referencing.sty) (../../../../../sty/open-logic-formulas.sty) (../../../../../sty/open-logic-tokenize.sty) (../../../../../sty/open-logic-selective.sty (tex-runtime/texmf-system/tex/latex/xpunctuate/xpunctuate.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/xspace.sty))) (../../../../../sty/bussproofs-extra.sty
+
+LaTeX Warning: You have requested document class `subfiles',
+               but the document class provides `bussproofs-extra'.
+
+Document Class: bussproofs-extra 2019/05/31 0.4 Extra commands for bussproofs.sty
+) (../../../../../sty/ptolemaicastronomy.sty
+
+LaTeX Warning: You have requested document class `subfiles',
+               but the document class provides `ptolemaicastronomy'.
+
+Document Class: ptolemaicastronomy 
+) (../../../../../open-logic-config.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/stmaryrd/stmaryrd.sty) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarylindenmayersystems.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/pgflibrarylindenmayersystems.code.tex))) (../../../../../locale/zh/open-logic-config.sty) (../../../../../locale/zh/open-logic-envs.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/stmaryrd/Ustmry.fd)) (../../../../../locale/zh/open-logic-page-layout.sty (tex-runtime/texmf-system/tex/latex/float/float.sty) (tex-runtime/texmf-system/tex/latex/xurl/xurl.sty) (../../../../../locale/zh/open-logic-remaining-layout.sty) (../../../../../locale/zh/open-logic-heading-adapter.sty) (../../../../../locale/zh/open-logic-reference-ui.sty) (../../../../../locale/zh/open-logic-native-helpers.sty)) (../../../../../sty/open-logic-debug.sty (tex-runtime/texmf-system/tex/latex/marginnote/marginnote.sty) (../../../../../locale/zh/open-logic-debug-margin-flow.sty (tex-runtime/texmf-system/tex/latex/zref/zref-savepos.sty (tex-runtime/texmf-system/tex/latex/zref/zref-base.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty))) (tex-runtime/texmf-system/tex/latex/zref/zref-abspage.sty)) (tex-runtime/texmf-system/tex/latex/gitinfo2/gitinfo2.sty (tex-runtime/texmf-system/tex/latex/eso-pic/eso-pic.sty) (./.git/gitHeadInfo.gin))
+OK!
+)))
+
+******************************************************
+Stock height and width: 794.96999pt by 614.295pt
+Top and edge trims: 0pt and 0pt
+Page height and width: 794.96999pt by 614.295pt
+Text height and width: 649.99998pt by 468pt
+Spine and edge margins: 73.1474pt and 73.1474pt
+Upper and lower margins: 72.485pt and 72.485pt
+Headheight and headsep: 30pt and 28.32484pt
+Footskip: 35pt
+Columnsep and columnseprule: 0pt and 0pt
+Marginparsep and marginparwidth: 7pt and 59.1474pt
+Sidecapsep and sidecapwidth: 7pt and 128pt
+Sidebarhsep and sidebarwidth: 7pt and 128pt
+Sidebarvsep and sidebartopsep: 12pt and 0pt
+Sidebarheight: 548.39996pt
+Sidefoothsep and sidefootwidth: 7pt and 128pt
+Sidefootvsep and sidefootheight: 12pt and 548.39996pt
+******************************************************
+
+(./sets-zh.aux
+
+Package babel Info: The following font families will use the default
+(babel)             settings for all or some languages:
+(babel)             * \rmfamily = TeXGyrePagella(0)
+(babel)               "TeXGyrePagella-Regular/OT:script=latn;language=dflt;mapping=tex-text;" at 10.0pt
+(babel)             * \sffamily = TeXGyreHeros(0)
+(babel)               "TeX Gyre Heros/OT:script=latn;language=dflt;mapping=tex-text;" at 10.0pt
+(babel)             * \ttfamily = TeXGyreCursor(0)
+(babel)               "TeX Gyre Cursor/OT:script=latn;language=dflt;" at 10.0pt
+(babel)             There is nothing intrinsically wrong with it, but
+(babel)             'babel' will no set Script and Language, which could
+(babel)             be relevant in some languages. If your document uses
+(babel)             these families, consider redefining them with \babelfont.
+(babel)             Reported on input line 5.
+
+)
+
+Class memoir Warning: \addtodef is marked deprecated and will be
+(memoir)              removed in 2026, use instead \patchcmd,
+(memoir)              \pretocmd or \apptocmd from the etoolbox package
+(memoir)              (which is autoloaded by the class) on input line 6.
+
+(./sets-zh.out) (./sets-zh.out) (./basics.tex (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/newtx/untxsyc.fd)) (./subsets.tex
+[1]) (./important-sets.tex
+[2]) (./unions-and-intersections.tex (../../../../../assets/diagrams/union.tikz) (../../../../../assets/diagrams/union.tikz) (../../../../../assets/diagrams/union.tikz) (../../../../../assets/diagrams/union.tikz) (../../../../../assets/diagrams/union.tikz) (../../../../../assets/diagrams/intersection.tikz) (../../../../../assets/diagrams/intersection.tikz) (../../../../../assets/diagrams/intersection.tikz) (../../../../../assets/diagrams/intersection.tikz) (../../../../../assets/diagrams/intersection.tikz)
+[3]
+[4] (../../../../../assets/diagrams/difference.tikz) (../../../../../assets/diagrams/difference.tikz) (../../../../../assets/diagrams/difference.tikz) (../../../../../assets/diagrams/difference.tikz) (../../../../../assets/diagrams/difference.tikz)) (./pairs-and-products.tex
+[5]) (./russells-paradox.tex
+[6]) (./sets-zh.bbl
+
+Package natbib Warning: Empty `thebibliography' environment on input line 7.
+
+)
+[7] (./sets-zh.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+Output written on sets-zh.xdv (7 pages, 148488 bytes).
+Transcript written on sets-zh.log.
+Latexmk: Getting log file 'sets-zh.log'
+Latexmk: Examining 'sets-zh.fls'
+Latexmk: Examining 'sets-zh.log'
+Latexmk: Found input bbl file 'sets-zh.bbl'
+Latexmk: References changed.
+Latexmk: Log file says output to 'sets-zh.xdv'
+Latexmk: Found bibliography file(s):
+  ../../../../../bib/open-logic.bib
+Latexmk: applying rule 'bibtex sets-zh'...
+Rule 'bibtex sets-zh':  Reasons for rerun
+Changed files or newly in use/created:
+  sets-zh.aux
+
+------------
+Run number 2 of rule 'bibtex sets-zh'
+------------
+------------
+Running 'bibtex  "sets-zh.aux"'
+------------
+This is BibTeX, Version 0.99d (TeX Live 2025/dev/Debian)
+The top-level auxiliary file: sets-zh.aux
+The style file: ../../../../../bib/natbib-oup.bst
+I found no \citation commands---while reading file sets-zh.aux
+Database file #1: ../../../../../bib/open-logic.bib
+(There was 1 error message)
+Latexmk: applying rule 'xelatex'...
+Rule 'xelatex':  Reasons for rerun
+Changed files or newly in use/created:
+  sets-zh.aux
+
+------------
+Run number 3 of rule 'xelatex'
+------------
+------------
+Running 'xelatex -no-pdf -interaction=nonstopmode -halt-on-error -recorder --jobname="sets-zh"  "sets.tex"'
+------------
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian) (preloaded format=xelatex)
+ restricted \write18 enabled.
+entering extended mode
+(./sets.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(tex-runtime/texmf-system/tex/latex/subfiles/subfiles.cls
+Document Class: subfiles 2020/11/14 v2.2 Multi-file projects (class)
+Preamble taken from file `../../../include/open-logic-chapter'
+(tex-runtime/texmf-system/tex/latex/import/import.sty) (../../../include/open-logic-chapter.tex (tex-runtime/texmf-system/tex/latex/memoir/memoir.cls
+Document Class: memoir 2025/03/06 v3.8.3 configurable book, report, article document class
+(tex-runtime/texmf-system/tex/latex/xpatch/xpatch.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-xetex.def)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty) (tex-runtime/texmf-system/tex/latex/memoir/mem10.clo) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/dcolumn.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/delarray.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty) (tex-runtime/texmf-system/tex/latex/booktabs/booktabs.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)))) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/verbatim.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/base/shortvrb.sty) (tex-runtime/texmf-system/tex/latex/textcase/textcase.sty)) (tex-runtime/texmf-system/tex/latex/subfiles/subfiles.sty) (../../../../../locale/zh/open-logic-layout-preamble.tex (tex-runtime/texmf-system/tex/latex/fontspec/fontspec.sty (tex-runtime/texmf-system/tex/latex/fontspec/fontspec-xetex.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty) (tex-runtime/texmf-system/tex/latex/fontspec/fontspec.cfg))) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/xelatex/xecjk/xeCJK.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/ctex/ctexhook.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/l3packages/xtemplate/xtemplate.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/xelatex/xecjk/xeCJK.cfg))) (../../../../../locale/zh/open-logic-jobname.sty) (../../../../../sty/open-logic.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/babel/xebabel.def) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/babel/locale/en/babel-english.tex)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/babel/locale/en/babel-english.tex) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/extarrows/extarrows.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/mathdots/mathdots.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/isomath/isomath.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/fixmath/fixmath.sty)) (tex-runtime/texmf-system/tex/latex/mfirstuc/mfirstuc.sty) (tex-runtime/texmf-system/tex/latex/framed/framed.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics-def/xetex.def))) (tex-runtime/texmf-system/tex/latex/multirow/multirow.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty) (tex-runtime/texmf-system/tex/latex/units/nicefrac.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics/rotating.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty) (tex-runtime/texmf-system/tex/latex/pgf/frontendlayer/tikz.sty (tex-runtime/texmf-system/tex/latex/pgf/basiclayer/pgf.sty (tex-runtime/texmf-system/tex/latex/pgf/utilities/pgfrcs.sty (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgfutil-common.tex) (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgfutil-latex.def) (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgfrcs.code.tex (tex-runtime/texmf-system/tex/generic/pgf/pgf.revision.tex))) (tex-runtime/texmf-system/tex/latex/pgf/basiclayer/pgfcore.sty (tex-runtime/texmf-system/tex/latex/pgf/systemlayer/pgfsys.sty (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgfsys.code.tex (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgfkeys.code.tex (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgf.cfg) (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgfsys-xetex.def (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgfsys-dvipdfmx.def (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def)))) (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex)) (tex-runtime/texmf-system/tex/latex/xcolor/xcolor.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcore.code.tex (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmath.code.tex (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathutil.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathparser.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathcalc.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmathfloat.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/math/pgfint.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorequick.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))) (tex-runtime/texmf-system/tex/generic/pgf/modules/pgfmoduleshapes.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/modules/pgfmoduleplot.code.tex) (tex-runtime/texmf-system/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty) (tex-runtime/texmf-system/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty)) (tex-runtime/texmf-system/tex/latex/pgf/utilities/pgffor.sty (tex-runtime/texmf-system/tex/latex/pgf/utilities/pgfkeys.sty (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgfkeys.code.tex)) (tex-runtime/texmf-system/tex/latex/pgf/math/pgfmath.sty (tex-runtime/texmf-system/tex/generic/pgf/math/pgfmath.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/utilities/pgffor.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/modules/pgfmodulematrix.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex))) (tex-runtime/texmf-system/tex/latex/tikzscale/tikzscale.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/letltxmacro/letltxmacro.sty) (tex-runtime/texmf-system/tex/generic/xstring/xstring.sty (tex-runtime/texmf-system/tex/generic/xstring/xstring.tex))) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryarrows.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/pgflibraryarrows.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryautomata.code.tex (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.multipart.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/shapes/pgflibraryshapes.multipart.code.tex))) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryintersections.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/pgflibraryintersections.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/pgflibraryfpu.code.tex))) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex) (tex-runtime/texmf-system/tex/latex/adjustbox/adjustbox.sty (tex-runtime/texmf-system/tex/latex/xkeyval/xkeyval.sty (tex-runtime/texmf-system/tex/generic/xkeyval/xkeyval.tex (tex-runtime/texmf-system/tex/generic/xkeyval/xkvutils.tex))) (tex-runtime/texmf-system/tex/latex/adjustbox/adjcalc.sty) (tex-runtime/texmf-system/tex/latex/adjustbox/trimclip.sty
+(tex-runtime/texmf-system/tex/latex/collectbox/collectbox.sty) (tex-runtime/texmf-system/tex/latex/adjustbox/tc-xetex.def)) (tex-runtime/texmf-system/tex/latex/ifoddpage/ifoddpage.sty) (tex-runtime/texmf-system/tex/latex/varwidth/varwidth.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/bussproofs/bussproofs.sty
+Proof Tree (bussproofs) style macros. Version 1.1.
+) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/prooftrees/prooftrees.sty (tex-runtime/texmf-system/tex/latex/svn-prov/svn-prov.sty) (tex-runtime/texmf-system/tex/latex/forest/forest.sty (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.code.tex (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.geometric.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/shapes/pgflibraryshapes.geometric.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.misc.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/shapes/pgflibraryshapes.misc.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.symbols.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/shapes/pgflibraryshapes.symbols.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.arrows.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/shapes/pgflibraryshapes.arrows.code.tex)) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.callouts.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/shapes/pgflibraryshapes.callouts.code.tex))) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfit.code.tex) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarycalc.code.tex) (tex-runtime/texmf-system/tex/latex/pgfopts/pgfopts.sty) (tex-runtime/texmf-system/tex/latex/elocalloc/elocalloc.sty) (tex-runtime/texmf-system/tex/latex/environ/environ.sty (tex-runtime/texmf-system/tex/latex/trimspaces/trimspaces.sty)) (tex-runtime/texmf-system/tex/latex/inlinedef/inlinedef.sty))) (tex-runtime/texmf-system/tex/latex/wrapfig/wrapfig.sty) (tex-runtime/texmf-system/tex/generic/catchfile/catchfile.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/etexcmds/etexcmds.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/url/url.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/hyperref/hxetex.def (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (tex-runtime/texmf-system/tex/latex/memoir/memhfixc.sty)
+
+Package hyperref Warning: Option `bookmarks' has already been used,
+(hyperref)                setting the option has no effect on input line 75.
+
+(tex-runtime/texmf-system/tex/latex/ntheorem/ntheorem.sty
+Style `ntheorem', Version 1.33 <2011/08/15>
+) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thmtools.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thm-patch.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/parseargs.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thm-kv.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thm-autoref.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/aliasctr.sty)) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thm-listof.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thm-restate.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/thmtools/thm-ntheorem.sty)) (tex-runtime/texmf-system/tex/latex/cleveref/cleveref.sty) (../../../../../open-logic-locale.sty) (../../../../../locale/zh/open-logic-locale.sty (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarybabel.code.tex)) (../../../../../sty/open-logic-referencing.sty) (../../../../../sty/open-logic-formulas.sty) (../../../../../sty/open-logic-tokenize.sty) (../../../../../sty/open-logic-selective.sty (tex-runtime/texmf-system/tex/latex/xpunctuate/xpunctuate.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/tools/xspace.sty))) (../../../../../sty/bussproofs-extra.sty
+
+LaTeX Warning: You have requested document class `subfiles',
+               but the document class provides `bussproofs-extra'.
+
+Document Class: bussproofs-extra 2019/05/31 0.4 Extra commands for bussproofs.sty
+) (../../../../../sty/ptolemaicastronomy.sty
+
+LaTeX Warning: You have requested document class `subfiles',
+               but the document class provides `ptolemaicastronomy'.
+
+Document Class: ptolemaicastronomy 
+) (../../../../../open-logic-config.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/stmaryrd/stmaryrd.sty) (tex-runtime/texmf-system/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarylindenmayersystems.code.tex (tex-runtime/texmf-system/tex/generic/pgf/libraries/pgflibrarylindenmayersystems.code.tex))) (../../../../../locale/zh/open-logic-config.sty) (../../../../../locale/zh/open-logic-envs.sty) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd) (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/stmaryrd/Ustmry.fd)) (../../../../../locale/zh/open-logic-page-layout.sty (tex-runtime/texmf-system/tex/latex/float/float.sty) (tex-runtime/texmf-system/tex/latex/xurl/xurl.sty) (../../../../../locale/zh/open-logic-remaining-layout.sty) (../../../../../locale/zh/open-logic-heading-adapter.sty) (../../../../../locale/zh/open-logic-reference-ui.sty) (../../../../../locale/zh/open-logic-native-helpers.sty)) (../../../../../sty/open-logic-debug.sty (tex-runtime/texmf-system/tex/latex/marginnote/marginnote.sty) (../../../../../locale/zh/open-logic-debug-margin-flow.sty (tex-runtime/texmf-system/tex/latex/zref/zref-savepos.sty (tex-runtime/texmf-system/tex/latex/zref/zref-base.sty (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty))) (tex-runtime/texmf-system/tex/latex/zref/zref-abspage.sty)) (tex-runtime/texmf-system/tex/latex/gitinfo2/gitinfo2.sty (tex-runtime/texmf-system/tex/latex/eso-pic/eso-pic.sty) (./.git/gitHeadInfo.gin))
+OK!
+)))
+
+******************************************************
+Stock height and width: 794.96999pt by 614.295pt
+Top and edge trims: 0pt and 0pt
+Page height and width: 794.96999pt by 614.295pt
+Text height and width: 649.99998pt by 468pt
+Spine and edge margins: 73.1474pt and 73.1474pt
+Upper and lower margins: 72.485pt and 72.485pt
+Headheight and headsep: 30pt and 28.32484pt
+Footskip: 35pt
+Columnsep and columnseprule: 0pt and 0pt
+Marginparsep and marginparwidth: 7pt and 59.1474pt
+Sidecapsep and sidecapwidth: 7pt and 128pt
+Sidebarhsep and sidebarwidth: 7pt and 128pt
+Sidebarvsep and sidebartopsep: 12pt and 0pt
+Sidebarheight: 548.39996pt
+Sidefoothsep and sidefootwidth: 7pt and 128pt
+Sidefootvsep and sidefootheight: 12pt and 548.39996pt
+******************************************************
+
+(./sets-zh.aux
+
+Package babel Info: The following font families will use the default
+(babel)             settings for all or some languages:
+(babel)             * \rmfamily = TeXGyrePagella(0)
+(babel)               "TeXGyrePagella-Regular/OT:script=latn;language=dflt;mapping=tex-text;" at 10.0pt
+(babel)             * \sffamily = TeXGyreHeros(0)
+(babel)               "TeX Gyre Heros/OT:script=latn;language=dflt;mapping=tex-text;" at 10.0pt
+(babel)             * \ttfamily = TeXGyreCursor(0)
+(babel)               "TeX Gyre Cursor/OT:script=latn;language=dflt;" at 10.0pt
+(babel)             There is nothing intrinsically wrong with it, but
+(babel)             'babel' will no set Script and Language, which could
+(babel)             be relevant in some languages. If your document uses
+(babel)             these families, consider redefining them with \babelfont.
+(babel)             Reported on input line 5.
+
+)
+
+Class memoir Warning: \addtodef is marked deprecated and will be
+(memoir)              removed in 2026, use instead \patchcmd,
+(memoir)              \pretocmd or \apptocmd from the etoolbox package
+(memoir)              (which is autoloaded by the class) on input line 6.
+
+(./sets-zh.out) (./sets-zh.out) (./basics.tex (tex-runtime/texroot/usr/share/texlive/texmf-dist/tex/latex/newtx/untxsyc.fd)) (./subsets.tex
+[1]) (./important-sets.tex
+[2]) (./unions-and-intersections.tex (../../../../../assets/diagrams/union.tikz) (../../../../../assets/diagrams/union.tikz) (../../../../../assets/diagrams/union.tikz) (../../../../../assets/diagrams/union.tikz) (../../../../../assets/diagrams/union.tikz) (../../../../../assets/diagrams/intersection.tikz) (../../../../../assets/diagrams/intersection.tikz) (../../../../../assets/diagrams/intersection.tikz) (../../../../../assets/diagrams/intersection.tikz) (../../../../../assets/diagrams/intersection.tikz)
+[3]
+[4] (../../../../../assets/diagrams/difference.tikz) (../../../../../assets/diagrams/difference.tikz) (../../../../../assets/diagrams/difference.tikz) (../../../../../assets/diagrams/difference.tikz) (../../../../../assets/diagrams/difference.tikz)) (./pairs-and-products.tex
+[5]) (./russells-paradox.tex
+[6]) (./sets-zh.bbl
+
+Package natbib Warning: Empty `thebibliography' environment on input line 7.
+
+)
+[7] (./sets-zh.aux) )
+Output written on sets-zh.xdv (7 pages, 148488 bytes).
+Transcript written on sets-zh.log.
+Latexmk: Getting log file 'sets-zh.log'
+Latexmk: Examining 'sets-zh.fls'
+Latexmk: Examining 'sets-zh.log'
+Latexmk: Found input bbl file 'sets-zh.bbl'
+Latexmk: Log file says output to 'sets-zh.xdv'
+Latexmk: Found bibliography file(s):
+  ../../../../../bib/open-logic.bib
+Latexmk: All targets (sets-zh.xdv) are up-to-date
+

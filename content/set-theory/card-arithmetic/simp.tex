@@ -81,8 +81,8 @@ $\tuple{\gamma_1,\gamma_2}\canonord\tuple{\gamma+1,\gamma+1}$。若
 $\gamma$ 无限，则：
 \begin{align*}
 	\text{Seg}(\gamma_1, \gamma_2) & 
-	\precsim ((\gamma\ordplus1)\times(\gamma\ordplus1))\\
-	&\approx (\gamma\times\gamma)
+	\precsim ((\gamma\ordplus1)\ordtimes (\gamma\ordplus1))\\
+	&\approx (\gamma\ordtimes \gamma)
 	\text{，由 \olref[ord-arithmetic][using-addition]{ordinfinitycharacter} 和
 	\olref{simplecardproduct}}\\
 	&\approx\gamma\text{，由最小性假设}\\
@@ -103,7 +103,7 @@ $\cardle{\alpha}{\alpha\times\alpha}$，故由施罗德-伯恩斯坦定理得到
 最后得到所需的化简结果：
 
 \begin{thm}\ollabel{cardplustimesmax}
-若 $\cardfont{a},\cardfont{b}$ 是无限基数，则：
+若 $\cardfont{a}, \cardfont{b}$ 是非零基数，且其中至少有一个是无限的，则：
 \[
 	\cardfont{a}
 \cardtimes \cardfont{b} = \cardfont{a} \cardplus \cardfont{b} =
@@ -113,12 +113,17 @@ $\cardle{\alpha}{\alpha\times\alpha}$，故由施罗德-伯恩斯坦定理得到
 
 \begin{proof}
 不失一般性，设
-$\cardfont{a}=\max(\cardfont{a},\cardfont{b})$。由
-\olref{alphatimesalpha}，
-$\cardfont{a}\cardtimes\cardfont{a}=\cardfont{a}\leq
-\cardfont{a}\cardplus\cardfont{b}\leq
-\cardfont{a}\cardplus\cardfont{a}\leq
-\cardfont{a}\cardtimes\cardfont{a}$。\end{proof}\noindent
+$\cardfont{a}=\max(\cardfont{a},\cardfont{b})$。于是 $\cardfont{a}$ 是无限的，且
+$1 \leq \cardfont{b} \leq \cardfont{a}$。因此，由
+\olref[opps]{cardopsmonotone} 和 \olref{alphatimesalpha} 得：
+\begin{align*}
+	\cardfont{a} &\leq \cardfont{a} \cardplus \cardfont{b} \leq
+	\cardfont{a} \cardplus \cardfont{a} \leq \cardfont{a} \cardtimes
+	\cardfont{a} = \cardfont{a}\\
+	\cardfont{a} &= \cardfont{a} \cardtimes 1 \leq \cardfont{a} \cardtimes \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{a} = \cardfont{a}
+\end{align*}
+\end{proof}\noindent
 类似地，若 $\cardfont{a}$ 是无限基数，则由 $\cardfont{a}$ 个大小不超过
 $\cardfont{a}$ 的集合组成的并集，其大小仍不超过 $\cardfont{a}$：
 

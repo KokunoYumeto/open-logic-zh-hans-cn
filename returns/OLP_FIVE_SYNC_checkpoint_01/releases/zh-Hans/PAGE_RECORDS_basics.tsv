@@ -1,0 +1,2 @@
+edition	pdf	pdf_sha256	page	image_sha256	observations	verdict
+zh-Hans	basics-zh.pdf	fbbb2dce6d12410ea62689562baf126026c49d8e9aba7368fabacb0fbf2e9e4a	1	e54634511b1130f82492fb0cf364c329805b011574605e5c619aa051087abf03	The extensionality title and source strip are readable. The blue labels sit outside the definition and examples. The displayed description of perfect numbers, last exercise and license fit on one page.	pass

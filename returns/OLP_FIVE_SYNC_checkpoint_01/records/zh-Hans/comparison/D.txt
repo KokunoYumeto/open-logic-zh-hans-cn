@@ -1,0 +1,219 @@
+2168 fixed The theorem and exercise now name the relation defining the Cauchy classes explicitly.
+2170 The five margin headings give associativity, commutativity, identities, additive inverse and distributivity in Chinese. The seven equations keep their operands.
+2172 The inverse condition has a translated heading. The additional distinct identities condition is 472-05.
+2173 Both mixed-sign branches include zero on the nonnegative side under 472-06.
+2178 The two universally quantified points and the carrier are joined with a membership symbol instead of prose.
+2179 The second occurrence of the property spells out the elliptical reference to the image having it too.
+2180 The successor explanation sets the same zero in mathematical type instead of a text numeral.
+2183 The start and end of the singleton base interval both appear explicitly under 472-16.
+2184 The induction expansion keeps the squared term under 472-17. The tags are translated, and the following constructor uses the corrected capital formula symbol under 472-18.
+2186 The examples after closure use the same capital operand of negation and conjunction as the constructor in 472-18.
+2187 The initial subset and endomap are placed before the displayed intersection rather than after it. The ambient domain applies to each candidate by 472-19.
+2190 fixed The intervening argument about the range lying in the middle set had no support in the closure or cardinality proposals and has been removed.
+2193 The point and all sets in the displayed family are now explicitly bounded as in 472-22.
+2194 E1188 states the self-map condition with the distinguished point still belonging to the same space.
+2196 The gloss on unordered pairs spells the number two out in Chinese.
+2199 The weak greater-than relation uses the identity on naturals from 472-26, also reused for the other weak order.
+2202 The subject variable is repeated in the clause on counting the object as a member.
+2203 Repeating the number six after summing its proper divisors identifies the same perfect number as the English pronoun.
+2205 The two recursive equations acquire a comma and final full stop.
+2206 The carrier precedes the quantified element in Chinese and is still explicitly displayed just before that element.
+2209 Length and empty-word conventions are incorporated into the tagged union of 472-29.
+2210 Chinese prose names the ellipsis as the gap in the quoted definition rather than repeating its symbol.
+2215 The membership phrase around the family is split in ordinary Chinese order. The second line still states existence of a member containing the point.
+2216 The words for belonging to every member surround the family symbol. The universal condition on the second line is preserved.
+2218 The indexed union ends with a comma and the intersection with a full stop. Both indexing conditions are intact.
+2219 The converse starts with exclusion from the image, as in the changed diagonal argument of 472-32.
+2221 The seventh value in the integer enumeration is supplied by 472-34.
+2222 In the first empty case the original function is named under 472-35.
+2223 The alternate enumeration proof names the same surjection in its empty case under 472-36.
+2224 The two unit digits belong to the distinct witness strings establishing infinitude in 472-38.
+2225 The three missing upper digits and the final five in the fourth set are supplied by 472-41.
+2231 E1235 gives the alternate reduction namespace for the exercise on functions between the naturals.
+2234 The initial zero block is followed by the infinite unit tail from 472-51.
+215 The Chinese restates the biconditional by symbol as the sole defined connective.
+216 The finite support and the constant for both quantifier rules are specified together in 474-01.
+222,223 Chinese names the premise set in the induction step and spells out membership in it at the base case.
+226 The finite witness in the definition of derivability is exactly the qualification of 474-06.
+230 The configured truth symbol replaces the unconfigured one in the absence condition under E99.
+231 The proof explicitly invokes derivability of truth before modus ponens as in 474-11.
+232 The second proposition now quantifies over a closed term under 474-11.
+237,238,239 E107 supplies two witnesses for the premises. Their use and union in the resulting derivation implement E108.
+241 The formula precedes the variable in the Chinese phrasing of the freshness restriction.
+242,243 The chosen variable follows the list in translation. The substitutions remain in order with sentence punctuation outside the formula.
+251 The latter of the two displayed conditionals is referred to by its position in the pair.
+253 The surrounding formula precedes its free variable in the translated substitution restriction.
+256 Both mentions of the type precede the stock of variables in Chinese.
+258 The added clauses for negation and equivalence in the recursive translation agree with 473-03.
+260 The system name written in prose in English takes its usual logic macro here.
+262 The set used to construct the valuation or term model is named again before the conditional.
+265 The restriction inside the displayed set builder is the closed-term condition of 473-10.
+266 Membership already gives the domain from which the witness is taken.
+267,268 The fragment precedes its terms in Chinese and the containing set precedes each finite subset. The finite satisfiability calculation uses both as in English.
+270 The relative clause describing the extra element names the second structure explicitly.
+271 The empty fragment has the minimum bound required in 473-13.
+272,273 The lower bound on the size of the finite model is expressed by the Chinese phrase for at least.
+274 The displayed assignment of the enlarged set to the auxiliary premise letter combines the two inline expressions.
+275 The set precedes the term model built from it in the Chinese possessive.
+281,282 The two membership relations are expressed by Chinese locatives with the sentence letters following their sets.
+283 The language of the closed terms is written before those terms and before the relation symbol.
+285 The representative and quotient formulas use the closed terms introduced in 473-19.
+289 The same class is said in words to be unable both to belong and not to belong to the predicate extension.
+290 Both constructions display the next set explicitly where English leaves the second subject understood.
+291 The maximum-index argument includes the zero convention of 473-23.
+292,293 Membership in the bounded stage and containment of the finite subset are expressed in Chinese words with both sets named.
+297 The sentence set is repeated within the two mutually exclusive clauses identifying the interpretation.
+307 The target of the right-hand subderivation is repeated while locating it on the corrected side under 474-34.
+308 The pronoun following the formula refers to the excluded-middle goal in the preceding sentence.
+309 The universal introduction name is delimited as inline mathematics in the Chinese text.
+310 Existential elimination likewise receives explicit math delimiters in the eigenvariable definition.
+313 The latter refers to satisfaction of the conjunction just written, whose equivalent conditions follow immediately.
+314 Satisfaction of the union at Chinese line 202 precedes the choice of structure or valuation.
+315,316 The contrary assumption is conveyed by otherwise. Antecedent truth on the preceding line and the preceding implication supply the same contradiction.
+318 The final succedent subscript follows 474-45, distinguishing the two list lengths.
+321 The initial sequent precedes the derivation system and proof name in Chinese.
+331 Both candidate starting points retain the negation of the second disjunct as required by 474-59.
+333 The symmetry instruction for the other equality rule explicitly exchanges the terms under 474-64.
+334 The membership premise precedes the failed satisfaction claim, before the two weakening cases of 474-65.
+336 The premise is named before the conjunction it yields in this parallel case.
+337 The same membership formula moves before failed satisfaction in alternative three.
+338,339 The right premise and conclusion have the same understood semantic subject just introduced, in either language setting.
+340,341 The arbitrary structure or valuation is named once and remains the subject of both failed satisfaction claims.
+342 The false antecedent member is selected using a Chinese phrase for some member of the finite subset.
+343 The assignment and the variables it values both occur in the opening definition, with Chinese word order.
+344 The second tuple starts at the first term in the displayed expression, as in 473-39.
+348 The Chinese equivalent of neither refers directly to the two preceding truth conditions.
+349 The broken calculation no longer doubles the equality at the first line break, following 473-45.
+350 The second occurrence of domain equality is rendered by the common domain. The formula is named before its symbols.
+351,352 The value of the substituted variable is promoted to a separate display, preserving both sides.
+353 The substitution calculation loses a duplicated alignment equality under 473-48.
+354 Zero-based indexing through the predecessor of the arity in both positions follows E238.
+355 The explicitly indexed sequence and length condition follow E241.
+358 Sentence and premise-set symbols recur beside the Chinese nouns in the definition of entailment.
+359 The variant is named before the alternate assignment is written using the notation macro.
+360 Chinese punctuation closes the cases display from outside, leaving both branches intact.
+361 Both negative conjuncts of the alternative are expressed by neither of the two previously written conditions.
+362,363 Chinese gives the forbidden satisfaction test before the explanation and repeats the element symbol as its subject.
+364 The constant-output branch repeats the full function application on its left.
+365 Both closed-term values make the surrounding assignment explicit. Neither contains a variable and both evaluate to the same pair as in English.
+366 The first value tried for the bound variable appears explicitly just before that substitution.
+367 The semantic example takes the empty set of premises under 473-57.
+368,369,370 The listed interpretation of zero is attached to the same domain by an explicit membership relation.
+372 Separate math delimiters isolate the disjunction as the entire abbreviation, so its outer grouping does not change the parse.
+380 The second subset has the second list length in 474-73.
+389,390 The line numbers precede their rules at Chinese lines 67 and 124. The extra symbols in the selection condition belong to 474-80.
+396 The premise set is named once more in the translated satisfiability argument.
+398,399,400,401,402,403,404 E284 consistently uses the first matrix letter for both universal premises and the subsequent evaluation steps.
+405,406 The branch explanation keeps the same structure or valuation as subject throughout the two cases using pronouns.
+1 The question about distinguishing two worlds uses the configured metavariable for the same formula.
+3,4,6,7 In both directions of bisimulation the accessibility letters carry model and agent indices, separated with a comma. Both sides still quantify over the agents fixed by 480-01.
+8 The agent index is explicitly ranged over its declared alphabet when excluding all knowledge operators.
+10 The announced atom reappears as the subject of the new knowledge claim.
+12 The distinction between updated models, deletion of the third world and the surviving accessible world are the steps in 480-05.
+14 The index on accessibility is repeated as the agent for whom the second world is accessible.
+15 The same agent replaces the plural pronoun in the explanation of indistinguishability.
+1295 The configured conditional expresses the same implication to falsity in the deduction step.
+1297,1298 Both justification numbers are earlier than the current step. They share the inequality in Chinese.
+1300 The length comparison uses a Chinese word for greater than before the same bound.
+1302 The necessitation macro occurs directly in the clause asserting closure.
+1303 E686 distinguishes the axiom belonging to the system from the unadorned letter.
+1304 The system symbol in the section heading is delimited as inline mathematics.
+1306 The definition repeats the logic symbol as subject of the closing declaration of normality.
+1307 The generating list is repeated on Chinese lines 94 and 95, followed by the normality condition of 480-14.
+1308 Both the heading and the description of proofs give explicit math delimiters to the logic macro.
+1309 fixed The omitted grouping around the conditional consequent at step six was restored in math-scope.
+1310 The leading arrow and the nested arrows all use the same conditional macro.
+1311 Chinese puts the comparison with the bound in words before the step index.
+1312 E696 supplies the axiom name in the derivability claim. The system for the counterexample is named in math mode.
+1313 The two nonderivability claims use the axiom designations of E697. The internal conditional still has the same scope.
+1314 The superscript is inside the model-name macro. The world condition uses Chinese text in the set builder with the same system.
+1315 The logic is named before the implication chain whose derivation is excluded.
+1316 The subject set appears again after the two alternatives for its completeness.
+1317 Both memberships are expressed by locative or membership words, placing the source logic before its formula.
+1318,1319 In the converse for conjunction the tautology precedes the closure conclusion, with the same two conjuncts.
+1320 The missing converse for disjunction uses the two introductions specified by E701.
+1321 The failed membership test concerns the biconditional under 480-19, with the preceding exclusion applying to both sides.
+1322 The argument from joint absence uses the two negations to derive the forbidden biconditional under E703.
+1323 The system used in the class-completeness example is explicitly identified with the logic on reflexive symmetric transitive models.
+1324,1325 The two complete sets share the membership relation to the displayed canonical carrier.
+1326 All three sets are written together as members of the same world set in the frame argument.
+1327 The explicit positive lengths follow E706. The diamond implication still distributes the same conjunction into the same list.
+1328 fixed The display itself differs by argument grouping and translated justifications. The unsupported proof appended after it was removed in math-conclusion.
+1329 The name of the system is repeated in the final Chinese clause specifying what it can prove.
+1330,1331 fixed The denial of provability precedes the formula in the introductory quantification. The recalled equivalence now retains the source premise under math-premise.
+1334,1335 The right subscript is a single index in both expressions, with optional braces.
+1336 The index is explicit in the statement choosing a stage for each formula of the finite witness.
+1337 The following stage is named in both branches of the recursion instead of using a pronoun.
+1338 The requested relation precedes membership in the successor set in Chinese. The universal and existential alternatives are preserved.
+1339 The formula and the accessible complete set are quantified before asserting membership in the latter.
+1340 The source set is identified before the selection of boxed formulas whose initial boxes are removed.
+1341,1342 The unboxed chain and its necessitated version use the same corrected count in 480-27.
+1343 The final boxed derivation carries the ambient system as in E712.
+1344,1345 Chinese places the satisfaction conclusion before the hypothesis on all accessible successors. The following membership still requires that accessibility.
+1346 The matching existential modality names satisfaction at the chosen world before reiterating the accessibility condition.
+1347 E714 changes the concluding witness condition to satisfaction using the induction hypothesis before the semantic rule.
+1348,1349 The finite universal model search enumerates world sets and assignments to the displayed list of letters under 480-28 and 480-29.
+1351 The bound uses the same weak inequality and E717 places satisfaction at the equivalence class.
+1355 fixed Both extra membership premises are removed. The diamond membership justification is again within the proof in math-trans-diamond.
+1357 The valuation in the positive-integer model uses the restricted index of 480-35.
+1362,1363 The first and second classes are each named on both sides of the contrast in their truth values.
+1364 The two sets now restrict the binary strings obtained by appending a digit to the world set under 480-38.
+1366 The Chinese verb for membership precedes the set closed under subformulas.
+1367 The repeated formula letter is carried by the quantification over members and then used as an understood subject.
+1368 The comprehension gathers precisely the members true throughout the class. Its relative clause precedes the symbol.
+1375 The filtered relation is defined by the displayed biconditional itself without a second name before the condition.
+1379 Other values arbitrary refers to the valuation immediately preceding the parenthesis.
+1380 The failed axiom is named with the same macro directly in the Chinese sentence.
+1381,1382 The transitivity counterexample places all three chosen worlds before one membership symbol.
+1383 The next counterexample likewise writes the triple together before its two edges and missing edge.
+1384 The carrier is identified explicitly in the definition of equivalence for a binary relation on it.
+1386,1387 The prime belongs to the model name in both notations, inside the command in Chinese.
+1388,1389 The infinite sequence is grouped after its backwards accessibility constraints.
+1390,1391 The converse sequence similarly follows its forward constraints. The proposed defining formula is named when supposing it exists.
+1392 The largest index, or the fallback size when the finite subset contains no indexed sentence, is selected as in 480-46.
+1396 The translated sentence repeats the world at which the unboxed conclusion must hold.
+1399 The two directed edges exhaust the explicitly displayed two-world relation under 480-49.
+1400 The target of both paths is repeated in the explanation of confluence.
+1404,1405,1406 The chosen set is written with its name. The relation is applied to the assigned world and satisfaction carries that assignment as in 480-53.
+1407 The qualified claim about a cut-free calculus repeats the system name before introducing the hypersequent alternative of 480-54.
+1411,1412 The additional selected diamond signs in the two rule rows follow the selector used for the adjoining table entries.
+1418 The minimal normal logic in the proof section title is typeset in math delimiters.
+1420 The rules heading likewise uses an explicit math group around the system name.
+1421,1422 Both prefix operations are defined before their operand sequences, avoiding repetition of each input sequence at the end of its clause.
+1423 The updated model is the ordered triple in 480-64.
+1424 The historical qualification of 480-65 names the system in the earlier completeness result.
+1425 The disjunction stands alone in the abbreviation under its guard. No operator outside that group can bind into it.
+1426 The formula named after the quantification is the subject of validity for that class of models.
+1427 The arbitrary second world is repeated before applying the validity premise to it.
+1428 The first metavariable is named among the replacements for atomic letters in the account of schemas.
+1429 The example states the singleton valuation of the atom directly, then discusses its truth at the unique world.
+1432 Both implications are complete substitution operands in 480-69. Here the braces group each operand in the macro, with no extra parentheses printed around the conditional.
+1433 The Chinese condition states explicitly that the valuation test holds for each index in the substitution.
+1434 The negation alignment follows the semantic justification of 480-70 with translated punctuation.
+1435 The disjunction equivalence loses only punctuation adjoining a translated justification.
+1436 The biconditional case begins with its own connective under 480-71. The following contrapositive argument names the formula inside the substitution.
+1438,1440 The definition gives the condition at every world first. Later the global satisfaction sign is expanded immediately as truth at each world.
+1441 fixed The unsupported instruction added after the model exercise was removed in math-variables.
+1442,1443,1444 The conjunction keeps its prefix and disjunction offers the correct positive disjuncts under 480-73.
+1445,1446,1447 The modal cases supply operands and the signed successor requirements of 480-73. The finite construction and common initial prefix continue under 480-74.
+1448 The existentially quantified suffix index moves outside the text macro in the definition of the relation.
+1452,1453 The relation is repeated before identifying the chosen successor in the universal and existential readings.
+1455 The rules reference for the common prefix is from 480-74. The two canonical model references at the end are from 480-78.
+1457 The unchecked line number is printed before the prefixed formula in ordinary text.
+1458 The second construction names the third line in prose and changes the possibility sign and rule consistently under 480-82.
+1460 The separator and the delimiter it replaces are named as punctuation in Chinese.
+1461 One equation combines the expression for extending a prefix and the resulting four-entry prefix.
+1475,1476 A single index range replaces the two endpoints in the numbered list of assumptions.
+1477 The interpretation is identified as one in the model already used to specify the relation.
+1478,1479 The quantified model and prefix interpretation are repeated inside the definition of satisfiability.
+1480 The common prefix is quantified at Chinese line 65 before the pair of incompatible signed occurrences.
+1481 The interpretation is placed before the satisfaction claim for the negatively signed formula.
+1482 The positive satisfaction step explicitly names that same interpretation alongside the model.
+1487 Both the model and the interpreting function remain present in separate math groups connected by the phrase relative to.
+1492 The prefix and extension share the displayed membership in the set of prefixes.
+1493 The false successor claim likewise expresses model satisfaction relative to the prefix interpretation.
+1494,1495 The first branch names model and function separately. The second retains them by pronoun to explain satisfiability of the other branch.
+1497,1498 The closing induction groups both endpoints of the index range into a single math expression.
+1897 The recursive definition displays the same two alternatives and removes the terminal period from inside the cases.
+1900 The valuation clauses have identical operands and values, with periods moved from translated text in the cases.
+1901 The ternary connective has the same truth conditions and alignment after extracting final punctuation.

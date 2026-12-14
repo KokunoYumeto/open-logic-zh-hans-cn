@@ -1,0 +1,154 @@
+1 - The intermediate Choice parenthesis gave way to the version with the Well-Ordering footnote in hunk 4.
+2 + The second row now bounds the product on both sides. It also accounts for the earlier insertion in the sum calculation.
+3 - The temporary justification of the final power reduction was withdrawn in hunk 5.
+4 + The Chinese surjection now carries a footnote deriving the cardinal inequality under the Well-Ordering principle.
+5 After the last equality the reader cites the maximum theorem directly, with no intervening chain.
+6 + Restored both numbered monotonicity clauses. The proof uses the ordinal inclusions, then identifies the disjoint double with the product by two.
+7 + The revised Chinese hypothesis permits a finite nonzero factor provided at least one factor is infinite.
+8 + The proof names both monotonicity and the square theorem. It bounds the sum and the product separately under the same maximum assumption.
+9 - The deleted early glossary setup is specific to the English screen edition. The Chinese memoir preamble has no such setup.
+10 - There is no glossary print command in the Chinese complete driver. It imports the book after the contents and ends with photo credits and the bibliography.
+46 The condition and its cross-reference both point to the real numbers section.
+47 The condition on a string in the star language is separated from the following Chinese verb.
+48 The editorial replacement path includes the plural methods directory.
+49 The conditional reference to the rigorous treatment uses the set theory part code in both branches of the linking operation.
+50 The caption describes all the elements of both sets. The definite article calls for no additional Chinese word.
+11 The editorial introduction says the project mechanisms allow suitable versions to be generated for teaching and independent study.
+12 The example starts with the unique sum for no dice and places each of the six numbers on a face of one die.
+13 The third construction step takes two well-formed terms.
+14 The assumption covers the two strings together as well-formed terms.
+15 The factorization prints the letter after the composition sign in roman type.
+16 The distinction between an initial list and a list of operations leads to one operation in this example.
+17 The editorial paragraph addresses general and methodological topics for students outside mathematics.
+18 The instruction after the two directions of the equality explicitly starts with the first conjunct.
+19 The second inclusion has the whole union on the right. Its set difference is enclosed and balanced.
+20 The disjunction strategy introduces one disjunct as sufficient.
+21 The biconditional expands into two conditionals joined by a conjunction.
+22 The restriction to definitions and the allowed assumptions supplies the comparison about the arbitrary object.
+23 The recollection of formal proofs presents proving a formula as one alternative.
+24 The indirect proof assumes the negation of the very conclusion to be established.
+25 Set equality is linked to both directions of inclusion by the Chinese conjunction.
+26 The paragraph treats the two set names as variables ranging over arbitrary sets.
+27 The annotated proof states explicitly what must be shown by the definition of equality.
+28 The other resources heading uses the project section command.
+29 The parenthesis on usable assumptions refers to the sections that follow.
+30 The closing promise of guidance by sentence type extends to several following sections.
+31 The definition lesson has the methods part identifier in its localized file ID.
+32 The digit function is followed by the instruction to perform the further step on a decimal.
+33 The first observation says directly that a sequence of rational numbers can encode the decimal information.
+34 The comparison with constructing integers and rationals states that this approach is still too naive.
+35 The exercise on the two sequences tending to zero invokes the real-equivalence macro.
+36 The paragraph asks for verification of the sequence property of each pointwise operation.
+37 The two rational sequences approach the supremum from opposite directions in the construction.
+38 The defined ordering permits statement of the central completeness result for cuts.
+39 The comparison concerns constructing the reals by Cauchy sequences as a class.
+40 The induction section loads the class from three directory levels above it.
+41 Induction is introduced as a technique used in both mathematics and logic.
+42 The atomic base and the connective and quantifier cases use the formula metavariable consistently throughout the proof template.
+43 The opening appeal to the infinitude of the natural numbers raises the problem of presupposing them.
+44 The conditional link on the membership relation and the universal-set footnote both use the set theory part.
+45 The antisymmetry explanation considers both directions holding at once.
+51 A finite set is given by listing each of its elements once.
+52 The footnote on infinite binary strings uses the set-theory cardinal operations condition and section destination.
+53 The diagonal instruction includes the required positions in the construction of the complementary sequence.
+54 The next row of pairs occupies multiple empty positions, alternating as before.
+55 The explanation prefers two arguments to explicit pairing for readability.
+56 The surjection argument ends the binary code with a single digit one.
+57 The deferred proof of Schröder–Bernstein checks and refers to the infinite sets chapter.
+58 The editorial note identifies a distinct alternative treatment credited to Button.
+59 The propositional axiom set is introduced directly by its schemata.
+60 The universal and existential rules are two numbered items inside an explicit enumeration.
+61 Both conditionals close before the comma in the quantified deduction calculation.
+62 The displayed transitivity scheme closes the outer consequent after the inner implication.
+63 The file header locates identity in axiomatic deduction.
+64 The conjunction argument pairs the first elimination axiom with the second.
+65 The second negation axiom supplies both displayed conditionals to falsity.
+66 The proof invokes modus ponens after the two disjunction axioms.
+67 The proposition defining the properties of provability bears its own stable label.
+68 The completion exercise refers to the properties proposition through the full axiomatic deduction path.
+69 The indexed step of a derivation is typeset as a formula in the definition of correctness.
+70 Both instances of the universal conclusion use the same formula command for the matrix.
+71 The proof cites both assignment definitions before invoking satisfaction for the premises and the altered structure.
+72 The account of intuitionistic logic identifies the law of excluded middle as the omitted classical principle.
+73 Double-negation translation is presented as a relation between the classical and intuitionistic systems.
+74 The semantic description introduces a partial order with a least element and the monotone assignment.
+75 The second universal quantifier has its own bound variable and encloses the entire marriage example.
+76 The intensional account describes what modal logic models without the spurious structure suffix.
+77 The transition invites the reader to design a new logic with an invented syntax.
+78 The retrospective on the growth of logic describes the logics studied in recent decades.
+79 Atomic formulas with relation arguments use the atomic formula command.
+80 - An intermediate compactness reference change was superseded by the two conditional replacements in hunk 138.
+81 The first-order problem selector includes the biconditional case beside the quantifier cases.
+82 The non-first-order selector includes the biconditional alongside the other three propositional cases.
+83 The witness condition is enabled by the primitive existential tag.
+84 The congruence formula has one separator after the argument following the substitution.
+85 The alternative to a structure is a valuation with a separately typeset assignment.
+86 Direct compactness is contrasted with a derivation via completeness, with no extra article in Chinese.
+87 Conjunction elimination and introduction both select the propositional provability sections of the two proof systems.
+88 The disjunction reference selects the common disjunction result in each proof-system branch.
+89 The forward argument cites left implication and the two converse cases cite right implication in their respective propositional sections.
+90 The satisfaction induction ranges over sentences in the plural.
+91 The quantifier over the conditional closes before the second premise in the semantic entailment example.
+92 The natural-deduction example gives the separately scoped universal premise and existential conclusion.
+93 The concluding equivalence between derivation and entailment has balanced quantifiers in all three sentences.
+94 The predicate takes the object-language variable as its argument inside the universal scope.
+95 The final equality in the alternative arithmetic definition prints the second variable as an object-language term.
+96 The Chinese apposition names the axioms of set theory with choice before continuing the sentence.
+97 The singleton description refers back to the elements under consideration with the appropriate possessive construction.
+98 The uniqueness conjunct of the mapping definition now has all closing parentheses in the local display.
+99 Separation encloses the conjunction inside the biconditional before closing the three quantifiers.
+100 The editorial note collects the definitions of derivability and consistency in natural deduction.
+101 The explanatory sentence on defined operators is enabled by the four definition tags and has an empty fallback.
+102 The consistency discussion names unsatisfiability in its comparison with the semantic notion.
+103 The section comment spells out the sequent calculus identifier.
+104 Readability of a derivation is contrasted with relative ease of finding it.
+105 The historical attribution describes the tableau method in the singular.
+106 The editorial instruction names the sequent calculus selection tag prfSC.
+107 The universal soundness step invokes the quantifier proposition and states what it suffices to prove.
+108 The reasoning after the two failures of satisfaction begins directly with the premise used for the contradiction.
+109 The sentence set is introduced once and its members are each required to be satisfied.
+110 The header now identifies the extensionality section in syntax and semantics.
+111 - The earlier repair of the truth branch was followed by the punctuation change at hunk 137.
+112 The alternate names of the falsity sign are separated once in Chinese.
+113 - The plain formula noun introduced in the intermediate patch was subsequently marked for the glossary in 139.
+114 The introductory syntax fragment describes selecting primitive expressions before constructing compound formulas.
+115 The active introduction also describes the choice of the smallest formulas before connective and quantifier formation.
+116 The opening paragraph relates several semantic notions to expressions and structures.
+117 The language of set theory uses one binary predicate.
+118 The disjunctive expansion is one complete formula. Chinese omits its outermost pair of parentheses, as permitted for a standalone abbreviation, and retains the inner negation.
+119 The ambiguity argument invokes interpretation and what must be avoided.
+120 A rule is applied to a signed occurrence, with both sign and underlying formula shown.
+121 In the first closed tableau both false nodes now pass the sign and formula as separate arguments.
+122 In the second branch the two false disjuncts again have separate sign arguments below the other assumption.
+123 The pair of signed inputs ends with the true universal and no trailing comma.
+124 The negated second disjunct has its own true sign between the true disjunction and false first disjunct.
+125 The identity soundness step starts a new inference from the assignment and extensionality premise.
+126 The editorial overview separates the elementary results from the subsequent development.
+127 The maximality argument invokes exhaustive provability in the propositional axiomatic chapter.
+128 The induction for consistency of each stage points to the same exhaustive alternatives with a fully qualified reference.
+129 The implication from nonderivability to consistency refers to the inconsistency proposition at line 95.
+130 The formation sequence header belongs to the propositional part.
+131 The conjunction introducing primitive truth has a nonempty alternative when primitive falsity is absent.
+132 The conditional list of defined operators closes correctly and the following guard contains only propositional tags.
+133 The abbreviations definition and its enumeration exclude quantifiers from their activation lists.
+134 The disjunction case of the propositional conditional abbreviation is parenthesized as a whole.
+135 The preliminary section comment names the syntax and semantics chapter.
+136 The classification exercise asks in its second alternative whether the formula is a tautology.
+137 + The final punctuation of the list of defined symbols is now inside the outer conditional so an omitted list prints no stray stop.
+138 The first compactness reference is common and the saturation replacement is conditional on first-order logic. Both branches close explicitly.
+139 The construction paragraph uses the Chinese term for formula in the pair formula or term, excluding irrelevant formation steps.
+140 The Stalnaker entry is a contribution to a collection and uses the book title field.
+141 The Tarski record uses the 1986 date and the title Collected Papers.
+142 The bibliography entry at line 1006 uses publication year 1926.
+143 Volume 50 has the long page range 1143–1148 in the first of the interchanged records.
+144 The other record has volume 24 with pages 556–557.
+145 Both Ted Sundstrom’s surname and the 2013 publication date are present.
+146 The last word of the introductory proof-writing title is Guide.
+147 The biography distinguishes the electromechanical bombe from Colossus, gives the engagement year as 1941 and places disclosure before the breakup.
+148 The translated names in the film paragraph identify Benedict Cumberbatch and Keira Knightley.
+149 The pre-emigration paragraph describes Tarski’s own work alongside his teaching in Warsaw.
+547 The complete driver fixes the job name before loading project configuration.
+548 - The intermediate revision spacing affects only the English complete title template.
+549 - The debugging title also omits the former release and revision line to which the nonbreaking space applied.
+550 - The Chinese complete title ends with the production date. Technical provenance carries the revision under the title-page rule.
+551 - The Chinese diagnostic title identifies the debug reader and date. It does not display a Git description.

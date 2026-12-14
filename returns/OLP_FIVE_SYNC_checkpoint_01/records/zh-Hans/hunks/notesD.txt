@@ -1,0 +1,125 @@
+150 Tarski's four-volume collection is limited to published papers and abstracts, with its own citation.
+151 Church's thesis names computation by a Turing machine or the lambda calculus. The English article does not affect the Chinese noun.
+152 Russell continues peace activism after his imprisonment. The biography makes no lifelong claim of pacifism.
+153 The biography identifies Göttingen, the full professorship, the 1926 honorary post and Zermelo's withdrawal before revocation in 1935.
+154 The denial of the boat story leads directly to Cantor's actual birthplace and year.
+155 Hospitalization begins in 1884. Criticism is described as a possible trigger and mathematical interest as something he could lose during episodes.
+156 Gentzen is credited specifically with creating both systems. His childhood activities include writing poetry and plays.
+157 Gentzen's presentation of the systems is associated with the papers published in 1935.
+158 + The account now dates the local authorities' action to 7 May 1945 and identifies the others detained as university members.
+159 The references distinguish the papers in their original German from biographical reading.
+160 Robinson's illness caused an accumulation of heart scar tissue, expressed in Chinese as the formation of substantial scarring.
+161 The priority claim is specifically for the mathematical section of the US National Academy of Sciences.
+162 Completion of Gödel's dissertation in 1929 and receipt of his doctorate in 1930 are separate. The later discovery is also dated to 1930.
+163 The recommendation of Dawson's full biography leads into the additional biographical essays.
+164 Published writings with English translations are located in the first two volumes, distinct from the German originals just cited.
+165 Both the birth name and married name preserve the corrected accented given name.
+166 The two Hungarian priority claims specify a female mathematician for the doctorate and the academy.
+167 The intersection paragraph explains how to semidecide membership using the stated procedure.
+168 The final tape content of a halting machine supplies the extracted output value.
+169 The membership test returns one or zero, without an extra negative alternative after the set.
+170 The fixed-point comparison refers back to the index of the single function being defined.
+171 Both the running title and heading refer to definitions of computable enumerability, with equivalence stated in the expanded title.
+172 The set consists of inputs for which the indexed computation halts. The redundant preposition has no Chinese counterpart.
+173 The branch giving the default return value ends with an explicit empty alternative before the range argument.
+174 - The temporary English reduction of verbatim type was later withdrawn. The localized size command affects only the typesetting of the same two program lines.
+175 The contradiction excludes a machine of the specified kind at the end of the halting argument.
+176 The opening explanation compares relative difficulty with the usual numerical order and identifies the first proposition as transitivity.
+177 The section names the previously implicit reduction and says the proof of unsolvability directly gives noncomputability of the diagonal set.
+178 The simulation uses the indexed function on its own input, without an additional definite article in Chinese.
+179 The editorial note now attributes exercises to both chapters and invites additions throughout.
+180 The base case rules out any negative natural witness satisfying the relation.
+181 Both composition and primitive recursion are included in the partial-function convention.
+182 The statement identifying all primitive recursive functions ends with a Chinese full stop.
+183 The aside giving subscript notation for the primes has its closing parenthesis after the second example.
+184 The preceding computation directly shows primitive recursiveness of the next-prime function and prime enumeration.
+185 The opening assessment attributes considerable expressive power to the primitive recursive functions.
+186 The connected subtrees are explicitly called immediate subtrees after the root has been identified.
+187 The atom test is primitive recursive for codes of atomic formulas. The subject ends immediately before the predicate.
+188 The characterization specifies a formation sequence of formulas ending in the given symbol string.
+189 The syntax objects are finite and built from an enumerable alphabet in the discussion of computability.
+190 The coded substitution is a single function and the next paragraph moves to languages such as arithmetic.
+191 Modus ponens closes its own item in the list of ways to justify a line.
+192 Both encodings use the same implication conclusion without an unmatched closing parenthesis in the quoted sequent.
+193 The code predicate tests the correctness of the last inference of the sequent derivation.
+194 The base alternative calls the abbreviated initial-sequent test on the final sequent.
+195 The bounded quantifier closes the correctness test after selecting the indexed subtree.
+196 The predicate in the natural deduction setting applies to the final inference of the encoded deduction.
+197 The exercise ends with a stop after the reference to the free-for proposition.
+198 The quotation recipe computes one Gödel number for the selected one-variable formula and substitutes its numeral.
+199 The discussion of Gödel's paper says he went no further towards isolating a minimal sufficient axiom set.
+200 - The revised incompleteness and provability chapter identifier appears in a source comment only.
+201 The account of Hilbert's requirement concerns a single axiom system for a mathematical structure.
+202 The antecedent refers to the section on provability conditions when enumerating the three required properties.
+203 The last inference cites steps nine and twelve of the Löb argument.
+204 The passage explains why the intended follow-up was unnecessary when the argument was understood.
+205 The fourth assertion has a single justification from the preceding assertion and the first provability condition.
+206 The argument identifies the elementary propositional facts and quotes the configured Gödel sentence inside the second instance.
+207 - The source header now identifies Tarski's section in place of the unrelated theorem name.
+208 The translated paradox explanation treats the truth predicate without an extra article.
+209 Both the proof system material and the recursive function material are listed as prerequisites.
+210 The eight sentences are listed individually as axioms without treating a set as the subject of the plural predicate.
+211 Theories are to count these statements among their theorems. The generalized example isolates each binary computable function.
+212 The plural logical assumptions are the same ones subsequently shown inconsistent by Russell.
+213 The description of Kronecker covers mathematical objects generally, followed by the 1889 Peano axioms.
+214 The contributions of Cantor and Dedekind are described as having helped introduce the set-theoretic understanding.
+215 Brouwer's reconstruction is placed on an intuitionistic foundation avoiding excluded middle.
+216 The generalization of Gödel's proof is made to depend only on the identified features of theories.
+217 The proof is said to require arithmetization of syntax, in contrast to what can be shown without it.
+218 The qualification about theories strong enough to meet the relevant conditions uses the ordinary Chinese verb.
+219 The second branch of the numerical equality test labels the zero output with translated text inside the cases.
+220 The exercise cites the first representation proposition before its companion.
+221 In the minimization formula the recursive step closes the application to the preceding sequence value.
+222 The explanation distinguishes consistency from the stronger omega condition and ends the example after that distinction.
+223 Several differences from Gödel's original formulation are introduced together.
+224 The counterexample uses the set of true sentences of arithmetic as a complete and consistent theory.
+225 - Correct spelling of the interpretability section appears in the third header comment.
+226 The theorem reference for representable relations is enclosed in paired parentheses.
+227 The passage describes coding the formulas of the arithmetic theory before choosing one of them.
+228 The definition of omega consistency no longer bears the theorem identifier.
+229 The omega-consistency result has its label immediately after the theorem begins.
+230 - The Church and Turing thesis header lists the machines part and the machines and computations chapter.
+231 The impossibility claim now refers to the particular function for which no Turing machine exists.
+232 The combination technique anticipates the halting problem in the following chapter.
+233 The handoff to the next machine preserves both tape content and head position.
+234 - The configuration file's part identifier is in the machines hierarchy in its opening comment.
+235 - The comment identifies the section on disciplined machines by its current filename.
+236 The restriction on attempts to move is expressed in the discussion of the unique halting state.
+237 Every gap in the machine table is identified as a possible point of halting.
+238 The sorting exercise joins reading a finite sequence to rearranging it with all first letters on the left.
+239 The reference to the doubling component points to its example in the representations section, alongside the mover figure.
+240 - The comment above the decision problem uses the short section identifier.
+241 The hypothetical machine deciding validity is linked to a machine computing the halting function.
+242 Each function in the stated class has the natural numbers as both its argument and value domain.
+243 - Both machine-theory and undecidability identifiers were updated in the halting file header.
+244 The exercise asks for a proof that the displayed partial function is Turing computable.
+245 The introductory contrast treats functions not effectively computable and problems not effectively decidable in parallel.
+246 The nonenumerability property applies to the entire set of functions in question.
+247 The nonexistence statement quantifies over a machine taking a machine description and a number as input.
+248 A class of sentences describes the input configuration alongside those imposing numeral and ordering conditions.
+249 Unchanged squares are compared with their contents after the indicated step count.
+250 Both validity and satisfiability appear in the undecidability assertion and the statement of their unrestricted semantics.
+251 The satisfaction exercise combines the modified theory with the configured halting expression.
+252 The chosen enumeration permits computation in both directions between descriptions and indices.
+253 The first block is identified as the state count, directly motivating erasure of all later blocks.
+254 The decision machine halts and returns a bit on every input sentence, with the subject stated once in that clause.
+255 The satisfiability reduction uses the sentence macro for the input and its rightward move.
+256 The semidecision description specifies eventual halting with output one precisely for a valid input.
+257 The configuration implication yields entailment by the configured theory formula for the machine and its word.
+258 The explanation excludes the tape predicate on the indicated square using its object-language notation.
+259 The quantified transitivity statement ends with the three quantifier arguments closed and no stray parenthesis.
+260 - The reversal of the English size switch concerns layout only. The translated verbatim example preserves the same input and printing instructions.
+261 - The header locates the dense linear orders unit under model theory basics. Its expanded section name is a comment.
+262 - The isomorphism file identifies the basic model theory chapter before any printed material.
+263 - The nonstandard arithmetic header names model theory and its basics chapter.
+264 Standardness is explicitly equivalent to isomorphism with the intended arithmetic structure.
+265 The remark closes after the conclusion that the defined subset is finite or cofinite.
+266 - The overspill section is assigned to the model theory part in its two leading comments.
+267 - The partial isomorphism identifier is retained under the corrected basics chapter heading.
+268 The construction yields an isomorphism between the two structures with the displayed name.
+269 - The opening comments classify reducts and expansions within the model theory basics units.
+270 - The substructures file has the new part and chapter names in its header.
+271 - The complete theory section carries the corrected hierarchy in the source header only.
+272 The two maximally extended sets are visibly separated by the Chinese conjunction in the disjunction argument.
+273 Both occurrences of the quantified separator use the second bracketed argument for the existential matrix.
+274 - The header places the abstract logics unit in model theory and retains the Lindström chapter.

@@ -1,0 +1,117 @@
+01 39-43 31-34 Both directions quantify over agents in the designated group.
+02 73 69 Group knowledge uses a finite subgroup.
+03 73-75 60-61 Distinguishes knowing without recognizing knowledge from failing to recognize ignorance.
+04 34 29 A tag makes the biconditional available in the announcement language.
+05 118-119 105-109 Announcement of ignorance drops the third world from the restriction.
+05 120-122 110-115 The first world is its own sole accessible world and knowledge there falsifies the announced conjunction.
+06 57 51 The modality is called an operator.
+07 47-48 37 States cannot repeat within a history.
+07 47-50 41-44 Valuations ignore history while truth functions evaluate subformulas at the same time and history.
+08 69-70 60-61 The second possibility concerns a future on another history.
+09 16-17 14-16 Models must validate every axiom instance everywhere.
+10 54-55 48-50 Both contradictions follow by the definition of inconsistency.
+11 91-92 85-87 Replaces the old subformula by the new one in the stated direction.
+12 34-35 28-29 Soundness calls for all derivable formulas in models satisfying every substitution instance.
+13 84-86 74-76 The normality conclusion requires the distribution axiom and the applicable duality axiom.
+14 103-104 94-95 The least logic containing all instances must be normal.
+14 108-112 99-103 The family has a member and the intersection inherits the rules and minimality.
+15 17-18 16 Explicitly quantifies over substitution instances of the given axioms.
+16 45 39 Distribution and, when primitive, duality enter the axiom case.
+17 13 13 The opening description assumes consistency for the modal system.
+18 21 19 Requires a consistent normal logic in the canonical construction.
+19 122 110-114 The converse starts with an absent biconditional.
+20 26 24-25 States the consistent normal logic hypothesis before canonical truth.
+21 18 17-18 Adds consistency to the premise for the canonical frame properties.
+22 130 121 The following frame conclusions also assume a consistent logic.
+23 55-58 42-45 The membership of a modal formula is optional and its semantics conditional on membership.
+24 69 52-54 The common model exists subject to consistency.
+25 30 26-27 Each stage enumerates formulas of length at most the stage number.
+26 50 47-50 States an equivalence for the diamond membership test.
+27 93-99 86-92 Both implication chains use the same final index.
+28 12-13 12-16 Requires effective enumeration and supplies the finite basis and universal model witnesses.
+29 27-28 28-30 Enumerates universal models with every valuation of the relevant variables.
+30 27 26-28 The filtered world is the class of the original point.
+31 16-17 15-17 Expands defined connectives and takes subformula closure before filtering.
+31 21-23 21-22 The final pair of classes in the Euclidean argument is the second and fifth.
+32 70 71 Supplies a reflexive loop on the second node.
+33 92-93 92-93 Limits the infinitude claim to nonempty closed sets.
+34 14-16 14-15 Guarantees at least one filtration and allows the finest and coarsest to coincide.
+35 102-103 96-97 The even valuations use positive indices.
+36 139 132-134 Expands abbreviations before collecting subformulas and explains why the classes persist.
+37 156 151-152 The filtration clause reference follows the chosen primitive modality.
+38 172-175 169-172 Both valuations require the extended binary word to belong to the world set.
+39 37-38 29-30 Tests frame validity against an explicitly specified finite list.
+40 62-63 47 A computable size bound supports termination.
+41 76-80 55-59 Finitely many classes suffice even if some classes are finite.
+41 87-90 63-65 The preliminary example uses universal accessibility and tests the operand at all worlds.
+41 91-93 67-69 Agreement is confined to the variables of the fixed formula.
+41 97-102 72-76 The valuation is indexed by the variable and agreement on it justifies the converse.
+42 119-121 89-91 Equivalence means exact agreement on all subformulas.
+43 25-28 20-22 Assumes symmetry and allows a non-strict subset of the coarsest relation.
+44 69-72 61-64 The equivalence classes are the disjoint blocks covering the world set.
+45 42 37 Includes the world parameter for the first satisfaction statement.
+46 64-66 55-57 Supplies a singleton fallback and interprets the remaining constants at the first point.
+47 30 24-25 The chosen valuation supports the particular propositional instance.
+48 95 87-88 The one-world counterexample has empty accessibility.
+49 105-108 95-97 Specifies exactly the two cross-world edges.
+50 27-28 21-22 The standard translation chooses a fresh variable and renames bound variables if needed.
+50 29-30 24-25 The truth constant translates to itself under its own tag.
+51 91 83-85 Uses expansions preserving the domain and accessibility predicate.
+52 102 92-93 Only second-order quantifiers are restricted to monadic variables.
+53 131-134 119-121 Successors are taken at the assigned value of the variable and satisfaction uses that assignment.
+54 46-48 42-45 Limits the cut-free incompleteness assertion to the indicated calculus and recognizes other devices.
+55 174 173-176 The reflexive row lists the active primitive modalities.
+55 179 181-184 The serial row respects both modality switches.
+55 183 188-191 The transitive row makes the basic rules conditional.
+55 188 196-199 The symmetry row also lists the basic rules selected by tags.
+56 197 208-211 The reflexive transitive row honors the primitive operator choice.
+57 206 220-223 The equivalence frame row uses both basic rule switches.
+58 270 287-288 Exchanges the two right-hand formulas before negation.
+59 297 314-316 Restricts the cut-free failure to a variable while allowing arbitrary formulas in the cut derivation.
+60 325 344-345 Adds right exchange immediately after the binary conclusion.
+61 339 360-361 Labels the diamond permutation as a left exchange.
+61 342-343 363-366 Places the formula first at cut and then exchanges the left formulas.
+62 82 82-83 Expands the biconditional into the conjunction of the two implications.
+62 85 86 The first negation is introduced on the left.
+63 102 103 The second negation also acts on the antecedent.
+64 68-70 67-68 Writes the countermodel as an ordered triple.
+65 60 42-43 Identifies the system extended in the 1959 article.
+65 63-65 44-46 Specifies the necessity statement and dates the accessibility generalization to 1963.
+66 34 30 The example consists of all tautological instances.
+67 27-28 25-26 Metavariables replace propositional variables when writing schemas.
+68 14-15 13-14 Replaces every occurrence of one or more variables simultaneously with its respective formula.
+69 89 87-89 Places the entire first implication under the second substitution with grouping implicit in the macro argument.
+69 94 95-96 The reverse order likewise substitutes into the whole implication without additional printed parentheses.
+70 73 70 Invokes the definition of satisfaction at the given world.
+71 124 121 Uses the biconditional in the matching truth-value calculation.
+72 92 100-101 The denied box has an explicit evaluation point.
+73 50-53 39-43 Restores the conjunction prefix and gives both disjunct choices a true sign.
+73 54-56 44-47 Requires a signed operand at a witness successor.
+73 57-61 48-52 Requires the matching operand at every used successor prefix.
+73 65 56 Allows each branch to be closed or complete.
+74 80 65-66 Guarantees completeness for those branches that remain open.
+74 83-85 69-71 Closure for an arbitrary set uses a finite subset and tests freshness on its actual branch.
+74 89-91 79-82 Starts with finite premises and treats the empty case before selecting the open branch.
+75 146 132-133 Failure of the second conjunct supplies the alternative case.
+76 162 146-147 Disjunction failure requires failure of the second disjunct as well.
+77 178 160-161 The false conditional has a true antecedent and false consequent.
+78 214 198-203 Extends the finite result via signed premises, consistency and a canonical world for the initial prefix.
+79 27-28 23-24 Applies each applicable prefix-generating rule once.
+80 40-42 34-36 The constructive search uses finite premises and yields an open complete branch.
+81 76 67-69 Completing the tableau requires using both prefixes for the true box.
+82 205-207 192-195 The third line is a false diamond and its rule applies to both successors.
+82 209 197 Reorients the initial conditional from the paired possibilities to their joint possibility.
+83 285 270-271 The second valuation is witnessed at the second successor.
+84 161-162 159-160 Names the actual implication proved by this closed tableau.
+85 198 201 Evaluates the box at the image of the entire extended prefix.
+85 203-204 207-208 The parent receives a false diamond under the reverse rule.
+86 19 17 The conjunction rule makes no assertion at other worlds.
+87 203 193 The closure justification uses false negation at line five.
+88 231 221 The new successor formula follows by false box at line two.
+89 119-120 100 Enters the nonbranching cases without disabling the possibility tag.
+90 141 120-121 Supplies the branch prefix in the false-disjunction exercise.
+91 168 149 The fresh successor falsifies the operand of the given box.
+92 192 172 The fresh successor verifies the operand of the given diamond.
+93 222 202 Introduces branching inferences by the branches they produce.
+94 261 240 The modal tableau contradiction establishes semantic consequence of the goal from the premises.
+95 16 16-19 Lists the supported fragment and directs expansion of additional connectives and truth constants.

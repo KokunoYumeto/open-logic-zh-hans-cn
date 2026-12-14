@@ -1,0 +1,69 @@
+01 184 152 The lower rational bound is compared with the class represented by the chosen sequence.
+02 212 177 The two approximations may close up faster than exact halving.
+03 85 82 The commented calculation keeps a single occurrence of the repeated product.
+04 108-109 100-101 Both outer alternatives of the trichotomy are strict.
+05 132 122 The ordered field definition explicitly excludes equal additive and multiplicative identities.
+06 105 104 The negative first factor can now be paired with zero in the second position.
+06 106 105 The symmetric negative second factor allows a zero first factor.
+07 24 20 The suppressed note identifies the positive square root only.
+08 63-65 56-58 The three commented equalities use the same auxiliary integer as the parity step.
+08 72 65 The parenthesis gives Tennenbaum's death year as 2005.
+09 80 79 The surplus less-than sign is absent before the comparison with three.
+10 70-71 59-60 The square-root function returns the nonnegative root, allowing zero.
+11 105 86 The natural input matches the variable in the defining equation.
+12 61-63 56-57 The graph is a relation between the two sets.
+13 95-97 81-82 Application to a subset is the operation identified with the earlier one for relations.
+13 95-97 82-83 The note distinguishes first-coordinate restriction from intersecting the graph with the square.
+14 149 132-133 Existence uses bijectivity and uniqueness cites the separate proposition.
+15 54-55 46 The successor description is confined to the form of induction under discussion.
+16 63 54 The sum includes the endpoint named by the natural parameter.
+16 65-66 56-57 The base case treats the singleton interval starting and ending at zero.
+17 81 70 The leading summand of the expanded numerator is the square.
+18 91-93 79-80 The operation takes one argument under negation and fixed-variable quantification and two under a binary connective.
+18 93-95 80-82 The example and conjunction constructor use the capital formula token.
+18 96-98 83-84 The closure assertion uses that same formula letter under negation and conjunction.
+19 27-31 22-26 The family for intersection consists of subsets of an ambient set, with an endomap and initial subset of that set.
+19 36 31 The lemma repeats the common domain and codomain and the bound on the starting set.
+20 52 47 The last cardinal comparison now has the intermediate set on the left.
+21 34 29 The least successor-closed set must contain zero.
+22 42-43 35 The definition concerns subsets of the space acted on by the endomap.
+22 43-45 36-38 The chosen point and every candidate in the closure intersection use that space.
+23 - - This statement keeps the point in the domain and explicitly specifies the self-map under E1188.
+24 65 56 The two modular operands are natural numbers.
+25 78 65 The claim that extension fails to be linear is qualified as the general case.
+26 98-100 87-89 The unions defining both weak orders use the explicit identity on the natural numbers.
+27 81 72 The two counterexamples are conditioned on at least two elements.
+28 114-115 96 The prefix-closed subtree is required to be nonempty.
+29 121-122 111-114 The length tag separates the empty word and each one-letter word.
+29 123-126 114-118 The set of words is the union of the products indexed by length.
+30 121 111 The intersection definition now takes a nonempty collection.
+31 44-45 38-39 The strict comparison with the naturals invokes choice.
+32 85-90 73-75 The second implication starts by excluding the point from its image, then puts it into the diagonal set.
+32 85-90 75-77 The resulting biconditional ranges over the entire input set.
+33 39-41 35-36 Finite distance to the first entry is stated as an additional condition.
+33 45-47 40-41 The squares being enumerated are explicitly positive.
+34 151 129 The seventh numerical value is the negative integer paired with three.
+35 74-75 66 The obstruction to surjectivity concerns the given map in the first enumeration argument.
+36 89-91 81 The alternate enumeration proof also names the original map in the empty-set case.
+37 26-28 24-25 The failure of bijection with the naturals is discussed for an infinite set.
+37 33-34 29-30 The criterion used to prove nonenumerability repeats this qualification.
+38 62 52-53 Strings with a single unit at different places witness infinitude before taking an infinite subset.
+38 64-66 55-56 The row chooses the string and the column chooses the digit.
+39 81-82 69-70 Both complementary digit replacements are described instead of repeating a single direction.
+40 99 85 The closing statement again assumes an infinite subset.
+41 141 122 The first row explicitly includes the next three integers beyond two.
+41 144 125 The fourth displayed set includes five before its ellipsis.
+42 17 15 The editorial comparison points to the alternative nonenumerability section.
+43 26 23 A nonempty target is required for a surjection from the positive integers.
+44 30-31 25-26 The predecessor column step requires a positive column.
+44 33-34 27-28 The triangular sum includes its top index.
+45 93 79-80 The complement of a finite subset is relative to the naturals.
+46 108 93 The inverse of the pairing is used to establish enumerability of the product.
+47 38 32-33 The image list is deduplicated before being called an enumeration.
+48 53-54 47-48 Both membership cases define a single unindexed characteristic string on natural positions.
+49 93-95 83-84 The inactive example reads position one as the second entry in the zero-based sequence.
+49 98-99 86-87 The suppressed surjectivity argument names the intended target set.
+49 100-102 88-90 The commented map continues the block of zeroes with an infinite tail of ones.
+50 52-53 45-46 The positive-position version also uses one unindexed string in both cases.
+51 96-98 81-83 The displayed output is an infinite sequence after the initial run of zeroes.
+52 14 13 The abstract version explicitly allows a finite initial segment as the domain.

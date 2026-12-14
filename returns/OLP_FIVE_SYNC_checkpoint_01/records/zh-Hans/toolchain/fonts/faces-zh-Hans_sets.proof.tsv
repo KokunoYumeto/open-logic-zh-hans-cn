@@ -1,0 +1,2 @@
+edition	job	stage	channel	pdf_sha256	converter_sha256	embedded_subsets
+zh-Hans	sets	faces-zh-Hans	native	a8d9f9dd49a9a21981cd0f9bec9e7ad388cb6cddaec60d598b968a0af12e51c1	6e8cc8345c7a77bdc33d4ae3e2c8bd1e7dc907437a129b9708e360fc8734e6af	20

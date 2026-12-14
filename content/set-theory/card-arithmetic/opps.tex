@@ -56,6 +56,36 @@ $\cardeq{(\cardfont{a}\times\cardfont{b})}{(\cardfont{b}\times
 证明 $\cardplus$ 和 $\cardtimes$ 满足结合律。
 \end{prob}
 
+\begin{prop}\ollabel{cardopsmonotone}
+设 $\cardfont{a}, \cardfont{b}, \cardfont{c}$ 为基数。
+\begin{enumerate}
+	\item\ollabel{cardopsmonotone1} 若 $\cardfont{b} \leq \cardfont{c}$，
+	则 $\cardfont{a} \cardplus \cardfont{b} \leq \cardfont{a}
+	\cardplus \cardfont{c}$ 且 $\cardfont{a} \cardtimes \cardfont{b}
+	\leq \cardfont{a} \cardtimes \cardfont{c}$。
+	\item\ollabel{cardopsmonotone2} 若 $2 \leq \cardfont{b} \leq
+	\cardfont{a}$，则 $\cardfont{a} \cardplus \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{b}$。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+对于 \olref{cardopsmonotone1}，假设 $\cardfont{b} \leq
+\cardfont{c}$。由于基数是序数，$\cardfont{b} \subseteq
+\cardfont{c}$，所以 $\cardfont{a} \disjointsum \cardfont{b}
+\subseteq \cardfont{a} \disjointsum \cardfont{c}$ 且 $\cardfont{a}
+\times \cardfont{b} \subseteq \cardfont{a} \times \cardfont{c}$。由
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} 即得结论。
+
+对于 \olref{cardopsmonotone2}，假设 $2 \leq \cardfont{b} \leq
+\cardfont{a}$。由 \olref{cardopsmonotone1}，$\cardfont{a} \cardplus
+\cardfont{b} \leq \cardfont{a} \cardplus \cardfont{a}$。由于
+$2 = \{0, 1\}$，有 $\cardfont{a} \disjointsum \cardfont{a} =
+\cardfont{a} \times 2$，所以 $\cardfont{a} \cardplus \cardfont{a} =
+\cardfont{a} \cardtimes 2$。最后，再由 \olref{cardopsmonotone1} 得
+$\cardfont{a} \cardtimes 2 \leq \cardfont{a} \cardtimes \cardfont{b}$。
+\end{proof}
+
 \begin{prop}
 $A$ 是无限集，当且仅当
 $\card{A}\cardplus 1=1\cardplus\card{A}=\card{A}$。

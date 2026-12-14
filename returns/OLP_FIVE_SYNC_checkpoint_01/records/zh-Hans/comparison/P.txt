@@ -1,0 +1,306 @@
+409 470-02 The two binary forms are distinguished before interleaving.
+415,416,419 470-05 The cell maps, limiting curves and estimates implement the corrected recursive construction.
+424 470-09 The deleted neighborhood excludes the evaluation point.
+425 470-11 The prose explicitly identifies the point at which equality is excluded.
+1061,1062 fixed The single-die claim and six-face proof accompany the empty-throw instance of E572.
+1063,1064 The same successor die count is restated in prose without outer parentheses.
+1065,1066,1067 E572 The successor count is unchanged. The parenthesis treats the zero initial count by the empty sum.
+1068 Only outer brackets around the successor are omitted.
+1070 Adjacent alignment lines use just one equality sign at each step.
+1071 The composite term follows in the continued sentence.
+1072,1073,1074,1075 The Chinese comparative 小于 supplies strict inequality with half the given length.
+1076,1077,1078 The words 少于 supply strict comparison with each displayed half-length.
+1079,1080,1081,1082 The name and decomposition occupy a single equation, repeated to identify its subject.
+1083,1084,1085,1086 The left brackets are named in words and the comparisons to each half-length remain strict.
+1087 The initial subject of the relation is named explicitly.
+1088,1089 The named term is equated to the same displayed decomposition.
+1090,1091 Duplicate equality marks are suppressed across continued lines of the two calculations.
+1095 The inductive property is named again in the conclusion.
+1097 The preceding line gives the goal. The following two factors name the same unions.
+1098,1099,1100 Removing outer brackets on the unions leaves both membership assertions intact.
+1101,1102,1103,1104 Set inclusion and membership still take the entire union or difference as right operand.
+1105 集合相等 names the equality relation.
+1106 The conditional's antecedent is identified by name in the rephrased explanation.
+1107 The definition of union uses an explicit equality in place of the defining prose.
+1108,1109 Both membership relations are Chinese predicates with unchanged set operands.
+1110 The singleton is identified by equating it to the given set.
+1111,1112,1113,1114,1115 The affirmative and negative membership predicates are written in words, including both sides of the contradiction.
+1116 471-08 The result concerns inequality of the given set and the empty set.
+1117 The member of the set is specified in the continuation at line 237.
+1118,1119,1120 The successive membership and nonmembership statements use the same union in Chinese prose.
+1121 471-09 The contradiction uses nonmembership in the union rather than the third set.
+1122,1123 Membership and its negation are written in words for the same set.
+1124 The variable is included with the negative membership predicate.
+1125 The numbered references point to the two membership assertions immediately above.
+1126 Set equality is named in words.
+1127 Membership is written as a Chinese predicate taking the full union.
+1128 Both arbitrary sets have been named in the same sentence.
+1129 The quoted equals sign is placed in math mode.
+1902 The sentence set is identified again in the conclusion.
+1903 Indexed conjunction writes out the range of the pairwise distinctness conditions represented by the ellipsis.
+1904 E1063 A positive upper bound suffices even for a finite subset containing no size conditions.
+1905 E1062 The theorem label denotes failure of compactness.
+1906 The entailment and derivability clauses form one display joined by the connective in words.
+1907 The function is identified by the earlier subject of its value clause.
+1908,1909,1913,1914 The numeral abbreviation and the placement of the display leave evaluation and succession unchanged.
+1919 478-03 The required tail condition is necessary, with the tail itself available for the converse.
+1920 478-04 The successor recursion now refers to its quantified variable.
+1921 fixed An extra appeal to categoricity before the equivalence was removed.
+1922,1923,1924 478-05 The structure is universally quantified and the closure display follows the freshening explanation.
+1925 E1068 The function preserves the given set and is injective on it.
+1926 E1069 The definition includes the empty set and tests only subsets of the given set.
+1927 The same conjunction gives a definition of the countably infinite case.
+1928 E1070 The set is uncountable and all its uncountable subsets are equinumerous with it.
+1929,1930,1931 The satisfaction clauses and the corresponding set conditions share one display each.
+1933 The two variables appear together rather than in separate runs.
+1934,1935 The coding and subset relations are expressed in Chinese prose with their arguments.
+1936 478-09 The scope of the inner coded-set clause now closes before the outer universal ends.
+1937 fixed The Cantor display again tests injectivity without extra restrictions on the arguments.
+1941 478-11 The continuum predicate and domain injection are applied to the witness.
+1942,1943,1944,1945,1946 The paired variables and assignment equations move together and the definition of the identity relation occupies a separate display.
+1951 The chain is written with its intervening elements grouped, including the case with no intermediate elements.
+1952 The name identifies the same least relation being described.
+1953,1954 The conditional is given by the local implication macro and belongs to the same display.
+1955,1956 The satisfaction clause is displayed intact after the introductory words.
+1959 478-12 The orbit of the starting element gives the enumeration, omitting repetitions.
+1961 The local name of the subset avoids confusion with the structure and is used consistently in the proof of the orbit condition.
+1962,1963 The displayed universal satisfaction clause has moved across a line break.
+1964 The same renaming of the subset is maintained in the return implication.
+1965 The subject formula is named again.
+1966 The Cartesian power spells out the domain of the stated function of that arity.
+1968,1969 一元 denotes arity one in both clauses.
+1971 The arity given in the superscript is also named in the prose.
+1972 The domain is identified just before the clause.
+1973 The modified assignment is named again in the prose.
+1974,1975,1976 478-14 Each update specifies a replacement site and evaluates the resulting assignment at the query.
+1977,1978 The local letter for a relation distinguishes it from the structure in both quantifier clauses.
+1980 Both variables are grouped under their joint condition.
+1986 The alternative letter for a relation persists through the example.
+1987 The unary arity is given by the Chinese adjective.
+1988 Both satisfaction assertions appear in one display.
+1989 478-17 The exercise names the two formulas when requiring a fresh relation variable.
+19 The theorem repeats the name of the set in place of the possessive pronoun.
+20,21 475-01 E14 The proof starts with a partial function and explicitly permits its value on the witness index to be undefined.
+22,23 Both undefined branches are written with the local symbol for undefinedness.
+26,27,28 475-02 E15 The failure on zero is split by whether the index exists and whether the candidate gives a value.
+29 The intersection membership predicate is bundled with its witness.
+30,31 The first three enumeration terms are combined with the continuation dots.
+32 The witness for the range is chosen by explicit membership.
+33 The following display names the function being defined.
+34 475-05 The formal test uses the index of the given set.
+35,36 475-05 The informal dovetailing procedure identifies the same two indices.
+37 Giving the value formula names the function at the same time.
+38 fixed The unproposed simulation display was removed while preserving the corrected reduction direction of 475-06.
+41 475-10 The normal form uses partial equality.
+42 The immediately following display defines the function at its argument.
+43 475-11 The machine interpretation follows the preceding definition even for a code with arbitrary projections.
+46 475-12 The argument is the first projection of the witnessing computation code.
+47,48 The search machine is named twice and the set referred to as the given set in the same sentence.
+49 The set member is given in symbols and the next display names the function.
+51,52 Divergence is written with the local undefinedness notation.
+53,55 475-13 Both fixed-point calculations use partial equality throughout.
+54 The two universally quantified arguments are grouped.
+56 The name occurs in the defining display after the lead-in.
+57,58,59 E33 The erroneous parenthesis is dropped. The premise giving definedness and its consequence at the diagonal argument remain.
+61 Both function values are referred to jointly immediately after the relation.
+62,63 The finite range of tests appears in one run with its first and last arguments unchanged.
+64 475-16 Malformed ordered pairs receive the specified default index.
+66,67 The variable and putative universal function are named to resolve the pronouns.
+68 The English inequality in words is given as a formula.
+69 Applying the condition at the given index expresses that substitution.
+70 The set name is included in its defining equality.
+71 475-18 The predicate verifies the input by reconstructing the pair.
+74 Counting to five is illustrated by the ordinary count from one.
+75 The two sets are named together as arguments of reducibility.
+77 475-20 E39 A function on the naturals reduces the first set to the second.
+78,79 The complement is written using its macro, then named by its antecedent.
+82 The two infinite sets are grouped in the introductory clause.
+83,84 The membership test is explicit and the indexed partial functions are listed together.
+85 The class is referred to by its preceding name in the same definition.
+86 The equality condition refers to the two indices as a pair.
+87 Membership of the selected function is represented symbolically.
+88 The first branch shows divergence with the undefinedness macro.
+89 The arity is stated by the adjective binary.
+92,93 The set predicates are written in symbols, with the local undefinedness notation for the diagonal.
+94,95 The exercise retains the definedness of the first value as a conjunct followed by a conditional on the second value. E44's joint antecedent is absent.
+97 The diagonal index is supplied in the preceding expression.
+99 The fixed and free arguments are listed in one run.
+100 475-23 The program constructor uses the description parameter consistently.
+103 The auxiliary function is named in the displayed definition.
+104 The defining equation joins expression and value in a single run.
+105 475-24 The explicit case equation uses partial equality.
+106 The remaining case is identified by nonmembership in the diagonal set.
+107 The universal quantifier over arguments is placed ahead of the partial equivalence.
+109 fixed Restored ordinary equality defining each enumerated function. The later partial recursiveness qualification stays.
+110,111 475-25 The two arguments appear together and the unary encoding of the ternary function is explicitly partial.
+114,115,116,117 The vector accent applies to the same single variable with and without braces.
+118,119 475-27 The vector stays fixed in the no-witness clause and the recursion defines the whole bounded minimum function.
+121 The reference to the test is pronominal within the same least-witness description.
+124,125,126 Arity numerals appear as Chinese arity adjectives in the composition example.
+127,128 The arities of the later functions are stated in words.
+129 E53 The multiplier's subscript agrees with the concrete displayed doubling.
+130 The tower is unchanged and the words counting the twos are Chinese.
+131,132 E54 The definition and first diagonal predicate omit the non-index alternative.
+133,134,135,136,137,138 fixed The conditional, case conclusions and final index argument are restored while E54 removes just the spurious alternative.
+140 The two value rules are given by explicit equalities.
+141 475-31 Both coding arguments use the defined function macros.
+142 The indexed function is repeated at the point of assignment.
+143 The two-argument function and its value are equated in one formula.
+144 The computation code is still the subject of the encoding condition on the next line.
+145 The example gives the arities as words for unary and ternary.
+146,147 The recursion history is listed with endpoints and ellipsis.
+148,149 The base condition is written as equality to zero.
+151,152 The variable and function pairs are grouped in the description of partiality.
+155 Repeated evaluation is indicated by dots and the stopping value zero appears in math mode.
+156 After giving the value at one, the next display supplies the expression for it.
+157 Only the parentheses around the arity differ.
+158 The function used in the recursion is named in the explanation.
+159,160 The predicate is repeated by name and the other characteristic value is written as a numeral.
+161 The prose comparison of the parameter with one is given symbolically.
+162 475-35 The remainder interpretation is limited to positive divisor.
+163 fixed The missing negative clause, including its accepted argument order, was restored after the proposed positive case.
+164 475-35 The upper bound need hold for some witness.
+166 The following formula fixes the relation between divisor and product. Equality is named in the prose.
+167,168,169,170 The subject of primality testing is repeated, and the weak bound is unchanged. E59's extra hypothesis is absent.
+172 The subject variable follows the predicate in the Chinese minimum description.
+174,175,176,177 475-36 The initial small-number case precedes the largest-prime argument. The remaining upper bounds appear as Chinese comparisons.
+178,179 The two strict comparisons are combined in one chain before applying the factorial bound.
+180 The function is identified by its value at the successor.
+181,182,183 The arities in the primitive recursion examples are words in Chinese.
+184 Adding one to each exponent is given numerically.
+187 The sequence occurs in the description immediately before the length macro.
+188 The first position and the out-of-range default are both zero.
+189 475-38 The new code predicate accounts for empty codes and excludes missing prime factors.
+190 475-39 The upper bound at length zero is one.
+191 fixed The search uses the accepted strict bound. The prime test and separated element scopes follow 475-40.
+194,195,196 475-42 E67 The sequence includes all levels through the bound in the base and recursive clause.
+197 fixed The inclusive last index and nonempty base in the helper agree with the accepted equation after restoration.
+2235 The second machine is named explicitly as the owner of the primed states.
+2236 475-43 The first case requires a defined original transition.
+2237,2238,2239 E1241 In all three diagrams the first loop returns to its own source.
+2241 The position variable is included with its strict bound.
+2242 475-45 The initial tape has a terminal blank.
+2244 The left move at zero spells out the otherwise branch.
+2245 E1246 The next configuration need only be produced when present.
+2246 475-46 The two machines are named explicitly in the output and nontermination conditions.
+2247 E1250 The initial edge below returns to its source. The caption separately follows 475-48.
+2248,2249 The disciplined version is identified by its primed name in the explanation.
+2252 The reading of the instruction begins with its state before the scanned symbol.
+2253,2254 The stroke symbol names the input mark in the evenness test and copying strategy.
+2256,2261 The displayed tuple membership spells out that the arguments are natural numbers.
+2257,2259 The stroke glyph stands for the unary mark described in words.
+2258 E1258 The loop on the first state returns to that state.
+2263 fixed The application now cites the doubler example as in English.
+2264 The numerical count is written as a Chinese word.
+2266 The branch punctuation is local and the two arguments are grouped.
+2267,2268 The same halting case definition appears with punctuation at the end of each row.
+2269 475-58 The disciplined machine stops on square one before passing control.
+2270,2271,2272 The local notation denotes the same ordered machine combination as in the definition.
+2273,2274 The machine and input numeral appear together.
+2275,2276 Case rows keep their tests and values, with local terminal punctuation.
+2277 The unary arity is a Chinese adjective and the successor symbol is named a second time.
+2278 475-60 The condition applies to the square at the successor position.
+2280 The initial position is number zero, expressed in prose.
+2281 The input is identified by the preceding machine description.
+2282,2283,2284 475-61 The enlarged maximum has a consistent local capital name through the domain and endpoint conditions.
+2286 The one-state instruction agrees with the English instance, including its return to the same state.
+2288 475-62 Both successor values in the example refer to the double-primed structure.
+2289 475-63 The left-move formula uses the successor square and the next-time conjunct.
+2290 475-64 The later finite domain uses the same incremented maximum and capital name.
+2292,2293 475-65 The assumed model uses the modified theory, with configuration and positive-time consequences distinguished.
+2294,2295 A single unbraced structure argument gives the same structure macro.
+2296,2297 The simulator and its output length are named as subjects in Chinese.
+2298 The blank is explicitly named within the description of the coded instruction list. No separator is added between the two original arguments.
+2299,2300 475-67 The code for the left marker and the simulated blank block are described alongside the block-number convention.
+2305 The decision machine is named where it is introduced.
+2306 475-70 The output starts at square one.
+2307,2308 The combination symbol preserves machine order and denotes the composition as locally defined.
+2309 The encoding machine is explicitly identified in the running argument.
+2310,2311 The single structure argument has optional macro braces removed.
+2313,2314,2315 475-72 The bound includes the full input length and the initially scanned position.
+2317 475-73 The witness symbols are distinguished from the bound indices in the disjunction.
+2318,2319 475-74 The empty input has a separate proof of its initial blank and tail.
+2320 475-74 The argument begins at zero.
+2321 475-75 The updated square is excluded from the unchanged conjunction.
+2322 475-76 475-77 The leftward step uses the successor square and the actual boundary transition, excluding the changed square.
+2325 The scanned position is named in its quantified occurrence.
+1573 483-01 The conditional concludes with the actual end formula of its first proof.
+1575 483-02 The two proofs are named in the condition preserving open labels.
+1577,1578 483-02 The assumptions of the inserted proof avoid capture. The induction measure belongs to the host proof.
+1581 483-04 The substituted existential elimination has both premises and the substituted conclusion.
+1584 fixed The side condition in the formula presentation again speaks of premises and open assumptions.
+1586 483-08 The vacuous introduction has no discharge label as described.
+1587 483-10 The third branch supplies the third premise.
+1588 483-13 The letter denoting the bound is retained. The inequality is a Chinese comparative.
+1590 The implication-introduction macro follows in the next line.
+1593 483-17 483-18 The named induction proof is the proof used in each displayed branch.
+1595 483-20 Identifying the result with the single succedent member expresses the corrected singleton and the proof starts from the system with cut.
+1596 483-22 Adding an antecedent calls for left weakening.
+1597 The context notation uses comma for adding the formula.
+1603 483-23 The relabeling acts on the translated proof, leaving the smaller context when no relabeling is required.
+1604 483-24 The final implication introduction extends the named induction result.
+1605 483-25 The first translated proof is relabeled and the other result may itself furnish the desired proof.
+1606 The comma joins the two multiset contexts in the correspondence statement.
+1607,1608 483-26 The elimination conclusion retains all assumptions of the first proof.
+1611,1612,1613 483-27 The second translated proof produces the second conjunct. The context combination uses the declared comma notation.
+1614,1615 Giving the selected derivation by an explicit equality realizes the same choice of proof.
+1616 483-29 The intuitionistic system in the target is the intuitionistic sequent calculus.
+1617,1618,1619 The theorem and the two axiom cases repeat the antecedent of each English conditional explicitly.
+1620 Weakening names the formula supplied to restore the consequent.
+1621 483-30 When needed the empty succedent is followed by weakening before introduction.
+1624,1625 483-31 483-32 The succedent convention implements the special falsity axiom and the corresponding empty left-rule conclusion.
+1626 The multiset sum is written with a comma and its distinction from union remains explicit.
+1628 fixed The lead-in to the classical derivation no longer imports a separate succedent convention.
+1629 fixed The classical display retains the unlabelled premise and the separate vacuous branch of 483-33. All three explicit formula conclusions are restored.
+1631 483-35 The argument proof bears the first index.
+1633 483-37 Strict comparisons are rendered as Chinese predicates preceding the numerical thresholds in the corrected selection strategy.
+1634 Length greater than one is expressed by a Chinese comparison.
+1636 483-42 483-43 The duplicated branch uses fresh labels and a fresh eigenvariable, consistently distinguished by a prime and the second variable name.
+1637 The conditional identifies the same discharge and the specific variable that could violate the condition.
+1638 483-43 The new name is distinct in the copied branch and internal names are freshened.
+1640 The proof is named in the existing substitution formula.
+1648 fixed Both extra labels on the falsity steps are removed.
+1649 483-49 The second discharge uses the second label and both labels appear on the rule.
+1651,1652 483-54 The translated antecedent is distinguished and the result is determined by the empty or singleton succedent.
+1654,1655 The translation of each premise proof is named at the point where it is grafted.
+1656,1657 483-56 The branch is a maximal list in which all occurrences except the last serve as major premises.
+1658 483-57 The classical route is separate and the direct proposition names the normal intuitionistic derivation.
+1660,1661,1662 The two possible targets of the axiom translation are separately stated, repeating the bottom condition explicitly.
+1663 The conclusion sequent and its context are named together before specifying inclusion.
+1666,1667 483-62 The conjunction case preserves the succedent, including an empty one.
+1670,1671 483-63 The disjunction case shares one succedent, adding missing assumptions on the left when required.
+1672 483-64 The last inference is counted once and the second continuation can be empty.
+1674,1675,1676 483-64 The implication case uses the correct primed contexts and weakens to supply an intermediate active formula while allowing an empty final succedent.
+1677 The reference to the earlier translation proposition has identical selectors and target.
+1719 483-65 Free occurrences alone are selected for binding.
+1721,1724,1725,1726 The name of the lambda calculus is written in words in the prose. The last example carries the closed-derivation qualification of 483-67.
+1722,1723 Both list endpoints are written in the explanation of application.
+1727,1728 483-69 The fragment and the principal one-step relation are explicit. Falsity has length zero.
+1729 483-70 The injection tracks the other type and rank uses both indexed lengths.
+1730 483-70 E983 Principal beta redex subterms determine the maximum with zero included.
+1734,1735 The argument and containing term are named at their respective explanatory clauses.
+1737 The local typing macro presents the same variable and type as the superscript.
+1739,1740,1741 483-75 Full weak normalization uses the earlier proof theorem, followed by the separate computation reading of beta normalization.
+1742 The name of the calculus is written textually.
+1746,1747 The disjoint-reduction results are identified by explicit equations.
+1751 483-77 Newman's lemma argues from actual first reducts, by well-founded induction.
+1753,1754 The context and result formula identify the stated typing components.
+1756 483-79 The second pairing term agrees with its premise.
+1757 483-80 The injection term contains the premise argument.
+1760 Lambda is written out in the prose about assigning terms.
+1761 483-84 The rule names in text denote the matching introduction and elimination in the example.
+1762 Beta identifies the abstraction contraction being described.
+1765 483-86 The annotation uses the other summand and this contraction is a beta step.
+1766 E1003 The injected term replaces free occurrences of the selected branch variable.
+1767 483-87 The abstraction contraction explicitly belongs to the beta subrelation.
+1769 483-88 The proof term of the entire introduction is used and the calculus name is in words.
+1771 483-89 The numerical indices advance at each step of the displayed chain.
+1777,1778,1779 483-92 The calculus name appears as text and the claim distinguishes full conversion from beta reduction.
+1780,1781 The typing context is repeated at the two judgments it governs.
+1782,1783 483-93 Freshening, weakening and removal of the abstracted assumption appear explicitly.
+1784,1785 483-94 The redex and replacement are named and progress has the full conversion scope.
+1786,1787 The variable and its type are given explicitly while the term is referred to by the preceding noun phrase.
+1788 The extended typing context uses the same variable assignment.
+1789,1790,1791 The two bound names are consistently renamed in the contexts and in the case term.
+1792,1793,1794,1796 The Greek letter naming the calculus is written out as a word.
+1795 The disjoint-union condition retains both indices and their component sets, with localized relation words.

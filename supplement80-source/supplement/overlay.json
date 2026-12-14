@@ -6,7 +6,7 @@
       "source_path": "work/locale/zh/content/first-order-logic/axiomatic-deduction/provability.tex",
       "source_sha256": "DCF662A326A2E9677805618C3A3FBFEC2C840E9FEFD6E403A089816D07AAD3B4",
       "overlay_path": "content/first-order-logic/axiomatic-deduction/provability.tex",
-      "overlay_sha256": "2EED097B1882ACD42A58B7E9511BB16349A7252FED7BE53CF0BF2E298A9D3B36",
+      "overlay_sha256": "D281E6F5F7C1B93D1FD1C86324B14884994EE27507598B0175E5083937E26F72",
       "changes": [
         {
           "repair_id": "OLSUP-R016",
@@ -45,9 +45,9 @@
     {
       "unit": "OLP-ZH-0644",
       "source_path": "work/locale/zh/content/first-order-logic/completeness/maximally-consistent-sets.tex",
-      "source_sha256": "E40C8CCDE34A4BC5E0047CC78B63B04C487053CC14626A9A96D7F9581D6E161A",
+      "source_sha256": "15B56EE5ADB2F229D26C2CA949A007BE947DDBB4BE57D02B392300CA81671273",
       "overlay_path": "content/first-order-logic/completeness/maximally-consistent-sets.tex",
-      "overlay_sha256": "AB7DF1C952C9AF1C82880740E2CF44B94ED520461E3A12146D01DE602AE7F985",
+      "overlay_sha256": "F8AC87254DA913EFEB5BE23C8464ACC7D0DD9F5A8935EC676112AD160C2326FD",
       "changes": [
         {
           "repair_id": "OLSUP-R003",
@@ -114,9 +114,9 @@
     {
       "unit": "OLP-ZH-0645",
       "source_path": "work/locale/zh/content/first-order-logic/syntax-and-semantics/introduction.tex",
-      "source_sha256": "41E5F726BFF509BE27C60ECE6E67CE7D13FF01319255221615758DBE85667B88",
+      "source_sha256": "140094A9F823C11DFB8C95A5D89462A6EAD0F156E53DD347C8916E5845FFAD4D",
       "overlay_path": "content/first-order-logic/syntax-and-semantics/introduction.tex",
-      "overlay_sha256": "9158F5596F96D4B9877BCE0770E6F64D19CC97D55F125BB70ACDFD0C478579AD",
+      "overlay_sha256": "1BF7D3597CF15AA95F378A8682D6CE00B497B80006EB21B53D3B064EC457532E",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0645",
@@ -127,9 +127,9 @@
     {
       "unit": "OLP-ZH-0646",
       "source_path": "work/locale/zh/content/first-order-logic/syntax-and-semantics/syntax-and-semantics.tex",
-      "source_sha256": "94B1762B128049E1E8AE9165C1831025D1405F1532DBE08D3A65253947B7C137",
+      "source_sha256": "C53EDC725425D12145F8F53DE129D74E98B055C2333461BAB61E548377947AB7",
       "overlay_path": "content/first-order-logic/syntax-and-semantics/syntax-and-semantics.tex",
-      "overlay_sha256": "2B6C5C94061DBB5FEEF87AF889A2B79AA3775A37FFB12A9C1C19DF883A5CEEBC",
+      "overlay_sha256": "0E02EF0D5D7D0A0653C38775000583DE3AF7CB9C3C85DED4B880DE6A51A39235",
       "changes": [
         {
           "source_command": "\\olimport{first-order-languages}",
@@ -224,9 +224,9 @@
     {
       "unit": "OLP-ZH-0647",
       "source_path": "work/locale/zh/content/incompleteness/representability-in-q/c-representable.tex",
-      "source_sha256": "13BA44D192FC49E49ECC13CCA0FD00D7A6D5F0ED66AB8C5B8432F69C1CF95CD5",
+      "source_sha256": "1E24B26182BEA86118A6EE60A70DD8BF3B507982C5E4659A6EBDA093364AC438",
       "overlay_path": "content/incompleteness/representability-in-q/c-representable.tex",
-      "overlay_sha256": "E0DFDE96C8B2BD254EB322FCF3CEAC11B1F6BA9E4FBA70720E2058F1A784CB00",
+      "overlay_sha256": "A7743D6AE917C4325DAFD23A75FE93640E8A32F4C3A35C33D3B0219843BFF752",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0647",
@@ -237,9 +237,9 @@
     {
       "unit": "OLP-ZH-0648",
       "source_path": "work/locale/zh/content/incompleteness/representability-in-q/c.tex",
-      "source_sha256": "85322A8A9DE3EE588EF36828E6BF1AB6C911D24E18F8F610B089CE480B73ECF4",
+      "source_sha256": "0AFAABDCDC8D6165EC9474A797261A376A6DD8F9539396506D07226CB9B83B84",
       "overlay_path": "content/incompleteness/representability-in-q/c.tex",
-      "overlay_sha256": "10DD52977B0BAC31C2AD21075D2BEA357B22ED9991F8E108514FBDA5B0827C12",
+      "overlay_sha256": "22FA40A7DBB033D65A2188A292842B04FEEDB75C31F1E31F9D2B69FB77FE667F",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0648",
@@ -250,9 +250,9 @@
     {
       "unit": "OLP-ZH-0649",
       "source_path": "work/locale/zh/content/intuitionistic-logic/semantics/propositions.tex",
-      "source_sha256": "DEABBE58A2FDCFD466A22B27B16D0DE7FF7282524CE1A3EA715FA062B9156059",
+      "source_sha256": "2FB68FB4497F52B28F135849931CE4838C26971B01237CBB96DADAD1DFA78FFF",
       "overlay_path": "content/intuitionistic-logic/semantics/propositions.tex",
-      "overlay_sha256": "B722EB6DE7D7E3E04DE6960F87FF9FD61303E03589C9B28FA9E041C79A0A4973",
+      "overlay_sha256": "5C8F85F3FB95E79C308954AB1BAAA1CB8BC6FF8FD12D3418766D1BA3BCC67B1B",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0649",
@@ -263,9 +263,9 @@
     {
       "unit": "OLP-ZH-0650",
       "source_path": "work/locale/zh/content/lambda-calculus/lambda-definability/lists.tex",
-      "source_sha256": "93F503093A5C1AB8381E2B03AAA0EAC2331A04512DD3BCE2573B6B2F66AB5781",
+      "source_sha256": "7214413FECA932621E310573F31FC45637259D1E8EC3EC571BD85858B30D2718",
       "overlay_path": "content/lambda-calculus/lambda-definability/lists.tex",
-      "overlay_sha256": "CBD9CE4A63F57CE6FB58BC9C9C2E0B1184729CF3B181E02A4303645AA8B2BB3E",
+      "overlay_sha256": "BC0174B14399D6AF245E197A0A534A879BE8E0BAC305CC314E4872A4619D1546",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0650",
@@ -276,9 +276,9 @@
     {
       "unit": "OLP-ZH-0651",
       "source_path": "work/locale/zh/content/lambda-calculus/syntax/conversion.tex",
-      "source_sha256": "DDACD146E31C21981BA9F7F46B6F3E7561BFC9A032C91A37BFBF9C068A3B9555",
+      "source_sha256": "E723CD4BF76EFA463031D291DD6DE43917D10E14AD531E88390454F72A808511",
       "overlay_path": "content/lambda-calculus/syntax/conversion.tex",
-      "overlay_sha256": "239CE82C29F68955DB58B30B1C438EAAD684243FD19DF29FF337F12A9BE82D9E",
+      "overlay_sha256": "EEB129FA247FF2CA46A54D0AFE252C3D8E9E140D3BEA7AB17D951F6A23390E3C",
       "changes": [
         {
           "repair_id": "OLSUP-R027",
@@ -312,7 +312,7 @@
       "source_path": "work/locale/zh/content/many-valued-logic/sequent-calculus/proof-theoretic-notions.tex",
       "source_sha256": "D29832C70944E08974FE845B23E4DD65A5F2E364DBAF6919E7A4F8BDC3B390D8",
       "overlay_path": "content/many-valued-logic/sequent-calculus/proof-theoretic-notions.tex",
-      "overlay_sha256": "0C1128D187071AED3ADEDBCA917C2D26C3D87FE00FBFA2EDFAFFF49DFB10DC9F",
+      "overlay_sha256": "0A90A1933191F5DE39912A2D21B4953BA1511CE99C221F84DB094DF53A7ECD6E",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0652",
@@ -325,7 +325,7 @@
       "source_path": "work/locale/zh/content/model-theory/basics/nonstandard-arithmetic.tex",
       "source_sha256": "32B2D0B9005FD68A6D6277CB64FE782F07F9696C7F161AD1442A5FED57C88941",
       "overlay_path": "content/model-theory/basics/nonstandard-arithmetic.tex",
-      "overlay_sha256": "30A0B3F8A7DDAD2B690758ABFE296CE288834AA8A32DA48ECE17679FC905A2A7",
+      "overlay_sha256": "7884B104421DECD135A1625848C356BE71ABB29EE9D33BC820B99EB109586E23",
       "changes": [
         {
           "repair_id": "OLSUP-R011",
@@ -350,9 +350,9 @@
     {
       "unit": "OLP-ZH-0654",
       "source_path": "work/locale/zh/content/normal-modal-logic/syntax-and-semantics/normal-modal-logics.tex",
-      "source_sha256": "22EE34F01EA178D77574232273D74F82D4EE74C6C0F53139007A3BD02BB1D9F2",
+      "source_sha256": "77977BF0D7D4CA475E1FB4738460EFA0FA4EC753501F6E1AE26C4FBAC50E84C0",
       "overlay_path": "content/normal-modal-logic/syntax-and-semantics/normal-modal-logics.tex",
-      "overlay_sha256": "AE74656E4A41FAC3F9EC5182FF4CB006B858A4601C0476201A9A7019D60142E5",
+      "overlay_sha256": "D1E68E088D7FB92AD14268770519DA27915F39C1440A4501767F711D8BD6FF25",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0654",
@@ -365,7 +365,7 @@
       "source_path": "work/locale/zh/content/proof-theory/cut-elimination/ce-largest.tex",
       "source_sha256": "547F4A8E8AF2DF85F64583DDA48199B1B3712C027857CB85CE89F8164F9D854E",
       "overlay_path": "content/proof-theory/cut-elimination/ce-largest.tex",
-      "overlay_sha256": "70F9D307633BAD142A2896C7BB258BB726F562998EB123F366EAD9AEE0386907",
+      "overlay_sha256": "2D402036BD0F81114D8F73FEDF7224018DC1A59426E5672DEFC9446B31D169C2",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0655",
@@ -378,7 +378,7 @@
       "source_path": "work/locale/zh/content/proof-theory/cut-elimination/ce-topmost.tex",
       "source_sha256": "9D1BF332A912D698DC83EBE819E4B8F4AA04A931974460E53C3F738FD152F01E",
       "overlay_path": "content/proof-theory/cut-elimination/ce-topmost.tex",
-      "overlay_sha256": "D45BB6AAF72E859DBF61A9D34E4D515DCBCBB675694713DAE61731351CF3CA35",
+      "overlay_sha256": "AFD3AC4EB6F3E2EC76C47242FE01CEAAA99C0403A18976E2E5772269E5A959A9",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0656",
@@ -389,9 +389,9 @@
     {
       "unit": "OLP-ZH-0657",
       "source_path": "work/locale/zh/content/proof-theory/cut-elimination/cut-elimination.tex",
-      "source_sha256": "7A7CDA2CB2C05CEFAB7AE1C03C4B08398D956C1DEB39C68A8C213570401A2B2C",
+      "source_sha256": "A0271299CB43018E7D586770424D7FA6A3EE5DA9D58BACB1235875D6ED1D3FD8",
       "overlay_path": "content/proof-theory/cut-elimination/cut-elimination.tex",
-      "overlay_sha256": "49EC4CC48268D704A3EF9820339AA36FC765FCD43CCD0B49CFF471D22D24386A",
+      "overlay_sha256": "FF4D7969BF5E0AB107C9F9CFE2CBBDC8483D33B3E5BD78478F4DFA85BFA0ED02",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0657",
@@ -402,9 +402,9 @@
     {
       "unit": "OLP-ZH-0658",
       "source_path": "work/locale/zh/content/proof-theory/cut-elimination/interpolation.tex",
-      "source_sha256": "4CD1E4A6C30C91A07B2CF7E888479BB8FAD6D00588F303DC9404CE0AB4F671C0",
+      "source_sha256": "6F7794A69EFD1020A0B4CF58884CC3E4A84B54062F6AE65A7B6FE965BFC44E44",
       "overlay_path": "content/proof-theory/cut-elimination/interpolation.tex",
-      "overlay_sha256": "06EE13DBDF04D13331729C77244D39AA3CC60009A7719F251A92790F75FDBFCC",
+      "overlay_sha256": "2AC7113CE08B6D39106A4570673AAFE3AD33EE2F77324618B5B3ADC3F439C6EF",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0658",
@@ -415,9 +415,9 @@
     {
       "unit": "OLP-ZH-0659",
       "source_path": "work/locale/zh/content/proof-theory/cut-elimination/introduction.tex",
-      "source_sha256": "C311E859220FB62337E763D2173697AD7E1B2BFD5051DD8AAC34ECD228992238",
+      "source_sha256": "3663407CA55D6BC0413F7C748058F03886A0A46243AC45F6254A0B49E9A5E03F",
       "overlay_path": "content/proof-theory/cut-elimination/introduction.tex",
-      "overlay_sha256": "341818BAB41F2C5AB7F8817A3D8784C31D20CD5EF770F627C2014A17964B734C",
+      "overlay_sha256": "8B0E08881BA048CA3B922948EE2F121312882FE183E9EE16534CDFE5089DC22A",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0659",
@@ -428,9 +428,9 @@
     {
       "unit": "OLP-ZH-0660",
       "source_path": "work/locale/zh/content/proof-theory/cut-elimination/intuitionistic.tex",
-      "source_sha256": "A6DE4374AC2BAEA0D49309DF5C5C45F8554D84D3955A36D658DD9A3326D1774F",
+      "source_sha256": "E852441DE44498EDE38243EF211B91D73272E524C643391DD48A014175959841",
       "overlay_path": "content/proof-theory/cut-elimination/intuitionistic.tex",
-      "overlay_sha256": "9F87B28B60C6FA6A8501E2D2A86ECF7FBC5B5DBCD2C949C2C31CC485D26FA12C",
+      "overlay_sha256": "22D6B2B5F758DFB2624ADAC42F1A848A57FB83CC0554A97B773FD215B0A76FFA",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0660",
@@ -441,9 +441,9 @@
     {
       "unit": "OLP-ZH-0661",
       "source_path": "work/locale/zh/content/proof-theory/cut-elimination/midsequent.tex",
-      "source_sha256": "65FDC16D72703B3FC317472FD677CD1B6ACC647FD8BF1BE5BD8E79BBE95BEBAA",
+      "source_sha256": "237168161B0B25263D1310D11226390287D2E5DB52B364AE4B18C17105A53344",
       "overlay_path": "content/proof-theory/cut-elimination/midsequent.tex",
-      "overlay_sha256": "A5E187E61C9B40A8CE88463F9C3B19EEAA773CD999725347598BD71E17661CC2",
+      "overlay_sha256": "C6488594C141FCEDD37ADFC0E7A806375AABB37625112B28485256C39FCDA202",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0661",
@@ -454,9 +454,9 @@
     {
       "unit": "OLP-ZH-0662",
       "source_path": "work/locale/zh/content/proof-theory/natural-deduction/grafting.tex",
-      "source_sha256": "91619AC39302983F7897568C0538C13D3709E12AD453CAD96B990B47437F439B",
+      "source_sha256": "444C54BBFA93ABA9188AC5B9FF5186C698D78F1B6C009A82B2FE3CD206A78E24",
       "overlay_path": "content/proof-theory/natural-deduction/grafting.tex",
-      "overlay_sha256": "AE35ED402F48C51DB6531F20E0569C1A0CE528164E6F1C3543537278EFFB404A",
+      "overlay_sha256": "BF40A20E4EB2A2A6A35FE38CD9FCCC284684648AC5254713080BDA1B530642BC",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0662",
@@ -467,9 +467,9 @@
     {
       "unit": "OLP-ZH-0663",
       "source_path": "work/locale/zh/content/proof-theory/natural-deduction/introduction.tex",
-      "source_sha256": "767E72DB84660E9BCD7F91ED9C35E546A396115922589AEB08F06F77F2073DE6",
+      "source_sha256": "96E7936133CDF7ECE23938ED94F9F1A4D45C7D4ABBFB2D0C522B3D57024C9431",
       "overlay_path": "content/proof-theory/natural-deduction/introduction.tex",
-      "overlay_sha256": "1BA6AD1D3DF0B5B0D295A58817AF845F674AE5DE512C8E47D71D92A55D8276E8",
+      "overlay_sha256": "98B694B2FFFDD3D49FE5C431C548F07F221B2D75A3A463AAE3E19FBFB5C7175D",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0663",
@@ -480,9 +480,9 @@
     {
       "unit": "OLP-ZH-0664",
       "source_path": "work/locale/zh/content/proof-theory/natural-deduction/natural-deduction.tex",
-      "source_sha256": "816EAB02D3F90296BDBDEA14F4E6697F3E01EAFDB5EF57CCBA921463B0FCAB75",
+      "source_sha256": "4C360A843762C656BEE2265B7820A529975884794C75A13B1E02EF61216F2725",
       "overlay_path": "content/proof-theory/natural-deduction/natural-deduction.tex",
-      "overlay_sha256": "88F8B9151AE223FDB74E11E40F75D4D44D4CDF1446EA9482E08C8D23ECE4CA0F",
+      "overlay_sha256": "50CF1B37AD0D4FFBA77B8CF7F181282296A75B5C28CE3E3206ECF4F2303B3AAA",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0664",
@@ -493,9 +493,9 @@
     {
       "unit": "OLP-ZH-0665",
       "source_path": "work/locale/zh/content/proof-theory/natural-deduction/quantifiers.tex",
-      "source_sha256": "0486F41D145B5ED96BD45DC3CA6DB250BDF7F7394AFB85D55A6413C045B970DC",
+      "source_sha256": "A13D87EE88E3EDD02D8AF1AF5AB415AA937604BB9E917EECE791AA5E00058DDD",
       "overlay_path": "content/proof-theory/natural-deduction/quantifiers.tex",
-      "overlay_sha256": "5FFBEEC195BD1B23CD881D52828047F721EAC488DFEB8D2872D75678E5E37103",
+      "overlay_sha256": "ACEE41DE767F8FEE9100C15AD9DAE29A28ECCCD91B019225A7D57D54C28EBBC2",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0665",
@@ -506,9 +506,9 @@
     {
       "unit": "OLP-ZH-0666",
       "source_path": "work/locale/zh/content/proof-theory/natural-deduction/rules-N1.tex",
-      "source_sha256": "679C44FBC6E93F2C6CBE1F1BAEAEC6DE2F8A2D22FF4C3504AA696397115EA6B0",
+      "source_sha256": "8ECA81BC901A203E028C8A9324CE2B8447C6FBD73EDEF334D0A1C1E5A2E1FCAD",
       "overlay_path": "content/proof-theory/natural-deduction/rules-N1.tex",
-      "overlay_sha256": "EC864565235F72DFAD821062EBDB40226EB03F1383D95F0F029A0BF661ABB8DC",
+      "overlay_sha256": "08894A4B07012BF76434C3FC45C4E032E5C4D6C4A09C8443C0EABF671E03C358",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0666",
@@ -519,9 +519,9 @@
     {
       "unit": "OLP-ZH-0667",
       "source_path": "work/locale/zh/content/proof-theory/natural-deduction/rules-N2.tex",
-      "source_sha256": "E1AD5BDC488C3AE7210A44714ADC0CFEF26434BFEE8C8A89585C0C27EA0DE817",
+      "source_sha256": "8CA739BF1F5C3559D157F9BE99AFB4AF2AEDC4CC6B0593B31108AEF687B69269",
       "overlay_path": "content/proof-theory/natural-deduction/rules-N2.tex",
-      "overlay_sha256": "78C8ED371BAC7F5A5331B8BF42C9BBF13415AE28EAECAD063D20E2197C2783EE",
+      "overlay_sha256": "2EABA446F1C79642A34C2A6DE1E8E002F1117C2096C0A7510C5A418C87DEA279",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0667",
@@ -532,9 +532,9 @@
     {
       "unit": "OLP-ZH-0668",
       "source_path": "work/locale/zh/content/proof-theory/natural-deduction/rules-proofs.tex",
-      "source_sha256": "0CEDFCACDE3D46F34C224FD69A45AA32C2A1EEB0D209F6E2B3F82ACF0197B43D",
+      "source_sha256": "20CDABE667F8A2D46C3EAB1E8BA3865D99E032504AAD78F057267A30C65F5428",
       "overlay_path": "content/proof-theory/natural-deduction/rules-proofs.tex",
-      "overlay_sha256": "35E1471E106A0CE45AF62895103B9ED8040E9819EC2001CBE48E4756C21393DD",
+      "overlay_sha256": "00EEFBE72D4F46EB75D6725A6EC309D96C5FBD72F7A39594677C6166E1A306F4",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0668",
@@ -545,9 +545,9 @@
     {
       "unit": "OLP-ZH-0669",
       "source_path": "work/locale/zh/content/proof-theory/natural-deduction/sequents.tex",
-      "source_sha256": "CB296D2DBAE60A40922FF421A663D96A6598C2A8FE5F8E86381D1AB988A26533",
+      "source_sha256": "F443DE3CA4889FD37FE8672913BDCF4E3216356C4D409A1F3445A25FB2B95A21",
       "overlay_path": "content/proof-theory/natural-deduction/sequents.tex",
-      "overlay_sha256": "9484ECC08339A86690EF99D504D8AE85A4B6063920AB9D7AC6C72D5977E5D81E",
+      "overlay_sha256": "3A64B3300A686867B058800B7E113431C217B50E3959037990D89F536F5FE259",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0669",
@@ -558,9 +558,9 @@
     {
       "unit": "OLP-ZH-0670",
       "source_path": "work/locale/zh/content/proof-theory/natural-deduction/translation-G2i.tex",
-      "source_sha256": "560E6AD1B495CD6D4370D3A183C1FE93D5A601F26657D5879B8B3EF8CF297576",
+      "source_sha256": "DDFDAD7D10EE2979EA7FF1C6268324F34CDE7F6944D427F4403BF0581B7A5488",
       "overlay_path": "content/proof-theory/natural-deduction/translation-G2i.tex",
-      "overlay_sha256": "378E59DA3865AC4CFC93FB6CEAB35725AFC1A2B908CC024AA56F186325238F91",
+      "overlay_sha256": "A1CED254263D033D7DAC41E1F963F91E7381ED4F8744DE715715B2A9F710749E",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0670",
@@ -571,9 +571,9 @@
     {
       "unit": "OLP-ZH-0671",
       "source_path": "work/locale/zh/content/proof-theory/natural-deduction/translation-N2i.tex",
-      "source_sha256": "6C667070CCFC36BEE7C26862CDA8BBA36070F97ECE77A6657BDB8D8E74CC7EB7",
+      "source_sha256": "C04E0760472C7C38977B878A3D56B6A25B1E652B688FE4464826029FD4036725",
       "overlay_path": "content/proof-theory/natural-deduction/translation-N2i.tex",
-      "overlay_sha256": "D7BE91171AD0D3DFD01B913B34ED0F7CBF73901F0EEA51661C364CFEB27CFA34",
+      "overlay_sha256": "16A62E972316FA1D95CAA5EDAA5B0AB31C2F83884403CF1B22A954AF82DE49F8",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0671",
@@ -584,9 +584,9 @@
     {
       "unit": "OLP-ZH-0672",
       "source_path": "work/locale/zh/content/proof-theory/normalization/introduction.tex",
-      "source_sha256": "D13B50C5DF2D370B1DF0827759F1DF00ACAC905D84D5C2ADFB85BCC3BF73AA1C",
+      "source_sha256": "30B89D2C29D7D4E0F2D647C6E7384A5E20C45046C5BABC623BEAEFD1B2D36727",
       "overlay_path": "content/proof-theory/normalization/introduction.tex",
-      "overlay_sha256": "0DA22A6CED57B82BC7CB9F24A0BAFEB8E4D4C784E9ADDBF9D2126765CF5ACCA1",
+      "overlay_sha256": "664D1267F5A5B9CB2A86886535C7033D4D9EA230A73584004ED02660CAF5B8B3",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0672",
@@ -597,9 +597,9 @@
     {
       "unit": "OLP-ZH-0673",
       "source_path": "work/locale/zh/content/proof-theory/normalization/normalization-thm.tex",
-      "source_sha256": "EA2127929E50898BCE94F5100686FE8A099BE0AB20D6B3156C94C31492B1EC4D",
+      "source_sha256": "5A7C760123D9871D7A472545EF02D18E555226A3D52F3DBD94D7CB3CB9A7117F",
       "overlay_path": "content/proof-theory/normalization/normalization-thm.tex",
-      "overlay_sha256": "C1C2E3D480473E082BB9EEBCA58B1D3748C12DCCB889920C08E4B1BA13B7BFE4",
+      "overlay_sha256": "CD4CAE72DEBC2F5CE024037D9D9CE856506747DC1C98582843D639BBD3D72A64",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0673",
@@ -610,9 +610,9 @@
     {
       "unit": "OLP-ZH-0674",
       "source_path": "work/locale/zh/content/proof-theory/normalization/normalization.tex",
-      "source_sha256": "D3A1178BD39E23372A886BDF9C0CCBAAE14D7C6DA30795313E32B2F90FC3D5A8",
+      "source_sha256": "1A7C04F4F73555A87886B92F5DE36370F568AB7F9E6E33A9ACC105B5CF7D7AA8",
       "overlay_path": "content/proof-theory/normalization/normalization.tex",
-      "overlay_sha256": "1930534A62B9602E02FDDDC7E5F5A8A4DBECFEFB88D5D72144E79D8FFAAFED55",
+      "overlay_sha256": "A82C46706C0348008010FB9FA7FF0FA729CF891E557082B34E146F57BF9FAD53",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0674",
@@ -623,9 +623,9 @@
     {
       "unit": "OLP-ZH-0675",
       "source_path": "work/locale/zh/content/proof-theory/normalization/permutations.tex",
-      "source_sha256": "DE129F71F03D685A5B73F0C3D724EB39362E71026F4B1D511BCF167C8C8F6671",
+      "source_sha256": "A62F0586391FF63471E6990EA8068D17F6D60D66344628751BB46055661F9593",
       "overlay_path": "content/proof-theory/normalization/permutations.tex",
-      "overlay_sha256": "79BB7749CBF826FA1460DF5B5AC9B586F29015DC145CDC5C2146CFCF35F2F9C0",
+      "overlay_sha256": "B27D3C77C10241E14BF152EDBFA5030BF75203E406F0423412588A40846DA001",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0675",
@@ -636,9 +636,9 @@
     {
       "unit": "OLP-ZH-0676",
       "source_path": "work/locale/zh/content/proof-theory/normalization/reductions.tex",
-      "source_sha256": "E4E92D52122DC66014D2370A8951E1451FEBD5FFFD7DFBB17D95549FA7EC7C4B",
+      "source_sha256": "3DE2FA68429CBBFABB230559964C19FE8DF1D01789C8DE05E2952B8D433C7B4B",
       "overlay_path": "content/proof-theory/normalization/reductions.tex",
-      "overlay_sha256": "5044B2B01F10F1DB231C759C60AFDE1B15BC6DB81808AC2623124DFAA564B242",
+      "overlay_sha256": "4A8BC96B90EE91A5A5CB1BB097D17DDE57CFED5A067B65A948F04E999BBF7E59",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0676",
@@ -649,9 +649,9 @@
     {
       "unit": "OLP-ZH-0677",
       "source_path": "work/locale/zh/content/proof-theory/normalization/segments.tex",
-      "source_sha256": "E3E9A52EAA94756EEF60A58B5AD3DFAF789666843E2E758E81D173CBCB2E19AB",
+      "source_sha256": "74FAFA33453183A64E6270E950AB4D578C288FB01554757D0D8858ECEA1963B7",
       "overlay_path": "content/proof-theory/normalization/segments.tex",
-      "overlay_sha256": "64B44C0304534331215F9CA837914FE6D675F206C6AB6D208EBC30AEFC7E9118",
+      "overlay_sha256": "E2A5D22B5FEEC254535FC57026B49FAEA5A706CC6B55AF90A77F891ED7A8C5DA",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0677",
@@ -664,7 +664,7 @@
       "source_path": "work/locale/zh/content/proof-theory/normalization/translations.tex",
       "source_sha256": "A2DAFBCBC7ADE15D216EDE192CBBBCE232C35047E7F8B9DDEE7C17DE910023A5",
       "overlay_path": "content/proof-theory/normalization/translations.tex",
-      "overlay_sha256": "BF5474E9C4DA19B0C6497C99E9E3267F3DD235940BEAF6793D77AD70DD2E21F4",
+      "overlay_sha256": "CEA666DCA594752A5EA4244E6C94F6BF50158713B3730201AF4C266873A6C6BA",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0678",
@@ -677,7 +677,7 @@
       "source_path": "work/locale/zh/content/proof-theory/proof-search/completeness.tex",
       "source_sha256": "63529B69789580A7B4F1D94A08DA55BD42793BA1810350C869C3F7E9FB586EAA",
       "overlay_path": "content/proof-theory/proof-search/completeness.tex",
-      "overlay_sha256": "ECD215CC0279E7327DF681FE887301B14A991AE0C1417FB841CB74C83D948C5F",
+      "overlay_sha256": "C0F1D8731AABA80904434C2FC5BD68D5457A095BD027F50E8224546CDE20ECAD",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0679",
@@ -690,7 +690,7 @@
       "source_path": "work/locale/zh/content/proof-theory/proof-search/introduction.tex",
       "source_sha256": "99559CDF34A063F2419998B86D5E03DBFE8D7316904E245ABC51E72EBF406892",
       "overlay_path": "content/proof-theory/proof-search/introduction.tex",
-      "overlay_sha256": "E7ADE34A2413E0BE5DF508649AF85138B695F75396450F2B1EFD6ED7F46DEF22",
+      "overlay_sha256": "029219D0B6E930EAF332BF980937F303916E5E2A7C002BAC4B1FABA55523F331",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0680",
@@ -701,9 +701,9 @@
     {
       "unit": "OLP-ZH-0681",
       "source_path": "work/locale/zh/content/proof-theory/proof-search/proof-search.tex",
-      "source_sha256": "97C6D27AEC08D2D0CF75726252CFB1D8D19BA0403DCA94F5E96C3D23E83CC0E7",
+      "source_sha256": "603DC298D8752D1DA39E6FE35CEC8EBC39CA87402F126B9FFF6C77D713670DF6",
       "overlay_path": "content/proof-theory/proof-search/proof-search.tex",
-      "overlay_sha256": "68F5EF0B992EC65740DD0C1D1E0748FEB4B8A5B906617CF5B7CB5A9C8FBF8522",
+      "overlay_sha256": "EF73AF580671F4885D3625F570CCD3270805EB9234E92DF58BEF5E8FA941C3EF",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0681",
@@ -714,9 +714,9 @@
     {
       "unit": "OLP-ZH-0682",
       "source_path": "work/locale/zh/content/proof-theory/proof-search/rules-Tc.tex",
-      "source_sha256": "2D822E4C6983BD64D3B2B2E25B1EE2B688CF1F043E6976E5866E7002AD1E3CA5",
+      "source_sha256": "524C98BD5E875DF7370E869D5298CA4E2945C54DE19409814A77622526406836",
       "overlay_path": "content/proof-theory/proof-search/rules-Tc.tex",
-      "overlay_sha256": "FF3DDA997B9528DDA3643A4FDC940E3609C36D22B45F5B841BDFC7C3C9F780C5",
+      "overlay_sha256": "8C188A9A890E4D8C80E245563C96E3BCE338636A0B8A65F5A6BDB0D119E6C606",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0682",
@@ -729,7 +729,7 @@
       "source_path": "work/locale/zh/content/proof-theory/proof-search/search-algorithm.tex",
       "source_sha256": "F5D838A1A9340208EB25A4D52E0E43DE1CAF096E757BC6BDD87FAB463E3E2057",
       "overlay_path": "content/proof-theory/proof-search/search-algorithm.tex",
-      "overlay_sha256": "4969E9D2637A20391BCE4613E8A71DD975739876FBF03CA45942AF41CD0ED3BC",
+      "overlay_sha256": "77708369C22268B29601BC65FF91A8C1F41C8CA4FAEE40C175AFF96A9B079F5B",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0683",
@@ -740,9 +740,9 @@
     {
       "unit": "OLP-ZH-0684",
       "source_path": "work/locale/zh/content/proof-theory/proof-search/tableaux.tex",
-      "source_sha256": "3EA34F4013599991CBCD9DC766732286EE564E1D1941D8C6284040DCB9DA8083",
+      "source_sha256": "01EE2BBCCC7FFB69E0E7D32501B3776A64901958907A0493E6116BBB3EF76273",
       "overlay_path": "content/proof-theory/proof-search/tableaux.tex",
-      "overlay_sha256": "8684F820E4054838821A41EEAE2E99BC20359A5B7B7542390BF26C8CB05CBE8E",
+      "overlay_sha256": "88D031938728357C00D41AB07A70A64946B9E3B18EB369B02E43DB5F93516304",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0684",
@@ -753,9 +753,9 @@
     {
       "unit": "OLP-ZH-0685",
       "source_path": "work/locale/zh/content/proof-theory/proof-theory.tex",
-      "source_sha256": "51B50761BCDE0D2BD56BEBA42856D26C257E92F519D33C98EA98D829C1958B91",
+      "source_sha256": "5E81DEE10105C0DD0D502D4C7040FE824A7642BA3D5F4D069947065CB4C35EC1",
       "overlay_path": "content/proof-theory/proof-theory.tex",
-      "overlay_sha256": "D4BAC653D0E66DBF6702BEC0B90A3ED173B273066273BA7D43BB591F3950AEF6",
+      "overlay_sha256": "0D64E002153F8E3BA6FE3E0EC4A36FD169DA16680525088AB92A3D6A94445C9F",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0685",
@@ -766,9 +766,9 @@
     {
       "unit": "OLP-ZH-0686",
       "source_path": "work/locale/zh/content/proof-theory/propositions-as-types/introduction.tex",
-      "source_sha256": "A71A4CCE98A01ADAEA06425F54A5AAE1F785CEF7AB34F1F6A4A18D186A26721A",
+      "source_sha256": "E41AA668E479BCBC42E198319ADDE2D77C2CDFF048B4FFED436744AA5C85A417",
       "overlay_path": "content/proof-theory/propositions-as-types/introduction.tex",
-      "overlay_sha256": "0DA6C4D176B1316FF9ABDAC6B12A1E79F89204C66C70597454847171C2E57266",
+      "overlay_sha256": "D748844531E72DC47AD59B4CEB648D945BD6FCF895D5ED75EE052CC8F1E83A28",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0686",
@@ -779,9 +779,9 @@
     {
       "unit": "OLP-ZH-0687",
       "source_path": "work/locale/zh/content/proof-theory/propositions-as-types/normalization.tex",
-      "source_sha256": "6111D82F9C70576E19E9B42A933397F57815D62F451612CF361BAF128AB27D80",
+      "source_sha256": "8554CEF2E34C495483F3F9A246EDACB2189368BF41B718A1EC90CE5F8E401743",
       "overlay_path": "content/proof-theory/propositions-as-types/normalization.tex",
-      "overlay_sha256": "7245ACA246373DB5650770918F88F9AB420BD69464721966DC67F433005AEF66",
+      "overlay_sha256": "EAA86A7A4A5AC11B6122C228CA3A280C38C49B860483A458356BEBB712B590FE",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0687",
@@ -792,9 +792,9 @@
     {
       "unit": "OLP-ZH-0688",
       "source_path": "work/locale/zh/content/proof-theory/propositions-as-types/proof-terms.tex",
-      "source_sha256": "F272089710BF939688E20B67D674F65BB73D5419D9BE80942CCB1D7238715E3E",
+      "source_sha256": "5876FA76ECA5DD392A24338C372D335697C3D177715DBA1BB86FABF60B6FDE6F",
       "overlay_path": "content/proof-theory/propositions-as-types/proof-terms.tex",
-      "overlay_sha256": "CAB02EB7B018AEB725142FD291C4003D7405FC974728906890D8D447EDAB7B41",
+      "overlay_sha256": "89F8E8AFC5F0F050F8E8F2DE811F9C2AA4DE7A070AC0A3EB5C0EDFFEB0F60CBE",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0688",
@@ -805,9 +805,9 @@
     {
       "unit": "OLP-ZH-0689",
       "source_path": "work/locale/zh/content/proof-theory/propositions-as-types/proofs-to-terms.tex",
-      "source_sha256": "0BC90C50FC12AC798D0480AA9B4D8FCFE66774B14DD9E8CEF600EC89AD621580",
+      "source_sha256": "B52FC02BD199D6CD47DF3CA01F49E7A520B513B8F4BE0E9467A89FC933FDF01D",
       "overlay_path": "content/proof-theory/propositions-as-types/proofs-to-terms.tex",
-      "overlay_sha256": "0D9827CB0C62D7A7CD214B4418987E084EDA6C54F743FB124605CC16920F2497",
+      "overlay_sha256": "1522EC1F1F6D8A83DA6A1422A524CBFBEA0A8386038993DC767C35D7145FC643",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0689",
@@ -818,9 +818,9 @@
     {
       "unit": "OLP-ZH-0690",
       "source_path": "work/locale/zh/content/proof-theory/propositions-as-types/propositions-as-types.tex",
-      "source_sha256": "29A5D4345DFC686899FB7527D1EEDAC2188AA014C6CA035B59D6986732608D59",
+      "source_sha256": "5CAE0BFD8CA6C58F06F4BD8ABE10D7849EE0DCA64D60E4CAA68C4CAE776159C1",
       "overlay_path": "content/proof-theory/propositions-as-types/propositions-as-types.tex",
-      "overlay_sha256": "22C7502F13CC62F8CF5FA14E03C5557E32E0BD2CC21BDB8384F0ADEF849A8A79",
+      "overlay_sha256": "7D95D7B78AF90CF6D9601CCA26429206A12C80E03DA723C8B6FF869BA3D8710A",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0690",
@@ -831,9 +831,9 @@
     {
       "unit": "OLP-ZH-0691",
       "source_path": "work/locale/zh/content/proof-theory/propositions-as-types/reduction.tex",
-      "source_sha256": "7EE0F3EA1EB8DC2E7B8B08440A5C7A5C1DD31C05E502F4F64D640CFFBE2B1C23",
+      "source_sha256": "D15E411DB6F2225F0A6FDEDCBC5CDE9934697570E3F7BECC13CC2A8D620B47E2",
       "overlay_path": "content/proof-theory/propositions-as-types/reduction.tex",
-      "overlay_sha256": "F6DDFEB35CA6471FC661CAC01AA44CF5C7F473D909F3D32C8B4103A1A12DB122",
+      "overlay_sha256": "E886BB473F96B98F163244F8C72F97A18FF5495315CC2B6667C5DEA3477F6D34",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0691",
@@ -844,9 +844,9 @@
     {
       "unit": "OLP-ZH-0692",
       "source_path": "work/locale/zh/content/proof-theory/propositions-as-types/rules-tN2.tex",
-      "source_sha256": "FC16BF5EB2A6D025491EA1667E8CBE2AAEBEC83F49950FC2439EAE24010CF43C",
+      "source_sha256": "1D0651495851B3BCD9B7143AEC5E81AA25BB114F341CB02EEE37002A14898AE1",
       "overlay_path": "content/proof-theory/propositions-as-types/rules-tN2.tex",
-      "overlay_sha256": "5F3EB2A4764EF64AFC6F20AFDB47BBF8E8EE98EE93D870A443A4ACFEA1A77B20",
+      "overlay_sha256": "2E0BA2CD8EAA2A614F4B8F44CCA3ECD19CE767F44F21CCD67DE1B9CA9F4F3991",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0692",
@@ -857,9 +857,9 @@
     {
       "unit": "OLP-ZH-0693",
       "source_path": "work/locale/zh/content/proof-theory/propositions-as-types/rules-tN3.tex",
-      "source_sha256": "A19B055F0DB93A64FCD61B451347DB318EA25E0BAA193F34F69E3FB33AB97260",
+      "source_sha256": "3F99DC6C49C1690143A40234308AA071ABE4E8AC2C23D35380F0BB5CB04A480A",
       "overlay_path": "content/proof-theory/propositions-as-types/rules-tN3.tex",
-      "overlay_sha256": "3D6B8432A56A941795944DA948EDC5D0982D76E5C0285D974A585F818E0A2E49",
+      "overlay_sha256": "6F1B0D253268AC15FFAA44FF7ADE01F315140B841E3193FD0D5112743A98AA7E",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0693",
@@ -870,9 +870,9 @@
     {
       "unit": "OLP-ZH-0694",
       "source_path": "work/locale/zh/content/proof-theory/propositions-as-types/sequent-natural-deduction.tex",
-      "source_sha256": "B8FEB33C0C2181BB052DCF7B882CF88ADCA1F661417350A9DBDF92139A3FEEAF",
+      "source_sha256": "5FC3AC57A3DFACF4AF4F2463FC828D3FD23BFA5E15EEE410E087D16F8C9EAFF6",
       "overlay_path": "content/proof-theory/propositions-as-types/sequent-natural-deduction.tex",
-      "overlay_sha256": "0948DB2BE3D2A8BBE90015784EB9939F6665A63780E1BB514202CCB5BB35E60A",
+      "overlay_sha256": "B6D806BFD68DD35F516FB93B246584CBFBFAC808836C7FB3C650F6AE3248FE9B",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0694",
@@ -883,9 +883,9 @@
     {
       "unit": "OLP-ZH-0695",
       "source_path": "work/locale/zh/content/proof-theory/propositions-as-types/terms-to-proofs.tex",
-      "source_sha256": "1BDEEC42D22F5C743B761285F5CCF36F2E4CB6680C4740464FB00CDAED51780B",
+      "source_sha256": "1713017F27EB4521D0C812E40EEDC738ACFBC45329CF9EAAB82713E0A45897EB",
       "overlay_path": "content/proof-theory/propositions-as-types/terms-to-proofs.tex",
-      "overlay_sha256": "39DEF4A1351FF3AF92EBA9105A7D89FA6FD42BAB0BAC2E5D42FF2598B90B925E",
+      "overlay_sha256": "F55948D3EC52CB83E7F072DDEF48C448EFFA7728E7A800E9D6180AA22768CA08",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0695",
@@ -896,9 +896,9 @@
     {
       "unit": "OLP-ZH-0696",
       "source_path": "work/locale/zh/content/proof-theory/propositions-as-types/type-preservation.tex",
-      "source_sha256": "5C7ED58084FF0AD4D5D457C1BAF73024AAC021CF164642CF4E3C15A17267222B",
+      "source_sha256": "51F03BD8D222A721C2DFBAC8A273702583779119EE704BB67125C1F9C7B74CDF",
       "overlay_path": "content/proof-theory/propositions-as-types/type-preservation.tex",
-      "overlay_sha256": "3C0DB5C3740DD7098E461D56C1846E6879D7A462DBCA529DDD0CDA7E406466A0",
+      "overlay_sha256": "7DAE2D956558D57CB0625A38E2233AAAB6BEFAF23CECAC0768CE4993407DFA9E",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0696",
@@ -909,9 +909,9 @@
     {
       "unit": "OLP-ZH-0697",
       "source_path": "work/locale/zh/content/proof-theory/propositions-as-types/types.tex",
-      "source_sha256": "5D98B6AC20CB91F1A58080A43BF141906FB40248895628DCBDA04F86641A9290",
+      "source_sha256": "A07E75180B32C8EA6A972D950E1262EA2DB0D6666A6DFA65FD1EA4E3AC9E642F",
       "overlay_path": "content/proof-theory/propositions-as-types/types.tex",
-      "overlay_sha256": "2DEB4C83E9225360B33D104895BFA2C5BD4BED53DF78C0804FFECC0676515750",
+      "overlay_sha256": "76D780F0A39A271AC588B231B8BAD51CE3557567FFC66431633DA97D91600167",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0697",
@@ -922,9 +922,9 @@
     {
       "unit": "OLP-ZH-0698",
       "source_path": "work/locale/zh/content/proof-theory/sequent-calculus/admissible-derivable.tex",
-      "source_sha256": "A4CEB4188E6558E169453363FC7CC73FE100CB06354FC11F23294FE4A5478D04",
+      "source_sha256": "36A552BFB4B553FB5A334A0AB204CE266DEA303F62BF575D66A6FFACFEC6E1D8",
       "overlay_path": "content/proof-theory/sequent-calculus/admissible-derivable.tex",
-      "overlay_sha256": "52D5822CF3C920EF686E32EC508635E1DE8949291293BEF1D6E681BCA9F052BE",
+      "overlay_sha256": "97E903B03F970AAB99D0522C2812269BBA1F8441E6EC1D4F702EEBEE5861861F",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0698",
@@ -935,9 +935,9 @@
     {
       "unit": "OLP-ZH-0699",
       "source_path": "work/locale/zh/content/proof-theory/sequent-calculus/interpretation-rules.tex",
-      "source_sha256": "3DA8AF21CD25D0E9AB55C577EB00EC50AD12B8602CA96C713B7336F8CBF472E8",
+      "source_sha256": "79E60F29C982844EA2B497AADCD33B79E236A1B2434514F9F7D7FF2C71D8DAA8",
       "overlay_path": "content/proof-theory/sequent-calculus/interpretation-rules.tex",
-      "overlay_sha256": "F0D9BEFBA75BE0AD6ECFF60D4B6553B48970D1E5FDD9E41C891BDFB21BE715AA",
+      "overlay_sha256": "7A686E3EE2CD11A2C37751307C4E7F5B815109A94C85FF016E96F955A53B27BC",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0699",
@@ -948,9 +948,9 @@
     {
       "unit": "OLP-ZH-0700",
       "source_path": "work/locale/zh/content/proof-theory/sequent-calculus/introduction.tex",
-      "source_sha256": "17B859A75F6F8B8E993B1C4D249C66C5F5D533576B7196947BC004A5088687F9",
+      "source_sha256": "EAA699A55ED4F83358B2C3761F0F3E0E09E83CE7FDBC07F309B53337EA02CDA1",
       "overlay_path": "content/proof-theory/sequent-calculus/introduction.tex",
-      "overlay_sha256": "4CB358E95D9914C0F10210F3571B6F7CC78C9CACE62D4CBE160AA8C8261CFBC8",
+      "overlay_sha256": "731440B36E453FC283892BE72844E7C3AFC8EC0DAC622A6129272245675EB6D4",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0700",
@@ -961,9 +961,9 @@
     {
       "unit": "OLP-ZH-0701",
       "source_path": "work/locale/zh/content/proof-theory/sequent-calculus/invertibility.tex",
-      "source_sha256": "C2A1D4FE2220E89856D6722F3C7E76303A8B0900867E96198EA8D7F233D45ABF",
+      "source_sha256": "E82D5B9CEEE21AF5ABE1126F72A4C73C6B9E5CCB9A4140CCF89D9505E6B810F9",
       "overlay_path": "content/proof-theory/sequent-calculus/invertibility.tex",
-      "overlay_sha256": "444707C082E09717D8FF215A01CB1678718AAE5442A7F71F79F0CFBDB70AD772",
+      "overlay_sha256": "A4C5C44B7160E026FF4B7CFC602B2BDCA53E5F359CEAAF0F8A876D8E63A1DA76",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0701",
@@ -974,9 +974,9 @@
     {
       "unit": "OLP-ZH-0702",
       "source_path": "work/locale/zh/content/proof-theory/sequent-calculus/proof-examples.tex",
-      "source_sha256": "04EDFC62CF484F009A157F49507D3AD3BD4940B7F2D039E8BC35A1962D6C6AB6",
+      "source_sha256": "5F1D9119DAFD07AABC35B2D234CC4EA41B2E43888BF9204C6D8811B05EB42C26",
       "overlay_path": "content/proof-theory/sequent-calculus/proof-examples.tex",
-      "overlay_sha256": "E62F8D78C89FBEE83427366EED1AA7CD645BCCFCFA4A98B6984172EB7BF0B1D9",
+      "overlay_sha256": "CFC610C554C7D2FF8C3AE2733709EAD6818A939D06B13C6E66485A08699BCE3E",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0702",
@@ -987,9 +987,9 @@
     {
       "unit": "OLP-ZH-0703",
       "source_path": "work/locale/zh/content/proof-theory/sequent-calculus/quantifiers.tex",
-      "source_sha256": "6C1F1EED977E8E3D8F1C6A710C6B8DC1C9A6FBF2222291AC5D26892957BB0DB3",
+      "source_sha256": "4052F672237E1317DDBD33A751F3717AE1AF37F0DEE62C33662923BA0EDAF85F",
       "overlay_path": "content/proof-theory/sequent-calculus/quantifiers.tex",
-      "overlay_sha256": "D9A5E2646A1E06B95666C80170A12EDFE1693F492EED5774367C12C58D20B007",
+      "overlay_sha256": "54FD388D909E9D12F1F9E28875B8404D46625DF522BF7BE8063BA68CF08615A0",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0703",
@@ -1000,9 +1000,9 @@
     {
       "unit": "OLP-ZH-0704",
       "source_path": "work/locale/zh/content/proof-theory/sequent-calculus/rules-G1c.tex",
-      "source_sha256": "88A2CC4F1FAB6DDF60B2ED9DFF3DB25141AEED673F7F4476B2CF9EC97FE85DDD",
+      "source_sha256": "E4C4C2992405804D3385C28D3615867058E5687810FBD71978189E6DDD73F0B5",
       "overlay_path": "content/proof-theory/sequent-calculus/rules-G1c.tex",
-      "overlay_sha256": "FB0B891E6A68AB9F04C99DDA47C229EC03637D94C721675CC80CA8D2D66D483C",
+      "overlay_sha256": "EED6D89BDA8770986CAF201A0A4127E608ED2B3BBCCB1F8269BC54D7F6A73E05",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0704",
@@ -1013,9 +1013,9 @@
     {
       "unit": "OLP-ZH-0705",
       "source_path": "work/locale/zh/content/proof-theory/sequent-calculus/rules-G1i.tex",
-      "source_sha256": "3022525535F6D4A3D5E6634BB592D907965A767E4AEC021B13B36363BEB03ACE",
+      "source_sha256": "E2322642D795F9896BDE1B5E89F36465DFA69A0B0944FF8C9247EE219B5607C9",
       "overlay_path": "content/proof-theory/sequent-calculus/rules-G1i.tex",
-      "overlay_sha256": "BB7CA1E14C7B1373971AFC284DA4D446CFBCC2BCE4695E0A9402709CB300CE4B",
+      "overlay_sha256": "400FDB0F73A2464026D93259EF9443EF26E0E41FD80F50D929D4A53085B4705F",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0705",
@@ -1026,9 +1026,9 @@
     {
       "unit": "OLP-ZH-0706",
       "source_path": "work/locale/zh/content/proof-theory/sequent-calculus/rules-G2c.tex",
-      "source_sha256": "0D1373FE6FC9C6B7323D11112A3E469E375B37A2D14D837037067ADD823CEC85",
+      "source_sha256": "B270B3AAE4A202A613F1D399BDA7D79DB71431F2C2770BEAFF5C363C640BA631",
       "overlay_path": "content/proof-theory/sequent-calculus/rules-G2c.tex",
-      "overlay_sha256": "F19B41988817ABA4A57EEF88F31F210A9D15C99A684BF3B895624BD336E53403",
+      "overlay_sha256": "9E9A4765D62A14A6DA90EBE7895C9BF07E16F2B2FD6420DF045C32116207F438",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0706",
@@ -1039,9 +1039,9 @@
     {
       "unit": "OLP-ZH-0707",
       "source_path": "work/locale/zh/content/proof-theory/sequent-calculus/rules-G3c.tex",
-      "source_sha256": "D5E7405D4FA510EE5E6332DA6EF8DAF246A2C541172DC4A777DBA77CA173ED6B",
+      "source_sha256": "337A824C5E7871D885080F676DC79F9879E8B03517CD140143677AC5D1093B58",
       "overlay_path": "content/proof-theory/sequent-calculus/rules-G3c.tex",
-      "overlay_sha256": "D0F3045CDA0EE89C8C1042E8D5B319D42AEB3CACE97B94560D443A7AB574B1AB",
+      "overlay_sha256": "A216559F90D3E9D11E41A9229F7107A7001B3512960BE80163ADC887D5CB076A",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0707",
@@ -1052,9 +1052,9 @@
     {
       "unit": "OLP-ZH-0708",
       "source_path": "work/locale/zh/content/proof-theory/sequent-calculus/rules-G3i.tex",
-      "source_sha256": "EEB51B9D776B419E578E6093EC6B91257193A1C7B7194F86BBA095632CEB99D0",
+      "source_sha256": "30BDD85D2468ED324B4E6DB300A9C79FB2781BB9D3B306C78FE8C8121A499324",
       "overlay_path": "content/proof-theory/sequent-calculus/rules-G3i.tex",
-      "overlay_sha256": "FED6F2ADFD9439999D07DF14ADFE76B8CB3E3D9A57DCF7B38FD52870C0A7264F",
+      "overlay_sha256": "3E763AFD987EDCE9B70718ED837A4931291B2F2A1CC796F9D6FD3A01B00299A7",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0708",
@@ -1065,9 +1065,9 @@
     {
       "unit": "OLP-ZH-0709",
       "source_path": "work/locale/zh/content/proof-theory/sequent-calculus/rules-LK.tex",
-      "source_sha256": "0DEBCF028D9880A97031C54FC9BDE3839D3F12CE86373CA3307987B4F8D16C9F",
+      "source_sha256": "1205CA98611AFEE9D60263E5F9B747C682514016EE87928EB547DCD523CD5F01",
       "overlay_path": "content/proof-theory/sequent-calculus/rules-LK.tex",
-      "overlay_sha256": "B133788DE7C7680C8AF6C2933C2D5291D88C7B220DFB8DA102D5C2FAEB3DAD11",
+      "overlay_sha256": "F4C054FAAB02E5C9BAE59138A9F7F02B612CE1EC6A5874076158A3EA2EC4F6A5",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0709",
@@ -1078,9 +1078,9 @@
     {
       "unit": "OLP-ZH-0710",
       "source_path": "work/locale/zh/content/proof-theory/sequent-calculus/rules-mG3i.tex",
-      "source_sha256": "8FC0AFD11C792F60584338DCC2A8D2270FE32908975562AFAC622D1BE5DC21C8",
+      "source_sha256": "D07C977754D9774AE913D68CC2A69C4F54923A426410045DF813E9AF39660D85",
       "overlay_path": "content/proof-theory/sequent-calculus/rules-mG3i.tex",
-      "overlay_sha256": "1DE9A62C10AC0A27C36F8C1613369FBB7B9896C6C8536814C2A1D8A0B2C2F58E",
+      "overlay_sha256": "0F1CDB2BFBEEACD03E1CCD10127502813C48A5D33F6A30CB4B756D21BFA7E6AF",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0710",
@@ -1091,9 +1091,9 @@
     {
       "unit": "OLP-ZH-0711",
       "source_path": "work/locale/zh/content/proof-theory/sequent-calculus/rules-proofs.tex",
-      "source_sha256": "73EF00A084BE14F92E99BF604BD9C46E688CF0E3C3300B9E5ACDFF460742E1BA",
+      "source_sha256": "AA7CE525601B729D11869B1F3833F3E67320954E0C31A2F53790BB1E14883A85",
       "overlay_path": "content/proof-theory/sequent-calculus/rules-proofs.tex",
-      "overlay_sha256": "5B8DA68766458810C4CEA7BA1502802D0666DF6859576BDDE9F76CB3C5A4A932",
+      "overlay_sha256": "E6B0F76E3038EC117D3992F077F027FB4EDFDF59264059AE095501B3D6E95494",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0711",
@@ -1104,9 +1104,9 @@
     {
       "unit": "OLP-ZH-0712",
       "source_path": "work/locale/zh/content/proof-theory/sequent-calculus/sequent-calculus.tex",
-      "source_sha256": "77A0112F6C2133836CEBD162F90117FFD799D7578E17CB2B27773F447C409445",
+      "source_sha256": "0A53F72B41C28E3934992822BFE206AE959B3CCD8BB1C8430B0338390FAEEDD8",
       "overlay_path": "content/proof-theory/sequent-calculus/sequent-calculus.tex",
-      "overlay_sha256": "A5766EEC0C9C79F6AFD7F6F930F827645F6D65B8F3E73DB500C8D7DFA104F9C7",
+      "overlay_sha256": "47AFCB677C0FB3AEF8CDDB3698F238AAD9C22D383DD794C3D97A5B053FA45FCA",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0712",
@@ -1117,9 +1117,9 @@
     {
       "unit": "OLP-ZH-0713",
       "source_path": "work/locale/zh/content/proof-theory/sequent-calculus/translations.tex",
-      "source_sha256": "26572606D40D470F2BD7494C5C7678523996F3AC1D769A945A7166F6069C8F91",
+      "source_sha256": "E5E3BA6FF7928FB35D6D8321E1DF2038F00BD74916FB65CB952D8BC09226EA71",
       "overlay_path": "content/proof-theory/sequent-calculus/translations.tex",
-      "overlay_sha256": "DC75CA221050293E79C4B810680685ED4472D342B0660849F37C82A1EE81CCEF",
+      "overlay_sha256": "646F531DF60DC599806478510FC0B2886146510B0E3EEE155486DB0551287473",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0713",
@@ -1130,9 +1130,9 @@
     {
       "unit": "OLP-ZH-0714",
       "source_path": "work/locale/zh/content/propositional-logic/syntax-and-semantics/completeness.tex",
-      "source_sha256": "AEF56AD6EA797189C8F371EB30CF11C04CC053D6BB8D581802EC6AC4B615839C",
+      "source_sha256": "7E3D27412E347D5E327A6ED43A683860AB8E280F7E957C1D8C96C199D6B19193",
       "overlay_path": "content/propositional-logic/syntax-and-semantics/completeness.tex",
-      "overlay_sha256": "652C57EA8184531D0CA19FE8E9AADC9FCAF736180401FCA106CF4C6DC539DDFA",
+      "overlay_sha256": "B9A75E53DE3BDEAF5BAA5CFD3471C8FBEA11C388AB72EC7611B6A4ABA93838AD",
       "changes": [
         {
           "repair_id": "OLSUP-R025",
@@ -1157,9 +1157,9 @@
     {
       "unit": "OLP-ZH-0715",
       "source_path": "work/locale/zh/content/propositional-logic/syntax-and-semantics/soundness.tex",
-      "source_sha256": "F1B546AF63378E05ED40C4DC9A378581467E66E20681E02FCB444841AA32E338",
+      "source_sha256": "34121D9F1FBB9BD54E0AFD39F0F29CC23F32F91C193E7E368BC2943B403C8B29",
       "overlay_path": "content/propositional-logic/syntax-and-semantics/soundness.tex",
-      "overlay_sha256": "6C1B799E1916C781091D53BEA508F82D1DE974E75C87D12ED0504724D81B9D94",
+      "overlay_sha256": "C983C20B79B8A6974596871249BFF706C1F394F09DD74743190CE1EEDDDB1335",
       "changes": [
         {
           "repair_id": "OLSUP-R026",
@@ -1177,9 +1177,9 @@
     {
       "unit": "OLP-ZH-0716",
       "source_path": "work/locale/zh/content/second-order-logic/syntax-and-semantics/language-of-sol.tex",
-      "source_sha256": "EDA13C04458440DE7C970D26AA77EC2E3EFAFF15C8308B67873379250C15FA4B",
+      "source_sha256": "3D9CA56F458F9C54147FA16E6AF20E90E44D8080FC6277D5A973A00DB9130C23",
       "overlay_path": "content/second-order-logic/syntax-and-semantics/language-of-sol.tex",
-      "overlay_sha256": "742F93DDAAA74E098B709BA546D4EA9425813C8C324451A7E6FF7458002A16BC",
+      "overlay_sha256": "97DBF3A75514121705ACE3442F30840FD0E3DEB4AFD546C509188A3D023F1584",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0716",
@@ -1190,9 +1190,9 @@
     {
       "unit": "OLP-ZH-0717",
       "source_path": "work/locale/zh/content/sets-functions-relations/functions/isomorphic-functions.tex",
-      "source_sha256": "F6885F8D499AFD571FC342BDBFA52B8D60D72A1B6781F621A068B12313D28EB3",
+      "source_sha256": "AEEDF9E936C3EEDD74FB4F33A69A6EB109D50D70AC0183B8116850413ACFC04D",
       "overlay_path": "content/sets-functions-relations/functions/isomorphic-functions.tex",
-      "overlay_sha256": "8CA145B6416F3594902CD25BDAF4ADFDD8C8073192E2919D26802D1A91B75695",
+      "overlay_sha256": "220FF80923F98A6F914F863EF4A481B4933C0F7EE9596D0D8E693FC4C24F6F7D",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0717",
@@ -1203,9 +1203,9 @@
     {
       "unit": "OLP-ZH-0718",
       "source_path": "work/locale/zh/content/sets-functions-relations/inductive-defs-proofs/introduction.tex",
-      "source_sha256": "F20BC200C3DB02B41F8E1D1161545A26F7A464E3A33849AF13C9C8F21160766E",
+      "source_sha256": "335F6785B09C4F25273D3BB576E16305FD7DA85ABF654394C9A030F96EF09E9C",
       "overlay_path": "content/sets-functions-relations/inductive-defs-proofs/introduction.tex",
-      "overlay_sha256": "598833244AD34897ACD166F07E42A48F8D4C66E262F026EDD630B05A8E480F45",
+      "overlay_sha256": "9404CA416215122D11F9FABF0FDCF33AB24C35584F48CD8DB9E64058AFFE424B",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0718",
@@ -1216,9 +1216,9 @@
     {
       "unit": "OLP-ZH-0719",
       "source_path": "work/locale/zh/content/sets-functions-relations/relations/relations.tex",
-      "source_sha256": "0A075C1C25ADF906F8FF4A114C06536F26C59A8B50D2C27BB5EB34338ACB8461",
+      "source_sha256": "36BD1A44E4853B715F0859CB56017B741033D75A7D762B79C2AD75A1C4EAB682",
       "overlay_path": "content/sets-functions-relations/relations/relations.tex",
-      "overlay_sha256": "D375D432E87D73C049091BF77685844944F6E9878C727CA1AB1472CE594632D8",
+      "overlay_sha256": "A6A1B4EEE150FBB2DA59DB12C68569E3DC2A9E929975F58C7EB9CB0E8F727116",
       "changes": [
         {
           "source_command": "\\olimport{relations-as-sets}",
@@ -1271,9 +1271,9 @@
     {
       "unit": "OLP-ZH-0720",
       "source_path": "work/locale/zh/content/sets-functions-relations/sets-functions-relations.tex",
-      "source_sha256": "B9AB276EF6F6A2E12AC0BC9386F2067C70BCAF2A2BBEB21FF493398522AC54F1",
+      "source_sha256": "CDE363A335CE450736C547DF209A5EB9842889B3694B6175B0EB832588BEF9D5",
       "overlay_path": "content/sets-functions-relations/sets-functions-relations.tex",
-      "overlay_sha256": "ECA7D450C4FF7DA82C82346DFACF1EA2D0FDBF93B732DA91E0776D774195CB6C",
+      "overlay_sha256": "780C05B8BC5D4DF13345BB95562057DE3514407A13D3B2CD8104A44DD72A92E2",
       "changes": [
         {
           "source_command": "\\olimport[sets]{sets}",
@@ -1296,9 +1296,9 @@
     {
       "unit": "OLP-ZH-0721",
       "source_path": "work/locale/zh/content/sets-functions-relations/sets/proofs-about-sets.tex",
-      "source_sha256": "D5A5EB9E614B76C581713456C60470C1C715902638E87F47280242F88235C847",
+      "source_sha256": "E1E0B5BE734665A717B862D74C7F5A34433865839F0A8FDBD818E8F24A8D5666",
       "overlay_path": "content/sets-functions-relations/sets/proofs-about-sets.tex",
-      "overlay_sha256": "462D0A4DFFA0FF21AAAA6B18D016777E8C574B31842476B3D4E179E0C37C30B1",
+      "overlay_sha256": "64214C7094EEC83E4B9026050DBFA2F165479AB88ABED93811A3CFDEB55DB236",
       "changes": [
         {
           "coverage_marker": "OLP-ZH-0721",
@@ -1309,9 +1309,9 @@
     {
       "unit": "OLP-ZH-0722",
       "source_path": "work/locale/zh/content/sets-functions-relations/size-of-sets/size-of-sets.tex",
-      "source_sha256": "9F3E9DA64C52806617FDC99C315BA572F138BA51F7A082C9A22DFD8683D3F379",
+      "source_sha256": "21475459458CCE8C3B83878E1317AE6D9EDBCF75C7D4B2D3CF44233B3EF154D6",
       "overlay_path": "content/sets-functions-relations/size-of-sets/size-of-sets.tex",
-      "overlay_sha256": "3AD1200AE30708492B3D4F569EBCF9D3E7FA6A2810FA71165F8140324C422F28",
+      "overlay_sha256": "E1BC643512198D3BC2B4E4944A5A60971ECA7D2A727579FE9E0E7C2174BDEB42",
       "changes": [
         {
           "source_command": "\\olimport{introduction}",

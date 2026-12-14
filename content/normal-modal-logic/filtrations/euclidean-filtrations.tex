@@ -110,14 +110,14 @@ $\Gamma$（见 \olref[pre]{defn:modallyclosed}）。任何非空的这种公式�
   \item 若~$\mModel{M^*}$ 是最粗过滤，则依定义，
     $R^*[u][v]$ 当且仅当 $C_1(u,v)$。为证传递性，设
     $C_1(u,v)$ 且 $C_1(v,w)$；须证 $C_1(u,w)$。%
-    \iftag{prvBox}{设 $\Box!A\in\Gamma$ 且
+    \iftag{prvBox}{设
       $\mSat{M}{\Box!A}[u]$。由于 \Ax{4} 在所有传递模型中有效，
       $\mSat{M}{\Box\Box!A}[u]$。由模态封闭性，
       $\Box\Box!A\in\Gamma$；于是由 $C_1(u,v)$，
       $\mSat{M}{\Box!A}[v]$，再由 $C_1(v,w)$，
       $\mSat{M}{!A}[w]$。}{}%
-    \iftag{prvDiamond}{设 $\Diamond!A\in\Gamma$ 且
-      $\mSat{M}{!A}[w]$。由 $C_1(v,w)$，
+    \iftag{prvDiamond}{设
+      $\mSat{M}{!A}[w]$。由模态封闭性，$\Diamond !A \in \Gamma$，故由 $C_1(v,w)$，
       $\mSat{M}{\Diamond!A}[v]$。由模态封闭性，
       $\Diamond\Diamond!A\in\Gamma$；再由 $C_1(u,v)$，
       $\mSat{M}{\Diamond\Diamond!A}[u]$。由于

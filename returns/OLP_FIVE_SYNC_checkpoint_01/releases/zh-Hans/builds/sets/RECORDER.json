@@ -1,0 +1,8 @@
+{
+  "target": "sets",
+  "sha256": "ff0f91e04cee1e4a12df5bebf1cdaf3ed1a43e2c447828a1ed50c77f32875ccf",
+  "edition_inputs": 20,
+  "content_files": 7,
+  "checked_all_passes": true,
+  "bindings": "7a19a50f69ebef862273bdff50411911ce46cb2f85c0e792aec4d2079de53924"
+}

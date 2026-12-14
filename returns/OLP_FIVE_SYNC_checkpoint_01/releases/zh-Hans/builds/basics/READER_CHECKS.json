@@ -1,0 +1,15 @@
+{
+  "target": "basics",
+  "pdf": "basics-zh.pdf",
+  "pdf_sha256": "fbbb2dce6d12410ea62689562baf126026c49d8e9aba7368fabacb0fbf2e9e4a",
+  "pages": 1,
+  "pages_reviewed": 1,
+  "findings": 0,
+  "automatic_gate": true,
+  "gates_sha256": "ddb49e522a96846edc59ef862dd87745fb352d570b4ee3b186b18f998bb5cc85",
+  "page_health_sha256": "b7bb9ff4fd1c797e9f768f1290b85d879a431bcc4f3ac2022dee0beaf35e0c56",
+  "views_sha256": "4b27ba3265f2628f98c26c5a04c8bec5fd498f7420ee16a1c97d252fd7d55e4c",
+  "sheets_sha256": "55c3c9b2650d42e377037d0288f9eb08e989b9cac5e53b480736f7cb26da0f9a",
+  "page_records_sha256": "17e7a009b81ba39b861319cf9348f7d25e339282dbdb59ffc824a841d747a8fd",
+  "pass": true
+}
