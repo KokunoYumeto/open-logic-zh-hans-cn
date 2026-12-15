@@ -151,7 +151,7 @@ $(s)_0,\dots,~(s)_{k-1}$。
 序列的编码），并给出搜索范围的界。若 $\len{t}=0$，令 $\fn{concat}(s,t)=s$。
 对 $\len{t}>0$，下面的定义可行：
 \begin{align*}
-  \fn{concat}(s,t) = {} & \bmin{v < 1+\fn{sequenceBound}(s+t,\len{s} +
+  \fn{concat}(s,t) = {} & \bmin{v < \fn{sequenceBound}(s+t,\len{s} +
     \len{t})}{} \\
   & \quad(\len{v} = \len{s} + \len{t} \land {}\\
   & \qquad \bforall{i < \len{v}}{(p_i \mid v)} \land {}\\

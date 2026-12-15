@@ -99,3 +99,56 @@
 % The source URL characters and every visible caption remain unchanged.
 \AddBabelHook{olp-source-link-url}{afterextras}{%
  \def\OLTlinkname{https://github.com/OpenLogicProject/OpenLogic}}
+
+% Reattach existing punctuation at nine reviewed Chinese display boundaries, including one deferred exercise.
+% New code MIT; source wording, mathematical tokens and proposals are retained.
+\makeatletter
+\AddToHook{begindocument/end}[olp-zh-display-sentence-stop]{%
+ \ifdefstring{\ollangid}{zh}{%
+  \NewCommandCopy\OLPZhOriginalDisplayEnd\]
+  \def\OLPZhFinishDisplayStop。{%
+   \typeout{OLP-ZH-DISPLAY-PUNCT \OLPZhDisplayUnit\space source_end=\OLPZhDisplayLine\space input=\OLPZhDisplayInputLine\space guard=\OLPZhDisplayGuard\space punct=stop page=\thepage}%
+   \text{。}\OLPZhOriginalDisplayEnd}%
+  \def\OLPZhFinishDisplaySemicolon；{%
+   \typeout{OLP-ZH-DISPLAY-PUNCT \OLPZhDisplayUnit\space source_end=\OLPZhDisplayLine\space input=\OLPZhDisplayInputLine\space guard=\OLPZhDisplayGuard\space punct=semicolon page=\thepage}%
+   \text{；}\OLPZhOriginalDisplayEnd}%
+  \newcommand*\OLPZhScanDisplayStop{%
+   \@ifnextchar。{\OLPZhFinishDisplayStop}{\OLPZhOriginalDisplayEnd}}%
+  \newcommand*\OLPZhScanDisplaySemicolon{%
+   \@ifnextchar；{\OLPZhFinishDisplaySemicolon}{\OLPZhOriginalDisplayEnd}}%
+  \newcommand*\OLPZhSelectDisplayPunct[5]{%
+   \ifboolexpr{test {\ifdefstring{\theolpart}{#1}} and
+    test {\ifdefstring{\theolchapter}{#2}} and
+    test {\ifdefstring{\theolsection}{#3}}}{%
+     \ifnum\inputlineno=#4\relax
+      \def\OLPZhDisplayUnit{#1/#2/#3}%
+      \def\OLPZhDisplayLine{#4}%
+      \let\OLPZhNextDisplayEnd#5%
+     \fi
+    }{}%
+  }%
+  \RenewDocumentCommand\]{}{%
+   \edef\OLPZhDisplayInputLine{\the\inputlineno}%
+   \def\OLPZhDisplayGuard{line}%
+   \let\OLPZhNextDisplayEnd\OLPZhOriginalDisplayEnd
+   \OLPZhSelectDisplayPunct{cmp}{thy}{fix}{195}{\OLPZhScanDisplaySemicolon}%
+   \OLPZhSelectDisplayPunct{fol}{com}{ide}{134}{\OLPZhScanDisplaySemicolon}%
+   \OLPZhSelectDisplayPunct{lam}{int}{lrp}{21}{\OLPZhScanDisplayStop}%
+   \OLPZhSelectDisplayPunct{lam}{syn}{bet}{68}{\OLPZhScanDisplaySemicolon}%
+   \OLPZhSelectDisplayPunct{lam}{syn}{bet}{72}{\OLPZhScanDisplayStop}%
+   \OLPZhSelectDisplayPunct{mvl}{syn}{sub}{42}{\OLPZhScanDisplayStop}%
+   \OLPZhSelectDisplayPunct{mvl}{syn}{val}{33}{\OLPZhScanDisplayStop}%
+   \OLPZhSelectDisplayPunct{aml}{el}{psm}{115}{\OLPZhScanDisplaySemicolon}%
+   % The unique source78 stop can be replayed from the generated problem file.
+   \ifboolexpr{test {\ifdefstring{\theolpart}{sth}} and
+    test {\ifdefstring{\theolchapter}{replacement}} and
+    test {\ifdefstring{\theolsection}{finiteaxiomatizability}}}{%
+     \def\OLPZhDisplayUnit{sth/replacement/finiteaxiomatizability}%
+     \def\OLPZhDisplayLine{78}%
+     \def\OLPZhDisplayGuard{unique}%
+     \let\OLPZhNextDisplayEnd\OLPZhScanDisplayStop
+    }{}%
+   \OLPZhNextDisplayEnd}%
+ }{}%
+}
+\makeatother

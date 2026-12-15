@@ -25,6 +25,7 @@
 \usepackage{gitinfo2}
 
 \newcommand*{\olreferencelanguage}{english}
+\AddToHook{package/xeCJK/after}{\defaultCJKfontfeatures{Script=CJK,ItalicFont={*}}}
 \input{\olpath/locale/\ollangid/open-logic-layout-preamble.tex}
 \providecommand*{\oljobname}{open-logic-complete}
 \input{\olpath/sty/open-logic.sty}

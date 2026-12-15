@@ -70,9 +70,9 @@ $X$ 的幂集的编码集到~$X$ 本身，不存在!!{injective}函数。
 句子
 \begin{multline*}
   \lforall[X][\lforall[Y][\lforall[R][(\fn{Pow}(Y, R, X) \lif \\
-      \lnot \lexists[u][(\lforall[x][(Y(x) \lif X(u(x)))] \land {}\\
-        \lforall[x][\lforall[y][((Y(x) \land Y(y) \land
-          \eq[u(x)][u(y)]) \lif \eq[x][y])]])])]]]
+      \lnot \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif
+            \eq[x][y])]] \land {}\\
+        \lforall[x][(Y(x) \lif X(u(x)))])])]]]
 \end{multline*}
 有效。
 \end{prop}

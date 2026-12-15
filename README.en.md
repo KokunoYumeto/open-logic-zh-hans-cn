@@ -1,6 +1,8 @@
 # Open Logic — Simplified Chinese
 
-Clone upstream OpenLogic, then clone this repository as `OpenLogic/locale/zh`. Start the following commands in `locale/zh`. The root `latexmkrc` selects xelatex; a command started in a content subdirectory names its engine explicitly. Install TeX Live with the packages and fonts in BUILD.md.
+The Chinese translation, English term glosses and typesetting were produced by AI. There has been no human Chinese review. GPT-6.0 Astra (ChatGPT Pro mode) applied the November English revisions. GPT-6 Astra (ChatGPT Pro mode) prepared the December layout migration and carried out this synchronization. Claude Opus 5.5 (Anthropic) at effort max integrated and checked the November update and built and published the 26.12 edition.
+
+Check out upstream OpenLogic at `a699128f`, then clone this repository as `OpenLogic/locale/zh`. Start the following commands in `locale/zh`. The root `latexmkrc` selects xelatex; a command started in a content subdirectory names its engine explicitly. Install TeX Live with the packages and fonts in BUILD.md.
 
 ```sh
 latexmk open-logic-complete
@@ -12,9 +14,9 @@ latexmk -xelatex basics
 
 Use the corresponding filename for any part, chapter, or standalone section. The files in `include/` are templates loaded by content files.
 
-Send a pull request changing a file under `content/`. For a terminology correction, consult `TERMS.tsv`, identify the token and its `set_in` location, and open an issue saying “term X should be translated as Y”. `STATUS.tsv` records the source revision and hashes. The 2e19d095 English baseline hash records that commit; separately documented proposed corrections are part of the translation's provenance.
+Send a pull request changing a file under `content/`. For a terminology correction, consult `TERMS.tsv`, identify the token and its `set_in` location, and open an issue saying “term X should be translated as Y”. `STATUS.tsv` records the source revision and hashes. The English files come from `a699128f`. See [the carried corrections](PROPOSED_CORRECTIONS_CARRIED.tsv) for differences still under upstream review.
 
-The original credits and licenses remain in this repository. This migration and its added documentation are AI-produced by GPT-6 Astra Pro in ChatGPT; the effort setting was not exposed. No human review is claimed.
+The original credits and licenses remain in this repository. This migration and its added documentation are AI-produced by GPT-6 Astra (ChatGPT Pro mode). No human review is claimed.
 
 ## Provenance and earlier instructions
 
@@ -32,10 +34,10 @@ The commands above use the current common layout. Historical release and packagi
 
 [Earlier migrated README, preserved exactly](edition/README.before-instruction-migration.md)
 
-This documentation was finalized by GPT-6 Astra, ChatGPT Pro mode, OLP_WHOLE_FINISH. AI-produced; no human review is claimed. New documentation: CC BY 4.0.
+This documentation was finalized by GPT-6 Astra (ChatGPT Pro mode). AI-produced; no human review is claimed. New documentation: CC BY 4.0.
 
 
-## 输出文件 / Output filenames (26.12)
+## 输出文件 / Output filenames
 
 - `open-logic-complete-zh.pdf`
 - `open-logic-debug-zh.pdf`

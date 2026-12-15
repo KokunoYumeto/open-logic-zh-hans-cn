@@ -28,6 +28,21 @@
 
 \pagestyle{openlogic}
 
+% SPDX-License-Identifier: MIT (standalone setup)
+% Write the actual source name in the standalone section link.
+\edef\olfilename{\oljobname.tex}
+\ifdefstring{\oljobname}{basics}{\def\olfilebase{content/sets-functions-relations/sets/}}{}
+\newif\ifLocalPhotoUsed
+\NewCommandCopy\LocalPhotoList\photocredits
+\AddToHook{begindocument/end}{%
+  \NewCommandCopy\LocalActualPhoto\olphoto
+  \renewcommand*\olphoto{\global\LocalPhotoUsedtrue\LocalActualPhoto}}
+\renewcommand*\photocredits{\ifLocalPhotoUsed\LocalPhotoList\fi}
+\NewCommandCopy\LocalActualBiblio\thebibliography
+\renewcommand*\thebibliography[1]{%
+  \ifstrequal{#1}{0}{\let\bibsection\relax}{}%
+  \LocalActualBiblio{#1}}
+
 \begin{document}
 
 This file should not be compiled on its own. It is merely a template to

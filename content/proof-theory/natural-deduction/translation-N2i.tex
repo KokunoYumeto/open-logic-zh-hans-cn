@@ -116,23 +116,23 @@ $\pi$ 是公理 $\lfalse \Sequent \ $。
   \DisplayProof
   \]
   由归纳假设，存在 $\lnot !A,\Gamma' \Sequent \ $ 的一个
-  !!a{proof}~$\pi_1$。仍按命题中的~$\Delta$ 约定，取
+  !!a{proof}~$\pi_1$。取
   !!{proof}~$\pi$ 为
   \[
-  \Axiom$!A \fCenter \Delta$
+  \Axiom$!A \fCenter !A$
   \RightLabel{\RightR{\lnot}}
-  \UnaryInf$\fCenter \Delta, \lnot !A$
+  \UnaryInf$\fCenter !A, \lnot !A$
   \AxiomC{}
   \RightLabel{$\pi_1$}
   \Deduce$\lnot !A, \Gamma' \fCenter $
   \RightLabel{\Cut}
-  \BinaryInf$\Gamma' \fCenter \Delta$
+  \BinaryInf$\Gamma' \fCenter !A$
   \DisplayProof
   \]
   若 $\FalseCl$ 没有解除假设，则前提中没有 $x:\lnot !A$。归纳假设已给出
   $\Gamma'\Sequent\ $ 的证明；当 $!A\ident\lfalse$ 时保留该证明，
-  否则用~$!A$ 应用 \RightR{\Weakening}。非空解除时，以上 $\Delta$ 的
-  约定已直接涵盖假结论的空后件情形。
+  否则用~$!A$ 应用 \RightR{\Weakening}。
+
 \end{enumerate}
 所有非经典情形都可直接在 $\Log{G2i}+\Cut$ 中完成，使用共享后件的
 \LeftR{\lor} 规则。\FalseCl 的构造可能使用右侧含两个公式的经典相继式。

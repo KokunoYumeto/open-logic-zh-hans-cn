@@ -20,12 +20,17 @@
 \usepackage{gitinfo2}
 
 \newcommand*{\olreferencelanguage}{english}
+\AddToHook{package/xeCJK/after}{\defaultCJKfontfeatures{Script=CJK,ItalicFont={*}}}
 \input{\olpath/locale/\ollangid/open-logic-layout-preamble.tex}
 \providecommand*{\oljobname}{open-logic-debug}
 \input{\olpath/sty/open-logic.sty}
 \input{\olpath/locale/\ollangid/open-logic-page-layout.sty}
 \input{\olpath/sty/open-logic-debug.sty}
 \input{\olpath/locale/\ollangid/open-logic-debug-boundaries.sty}
+
+% Install the punctuation scanner after the diagnostic display hook.
+% New code MIT; both existing helper bodies remain unchanged.
+\DeclareHookRule{begindocument/end}{olp-zh-display-sentence-stop}{after}{olp-zh-finite-boundary-reserve}
 
 % all sections have filename & link to GitHub printed
 
@@ -42,6 +47,307 @@
 \pagestyle{openlogic}
 
 \begin{document}
+
+% Keep each diagnostic source strip with its immediately associated heading.
+% New code MIT; original renderer, spacing and section parser are retained.
+\makeatletter
+\newif\ifOLPZhDebugSourcePending
+\newcount\OLPZhDebugSourceSavedInterline
+\newcommand*\OLPZhDebugSourcePatchError[1]{%
+ \PackageError{open-logic-debug}{Source-strip constraint failed: #1}%
+  {The pinned memoir and settled source hook must match exactly. Stop this build.}%
+ \csname @@end\endcsname}
+\ifraggedbottomsection
+ \OLPZhDebugSourcePatchError{unexpected ragged-bottom section mode}%
+\fi
+\NewCommandCopy\OLPZhDebugOriginalSectionHook\sechook
+\NewCommandCopy\OLPZhDebugProtectedSectionHook\sechook
+\patchcmd\OLPZhDebugProtectedSectionHook
+ {\hrulefill\par}{\hrulefill\par\nobreak}%
+ {\typeout{OLP-ZH-DEBUG-SOURCE-PATCH rule-path pass}}%
+ {\OLPZhDebugSourcePatchError{rule/path token boundary}}%
+\NewCommandCopy\OLPZhDebugOriginalStartsection\@startsection
+\patchcmd\@startsection{\@nameuse{#1block}}{%
+ \ifOLPZhDebugSourcePending
+  \ifstrequal{#1}{section}{}%
+   {\OLPZhDebugSourcePatchError{pending strip consumed by another section level}}%
+  \edef\OLPZhDebugSourceCurrentUnit{\theolpart/\theolchapter/\theolsection}%
+  \ifdefstrequal{\OLPZhDebugSourceUnit}{\OLPZhDebugSourceCurrentUnit}{}%
+   {\OLPZhDebugSourcePatchError{pending strip unit changed before its heading}}%
+ \fi
+ \@nameuse{#1block}}%
+ {\typeout{OLP-ZH-DEBUG-SOURCE-PATCH entry pass}}%
+ {\OLPZhDebugSourcePatchError{startsection entry token boundary}}%
+\patchcmd\@startsection{\addpenalty\@secpenalty}{%
+ \ifOLPZhDebugSourcePending
+  \addpenalty\@M
+ \else
+  \addpenalty\@secpenalty
+ \fi}%
+ {\typeout{OLP-ZH-DEBUG-SOURCE-PATCH penalty pass}}%
+ {\OLPZhDebugSourcePatchError{pre-heading penalty token boundary}}%
+\patchcmd\@startsection{\@ifstar}{%
+ \ifOLPZhDebugSourcePending
+  \typeout{OLP-ZH-DEBUG-SOURCE-CONSTRAINT unit=\OLPZhDebugSourceUnit\space prior=\OLPZhDebugSourcePriorNoBreak\space page=\OLPZhDebugSourceBeforePage}%
+  \OLPZhDebugSourcePendingfalse
+ \fi
+ \@ifstar}%
+ {\typeout{OLP-ZH-DEBUG-SOURCE-PATCH dispatch pass}}%
+ {\OLPZhDebugSourcePatchError{heading dispatch token boundary}}%
+\renewcommand*\sechook{%
+ \ifOLPZhDebugSourcePending
+  \OLPZhDebugSourcePatchError{previous source strip has no associated heading}%
+ \fi
+ \par
+ \edef\OLPZhDebugSourceUnit{\theolpart/\theolchapter/\theolsection}%
+ \edef\OLPZhDebugSourceBeforePage{\thepage}%
+ \if@nobreak
+  \def\OLPZhDebugSourcePriorNoBreak{1}%
+  \nobreak
+ \else
+  \def\OLPZhDebugSourcePriorNoBreak{0}%
+  \addpenalty\@secpenalty
+ \fi
+ \OLPZhDebugSourceSavedInterline=\interlinepenalty\relax
+ \interlinepenalty=\@M\relax
+ \OLPZhDebugSourcePendingtrue
+ \OLPZhDebugProtectedSectionHook
+ \interlinepenalty=\OLPZhDebugSourceSavedInterline\relax
+ \nobreak}
+\makeatother
+
+% BEGIN C2 diagnostic body-boundary candidate v8
+% Diagnostic opening boundaries; new code MIT.
+% Original text, heading parsers, and framed rendering remain unchanged.
+\makeatletter
+\newcommand*\OLPZhDebugBodyPatchError[1]{%
+  \PackageError{open-logic-debug}{Body-boundary patch failed: #1}%
+    {The pinned diagnostic and TeX definitions must match exactly. Stop this build.}%
+  \csname @@end\endcsname}
+% A vertical diagnostic note must retain the heading's inherited no-break edge.
+\NewCommandCopy\OLPZhDebugBodyVLap\mn@vlap
+\patchcmd\OLPZhDebugBodyVLap
+  {\box\@tempboxa\vskip-\baselineskip}%
+  {\box\@tempboxa\if@nobreak\nobreak\fi\vskip-\baselineskip}%
+  {\typeout{OLP-ZH-DEBUG-BODY-PATCH vertical-note pass}}%
+  {\OLPZhDebugBodyPatchError{vertical-note box/skip edge}}%
+\patchcmd\OLPMarginNote
+  {\let\@mn@@@marginnote\OLPMarginPlacement}%
+  {\let\@mn@@@marginnote\OLPMarginPlacement\let\mn@vlap\OLPZhDebugBodyVLap}%
+  {\typeout{OLP-ZH-DEBUG-BODY-PATCH local-note-placement pass}}%
+  {\OLPZhDebugBodyPatchError{local diagnostic-note placement}}%
+% The original empty clearforchapter suppresses the ordinary entry breakpoint.
+\ifx\clearforchapter\@empty\else
+  \OLPZhDebugBodyPatchError{clearforchapter is no longer empty}%
+\fi
+\renewcommand*\clearforchapter{%
+  \par\if@nobreak\nobreak\else\penalty\z@\fi\relax
+  \typeout{OLP-ZH-DEBUG-BODY-CHAPTER unit=\theolpart/\theolchapter; input=\the\inputlineno}}%
+% Arm one first nested list after the original ntheorem header item.
+% The normal item branch and topsep remain intact: only its begin penalty changes.
+\newcount\OLPZhDebugBodyScopeSerial
+\let\OLPZhDebugBodyScope\@empty
+\newif\ifOLPZhDebugBodyProtectList
+\newcommand*\OLPZhDebugBodyArmList{%
+  \global\advance\OLPZhDebugBodyScopeSerial\@ne
+  \edef\OLPZhDebugBodyScope{\number\OLPZhDebugBodyScopeSerial}}%
+\patchcmd\@xthm
+  {\@begintheorem{#3}{\csname the#2\endcsname}}%
+  {\@begintheorem{#3}{\csname the#2\endcsname}\OLPZhDebugBodyArmList}%
+  {\typeout{OLP-ZH-DEBUG-BODY-PATCH theorem-list-arm pass}}%
+  {\OLPZhDebugBodyPatchError{ordinary ntheorem header}}%
+\patchcmd\@ythm
+  {\@opargbegintheorem{#3}{\csname the#2\endcsname}{#4}}%
+  {\@opargbegintheorem{#3}{\csname the#2\endcsname}{#4}\OLPZhDebugBodyArmList}%
+  {\typeout{OLP-ZH-DEBUG-BODY-PATCH named-theorem-list-arm pass}}%
+  {\OLPZhDebugBodyPatchError{named ntheorem header}}%
+\newcommand*\OLPZhDebugBodyPrepareList{%
+  \OLPZhDebugBodyProtectListfalse
+  \if@newlist
+    \ifx\OLPZhDebugBodyScope\@empty\else
+      \ifcsname OLPZhDebugBodyListUsed:\OLPZhDebugBodyScope\endcsname\else
+        \expandafter\gdef\csname OLPZhDebugBodyListUsed:\OLPZhDebugBodyScope\endcsname{1}%
+        \OLPZhDebugBodyProtectListtrue
+        \typeout{OLP-ZH-DEBUG-BODY-FIRST-LIST scope=\OLPZhDebugBodyScope; unit=\theolpart/\theolchapter/\theolsection; input=\the\inputlineno}%
+      \fi
+    \fi
+  \fi}
+\patchcmd\@item
+  {\if@noparitem}%
+  {\OLPZhDebugBodyPrepareList\if@noparitem}%
+  {\typeout{OLP-ZH-DEBUG-BODY-PATCH first-list-entry pass}}%
+  {\OLPZhDebugBodyPatchError{item entry}}%
+\patchcmd\@item
+  {\addpenalty\@beginparpenalty}%
+  {\ifOLPZhDebugBodyProtectList\addpenalty\@M\else\addpenalty\@beginparpenalty\fi}%
+  {\typeout{OLP-ZH-DEBUG-BODY-PATCH first-list-penalty pass}}%
+  {\OLPZhDebugBodyPatchError{initial list penalty}}%
+% These observed tree lead-ins precede center's ordinary first-item boundary.
+% Defer paragraph tokens until after the pinned non-long unit selector returns.
+\newcommand*\OLPZhDebugBodyTreeJoin{\par\nobreak\@beginparpenalty\@M}
+\newcommand*\OLPZhDebugBodyFrameJoin{\par\nobreak\@nobreaktrue}
+\newcommand*\OLPZhDebugBodyTreeAt[4]{%
+  \OLPZhBoundaryUnitTF{#1}{#2}{#3}{%
+    \ifnum\inputlineno=#4\relax
+      \OLPZhDebugBodyTreeJoin
+      \typeout{OLP-ZH-DEBUG-BODY-TREE unit=#1/#2/#3; input=#4}%
+    \fi}{}% 
+}
+% All eight trees in this unchanged soundness source are announced by their
+% immediately preceding proof case. Seven execute in PL and all eight in FOL.
+% Match the source unit, since the FOL-only tree is expanded from a tag argument.
+\newcommand*\OLPZhDebugBodySoundnessTreeAt[1]{%
+  \OLPZhBoundaryUnitTF{#1}{ntd}{sou}{%
+    \OLPZhDebugBodyTreeJoin
+    \typeout{OLP-ZH-DEBUG-BODY-SOUNDNESS-TREE unit=#1/ntd/sou; input=\the\inputlineno}%
+  }{}% 
+}
+% The six trees of the neighboring provability source likewise follow their
+% own proof-item announcements, including the two-tree item at source111--112.
+\newcommand*\OLPZhDebugBodyProvabilityTreeAt[1]{%
+  \OLPZhBoundaryUnitTF{#1}{ntd}{ppr}{%
+    \OLPZhDebugBodyTreeJoin
+    \typeout{OLP-ZH-DEBUG-BODY-PROVABILITY-TREE unit=#1/ntd/ppr; input=\the\inputlineno}%
+  }{}% 
+}
+\AtBeginEnvironment{prooftree}{%
+  \OLPZhDebugBodySoundnessTreeAt{pl}%
+  \OLPZhDebugBodySoundnessTreeAt{fol}%
+  \OLPZhDebugBodyProvabilityTreeAt{pl}%
+  \OLPZhDebugBodyProvabilityTreeAt{fol}}%
+\AtBeginEnvironment{oltableau}{%
+  \OLPZhDebugBodyTreeAt{pl}{tab}{pro}{87}%
+  \OLPZhDebugBodyTreeAt{pl}{tab}{pro}{195}%
+  \OLPZhDebugBodyTreeAt{fol}{tab}{pro}{87}%
+  \OLPZhDebugBodyTreeAt{fol}{tab}{pro}{195}}%
+% Transport the existing seven 16-baseline reservations to their own lead-ins.
+\newcommand*\OLPZhDebugBodyReserve[2]{%
+  \ifcsname OLPZhDebugBodyReserve:#1\endcsname\else
+    \expandafter\gdef\csname OLPZhDebugBodyReserve:#1\endcsname{1}%
+    \typeout{OLP-ZH-DEBUG-BODY-RESERVE unit=mvl/seq/prl; frame=#1; source=\the\inputlineno; baselines=16}%
+    \ifnum#2=1\relax
+      \vadjust pre{\Needspace{16\baselineskip}}%
+    \else
+      \Needspace{16\baselineskip}%
+    \fi
+  \fi}
+\newcommand*\OLPZhDebugBodyReserveConsumed{%
+  \ifcsname OLPZhDebugBodyReserve:\the\inputlineno\endcsname\else
+    \OLPZhDebugBodyPatchError{a defish reservation has no matching preceding lead-in}%
+  \fi}
+% The pinned kernel stores AtBeginEnvironment code in its generic hook.
+% Copy the complete settled top-level code, patch only the two exact tokens,
+% and restore that copy through the public hook API before appending our hook.
+\expandafter\let\expandafter\OLPZhDebugBodyDefishHook
+  \csname __hook_toplevel env/defish/begin\endcsname
+\patchcmd\OLPZhDebugBodyDefishHook
+  {\typeout{OLP-REMAINING-FRAME zh mvl/seq/prl; reserve=\the\dimexpr16\baselineskip\relax}}%
+  {\typeout{OLP-REMAINING-FRAME-TRANSPORTED zh mvl/seq/prl; source=\the\inputlineno}}%
+  {\typeout{OLP-ZH-DEBUG-BODY-PATCH frame-reserve-trace pass}}%
+  {\OLPZhDebugBodyPatchError{existing frame-reserve trace}}%
+\patchcmd\OLPZhDebugBodyDefishHook
+  {\Needspace{16\baselineskip}}{\OLPZhDebugBodyReserveConsumed}%
+  {\typeout{OLP-ZH-DEBUG-BODY-PATCH frame-reserve-transport pass}}%
+  {\OLPZhDebugBodyPatchError{existing late frame reservation}}%
+\RemoveFromHook{env/defish/begin}[top-level]
+\AddToHook{env/defish/begin}[top-level]{\OLPZhDebugBodyDefishHook}
+\AddToHook{cmd/subsection/before}[olp-zh-debug-body-reserves]{%
+  \OLPZhBoundaryUnitTF{mvl}{seq}{prl}{%
+    \ifnum\inputlineno=17\relax\OLPZhDebugBodyReserve{21}{0}\fi
+    \ifnum\inputlineno=58\relax\OLPZhDebugBodyReserve{62}{0}\fi
+    \ifnum\inputlineno=84\relax\OLPZhDebugBodyReserve{88}{0}\fi
+    \ifnum\inputlineno=110\relax\OLPZhDebugBodyReserve{114}{0}\fi}{}% 
+}
+\AddToHook{para/begin}[olp-zh-debug-body-reserves]{%
+  \ifinner\else
+    \OLPZhBoundaryUnitTF{mvl}{seq}{prl}{%
+      \ifnum\inputlineno=40\relax\OLPZhDebugBodyReserve{42}{1}\fi
+      \ifnum\inputlineno=136\relax\OLPZhDebugBodyReserve{138}{1}\fi
+      \ifnum\inputlineno=160\relax\OLPZhDebugBodyReserve{162}{1}\fi}{}% 
+  \fi}
+% Keep the measured rule lead-ins at the original first-frame entry.
+% The framed implementation, split algorithm, and rendering are not replaced.
+\newcommand*\OLPZhDebugBodyFrameAt[4]{%
+  \OLPZhBoundaryUnitTF{#1}{#2}{#3}{%
+    \ifnum\inputlineno=#4\relax
+      \OLPZhDebugBodyFrameJoin
+      \typeout{OLP-ZH-DEBUG-BODY-FRAME unit=#1/#2/#3; input=#4}%
+    \fi}{}% 
+}
+\AtBeginEnvironment{defish}{%
+  \OLPZhDebugBodyFrameAt{fol}{seq}{prl}{53}%
+  \OLPZhDebugBodyFrameAt{mvl}{seq}{str}{16}%
+  \OLPZhBoundaryUnitTF{mvl}{seq}{prl}{%
+    \OLPZhDebugBodyFrameJoin
+    \typeout{OLP-ZH-DEBUG-BODY-FRAME unit=mvl/seq/prl; input=\the\inputlineno}}{}% 
+}
+% This pre-section editorial note belongs to the immediately following section.
+\AfterEndEnvironment{editorial}{%
+  \ifdefstring{\olfilename}{proof-theoretic-notions}{%
+    \ifdefstring{\theolchapter}{seq}{%
+      \ifnum\inputlineno=11\relax
+        \OLPZhDebugBodyFrameJoin
+        \typeout{OLP-ZH-DEBUG-BODY-EDITORIAL file=proof-theoretic-notions; chapter=seq; input=11}%
+      \fi}{}% 
+  }{}% 
+}
+% The entire structural opening was measured in this pinned source/font/width.
+% Its 14647372sp extent includes strip, heading, lead-in, frame, and trailing skip.
+% One actual baseline bounds the possible additional midpage first-line leading.
+\newcommand*\OLPZhDebugBodyStructuralReserve{%
+  \par
+  \ifdim\linewidth=468pt\else
+    \OLPZhDebugBodyPatchError{measured structural block width changed}%
+  \fi
+  \ifdim\baselineskip=12pt\else
+    \OLPZhDebugBodyPatchError{measured structural block baseline changed}%
+  \fi
+  \ifdim\lineskip>\baselineskip
+    \OLPZhDebugBodyPatchError{structural first-line glue exceeds the measured bound}%
+  \fi
+  \ifdim\parskip=0pt\else
+    \OLPZhDebugBodyPatchError{structural first-line paragraph skip changed}%
+  \fi
+  \ifdim\lineskiplimit=0pt\else
+    \OLPZhDebugBodyPatchError{structural first-line glue limit changed}%
+  \fi
+  \ifdim\prevdepth=-1000pt\else
+    \ifdim\dimexpr\prevdepth+\lineskip+.4pt\relax>\baselineskip
+      \OLPZhDebugBodyPatchError{structural predecessor exceeds the leading bound}%
+    \fi
+  \fi
+  \dimen@=\dimexpr14647372sp+\baselineskip\relax
+  \ifdim\dimen@>\textheight
+    \OLPZhDebugBodyPatchError{measured structural opening exceeds one text page}%
+  \fi
+  \edef\OLPZhDebugBodyPreDepth{\the\prevdepth}%
+  \typeout{OLP-ZH-DEBUG-BODY-MEASURED unit=mvl/seq/str; input=11; extent=14647372sp; reserve=\the\dimen@; width=\the\linewidth; capacity=\the\textheight; prevdepth=\OLPZhDebugBodyPreDepth; lineskip=\the\lineskip}%
+  \Needspace{\dimen@}}
+\AddToHook{cmd/olsection/before}[olp-zh-debug-body-measured-structural]{%
+  \OLPZhBoundaryUnitTF{mvl}{seq}{str}{%
+    \ifnum\inputlineno=11\relax\OLPZhDebugBodyStructuralReserve\fi}{}% 
+}
+% Keep only this editorial's existing post-frame boundary nonbreaking.
+% The local copy survives through endMakeFramed and is restored by its group.
+\NewCommandCopy\OLPZhDebugBodyEditorialAfterFrame\fb@afterframe
+\patchcmd\OLPZhDebugBodyEditorialAfterFrame
+  {\penalty-30}%
+  {\penalty\@M\relax
+   \typeout{OLP-ZH-DEBUG-BODY-EDITORIAL-EDGE file=proof-theoretic-notions; chapter=seq; input=\the\inputlineno}}%
+  {\typeout{OLP-ZH-DEBUG-BODY-PATCH editorial-trailing-edge pass}}%
+  {\OLPZhDebugBodyPatchError{editorial trailing frame penalty}}%
+\AtBeginEnvironment{editorial}{%
+  \ifdefstring{\olfilename}{proof-theoretic-notions}{%
+    \ifdefstring{\theolchapter}{seq}{%
+      \ifnum\inputlineno=9\relax
+        \let\fb@afterframe\OLPZhDebugBodyEditorialAfterFrame
+        \typeout{OLP-ZH-DEBUG-BODY-EDITORIAL-ARM file=proof-theoretic-notions; chapter=seq; input=9}%
+      \fi}{}% 
+  }{}% 
+}
+\makeatother
+
+% END C2 diagnostic body-boundary candidate v8
 
 \begin{titlingpage}
 \begin{raggedleft}

@@ -27,22 +27,7 @@
     \item \indcase{!A}{p}{按照~$\mSat{{}}{}$ 的定义，
       $\mSat{M(\Delta)}{\indfrm}[\sigma]$ 当且仅当~$\sigma \in V(p)$，
       也就是~$\Delta(\sigma) \Proves \indfrm$。}
-    \item \indcase!{!A}{\lnot !B}{先假设
-      $\Delta(\sigma) \Proves \lnot !B$。若~$R\sigma\sigma'$，则
-      $\Delta(\sigma) \subseteq \Delta(\sigma')$，故
-      $\Delta(\sigma') \Proves \lnot !B$。由于~$\Delta(\sigma')$ 一致，
-      它不可能也证明~$!B$；由归纳假设，
-      $\mSat/{M(\Delta)}{!B}[\sigma']$。所以
-      $\mSat{M(\Delta)}{\indfrm}[\sigma]$。
-
-      反过来，假设~$\Delta(\sigma) \Proves/ \lnot !B$。由演绎定理，
-      $\Delta(\sigma) \cup \{!B\} \Proves/ \lfalse$。枚举中某个~$n$
-      满足~$\tuple{!B_n, !C_n}=\tuple{!B, \lfalse}$；于是
-      $\Delta(\sigma.n)=(\Delta(\sigma)\cup\{!B\})^*$，
-      $\Delta(\sigma.n) \Proves !B$ 且
-      $\Delta(\sigma.n) \Proves/ \lfalse$。由归纳假设，
-      $\mSat{M(\Delta)}{!B}[\sigma.n]$。又有~$R\sigma(\sigma.n)$，
-      所以~$\mSat/{M(\Delta)}{\indfrm}[\sigma]$。}
+    \item \indcase!{!A}{\lnot !B}{}
     \item \indcase{!A}{!B \land
       !C}{$\mSat{M(\Delta)}{\indfrm}[\sigma]$ 当且仅当
       $\mSat{M(\Delta)}{!B}[\sigma]$ 且

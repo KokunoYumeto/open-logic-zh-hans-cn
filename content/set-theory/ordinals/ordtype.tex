@@ -49,10 +49,10 @@ $\ordeq{\tuple{A,< }}{\alpha}$ 的唯一序数 $\alpha$。
 \begin{cor}\ollabel{ordtypesworklikeyouwant}
 若 $\tuple{A,<}$ 与 $\tuple{B,\lessdot}$ 是良序，则：
 \begin{align*}
-\alpha\in\beta &\text{ 当且仅当对某个 $b\in B$，}
-  \ordeq{\alpha}{\tuple{B_b,\lessdot_b}}\\
-&\text{ 当且仅当对某个 $b\in B$，}
-  \ordeq{\tuple{A,<}}{\tuple{B_b,\lessdot_b}}
+    \ordtype{A, <} = \ordtype{B, \lessdot}&\text{ 当且仅当 }
+      \ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}\\
+    \ordtype{A, <} \in \ordtype{B, \lessdot}&\text{ 当且仅当 }
+      \ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ 对某个 }b \in B
 \end{align*}
 \end{cor}
 
@@ -61,9 +61,9 @@ $\ordeq{\tuple{A,< }}{\alpha}$ 的唯一序数 $\alpha$。
 $\ordtype{A,<}=\alpha$ 且 $\ordtype{B,\lessdot}=\beta$，并令
 $f\colon\beta\to B$ 为相应同构。于是：
 \begin{align*}
-	\alpha \in \beta&\text{ 当且仅当 }\funrestrictionto{f}{\alpha} \colon \alpha \to B_{f(\alpha)}\text{ 是同构}\\
-	&\text{ 当且仅当 }\ordeq{\tuple{A, <}}{\tuple{B_{f(\alpha)}, \lessdot_{f(\alpha)}}}\\
-	&\text{ 当且仅当 }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ 对某个 $b \in B$}
+\alpha\in\beta &\text{ 当且仅当对某个 $b\in B$，}\ordeq{\alpha}{\tuple{B_b,\lessdot_b}}\\
+&\text{ 当且仅当对某个 $b\in B$，}
+  \ordeq{\tuple{A,<}}{\tuple{B_b,\lessdot_b}}
 \end{align*}
 这里使用了 \olref[iso]{ordisounique}、
 \olref[iso]{wellordinitialsegment} 和

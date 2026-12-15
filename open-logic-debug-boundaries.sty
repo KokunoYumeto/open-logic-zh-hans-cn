@@ -1,4 +1,4 @@
-% Twenty-nine actually observed Chinese debug boundaries.
+% Thirty-eight Chinese debug boundaries: 37 reserves and one paragraph breakpoint.
 % New code MIT; translated source and original argument tokens are retained.
 \ProvidesFile{zh-debug-boundary-v1.sty}[2026/12/03 OLP Chinese finite debug reserves V1]
 \makeatletter
@@ -25,20 +25,21 @@
 \AddToHook{begindocument/end}[olp-zh-finite-boundary-reserve]{%
  \@ifpackageloaded{marginnote}{%
   \AddToHook{cmd/subsection/before}[olp-zh-finite-subsection]{%
-   \OLPZhBoundaryAt{pl}{ntd}{prl}{96}{f2p0092}{14}{0}%
+   \OLPZhBoundaryAt{pl}{ntd}{prl}{98}{f2p0092}{14}{0}%
    \OLPZhBoundaryAt{pl}{tab}{prl}{64}{f2p0104}{12}{0}%
    \OLPZhBoundaryAt{fol}{seq}{srl}{20}{f2p0168}{10}{0}%
-   \OLPZhBoundaryAt{fol}{ntd}{prl}{79}{f2p0184}{14}{0}%
+   \OLPZhBoundaryAt{fol}{ntd}{prl}{81}{f2p0184}{14}{0}%
   }%
   \BeforeBeginEnvironment{prop}{%
    \OLPZhBoundaryAt{pl}{ntd}{ppr}{93}{f2p0100}{8}{0}%
    \OLPZhBoundaryAt{pl}{axd}{ptn}{112}{f2p0119}{9}{0}%
    \OLPZhBoundaryAt{pl}{com}{ccs}{52}{f2p0124}{13}{0}%
    \OLPZhBoundaryAt{fol}{com}{hen}{146}{f2p0234}{10}{0}%
+   \OLPZhBoundaryAt{mvl}{syn}{sem}{35}{c2p0434}{8}{0}%
   }%
   \AddToHook{para/begin}[olp-zh-finite-source-paragraphs]{%
    \OLPZhBoundaryAt{pl}{tab}{pro}{338}{f2p0108}{28}{1}%
-   \OLPZhBoundaryAt{fol}{seq}{ide}{44}{f2p0182}{10}{1}%
+   \OLPZhBoundaryAt{fol}{seq}{ide}{46}{f2p0182}{10}{1}%
    \OLPZhBoundaryAt{fol}{ntd}{der}{66}{f2p0186}{11}{1}%
    \OLPZhBoundaryAt{fol}{ntd}{sid}{22}{f2p0201}{10}{1}%
   }%
@@ -69,6 +70,22 @@
   \AddToHook{cmd/olsection/before}[olp-zh-finite-olsection]{%
    \OLPZhBoundaryAt{fol}{tab}{qrl}{11}{f2p0203}{14}{0}%
    \OLPZhBoundaryAt{cmp}{rec}{ore}{10}{f2p0286}{12}{0}%
+   % These seven observed headings precede an indivisible portrait/caption.
+   \OLPZhBoundaryAt{his}{bio}{gen}{11}{c2bio-gen}{28}{0}%
+   \OLPZhBoundaryAt{his}{bio}{god}{11}{c2bio-god}{28}{0}%
+   \OLPZhBoundaryAt{his}{bio}{noe}{11}{c2bio-noe}{28}{0}%
+   \OLPZhBoundaryAt{his}{bio}{pet}{11}{c2bio-pet}{28}{0}%
+   \OLPZhBoundaryAt{his}{bio}{rob}{10}{c2bio-rob}{28}{0}%
+   \OLPZhBoundaryAt{his}{bio}{tar}{11}{c2bio-tar}{28}{0}%
+   \OLPZhBoundaryAt{his}{bio}{zer}{11}{c2bio-zer}{28}{0}%
+  }%
+  % Finish this reading paragraph and permit a break before the next chapter.
+  \AtEndEnvironment{reading}{%
+   \OLPZhBoundaryUnitTF{his}{bio}{zer}{%
+    \ifnum\inputlineno=43\relax
+     \typeout{OLP-ZH-BOUNDARY c2bio-zer-reading page=\thepage}%
+     \endgraf\penalty0\relax
+    \fi}{}%
   }%
   \NewCommandCopy\OLPZhBoundaryOriginalChapter\olchapter
   \RenewDocumentCommand\olchapter{o m m m}{%

@@ -124,12 +124,12 @@ $\Th{T}\Proves/ !R_{\Th{T}}$，所以对每个~$k$，
 \lnot\OPrf[\Th{T}](\num k,\gn{!R_{\Th{T}}}).
 \]
 于是对每个~$k$ 都有~$\eq/[x][\num k]$；特别地，（a）
-$\eq/[x][\num n]$。若~$n=0$，由
-\olref[req][min]{lem:less-zero}直接得到（b）$\lnot(x<\num n)$。
-若~$n>0$，则
-$\lnot(\eq[x][\num 0]\lor\eq[x][\num 1]\lor\dots\lor
+$\eq/[x][\num n]$。我们还有
+$\lnot(\eq[x][\num 0]\lor
+\eq[x][\num 1]\lor
+\dots\lor
 \eq[x][\num{n-1}])$；由
-\olref[req][min]{lem:less-nsucc}仍得到（b）$\lnot(x<\num n)$。
+\olref[req][min]{lem:less-nsucc}得到（b）$\lnot(x<\num n)$。
 再由\olref[req][min]{lem:trichotomy}，$\num n<x$。结合
 $\Th{Q}\Proves
 \ORefut[\Th{T}](\num n,\gn{!R_{\Th{T}}})$，有

@@ -1,4 +1,51 @@
-# 可重复构建
+# 编译简体中文版 / Building the Simplified Chinese edition
+
+在 Open Logic 的 `a699128f` 工作树内，将本仓库放在 `locale/zh`。从该目录执行以下命令。完整读本包括全部 722 个单元；调试本按其驱动文件选取内容，仅供核查。
+
+Use OpenLogic at `a699128f273f258ed289b7219c29db3a037c4877`. Put this repository in `locale/zh` and start there. Install Python 3, TeX Live with XeLaTeX, BibTeX, latexmk, the upstream Open Logic packages, xeCJK and the TeX Gyre and Noto CJK families named in the preamble.
+
+```sh
+latexmk -xelatex open-logic-complete
+latexmk -xelatex open-logic-debug
+cd content/sets-functions-relations/sets
+latexmk -xelatex sets
+latexmk -xelatex basics
+```
+
+The complete output is `open-logic-complete-zh.pdf`. The diagnostic output is `open-logic-debug-zh.pdf`. The chapter and section outputs are `sets-zh.pdf` and `basics-zh.pdf`. These commands build the native TeX PDFs. The distributed reader additionally receives the verified link-area and bookmark-title processing described below; its printed pages are preserved.
+
+代码与正文的入口在仓库根目录、`include/` 和 `content/`。旧版的 `source/` 和 `supplement80-source/` 仅保留早期分卷资料。旧版构建记录和校验值只适用于其原发行版。
+
+The current build uses the root drivers and editable units in `content/`. The earlier split readers under `source/` and `supplement80-source/` are historical material. Their old assembly instructions, checksums and page counts apply only to the earlier releases.
+
+## 发行 PDF 的链接与书签 / Release links and bookmarks
+
+原生 TeX PDF 与发行 PDF 的印刷页面相同。发行流程还核查每个链接所覆盖的字形区域，必要时调整可点击区域，并应用逐项审阅的书签标题表。`tools/release_reader.py` 复现这一步；所需的六个原始辅助程序来自任务所提供英文输入归档中的 `locale/pnb/tools/` 快照；该目录在输入的 `REPO.json` 中被列为未跟踪目录，并不包含在上游 Git 提交中。从全新上游检出重建时，先把归档中的这六个文件放入该相对目录。其原始和经适配后的 SHA-256 值列于 `tools/reader-release-helper-pins.tsv`。
+
+The release converter uses the six pinned helper files supplied at `locale/pnb/tools/` in `OLP_GEMINI_CONT_english_a699128f_repo.zip`. That input's `REPO.json` identifies `locale/pnb/` as untracked: a fresh checkout of upstream commit `a699128f` does not contain these helper files. For a fresh checkout, first copy the six named files from the supplied archive to that relative directory, using `tools/reader-release-helper-pins.tsv` to verify their identities. It checks their exact SHA-256 digests, applies the recorded Chinese geometry adaptations and verifies the transformed helpers against the second set of digests. It verifies page pixels, extracted text, linked glyph bounds and the inverses of changed link fields. If a reviewed bookmark table is shipped for the target, it changes only those title strings and verifies the object and stream inverse. The source text and printed page contents are preserved.
+
+Use Python 3.11 or later with the package versions in `tools/requirements-release-reader.txt`, together with the same TeX installation and named fonts used for the native build. From `locale/zh`, produce the XDV and then the release PDF:
+
+```sh
+python3 -m pip install -r tools/requirements-release-reader.txt
+latexmk -g -pdf- -xdv -recorder -interaction=nonstopmode -halt-on-error open-logic-complete
+python3 tools/release_reader.py --upstream ../.. --target complete --xdv open-logic-complete-zh.xdv --output open-logic-complete-zh.pdf
+```
+
+The second command is the normal TeX convergence step; the third performs the separate release conversion. `--workers` controls independent link-check workers and defaults to three. The conversion writes `open-logic-complete-zh.olp-links.json.gz` beside the PDF; its status must be `pass`. A supplied target-specific table named `tools/reader-release-titles-complete.tsv` is read automatically. The corresponding table for another target uses that target's name. No table is needed when the native bookmarks already match their reviewed text.
+
+| Target | XDV produced by the native build | Release PDF |
+| --- | --- | --- |
+| `complete` | `open-logic-complete-zh.xdv` | `open-logic-complete-zh.pdf` |
+| `debug` | `open-logic-debug-zh.xdv` | `open-logic-debug-zh.pdf` |
+| `sets` | `content/sets-functions-relations/sets/sets-zh.xdv` | `content/sets-functions-relations/sets/sets-zh.pdf` |
+| `basics` | `content/sets-functions-relations/sets/basics-zh.xdv` | `content/sets-functions-relations/sets/basics-zh.pdf` |
+
+For the standalone XDV files, start the corresponding native `latexmk -xelatex -g -pdf- -xdv -recorder` command in their content directory, then run `tools/release_reader.py` from `locale/zh` with the paths in this table. The diagnostic reader remains a verification target. Only the complete reader is distributed as the release PDF. Exact file hashes refer to the packaged build; regenerated PDF dates and font subset identifiers can differ between executions, so reproduction also checks page and object relations.
+
+## 历史说明 / Historical instructions for the former two-volume build
+
+### 早期合订本
 
 源文件也已解压在本仓库中：主读本在 `source/`（在 `source/locale/zh` 中构建），补充读本在 `supplement80-source/`（在 `supplement80-source/supplement/` 中构建）。The sources are also unpacked in this repository: `source/` and `supplement80-source/`.
 

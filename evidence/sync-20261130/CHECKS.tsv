@@ -1843,26 +1843,26 @@ M3. Exact signature '$\\rep{M}[1]$': English count 0→1; native count 0→0. Th
 M4. Exact signature '\\begin{align} \\Subst{\\lambd[x][x]}{y}{x} & =\\ollabel{eq:1}\\\\ &= \\Subst{\\lambd[z][z]}{y}{x} \\ollabel{eq:2}\\\\ &= \\lambd[z][\\Subst{z}{y}{x}] \\\\ &= \\lambd[z][z] \\end{align}': English count 1→0; native count 0→0. This literal English signature is absent from both native versions; its localized or already repaired counterpart is the native passage identified in the reviewed hunk evidence. Reviewed correspondence: C:111:content/lambda-calculus/syntax/term-revisited.tex:5: The substitution example already has no repeated initial equality sign.
 M5. Exact signature '\\begin{align} \\Subst{\\lambd[x][x]}{y}{x} & \\ollabel{eq:1}\\\\ &= \\Subst{\\lambd[z][z]}{y}{x} \\ollabel{eq:2}\\\\ &= \\lambd[z][\\Subst{z}{y}{x}] \\\\ &= \\lambd[z][z] \\end{align}': English count 0→1; native count 1→1. The native signature is retained at output line(s) 50. Its unchanged count reflects the documented prior repair or local exposition, rather than a failure to apply this source hunk. Reviewed correspondence: C:111:content/lambda-calculus/syntax/term-revisited.tex:5: The substitution example already has no repeated initial equality sign."	e729271a0086fdb904e573f526b78ab5e05f5c8b8c96239a4ced9e10e72233a8	2026-11-30T01:39:13.876649+00:00	0
 zh	content/lambda-calculus/syntax/terms.tex	"Traceback (most recent call last):
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 97, in <module>
+  File ""tools/check_unit.py"", line 97, in <module>
     main(*sys.argv[1:])
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 58, in main
+  File ""tools/check_unit.py"", line 58, in main
     rev, fa, eo, en = (open(p, encoding=""utf-8"").read() for p in (rev_p, fa_p, eo_p, en_p))
     ^^^^^^^^^^^^^^^
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 58, in <genexpr>
+  File ""tools/check_unit.py"", line 58, in <genexpr>
     rev, fa, eo, en = (open(p, encoding=""utf-8"").read() for p in (rev_p, fa_p, eo_p, en_p))
                        ^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/46f06c57d1af/work/english/corrected-115e277/content/lambda-calculus/syntax/terms.tex'
+FileNotFoundError: [Errno 2] No such file or directory: 'english/corrected-115e277/content/lambda-calculus/syntax/terms.tex'
 "	"EXCEPTION	Traceback (most recent call last):
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 97, in <module>
+  File ""tools/check_unit.py"", line 97, in <module>
     main(*sys.argv[1:])
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 58, in main
+  File ""tools/check_unit.py"", line 58, in main
     rev, fa, eo, en = (open(p, encoding=""utf-8"").read() for p in (rev_p, fa_p, eo_p, en_p))
     ^^^^^^^^^^^^^^^
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 58, in <genexpr>
+  File ""tools/check_unit.py"", line 58, in <genexpr>
     rev, fa, eo, en = (open(p, encoding=""utf-8"").read() for p in (rev_p, fa_p, eo_p, en_p))
                        ^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/46f06c57d1af/work/english/corrected-115e277/content/lambda-calculus/syntax/terms.tex'
-The supplied command raised FileNotFoundError because its requested English snapshot path is absent from the sparse attachment. Base comparison source: {'method': 'supplied snapshot', 'path': '/workspace/scratch/46f06c57d1af/work/english/9620cc73/content/lambda-calculus/syntax/terms.tex'}; SHA-256 145fce509501861988851ee8a42591b3ec7e2acd4f570f34004c5c459b491ecb. Final comparison source: {'method': 'chronological hunk reconstruction; supplied path absent', 'change_id': 'U:9620cc73:content/lambda-calculus/syntax/terms.tex:3', 'side': 'after', 'missing_path': '/workspace/scratch/46f06c57d1af/work/english/corrected-115e277/content/lambda-calculus/syntax/terms.tex'}; SHA-256 b2c014562c34aaa003c6f25bb3ebf9d95cb86da9295eb86e8692023e4532c084. The exact chronological hunk reconstruction supplies the missing English text without modifying the sources. The native formulas, labels and references were compared in the recorded hunk review; the original checker functions were additionally executed against these recovered strings. Expanded comparison: 0 literal math discrepancies, structure OK, brace balance OK, 0 new detector Latin runs. Every remaining discrepancy has its individual explanation in this same unit record. No parser exception is treated as an OK result."	62e683fe4c2d5bcad9b2adba31d9cad8e76ec6eb6feb66c9119bda12c18937d5	2026-11-30T01:39:13.883803+00:00	1
+FileNotFoundError: [Errno 2] No such file or directory: 'english/corrected-115e277/content/lambda-calculus/syntax/terms.tex'
+The supplied command raised FileNotFoundError because its requested English snapshot path is absent from the sparse attachment. Base comparison source: {'method': 'supplied snapshot', 'path': 'english/9620cc73/content/lambda-calculus/syntax/terms.tex'}; SHA-256 145fce509501861988851ee8a42591b3ec7e2acd4f570f34004c5c459b491ecb. Final comparison source: {'method': 'chronological hunk reconstruction; supplied path absent', 'change_id': 'U:9620cc73:content/lambda-calculus/syntax/terms.tex:3', 'side': 'after', 'missing_path': 'english/corrected-115e277/content/lambda-calculus/syntax/terms.tex'}; SHA-256 b2c014562c34aaa003c6f25bb3ebf9d95cb86da9295eb86e8692023e4532c084. The exact chronological hunk reconstruction supplies the missing English text without modifying the sources. The native formulas, labels and references were compared in the recorded hunk review; the original checker functions were additionally executed against these recovered strings. Expanded comparison: 0 literal math discrepancies, structure OK, brace balance OK, 0 new detector Latin runs. Every remaining discrepancy has its individual explanation in this same unit record. No parser exception is treated as an OK result."	62e683fe4c2d5bcad9b2adba31d9cad8e76ec6eb6feb66c9119bda12c18937d5	2026-11-30T01:39:13.883803+00:00	1
 zh	content/many-valued-logic/infinite-valued-logics/goedel.tex	"math	2 strings moved differently from the English: \begin{align*} \tf{\lfalse} & = 0\\ \tf{\lnot}[\LogGod](x) & = \begin{cases} $1$ & \text{if } x =0\\ $0$ & \text{otherwise} \end{cases}\\ \tf{\land}[\LogGod](x,y) & = \min(x,y)\\ \tf{\lor}[\LogGod](x,y) & = \max(x,y)\\ \tf{\lif}[\LogGod](x,y) & = \begin{cases} 1 & \text{if } x \le y\\ y & \text{otherwise.} \end{cases} \end{align*} | \begin{align*} \tf{\lfalse} & = 0\\ \tf{\lnot}[\LogGod](x) & = \begin{cases} 1 & \text{if } x =0\\ 0 & \text{otherwise} \end{cases}\\ \tf{\land}[\LogGod](x,y) & = \min(x,y)\\ \tf{\lor}[\LogGod](x,y) & = \max(x,y)\\ \tf{\lif}[\LogGod](x,y) & = \begin{cases} 1 & \tex
 struct	OK
 braces	OK
@@ -2354,26 +2354,26 @@ M4. Exact signature '$V(p) = \\Setabs{\\sigma 0}{\\sigma \\in \\Bin^*}$': Englis
 M5. Exact signature '$V(q) = W \\cap \\Setabs{\\sigma 1}{\\sigma \\in \\Bin^* \\setminus \\{1\\}}$': English count 0→1; native count 0→0. This literal English signature is absent from both native versions; its localized or already repaired counterpart is the native passage identified in the reviewed hunk evidence. Reviewed correspondence: C:121:content/normal-modal-logic/filtrations/examples-of-filtrations.tex:5: Both valuation comprehensions already impose sigma0/sigma1 membership in W. Omitting sigma!=1 is equivalent because a string starting in 1 cannot belong to W, whose strings start in 0.
 M6. Exact signature '$V(q) = \\Setabs{\\sigma 1}{\\sigma \\in \\Bin^* \\setminus \\{1\\}}$': English count 1→0; native count 0→0. This literal English signature is absent from both native versions; its localized or already repaired counterpart is the native passage identified in the reviewed hunk evidence. Reviewed correspondence: C:121:content/normal-modal-logic/filtrations/examples-of-filtrations.tex:5: Both valuation comprehensions already impose sigma0/sigma1 membership in W. Omitting sigma!=1 is equivalent because a string starting in 1 cannot belong to W, whose strings start in 0."	3c55a9adf856c4f7bad31635a5dab51735e6a6fa6cfcc5a9dd78ec660f211523	2026-11-30T01:39:14.142163+00:00	0
 zh	content/normal-modal-logic/filtrations/filtrations-def.tex	"Traceback (most recent call last):
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 97, in <module>
+  File ""tools/check_unit.py"", line 97, in <module>
     main(*sys.argv[1:])
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 58, in main
+  File ""tools/check_unit.py"", line 58, in main
     rev, fa, eo, en = (open(p, encoding=""utf-8"").read() for p in (rev_p, fa_p, eo_p, en_p))
     ^^^^^^^^^^^^^^^
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 58, in <genexpr>
+  File ""tools/check_unit.py"", line 58, in <genexpr>
     rev, fa, eo, en = (open(p, encoding=""utf-8"").read() for p in (rev_p, fa_p, eo_p, en_p))
                        ^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/46f06c57d1af/work/english/corrected-115e277/content/normal-modal-logic/filtrations/filtrations-def.tex'
+FileNotFoundError: [Errno 2] No such file or directory: 'english/corrected-115e277/content/normal-modal-logic/filtrations/filtrations-def.tex'
 "	"EXCEPTION	Traceback (most recent call last):
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 97, in <module>
+  File ""tools/check_unit.py"", line 97, in <module>
     main(*sys.argv[1:])
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 58, in main
+  File ""tools/check_unit.py"", line 58, in main
     rev, fa, eo, en = (open(p, encoding=""utf-8"").read() for p in (rev_p, fa_p, eo_p, en_p))
     ^^^^^^^^^^^^^^^
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 58, in <genexpr>
+  File ""tools/check_unit.py"", line 58, in <genexpr>
     rev, fa, eo, en = (open(p, encoding=""utf-8"").read() for p in (rev_p, fa_p, eo_p, en_p))
                        ^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/46f06c57d1af/work/english/corrected-115e277/content/normal-modal-logic/filtrations/filtrations-def.tex'
-The supplied command raised FileNotFoundError because its requested English snapshot path is absent from the sparse attachment. Base comparison source: {'method': 'supplied snapshot', 'path': '/workspace/scratch/46f06c57d1af/work/english/9620cc73/content/normal-modal-logic/filtrations/filtrations-def.tex'}; SHA-256 e7f0f36522a5549a046c4c7999dec2c80751ed486edb72efaa3c3962bb4d02d1. Final comparison source: {'method': 'chronological hunk reconstruction; supplied path absent', 'change_id': 'U:9620cc73:content/normal-modal-logic/filtrations/filtrations-def.tex:3', 'side': 'after', 'missing_path': '/workspace/scratch/46f06c57d1af/work/english/corrected-115e277/content/normal-modal-logic/filtrations/filtrations-def.tex'}; SHA-256 288027623e7e36375921e4481e457eb7b419bd48cd2acc2fecbdbf9b7ecf2851. The exact chronological hunk reconstruction supplies the missing English text without modifying the sources. The native formulas, labels and references were compared in the recorded hunk review; the original checker functions were additionally executed against these recovered strings. Expanded comparison: 0 literal math discrepancies, structure OK, brace balance OK, 0 new detector Latin runs. Every remaining discrepancy has its individual explanation in this same unit record. No parser exception is treated as an OK result."	29b9510346705b82fb9b4c3056a8fdd4843e99c3e082d90ad57dcc94538d8193	2026-11-30T01:39:14.140204+00:00	1
+FileNotFoundError: [Errno 2] No such file or directory: 'english/corrected-115e277/content/normal-modal-logic/filtrations/filtrations-def.tex'
+The supplied command raised FileNotFoundError because its requested English snapshot path is absent from the sparse attachment. Base comparison source: {'method': 'supplied snapshot', 'path': 'english/9620cc73/content/normal-modal-logic/filtrations/filtrations-def.tex'}; SHA-256 e7f0f36522a5549a046c4c7999dec2c80751ed486edb72efaa3c3962bb4d02d1. Final comparison source: {'method': 'chronological hunk reconstruction; supplied path absent', 'change_id': 'U:9620cc73:content/normal-modal-logic/filtrations/filtrations-def.tex:3', 'side': 'after', 'missing_path': 'english/corrected-115e277/content/normal-modal-logic/filtrations/filtrations-def.tex'}; SHA-256 288027623e7e36375921e4481e457eb7b419bd48cd2acc2fecbdbf9b7ecf2851. The exact chronological hunk reconstruction supplies the missing English text without modifying the sources. The native formulas, labels and references were compared in the recorded hunk review; the original checker functions were additionally executed against these recovered strings. Expanded comparison: 0 literal math discrepancies, structure OK, brace balance OK, 0 new detector Latin runs. Every remaining discrepancy has its individual explanation in this same unit record. No parser exception is treated as an OK result."	29b9510346705b82fb9b4c3056a8fdd4843e99c3e082d90ad57dcc94538d8193	2026-11-30T01:39:14.140204+00:00	1
 zh	content/normal-modal-logic/filtrations/introduction.tex	"math	2 strings moved differently from the English: $[w] \in V^*$ | $[w] \in V^*(p)$
 struct	OK
 braces	OK
@@ -3341,26 +3341,26 @@ forms	OK
 RESULT	OK
 "	Supplied checker reports OK on this exact output SHA-256; no reported fault requires an explanation.	f1b546af63378e05ed40c4dc9a378581467e66e20681e02fcb444841aa32e338	2026-11-30T01:39:14.472214+00:00	0
 zh	content/propositional-logic/syntax-and-semantics/valuations-sat.tex	"Traceback (most recent call last):
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 97, in <module>
+  File ""tools/check_unit.py"", line 97, in <module>
     main(*sys.argv[1:])
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 58, in main
+  File ""tools/check_unit.py"", line 58, in main
     rev, fa, eo, en = (open(p, encoding=""utf-8"").read() for p in (rev_p, fa_p, eo_p, en_p))
     ^^^^^^^^^^^^^^^
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 58, in <genexpr>
+  File ""tools/check_unit.py"", line 58, in <genexpr>
     rev, fa, eo, en = (open(p, encoding=""utf-8"").read() for p in (rev_p, fa_p, eo_p, en_p))
                        ^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/46f06c57d1af/work/english/corrected-115e277/content/propositional-logic/syntax-and-semantics/valuations-sat.tex'
+FileNotFoundError: [Errno 2] No such file or directory: 'english/corrected-115e277/content/propositional-logic/syntax-and-semantics/valuations-sat.tex'
 "	"EXCEPTION	Traceback (most recent call last):
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 97, in <module>
+  File ""tools/check_unit.py"", line 97, in <module>
     main(*sys.argv[1:])
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 58, in main
+  File ""tools/check_unit.py"", line 58, in main
     rev, fa, eo, en = (open(p, encoding=""utf-8"").read() for p in (rev_p, fa_p, eo_p, en_p))
     ^^^^^^^^^^^^^^^
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 58, in <genexpr>
+  File ""tools/check_unit.py"", line 58, in <genexpr>
     rev, fa, eo, en = (open(p, encoding=""utf-8"").read() for p in (rev_p, fa_p, eo_p, en_p))
                        ^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/46f06c57d1af/work/english/corrected-115e277/content/propositional-logic/syntax-and-semantics/valuations-sat.tex'
-The supplied command raised FileNotFoundError because its requested English snapshot path is absent from the sparse attachment. Base comparison source: {'method': 'supplied snapshot', 'path': '/workspace/scratch/46f06c57d1af/work/english/9620cc73/content/propositional-logic/syntax-and-semantics/valuations-sat.tex'}; SHA-256 9f0b5ecd5a8462ab5d970546602a1a0b0e46e5908c6a0f46369f93543583f882. Final comparison source: {'method': 'chronological hunk reconstruction; supplied path absent', 'change_id': 'U:9620cc73:content/propositional-logic/syntax-and-semantics/valuations-sat.tex:1', 'side': 'after', 'missing_path': '/workspace/scratch/46f06c57d1af/work/english/corrected-115e277/content/propositional-logic/syntax-and-semantics/valuations-sat.tex'}; SHA-256 79e46c1cba7750e9f8e37e349877025c9ee1c621def2918a9fae3c3853e40e25. The exact chronological hunk reconstruction supplies the missing English text without modifying the sources. The native formulas, labels and references were compared in the recorded hunk review; the original checker functions were additionally executed against these recovered strings. Expanded comparison: 0 literal math discrepancies, structure OK, brace balance OK, 0 new detector Latin runs. Every remaining discrepancy has its individual explanation in this same unit record. No parser exception is treated as an OK result."	ba6ee4c43d37621e7b8bd059cb4b2ed7aa6470b1db411051adee0470548ec364	2026-11-30T01:39:14.494676+00:00	1
+FileNotFoundError: [Errno 2] No such file or directory: 'english/corrected-115e277/content/propositional-logic/syntax-and-semantics/valuations-sat.tex'
+The supplied command raised FileNotFoundError because its requested English snapshot path is absent from the sparse attachment. Base comparison source: {'method': 'supplied snapshot', 'path': 'english/9620cc73/content/propositional-logic/syntax-and-semantics/valuations-sat.tex'}; SHA-256 9f0b5ecd5a8462ab5d970546602a1a0b0e46e5908c6a0f46369f93543583f882. Final comparison source: {'method': 'chronological hunk reconstruction; supplied path absent', 'change_id': 'U:9620cc73:content/propositional-logic/syntax-and-semantics/valuations-sat.tex:1', 'side': 'after', 'missing_path': 'english/corrected-115e277/content/propositional-logic/syntax-and-semantics/valuations-sat.tex'}; SHA-256 79e46c1cba7750e9f8e37e349877025c9ee1c621def2918a9fae3c3853e40e25. The exact chronological hunk reconstruction supplies the missing English text without modifying the sources. The native formulas, labels and references were compared in the recorded hunk review; the original checker functions were additionally executed against these recovered strings. Expanded comparison: 0 literal math discrepancies, structure OK, brace balance OK, 0 new detector Latin runs. Every remaining discrepancy has its individual explanation in this same unit record. No parser exception is treated as an OK result."	ba6ee4c43d37621e7b8bd059cb4b2ed7aa6470b1db411051adee0470548ec364	2026-11-30T01:39:14.494676+00:00	1
 zh	content/second-order-logic/metatheory/compactness.tex	"math	8 strings moved differently from the English: $!A^{\ge k} \in \Gamma$ | $!A^{\ge n} \in \Gamma$ | $!A^{\ge n}\in\Gamma_0$ | $k$ | $k=1$ | $k\ge1$ | $n$ | $n>k$
 struct	OK (input already differed from the English; compared as changes)
 braces	OK

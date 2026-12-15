@@ -18,7 +18,7 @@
 的阶乘。当然，我们不能用这种方式定义项~$\fn{Fac}$，因为等式右边出现了
 $\fn{Fac}$ 自身。lambda 演算不包含这种涉及自指的递归定义。例如，定义
 \[
-\fn{Mult} \ident \lambd[ab][b (\fn{Add}\, a) \num0]
+\fn{Mult} \ident \lambd[ab][a (\fn{Add}\, b) \num0]
 \]
 时，右边只含有已经定义过的项，例如~$\fn{Add}$。总可以用~$\fn{Add}$ 的
 定义项替换它，从而把~$\fn{Mult}$ 写成纯 lambda 项。若~$\fn{Add}$ 本身还
