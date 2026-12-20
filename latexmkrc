@@ -1,14 +1,12 @@
-# Engine for 简体中文; give the engine explicitly in content subdirectories.
+# latexmk 的设置，用于完整版、教材以及各部分、章、节
 $pdf_mode = 5;
 
-# BEGIN OLP COVERAGE PREFLIGHT
-# A clone needs Python 3.11+ and the unchanged upstream beside locale/<langid>.
-if (-e 'tools/update_coverage.py' && -e '../../sty/open-logic.sty') {
-  my $olp_coverage_python = $ENV{'PYTHON'} || 'python3';
-  system($olp_coverage_python, 'tools/update_coverage.py', '--upstream', '../..') == 0
-    or die "Open Logic coverage preflight failed; no build was started.\n";
-}
-# END OLP COVERAGE PREFLIGHT
-
-# Keep source filenames; identify this language on every output.
+# 在 PDF 文件名中加上语言代码：open-logic-complete-zh.pdf
 $jobname = '%A-zh';
+
+# 教材的术语表
+add_cus_dep('glo','gls',0,'olgloss');
+sub olgloss {
+  my ($base)=@_;
+  return system('makeindex','-s',"$base.ist",'-t',"$base.glg",'-o',"$base.gls","$base.glo");
+}

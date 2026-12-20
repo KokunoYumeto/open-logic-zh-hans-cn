@@ -1,0 +1,15 @@
+% 中文字体（XeLaTeX 与 xeCJK）。没有 Noto 字体时使用 TeX 发行版自带的 Fandol 字体。
+\usepackage[no-math]{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}
+\usepackage{xeCJK}
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
+  \setCJKsansfont{Noto Sans CJK SC}[ItalicFont={Noto Sans CJK SC}]
+  \setCJKmonofont{Noto Sans CJK SC}[ItalicFont={Noto Sans CJK SC}]
+}{%
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+  \setCJKmonofont{FandolHei-Regular.otf}
+}

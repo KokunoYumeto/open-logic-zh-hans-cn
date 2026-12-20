@@ -1,16 +1,25 @@
 cff-version: 1.2.0
-message: "引用本译本时，请同时注明 Open Logic Project 原作、锁定提交和本版本标签 ZH-OLP-PUB-0011-a699128f。"
-title: "《开放逻辑文本》完整大陆简体中文版（722/722 单元完整读本）"
-type: book
-version: "ZH-OLP-PUB-0011-a699128f"
+message: "引用本译本时，请注明作者为 Open Logic Project，并说明所用版本。"
+title: "《开放逻辑文本》简体中文版"
+type: software
 authors:
   - name: "Open Logic Project"
-translators:
-  - name: "AI typesetting & translation"
 repository-code: "https://github.com/KokunoYumeto/open-logic-zh-hans-cn"
-url: "https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/tag/ZH-OLP-PUB-0011-a699128f"
 license: CC-BY-4.0
 abstract: >-
-  本版收录 Open Logic Project 在提交 a699128f 的全部 722 个内容单元。
-  中文翻译与排版由人工智能生成，尚未经人工中文审校。上游仍在审议的更正
-  逐条列于 PROPOSED_CORRECTIONS_CARRIED.tsv。
+  Open Logic Text 的简体中文译本，采用 OpenLogic 本地化版本的目录结构。翻译、修订与排版均由人工智能完成，未经人工审校。
+preferred-citation:
+  type: book
+  title: "《开放逻辑文本》简体中文版"
+  authors:
+    - name: "Open Logic Project"
+  translators:
+    - name: "OpenAI Codex, GPT-5.6 Sol (Ultra)"
+  year: 2026
+  url: "https://github.com/KokunoYumeto/open-logic-zh-hans-cn"
+references:
+  - type: book
+    title: "Open Logic Text"
+    authors:
+      - name: "Open Logic Project"
+    url: "https://openlogicproject.org/"

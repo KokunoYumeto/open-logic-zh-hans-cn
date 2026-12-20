@@ -15,33 +15,17 @@
 % babel language name of your translation
 \newcommand*{\ollangid}{zh}
 \newcommand*{\ollanguage}{english}
-
+% cleveref has no names for English. They are in open-logic-locale.sty.
 \newcommand*{\olreferencelanguage}{english}
-\input{\olpath/locale/\ollangid/open-logic-layout-preamble.tex}
-\input{\olpath/locale/\ollangid/open-logic-jobname.sty}
+
+\input{\olpath/locale/\ollangid/open-logic-fonts.tex}
 \input{\olpath/sty/open-logic.sty}
-\input{\olpath/locale/\ollangid/open-logic-page-layout.sty}
 \input{\olpath/sty/open-logic-debug.sty}
 
 
 \def\thechapter{\theolchapter}
 
 \pagestyle{openlogic}
-
-% SPDX-License-Identifier: MIT (standalone setup)
-% Write the actual source name in the standalone section link.
-\edef\olfilename{\oljobname.tex}
-\ifdefstring{\oljobname}{basics}{\def\olfilebase{content/sets-functions-relations/sets/}}{}
-\newif\ifLocalPhotoUsed
-\NewCommandCopy\LocalPhotoList\photocredits
-\AddToHook{begindocument/end}{%
-  \NewCommandCopy\LocalActualPhoto\olphoto
-  \renewcommand*\olphoto{\global\LocalPhotoUsedtrue\LocalActualPhoto}}
-\renewcommand*\photocredits{\ifLocalPhotoUsed\LocalPhotoList\fi}
-\NewCommandCopy\LocalActualBiblio\thebibliography
-\renewcommand*\thebibliography[1]{%
-  \ifstrequal{#1}{0}{\let\bibsection\relax}{}%
-  \LocalActualBiblio{#1}}
 
 \begin{document}
 

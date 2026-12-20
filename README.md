@@ -1,64 +1,42 @@
-# Open Logic — 简体中文
+# 《开放逻辑文本》简体中文版
 
-本版收录全部 722 个单元。见[上游审议中的更正](PROPOSED_CORRECTIONS_CARRIED.tsv)。
+本仓库是 [Open Logic Text](https://openlogicproject.org/) 的简体中文译本。原书是一部可自由使用的模块化逻辑学教材，面向已修过形式逻辑入门课程的学生。内容包括：集合、关系与函数；命题逻辑与一阶逻辑；模型论；可计算性；图灵机；不完备性；二阶逻辑；Lambda 演算；多值逻辑、模态逻辑、直觉主义逻辑与反事实条件句；证明论；集合论；证明方法；以及逻辑学史。
 
-中文翻译、英文术语括注和排版由人工智能生成，尚未经人工中文审校。GPT-6.0 Astra (ChatGPT Pro mode) 负责 2026 年 11 月的原文更新；GPT-6 Astra (ChatGPT Pro mode) 负责 2026 年 12 月的本地化迁移及本次同步。Claude Opus 5.5 (Anthropic) at effort max 负责 11 月更新的整合与检查，并编译和发布了 26.12 版本。
+**[下载完整版（PDF）](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/latest/download/open-logic-complete-zh.pdf)**
 
-## 编译与更正
+## 编译
 
-请检出英文原文提交 `a699128f`，再将此仓库克隆到 OpenLogic 的 locale/zh 目录中。以下命令编译完整文本、调试版本和一个章节。请对 content/ 中的文件提交更正请求。术语见 TERMS.tsv；也可以提交问题，说明“术语 X 应译为 Y”。
-
-```sh
-latexmk open-logic-complete
-latexmk open-logic-debug
-cd content/sets-functions-relations/sets
-latexmk -xelatex sets
-latexmk -xelatex basics
-```
-
-
-# Open Logic — Simplified Chinese
-
-The Chinese translation, English term glosses and typesetting were produced by AI. There has been no human Chinese review. GPT-6.0 Astra (ChatGPT Pro mode) applied the November English revisions. GPT-6 Astra (ChatGPT Pro mode) prepared the December layout migration and carried out this synchronization. Claude Opus 5.5 (Anthropic) at effort max integrated and checked the November update and built and published the 26.12 edition.
-
-Check out upstream OpenLogic at `a699128f`, then clone this repository as `OpenLogic/locale/zh`. Start the following commands in `locale/zh`. The root `latexmkrc` selects xelatex; a command started in a content subdirectory names its engine explicitly. Install TeX Live with the packages and fonts in BUILD.md.
+本仓库采用 OpenLogic 本地化版本的目录结构（[LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)）：把它克隆为 OpenLogic 仓库中的 `locale/zh`。需要较新的 TeX 发行版，包括 XeLaTeX、xeCJK 与 latexmk。`latexmkrc` 选定 XeLaTeX，并在 PDF 文件名中加上 `-zh`。中文字体使用 Noto Serif CJK SC 与 Noto Sans CJK SC；若未安装，则使用 TeX 发行版自带的 Fandol 字体。
 
 ```sh
+git clone https://github.com/OpenLogicProject/OpenLogic
+cd OpenLogic/assets
+git clone https://github.com/OpenLogicProject/photos
+git clone https://github.com/OpenLogicProject/portraits
+cd ../locale
+git clone https://github.com/KokunoYumeto/open-logic-zh-hans-cn zh
+cd zh
 latexmk open-logic-complete
-latexmk open-logic-debug
-cd content/sets-functions-relations/sets
-latexmk -xelatex sets
-latexmk -xelatex basics
+cd content/first-order-logic/completeness
+latexmk -r ../../../latexmkrc completeness
 ```
 
-Use the corresponding filename for any part, chapter, or standalone section. The files in `include/` are templates loaded by content files.
+最后两行单独编译一章。节与部分的编译方法相同。
 
-Send a pull request changing a file under `content/`. For a terminology correction, consult `TERMS.tsv`, identify the token and its `set_in` location, and open an issue saying “term X should be translated as Y”. `STATUS.tsv` records the source revision and hashes. The English files come from `a699128f`. See [the carried corrections](PROPOSED_CORRECTIONS_CARRIED.tsv) for differences still under upstream review.
+*In English:* this repository has the layout of an OpenLogic localization. Clone it as `locale/zh` of an OpenLogic checkout and run `latexmk` (XeLaTeX) as above, on the complete text or on any section, chapter or part. It compiles with the version of OpenLogic that uses `cleveref` and with the one that uses `zref-clever`. Corrections are welcome as pull requests to the files in `content/`, or as remarks on a term (“X should be translated as Y”) in an issue. This text still contains corrections of ours that the English text does not have yet (pull requests 470 to 484 and others). They are being taken out; [list](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/blob/archive/edition-2026-12/PROPOSED_CORRECTIONS_CARRIED.tsv).
 
-The original credits and licenses remain in this repository. This migration and its added documentation are AI-produced by GPT-6 Astra (ChatGPT Pro mode). No human review is claimed.
+## 更正
 
-## Provenance and earlier instructions
+正文的更正请以 *pull request* 的形式提交，修改 `content/` 中的文件。若认为某个术语应另作翻译，请提交 *issue*，说明“X 应译为 Y”。术语见 `open-logic-config.sty` 与 [TERMS.tsv](TERMS.tsv)。
 
-The supplied release instructions and credits are preserved byte for byte:
+译文目前仍含有我们向英文原文提出、而原文尚未采纳的更正（*pull request* 470–484 等）。这些更正正在从译文中移出；[清单](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/blob/archive/edition-2026-12/PROPOSED_CORRECTIONS_CARRIED.tsv)保存在存档分支中。
 
-- [README.md](edition/README.original.md)
+## 致谢与许可
 
-The commands above use the current common layout. Historical release and packaging commands remain in those linked originals.
+原书由 [Open Logic Project](https://openlogicproject.org/) 及其贡献者撰写。各部分的来源见 `content/` 中的文件。
 
-[Contribution guide](CONTRIBUTING.md) · [Terminology](TERMS.tsv) · [Source status](STATUS.tsv) · [Exact migration record](README_MIGRATION.json)
+翻译、修订与排版均由人工智能完成（KokunoYumeto 译丛），未经人工审校。翻译：OpenAI Codex，GPT-5.6 Sol（Ultra）。依 2026 年 11 月与 12 月的英文原文更新：GPT-6.0 Astra 与 GPT-6 Astra（ChatGPT Pro 模式）。目前的目录结构：Claude Opus 5.5（Anthropic，effort max）。此前的各版本及其说明和记录保存在 [archive/edition-2026-12](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/tree/archive/edition-2026-12) 分支和[发布页](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases)。
 
-[Published editions](EDITIONS.tsv)
+本书依[知识共享署名 4.0 国际许可协议](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)发布。[照片](https://github.com/OpenLogicProject/photos)另有各自的使用条件，见书末的图片来源。
 
-[CITATION.cff](CITATION.cff) · [LICENSE.md](LICENSE.md)
-
-[Earlier migrated README, preserved exactly](edition/README.before-instruction-migration.md)
-
-This documentation was finalized by GPT-6 Astra (ChatGPT Pro mode). AI-produced; no human review is claimed. New documentation: CC BY 4.0.
-
-
-## 输出文件 / Output filenames
-
-- `open-logic-complete-zh.pdf`
-- `open-logic-debug-zh.pdf`
-
-The source filenames stay unchanged. `latexmk` writes `<source>-zh.pdf`, including commands run in `content/`. The matching auxiliary files use the same suffix. Each driver supplies its original basename as `\oljobname`, so the complete-text tags are loaded.
+[其他语言的译本](https://kokunoyumeto.github.io/OpenLogic-translations/)

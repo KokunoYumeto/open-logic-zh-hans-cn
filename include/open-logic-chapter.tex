@@ -15,53 +15,16 @@
 % babel language name of your translation
 \newcommand*{\ollangid}{zh}
 \newcommand*{\ollanguage}{english}
-
+% cleveref has no names for English. They are in open-logic-locale.sty.
 \newcommand*{\olreferencelanguage}{english}
-\input{\olpath/locale/\ollangid/open-logic-layout-preamble.tex}
-\input{\olpath/locale/\ollangid/open-logic-jobname.sty}
+
+\input{\olpath/locale/\ollangid/open-logic-fonts.tex}
 \input{\olpath/sty/open-logic.sty}
-\input{\olpath/locale/\ollangid/open-logic-page-layout.sty}
 \input{\olpath/sty/open-logic-debug.sty}
 
 \def\thechapter{\theolchapter}
 
 \pagestyle{openlogic}
-
-% SPDX-License-Identifier: MIT (standalone setup)
-% Write the actual source name in the standalone section link.
-\edef\olfilename{\oljobname.tex}
-\ifdefstring{\oljobname}{sets}{\def\olfilebase{content/sets-functions-relations/sets/}}{}
-\newif\ifLocalPhotoUsed
-\NewCommandCopy\LocalPhotoList\photocredits
-\AddToHook{begindocument/end}{%
-  \NewCommandCopy\LocalActualPhoto\olphoto
-  \renewcommand*\olphoto{\global\LocalPhotoUsedtrue\LocalActualPhoto}}
-\renewcommand*\photocredits{\ifLocalPhotoUsed\LocalPhotoList\fi}
-\NewCommandCopy\LocalActualBiblio\thebibliography
-\renewcommand*\thebibliography[1]{%
-  \ifstrequal{#1}{0}{\let\bibsection\relax}{}%
-  \LocalActualBiblio{#1}}
-\NewCommandCopy\LocalStandaloneChapter\olchapter
-\RenewDocumentCommand\olchapter{o m m m}{%
-  \olchapterid[zh]{#2}{#3}%
-  \IfNoValueTF{#1}{\LocalStandaloneChapter{#2}{#3}{#4}}%
-                  {\LocalStandaloneChapter[#1]{#2}{#3}{#4}}}
-
-% Keep the two reviewed standalone sets source strips with their headings.
-% New code MIT; imported content and the existing strip remain unchanged.
-\AddToHook{begindocument/end}[olp-zh-sets-source-panels]{%
- \ifdefstring{\oljobname}{sets}{%
-  \NewCommandCopy\OLPZhSetsOriginalSectionHook\sechook
-  \renewcommand*\sechook{%
-   \ifboolexpr{test {\ifdefstring{\theolpart}{sfr}} and
-    test {\ifdefstring{\theolchapter}{set}} and
-    (test {\ifdefstring{\theolsection}{imp}} or
-     test {\ifdefstring{\theolsection}{rus}})}{%
-      \typeout{OLP-ZH-SETS-SOURCE-KEEP sfr/set/\theolsection\space reserve=10 page=\thepage}%
-      \Needspace{10\baselineskip}}{}%
-   \OLPZhSetsOriginalSectionHook}%
- }{}%
-}
 
 \begin{document}
 
