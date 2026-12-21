@@ -33,13 +33,13 @@
   \item 设~\Ax{D} 在~$\mModel{F}=\tuple{W,R}$ 中有效，即
     $\mModel{F}\Entails\Box p\lif\Diamond p$。任取模型
     $\mModel{M}=\tuple{W,R,V}$；它基于~$\mModel{F}$。再任取~$w\in W$。须证明存在~$v$ 使
-    $Rwv$。反设不存在这样的~$v$，则对任意~$!A$（包括~$p$）都有
-    $\mSat{M}{\Box !A}[w]$ 且~$\mSat/{M}{\Diamond !A}[w]$。于是
+    $Rwv$。反设不然，则对任意~$!A$（包括~$p$）都有
+    $\mSat{M}{\Box !A}$ 且~$\mSat/{M}{\Diamond !A}[w]$。于是
     $\mSat/{M}{\Box p\lif\Diamond p}[w]$，这与
     $\mModel{F}\Entails\Box p\lif\Diamond p$ 矛盾。
   \item 设~\Ax{T} 在~$\mModel{F}$ 中有效，即
     $\mModel{F}\Entails\Box p\lif p$。任取世界~$w\in W$；须证明
-    $Rww$。定义~$V$，使~$u\in V(p)$ 当且仅当~$Rwu$（对异于~$p$ 的
+    $Rww$。令~$u\in V(p)$ 当且仅当~$Rwu$（对异于~$p$ 的
     $q$，$V(q)$ 任意，例如令~$V(q)=\emptyset$）。令
     $\mModel{M}=\tuple{W,R,V}$。按构造，对每个满足~$Rwu$ 的~$u$ 都有
     $\mSat{M}{p}[u]$，所以~$\mSat{M}{\Box p}[w]$。由假设，
@@ -47,20 +47,20 @@
     定义，这只有在~$Rww$ 时才可能。
   \item 用逆否法。设~$\mModel{F}$ 不对称；证明~\Ax{B}，即
     $p\lif\Box\Diamond p$，在~$\mModel{F}=\tuple{W,R}$ 中无效。
-    因为~$\mModel{F}$ 不对称，存在~$u,v\in W$，使~$Ruv$ 成立而~$Rvu$
-    不成立。定义~$V$，使~$w\in V(p)$ 当且仅当~$Rvw$ 不成立（其他值任意），
+    因为~$\mModel{F}$ 不对称，存在~$u$、$v\in W$，使~$Ruv$ 成立而~$Rvu$
+    不成立。定义~$V$，使~$w\in V(p)$ 当且仅当~$Rvw$ 不成立（其他情况下~$V$ 任意），
     并令~$\mModel{M}=\tuple{W,R,V}$。按~$V$ 的定义，对所有满足~$Rvw$
     不成立的~$w$ 都有~$\mSat{M}{p}[w]$；特别地，由~$Rvu$ 不成立可得
     $\mSat{M}{p}[u]$。又因为~$Rvw$ 当且仅当~$w\notin V(p)$，不存在同时
     满足~$Rvw$ 与~$\mSat{M}{p}[w]$ 的~$w$，所以
     $\mSat/{M}{\Diamond p}[v]$。由~$Ruv$ 还有
     $\mSat/{M}{\Box\Diamond p}[u]$。于是
-    $\mSat/{M}{p\lif\Box\Diamond p}[u]$，故~\Ax{B} 在~$\mModel{F}$
+    $\mSat/{M}{p\lif\Box\Diamond p}[u]$，故~$\Ax{B}$ 在~$\mModel{F}$
     中无效。
   \item 设~\Ax{4} 在~$\mModel{F}=\tuple{W,R}$ 中有效，即
     $\mModel{F}\Entails\Box p\lif\Box\Box p$。任取满足~$Ruv$ 与~$Rvw$
-    的世界~$u,v,w\in W$；须证明~$Ruw$。定义~$V$，使~$z\in V(p)$
-    当且仅当~$Ruz$（其他值任意），并令~$\mModel{M}=\tuple{W,R,V}$。
+    的世界~$u$、$v$、$w\in W$；须证明~$Ruw$。定义~$V$，使~$z\in V(p)$
+    当且仅当~$Ruz$（其他情况下~$V$ 任意），并令~$\mModel{M}=\tuple{W,R,V}$。
     按~$V$ 的定义，对所有满足~$Ruz$ 的~$z$ 都有~$\mSat{M}{p}[z]$，
     所以~$\mSat{M}{\Box p}[u]$。由假设，\Ax{4} 即
     $\Box p\lif\Box\Box p$ 在~$u$ 处为真，故
@@ -69,7 +69,7 @@
   \item 仍用逆否法。设框架~$\mModel{F}=\tuple{W,R}$ 不是欧几里得（euclidean）的；
     证明它使~\Ax{5} 失败，即
     $\mModel{F}\Entails/\Diamond p\lif\Box\Diamond p$。设存在世界
-    $u,v,w\in W$，使~$Rwu$ 与~$Rwv$ 成立而~$Ruv$ 不成立。定义~$V$，
+    $u$、$v$、$w\in W$，使~$Rwu$ 与~$Rwv$ 成立而~$Ruv$ 不成立。定义~$V$，
     使对每个世界~$z$，$z\in V(p)$ 当且仅当~$Ruz$ \emph{不}成立。
     令~$\mModel{M}=\tuple{W,R,V}$。由假设有~$\mSat{M}{p}[v]$，再由
     $Rwv$ 得~$\mSat{M}{\Diamond p}[w]$。但是，不存在同时满足~$Ruy$ 与

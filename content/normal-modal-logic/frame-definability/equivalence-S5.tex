@@ -68,7 +68,7 @@ $\Diamond$ 对应可能性：若~$!A$ 在\emph{每个}世界处为真，则~$\Bo
   \begin{enumerate}
   \item $w\in[w]$；
   \item $R$ 在每个等价类~$[w]$ 上都是全关系；
-  \item 全部等价类把~$W$ 划分为两两不交且并集为~$W$ 的子集。
+  \item 全部等价类把~$W$ 划分为两两互斥且共同穷尽的子集。
   \end{enumerate}
 \end{prop}
 
@@ -83,13 +83,13 @@ $\Diamond$ 对应可能性：若~$!A$ 在\emph{每个}世界处为真，则~$\Bo
   等价关系的框架中有效，它就在所有全关系框架中有效。反方向用逆否法。设
   !!a{formula}~$!B$ 在模型~$\mModel{M}=\tuple{W,R,V}$ 的世界~$w$ 处
   失败；该模型基于框架~$\tuple{W,R}$，且~$R$ 是~$W$ 上的等价关系。因此
-  $\mSat/{M}{!B}[w]$。如下定义模型~$\mModel{M'}=\tuple{W',R',V'}$：
+  $\mSat/{M}{!B}[w]$。如下定义模型~$\mModel{M}'=\tuple{W',R',V'}$：
   \begin{enumerate}
   \item $W'=[w]$；
   \item $R'$ 是~$W'$ 上的全关系；
   \item $V'(p)=V(p)\cap W'$。
   \end{enumerate}
-  （因此，\olref{fig:partition} 中的阴影区域表示~$\mModel{M'}$ 的世界集
+  （因此，\olref{fig:partition} 中的阴影区域表示~$\mModel{M}'$ 的世界集
   $W'$。）容易看出，$R$ 与~$R'$ 在~$W'$ 上一致。然后对!!{formula}作归纳
   可证：对每个~$!A$ 和所有~$w'\in W'$，$\mSat{M'}{!A}[w']$ 当且仅当
   $\mSat{M}{!A}[w']$（因为~$W'\subseteq W$，这一比较是有意义的）。特别地，

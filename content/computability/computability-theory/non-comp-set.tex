@@ -14,14 +14,14 @@
 的结果表明，一般而言并不成立。
 
 \begin{thm}\ollabel{thm:K-0}
-令 $K_0=\Setabs{\tuple{e,x}}{\cfind{e}(x)\fdefined}$。则 $K_0$ 可计算
+令 $K_0$ 为集合 $\Setabs{\tuple{e,x}}{\cfind{e}(x)\fdefined}$。则 $K_0$ 可计算
 枚举，但不可计算。
 \end{thm}
 
 \begin{proof}
 为说明 $K_0$ 可计算枚举，注意它是下列函数~$f$ 的定义域：
 \[
-f(z)=\umin{y}{(z=\tuple{(z)_0,(z)_1}\land T((z)_0,(z)_1,y))}.
+f(z)=\umin{y}{(\len{z} = 2 \land T((z)_0,(z)_1,y))}.
 \]
 事实上，若 $\cfind{e}(x)$ 有定义，则 $f(\tuple{e,x})$ 会找到一列停机
 计算记录；若 $\cfind{e}(x)$ 无定义，则 $f(\tuple{e,x})$ 也无定义；若
@@ -33,7 +33,7 @@ $K_0$ 不可计算这一事实，正是停机问题的不可判定性
 
 集合 $K_0$ 由所有满足 $\cfind{e}(x)\fdefined$ 的有序对
 $\tuple{e,x}$ 构成；也就是说，$\tuple{e,x}\in K_0$ 当且仅当
-$\cfind{e}$ 在输入~$x$ 上有定义（即停机）。因此，$K_0$ 也称为
+$\cfind{e}$ 在输入~$x$ 上有定义（即停机）。因此，它也称为
 “停机集”（halting set）。集合 $K=\Setabs{e}{\cfind{e}(e)\fdefined}$ 称为
 “自停机集”（self-halting set），经常用作典范的不可判定集合。
 

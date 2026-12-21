@@ -18,7 +18,7 @@
   \iftag{prvBox}{\Ax{T}$\Box$}{}%
   \iftag{notprvBox,notprvDiamond}{}{ 与 }%
   \iftag{prvDiamond}{\Ax{T}$\Diamond$}{}
-  对自反模型可靠。
+  \iftag{notprvBox,notprvDiamond}{对}{对}自反模型可靠。
 \end{prop}
 
 \begin{proof}
@@ -31,7 +31,7 @@
     $\mSat{M}{\Gamma}[f]$；特别地，$\mSat{M}{\Box
       !B}[f(\sigma)]$。由于 $R$ 自反，有
     $Rf(\sigma)f(\sigma)$。因此 $\mSat{M}{!B}[f(\sigma)]$；也就是说，
-    $\mModel{M}$ 相对于~$f$ 满足 $\sFmla{\True}{!B}[\sigma]$。}}{}
+    $\mModel{M}, f$ 满足 $\sFmla{\True}{!B}[\sigma]$。}}{}
 \tagitem{prvDiamond}{对
   $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$:
   应用 T$\Diamond$ 扩展分支。
@@ -40,7 +40,7 @@
     $\mSat{M}{\Gamma}[f]$；特别地，$\mSat/{M}{\Diamond
       !B}[f(\sigma)]$。由于 $R$ 自反，有
     $Rf(\sigma)f(\sigma)$。因此 $\mSat/{M}{!B}[f(\sigma)]$；也就是说，
-    $\mModel{M}$ 相对于~$f$ 满足 $\sFmla{\False}{!B}[\sigma]$。}}{}
+    $\mModel{M}, f$ 满足 $\sFmla{\False}{!B}[\sigma]$。}}{}
 \end{tagenumerate}
 \end{proof}
 
@@ -55,7 +55,7 @@
   \iftag{prvBox}{\Ax{D}$\Box$}{}%
   \iftag{notprvBox,notprvDiamond}{}{ 与 }%
   \iftag{prvDiamond}{\Ax{D}$\Diamond$}{}
-  对串行模型可靠。
+  \iftag{notprvBox,notprvDiamond}{对}{对}串行模型可靠。
 \end{prop}
 
 \begin{proof}
@@ -68,7 +68,7 @@
     $\mSat{M}{\Gamma}[f]$；特别地，
     $\mSat{M}{\Box !B}[f(\sigma)]$。由于 $R$ 串行，存在 $w\in W$，
     使 $Rf(\sigma)w$。于是 $\mSat{M}{!B}[w]$，从而
-    $\mSat{M}{\Diamond !B}[f(\sigma)]$。所以 $\mModel{M}$ 相对于~$f$
+    $\mSat{M}{\Diamond !B}[f(\sigma)]$。所以 $\mModel{M}, f$
     满足 $\sFmla{\True}{\Diamond!B}[\sigma]$。}}{}
 \tagitem{prvDiamond}{对
   $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$:
@@ -78,7 +78,7 @@
     $\mSat{M}{\Gamma}[f]$；特别地，
     $\mSat/{M}{\Diamond !B}[f(\sigma)]$。由于 $R$ 串行，存在 $w\in W$，
     使 $Rf(\sigma)w$。于是 $\mSat/{M}{!B}[w]$，从而
-    $\mSat/{M}{\Box !B}[f(\sigma)]$。所以 $\mModel{M}$ 相对于~$f$
+    $\mSat/{M}{\Box !B}[f(\sigma)]$。所以 $\mModel{M}, f$
     满足 $\sFmla{\False}{\Box!B}[\sigma]$。}}{}
 \end{tagenumerate}
 \end{proof}
@@ -94,7 +94,7 @@
   \iftag{prvBox}{\Ax{B}$\Box$}{}%
   \iftag{notprvBox,notprvDiamond}{}{ 与 }%
   \iftag{prvDiamond}{\Ax{B}$\Diamond$}{}
-  对对称模型可靠。
+  \iftag{notprvBox,notprvDiamond}{对}{对}对称模型可靠。
 \end{prop}
 
 \begin{proof}
@@ -109,7 +109,7 @@
     $\mModel{M}$ 中的解释，可知 $Rf(\sigma)f(\sigma.n)$。又因 $R$ 对称，
     $Rf(\sigma.n)f(\sigma)$。由
     $\mSat{M}{\Box !B}[f(\sigma.n)]$，得
-    $\mSat{M}{!B}[f(\sigma)]$。因此 $\mModel{M}$ 相对于~$f$ 满足
+    $\mSat{M}{!B}[f(\sigma)]$。因此 $\mModel{M}, f$ 满足
     $\sFmla{\True}{!B}[\sigma]$。}}{}
 \tagitem{prvDiamond}{对
   $\sFmla{\False}{\Diamond !B}[\sigma.n] \in \Gamma$:
@@ -121,7 +121,7 @@
     $\mModel{M}$ 中的解释，可知 $Rf(\sigma)f(\sigma.n)$。又因 $R$ 对称，
     $Rf(\sigma.n)f(\sigma)$。由
     $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$，得
-    $\mSat/{M}{!B}[f(\sigma)]$。因此 $\mModel{M}$ 相对于~$f$ 满足
+    $\mSat/{M}{!B}[f(\sigma)]$。因此 $\mModel{M}, f$ 满足
     $\sFmla{\False}{!B}[\sigma]$。}}{}
 \end{tagenumerate}
 \end{proof}
@@ -137,7 +137,7 @@
   \iftag{prvBox}{\Ax{4}$\Box$}{}%
   \iftag{notprvBox,notprvDiamond}{}{ 与 }%
   \iftag{prvDiamond}{\Ax{4}$\Diamond$}{}
-  对传递模型可靠。
+  \iftag{notprvBox,notprvDiamond}{对}{对}传递模型可靠。
 \end{prop}
 
 \begin{proof}
@@ -153,7 +153,7 @@
     $Rf(\sigma)f(\sigma.n)$。任取满足 $Rf(\sigma.n)w$ 的世界~$w$。
     由 $R$ 的传递性，$Rf(\sigma)w$。再由
     $\mSat{M}{\Box !B}[f(\sigma)]$，得 $\mSat{M}{!B}[w]$。因此
-    $\mSat{M}{\Box !B}[f(\sigma.n)]$，从而 $\mModel{M}$ 相对于~$f$
+    $\mSat{M}{\Box !B}[f(\sigma.n)]$，从而 $\mModel{M}, f$
     满足 $\sFmla{\True}{\Box !B}[\sigma.n]$。}}{}
 \tagitem{prvDiamond}{对
   $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$:
@@ -167,7 +167,7 @@
     由 $R$ 的传递性，$Rf(\sigma)w$。再由
     $\mSat/{M}{\Diamond !B}[f(\sigma)]$，得
     $\mSat/{M}{!B}[w]$。因此
-    $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$，从而 $\mModel{M}$ 相对于~$f$
+    $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$，从而 $\mModel{M}, f$
     满足 $\sFmla{\False}{\Diamond !B}[\sigma.n]$。}}{}
 \end{tagenumerate}
 \end{proof}
@@ -183,7 +183,7 @@
   \iftag{prvBox}{\Ax{4r}$\Box$}{}%
   \iftag{notprvBox,notprvDiamond}{}{ 与 }%
   \iftag{prvDiamond}{\Ax{4r}$\Diamond$}{}
-  对欧几里得模型可靠。
+  \iftag{notprvBox,notprvDiamond}{对}{对}欧几里得模型可靠。
 \end{prop}
 
 \begin{proof}
@@ -198,14 +198,14 @@
     $\mModel{M}$ 中的解释，可知 $Rf(\sigma)f(\sigma.n)$。任取满足
     $Rf(\sigma)w$ 的世界~$w$。由 $R$ 的欧几里得性，
     $Rf(\sigma.n)w$。再由
-    $\mSat{M}{\Box !B}[f(\sigma.n)]$，得 $\mSat{M}{!B}[w]$。因此
-    $\mSat{M}{\Box !B}[f(\sigma)]$，从而 $\mModel{M}$ 相对于~$f$
+    $\mSat{M}{\Box !B}[f(\sigma).n]$，得 $\mSat{M}{!B}[w]$。因此
+    $\mSat{M}{\Box !B}[f(\sigma)]$，从而 $\mModel{M}, f$
     满足 $\sFmla{\True}{\Box !B}[\sigma]$。}}{}
 \tagitem{prvDiamond}{对
   $\sFmla{\False}{\Diamond !B}[\sigma.n] \in \Gamma$:
   应用 4r$\Diamond$ 扩展分支。
   \iftag{probDiamond}{习题。}{这会在分支上产生新的!!{signed
-      formula}~$\sFmla{\False}{\Diamond!B}[\sigma]$。设
+      formula}~$\sFmla{\True}{\Box!B}[\sigma]$。设
     $\mSat{M}{\Gamma}[f]$；特别地，
     $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$。由于 $f$ 是该分支前缀在
     $\mModel{M}$ 中的解释，可知 $Rf(\sigma)f(\sigma.n)$。任取满足
@@ -213,7 +213,7 @@
     $Rf(\sigma.n)w$。再由
     $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$，得
     $\mSat/{M}{!B}[w]$。因此
-    $\mSat/{M}{\Diamond !B}[f(\sigma)]$，从而 $\mModel{M}$ 相对于~$f$
+    $\mSat/{M}{\Diamond !B}[f(\sigma)]$，从而 $\mModel{M}, f$
     满足 $\sFmla{\False}{\Diamond !B}[\sigma]$。}}{}
 \end{tagenumerate}
 \end{proof}

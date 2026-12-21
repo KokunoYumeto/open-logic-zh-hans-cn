@@ -25,8 +25,8 @@ $\ORProv_T(y)$。
 回忆，$\OProv[\Th{T}](y)$ 定义为
 $\lexists[x][\OPrf[\Th{T}](x,y)]$；其中~$\OPrf[\Th{T}](x,y)$ 表示
 如下可判定关系：$x$ 是~$\Th{T}$ 中一个!!a{derivation}的哥德尔数，而
-该推导所得!!{sentence}的哥德尔数是~$y$。$x$ 是哥德尔数为~$y$ 的句子的
-一个\emph{反驳}之哥德尔数，这一二元关系同样可判定。令~$\fn{not}(x)$ 为
+该推导所得!!{sentence}的哥德尔数是~$y$。在~$x$ 与~$y$ 之间，当~$x$ 是哥德尔数为~$y$ 的句子的
+一个\emph{反驳}之哥德尔数时成立的关系同样可判定。令~$\fn{not}(x)$ 为
 如下原始递归函数：若~$x$ 是公式~$!A$ 的编码，则~$\fn{not}(x)$ 是
 $\lnot !A$ 的编码。于是
 $\Refut[\Th{T}](x,y)$ 成立，当且仅当
@@ -41,14 +41,14 @@ $\Th{Q}\Proves
   \ORefut[\Th{T}](z,y))])].
 \]
 粗略地说，$\ORProv[\Th{T}](y)$ 表示“在~$\Th{T}$ 中有~$y$ 的证明，
-并且没有哥德尔数更小的~$y$ 的反驳”。假设~$\Th{T}$ 一致，则
+并且没有更短的~$y$ 的反驳”。假设~$\Th{T}$ 一致，则
 $\ORProv[\Th{T}](y)$ 与~$\OProv[\Th{T}](y)$ 对同样的数为真；但从
 $\Th{T}$ 中\emph{可证性}的角度看，两者性质不同，而我们现在已经知道真与
-可证之间确有差别。若~$\Th{T}$ \emph{不}一致，两者是否对同样的数为真就不再有保证，
-并且可能依赖于证明的编码。
+可证之间确有差别。若~$\Th{T}$ \emph{不}一致，则两者\emph{并不}对同样的数
+成立！{}
 （通常把~$\ORProv[\Th{T}](y)$ 读作“$y$ 是 Rosser 可证的”。但正如刚才
-所述，Rosser 可证性（Rosser provability）并不是什么特殊种类的可证性；在一个不一致理论中，一个
-!!{sentence}可能可证却不 Rosser 可证，所以这种读法可能引起误解。若要避免
+所述，Rosser 可证性（Rosser provability）并不是什么特殊种类的可证性；在不一致理论中，存在
+可证但不 Rosser 可证的!!{sentence}，所以这种读法可能引起误解。若要避免
 误解，也可以把它读作“$y$ 是 shmovable 的”。）
 
 由不动点引理，存在公式~$!R_\Th{T}$，使
@@ -61,23 +61,16 @@ $\Th{T}$ 一致，则~$\Th{T}$ 不!!{derive}~$!R_\Th{T}$，而且也不
 !!{derive}~$\lnot !R_\Th{T}$。换言之，这里不需要~$\omega$-一致性假设。
 
 先证明~$\Th{T}\Proves/ !R_{\Th{T}}$。反设它证明该句；于是存在从
-$\Th{T}$ 推出~$!R_{\Th{T}}$ 的!!a{derivation}。令~$n$ 为该推导的
+$T$ 推出~$!R_{\Th{T}}$ 的!!a{derivation}。令~$n$ 为该推导的
 哥德尔数。由于~$\OPrf[\Th{T}]$ 在~$\Th{Q}$ 中表示
 $\Prf[\Th{T}]$，有
 $\Th{Q}\Proves
-\OPrf[\Th{T}](\num n,\gn{!R_{\Th{T}}})$。此外，对每个~$k<n$，
+\OPrf[\Th{T}](\num{n},\gn{!R_{\Th{T}}})$。此外，对每个~$k<n$，
 $k$ 都不是~$\lnot !R_{\Th{T}}$ 的!!a{derivation}的哥德尔数，因为
 $\Th{T}$ 一致。所以对每个~$k<n$，
-\[
-\Th{Q}\Proves
-\lnot\ORefut[\Th{T}](\num k,\gn{!R_{\Th{T}}}).
-\]
+$\Th{Q}\Proves\lnot\ORefut[\Th{T}](\num{k},\gn{!R_{\Th{T}}})$。
 由\olref[req][min]{lem:less-nsucc}，
-\[
-\Th{Q}\Proves
-\lforall[z][(z<\num n\lif
-\lnot\ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))].
-\]
+$\Th{Q}\Proves\lforall[z][(z<\num{n}\lif\lnot\ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))]$。
 因此
 \[
 \Th{Q} \Proves \lexists[x][(\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}}) \land
@@ -94,10 +87,7 @@ $\Th{T}\Proves !R_{\Th{T}}$，所以~$\Th{T}$ 会不一致，与定理假设
 $\lnot !R_{\Th{T}}$ 的某个!!a{derivation}的哥德尔数。于是
 $\Refut[\Th{T}](n,\Gn{!R_{\Th{T}}})$ 成立；由于
 $\ORefut[\Th{T}]$ 在~$\Th{Q}$ 中表示~$\Refut[\Th{T}]$，
-\[
-\Th{Q}\Proves
-\ORefut[\Th{T}](\num n,\gn{!R_{\Th{T}}}).
-\]
+$\Th{Q}\Proves\ORefut[\Th{T}](\num{n},\gn{!R_{\Th{T}}})$。
 下面仍证明~$\Th{T}$ 会不一致，因为它还会!!{derive}~$!R_{\Th{T}}$。
 由于
 \begin{align*}
@@ -119,23 +109,18 @@ $\ORefut[\Th{T}]$ 在~$\Th{Q}$ 中表示~$\Refut[\Th{T}]$，
 下面作非形式化论证，只使用逻辑以及~$\Th{Q}$ !!{derive}的事实。
 任取~$x$，并设~$\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}})$。已经知道
 $\Th{T}\Proves/ !R_{\Th{T}}$，所以对每个~$k$，
-\[
-\Th{Q}\Proves
-\lnot\OPrf[\Th{T}](\num k,\gn{!R_{\Th{T}}}).
-\]
-于是对每个~$k$ 都有~$\eq/[x][\num k]$；特别地，（a）
-$\eq/[x][\num n]$。我们还有
-$\lnot(\eq[x][\num 0]\lor
-\eq[x][\num 1]\lor
+$\Th{Q}\Proves\lnot\OPrf[\Th{T}](\num{k},\gn{!R_{\Th{T}}})$。
+于是对每个~$k$ 都有~$\eq/[x][\num{k}]$；特别地，（a）
+$\eq/[x][\num{n}]$。我们还有
+$\lnot(\eq[x][\num{0}]\lor
+\eq[x][\num{1}]\lor
 \dots\lor
 \eq[x][\num{n-1}])$；由
-\olref[req][min]{lem:less-nsucc}得到（b）$\lnot(x<\num n)$。
-再由\olref[req][min]{lem:trichotomy}，$\num n<x$。结合
+\olref[req][min]{lem:less-nsucc}得到（b）$\lnot(x<\num{n})$。
+再由\olref[req][min]{lem:trichotomy}，$\num{n}<x$。结合
 $\Th{Q}\Proves
-\ORefut[\Th{T}](\num n,\gn{!R_{\Th{T}}})$，有
-\[
-\num n<x\land\ORefut[\Th{T}](\num n,\gn{!R_{\Th{T}}}),
-\]
+\ORefut[\Th{T}](\num{n},\gn{!R_{\Th{T}}})$，有
+$\num{n}<x\land\ORefut[\Th{T}](\num{n},\gn{!R_{\Th{T}}})$，
 从而
 $\lexists[z][(z<x\land
 \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))]$。由于~$x$ 任意，便得到所需的
@@ -147,12 +132,12 @@ $\lexists[z][(z<x\land
 \end{proof}
 
 \begin{prob}
-若自然数集~$A,B$ 之间不存在!!{decidable}集合~$X$，使
+若自然数集~$A$ 和~$B$ 之间不存在!!{decidable}集合~$X$，使
 $A\subseteq X$ 且~$B\subseteq\Complement{X}$，就称它们
-\emph{计算不可分离}；其中~$\Complement{X}=\Nat\setminus X$ 是~$X$
-的补集。设~$\Th{T}$ 是~$\Th{Q}$ 的一致、!!{axiomatizable}扩张。
+\emph{计算不可分离}；其中~$\Complement{X}$ 是~$X$ 的补集~$\Nat\setminus X$。
+设~$\Th{T}$ 是~$\Th{Q}$ 的一致、!!{axiomatizable}扩张。
 设~$A$ 是~$\Th{T}$ 中可证!!{sentence}的哥德尔数集，$B$ 是
-$\Th{T}$ 中可驳斥句子的哥德尔数集。证明~$A,B$ 计算不可分离。
+$\Th{T}$ 中可驳斥句子的哥德尔数集。证明~$A$ 和~$B$ 计算不可分离。
 \end{prob}
 
 \end{document}

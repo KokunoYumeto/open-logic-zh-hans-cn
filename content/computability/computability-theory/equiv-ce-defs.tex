@@ -45,12 +45,12 @@ $S$ 就是处处无定义（undefined）的部分可计算函数的值域。）�
 便得证。
 
 设 $S$ 是部分可计算函数 $\cfind{e}$ 的值域。若 $S$ 为空集，结论已经成立。
-否则任取 $a\in S$。由 Kleene 范式定理，可写成
+否则任取~$S$ 的任意元素 $a$。由 Kleene 范式定理，可写成
 \[
-\cfind{e}(x)\simeq U(\umin{s}{T(e,x,s)}).
+\cfind{e}(x) = U(\umin{s}{T(e,x,s)}).
 \]
-特别地，$\cfind{e}(x)$ 有定义且等于 $y$，当且仅当存在 $s$，使得
-$T(e,x,s)$ 且 $U(s)=y$。定义
+特别地，$\cfind{e}(x)\fdefined$ 且 $= y$，当且仅当存在 $s$，使得
+$T(e,x,s)$ 且 $U(s)=y$。定义 $f(z)$ 为
 \[
 f(z) = \begin{cases}
   U((z)_1) & \text{若 $T(e,(z)_0,(z)_1)$} \\
@@ -58,16 +58,16 @@ f(z) = \begin{cases}
 \end{cases}
 \]
 因为 $T$ 和 $U$ 都是原始递归的，$f$ 也是原始递归的。
-\iftag{TMs}{用 Turing 机来表述：若 $(z)_1$ 是机器~$M_e$ 在输入 $(z)_0$
+\iftag{TMs}{用 Turing 机来表述：若 $z$ 编码一个有序对 $\tuple{(z)_0, (z)_1}$，使得 $(z)_1$ 是机器~$M_e$ 在输入 $(z)_0$
   上的一次停机计算，则 $f$ 返回该计算的输出；否则返回~$a$。}{}
 
 还需证明 $S$ 是~$f$ 的值域，即对任意自然数~$y$，$y\in S$ 当且仅当
-$y$ 属于~$f$ 的值域。先设 $y\in S$。于是 $y$ 属于 $\cfind{e}$ 的值域，
-故存在 $x,s$，使得 $T(e,x,s)$ 且 $U(s)=y$。从而
+它属于~$f$ 的值域。先设 $y\in S$。于是 $y$ 属于 $\cfind{e}$ 的值域，
+故存在 $x$ 与~$s$，使得 $T(e,x,s)$ 且 $U(s)=y$。从而
 $y=f(\tuple{x,s})$。反过来，设 $y$ 属于~$f$ 的值域。那么或者 $y=a$，
-或者存在~$z$，使得 $T(e,(z)_0,(z)_1)$ 且 $U((z)_1)=y$。在后一种情形，
-$\cfind{e}((z)_0)\fdefined=y$；而在前一种情形 $a\in S$。因此无论哪种
-情形，都有 $y\in S$。
+或者存在~$z$，使得 $T(e,(z)_0,(z)_1)$ 且 $U((z)_1)=y$。因为在后一种情形下
+$\cfind{e}(x)\fdefined=y$，所以无论哪种
+情形，$y$ 都属于~$S$。
 
 （记号 $\cfind{e}(x)\fdefined=y$ 表示“$\cfind{e}(x)$ 有定义且等于
 $y$”。也可以只写 $\cfind{e}(x)=y$；额外的箭头有时有助于提醒我们，
@@ -87,14 +87,14 @@ g(y)=\umin{x}{(f(x)=y)}.
 $f(x)=y$。换言之，$g$ 的定义域就是~$f$ 的值域。
 \iftag{TMs}{用 Turing 机来表述：给定枚举 $S$ 中元素的 Turing 机~$F$，
 令 Turing 机~$G$ 通过逐一搜索~$F$ 的输出，判断给定元素是否出现，从而
-半判定~$S$；若该元素出现，$G$ 就停机，否则永远搜索下去。}{}
+半判定~$S$；若该元素出现，它就停机，否则永远搜索下去。}{}
 
 最后证明 \olref{case:ce-domain} 蕴涵~\olref{case:ce}。设 $S$ 是部分
 可计算函数~$\cfind{e}$ 的定义域，即
 \[
 S=\Setabs{x}{\cfind{e}(x)\fdefined}.
 \]
-若 $S$ 为空集，结论已经成立；否则任取 $a\in S$，并定义
+若 $S$ 为空集，结论已经成立；否则任取~$S$ 的任意元素 $a$，并定义 $f$ 为
 \[
 f(z) = \begin{cases}
 (z)_0 & \text{若 $T(e,(z)_0,(z)_1)$} \\
@@ -132,7 +132,7 @@ S=\Setabs{x}{\lexists[y][R(x,y)]}.
 \[
 S=\Setabs{x}{\lexists[y][T(e,x,y)]}.
 \]
-反过来，设 $S=\Setabs{x}{\lexists[y][R(x,y)]}$。定义
+反过来，设 $S=\Setabs{x}{\lexists[y][R(x,y)]}$。定义 $f$ 为
 \[
 f(x)\simeq\umin{y}{R(x,y)}.
 \]

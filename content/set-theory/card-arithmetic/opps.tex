@@ -20,15 +20,14 @@
 \end{align*}
 其中
 $\funfromto{X}{Y}=\Setabs{f}{f\text{ 是函数 }X\to Y}$。（容易证明，对
-任意集合 $X,Y$，$\funfromto{X}{Y}$ 都存在；留作练习。）
+任意集合 $X$ 和 $Y$，$\funfromto{X}{Y}$ 都存在；留作练习。）
 \end{defn}
 
 \begin{prob}
-在 $\Zminus$ 中证明：对任意集合 $X,Y$，$\funfromto{X}{Y}$ 都存在。再在
-$\ZF$ 中求出用 $\setrank{X}$ 和 $\setrank{Y}$ 表示的
-$\setrank{\funfromto{X}{Y}}$ 的界，分别处理定义域与陪域为空的情形。
-用一个例子说明，两个输入的秩未必确定精确的秩。与
-\olref[sth][ord-arithmetic][using-addition]{rankcomputation} 比较。
+在 $\Zminus$ 中证明：对任意集合 $X$ 和~$Y$，$\funfromto{X}{Y}$ 都存在。在
+$\ZF$ 中，仿照 \olref[sth][ord-arithmetic][using-addition]{rankcomputation}
+的方式，由 $\setrank{X}$ 和 $\setrank{Y}$ 计算
+$\setrank{\funfromto{X}{Y}}$。
 \end{prob}
 
 解释一下这个定义会有帮助。对于加法，我们使用
@@ -123,7 +122,7 @@ $\card{\Pow{A}}=\card{\funfromto{\card{A}}{2}}=2^{\card{A}}$。
 
 这个简洁的证明实质上涵盖了 \olref[sfr][siz][red-alt]{sec} 中的讨论。在那里，
 我们说明了如何把 $\Pow{\omega}$ 的不可数性“归约”为无限二进制串集合
-$\Bin^\omega$ 的不可数性。实际上，$\Bin^\omega$ 就是
+$\Bin^\omega$ 的不可数性。实际上，$\Bin^{\omega}$ 就是
 $\funfromto{\omega}{2}$；而上面的证明表明，把 $\omega$ 换成任意集合 $A$，
 \olref[sfr][siz][red-alt]{sec} 中的论证仍然成立。该结果还立即给出一个关于
 基数幂的事实：

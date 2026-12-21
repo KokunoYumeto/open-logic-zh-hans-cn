@@ -10,7 +10,7 @@
 ~$\beta$。可以设想一个宽为 $\alpha$、高为 $\beta$ 的矩形网格；沿一行
 走完，再走下一行，\ldots，直到遍历整个网格，所得结果就是 $\alpha$ 与
 $\beta$ 的积。换言之，把 $\beta$ 中的\emph{每个}元素都替换为 $\alpha$
-的一个副本，便得到二者之积。
+的一个副本，便得到 $\alpha$ 与 $\beta$ 的积。
 
 为把这个想法形式化，只须在 $\alpha$ 与 $\beta$ 的笛卡尔积上使用逆字典序：
 
@@ -22,7 +22,7 @@ $\alpha\ordtimes\beta=\ordtype{\alpha\times\beta,\rlexless}$。
 还须再次确认这是良定义：
 
 \begin{lem}\ollabel{ordtimeslessiswo}
-对任意序数 $\alpha,\beta$，
+对任意序数 $\alpha$ 和 $\beta$，
 $\tuple{\alpha\times\beta,\rlexless}$ 都是良序。
 \end{lem}
 
@@ -39,7 +39,7 @@ $\tuple{\alpha\times\beta,\rlexless}$ 都是良序。
 	\alpha \ordtimes (\beta \ordplus 1) &= 
 		(\alpha \ordtimes \beta) \ordplus \alpha\\
 	\alpha  \ordtimes \beta &= 
-		\bigcup_{\delta < \beta}(\alpha \ordtimes \delta) && 
+		\supstrict_{\delta < \beta}(\alpha \ordtimes \delta) && 
 		\text{当 $\beta$ 是极限序数时。}
 \end{align*}
 \end{lem}

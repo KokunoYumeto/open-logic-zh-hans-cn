@@ -35,8 +35,8 @@
 由 $\Lang L$-符号串组成的有限序列 $\tuple{t_0,\dotsc,t_n}$ 称为项 $t$
 的\emph{形成序列}，若 $t \ident t_n$，并且对所有 $i \leq n$，要么 $t_i$
 是!!a{variable}或!!a{constant}，要么 $\Lang L$ 含有一个 $k$ 元
-!!{function}~$f$，且存在 $m_0,\dotsc,m_{k-1} < i$，使得
-$t_i \ident f(t_{m_0},\dotsc,t_{m_{k-1}})$。需要加以区分时，把项的形成序列
+!!{function}~$f$，且存在 $m_0,\dotsc,m_k < i$，使得
+$t_i \ident f(t_{m_0},\dotsc,t_{m_k})$。需要加以区分时，把项的形成序列
 称为\emph{项形成序列}。
 \end{defn}
 
@@ -160,7 +160,7 @@ $\Frm[L]$ 是所有满足如下条件的 $\Lang L$-符号串~$!A$ 组成的集�
 反向包含。
 
 假设 $!A$ 有形成序列 $\tuple{!A_0,\dotsc,!A_n}$。证明
-$!A \in \Frm[L]$，方法是对~$n$ 作强归纳。归纳假设是：每个具有形成序列 $\tuple{!B_0,\dotsc,!B_m}$ 且 $m < n$ 的符号串
+$!A \in \Frm[L]$，方法是对~$n$ 作强归纳。归纳假设是：每个具有长度为 $m < n$ 的形成序列的符号串
 都属于 $\Frm[L]$。按形成序列的定义，要么 $!A \ident !A_n$ 是原子的，
 要么必存在 $j,k < n$，使下列情形之一成立：
 \begin{enumerate}
@@ -173,12 +173,12 @@ $!A \in \Frm[L]$，方法是对~$n$ 作强归纳。归纳假设是：每个具�
     \tagitem{prvEx}{$!A \ident \lexists[x][!A_j]$.}{}%
 \end{enumerate}
 现在分情形论证。若 $!A$ 是原子的，则
-$!A_n \in \Frm[L]$。否则，假设
-$!A \ident (!A_j \land !A_k)$。由
+$!A_n \in \Frm[L_0]$。否则，假设
+$!A \equiv (!A_j \land !A_k)$。由
 \olref[fol][syn][fseq]{lem:fseq-init},
 $\tuple{!A_0,\dotsc,!A_j}$ 和 $\tuple{!A_0,\dotsc,!A_k}$ 分别是
 $!A_j$ 和~$!A_k$ 的形成序列。由于它们是~$!A$ 的形成序列的真初始子序列，
-二者的末尾下标都小于~$n$。所以由归纳假设，$!A_j$ 和~$!A_k$ 都属于~$\Frm[L]$；
+二者的长度都小于~$n$。所以由归纳假设，$!A_j$ 和~$!A_k$ 都属于~$\Frm[L_0]$；
 再由!!a{formula}的定义，$(!A_j \land !A_k)$ 也属于其中。其他情形同理。
 \end{proof}
 

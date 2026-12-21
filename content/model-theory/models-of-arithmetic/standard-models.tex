@@ -80,8 +80,8 @@ $n \neq m$，则 $\Value{\num{n}}{M} \neq \Value{\num{m}}{M}$，
   $g(\Assign{\prime}{N}(n)) = g(n+1)$。再按~$g$ 的定义，
   $g(n+1) = \Value{\num{n+1}}{M}$。但 $\num{n+1}$ 与 $\num{n}'$
   是同一个项，故 $\Value{\num{n+1}}{M} =
-  \Value{\num{n}'}{M}$。由值函数的定义，后者等于
-  $\Assign{\prime}{M}(\Value{\num{n}}{M})$。再由
+  \Value{\num{n}'}{M}$。由值函数的定义，后者
+  $= \Assign{\prime}{M}(\Value{\num{n}}{M})$。再由
   $\Value{\num{n}}{M} = g(n)$，得到
   $g(\Assign{\prime}{N}(n)) = \Assign{\prime}{M}(g(n))$。
 \item 由于 $\Struct{N}$ 中的 $+$ 是~$\Nat$ 上的加法函数，
@@ -89,8 +89,8 @@ $n \neq m$，则 $\Value{\num{n}}{M} \neq \Value{\num{m}}{M}$，
   $g(n+m) = \Value{\num{n+m}}{M}$。但 $\Th{Q} \Proves
   \num{n+m} = (\num{n} + \num{m})$，故
   $\Value{\num{n+m}}{M} = \Value{\num{n}+\num{m}}{M}$。由值函数的
-  定义，后者等于
-  $\Assign{+}{M}(\Value{\num{n}}{M},\Value{\num{m}}{M})$。由于
+  定义，后者
+  $= \Assign{+}{M}(\Value{\num{n}}{M},\Value{\num{m}}{M})$。由于
   $\Value{\num{n}}{M} = g(n)$ 且 $\Value{\num{m}}{M} = g(m)$，遂有
   $g(\Assign{+}{N}(n, m)) = \Assign{+}{M}(g(n), g(m))$。
 \item $g(\Assign{\times}{N}(n, m)) =
@@ -155,10 +155,10 @@ $\Assign{\prime}{M}$。$s$ 的值域不能包含~$z$，否则
 $\lforall[x][\eq/[\Obj 0][x']]$ 将为假。该!!{sentence}在
 $\Struct{N}$ 中为真，所以 $\Struct{M}$ 也必须使它为真。函数~$s$
 必须是!!{injective}的，因为 $\Struct{N}$ 中的后继函数
-$\Assign{\prime}{N}$ 是!!{injective}的，而且这一性质可由在
+$\Assign{\prime}{N}$ 是!!{injective}的，而且 $\Assign{\prime}{N}$ 是!!{injective}的这一点可由在
 $\Struct{N}$ 中为真的某个!!{sentence}表达。它还必须是
-!!{surjective}到 $M\setminus\{z\}$ 的；否则会有某个
-$x \in M \setminus \{z\}$ 不在~$s$ 的值域中，于是!!{sentence}
+!!{surjective}的；否则会有某个
+$x \in M \setminus \{z\}$ 不在~$s$ 的定义域中，于是!!{sentence}
 $\lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[y'][x]])]$
 在~$\Struct{M}$ 中为假，但它在~$\Struct{N}$ 中为真。
 \end{explain}

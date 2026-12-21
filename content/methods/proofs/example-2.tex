@@ -45,10 +45,10 @@
   \end{quote}
   $A \cup (C \setminus A) = C$ 当且仅当
   $A \cup (C \setminus A) \subseteq C$ 且
-  $C \subseteq A \cup (C \setminus A)$。先证明
+  $C \subseteq (A \cup (C \setminus A))$。先证明
   $A \cup (C \setminus A) \subseteq C$。令
   $z \in A \cup (C \setminus A)$。于是或者 $z \in A$，或者
-  $z \in C \setminus A$。
+  $z \in (C \setminus A)$。
   \begin{quote}
     现在有一个析取，而我们要由它证明 $z \in C$。采用分情况证明。
   \end{quote}
@@ -56,13 +56,13 @@
   $z \in C$。
   \begin{quote}
     这里使用了先前由命题假设 $A \subseteq C$ 得到的事实。第一种情况已经
-    完成，转向第二种情况 $z \in C \setminus A$。回想一下，
+    完成，转向第二种情况 $z \in (C \setminus A)$。回想一下，
     $C \setminus A$ 表示两个集合的\emph{差}，即 $C$ 的所有!!{element}中
     那些不是 $A$ 的!!{element}的对象所成的集合。而 $C$ 中不属于 $A$ 的
     任何!!{element}，尤其仍是
     $C$ 的!!a{element}。
   \end{quote}
-  情况 2：$z \in C \setminus A$。这意味着 $z \in C$ 且
+  情况 2：$z \in (C \setminus A)$。这意味着 $z \in C$ 且
   $z \notin A$；特别地，$z \in C$。
   \begin{quote}
     很好，第一个方向已经证明。现在证明第二个方向

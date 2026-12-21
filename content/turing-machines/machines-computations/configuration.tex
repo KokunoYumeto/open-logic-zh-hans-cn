@@ -22,7 +22,7 @@
 $\tuple{C,m,q}$，其中
 \begin{enumerate}
 \item $C\in\Sigma^*$ 是由~$\Sigma$ 中符号组成的有限序列；
-\item $m\in\Nat$ 且~$m<\len{C}$；
+\item $m\in\Nat$ 是一个~$< \len{C}$ 的数；
 \item $q\in Q$。
 \end{enumerate}
 直观地说，序列~$C$ 是纸带的内容（从最左方格起，一直到最后一个非空方格或
@@ -40,13 +40,12 @@ $\tuple{C,m,q}$，其中
 \begin{defn}[初始配置]
 $M$ 对输入~$I\in\Sigma^*$ 的\emph{初始配置}是
 \[
-\tuple{\TMendtape \frown I \frown \TMblank, 1, q_0}.
+\tuple{\TMendtape \frown I, 1, q_0}.
 \]
 \end{defn}
 
 \begin{explain}
-符号~$\frown$ 表示\emph{连接}---输入字符串紧接在左端标记之后，末尾附加的空白
-方格保证即使输入为空，读写头所扫描的~$1$ 号方格仍属于有限配置。
+符号~$\frown$ 表示\emph{连接}---输入字符串紧接在左端标记之后。
 \end{explain}
 
 \begin{defn}
@@ -59,7 +58,7 @@ $M$ 对输入~$I\in\Sigma^*$ 的\emph{初始配置}是
 \item $C'$ 的第~$m$ 个符号是~$\sigma'$；
 \item
 \begin{enumerate}
-\item 若~$D=L$ 且~$m>0$，则~$m'=m-1$；若~$D=L$ 且~$m=0$，则~$m'=0$；或
+\item $D=L$，且若~$m>0$ 则~$m'=m-1$，否则~$m'=0$；或
 \item 若~$D=R$，则~$m'=m+1$；或
 \item 若~$D=N$，则~$m'=m$；
 \end{enumerate}
@@ -70,11 +69,10 @@ $M$ 对输入~$I\in\Sigma^*$ 的\emph{初始配置}是
 \end{defn}
 
 \begin{defn}\ollabel{defn:run-output}
-$M$ 在输入~$I$ 上的一个\emph{运行}，是一列有限或无限的~$M$ 的配置~$C_i$：
-$C_0$ 是~$M$ 对输入~$I$ 的初始配置，而且只要~$C_{i+1}$ 在该列中出现，
-$C_i$ 就一步产生~$C_{i+1}$。
+$M$ 在输入~$I$ 上的一个\emph{运行}，是一列~$M$ 的配置~$C_i$，其中
+$C_0$ 是~$M$ 对输入~$I$ 的初始配置，且每个~$C_i$ 都一步产生~$C_{i+1}$。
 
-若该运行的末项是~$C_k=\tuple{C,m,q}$，$C$ 的第~$m$ 个符号为~$\sigma$，
+若~$C_k=\tuple{C,m,q}$，$C$ 的第~$m$ 个符号为~$\sigma$，
 且~$\delta(q,\sigma)$ 没有定义，我们就说~$M$ \emph{在输入~$I$ 上运行~$k$
 步后停机}。在这种情况下，$M$ 对输入~$I$ 的\emph{输出}是~$O$；其中~$O$ 是
 一个不以~$\TMblank$ 结尾的符号串，并且对某个~$j\in\Nat$ 有

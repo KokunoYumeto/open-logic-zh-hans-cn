@@ -1,0 +1,524 @@
+\newglossaryentry{dtheorem}{
+  name = {演绎定理},
+  sort = {yanyidingli},
+  description = {把一个句子从某个假设出发的语义后承与可推导性，同相应条件句的
+    语义后承与可推导性联系起来。其语义形式（\olref[fol][syn][sem]{thm:sem-deduction}）
+    断言：$\Gamma \cup \{!A\} \Entails !B$ 当且仅当 $\Gamma \Entails !A \lif
+    !B$。其证明论形式断言：$\Gamma \cup \{!A\} \Proves !B$ 当且仅当
+    $\Gamma \Proves !A \lif !B$}}
+
+\newglossaryentry{set-extensionality} {
+  name={外延性（集合的）},
+  sort={waiyanxingjihe},
+  description={集合 $A$ 与~$B$ 相同（$A = B$），当且仅当~$A$ 的每个元素也是~$B$
+    的元素，并且反之亦然（见\olref[sfr][set][bas]{sec}）}}
+
+\newglossaryentry{sat-extensionality}{
+  name = {外延性（满足的）},
+  sort = {waiyanxingmanzu},
+  description = {公式~$!A$ 是否得到满足，只取决于对~$!A$ 中实际出现的非逻辑符号
+    与自由变元所作的指派}}
+
+\newglossaryentry{set} {
+  name=集合,
+  sort={jihe},
+  description={若干对象的汇集，不考虑给出它的方式、集合中对象的次序以及对象的
+    重复次数（见\olref[sfr][set][bas]{sec}）} }
+
+\newglossaryentry{symmetric} {
+  name=对称,
+  sort={duichen},
+  description={$R$ 是对称的，当且仅当只要 $Rxy$ 成立，也有 $Ryx$ 成立
+    （见\olref[sfr][rel][prp]{sec}）} }
+
+\newglossaryentry{cp} {
+  name=笛卡尔积,
+  sort={dikaerji},
+  symbol = {\ensuremath{A \times B}},
+  description={由 $A$ 与 $B$ 的元素构成的所有有序对组成的集合；$A
+    \times B = \Setabs{\tuple{x, y}}{x \in A \text{ 且 } y \in B}$
+    （见\olref[sfr][set][pai]{sec}）} }
+
+\newglossaryentry{subset} {
+  name=子集,
+  plural=子集,
+  sort={ziji},
+  symbol = {\ensuremath{A \subseteq B}},
+  description = {其每个元素都是给定集合~$B$ 的元素的集合
+    （见\olref[sfr][set][sub]{sec}）} }
+
+\newglossaryentry{finsequence} {
+  name = {序列（有限）},
+  sort = {xulieyouxian},
+  symbol = {\ensuremath{A^*}},
+  description = {由~$A$ 的元素组成的有限串；对某个 $n$ 而言属于 $A^n$ 的元素
+    （见\olref[sfr][set][imp]{sec}）}}
+
+\newglossaryentry{infsequence} {
+  name = {序列（无穷）},
+  sort = {xuliewuqiong},
+  symbol = {\ensuremath{A^\omega}},
+  description = {由~$A$ 的元素组成的无缺项、无止境的序列；形式上是一个函数
+    $s\colon \PosInt \to A$（见\olref[sfr][set][imp]{sec}）}}
+
+\newglossaryentry{ps} {
+  name=幂集,
+  sort={miji},
+  symbol = {\ensuremath{\Pow{A}}},
+  description={由集合~$A$ 的所有\glspl{subset}组成的集合，
+    $\Pow{A} = \Setabs{x}{x \subseteq A}$（见\olref[sfr][set][sub]{sec}）} }
+
+\newglossaryentry{union} {
+  name=并集,
+  sort={bingji},
+  symbol = {\ensuremath{A \cup B}},
+  description={把 $A$ 与 $B$ 的所有元素合在一起组成的集合：$A
+    \cup B = \Setabs{x}{x \in A \lor x\in B}$（见\olref[sfr][set][uni]{sec}）} }
+
+\newglossaryentry{intersection} {
+  name=交集,
+  sort={jiaoji},
+  symbol = {\ensuremath{A \cap B}},
+  description={同时作为 $A$ 与~$B$ 之元素的所有对象组成的集合：$A \cap B =
+    \Setabs{x}{x \in A \land x\in B}$（见\olref[sfr][set][uni]{sec}）} }
+
+\newglossaryentry{difference} {
+  name=差集,
+  sort={chaji},
+  symbol = {\ensuremath{A \setminus B}},
+  description={$A$ 中所有不同时属于~$B$ 的元素组成的集合：$A \setminus B =
+    \Setabs{x}{x \in A \text{ 且 } x \notin B}$
+    （见\olref[sfr][set][uni]{sec}）} }
+
+\newglossaryentry{disjoint}{
+  name=不相交,
+  sort={buxiangjiao},
+  description={没有共同元素的两个集合（见\olref[sfr][set][uni]{sec}）}}
+
+\newglossaryentry{composition} {
+  name=复合,
+  sort={fuhe},
+  symbol = {\ensuremath{g \circ f}},
+  description={将 $f$ 与 $g$“串联起来”所得的函数；$(g \circ f)(x) = g(f(x))$
+    （见\olref[sfr][fun][cmp]{sec}）} }
+
+\newglossaryentry{function} {
+  name=函数,
+  plural=函数,
+  sort={hanshu},
+  symbol = {\ensuremath{f \colon A \to B}},
+  description={把\gls{fdomain}~$A$ 中的每个元素映射到陪域~$B$ 中一个元素的映射
+    （见\olref[sfr][fun][bas]{sec}）} }
+
+\newglossaryentry{fdomain} {
+  name = {定义域（函数的）},
+  text = {定义域},
+  sort = {dingyiyuhanshu},
+  symbol = {\ensuremath{\dom{f}}},
+  description = {使（偏）函数有定义的对象组成的集合
+    （见\olref[sfr][fun][bas]{sec}）}}
+
+\newglossaryentry{range}{
+  name = 值域,
+  sort = {zhiyu},
+  symbol = {\ensuremath{\ran{f}}},
+  description = {陪域中由 $f$ 实际输出的元素构成的子集；$\ran{f} =
+    \Setabs{y \in B}{f(x) = y \text{ 对某个 $x \in A$ 成立}}$
+    （见\olref[sfr][fun][bas]{sec}）}}
+
+\newglossaryentry{graph} {
+  name={图（函数的）},
+  sort={tuhanshu},
+  description={当 $f\colon A \pto B$ 时，由 $R_f = \Setabs{\tuple{x,y}}{f(x) = y}$
+    定义的关系 $R_f \subseteq A \times B$（见\olref[sfr][fun][rel]{sec}）} }
+
+\newglossaryentry{inverse} {
+  name=逆函数,
+  sort={nihanshu},
+  description={若 $f\colon A \to B$ 是\gls{bijection}，则 $f^{-1} \colon
+    B \to A$ 是满足如下条件的函数：$f^-1(y)$ 是使得 $f(x) = y$ 成立的那个
+    唯一的 $x \in A$（见\olref[sfr][fun][inv]{sec}）} }
+
+\newglossaryentry{pf} {
+  name=偏函数,
+  sort={pianhanshu},
+  symbol = {\ensuremath{f \colon A \pto B}},
+  description={偏函数是一种映射，它为~$A$ 的每个元素至多指定~$B$ 中的一个元素。
+    若 $f$ 为 $x \in A$ 指定了~$B$ 中的一个元素，则 $f(x)$ 有定义，否则未定义
+    （见\olref[sfr][fun][par]{sec}）} }
+
+\newglossaryentry{tc} {
+  name=传递闭包,
+  sort={chuandibibao},
+  symbol = {\ensuremath{R^+}},
+  description={包含~$R$ 的最小\gls{transitive}关系
+    （见\olref[sfr][rel][ops]{sec}）} }
+
+\newglossaryentry{ir} {
+  name=逆关系,
+  sort={niguanxi},
+  symbol = {\ensuremath{R^{-1}}},
+  description={将关系 $R$“倒转”所得的关系；$R^{-1} =
+    \Setabs{\tuple{y, x}}{\tuple{x, y} \in R}$（见\olref[sfr][rel][ops]{sec}）} }
+
+\newglossaryentry{preorder} {
+  name=预序,
+  sort={yuxu},
+  description={既\gls{reflexive}又\gls{transitive}的关系
+    （见\olref[sfr][rel][ord]{sec}）} }
+
+\newglossaryentry{po} {
+  name=偏序,
+  sort={pianxu},
+  description={\gls{reflexive}、\gls{anti-symmetric}且\gls{transitive}的关系
+    （见\olref[sfr][rel][ord]{sec}）} }
+
+\newglossaryentry{to} {
+  name=全序,
+  sort={quanxu},
+  description={见\gls{lo}}}
+
+\newglossaryentry{irreflexive} {
+  name=反自反,
+  sort={fanzifan},
+  description={$R$ 是反自反的，如果不存在 $x \in A$ 使 $Rxx$ 成立
+    （见\olref[sfr][rel][ord]{sec}）} }
+
+\newglossaryentry{asymmetric} {
+  name=非对称,
+  sort={feiduichen},
+  description={$R$ 是非对称的，如果不存在有序对 $x,y\in A$ 使 $Rxy$ 与 $Ryx$
+    同时成立（见\olref[sfr][rel][ord]{sec}）} }
+
+\newglossaryentry{so} {
+  name=严格序,
+  sort={yangexu},
+  description={\gls{irreflexive}、\gls{asymmetric}且\gls{transitive}的关系
+    （见\olref[sfr][rel][ord]{sec}）} }
+
+\newglossaryentry{slo} {
+  name=严格线序,
+  sort={yangexianxu},
+  description={连通的\gls{so}（见\olref[sfr][rel][ord]{sec}）} }
+
+\newglossaryentry{lo} {
+  name=线序,
+  sort={xianxu},
+  description={连通的\gls{po}（见\olref[sfr][rel][ord]{sec}）} }
+
+\newglossaryentry{br} {
+  name=二元关系,
+  sort={eryuanguanxi},
+  description={$A^{2}$ 的一个子集；我们把 $\tuple{x, y} \in R$ 记作 $Rxy$
+    （或 $xRy$）（见\olref[sfr][rel][set]{sec}）} }
+
+\newglossaryentry{reflexive} {
+  name=自反,
+  sort={zifan},
+  description={$R$ 是自反的，当且仅当对每个 $x \in A$ 都有 $Rxx$
+    （见\olref[sfr][rel][prp]{sec}）} }
+
+\newglossaryentry{transitive} {
+  name=传递,
+  sort={chuandi},
+  description={$R$ 是传递的，当且仅当只要 $Rxy$ 与 $Ryz$ 成立，也有 $Rxz$ 成立
+    （见\olref[sfr][rel][prp]{sec}）} }
+
+\newglossaryentry{anti-symmetric} {
+  name=反对称,
+  sort={fanduichen},
+  description={$R$ 是反对称的，当且仅当只要 $Rxy$ 与 $Ryx$ 同时成立，就有 $x=y$；
+    换言之：若 $x\neq y$，则并非 $Rxy$ 或并非 $Ryx$
+    （见\olref[sfr][rel][prp]{sec}）} }
+
+\newglossaryentry{connected} {
+  name=连通,
+  sort={liantong},
+  description={$R$ 是连通的，如果对所有满足 $x \neq y$ 的 $x, y\in A$，都有
+    $Rxy$ 或~$Ryx$（见\olref[sfr][rel][prp]{sec}）} }
+
+\newglossaryentry{er} {
+  name={等价关系},
+  sort={dengjiaguanxi},
+  description={自反、对称且传递的关系（见\olref[sfr][rel][prp]{sec}）} }
+
+\newglossaryentry{sf} {
+  name={满射},
+  sort={manshe},
+  description={$f \colon A \to B$ 是满射，当且仅当~$f$ 的值域是整个~$B$，即对每个
+    $y \in B$ 至少存在一个 $x \in A$ 使~$f(x) = y$
+    （见\olref[sfr][fun][kin]{sec}）} }
+
+\newglossaryentry{if} {
+  name={单射},
+  sort={danshe},
+  description={$f \colon A \to B$ 是单射，当且仅当对每个 $y \in B$ 至多存在一个
+    $x \in A$ 使~$f(x) = y$；等价地，只要 $x \neq x'$ 就有 $f(x) \neq f(x')$
+    （见\olref[sfr][fun][kin]{sec}）} }
+
+\newglossaryentry{bijection} {
+  name={双射},
+  sort={shuangshe},
+  description={既是满射又是单射的函数（见\olref[sfr][fun][kin]{sec}）} }
+
+\newglossaryentry{enumeration} {
+  name=枚举,
+  sort={meiju},
+  description={集合~$A$ 中所有元素的一个（可能无穷的）列表；形式上是一个满射函数
+    $f\colon \Nat \to A$（见\olref[sfr][siz][enm]{sec}）} }
+
+\newglossaryentry{equinumerous} {
+  name=等势,
+  sort={dengshi},
+  description={$A$ 与 $B$ 等势，当且仅当存在从 $A$ 到 $B$ 的全双射
+    （见\olref[sfr][siz][equ]{sec}）} }
+
+\newglossaryentry{finitely satisfiable} {
+  name={有限可满足},
+  sort={youxiankemanzu},
+  description={$\Gamma$ 有限可满足，当且仅当每个有限子集 $\Gamma_0 \subseteq \Gamma$
+    都可满足（见\olref[fol][com][com]{sec}）} }
+
+\newglossaryentry{mcs} {
+  name=完备一致集,
+  sort={wanbeiyizhiji},
+  description={一个句子集是完备且一致的，当且仅当它一致，且对每个句子~$!A$，要么
+    $!A$ 属于该集合，要么 $\lnot !A$ 属于该集合
+    （见\olref[fol][com][ccs]{sec}）} }
+
+\newglossaryentry{mos} {
+  name=模型,
+  sort={moxing},
+  description={使~$\Gamma$ 中每个句子都为真的结构称为~$\Gamma$ 的模型
+    （见\olref[fol][mat][exs]{sec}）} }
+
+\newglossaryentry{closed} {
+  name=闭合,
+  sort={bihe},
+  description={句子集~$\Gamma$ 是闭合的，当且仅当只要 $\Gamma \Entails !A$ 就有
+    $!A \in \Gamma$。集合 $\Setabs{!A}{\Gamma \Entails !A}$ 称为~$\Gamma$ 的
+    闭包（见\olref[fol][mat][int]{sec}）} }
+
+\newglossaryentry{derivability} {
+  name=可推导性,
+  sort={ketuidaoxing},
+  symbol = {\ensuremath{\Gamma \Proves !A}},
+  description={在相继式演算中，$!A$ 可由~$\Gamma$ 推导，如果存在\gls{sequent}
+    $\Gamma_0 \Sequent !A$ 的一个\gls{derivation}，其中 $\Gamma_0 \subseteq \Gamma$
+    是由~$\Gamma$ 中句子组成的有限序列（见\olref[fol][seq][ptn]{sec}）。在自然
+    演绎中，$!A$ 可由~$\Gamma$ 推导，如果存在终公式为~$!A$ 且其中每个假设要么
+    已解除、要么属于~$\Gamma$ 的推导（见\olref[fol][ntd][ptn]{sec}）} }
+
+\newglossaryentry{theorem} {
+  name={定理},
+  sort={dingli},
+  symbol = {\ensuremath{\Proves !A}},
+  description={在相继式演算中，公式~$!A$ 是（逻辑）定理，如果存在相继式
+    $\Sequent !A$ 的推导（见\olref[fol][seq][ptn]{sec}）。在自然演绎中，公式~$!A$
+    是定理，如果存在所有假设均\gls{discharged}的 $!A$ 的推导
+    （见\olref[fol][ntd][ptn]{sec}）。若 $\Gamma \Proves !A$，我们也称 $!A$ 是
+    理论~$\Gamma$ 的定理} }
+
+\newglossaryentry{consistent} {
+  name=一致,
+  sort={yizhi},
+  description={在相继式演算中，句子集~$\Gamma$ 是一致的，当且仅当不存在满足
+    $\Gamma_0 \subseteq \Gamma$ 的\gls{sequent} $\Gamma_0 \Sequent \quad$ 的
+    \gls{derivation}（见\olref[fol][seq][ptn]{sec}）。在自然演绎中，$\Gamma$ 是
+    一致的，当且仅当 $\Gamma \Proves/ \lfalse$
+    （见\olref[fol][ntd][ptn]{sec}）。若 $\Gamma$ 不一致，则称它为不一致的。} }
+
+\newglossaryentry{inconsistent} {
+  name=不一致,
+  sort={buyizhi},
+  description = {见\gls{consistent}}}
+
+\newglossaryentry{derivation} {
+  name=推导,
+  plural=推导,
+  sort={tuidao},
+  description={在相继式演算中，是一棵相继式树，其中每个相继式要么是初始相继式，
+    要么由紧邻其上方的相继式依某条推理规则推出（见\olref[fol][seq][rul]{sec}）。
+    在自然演绎中，是一棵公式树，其中每个公式要么是假设，要么由紧邻其上方的公式依
+    某条推理规则推出（见\olref[fol][ntd][rul]{sec}）} }
+
+\newglossaryentry{eigenvariable}{
+  name = 特征变元,
+  sort = {tezhengbianyuan},
+  description = {在相继式演算中，是 $\LeftR{\lexists}$ 或 $\RightR{\lforall}$
+    推理前提中的一个特殊常元符号，它不得出现在结论中（见\olref[fol][seq][rul]{sec}）。
+    在自然演绎中，是 $\Elim{\lexists}$ 或 $\Intro{\lforall}$ 推理前提中的一个特殊
+    常元符号，它不得出现在结论或任何\gls{undischarged}假设中
+    （见\olref[fol][ntd][rul]{sec}）}}
+
+\newglossaryentry{discharged}{
+  name = {已解除},
+  sort = {yijiechu},
+  description = {!!a{derivation}中的一个\gls{assumption}可由其下方的某条推理规则
+    解除（此时为该规则与该假设赋予相匹配的标号，例如 $[!A]^2$）。若未被解除，则
+    称为未解除（见\olref[fol][ntd][rul]{sec}）}}
+
+\newglossaryentry{undischarged}{
+  name = {未解除},
+  sort = {weijiechu},
+  description = {见\gls{discharged}}}
+
+\newglossaryentry{assumption}{
+  name = {假设},
+  sort = {jiashe},
+  description = {位于!!a{derivation}最顶端的公式，也称为初始公式。它可以是
+    \gls{discharged}的，也可以是未解除的（见\olref[fol][ntd][rul]{sec}）}}
+
+\newglossaryentry{soundness} {
+  name=可靠性,
+  sort={kekaoxing},
+  description={!!a{derivation}系统的性质：如果只要 $\Gamma \Proves !A$ 就有
+    $\Gamma \Entails !A$，则该系统可靠（见\olref[fol][seq][sou]{sec}与
+    \olref[fol][ntd][sou]{sec}）} }
+
+\newglossaryentry{sequent}{
+  name=相继式,
+  sort={xiangjishi},
+  description = {形如 $\Gamma \Sequent \Delta$ 的表达式，其中 $\Gamma$ 与
+    $\Delta$ 是有限的句子序列（见\olref[fol][seq][rul]{sec}）} }
+
+\newglossaryentry{sentence} {
+  name=句子,
+  plural=句子,
+  sort={juzi},
+  description={不含\gls{free}变元的公式。（见\olref[fol][syn][fvs]{sec}）} }
+
+\newglossaryentry{variable assignment} {
+  name=变元赋值,
+  plural=变元赋值,
+  sort={bianyuanfuzhi},
+  description={把每个变元映到~$\Domain M$ 中一个元素的\gls{function}
+    （见\olref[fol][syn][sat]{sec}）} }
+
+\newglossaryentry{$x$-variant} {
+  name=$x$-变体,
+  sort={xbianti},
+  description={两个\glspl{variable assignment}是 $x$-变体（$s \sim_x s'$），
+    如果它们至多只在对~$x$ 的指派上不同（见\olref[fol][syn][sat]{sec}）} }
+
+\newglossaryentry{valid} {
+  name=有效,
+  sort={youxiao},
+  symbol = {\ensuremath{\Entails !A}},
+  description={句子 $!A$ 是\emph{有效的}，当且仅当对每个\gls{structure}~$\Struct M$
+    都有 $\Sat{M}{!A}$（见\olref[fol][syn][sem]{sec}）} }
+
+\newglossaryentry{entailment} {
+  name=语义后承,
+  sort={yuyihoucheng},
+  symbol = {\ensuremath{\Gamma \Entails !A}},
+  description={句子集~$\Gamma$ 语义后承句子~$!A$，当且仅当对每个满足
+    $\Sat{M}{\Gamma}$ 的\gls{structure}~$\Struct M$，都有 $\Sat{M}{!A}$
+    （见\olref[fol][syn][sem]{sec}）} }
+
+\newglossaryentry{satisfiable} {
+  name=可满足,
+  sort={kemanzu},
+  description={句子集~$\Gamma$ 是可满足的，如果存在某个\gls{structure}~$\Struct M$
+    使 $\Sat{M}{\Gamma}$；否则它是不可满足的（见\olref[fol][syn][sem]{sec}）} }
+
+\newglossaryentry{cs} {
+  name={由闭项覆盖},
+  sort={youbixiangfugai},
+  description={一个\gls{structure}，其论域中的每个元素都是某个闭项的值
+    （见\olref[fol][syn][str]{sec}）} }
+
+\newglossaryentry{subformula} {
+  name={子公式},
+  sort={zigongshi},
+  description={公式中本身也是公式的一部分（见\olref[fol][syn][sbf]{sec}）} }
+
+\newglossaryentry{free for} {
+  name=可自由代入,
+  sort={keziyoudairu},
+  description={项~$t$ 对 $x$ 在 $!A$ 中可自由代入，如果~$x$ 在 $!A$ 中的\gls{free}
+    出现都不处于任何约束~$t$ 中变元的量词辖域内（见\olref[fol][syn][sub]{sec}）} }
+
+\newglossaryentry{church-turing thesis} {
+  name={Church--Turing 论题},
+  sort={churchturinglunti},
+  description={断言任何能通过能行过程计算的东西都是图灵可计算的
+    （见\olref[tur][mac][ctt]{sec}）} }
+
+\newglossaryentry{completeness} {
+  name=完备性,
+  sort={wanbeixing},
+  description={!!a{derivation}系统的性质：如果只要 $\Gamma$ 语义后承 $!A$，就也
+    存在一个确立 $\Gamma \Proves !A$ 的推导，则该系统完备；等价地，当且仅当每个
+    \gls{consistent}的句子集都是\gls{satisfiable}的
+    （见\olref[fol][com][int]{sec}）} }
+
+\newglossaryentry{formula} {
+  name={公式},
+  sort={gongshi},
+  description={一阶语言~$\Lang L$ 中表达关系或性质、或者为真或为假的表达式
+    （见\olref[fol][syn][frm]{sec}）} }
+
+\newglossaryentry{structure} {
+  name={结构},
+  sort={jiegou},
+  symbol = {\ensuremath{\Struct{M}}},
+  description={一阶语言的一种解释，由一个\gls{sdomain}以及对该语言的常元符号、
+    谓词符号与函数符号的指派组成（见\olref[fol][syn][str]{sec}）} }
+
+\newglossaryentry{sdomain} {
+  name = {论域（结构的）},
+  text = {论域},
+  sort = {lunyujiegou},
+  symbol = {\ensuremath{\Domain{M}}},
+  description = {\gls{structure}从中选取指派对象以及变元值的非空集合
+    （见\olref[fol][syn][str]{sec}）}}
+
+\newglossaryentry{halting problem} {
+  name=停机问题,
+  sort={tingjiwenti},
+  description={（对任意 $e$、$n$）判定图灵机~$M_e$ 对由~$n$ 笔组成的输入是否停机
+    的问题（见\olref[tur][und][hal]{sec}）} }
+
+\newglossaryentry{bound} {
+  name=受约束,
+  sort={shouyueshu},
+  description={变元在使用同一变元的量词辖域内的出现
+    （见\olref[fol][syn][fvs]{sec}）}
+}
+
+\newglossaryentry{free} {
+  name=自由,
+  sort={ziyou},
+  description={并非\gls{bound}的变元出现（见\olref[fol][syn][fvs]{sec}）}
+}
+
+\newglossaryentry{compactness theorem} {
+  name = {紧致性定理},
+  sort = {jinzhixingdingli},
+  description = {断言每个\gls{finitely satisfiable}的句子集都是可满足的
+    （见\olref[fol][com][com]{sec}）}}
+
+\newglossaryentry{ls}{
+  name = {勒文海姆--斯科伦定理},
+  sort = {lewenhaimusikelundingli},
+  description = {断言每个可满足的句子集都有一个可枚举模型
+    （见\olref[fol][com][dls]{sec}）}}
+
+\newglossaryentry{Church-Turing Theorem}{
+  name = {Church--Turing 定理},
+  sort = {churchturingdingli},
+  description = {断言不存在能够判定给定的一阶逻辑句子是否\gls{valid}的图灵机
+    （见\olref[tur][und][uns]{sec}）}}
+
+\newglossaryentry{decision problem}{
+  name = {判定问题},
+  sort = {pandingwenti},
+  description = {判定给定的一阶逻辑句子是否\gls{valid}的问题（见 \gls{Church-Turing
+    Theorem}）}}
+
+\newglossaryentry{completeness-theorem}{
+  name = {完备性定理},
+  sort = {wanbeixingdingli},
+  description = {断言一阶逻辑是完备的：每个\gls{consistent}的句子集都是
+    \gls{satisfiable}的}}

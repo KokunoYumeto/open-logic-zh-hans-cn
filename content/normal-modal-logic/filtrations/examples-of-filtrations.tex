@@ -11,8 +11,8 @@
 \olsection{过滤的例子}
 
 我们还没有证明过滤确实存在。但事实上，对任意模型~$\mModel{M}$，
-$\mModel{M}$ 通过~$\Gamma$ 至少有一个过滤。下面给出两种极端构造：
-最细过滤（finest filtration）和最粗过滤（coarsest filtration），二者可能重合。同一模型的不同过滤只会在可达关系上不同
+$\mModel{M}$ 通过~$\Gamma$ 都有许多过滤。我们特别指出其中两种：
+最细过滤（finest filtration）和最粗过滤（coarsest filtration）。同一模型的不同过滤只会在可达关系上不同
 （\olref[fil]{defn:filtration} 已直接规定了~$W^*$ 和~$V^*$）。
 最细过滤使相互可达的世界对尽可能少，最粗过滤则使它们尽可能多。
 
@@ -94,10 +94,10 @@ $\mModel{M}$ 通过~$\Gamma$ 至少有一个过滤。下面给出两种极端构
 
 \begin{ex}
   令 $W=\PosInt$，规定 $Rnm$ 当且仅当 $m=n+1$，并令
-  $V(p)=\Setabs{2n}{n\in\PosInt}$。模型
+  $V(p)=\Setabs{2n}{n\in\Nat}$。模型
   $\mModel{M}=\tuple{W,R,V}$ 如 \olref{fig:ex-filtration} 所示。
   世界是 $1$、$2$ 等；每个世界恰能到达另一个世界，即它的后继；$p$
-  恰好在所有正偶数处为真。
+  恰好在所有偶数处为真。
 
   \begin{figure}
     \centering
@@ -129,9 +129,8 @@ $\mModel{M}$ 通过~$\Gamma$ 至少有一个过滤。下面给出两种极端构
     \ollabel{fig:ex-filtration}
   \end{figure}
   
-  现在先展开定义联结词，再令~$\Gamma$ 为~$\Box p\lif p$ 的子!!{formula}集。
-  当~$\Box$ 和~$\lif$ 为原始联结词时，该集合是~$\{p,\Box p,\Box p\lif p\}$。
-  其他表示中的额外子公式依赖于~$p$ 与~$\Box p$ 的相同真值，因此下述类不变。
+  现在令~$\Gamma$ 为~$\Box p\lif p$ 的子!!{formula}集，
+  即~$\{p,\Box p,\Box p\lif p\}$。
   $p$ 恰好在偶数处为真，
   $\Box p$ 恰好在奇数处为真，故 $\Box p\lif p$ 恰好在偶数处为真。
   换言之，每个奇数都使~$\Box p$ 为真，而使~$p$ 与
@@ -142,24 +141,22 @@ $\mModel{M}$ 通过~$\Gamma$ 至少有一个过滤。下面给出两种极端构
   $[1]\notin V^*(p)$。所以 $V^*(p)=\{[2]\}$。
 
   任何以~$W^*$ 为世界集的过滤，其可达关系都必须包含
-  $\tuple{[1],[2]}$ 和 $\tuple{[2],[1]}$：由 $R12$ 以及
+  $\tuple{[1], [2]}, \tuple{[2],[1]}$：由 $R12$ 以及
   \olref[fil]{defn:filtration}\olref[fil]{defn:filtration-R1}，
   必有 $R^*[1][2]$；由 $R23$，必有 $R^*[2][3]$，而
   $[3]=[1]$。它不能包含 $\tuple{[1],[1]}$：否则便有
   $R^*[1][1]$，同时 $\mSat{M}{\Box p}[1]$ 而
   $\mSat/{M}{p}[1]$，这与
-  \iftag{prvBox}{\olref[fil]{defn:filtration-R2}}{\olref[fil]{defn:filtration-R3}
-  应用于~$\Diamond\lnot p$：$\lnot p$ 在~$1$ 处为真，但~$\Diamond\lnot p$
-  在那里为假} 矛盾。至于
+  \olref[fil]{defn:filtration-R2} 矛盾。至于
   $R^*[2][2]$，没有条件要求它成立，也没有条件排除它。因此，
   $\mModel{M}$ 恰有两个可能的过滤，分别对应以下两个可达关系：
   \[
   \{\tuple{[1],[2]},\tuple{[2],[1]}\}\text{ 和 }
   \{\tuple{[1],[2]},\tuple{[2],[1]},\tuple{[2],[2]}\}.
   \]
-  在两种情形中，$p$ 与 $\Box p\lif p$ 在~$[1]$ 处为假，
-  $\Box p$ 在~$[1]$ 处为真；$p$ 与 $\Box p\lif p$ 在~$[2]$
-  处为真，$\Box p$ 在~$[2]$ 处为假。
+  在两种情形中，在~$[1]$ 处，$p$ 与 $\Box p\lif p$ 为假而
+  $\Box p$ 为真；在~$[2]$ 处，$p$ 与 $\Box p\lif p$ 为真
+  而 $\Box p$ 为假。
 \end{ex}
 
 \begin{prob}
@@ -167,8 +164,8 @@ $\mModel{M}$ 通过~$\Gamma$ 至少有一个过滤。下面给出两种极端构
   $W=\Setabs{0\sigma}{\sigma\in\Bin^*}$，即所有以~$0$ 开头的
   $0$-$1$ 序列；$R\sigma\sigma'$ 当且仅当
   $\sigma'=\sigma0$ 或 $\sigma'=\sigma1$；并且
-  $V(p)=\Setabs{\sigma0}{\sigma\in\Bin^*,\ \sigma0\in W}$，
-  $V(q)=\Setabs{\sigma1}{\sigma\in\Bin^*,\ \sigma1\in W}$。
+  $V(p)=\Setabs{\sigma0}{\sigma\in\Bin^*}$，
+  $V(q)=\Setabs{\sigma1}{\sigma\in\Bin^*\setminus\{1\}}$。
   图示如下：
   \begin{center}
     \begin{tikzpicture}[modal,

@@ -38,39 +38,36 @@ $f(x)\in x$。若 $f$ 是满足 $\dom{f}=A\setminus\{\emptyset\}$ 的选择
 \begin{proof}
 \emph{从左到右。}设 $A$ 是一个由集合组成的集合。由并集公理，$\bigcup A$
 存在；由良序公理，存在某个 $<$ 良序化 $\bigcup A$。令
-$f(x)=\text{$x$ 的 $<$-最小元}$。这就是 $A$ 的选择函数。
+$f(x)=\text{关于 $<$-序的最小元，属于 }x$。这就是 $A$ 的选择函数。
 
-\emph{从右到左。}固定 $A$。若 $A=\emptyset$，结论显然成立；以下设
-$A\neq\emptyset$。由选择公理，存在定义在
-$\Pow{A}\setminus\{\emptyset\}$ 上的选择函数 $f$。利用超限递归定义一个
-项 $g$：
+\emph{从右到左。}固定 $A$。由选择公理，存在 $\Pow{A}\setminus\{\emptyset\}$ 的
+选择函数 $f$。利用超限递归定义一个函数：
 \begin{align*}
 	g(0)&=f(A)\\
 	g(\alpha)&=
 		\begin{cases}
-			A&\text{若 }A\setminus\funimage{g}{\alpha}=\emptyset\\
-			f(A\setminus\funimage{g}{\alpha})&\text{否则}
+			\text{停止！{}}&\text{若 }A=\funimage{g}{\alpha}\\
+			f(A\setminus\funimage{g}{\alpha})&\text{否则}\\
 		\end{cases}
-		\quad(0<\alpha).
 \end{align*}
-这里的值 $A$ 是“停止”标记。起初只能确定该递归定义了一个\emph{项}（见
-\olref[sth][spine][recursion]{transrecursionschema} 后的说明）；下面证明在首次
-停止之前，它给出所需函数。
+“停止！”的指示只是原本更冗长定义的简写；也就是说，当 $A=\funimage{g}{\alpha}$
+首次成立时，对所有 $\delta\leq\alpha$ 令 $g(\delta)=A$。起初只能确定该递归
+定义了一个\emph{项}（见 \olref[sth][spine][recursion]{transrecursionschema} 后的说明）；
+但下面将证明我们确实得到了一个函数。
 
-只要尚未停止，选择函数的性质就给出
+由于 $f$ 是选择函数，对每个 $\alpha$（在有定义时）有
 $g(\alpha)=f(A\setminus\funimage{g}{\alpha})\in
-A\setminus\funimage{g}{\alpha}$，因而
-$g(\alpha)\notin\funimage{g}{\alpha}$。所以停止前的值互不相同；也就是说，
-每个停止前的限制都是!!{injective}。
+A\setminus\funimage{g}{\alpha}$，即 $g(\alpha)\notin\funimage{g}{\alpha}$。
+因此若 $g(\alpha)=g(\beta)$，则 $g(\beta)\notin\funimage{g}{\alpha}$，
+即 $\beta\notin\alpha$；同理 $\alpha\notin\beta$。由三歧律，
+$\alpha=\beta$。所以 $g$ 是!!{injective}。
 
-必定存在某个最小序数 $\theta$ 使
-$A=\funimage{g}{\theta}$。否则，对任意序数 $\alpha$，限制
-$g\mathbin{\upharpoonright}\alpha\colon\alpha\to A$ 都是
-!!{injective}，这与 \olref[hartogs]{HartogsLemma} 矛盾。
+其次，注意到我们确实会停止！{}也就是说，存在某个（最小）序数 $\alpha$ 使
+$A=g[\alpha]$。否则，因为 $g$ 是!!{injective}，对每个序数 $\alpha$ 都会有
+$\cardless{\alpha}{\Pow{A}\setminus\{\emptyset\}}$，这与
+\olref[hartogs]{HartogsLemma} 矛盾。因而也有 $\ran{g}=A$。
 
-在最小的停止阶段 $\theta$，限制
-$g\mathbin{\upharpoonright}\theta$ 的值域是 $A$，并且它仍是单射。因此它是
-从某个序数 $\theta$ 到 $A$ 的!!a{bijection}，由此即可良序化 $A$。
+综合这些事实，$g$ 是从某个序数到 $A$ 的!!a{bijection}。现在即可用 $g$ 良序化 $A$。
 \end{proof}
 
 所以，良序公理与选择公理同存共亡。但问题依然是：究竟应该接受还是拒绝

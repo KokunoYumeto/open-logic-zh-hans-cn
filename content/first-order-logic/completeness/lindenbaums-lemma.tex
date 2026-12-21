@@ -59,18 +59,18 @@ $\Gamma_n \cup \{!A_n\}$ 和 $\Gamma_n \cup \{\lnot !A_n\}$
 对归纳步骤，假设结论对~$n$ 成立；我们证明若 $i<n+1$，则
 $\Gamma_i \subseteq \Gamma_{n+1}$。按构造，
 $\Gamma_{n+1} = \Gamma_n \cup \{!A_n\}$ 或
-$\Gamma_{n+1} = \Gamma_n \cup \{\lnot !A_n\}$，故
+$= \Gamma_n \cup \{\lnot !A_n\}$，故
 $\Gamma_n \subseteq \Gamma_{n+1}$。若 $i<n+1$，则当 $i<n$ 时由归纳假设，
 当 $i=n$ 时由平凡事实 $\Gamma_n\subseteq\Gamma_n$，总有
 $\Gamma_i \subseteq \Gamma_n$。再由~$\subseteq$ 的传递性，得
 $\Gamma_i \subseteq \Gamma_{n+1}$。
 
 由此可知 $\Gamma^*$ 一致。理由如下：设有限集
-$\Gamma' \subseteq \Gamma^*$。每个 $!B \in \Gamma'$ 都属于某个
-$\Gamma_i$。若 $\Gamma'$ 为空，令 $n=0$；否则令 $n$ 为这些指标中的最大者。由于 $i\le n$ 时
-$\Gamma_i \subseteq \Gamma_n$，每个 $!B \in \Gamma'$ 也都属于
-$\Gamma_n$；即 $\Gamma' \subseteq \Gamma_n$，而 $\Gamma_n$ 一致。
-故 $\Gamma^*$ 的每个有限子集 $\Gamma'$ 都一致。由 \iftag{FOL}{%
+$\Gamma' \subseteq \Gamma^*$。每个 $!B \in \Gamma'$ 也都对某个~$i$ 属于
+~$\Gamma_i$。令 $n$ 为这些指标中的最大者。由于 $i\le n$ 时
+$\Gamma_i \subseteq \Gamma_n$，每个 $!B \in \Gamma'$ 也都 $\in \Gamma_n$；
+即 $\Gamma' \subseteq \Gamma_n$，而 $\Gamma_n$ 一致。
+故每个有限子集 $\Gamma' \subseteq \Gamma^*$ 都一致。由 \iftag{FOL}{%
   \tagrefs{prfAX/{fol:axd:ptn:prop:proves-compact},
     prfSC/{fol:seq:ptn:prop:proves-compact},
     prfND/{fol:ntd:ptn:prop:proves-compact},

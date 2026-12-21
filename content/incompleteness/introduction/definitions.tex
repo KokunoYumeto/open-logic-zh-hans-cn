@@ -66,7 +66,7 @@ $\Sat{N}{!A}$，因此~$!A \in \Th{TA}$。
 指定理论~$\Gamma$ 的另一种方式，是把它指定为某个句子集~$\Gamma_0$ 所蕴涵的全部
 !!{sentence}之集。这时，$\Gamma$ 是~$\Gamma_0$ 在蕴涵下的“闭包”。只有当
 $\Gamma_0$ 被明确给出时，例如列出了~$\Gamma_0$ 的!!{element}，这样指定理论才有
-意义。对于这里考虑的有效公理化，我们要求 $\Gamma_0$ 是可判定的，也就是说，
+意义。至少，$\Gamma_0$ 必须是可判定的，也就是说，
 必须有一种可计算的检验，用来
 判断一个!!a{sentence}是否算作~$\Gamma_0$ 的元素。我们把~$\Gamma_0$ 中的
 !!{sentence}称为~$\Gamma$ 的\emph{公理}，并说~$\Gamma$ 由~$\Gamma_0$
@@ -122,7 +122,7 @@ $\Nat$ 的一个子集~$X_{!A}$：$X_{!A}$ 是所有满足下述条件的~$n \in
   \lforall[x][!A(x)]).
 \]
 如果它的前件在~$\Struct{N}$ 中为真，那么~$0 \in X_{!A}$，并且只要
-$n \in X_{!A}$，就有~$n+1 \in X_{!A}$。由~$0 \in X_{!A}$ 得到~$1 \in X_{!A}$；
+$n \in X_{!A}$，则~$n+1$ 也是如此。由~$0 \in X_{!A}$ 得到~$1 \in X_{!A}$；
 由~$1 \in X_{!A}$ 又得到~$2 \in X_{!A}$；依此类推。所以，对每个~$n \in \Nat$，
 都有~$n \in X_{!A}$。而这意味着~$\lforall[x][!A(x)]$ 在~$\Struct{N}$ 中被满足。
 \end{explain}
@@ -227,7 +227,7 @@ y) \lif y = \num{m})$。
 \end{defn}
 
 \begin{defn}
-!!{formula}~$!A(x_1, \dots, x_k)$ 在~$\Gamma$ 中\emph{!!{represents}}关系
+!!{formula}~$!A(x_1, \dots, x_k)$ \emph{!!{represents}}关系
 $R \subseteq \Nat^k$，当且仅当
 \begin{enumerate}
 \item 每当~$R(n_1, \dots, n_k)$ 成立时，都有~$\Gamma \Proves !A(\num{n_1},

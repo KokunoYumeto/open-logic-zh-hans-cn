@@ -52,8 +52,7 @@ $\beta=\alpha$，与 \olref[basic]{ordordered} 矛盾。
 证明逆否命题。假设有某个序数使 $\lnot\phi$ 成立，令 $\gamma$ 为其中最小者。那么，
 或者 $\gamma=\emptyset$；或者对某个满足 $\phi(\alpha)$ 的 $\alpha$，有
 $\gamma=\ordsucc{\alpha}$；或者 $\gamma$ 是极限序数且
-$(\forall\beta\in\gamma)\phi(\beta)$。这三种情形分别与上述第一、第二、
-第三项矛盾，故不存在这样的 $\gamma$。
+$(\forall\beta\in\gamma)\phi(\beta)$。
 \end{proof}
 \noindent
 最后再引入一个稍后会有用的记号：
@@ -84,11 +83,9 @@ $\supstrict(X)$ 是由序数组成的传递集；所以由
 $\ordsucc{\alpha}\subseteq\bigcup Y=\supstrict(X)$，进而
 $\alpha\in\supstrict(X)$。因此 $\supstrict(X)$ 严格大于 $X$ 中每个序数。
 
-反过来，设 $\delta$ 是严格大于 $X$ 中每个序数的任意序数。若
-$\alpha\in\supstrict(X)$，则对某个 $\beta\in X$，有
-$\alpha\in\ordsucc{\beta}\in Y$，故 $\alpha\leq\beta<\delta$，从而
-$\alpha\in\delta$。所以 $\supstrict(X)\subseteq\delta$，即
-$\supstrict(X)\leq\delta$。因此 $\supstrict(X)$ 是 $X$ 的\emph{最小}严格
+反过来，若 $\alpha\in\supstrict(X)$，则对某个 $\beta\in X$，有
+$\alpha\in\ordsucc{\beta}\in Y$，故 $\alpha\leq\beta\in X$。因此
+$\supstrict(X)$ 是 $X$ 的\emph{最小}严格
 上界。
 \end{proof}
 

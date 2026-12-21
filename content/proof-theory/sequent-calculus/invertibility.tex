@@ -20,9 +20,9 @@
 \TrinaryInfC{$S$}
 \DisplayProof
 \]
-若在某系统中，$\Proves S$ 总能推出对 $i=1,\dots,n$ 有
-$\Proves S_i$，则称规则~$R$ 在该系统中\emph{可逆}。若对每个 $h$，
-$\Proves[h] S$ 总能推出对 $i=1,\dots,n$ 有 $\Proves[h] S_i$，则称它在
+若在某系统中，每当 $\Proves S$ 时，对 $i = 1$、\dots、~$n$ 都有
+$\Proves[h_i] S_i$，则称它在该系统中\emph{可逆}。若在某系统中，每当
+$\Proves_n S$ 时，对 $i = 1$、\dots、~$n$ 都有 $\Proves[n] S_i$，则称它在
 该系统中\emph{保持!!{height}可逆}（或称\emph{!!{hp}-可逆}）。
 \end{defn}
 
@@ -58,30 +58,28 @@ $\Proves[h] S$ 总能推出对 $i=1,\dots,n$ 有 $\Proves[h] S_i$，则称它在
 \end{lem}
 
 \begin{proof}
-须证明：对 \Log{G3c} 的任一规则~$R$，若其结论~$S$ 有
-!!a{proof}~$\pi$，则其各前提 $S_i$ 也有!!{proof}~$\pi_i$，且
-$\pheight{\pi_i}\leq\pheight{\pi}$。下面详证 \LeftR{\land} 情形；
-其余情形同理。设有一个终相继式形如
+须证明：对 \Log{G3c} 的任一规则~$R$，若~$R$ 的结论~$S$ 有
+!!a{proof}~$\pi$，则~$R$ 的各前提 $S_i$ 也有!!{proof}~$\pi_i$，且
+$\pheight{\pi_i} \le \pheight{\pi}$。考虑规则 \LeftR{\land}：
+设有一个终相继式形如
 $!A\land !B,\Gamma\Sequent\Delta$ 的!!a{proof}~$\pi$。须证明
 $!A,!B,\Gamma\Sequent\Delta$ 有!!a{proof}~$\pi'$，且
-$\pheight{\pi'}\leq\pheight{\pi}$。对
+$\pheight{\pi'} \le \pheight{\pi}$。对
 $n=\pheight{\pi}$ 作归纳。
 
 若 $n=0$，则 $\pi$ 只含公理 $!A\land !B,\Gamma\Sequent\Delta$。
-若 $\Gamma$ 中出现 $\lfalse$，则 $!A,!B,\Gamma\Sequent\Delta$ 仍是假左公理。
-否则，公理形如 $!C,\Gamma\Sequent\Delta,!C$，其中 $!C$ 为原子式；
+在 \Log{G3c} 中，公理形如 $!C,\Gamma\Sequent\Delta,!C$，其中 $!C$ 为原子式；
 所以 $!C$ 不可能是 $!A\land !B$。若
 $!A\land !B,\Gamma\Sequent\Delta$ 是公理，则某个原子式 $!C$ 必同时是
 $\Gamma$ 与~$\Delta$ 的!!a{element}。于是
 $!A,!B,\Gamma\Sequent\Delta$ 也是公理，从而得到!!{proof}~$\pi'$，
 其!!{height}同样为~$0$。
 
-若 $n>0$，则 $\pi$ 以一步推理结束。须证明高度为~$n$ 的情形，并可假设
-结论对任何高度小于~$n$ 的!!{proof}成立，即使语境不同也如此。换言之，对
-任意 $k<n$ 以及任意 $\Pi,\Lambda$，若
+若 $n>0$，则它以一步推理结束。须证明高度为~$n$ 的情形，并可假设
+结论对任何高度~$<n$ 的!!{proof}成立，即使语境不同也如此。换言之，对
+任意 $k<n$ 以及任意 $\Pi$ 与 $\Lambda$，若
 $!A\land !B,\Pi\Sequent\Lambda$ 有一个!!a{proof}，其!!{height}为~$k$，
-则 $!A,!B,\Pi\Sequent\Lambda$ 有一个!!a{proof}，其!!{height}不大于
-~$k$。
+则 $!A,!B,\Pi\Sequent\Lambda$ 有一个!!a{proof}，其!!{height}~$\le k$。
 
 分两种情形：左侧的 $!A\land !B$ 是主公式，或不是主公式。若它是主公式，
 最后一步推理就是 \LeftR{\land}，其直接子!!{proof}~$\pi_1$ 以
@@ -108,8 +106,8 @@ $\pi$ 以~\LeftR{\lif} 结束：
 \]
 这里，左侧的 $!C\lif !D$ 是主公式，左侧语境为
 $!A\land !B,\Gamma'$（即 $\Gamma=\Gamma',!C\lif !D$）。归纳假设分别
-给出 $!A,!B,\Gamma'\Sequent\Delta,!C$ 与
-$!A,!B,\Gamma',!D\Sequent\Delta$ 的!!{proof} $\pi_1'$ 与
+给出 $!A \land !B, \Gamma' \Sequent \Delta, !C$ 与
+$!A \land !B, \Gamma', !D \Sequent \Delta$ 的!!{proof} $\pi_1'$ 与
 $\pi_2'$。这两个相继式可再次作为 \LeftR{\lif} 规则的前提，得到~$\pi'$：
 \[
 \AxiomC{}
@@ -159,7 +157,7 @@ $\lforall[x][!A(x)]$ 或 $\lexists[x][!A(x)]$。
   $\Gamma\Sequent\Delta,!A(a)$，而以此结束的直接子
   !!{proof}~$\pi_1$ 满足 $\pheight{\pi_1}<\pheight{\pi}$。此外，特征变元
   条件保证 $a$ 不出现于 $\Gamma$、$\Delta$ 或 $\lforall[x][!A(x)]$。
-  可以假设 $\pi_1$ 是正则的，且其特征变元均不同于 $a$ 和~$c$，因而由
+  可以假设 $\pi_1$ 是正则的，因而由
   \olref[qua]{lem:subst-regular}，$\Subst{\pi_1}{c}{a}$ 是
   $\Gamma\Sequent\Delta,!A(c)$ 的!!a{proof}，且!!{height}相同。
 
@@ -178,12 +176,11 @@ $\lforall[x][!A(x)]$ 或 $\lexists[x][!A(x)]$。
 \BinaryInf$\Gamma \fCenter \Delta', \lforall[x][!A(x)], !B \land !C$
 \DisplayProof
 \]
-其中 $\Delta=\Delta',!B\land !C$。取一个不出现于 $\Gamma$、$\Delta$
-及 $\lforall[x][!A(x)]$ 的!!a{constant}~$c$；显然它也不出现于
+其中 $\Delta=\Delta',!B\land !C$。取一个不出现于 $\Delta$ 的!!a{constant}~$c$；显然它也不出现于
 $\Delta',!B$ 或 $\Delta',!C$。因此可对 $\pi_1$ 与~$\pi_2$ 应用归纳假设，
 得到!!{proof} $\pi_1'$ 与 $\pi_2'$，满足
-$\pheight{\pi_1'}\leq\pheight{\pi_1}$ 且
-$\pheight{\pi_2'}\leq\pheight{\pi_2}$。所需的
+$\pheight{\pi_1'} \le \pheight{\pi_1}$ 且
+$\pheight{\pi_2'} \le \pheight{\pi_2}$。所需的
 $\Gamma\Sequent\Delta,!A(c)$ 的!!{proof}~$\pi'$ 为：
 \[
 \AxiomC{}
@@ -198,7 +195,7 @@ $\Gamma\Sequent\Delta,!A(c)$ 的!!{proof}~$\pi'$ 为：
 \]
 并且
 $\pheight{\pi'}=\max(\pheight{\pi_1'},\pheight{\pi_2'})+1
-\leq\pheight{\pi}$。
+\le \pheight{\pi}$。
 \end{proof}
 
 \Olref{lem:G3c-invert} 在切割消去定理的证明中起重要作用，也可用于证明
@@ -215,16 +212,15 @@ $\pheight{\pi'}=\max(\pheight{\pi_1'},\pheight{\pi_2'})+1
 $!A,!A,\Gamma\Sequent\Delta$ 的!!a{proof}。须分别证明
 $\Gamma\Sequent\Delta,!A$ 或 $!A,\Gamma\Sequent\Delta$ 也有一个
 \Log{G3c}-!!{proof}~$\pi'$，且
-$\pheight{\pi'}\leq\pheight{\pi}$。对
+$\pheight{\pi'} \le \pheight{\pi}$。对
 $n=\pheight{\pi}$ 作归纳。
 
 若 $n=0$，则 $\pi$ 只是一个公理。若
 $\Gamma\Sequent\Delta,!A,!A$ 是 \Log{G3c} 的公理，则
-$\Gamma\Sequent\Delta,!A$ 也是公理：要么 $\Gamma$ 中出现 $\lfalse$，要么某个原子式~$!C$ 同时是
+$\Gamma\Sequent\Delta,!A$ 也是公理：要么某个原子式~$!C$ 同时是
 $\Gamma$ 与~$\Delta$ 的!!a{element}，要么 $!A$ 是原子式且为
 $\Gamma$ 的!!a{element}。当终相继式为
-$!A,!A,\Gamma\Sequent\Delta$ 时，论证相同：收缩左侧两个 $\lfalse$
-出现后仍是假左公理。
+$!A,!A,\Gamma\Sequent\Delta$ 时，论证相同。
 
 若 $n>0$，则 $\pi$ 以某条规则~$R$ 结束。若 $!A$ 在这最后一步推理中
 不是主公式，就像 \olref{lem:G3c-invert} 的证明那样，可以得到
@@ -233,7 +229,7 @@ $!A,!A,\Gamma\Sequent\Delta$ 时，论证相同：收缩左侧两个 $\lfalse$
 $\Pi\Sequent\Lambda,!D,!D$ 或 $!D,!D,\Pi\Sequent\Lambda$ 有一个
 !!a{proof}，其!!{height}为 $k<n$，则
 $\Pi\Sequent\Lambda,!D$ 或 $!D,\Pi\Sequent\Lambda$ 分别有一个
-!!a{proof}，其!!{height}不大于~$k$。（注意，即使语境或被收缩的
+!!a{proof}，其!!{height}~$\le k$。（注意，即使语境或被收缩的
 !!{formula}不同于 $\Gamma$、$\Delta$ 或~$!A$，归纳假设仍然适用！）
 
 例如，设 $R$ 为 $\RightR{\land}$，且 $\pi$ 以如下部分结束：
@@ -251,8 +247,8 @@ $\Pi\Sequent\Lambda,!D$ 或 $!D,\Pi\Sequent\Lambda$ 分别有一个
 其中 $\Delta=\Delta',!B\land !C$。归纳假设分别给出
 $\Gamma \fCenter \Delta',!B,!A$ 与
 $\Gamma \fCenter \Delta',!C,!A$ 的!!{proof} $\pi_1'$ 与 $\pi_2'$，
-满足 $\pheight{\pi_1'}\leq\pheight{\pi_1}$ 且
-$\pheight{\pi_2'}\leq\pheight{\pi_2}$。!!{proof}~$\pi'$ 为：
+满足 $\pheight{\pi_1'} \le \pheight{\pi_1}$ 且
+$\pheight{\pi_2'} \le \pheight{\pi_2}$。!!{proof}~$\pi'$ 为：
 \[
 \AxiomC{}
 \RightLabel{$\pi_1'$}
@@ -268,7 +264,7 @@ $\pheight{\pi_2'}\leq\pheight{\pi_2}$。!!{proof}~$\pi'$ 为：
 若 $!A$ 是最后一步推理的主公式，则先对~$\pi$ 的直接子!!{proof}应用
 可逆性引理（inversion lemma，\olref{lem:G3c-invert}），再应用归纳假设，最后重新应用
 规则~$R$。例如，设 $\pi$ 证明 $\Gamma\Sequent\Delta,!A,!A$，
-$!A\ident(!B\land !C)$，且 $!A$ 是最后一步推理的主公式。于是 $\pi$
+$!A\ident(!B\land !C)$，且它是最后一步推理的主公式。于是 $\pi$
 形如下：
 \[
 \AxiomC{}
@@ -287,13 +283,13 @@ $\Gamma\Sequent\Delta,!C,!B$ 的!!a{proof}，但这里不需要。）
 类似地，对~$\pi_2$ 应用 \olref{lem:G3c-invert}，得到
 $\Gamma\Sequent\Delta,!C,!C$ 的!!a{proof}~$\pi_2'$。由于
 \RightR{\land} 的逆向变换保持!!{height}，
-$\pheight{\pi_1'}\leq\pheight{\pi_1}<\pheight{\pi}$ 且
-$\pheight{\pi_2'}\leq\pheight{\pi_2}<\pheight{\pi}$。因此可对
+$\pheight{\pi_1'} \le \pheight{\pi_1} < \pheight{\pi}$ 且
+$\pheight{\pi_2'} \le \pheight{\pi_2} < \pheight{\pi}$。因此可对
 $\pi_1'$ 与 $\pi_2'$ 应用归纳假设：分别存在
 $\Gamma\Sequent\Delta,!B$ 与 $\Gamma\Sequent\Delta,!C$ 的!!{proof}
 $\pi_1''$ 与 $\pi_2''$，满足
-$\pheight{\pi_1''}\leq\pheight{\pi_1'}\leq\pheight{\pi_1}$ 且
-$\pheight{\pi_2''}\leq\pheight{\pi_2'}\leq\pheight{\pi_2}$。
+$\pheight{\pi_1''} \le \pheight{\pi_1'} \le \pheight{\pi_1}$ 且
+$\pheight{\pi_2''} \le \pheight{\pi_2'} \le \pheight{\pi_2}$。
 于是!!{proof}~$\pi'$ 为：
 \[
 \AxiomC{}
@@ -306,7 +302,7 @@ $\pheight{\pi_2''}\leq\pheight{\pi_2'}\leq\pheight{\pi_2}$。
 \BinaryInf$\Gamma \fCenter \Delta, !B \land !C$
 \DisplayProof
 \]
-并且 $\pheight{\pi'}\leq\pheight{\pi}$。
+并且 $\pheight{\pi'} \le \pheight{\pi}$。
 
 当主!!{formula}涉及量词规则时，必须特别小心。
 
@@ -322,10 +318,10 @@ $\pheight{\pi_2''}\leq\pheight{\pi_2'}\leq\pheight{\pi_2}$。
 由 \olref{lem:invert-quant}，对任一不出现于
 $\Gamma \fCenter \Delta,\lforall[x][!B(x)],!B(a)$ 的~$c$，存在
 $\Gamma \fCenter \Delta,!B(c),!B(a)$ 的!!a{proof}~$\pi_1'$，且其
-!!{height}不大于 $\pheight{\pi_1}$。可假设 $\pi_1'$ 是正则的，且没有等于 $a$ 或~$c$ 的特征变元；于是由
+!!{height} $\le \pheight{\pi_1}$。可假设 $\pi_1'$ 是正则的；于是由
 \olref[qua]{lem:subst-regular}，!!{proof}
 $\Subst{\pi_1'}{a}{c}$ 是 $\Gamma \fCenter \Delta,!B(a),!B(a)$ 的
-!!a{proof}，其!!{height}同样不大于 $\pheight{\pi_1}$。现在可应用归纳
+!!a{proof}，其!!{height}同样 $\le \pheight{\pi_1}$。现在可应用归纳
 假设，得到 $\Gamma \fCenter \Delta,!B(a)$ 的!!a{proof}~$\pi_1''$。
 应用 \RightR{\lforall} 规则得到~$\pi'$：
 \[
@@ -336,7 +332,7 @@ $\Subst{\pi_1'}{a}{c}$ 是 $\Gamma \fCenter \Delta,!B(a),!B(a)$ 的
 \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!B(x)]$
 \DisplayProof
 \]
-并且 $\pheight{\pi'}\leq\pheight{\pi}$。
+并且 $\pheight{\pi'} \le \pheight{\pi}$。
 
 现在设 $!A\ident\lexists[x][!B(x)]$ 是右侧主公式。于是 $\pi$ 形如下：
 \[
@@ -359,7 +355,7 @@ $\Gamma\Sequent\Delta,\lexists[x][!B(x)],!B(t)$ 的
 \UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!B(x)]$
 \DisplayProof
 \]
-并且 $\pheight{\pi'}\leq\pheight{\pi}$。
+并且 $\pheight{\pi'} \le \pheight{\pi}$。
 \end{proof}
 
 \begin{prob}

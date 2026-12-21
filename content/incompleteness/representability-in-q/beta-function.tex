@@ -17,15 +17,15 @@
 
 \begin{lem}
 \ollabel{lem:beta}
-存在函数~$\beta(d,i)$，使得对每个序列~$a_0,\dots,a_n$，都存在数~$d$，
-满足对每个~$i\leq n$ 都有~$\beta(d,i)=a_i$。此外，$\beta$ 可以仅用
+存在函数~$\beta(d,i)$，使得对每个序列~$a_0$, \dots,~$a_n$，都存在数~$d$，
+满足对每个~$i\le n$ 都有~$\beta(d,i)=a_i$。此外，$\beta$ 可以仅用
 复合与正规极小化由基本函数定义出来。
 \end{lem}
 
 可以把~$d$ 看作序列~$\tuple{a_0,\dots,a_n}$ 的编码，而~$\beta(d,i)$
 返回第~$i$ 个元素。（请注意，这种“编码”\emph{并不}使用我们已经熟悉的
 素数幂编码！）该引理的断言相当弱：它没有说可以拼接序列或追加元素，甚至没有
-说能用由复合与正规极小化定义的函数，从~$a_0,\dots,a_n$ \emph{计算}出~$d$。
+说能用由复合与正规极小化定义的函数，从~$a_0$, \dots,~$a_n$ \emph{计算}出~$d$。
 它只说存在一个“解码”函数，使每个序列都以某种方式“被编码”。
 
 记号~$\beta$ 源自哥德尔。重申一遍，证明该引理的难点，是只用看似受限的资源，
@@ -39,14 +39,14 @@ $\Char{=}$。该引理有多种证明方法，其中最简洁的方法之一仍�
 \end{defn}
 
 \begin{defn}
-对 $c>0$，自然数~$a$ 与~$b$ \emph{模~$c$ 同余}，记作
-$a\equiv b\mod c$，当且仅当~$c\mid(a-b)$（这里把差看作整数）；也就是说，
+自然数~$a$ 与~$b$ \emph{模~$c$ 同余}，记作
+$a\equiv b\mod c$，当且仅当~$c\mid(a-b)$；也就是说，
 $a$ 与~$b$ 除以~$c$ 所得的余数相同。
 \end{defn}
 
 孙子定理如下：
 \begin{thm}
-设~$x_0,\dots,x_n$ 都为正数且两两互素，而~$y_0,\dots,y_n$ 是任意数。则存在数~$z$，
+设~$x_0$, \dots,~$x_n$ 两两互素，而~$y_0$, \dots,~$y_n$ 是任意数。则存在数~$z$，
 使得
 \begin{align*}
 z & \equiv y_0 \mod x_0 \\
@@ -56,12 +56,12 @@ z & \equiv y_n \mod x_n.
 \end{align*}
 \end{thm}
 
-我们将这样使用孙子定理：若~$x_0,\dots,x_n$ 分别大于
-$y_0,\dots,y_n$，就可以用~$z$ 编码序列~$\tuple{y_0,\dots,y_n}$。
+我们将这样使用孙子定理：若~$x_0$, \dots,~$x_n$ 分别大于
+$y_0$, \dots,~$y_n$，就可以用~$z$ 编码序列~$\tuple{y_0,\dots,y_n}$。
 要恢复~$y_i$，只须用~$z$ 除以~$x_i$ 并取余数。为采用这种编码，还须为
-$x_0,\dots,x_n$ 找到适当的值。
+$x_0$, \dots,~$x_n$ 找到适当的值。
 
-下面两点观察很有帮助。给定~$y_0,\dots,y_n$，令
+下面两点观察很有帮助。给定~$y_0$, \dots,~$y_n$，令
 \begin{align*}
 j &= \max(n, y_0 + 1, \dots, y_n + 1), \\
 m &= \lcm(1,\dots,j),
@@ -85,9 +85,9 @@ $p\mid x_k$，则~$p\mid 1+(i+1)m$ 且~$p\mid 1+(k+1)m$。于是~$p$
 \[
 (1 + (i+1)m) - (1+ (k+1)m) = (i-k) m.
 \]
-由于~$p$ 整除~$1+(i+1)m$，它不可能同时整除~$m$（否则前一个数除以~$p$
-会余~$1$）。又因~$p\mid(i-k)m$，故~$p\mid(i-k)$。但是
-$\left|i-k\right|\leq n$，而我们选择了~$j\geq n$；这便推出
+由于~$p$ 整除~$1+(i+1)m$，它不可能同时整除~$m$（否则前一个除法
+会余~$1$）。又因~$p$ 整除~$(i-k)m$，故~$p$ 整除~$i-k$。但是
+$\left|i-k\right|$ 至多为~$n$，而我们选择了~$j\geq n$；这便推出
 $p\mid m$，再次产生矛盾。因此，没有素数同时整除~$x_i$ 与~$x_k$。
 \olref{less}则很容易，因为~$y_i<j\leq m<x_i$。
 
@@ -118,8 +118,7 @@ L(z) & = \bmin{y \leq z}{\bexists{x \leq z}{z = J(x,y)}};
 % \[
 % \bforall{y \leq x}{(y \mid x \lif y = 1 \lor y = x)}.
 % \]
-\item 函数~$\fn{rem}(x,y)$；当~$x>0$ 时，它返回~$y$ 除以~$x$ 的余数，
-  在~$x=0$ 时取值 $\fn{rem}(0,y)=0$，从而成为全函数。
+\item 返回~$y$ 除以~$x$ 所得余数的函数~$\fn{rem}(x,y)$。
 \end{enumerate}
 现在定义
 \begin{align*}
@@ -131,16 +130,16 @@ L(z) & = \bmin{y \leq z}{\bexists{x \leq z}{z = J(x,y)}};
 j = \max(n,a_0+1,\dots,a_n+1),
 \]
 并令~$d_1=\lcm(1,\dots,j)$。由上面的\olref{rel-prime}，
-$1+d_1,1+2d_1,\dots,1+(n+1)d_1$ 两两互素；由\olref{less}，它们分别
+$1+d_1$、$1+2 d_1$、\dots、$1+(n+1) d_1$ 两两互素；由\olref{less}，它们分别
 大于~$a_0,\dots,a_n$。根据孙子定理，存在~$d_0$，使得对每个~$i$，
 \[
 d_0 \equiv a_i \mod (1+(i+1)d_1)
 \]
-因而（由于~$d_1>a_i$），
+因而（由于~$d_1$ 大于~$a_i$），
 \[
 a_i = \fn{rem}(1+(i+1)d_1,d_0).
 \]
-令~$d=J(d_0,d_1)$。于是，对每个~$i\leq n$，都有
+令~$d=J(d_0,d_1)$。于是，对每个~$i\le n$，都有
 \begin{align*}
 \beta(d,i) & =  \beta^*(d_0,d_1,i) \\
 & =  \fn{rem}(1+(i+1) d_1,d_0) \\

@@ -25,8 +25,8 @@
   \end{enumerate}
 \end{defn}
 
-如果从上下文可以确定开集族，可以用~$X$ 简称相应的拓扑空间；不过，只有在
-为~$X$ 指定了开集族以后，$X$ 才构成一个拓扑空间。
+如果从上下文可以确定开集族，可以用~$X$ 简称相应的拓扑；不过，只有在
+为~$X$ 指定了开集族以后，它才能被称为一个拓扑。
 
 \begin{defn}
   直觉主义命题逻辑的一个\emph{拓扑模型}（topological model）是三元组
@@ -43,7 +43,7 @@
     \Prop{X}{!B}}$
   \end{enumerate}
   这里，$\Interior{V}$ 表示集合~$V \subseteq X$ 的\emph{内部}，也就是
-  包含于~$V$ 的所有开集之并。换言之，
+  它所包含的所有开集之并。换言之，
   \[
   \Interior{V} = \bigcup \Setabs{U}{U \subseteq V \text{ 且 } U \in \Top{O}}.
   \]
@@ -62,7 +62,7 @@ $\Prop{X}{!A} \subseteq \Prop{X}{!B}$。荒谬陈述~$\lfalse$ 从不为真，
 为了使直觉主义有效律成立，$!B \land !C$、$!B \lor !C$ 与
 $!B \lif !C$ 所表达的命题，应当怎样同~$!B$ 和~$!C$ 所表达的命题相关？
 也就是说，要使~$!A \Proves !B$ 当且仅当
-$\Prop{X}{!A} \subseteq \Prop{X}{!B}$，应当怎样定义这些运算？
+$\Prop{X}{!A} \subset \Prop{X}{!B}$，应当怎样定义这些运算？
 对任意~$!A$ 都要求~$\lfalse \Proves !A$；由于对所有~$U$ 都有
 $\emptyset \subseteq U$，这一点得到满足。由于
 $!B \land !C \Proves !B$，要求
@@ -79,7 +79,7 @@ $\lif$ 的定义较为微妙：$!A \lif !B$ 表达这样一个最弱命题——
 $!A \lif !B$ 与~$!A$ 合在一起蕴涵~$!B$。因此，
 $\Prop{X}{!A \lif !B}$ 应当是满足
 $\Prop{X}{!A \lif !B} \cap \Prop{X}{!A}
-\subseteq \Prop{X}{!B}$ 的最大开集，由此便得到上面的定义。
+\subset \Prop{X}{!B}$ 的最大开集，由此便得到上面的定义。
 
 \end{document}
 

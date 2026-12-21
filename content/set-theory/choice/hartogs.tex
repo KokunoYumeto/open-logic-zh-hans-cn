@@ -27,14 +27,14 @@ $\tuple{B,R}\subseteq V_{\setrank{A}+4}$。因此由分离公理可考察：
 \]
 由 \olref[ordinals][basic]{corordtransitiveord}，$\alpha$ 是序数，因为它是
 由序数组成的传递集。具体地，若 $\gamma\in\beta\in\alpha$，则对某个
-$B\subseteq A$ 有 $\beta=\ordtype{B,R}$；于是由
+$B\subseteq R$ 有 $\beta=\ordtype{B,R}$；于是由
 \olref[ordinals][iso]{wellordinitialsegment}，对某个 $b\in B$ 有
 $\gamma=\ordtype{B_b,R_b}$，所以 $\gamma\in\alpha$。
 
 反证。设有!!a{injection} $f\colon\alpha\to A$。令：
 \begin{align*}
 	B&=\ran{f}\\
-	R&=\Setabs{\tuple{f(\xi),f(\eta)}\in A\times A}{\xi\in\eta}.
+	R&=\Setabs{\tuple{f(\alpha),f(\beta)}\in A\times A}{\alpha\in\beta}.
 \end{align*}
 显然 $\alpha=\ordtype{B,R}$，且 $\tuple{B,R}\in C$。于是
 $\alpha\in\alpha$，矛盾。
@@ -46,16 +46,16 @@ $\alpha\in\alpha$，矛盾。
 下列命题等价：
 \begin{enumerate}
 	\item\ollabel{equivwo} 良序公理；
-	\item\ollabel{equivcompare} 对任意集合 $A,B$，要么
+	\item\ollabel{equivcompare} 对任意集合 $A$ 和 $B$，要么
 	$\cardle{A}{B}$，要么 $\cardle{B}{A}$。
 \end{enumerate}
 \end{thm}
 
 \begin{proof}
 \emph{\olref{equivwo} $\Rightarrow$ \olref{equivcompare}.}
-固定 $A,B$。由 \olref{equivwo}，存在 $A$ 上的良序 $R$ 和 $B$ 上的良序
-$S$。由 \olref[ordinals][ordtype]{thmOrdinalRepresentation}，取序同构
-$f\colon\alpha\to A$ 和 $g\colon\beta\to B$。由
+固定 $A$ 和 $B$。由 \olref{equivwo}，存在良序 $\tuple{A,R}$ 和
+$\tuple{B,S}$。由 \olref[ordinals][ordtype]{thmOrdinalRepresentation}，取同构
+$f\colon\alpha\to\tuple{A,R}$ 和 $g\colon\beta\to\tuple{B,S}$。由
 \olref[sth][ordinals][basic]{ordinalsaresubsets}，要么
 $\alpha\subseteq\beta$，要么 $\beta\subseteq\alpha$。若
 $\alpha\subseteq\beta$，则
@@ -72,9 +72,9 @@ $\Setabs{\tuple{a,b}\in A\times A}{f(a)\in f(b)}$。
 \end{proof}
 \noindent
 直接推论是：若良序公理失败，就会有一些集合在大小上\emph{确实不可比}。
-因此，若良序公理失败，超限基数算术将十分混乱。例如，对无限集 $A,B$，我们
-不得不放弃如下想法：若 $M$ 是 $A,B$ 中较大的一个，则
-$\cardeq{A\disjointsum B}{M}$ 且 $\cardeq{A\times B}{M}$（见
+因此，若良序公理失败，超限基数算术将十分混乱。例如，对无限集 $A$ 和 $B$，我们
+不得不放弃如下想法：若 $M$ 是 $A$ 和 $B$ 中较大的一个，则
+$\cardeq{\cardeq{A\disjointsum B}{A\times B}}{M}$（见
 \olref[card-arithmetic][simp]{cardplustimesmax}）。问题很简单：若连 $A$ 与
 $B$ 的大小都无法\emph{比较}，询问哪一个更大便没有意义。
 

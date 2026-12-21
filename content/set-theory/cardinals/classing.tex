@@ -34,8 +34,7 @@ $f\colon m\to n$，所以 $m$ 是戴德金无限的，这与
 由此还可推出：关于一个基数何谓“有限”或“无限”，几种合理理解彼此等价：
 \begin{thm}\ollabel{generalinfinitycharacter}对任意集合 $A$，下列命题等价：
 \begin{enumerate}
-	\item\ollabel{card:notinomega} $\card{A}\notin\omega$，即 $A$ 不是
-	有限集（等价地，$A$ 的基数不是自然数）；
+	\item\ollabel{card:notinomega} $\card{A}\notin\omega$，即 $A$ 不是自然数；
 	\item\ollabel{card:omegaplus} $\omega \leq \card{A}$;
 	\item\ollabel{card:infinite} $A$ 是戴德金无限的。
 \end{enumerate}
@@ -78,15 +77,13 @@ $\omega$ 是最小的无限基数。
 \end{cor}
 
 \begin{proof}
-反设无限基数 $\alpha$ 是后继序数，即对某个 $\beta$ 有
-$\alpha=\beta\ordplus1$。由 \olref[z][infinity-again]{defnomega}，若 $\beta$ 有限，则其后继 $\alpha$ 也有限，矛盾；
-故 $\beta$ 无限。于是由
+设 $\alpha$ 是无限后继序数，即对某个 $\beta$ 有
+$\alpha=\beta\ordplus1$。由 \olref[z][infinity-again]{defnomega}，$\beta$ 也无限，于是由
 \olref[ord-arithmetic][using-addition]{ordinfinitycharacter}，
 $\cardeq{\beta}{\beta\ordplus1}$。再由
 \olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}，
-$\card{\beta}=\card{\beta\ordplus1}=\card{\alpha}$。而按基数定义，
-$\card{\beta}\leq\beta<\alpha$；故 $\card{\alpha}<\alpha$，所以
-$\alpha\neq\card{\alpha}$，这与 $\alpha$ 是基数矛盾。
+$\card{\beta}=\card{\beta\ordplus1}=\card{\alpha}$，所以
+$\alpha\neq\card{\alpha}$。
 \end{proof}
 
 早在 \olref[sfr][siz][enm-alt]{defn:enumerable} 中，我们就指出，可以区分
@@ -109,7 +106,7 @@ $\card{A}\leq\omega$，则由
 	\item 若 $A=\emptyset$，则由 \olref{naturalsarecardinals} 和
 	\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}，
 	$\card{A}=0\in\omega$；
-	\item 若对某个 $n\in\omega$ 有 $\cardeq{n}{A}$，则由
+	\item 若 $\cardeq{n}{A}$，则由
 	\olref{naturalsarecardinals} 和
 	\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}，
 	$\card{A}=n\in\omega$；
@@ -144,7 +141,7 @@ $\cardfont{b}$，有 $\alpha\in\cardfont{b}\in X$。由于 $\cardfont{b}$
 是基数，$\cardless{\alpha}{\cardfont{b}}$。又因
 $\cardfont{b}\subseteq\bigcup X$，有
 $\cardle{\cardfont{b}}{\bigcup X}$，故
-$\cardneq{\alpha}{\bigcup X}$。对任意 $\alpha\in\bigcup X$ 均如此，
+$\cardneq{\alpha}{\bigcup X}$。加以概括，
 所以 $\bigcup X$ 是基数。
 \end{proof} 
 
@@ -169,7 +166,7 @@ $C=\Setabs{\cardfont{a}}{\cardfont{a}\text{ 是基数}}$。由
 \olref{unioncardinalscardinal}，$\bigcup C$ 是基数；再由
 \olref{lem:NoLargestCardinal}，存在基数
 $\cardfont{b}>\bigcup C$。按定义 $\cardfont{b}\in C$，所以
-$\cardfont{b}\subseteq\bigcup C$，从而
+$\cardfont{b}\subseteq\bigcup{C}$，从而
 $\cardfont{b}\leq\bigcup C$，矛盾。
 \end{proof}
 

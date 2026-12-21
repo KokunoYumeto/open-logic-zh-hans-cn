@@ -31,9 +31,9 @@ D = \Setabs{n}{\Gamma \Proves \lnot !A_n(\num{n})}
 \]
 集合~$D$ 是!!{decidable}的，因为要检验~$n \in D$ 是否成立，我们可以先计算
 $!A_n(x)$，再由它计算~$\lnot !A_n(\num{n})$。显然，用项~$\num{n}$ 替换~$!A_n(x)$
-中~$x$ 的每个自由出现，并在~$!A_n(\num{n})$ 前面加上~$\lnot$，都是机械的操作。
+中~$x$ 的每个自由出现，并在~$!A(\num{n})$ 前面加上~$\lnot$，都是机械的操作。
 按假设，$\Gamma$ 是!!{decidable}的，所以我们可以检验
-$\lnot !A_n(\num{n}) \in \Gamma$ 是否成立。如果成立，则~$n \in D$；如果不成立，
+$\lnot !A(\num{n}) \in \Gamma$ 是否成立。如果成立，则~$n \in D$；如果不成立，
 则~$n \notin D$。所以~$D$ 同样是!!{decidable}的。
 
 由于~$\Gamma$ !!{represents}所有!!{decidable}性质，它也!!{represents}~$D$。而在
@@ -51,9 +51,9 @@ $\Gamma \Proves !A_d(\num{d})$。因此，$\Gamma$ 是不一致的。
 \begin{explain}
 上一定理表明，任何!!{represents}所有!!{decidable}关系的一致理论都不可能是
 !!{decidable}的。我们将证明~$\Th{Q}$ 确实!!{represents}所有!!{decidable}关系；这
-意味着所有包含~$\Th{Q}$ 的理论，例如~$\Th{PA}$ 和~$\Th{TA}$，也都如此，因而只要它们
-一致，就不是!!{decidable}的。（由于~$\Th{Q}$、$\Th{PA}$ 和~$\Th{TA}$
-在标准模型中都为真，它们是一致的。）
+意味着所有包含~$\Th{Q}$ 的理论，例如~$\Th{PA}$ 和~$\Th{TA}$，也都如此，因而也
+不是!!{decidable}的。（由于所有这些理论
+在标准模型中都为真，它们都是一致的。）
 
 我们还可以利用这一结果得到第一不完备性定理的一个弱版本。任何!!{axiomatizable}
 且!!{complete}的理论都是!!{decidable}的。于是，一致的、!!{axiomatizable}的并且
@@ -73,7 +73,7 @@ $\Gamma \Proves !A_d(\num{d})$。因此，$\Gamma$ 是不一致的。
 可计算函数枚举从~$\Gamma$ 的公理出发的所有正确的!!{derivation}。从一个正确的
 !!{derivation}可以计算出它所!!{derive}的!!{sentence}，所以合起来就有一个可计算
 函数，它枚举~$\Gamma$ 的全部定理。由于~$\Gamma$ 一致且!!{complete}，
-!!{sentence}~$!A$ 是~$\Gamma$ 的定理，当且仅当~$\lnot !A$ 不是~$\Gamma$ 的定理。
+一个!!{sentence}是~$\Gamma$ 的定理，当且仅当~$\lnot !A$ 不是定理。
 因此，我们可以按如下方式判定~$!A \in \Gamma$ 是否成立：枚举~$\Gamma$ 的全部定理。
 当~$!A$ 出现在这个清单上时，我们就知道~$\Gamma \Proves !A$；当~$\lnot !A$ 出现在
 这个清单上时，我们就知道~$\Gamma \Proves/ !A$。由于~$\Gamma$ 是!!{complete}的，

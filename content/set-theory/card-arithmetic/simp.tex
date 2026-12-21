@@ -65,8 +65,7 @@ $\tuple{\gamma_1,\gamma_2}\mapsto
 反证。设 $\alpha$ 是使该结论不成立的最小无限序数。
 \olref[sfr][siz][zigzag]{natsquaredenumerable} 表明
 $\cardeq{\omega}{\omega\times\omega}$，所以 $\omega\in\alpha$。
-此外，$\alpha$ 是基数。否则 $\card{\alpha}\in\alpha$；由于
-$\alpha$ 无限，$\card{\alpha}$ 也无限，故由 $\alpha$ 的最小性，
+此外，$\alpha$ 是基数。反证，若不然，则 $\card{\alpha}\in\alpha$，故由假设，
 $\cardeq{\card{\alpha}}{\card{\alpha}\times\card{\alpha}}$。按定义又有
 $\cardeq{\card{\alpha}}{\alpha}$；结合 \olref{simplecardproduct}，得到
 $\cardeq{\alpha}{\alpha\times\alpha}$，矛盾。
@@ -88,22 +87,15 @@ $\gamma$ 无限，则：
 	&\approx\gamma\text{，由最小性假设}\\
 	&\prec\alpha\text{，因为 $\alpha$ 是基数。}
 \end{align*}
-若 $\gamma$ 有限，则该初始段包含在有限集
-$(\gamma\ordplus1)\times(\gamma\ordplus1)$ 中，故其基数也严格小于
-$\omega$，从而严格小于 $\alpha$。因此，每个真初始段的基数都严格小于
-$\alpha$。
-
-令 $\theta=\ordtype{\alpha\times\alpha,\canonord}$。若
-$\alpha<\theta$，则在给出该序型的序同构下，对应于 $\alpha\in\theta$ 的
-序数对之前的初始段与 $\alpha$ 等势，这与刚才的结论矛盾。因此
-$\theta\leq\alpha$，从而 $\cardle{\alpha\times\alpha}{\alpha}$。显然也有
+因此 $\ordtype{\alpha\times\alpha,\canonord}\leq\alpha$，从而
+$\cardle{\alpha\times\alpha}{\alpha}$。显然也有
 $\cardle{\alpha}{\alpha\times\alpha}$，故由施罗德-伯恩斯坦定理得到结论。
 \end{proof}
 
 最后得到所需的化简结果：
 
 \begin{thm}\ollabel{cardplustimesmax}
-若 $\cardfont{a}, \cardfont{b}$ 是非零基数，且其中至少有一个是无限的，则：
+若 $\cardfont{a}, \cardfont{b}$ 是不同于~$0$ 的基数，且其中至少有一个是无限的，则：
 \[
 	\cardfont{a}
 \cardtimes \cardfont{b} = \cardfont{a} \cardplus \cardfont{b} =
@@ -124,8 +116,8 @@ $1 \leq \cardfont{b} \leq \cardfont{a}$。因此，由
 	\cardfont{a} \cardtimes \cardfont{a} = \cardfont{a}
 \end{align*}
 \end{proof}\noindent
-类似地，若 $\cardfont{a}$ 是无限基数，则由 $\cardfont{a}$ 个大小不超过
-$\cardfont{a}$ 的集合组成的并集，其大小仍不超过 $\cardfont{a}$：
+类似地，若 $\cardfont{a}$ 是无限基数，则由 $\cardfont{a}$ 个大小为
+$\leq\cardfont{a}$ 的集合组成的并集，其大小为 $\leq\cardfont{a}$：
 
 \begin{prop}\ollabel{kappaunionkappasize}
 设 $\cardfont{a}$ 是无限基数。对每个序数

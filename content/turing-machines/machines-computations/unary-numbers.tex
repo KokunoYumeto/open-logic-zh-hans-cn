@@ -12,13 +12,13 @@
 \begin{explain}
 图灵机处理写在纸带上的符号序列。依照图灵机所用字母表的不同，这些符号序列
 可以表示各种输入和输出。当然，特别值得关注的是计算\emph{算术}函数，也就是
-自然数函数的图灵机。表示非负整数的一种简单方法，是把它们编码为由单个符号
+自然数函数的图灵机。表示正整数的一种简单方法，是把它们编码为由单个符号
 $\TMstroke$ 组成的序列。若~$n\in\Nat$，则在~$n=0$ 时令~$\TMstroke^n$ 为空序列，
 否则令它为恰由~$n$ 个~$\TMstroke$ 组成的序列。
 \end{explain}
 
 \begin{defn}[计算]
-当且仅当对任意~$n_1,\dots,n_k\in\Nat$，图灵机~$M$ 都对输入
+当且仅当图灵机~$M$ 对输入
 \[
 \TMstroke^{n_1} \TMblank \TMstroke^{n_2} \TMblank \dots \TMblank \TMstroke^{n_k}
 \]
@@ -47,7 +47,7 @@ $\TMstroke$。
   \node[state]         (C) [right of=B] {$q_2$};
 
   \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
-           edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+           edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
         (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
             edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
         (C) edge [loop above] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (C);
@@ -118,7 +118,7 @@ $\TMstroke$。
 
 \begin{ex}\ollabel{ex:mover}
 计算~$f(x)=2x$ 的第二种办法是保留原来的倍增机，但在末尾增加一些状态和指令，
-把加倍后的~$\TMstroke$ 块移到纸带最左端。\olref{fig:mover}中的机器恰好完成这
+把加倍后的笔画块移到纸带最左端。\olref{fig:mover}中的机器恰好完成这
 后一部分：启动时，纸带由一段~$\TMblank$ 和紧随其后的一段~$\TMstroke$ 组成
 （读写头可以位于~$\TMblank$ 块中的任意位置）；机器逐个擦去这些~$\TMstroke$，
 并把它们写到纸带开头。为了判断任务何时完成，机器先用一个~$\TMendtape$ 符号
@@ -175,7 +175,7 @@ $2x=0$ 停机？（增加一个状态和一条转移应该就能做到。）
 \end{prob}
 
 \begin{prob}
-\emph{减法：}设计一台图灵机：输入为两段非空的~$\TMstroke$ 字符串，长度分别为
+\emph{减法：}设计一台图灵机：输入为两段非空的笔画字符串，长度分别为
 $n$ 和~$m$，且~$n>m$；机器计算函数~$f(n,m)=n-m$。
 \end{prob}
 
@@ -188,7 +188,7 @@ $n$ 和~$m$，且~$n>m$；机器计算函数~$f(n,m)=n-m$。
   \text{0} & \text{若~$n\neq m$},
 \end{cases}
 \]
-其中~$n,m\in\PosInt$。
+其中~$n$ 和~$m \in \PosInt$。
 \end{prob}
 
 \begin{prob}
@@ -202,13 +202,13 @@ $\min(4,4)=4$，等等。
 
 \begin{defn}
   当且仅当下列条件成立时，图灵机~$M$ 计算部分函数
-  $f\colon\Nat^k\pto\Nat$：对任意~$n_1,\dots,n_k\in\Nat$，
+  $f\colon\Nat^k\pto\Nat$：
   \begin{enumerate}
     \item 若~$f(n_1,\dots,n_k)=m$，则~$M$ 对输入
     $\TMstroke^{n_1}\concat\TMblank\concat\dots\concat\TMblank\concat
-    \TMstroke^{n_k}$ 停机，并输出~$\TMstroke^m$；
-    \item 若~$f(n_1,\dots,n_k)$ 没有定义，则~$M$ 根本不停机，或者虽停机却未产生
-    由单独一段~$\TMstroke$ 构成的输出。
+    \TMstroke^{n_k}$ 停机，并输出~$\TMstroke^{m}$；
+    \item 若~$f(n_1,\dots,n_k)$ 没有定义，则~$M$ 根本不停机，或者停机时的输出
+    不是单独一段~$\TMstroke$。
   \end{enumerate}
 \end{defn}
 

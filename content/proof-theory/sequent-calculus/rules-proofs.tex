@@ -108,7 +108,7 @@ $\Log{G1c}\Proves !A,!B\Sequent !A\land !B$。!!a{proof}中的每个非初始
 
 经常需要用自然数度量!!{proof}的复杂度。可以直接计算!!a{proof}中
 相继式的数目，但更常用的度量是!!{height}。!!a{proof}的高度（height of a derivation），是从
-终相继式到初始相继式的最大推理步数。也可以归纳地定义它。
+终相继式到初始相继式的最大相继式数目。也可以归纳地定义它。
 
 \begin{defn}
 \emph{!!{height}}~$\pheight{\pi}$ 对!!a{proof}~$\pi$ 归纳定义如下。
@@ -120,7 +120,7 @@ $\Log{G1c}\Proves !A,!B\Sequent !A\land !B$。!!a{proof}中的每个非初始
   与~$\pi_2$，则 $\pheight{\pi}=
   \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1$。
 \end{enumerate}
-若相继式~$S$ 有高度不超过~$n$ 的!!a{proof}，就写作 $\Proves[n]S$。
+若相继式~$S$ 有高度 $\le n$ 的!!a{proof}，就写作 $\Proves[n]S$。
 \end{defn}
 
 \begin{ex}
@@ -131,7 +131,7 @@ $!C,\Gamma\Sequent\Delta,!C$ 的实例。例如，取 $!C\ident !E$、
 $\Gamma=\{!D\}$ 与 $\Delta=\emptyset$，并代入
 $!C,\Gamma\Sequent\Delta,!C$，便恰好得到
 $!D,!E\Sequent !E$。（要记住，这里处理的是多重\emph{集}，所以
-$!D,!E\Sequent !E$ 与 $!E,!D\Sequent !E$ 是同一个相继式。）
+$!D,!E\Sequent !E$ 与 $!E,!D\Sequent !D$ 是同一个相继式。）
 
 由于 $!D,!E\Sequent !D$ 是~\Log{G3c} 的一个公理实例，它本身就算作
 \Log{G3c} 中的!!a{proof}；由
@@ -165,7 +165,7 @@ $\pi_1$ 与~$\pi_2$。$\pi_4$ 的子!!{proof}包括 $\pi_1$、$\pi_2$、
 $\pi_3$ 与 $\pi_4$ 本身。我们有 $\pheight{\pi_1}=\pheight{\pi_2}=0$、
 $\pheight{\pi_3}=1$ 且 $\pheight{\pi_4}=2$。因此，对任意原子式 $!D$
 与~$!E$，已经证明
-$\Log{G3c}\Proves[4] !D\land !E\Sequent !D\land !E$。
+$\Log{G3c}\Proves[4] !D\land !E\fCenter !D\land !E$。
 \end{ex}
 
 \end{document}

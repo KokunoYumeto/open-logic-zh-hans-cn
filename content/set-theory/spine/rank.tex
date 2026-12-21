@@ -34,9 +34,7 @@ $V_\alpha=\Setabs{x}{\setrank{x}\in\alpha}$。
 $x\subseteq V_{\setrank{x}}\in V_\alpha$；由于 $V_\alpha$ 是幂闭的，多次
 运用 \olref[Valphabasic]{Valphabasicprops} 可得 $x\in V_\alpha$。反过来，
 若 $x\in V_\alpha$，则 $x\subseteq V_\alpha$，所以
-$\setrank{x}\leq\alpha$。一个简单超限归纳表明，对每个集合 $x$，
-$x\notin V_{\setrank{x}}$；因此 $\setrank{x}\neq\alpha$，由三歧律可得
-$\setrank{x}\in\alpha$。
+$\setrank{x}\leq\alpha$；现在一个简单的超限归纳表明 $x\notin V_\alpha$。
 \end{proof}
 \begin{prob}
 	补全 \olref[sth][spine][rank]{valphalowerrank} 中提到的简单超限归纳。
@@ -67,8 +65,7 @@ $A\subseteq V_{\setrank{A}}
 $\phi$ 的对象；也就是说，存在某个 $A$，使得 $\lnot\phi(A)$，并且
 $\forall x(\setrank{x}\in\setrank{A}\lif\phi(x))$。若 $x\in A$，则由
 \olref{rankmemberslower}，$\setrank{x}\in\setrank{A}$，故 $\phi(x)$。
-于是 $(\forall x\in A)\phi(x)\land\lnot\phi(A)$，这正表明该条件句的前件
-不成立。
+于是 $(\forall x\in A)\phi(x)\land\lnot\phi(A)$。
 \end{proof}\noindent 下面以非形式方式解释这一有力结果。若一个集合的每个
 !!{element}都满足 $\phi$ 时，该集合本身也满足 $\phi$，就称 $\phi$ 是
 \emph{遗传的}。于是 $\in$-归纳告诉我们：若 $\phi$ 是遗传的，则每个集合都
@@ -120,9 +117,9 @@ $\setrank{\alpha}=\supstrict_{\beta\in\alpha}\setrank{\beta}
 \end{prop}
 
 \begin{proof}
-固定 $A\neq\emptyset$，并取 $A$ 中秩最小的某个 $B$。若 $c\in B$，则由
+固定 $A\neq\emptyset$，并取秩最小的某个 $B\in A$。若 $c\in B$，则由
 \olref{rankmemberslower}，$\setrank{c}\in\setrank{B}$；所以由 $B$ 的选择，
-$c\notin A$。因此 $A\cap B=\emptyset$。
+$c\notin A$。
 \end{proof}
 
 \end{document}

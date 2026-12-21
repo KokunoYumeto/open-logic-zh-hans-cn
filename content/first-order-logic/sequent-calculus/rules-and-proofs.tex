@@ -14,16 +14,13 @@
 
 下文中，令 $\Gamma, \Delta, \Pi, \Lambda$ 表示有限!!{sentence}序列。
 
-本章中，$(!A\liff !B)$ 是 $((!A\lif !B)\land(!B\lif !A))$ 的缩写。
-应用相继式规则之前，应递归展开这一缩写。
-
 \begin{defn}[相继式]
 \emph{相继式}是如下形式的表达式：
 \[
 \Gamma \Sequent \Delta
 \]
 其中，$\Gamma$ 和 $\Delta$ 是语言 $\Lang L$ 的有限（可以为空）!!{sentence}
-序列。$\Gamma$ 称为\emph{前件}，$\Delta$ 称为\emph{后件}\iftag{notFOL}{（succedent）}{}。
+序列。$\Gamma$ 称为\emph{前件}，$\Delta$ 称为\emph{后件}。
 \end{defn}
 
 \begin{explain}
@@ -62,8 +59,8 @@ $\lnot(!A_1 \land \dots \land !A_m)$ 成立。相继式有效，当且仅当与�
 
 相继式演算中的!!{derivation}是某些相继式树，其中最上端的相继式是初始相继式；
 若一个相继式位于另一个或两个相继式下方，它必须由某条推理规则正确得出。
-$\Log{LK}$ 的规则分为两大类：\emph{逻辑规则}和\emph{结构规则}\iftag{notFOL}{（structural rule）}{}。逻辑规则以
-下方相继式中含 $!A$ 和/或 $!B$ 的!!{sentence}的!!{main operator}\iftag{notFOL}{（main operator）}{}命名。每条
+$\Log{LK}$ 的规则分为两大类：\emph{逻辑规则}和\emph{结构规则}。逻辑规则以
+下方相继式中含 $!A$ 和/或 $!B$ 的!!{sentence}的!!{main operator}命名。每条
 规则都有两个版本：一个推出含该!!{operator}的!!{sentence}位于左侧的相继式，
 另一个推出该!!{sentence}位于右侧的相继式。
 

@@ -35,25 +35,25 @@
 
 \begin{explain}
 例如，完备分支（complete branch）只要含有
-$\sFmla{\True}{!B\land !C}[\sigma]$，就同时含有
+$\sFmla{\True}{!B\land !C}$，就同时含有
 $\sFmla{\True}{!B}[\sigma]$ 与
 $\sFmla{\True}{!C}[\sigma]$。只要含有
 $\sFmla{\True}{!B\lor !C}[\sigma]$，就至少含有
-$\sFmla{\True}{!B}[\sigma]$ 与
+$\sFmla{\False}{!B}[\sigma]$ 与
 $\sFmla{\True}{!C}[\sigma]$ 中的一个。若含有
-\iftag{prvBox}{$\sFmla{\False}{\Box !B}[\sigma]$}
-{$\sFmla{\True}{\Diamond !B}[\sigma]$}，则对至少一个~$n$，它还含有
-\iftag{prvBox}{$\sFmla{\False}{!B}[\sigma.n]$}
-{$\sFmla{\True}{!B}[\sigma.n]$}。只要含有
-\iftag{prvBox}{$\sFmla{\True}{\Box !B}[\sigma]$}
-{$\sFmla{\False}{\Diamond !B}[\sigma]$}，则对分支上每个已用的
-$\sigma.n$，它还含有
-\iftag{prvBox}{$\sFmla{\True}{!B}[\sigma.n]$}
-{$\sFmla{\False}{!B}[\sigma.n]$}。
+\iftag{prvBox}{$\sFmla{\False}{\Box}[\sigma]$}
+{$\sFmla{\True}{\Diamond}[\sigma]$}，则对至少一个~$n$，它还含有
+\iftag{prvBox}{$\sFmla{\False}{\Box}[\sigma.n]$}
+{$\sFmla{\True}{\Diamond}[\sigma.n]$}。只要含有
+\iftag{prvBox}{$\sFmla{\True}{\Box}[\sigma]$}
+{$\sFmla{\False}{\Diamond}[\sigma]$}，则对每个使~$\sigma.n$ 在分支上已用的
+$n$，它还含有
+\iftag{prvBox}{$\sFmla{\True}{\Box}[\sigma.n]$}
+{$\sFmla{\False}{\Diamond}[\sigma.n]$}。
 \end{explain}
 
 \begin{prop}\ollabel{prop:complete-tableau}
-  每个有限的~$\Gamma$ 都有一棵每个分支均闭合或完备的!!{tableau}。
+  每个有限的~$\Gamma$ 都有一棵每个分支均完备的!!{tableau}。
 \end{prop}
 
 \begin{proof}
@@ -62,13 +62,9 @@ $\sigma.n$，它还含有
   满足条件 (1)--(4) 的每个前缀!!{formula}，应用可用于它的规则来扩展分支。
   某些情形会产生分支；对所得各分支，在其末端依次处理其余前缀!!{formula}。
   由于前缀公式数有限，且分支上已用前缀数有限，这一步骤最终得到若干（可能
-  很多）扩展原分支的分支。对每个所得分支重复该步骤。由构造，仍然开放的每个分支
-  都是完备的。
+  很多）扩展原分支的分支。对每个所得分支重复该步骤。但由构造，每个分支
+  都闭合。
 \end{proof}
-
-与\olref[rul]{sec}中一样，初始假设都带前缀~$1$。对这些假设的任意集合
-$\Gamma$，闭合表是指由~$\Gamma$ 的某个有限子集出发的有限闭合表；新前缀
-条件针对实际的有限分支检验。
 
 \begin{thm}[完备性]
   \ollabel{thm:tableau-completeness}
@@ -76,9 +72,8 @@ $\Gamma$，闭合表是指由~$\Gamma$ 的某个有限子集出发的有限闭�
 \end{thm}
 
 \begin{proof}
-先设~$\Gamma$ 有限。若它为空，则任意单世界模型连同空前缀解释都满足它。
-否则，由该命题，$\Gamma$ 有一棵每个分支都闭合或完备的!!{tableau}。由于
-$\Gamma$ 没有闭合!!{tableau}，至少有一个既开放又完备的分支。令 $\Delta$ 为
+由该命题，$\Gamma$ 有一棵每个分支都完备的!!{tableau}。由于
+它没有闭合!!{tableau}，因而有一棵至少有一个既开放又完备的分支的!!{tableau}。令 $\Delta$ 为
 该分支上的前缀!!{formula}集，$P(\Delta)$ 为其中出现的前缀集。
 
 定义模型
@@ -86,7 +81,7 @@ $\mModel{M(\Delta)}=\tuple{P(\Delta),R,V}$：它的世界是~$\Delta$ 中出现�
 前缀，可达关系规定为
 \[
 R\sigma\sigma' \quad \text{当且仅当} \quad
-\sigma'=\sigma.n \quad \text{对某个 }n
+\sigma'=\sigma.n \quad \text{对某个~$n$}
 \]
 并规定
 \[
@@ -130,7 +125,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$。
       $\sFmla{\False}{!B}[\sigma]\in\Delta$ 或
       $\sFmla{\False}{!C}[\sigma]\in\Delta$。由归纳假设，
       $\mSat/{M(\Delta)}{!B}[\sigma]$ 或
-      $\mSat/{M(\Delta)}{!C}[\sigma]$。因此
+      $\mSat/{M(\Delta)}{!B}[\sigma]$。因此
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$。}}
   \item \indcase{!A}{!B \lor !C}{\iftag{probOr}{习题。}{若
       $\sFmla{\True}{\indfrm}[\sigma]\in\Delta$，则因分支完备，
@@ -144,7 +139,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$。
       $\sFmla{\False}{!B}[\sigma]\in\Delta$ 且
       $\sFmla{\False}{!C}[\sigma]\in\Delta$。由归纳假设，
       $\mSat/{M(\Delta)}{!B}[\sigma]$ 且
-      $\mSat/{M(\Delta)}{!C}[\sigma]$。因此
+      $\mSat/{M(\Delta)}{!B}[\sigma]$。因此
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$。}}
   \item \indcase{!A}{!B \lif !C}{\iftag{probIf}{习题。}{若
       $\sFmla{\True}{\indfrm}[\sigma]\in\Delta$，则因分支完备，
@@ -158,7 +153,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$。
       $\sFmla{\True}{!B}[\sigma]\in\Delta$ 且
       $\sFmla{\False}{!C}[\sigma]\in\Delta$。由归纳假设，
       $\mSat{M(\Delta)}{!B}[\sigma]$ 且
-      $\mSat/{M(\Delta)}{!C}[\sigma]$。因此
+      $\mSat/{M(\Delta)}{!B}[\sigma]$。因此
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$。}}
   \item \indcase{!A}{\Box !B}{\iftag{probBox}{习题。}{若
       $\sFmla{\True}{\indfrm}[\sigma]\in\Delta$，则因分支完备，
@@ -174,7 +169,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$。
       $\sFmla{\False}{!B}[\sigma.n]\in\Delta$。由归纳假设，
       $\mSat/{M(\Delta)}{!B}[\sigma.n]$。由于
       $R\sigma(\sigma.n)$，存在~$\sigma'$ 使得
-      $R\sigma\sigma'$ 且 $\mSat/{M(\Delta)}{!B}[\sigma']$。因此
+      $\mSat/{M(\Delta)}{!B}[\sigma']$。因此
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$。}}
   \item \indcase{!A}{\Diamond !B}{\iftag{probDiamond}{习题。}{若
       $\sFmla{\True}{\indfrm}[\sigma]\in\Delta$，则因分支完备，
@@ -182,7 +177,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$。
       $\sFmla{\True}{!B}[\sigma.n]\in\Delta$。由归纳假设，
       $\mSat{M(\Delta)}{!B}[\sigma.n]$。由于
       $R\sigma(\sigma.n)$，存在~$\sigma'$ 使得
-      $R\sigma\sigma'$ 且 $\mSat{M(\Delta)}{!B}[\sigma']$。因此
+      $\mSat{M(\Delta)}{!B}[\sigma']$。因此
       $\mSat{M(\Delta)}{\indfrm}[\sigma]$。
 
       若 $\sFmla{\False}{\indfrm}[\sigma]\in\Delta$，则因分支完备，
@@ -194,14 +189,6 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$。
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$。}}
 \end{enumerate}
 由于 $\Gamma\subseteq\Delta$，故 $\mSat{M(\Delta)}{\Gamma}$。
-
-对任意~$\Gamma$，由有限情形可知它的每个有限子集都可满足。把每个带真符号
-的初始公式换成公式本身，把带假符号的换成其否定。由可靠性和可推导性的
-有限前提定义，所得普通理论是~$\Log{K}$-一致的。由
-\olref[com][lin]{thm:lindenbaum}和\olref[com][tru]{prop:truthlemma}，
-它在某个典范世界处被满足；把共同初始前缀~$1$ 解释为该世界，就满足了
-整个~$\Gamma$。
-
 \end{proof}
 
 \begin{prob}

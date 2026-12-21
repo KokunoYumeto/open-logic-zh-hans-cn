@@ -45,16 +45,15 @@ $x$ 编码某个公式~$!D(u)$，并且~$\Th{T}$ 证明~$!D(\num y)$。
 \end{quote}
 由~$\Th{T}$ 可判定的假设，$R$ 可计算。下面证明~$R$ 是通用的。设
 $S(y)$ 是任意可计算关系。它在~$\Th{Q}$ 中由某个公式~$!D_S(u)$
-表示，因而也在~$\Th{T}$ 中由该公式表示。利用表示条件（representation clauses）和~$\Th{T}$ 的
-一致性，对每个~$n$ 有
+表示，因而也在~$\Th{T}$ 中由该公式表示。于是对每个~$n$，我们有
 \begin{eqnarray*}
-S(n) & \lif & \Th{T} \Proves !D_S(\num n) \\
+S(\num n) & \lif & T \vdash !D_S(\num n) \\
 & \lif & R(\Gn{!D_S(u)}, n)
 \end{eqnarray*}
 以及
 \begin{eqnarray*}
-\lnot S(n) & \lif & \Th{T} \Proves \lnot !D_S(\num n) \\
-& \lif & \Th{T} \Proves/ !D_S(\num n)
+\lnot S(\num n) & \lif & T \vdash \lnot !D_S(\num n) \\
+& \lif & T \not\vdash !D_S(\num n)
   \quad \text{（因为~$\Th{T}$ 一致）} \\
 & \lif & \lnot R(\Gn{!D_S(u)}, n).
 \end{eqnarray*}
@@ -62,7 +61,7 @@ S(n) & \lif & \Th{T} \Proves !D_S(\num n) \\
 $R(\Gn{!D_S(u)},y)$ 为真。因此~$R$ 是通用的，得到了所需矛盾。
 \end{proof}
 
-把“真算术”定义为理论~$\Setabs{!A}{\Sat{N}{!A}}$，也就是算术语言中
+把“真算术”定义为理论~$\Setabs{!A}{\Sat{\Nat}{!A}}$，也就是算术语言中
 在标准解释下为真的所有句子所成的集合。
 
 \begin{cor}

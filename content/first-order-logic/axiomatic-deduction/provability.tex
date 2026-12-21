@@ -85,16 +85,16 @@ $\Gamma \Proves !A \lif !B$。}{}
 所以 $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$，从而
 $\Gamma \Proves \lfalse$。
 
-\item 设 $\Gamma_0 \cup \{!A\} \Proves \lfalse$。
+\item 设 $\Gamma_0 \cup \{\lnot !A\} \Proves \lfalse$。
 
 \begin{derivation}
-1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & 假设 \\
-2. & $\Gamma_0 \Proves !A \lif \lfalse$ & 演绎定理 \\
-3. & $\Gamma_0 \Proves (!A \lif \lfalse) \lif \lnot !A$ & Ax0 \\
-4. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 3 \\
+1. & $\Gamma_0 \cup \{\lnot !A\} \Proves \lfalse$ & 假设 \\
+2. & $\Gamma_0 \Proves \lnot !A \lif \lfalse$ & 演绎定理 \\
+3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0 \\
+4. & $\Gamma_0 \Proves !A$ & MP 2, 3 \\
 \end{derivation}
 
-\item 设 $\Gamma_0 \cup \{!A\} \Proves \lfalse$ 且
+\item 设 $\Gamma \cup \{!A\} \Proves \lfalse$ 且
 $\Gamma_1 \cup \{\lnot !A\} \Proves \lfalse$。
 
 \begin{derivation}
@@ -135,11 +135,11 @@ $\Gamma \Proves \lfalse$。
 \begin{derivation}
 1. & $\Gamma_0 \Proves !A \land !B$ & 假设 \\
 2. & $\Gamma_0 \Proves (!A \land !B) \lif !A$ & Ax0 \\
-3. & $\Gamma_0 \Proves !A$ & MP 1, 2 \\
+3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
 \end{derivation}
 
-故 $\Gamma \Proves !A$。从另一个合取消去公理出发作类似的
-!!{derivation}，可得 $\Gamma \Proves !B$。}}
+故 $\Gamma \Proves !A$。类似的!!{derivation}表明
+$\Gamma \Proves !B$。}}
 
 % prop:provability-land-right
 \tagitem{defAnd}{}{\iftag{probAnd}{习题。}{习题。}}
@@ -147,13 +147,12 @@ $\Gamma \Proves \lfalse$。
 % prop:provability-mp
 \tagitem{defIf}{}{
 \iftag{probIf}{习题。}{
-选择有限子集 $\Gamma_0,\Gamma_1\subseteq\Gamma$，使
-$\Gamma_0 \Proves !A$ 且 $\Gamma_1 \Proves !A \lif !B$。
+同时设 $\Gamma_0 \Proves !A$ 且 $\Gamma_0 \Proves !A \lif !B$。
 
 \begin{derivation}
 1. & $\Gamma_0 \Proves !A$ & 假设 \\
-2. & $\Gamma_1 \Proves !A \lif !B$ & 假设 \\
-3. & $\Gamma_0 \cup \Gamma_1 \Proves !B$ & MP 1, 2 \\
+2. & $\Gamma_0 \Proves !A \lif !B$ & 假设 \\
+3. & $\Gamma_0 \Proves !B$ & MP 1, 2 \\
 \end{derivation}
 
 由于 $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$，这表明
@@ -223,7 +222,7 @@ $\Subst{!A_1}{x}{c},\ldots,\Subst{!A_n}{x}{c}$。这个序列是从
 $\Gamma$ 得到 $\Subst{!A}{x}{c}$ 的证明。事实上，对每个
 $i=1,\ldots,n$：
 \begin{itemize}
-\item 若 $!A_i$ 是公理，则 $\Subst{!A_i}{x}{c}$ 也是公理；
+\item 若 $!A$ 是公理，则 $\Subst{!A_i}{x}{c}$ 也是公理；
 \item 若 $!A_i \in \Gamma$，则因 $c$ 不出现在 $\Gamma$ 中，
   $\Subst{!A_i}{x}{c}=!A_i\in\Gamma$；
 \item 若 $!A_i$ 由 $!A_j$ 和 $!A_j \lif !A_i$ 得到，则
@@ -242,7 +241,7 @@ $\Gamma \Proves \lforall[x][\Subst{!A}{x}{c}]$，如所欲证。
 
 \begin{explain}
 我们的目标是把 \olref{thm:WeakGen} 中“$x$ 完全不出现在 $!A$ 中”的要求，
-减弱为“$x$ 在 $!A$ 中不自由，且在 $!A$ 中 $x$ 可自由代入 $c$”。
+减弱为“$x$ 在 $!A$ 中不自由，且在 $!A$ 中可自由代入 $c$”。
 这显然可以通过更换约束!!{variable}（change of bound variable）来完成，所以先证明这一点。
 \end{explain}
 
@@ -253,10 +252,10 @@ $\Subst{!A}{y}{c}$ 中 $x$ 可自由代入 $y$。
 \end{lem}
 
 \begin{proof}
-若在 $\Subst{!A}{y}{c}$ 中 $x$ 不能自由代入 $y$，则
+若在 $\Subst{!A}{y}{x}$ 中 $x$ 不能自由代入 $y$，则
 $\Subst{!A}{y}{c}$ 中 $y$ 的某个自由出现落在量词
 $\lforall[x]$ 的辖域内。由假设，$y$ 在 $!A$ 中不自由，故所有这样的出现都来自
-代入 $\Subst{}{y}{c}$。因此，$!A$ 中 $c$ 的某个出现落在
+代入 $\Subst{}{y}{c}$。因此，$c$ 的某个出现落在
 $\lforall[x]$ 的辖域内，于是 $x$ 在 $!A$ 中不能自由代入 $c$，矛盾。
 \end{proof}
 
@@ -292,7 +291,7 @@ $\Proves \lforall[y][\Subst{!A}{y}{c}] \lif
 \begin{thm}[关于常项的强概括]
 \ollabel{thm:StrongGen}
 若 $\Gamma \Proves !A$，!!{constant}~$c$ 不出现在 $\Gamma$ 中，
-且 $x$ 在 $!A$ 中不自由但可自由代入 $c$，则
+且 $x$ 在 $!A$ 中不自由但在 $!A$ 中可自由代入 $c$，则
 $\Gamma \Proves \lforall[x][\Subst{!A}{x}{c}]$。
 \end{thm}
 
@@ -301,7 +300,7 @@ $\Gamma \Proves \lforall[x][\Subst{!A}{x}{c}]$。
 存在一个完全不出现在 $!A$ 中的!!a{variable}~$y$，使得
 $\Gamma \Proves \lforall[y][\Subst{!A}{y}{c}]$。由于 $y$ 完全不出现在
 $!A$ 中，它在 $!A$ 中不自由，而且在 $!A$ 中可自由代入 $c$。此外，由假设，
-$x$ 在 $!A$ 中不自由且可自由代入 $c$。因此，更换约束!!{variable}的条件成立，
+$x$ 在 $!A$ 中不自由且在 $!A$ 中可自由代入 $c$。因此，更换约束!!{variable}的条件成立，
 从而 $\Proves \lforall[x][\Subst{!A}{x}{c}] \equiv
 \lforall[y][\Subst{!A}{y}{c}]$。于是
 $\Gamma \Proves \lforall[x][\Subst{!A}{x}{c}]$。

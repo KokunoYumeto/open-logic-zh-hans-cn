@@ -21,18 +21,18 @@ $\lexists[x][!B(x)]$ 的形式，其中~$!B$ 只用命题联结词和有界量�
 \begin{defn}
 \ollabel{defn:bd-quant}
 一个\emph{有界存在!!{formula}}具有
-$\lexists[x][(x<t\land !A(x))]$ 的形式，其中~$t$ 是不含 $x$ 的项；按照惯例，
+$\lexists[x][(x<t\land !A(x))]$ 的形式，其中~$t$ 是任意项；按照惯例，
 把它写作~$\bexists{x<t}{!A(x)}$。
 %
 一个\emph{有界全称!!{formula}}具有
-$\lforall[x][(x<t\lif !A(x))]$ 的形式，其中~$t$ 是不含 $x$ 的项；按照惯例，
+$\lforall[x][(x<t\lif !A(x))]$ 的形式，其中~$t$ 是任意项；按照惯例，
 把它写作~$\bforall{x<t}{!A(x)}$。
 \end{defn}
 
 \begin{defn}
 \ollabel{defn:delta0-sigma1-pi1-frm}
 若!!{formula}~$!B$ 只由原子!!{formula}通过命题联结词与有界量化构成，
-就称~$!B$ 为~$\Delta_0$。
+就称它为~$\Delta_0$。
 %
 若~$!A\ident\lexists[x][!B(x)]$，其中~$!B$ 为~$\Delta_0$，就称
 !!{formula}~$!A$ 为~$\Sigma_1$。
@@ -50,14 +50,14 @@ $\lforall[x][(x<t\lif !A(x))]$ 的形式，其中~$t$ 是不含 $x$ 的项；按
 对~$t$ 的复杂度作归纳。在基础情形中，$\Value{\Obj 0}{N}=0$；又因
 $\num 0\ident\Obj 0$，故~$\Th{Q}\Proves\eq[\Obj 0][\num 0]$。
 %
-在归纳情形中，设~$t_1,t_2$ 是项，满足
+在归纳情形中，设~$t_1$ 和~$t_2$ 是项，满足
 $\Value{t_1}{N}=n_1$、$\Value{t_2}{N}=n_2$、
-$\Th{Q}\Proves\eq[t_1][\num{n_1}]$ 以及
-$\Th{Q}\Proves\eq[t_2][\num{n_2}]$。
+$\Th{Q}\Proves\eq[t_1][\num n_1]$ 以及
+$\Th{Q}\Proves\eq[t_2][\num n_2]$。
 
 此时~$\Value{(t_1')}{N}=n_1+1$。把相等的一阶规则应用于归纳假设及
 !!{formula}~$\eq[\num{n_1}'][\num{n_1}']$，可得
-$\Th{Q}\Proves\eq[t_1'][{\num{n_1}}']$。再由数码的定义，
+$\Th{Q}\Proves\eq[t_1'][{\num n_1}']$。再由数码的定义，
 $\Th{Q}\Proves\eq[t_1'][\num{n_1+1}]$。
 
 对于加法，有
@@ -86,7 +86,7 @@ $\Th{Q}\Proves\eq[t_1+t_2][\num{n_1+n_2}]$。
 
 \begin{lem}
 \ollabel{lem:atomic-completeness}
-设~$t_1,t_2$ 是闭项。则
+设~$t_1$ 和~$t_2$ 是闭项。则
 \begin{enumerate}
 \item 若~$\Value{t_1}{N}=\Value{t_2}{N}$，则
     $\Th{Q}\Proves\eq[t_1][t_2]$。
@@ -100,11 +100,11 @@ $\Th{Q}\Proves\eq[t_1+t_2][\num{n_1+n_2}]$。
 \end{lem}
 
 \begin{proof}
-给定~$t_1,t_2$，固定~$n=\Value{t_1}{N}$ 与~$m=\Value{t_2}{N}$。
+给定~$t_1$ 和~$t_2$，固定~$n=\Value{t_1}{N}$ 与~$m=\Value{t_2}{N}$。
 
 先考虑~$!A\ident t_1=t_2$。由\olref{lem:q-proves-clterm-id}，
 $\Th{Q}\Proves\eq[t_1][\num n]$ 且
-$\Th{Q}\Proves\eq[t_2][\num m]$。若~$n=m$，则
+$\Th{Q}\Proves\eq[t_2][\num n]$。若~$n=m$，则
 $\Th{Q}\Proves\eq[\num n][\num m]$，再由相等的传递性，
 $\Th{Q}\Proves\eq[t_1][t_2]$。若~$n\neq m$，则
 $\Th{Q}\Proves\eq/[\num n][\num m]$；再由
@@ -116,7 +116,7 @@ $x,y$，
 $x<y\liff\lexists[z][\eq[z'+x][y]]$。
 
 设~$\Sat{N}{t_1<t_2}$。则存在~$k\in\Nat$ 使~$n+k+1=m$。由\olref{lem:q-proves-clterm-id}，$\Th{Q}\Proves\eq[t_1][\num n]$ 且 $\Th{Q}\Proves\eq[t_2][\num m]$。
-由本引理第一部分，$\Th{Q}\Proves\eq[{\num k}' + \num n][\num m]$。由相等的传递性可得
+由本引理第一部分，$\Th{Q}\Proves\eq[\num n + {\num k}'][\num m]$。由相等的传递性可得
 $\Th{Q}\Proves\eq[{\num k}'+t_1][t_2]$。所以
 $\Th{Q}\Proves\lexists[z][\eq[z'+t_1][t_2]]$。由~$!Q_8$ 从右到左的
 方向，$\Th{Q}\Proves t_1<t_2$。
@@ -129,10 +129,10 @@ $\Th{Q}\Proves\eq[t_1][\num n]$ 且
 $\Th{Q}\Proves\eq[t_2][\num m]$，可得
 $\eq[z'+\num n][\num m]$。
 %
-在元理论中对~$m$ 作归纳，反复使用~$!Q_5$ 与~$!Q_1$ 消去等式两边的
-后继，可得~$\eq[z'+\num{n-m}][\Obj 0]$。若~$m=n$，由~$!Q_4$ 得
-$\eq[z'][\Obj 0]$，这与~$!Q_2$ 矛盾。若~$m<n$，再由~$!Q_5$ 得
-$\eq[(z'+\num{n-m-1})'][\Obj 0]$，同样与~$!Q_2$ 矛盾。因此
+在元理论中对~$m$ 作归纳，使用~$!Q_5$，
+可得~$\eq[z'+\num{n-m}][\Obj 0]$。若~$m=n$，则
+$\eq/[z'][\Obj 0]$，由~$!Q_3$ 得出矛盾。若~$m<n$，再由~$!Q_5$ 得
+$\eq[(z'+\num{n-m-1})'][\Obj 0]$，由~$!Q_3$ 得出矛盾。因此
 $\Th{Q}\Proves\lnot(t_1<t_2)$。
 \end{proof}
 
@@ -184,9 +184,7 @@ $\Th{Q}\Proves !A$。
 \end{lem}
 
 \begin{proof}
-先把其他命题联结词换成用 $\lnot$、$\land$ 和 $\lor$ 表示的通常形式；
-真值常项由逻辑处理。对这些联结词和有界量词的数量作归纳。
-代入数码不会改变这个数量。
+我们对!!{formula}复杂度作归纳来证明这一点。
 %
 基础情形由\olref{lem:atomic-completeness}给出，所以直接考虑归纳步骤。
 为方便起见，按照否定号所作用的!!{formula}的结构，把否定情形再分为若干
@@ -203,7 +201,7 @@ $\lnot !A$ 或~$\lnot !B$ 在~$\Struct{N}$ 中为真。不失一般性，设前�
 为真。由归纳假设~$\Th{Q}\Proves\lnot !A$，从而由逻辑，
 $\Th{Q}\Proves\lnot(!A\land !B)$。
 %
-\item 设~$(!A\lor !B)$ 在~$\Struct{N}$ 中为真，于是~$!A$ 或~$!B$
+\item 设~$(!A\lor !B)$ 在~$\Struct{N}$ 中为真，于是~$!A$ 在~$\Struct{N}$ 中为真或~$!B$
 在~$\Struct{N}$ 中为真。不失一般性，设前者为真。由归纳假设
 $\Th{Q}\Proves !A$，从而由逻辑，$\Th{Q}\Proves(!A\lor !B)$。
 %
@@ -227,7 +225,7 @@ $\bexists{x<t}{!A(x)}$ 的!!a{sentence}；其证明与有界全称量词的情�
 $\bexists{x<t}{\lnot !A(x)}$ 等价，而且该等价在~$\Th{Q}$ 中可推导；
 因此可以应用有界存在量词情形的论证。
 %
-\item 类似地，设~$\lnot\bexists{x<t}{!A(x)}$ 在~$\Struct{N}$ 中为真，
+\item 类似地，设~$\lnot\bexists{x<t}!A(x)$ 在~$\Struct{N}$ 中为真，
 其中~$t$ 是闭项。这个!!{sentence}在~$\Th{Q}$ 中等价于
 $\bforall{x<t}{\lnot !A(x)}$，所以可以应用有界全称量词情形的论证。
 %
@@ -237,7 +235,7 @@ $\lnot !A\ident\lnot\lnot !B$。若~$!A$ 是原子式，则由
 \olref{lem:atomic-completeness}，
 $\Th{Q}\Proves\lnot !A$。若
 $\lnot !A\ident\lnot\lnot !B$，则由逻辑，它在~$\Th{Q}$ 中可证地等价于
-$!B$。由于~$\lnot !A$ 在~$\Struct{N}$ 中为真，$!B$ 也在
+$!B$。由于~$\lnot !A$ 在~$\Struct{N}$ 中为真，后者也在
 $\Struct{N}$ 中为真。于是由归纳假设，$\Th{Q}\Proves\lnot !A$。
 \end{enumerate}
 \end{proof}
@@ -253,13 +251,13 @@ $\Th{Q}\Proves !A$。
 \end{thm}
 
 \begin{proof}
-设~$\lexists[x][!B(x)]$ 是在~$\Struct{N}$ 中为真的~$\Sigma_1$
+设~$\lexists{x}!A(x)$ 是在~$\Struct{N}$ 中为真的~$\Sigma_1$
 !!{sentence}。则存在自然数~$n$ 与变元赋值~$s$，使~$s(x)=n$ 且
-$\Sat{N}{!B(x)}[s]$。由关于满足关系的标准事实，
-$\Sat{N}{!B(\num n)}$。而~$!B(\num n)$ 是闭的~$\Delta_0$
+$\Sat{N}{!A(x)}[s]$。由关于满足关系的标准事实，
+$\Sat{N}{!A(\num n)}$。而~$!A(\num n)$ 是~$\Delta_0$
 !!{formula}，所以由\olref{lem:delta0-completeness}，
-$\Th{Q}\Proves !B(\num n)$；进而由逻辑，
-$\Th{Q}\Proves\lexists[x][!B(x)]$。
+$\Th{Q}\Proves !A(\num n)$；进而由逻辑，
+$\Th{Q}\Proves\lexists[x][!A(x)]$。
 \end{proof}
 
 \end{document}

@@ -37,7 +37,6 @@ $\tuple{n_0, \dots, n_k}$ 是数列~$n_0$, \dots, $n_k$ 的编码。）
 \tuple{0, 8} & \tuple{0, 9} & \tuple{0, 10}
 \end{array}
 \]
-\iftag{prvTrue}{如果~$\ltrue$ 是原始符号，其编码为~$\tuple{0,11}$。}{}\iftag{prvIff}{如果~$\liff$ 是原始符号，其编码为~$\tuple{0,12}$。}{}
 \item 若~$s$ 是第~$i$ 个变量~$\Obj v_i$，则
   $\scode s = \tuple{1, i}$。
 \item 若~$s$ 是第~$i$ 个!!{constant}~$\Obj c_i$，则
@@ -52,9 +51,9 @@ $\tuple{n_0, \dots, n_k}$ 是数列~$n_0$, \dots, $n_k$ 的编码。）
 \begin{prop}
 下列关系都是原始递归的：
 \begin{enumerate}
-\item $\fn{Fn}(x, n)$ 当且仅当~$x$ 是某个~$\Obj f^n_i$ 的编码，也就是
-  某个~$n$ 元!!{function}的编码。
-\item $\fn{Pred}(x, n)$ 当且仅当~$x$ 是某个~$\Obj P^n_i$ 的编码，或者
+\item $\fn{Fn}(x, n)$ 当且仅当对某个~$i$，$x$ 是~$\Obj f^n_i$ 的编码，也就是
+  $x$ 是某个~$n$ 元!!{function}的编码。
+\item $\fn{Pred}(x, n)$ 当且仅当对某个~$i$，$x$ 是~$\Obj P^n_i$ 的编码，或者
   $x$ 是~$\eq$ 的编码且~$n = 2$；也就是说，$x$ 是某个~$n$ 元
   !!{predicate}的编码。
 \end{enumerate}

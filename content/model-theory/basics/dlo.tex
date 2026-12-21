@@ -37,12 +37,11 @@
   再由 \olref[pis]{thm:p-isom1} 即得定理。
 
   为证明 $\PIso{I}$ 满足往性质，取 $p \in \PIso{I}$，并设
-  $p(a_i) = b_i$（$i = 1$, \dots,~$n$）。若 $a$ 已在 $p$ 的定义域中，
-  取 $q=p$ 即可。若 $p=\emptyset$，则对给定的
-  $a \in \Domain{M_1}$，可在 $\Domain{M_2}$ 中任取~$b$。余下情形不妨设
-  $a_1 <_1 a_2 <_1 \cdots <_1 a_n$；按如下方式为给定的
-  $a \in \Domain{M_1}$ 寻找 $b \in \Domain{M_2}$：
+  $p(a_i) = b_i$（$i = 1$, \dots,~$n$），不妨设
+  $a_1 <_1 a_2 <_1 \cdots <_1 a_n$。给定 $a \in \Domain{M_1}$，若对某个~$i$ 有 $a = a_i$，
+  则取 $q=p$ 即可。否则，按如下方式寻找 $b \in \Domain{M_2}$：
   \begin{enumerate}
+  \item 若 $p=\emptyset$，则任取 $b \in \Domain{M_2}$；
   \item 若 $a <_1 a_1$，取 $b \in \Domain{M_2}$ 使得 $b <_2 b_1$；
   \item 若 $a_n <_1 a$，取 $b \in \Domain{M_2}$ 使得 $b_n <_2 b$；
  \item 若对某个~$i$ 有 $a_i <_1 a <_1 a_{i+1}$，则取

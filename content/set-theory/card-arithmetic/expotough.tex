@@ -26,7 +26,7 @@ $f\colon(\cardfont{b}\disjointsum\cardfont{c})\to\cardfont{a}$。把它
 $f_\cardfont{b}(\beta)=f(\beta,0)$，对每个
 $\gamma\in\cardfont{c}$ 定义
 $f_\cardfont{c}(\gamma)=f(\gamma,1)$。映射
-$f\mapsto\tuple{f_\cardfont{b},f_\cardfont{c}}$ 是!!a{bijection}
+$f\mapsto(f_{\cardfont{b}}\times f_\cardfont{c})$ 是!!a{bijection}
 $\funfromto{\cardfont{b}\disjointsum\cardfont{c}}{\cardfont{a}}\to
 (\funfromto{\cardfont{b}}{\cardfont{a}}\times
 \funfromto{\cardfont{c}}{\cardfont{a}})$。
@@ -39,9 +39,7 @@ $\tuple{\beta,\gamma}\in\cardfont{b}\times\cardfont{c}$，定义
 $f^*(\beta,\gamma)=(f(\gamma))(\beta)$。映射 $f\mapsto f^*$ 是
 !!a{bijection}
 $\funfromto{\cardfont{c}}{(\funfromto{\cardfont{b}}{\cardfont{a}})}
-\to\funfromto{\cardfont{b}\times\cardfont{c}}{\cardfont{a}}$。又因
-$\cardfont{b}\times\cardfont{c}$ 与
-$\cardfont{b}\cardtimes\cardfont{c}$ 等势，所需的基数等式成立。
+\to\funfromto{\cardfont{b}\cardtimes\cardfont{c}}{\cardfont{a}}$。
 \end{proof}
 
 现在，我们希望在处理无限基数时，有一种简便方法计算
@@ -74,7 +72,7 @@ $\cardexpo{\cardfont{a}}{\cardfont{b}}$ 应该是多少。当然，若指数
 $\cardfont{b}$ \emph{有限}，我们知道该怎么做。
 
 \begin{prop}
-若 $\cardfont{a}$ 无限且 $0<n\in\omega$，则
+若 $\cardfont{a}$ 无限且 $n\in\omega$，则
 $\cardexpo{\cardfont{a}}{n}=\cardfont{a}$。
 \end{prop}
 

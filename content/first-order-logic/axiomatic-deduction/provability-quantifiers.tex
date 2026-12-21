@@ -25,15 +25,13 @@ $\Gamma \Proves \lforall[x][!A(x)]$。
 
 \begin{proof}
 由演绎定理，$\Gamma \Proves \ltrue \lif !A(c)$。由于 $c$ 不出现在 $\Gamma$ 或
-~$\ltrue$ 中，应用 \QR{} 得
-$\Gamma \Proves \ltrue \lif \lforall[x][!A(x)]$。又由
-\olref[prp]{ax:ltrue} 有 $\Gamma \Proves \ltrue$，再应用
-\olref[ded]{prop:mp}，得到 $\Gamma \Proves \lforall[x][!A(x)]$。
+~$\top$ 中，得到
+$\Gamma \Proves \ltrue \lif \lforall[x][!A(x)]$。再次应用演绎定理，
+得到 $\Gamma \Proves \lforall[x][!A(x)]$。
 \end{proof}
 
 \begin{prop}
 \ollabel{prop:provability-quantifiers}
-对任意闭项~$t$：
 \begin{tagenumerate}{prvEx,prvAll}
 \tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
 

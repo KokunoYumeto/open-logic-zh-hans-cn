@@ -56,7 +56,7 @@ $A \cup B = \Setabs{z}{z \in A \text{ 或 } z \in B}$。把定义应用于
 $A \cup (B \cap C)=\Setabs{z}{z \in A \text{ 或 } z \in B \cap C}$。
 因此，假设 $z \in A \cup (B \cap C)$ 就等于
 $z \in \Setabs{z}{z \in A \text{ 或 } z \in B \cap C}$。而
-$z \in \Setabs{z}{\dots z\dots}$ 当且仅当 $\dots z\dots$；在这里就是
+$z \in \Setabs{z}{\dots z\dots}$ 当且仅当 \dots $z$ \dots；在这里就是
 $z \in A$ 或 $z \in B \cap C$。
 \end{quote}
 按 $\cup$ 的定义，或者 $z \in A$，或者 $z \in B \cap C$。
@@ -67,8 +67,8 @@ $z \in A$ 或 $z \in B \cap C$。
 情况 1：假设 $z \in A$。
 \begin{quote}
 单靠假设似乎没有多少别的事情可做，所以来看看结论要求什么。我们要证明
-$z \in (A \cup B) \cap (A \cup C)$。按 $\cap$ 的定义，这要求证明 $z$
-既属于 $A \cup B$，也属于 $A \cup C$。但 $z \in A \cup B$ 当且仅当
+$z \in (A \cup B) \cap (A \cup C)$。按 $\cap$ 的定义，若要证明 $z \in (A \cup B) \cap (A \cup C)$，就必须证明 $z$
+既属于 $(A \cup B)$，也属于 $(A \cup C)$。但 $z \in A \cup B$ 当且仅当
 $z \in A$ 或 $z \in B$，而情况 1 的假设已经给出 $z \in A$。把 $B$
 换成 $C$，同理得到 $z \in A \cup C$。刚才是逆着所需证明的方向分析的，
 现在按证明所需的方向把推理写出来。
@@ -87,11 +87,11 @@ $z \in B \cap C$ 下推出结论。
 由于 $z \in B \cap C$，按 $\cap$ 的定义，$z$ 必须同时是 $B$ 和 $C$
 的!!a{element}。
 \begin{quote}
-再看一次结论。必须证明 $z$ 同时属于 $A \cup B$ 和 $A \cup C$，而答案
+再看一次结论。必须证明 $z$ 同时属于 $(A \cup B)$ 和 $(A \cup C)$，而答案
 仍然是直接的。
 \end{quote}
-因为 $z \in B$，所以 $z \in A \cup B$。因为 $z \in C$，也有
-$z \in A \cup C$。所以 $z \in (A \cup B) \cap (A \cup C)$。
+因为 $z \in B$，所以 $z \in (A \cup B)$。因为 $z \in C$，也有
+$z \in (A \cup C)$。所以 $z \in (A \cup B) \cap (A \cup C)$。
 \begin{quote}
 这里又使用了 $\cup$ 和 $\cap$ 的定义。不过，我们已经回顾过这些定义，也已
 说明对象若属于两个集合之一，就属于它们的并，因此不必再把每一步说得那么

@@ -19,7 +19,7 @@
 \begin{enumerate}
 \item 每个可推导的~$!A$ 都是\iftag{FOL}{有效式}{重言式}；
 \item 如果一个!!{sentence}可由另一些!!{sentence}推导出来，那么它也是后者的
-  语义后承\iftag{notFOL}{（semantic entailment）}{}；
+  语义后承；
 \item 如果一个!!{sentence}集不一致，那么它不可满足。
 \end{enumerate}
 这些都是!!{derivation}系统的重要性质。只要其中一条不成立，该!!{derivation}系统
@@ -36,8 +36,7 @@
 \iftag{FOL}{!!{structure}~$\Struct M$}{!!{valuation}~$\pAssign{v}$}
 \emph{满足}相继式 $\Gamma \Sequent \Delta$，当且仅当或者
 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ 对某个 $!A \in \Gamma$ 成立，或者
-$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ 对某个 $!A \in \Delta$ 成立；也就是说，
-前件中至少有一个!!{sentence}不成立，或者后件中至少有一个!!{sentence}成立。
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ 对某个 $!A \in \Delta$ 成立。
 
 一个相继式\emph{有效}，当且仅当每个\iftag{FOL}{!!{structure}~$\Struct M$}
 {!!{valuation}~$\pAssign{v}$}都满足它。
@@ -85,7 +84,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ 成立。
   $!C \in \Delta$ 使得 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$。
   
   若对某个 $!C \in \Gamma$ 有 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$，
-  则因左弱化时 $\Theta = !A, \Gamma$、右弱化时 $\Theta=\Gamma$，也有 $!C \in \Theta$，所以对某个
+  则因 $\Theta = !A, \Gamma$，也有 $!C \in \Theta$，所以对某个
   $!C \in \Theta$ 有 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$。类似地，若对
   某个 $!C \in \Delta$ 有 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$，则因
   $!C \in \Xi$，对某个 $!C \in \Xi$ 有
@@ -257,8 +256,8 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ 成立。
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$；(b)
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$。在 (a) 中，为了满足左前提，
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}必须满足
-  $\Gamma \Sequent \Delta$，因而也满足结论。在 (b) 中，为了满足右前提，它必须
-  满足 $\Pi \Sequent \Lambda$，因而同样满足结论。
+  $\Gamma \Sequent \Delta$，因而也满足结论。在 (b) 中，为了满足右前提，\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}必须
+  满足 $\Pi \Sequent \Lambda$，因而\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}同样满足结论。
 \item 最后一次推理是 \RightR{\land}。此时 $\pi$ 结束于
   \begin{prooftree}
     \AxiomC{}
@@ -287,8 +286,8 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ 成立。
     \BinaryInf$!A \lif !B, \Gamma, \Pi \fCenter \Delta, \Lambda$
   \end{prooftree}
   再任取\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}，
-  并假设它不满足 $\Gamma, \Pi \Sequent \Delta, \Lambda$。要证明
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$。既然它不满足
+  并假设\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}不满足 $\Gamma, \Pi \Sequent \Delta, \Lambda$。要证明
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$。既然\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}不满足
   $\Gamma, \Pi \Sequent \Delta, \Lambda$，它既不满足
   $\Gamma \Sequent \Delta$，也不满足 $\Pi \Sequent \Lambda$。由于
   $\Gamma \Sequent \Delta, !A$ 有效，有
@@ -326,7 +325,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ 成立。
 $\Gamma_0 \Sequent !A$ 的一项!!{derivation}。由
 \olref{thm:sequent-soundness}，每个
 \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}或者使
-$\Gamma_0$ 中某个 $!B$ 为假，或者使 $!A$ 为真。因此，若
+某个 $!B \in \Gamma_0$ 为假，或者使 $!A$ 为真。因此，若
 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$，则也有
 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$。
 \end{proof}

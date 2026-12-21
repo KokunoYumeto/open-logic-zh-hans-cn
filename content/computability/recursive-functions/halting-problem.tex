@@ -39,7 +39,7 @@ h(e, x) =
 0 & \text{否则。}
 \end{cases}
 \]
-因此，$h(e,x)=0$ 当且仅当 $\cfind{e}(x)\fundefined$。
+注意，$h(e,x)=0$ 在 $\cfind{e}(x)\fundefined$ 时成立，而且在~$e$ 根本不是部分递归函数的指标时也成立。
 
 \begin{thm}
 \ollabel{thm:halting-problem}
@@ -58,7 +58,7 @@ d(y) =
 没有数 $x$ 满足 $x\neq x$，所以 $\umin{x}{x\neq x}$ 没有定义，因而
 $d(y)\fundefined$ 当且仅当 $h(y,y)\neq0$。由定义可得：
 \begin{enumerate}
-\item $d(y)\fdefined$ 当且仅当 $\cfind{y}(y)\fundefined$。
+\item $d(y)\fdefined$ 当且仅当 $\cfind{y}(y)\fundefined$，或者 $y$ 不是部分递归函数的指标。
 \item $d(y)\fundefined$ 当且仅当 $\cfind{y}(y)\fdefined$。
 \end{enumerate}
 如果 $h$ 是部分递归的，则 $d$ 也是部分递归的。因此，Kleene 范式
@@ -68,7 +68,7 @@ $d(y)\fundefined$ 当且仅当 $h(y,y)\neq0$。由定义可得：
 \item 若 $h(e_d,e_d)=1$，则 $\cfind{e_d}(e_d)\fdefined$。但
   $\cfind{e_d}\simeq d$，而 $d(e_d)$ 有定义当且仅当
   $h(e_d,e_d)=0$。所以 $h(e_d,e_d)\neq 1$。
-\item 若 $h(e_d,e_d)=0$，则 $\cfind{e_d}(e_d)\fundefined$。然而仍有
+\item 若 $h(e_d,e_d)=0$，则或者 $e_d$ 不是部分递归函数的指标，或者它是部分递归函数的指标且 $\cfind{e_d}(e_d)\fundefined$。然而仍有
   $\cfind{e_d}\simeq d$，而 $d(e_d)$ 没有定义当且仅当
   $\cfind{e_d}(e_d)\fdefined$。
 \end{enumerate}

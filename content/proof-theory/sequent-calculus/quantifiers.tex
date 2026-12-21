@@ -26,7 +26,7 @@
 
 \begin{lem}\ollabel{lem:subst-regular}
 设 $\pi$ 是终结于 $\Gamma\Sequent\Delta$ 的正则推导（regular proof），$c$ 是在~$\pi$
-中未用作特征变元的!!a{constant}，而闭项~$t$ 不含~$\pi$ 的任何特征变元。
+中未用作特征变元的!!a{constant}，而项~$t$ 不含~$\pi$ 的任何特征变元。
 把~$\pi$ 中每个~$c$ 都替换为~$t$ 所得的
 $\Subst{\pi}{t}{c}$ 是正则!!{proof}。
 $\Subst{\pi}{t}{c}$ 的终相继式为
@@ -35,7 +35,7 @@ $\Subst{\Gamma}{t}{c}=\Setabs{!A(t)}{!A(c)\in\Gamma}$。
 \end{lem}
 
 \begin{proof}
-  对 $\pheight{\pi}$ 作归纳。若 $\pheight{\pi}=0$，则~$\pi$ 仅由一条
+  对 $\pheight{\pi}$ 作归纳。若 $\pheight{\pi}=0$，则它仅由一条
   公理构成。此时 $\Subst{\pi}{t}{c}$ 也是公理，因为其中任一
   !!{formula}~$!A(c)$ 都变为~$!A(t)$。
 
@@ -71,7 +71,7 @@ $\Subst{\Gamma}{t}{c}=\Setabs{!A(t)}{!A(c)\in\Gamma}$。
     \AxiomC{}
     \RightLabel{$\pi'$}
     \Deduce$!A(s(c),c), \lforall[x][!A(x,c)], \Gamma(c) \fCenter \Delta'(c)$
-    \RightLabel{\LeftR{\lforall}}
+    \RightLabel{\RightR{\lforall}}
     \UnaryInf$\lforall[x][!A(x,c)], \Gamma(c) \fCenter \Delta'(c)$
     \DisplayProof
     \]
@@ -82,11 +82,11 @@ $\Subst{\Gamma}{t}{c}=\Setabs{!A(t)}{!A(c)\in\Gamma}$。
     \AxiomC{}
     \RightLabel{$\Subst{\pi'}{t}{c}$}
     \Deduce$!A(s(t),t), \lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$
-    \RightLabel{\LeftR{\lforall}}
+    \RightLabel{\RightR{\lforall}}
     \UnaryInf$\lforall[x][!A(x,t)], \Gamma(t) \fCenter \Delta'(t)$
     \DisplayProof
     \]
-    是正确的。\Log{G1c} 中 $\LeftR{\lforall}$ 的情形类似，但稍为简单。
+    是正确的。\Log{G1c} 中 \LeftR{\lforall} 的情形类似，但稍为简单。
     \item 最后一步推理为 \RightR{\lexists} 或 \LeftR{\lexists} 的情形留作练习。
   \end{enumerate}
   每种情形都是在一个正则!!{proof}（对于双前提规则，则是两个正则
@@ -98,17 +98,17 @@ $\Subst{\Gamma}{t}{c}=\Setabs{!A(t)}{!A(c)\in\Gamma}$。
 
 \begin{prop}
 若 $\pi$ 是 \Log{G1c} 或 \Log{G3c} 中的!!a{proof}，则存在一个正则
-!!{proof}~$\pi'$，它与~$\pi$ 结构相同（尤其具有相同!!{height}），并且
-$\pi'$ 与~$\pi$ 的差别仅在于特征变元的替换。
+!!{proof}~$\pi'$，具有相同结构（尤其具有相同!!{height}），并且
+它与~$\pi$ 的差别仅在于特征变元的替换。
 \end{prop}
 
 \begin{proof}
 仅在本证明中，若~$\pi$ 的某个特征变元推理所用的特征变元既不被另一个
 推理用作特征变元，也不在该推理紧邻的子!!{proof}之外的~$\pi$ 中出现，
 就称该推理是\emph{洁净的}；否则称为\emph{不洁净的}。设~$\pi$ 中不洁净
-特征变元推理（dirty eigenvariable inference）的数目为~$n$。对~$n$ 作强归纳，证明可把~$\pi$ 变换为所需的
+特征变元推理（dirty eigenvariable inference）的数目为~$n$。对~$n$ 作归纳，证明可把~$\pi$ 变换为所需的
 正则!!{proof}~$\pi'$。若 $n=0$，则~$\pi$ 中所有特征变元推理都是洁净的，
-故~$\pi$ 已经正则，无须再证。否则，选取一个最上方的不洁净特征变元
+故~$\pi$ 已经正则，无须再证。否则，选取一个最上方的特征变元
 推理，不妨设它是 \RightR{\lforall}。以它结束的~$\pi$ 的子!!{proof}
 $\pi_1$ 具有如下形式：
     \[
@@ -120,7 +120,7 @@ $\pi_1$ 具有如下形式：
     \DisplayProof
     \]
 由于 $c$ 是特征变元，它不在~$\Gamma$、$\Delta$ 或
-$\lforall[x][!A(x)]$ 中出现。$\pi_2$ 不含不洁净特征变元推理，因而是
+$\lforall[x][!A(x)]$ 中出现。$\pi_2$ 完全不含特征变元推理，因而是
 正则的。取一个不在~$\pi$ 中出现的!!a{constant}~$a$。由
 \olref{lem:subst-regular}，$\Subst{\pi_2}{a}{c}$ 是
 $\Gamma\fCenter\Delta,!A(a)$ 的正则证明，可对它应用
@@ -134,8 +134,8 @@ $\RightR{\lforall}$。在~$\pi$ 中把~$\pi_1$ 替换为如下证明~$\pi_1'$：
     \DisplayProof
     \]
 便把一个不洁净特征变元推理换成了洁净的推理，唯一的局部差别是把特征
-变元~$c$ 换成~$a$。所得证明含有严格少于~$n$ 个不洁净特征变元推理，
-结论由强归纳假设得到。
+变元~$c$ 换成~$a$。所得证明含有 $n-1$ 个不洁净特征变元推理，
+结论由归纳假设得到。
 \end{proof}
 
 以后不再显式援引刚证明的命题，而是直接假定所考虑的所有!!{proof}都是

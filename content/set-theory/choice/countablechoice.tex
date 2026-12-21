@@ -55,7 +55,7 @@ $A_n\subseteq A$。利用序列 $A_0,A_1,A_2,\ldots$，对每个 $n$ 定义：
 \]
 注意：
 \begin{align*}
-	\card{\bigcup_{i<n}A_i}
+	\card{\bigcup_{i<n}A_n}
 	&\leq\card{A_0}+\card{A_1}+\ldots+\card{A_{n-1}}\\
 	&=1+2+\ldots+2^{n-1}\\
 	&=2^n-1\\
@@ -63,14 +63,14 @@ $A_n\subseteq A$。利用序列 $A_0,A_1,A_2,\ldots$，对每个 $n$ 定义：
 \end{align*}
 因此每个 $B_n$ 至少有一个元素 $c_n$。而且各 $B_n$ 两两不交，所以若
 $c_n=c_m$，则 $n=m$。又因每个 $c_n\in A$，函数 $f(n)=c_n$ 是单射
-$f\colon\omega\to A$。
+$\omega\to A$。
 \end{proof}
 \noindent
 戴德金并未指出自己使用了可数选择公理。但\emph{你}发现了吗？再看一遍。
 （真的：\emph{再看一遍}。）
 
 证明两次使用了可数选择公理。第一次用它取得集合序列
-$A_0,A_1,A_2,\dots$；第二次用它从每个 $B_n$ 中选取元素 $c_n$。而且这种
+$A_0$、$A_1$、$A_2$、\dots；第二次用它从每个 $B_n$ 中选取元素 $c_n$。而且这种
 使用无法消去。\citet[p.~138]{Cohen1966} 证明，完全没有任何选择原则时，
 该结论可以失败。也就是说，“存在与 $\omega$ \emph{不可比}的集合”与
 $\ZF$ 相容。
@@ -98,12 +98,12 @@ $f(m,n)=f_n(m)$。由于 $\omega\times\omega$ 可数
 \end{proof}
 \noindent
 你发现可数选择公理用在哪里了吗？它被用来选出函数序列
-$f_0,f_1,f_2,\dots$。\footnote{类似的选择用法也出现在
+$f_0$、$f_1$、$f_2$、\dots\footnote{类似的选择用法也出现在
 \olref[card-arithmetic][simp]{kappaunionkappasize} 中；那里给出了指令：
 “对每个 $\beta\in\cardfont{a}$，固定!!a{injection}
 $f_\beta$。”}同样，若没有任何选择原则，该结论也可以失败。具体地，
-\citet{FefermanLevy1963} 证明，“可数多个可数集的并可与
-$\Pow{\omega}$ 等势”与 $\ZF$ 相容。罗素（Russell）对这一点有一个有趣得多的表述：
+\citet{FefermanLevy1963} 证明，“可数多个可数集的并具有
+基数~$\beth_1$”与 $\ZF$ 相容。罗素（Russell）对这一点有一个有趣得多的表述：
 \begin{quote}
   一位百万富翁每次买一双靴子时都会买一双袜子，除此以外从不买袜子；他对
   购买二者如此着迷，以至于最终拥有了 $\aleph_0$ 双靴子和 $\aleph_0$ 双

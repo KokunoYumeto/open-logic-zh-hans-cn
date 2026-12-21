@@ -20,15 +20,15 @@
 \begin{proof}
 数~$x$ 是某个原子!!{formula}的哥德尔数，当且仅当下列情形之一成立：
 \begin{enumerate}
-\item 存在~$n,j < x$ 和~$z \le p_{k-1}^{k(x+1)}$（其中~$k=\len{x}$），使~$\len{z}=n$，对每个~$i < n$
-  都有~$\fn{Term}((z)_i)$，并且
+\item 存在~$n$、$j < x$ 和~$z < x$，使对每个~$i < n$
+  都有~$\fn{Term}((z)_i)$，且 $x = $
 \[
-x = \Gn{\Obj P^n_j(} \concat \fn{flatten}(z) \concat \Gn{)}.
+\Gn{\Obj P^n_j(} \concat \fn{flatten}(z) \concat \Gn{)}.
 \]
 \item 存在~$z_1, z_2 < x$，使~$\fn{Term}(z_1)$、
-  $\fn{Term}(z_2)$ 成立，并且
+  $\fn{Term}(z_2)$ 成立，且 $x = $
 \[
-x = \Gn{{\eq}(} \concat z_1 \concat \Gn{,} \concat z_2 \concat{\Gn{)}}.
+\Gn{{\eq}(} \concat z_1 \concat \Gn{,} \concat z_2 \concat{\Gn{)}}.
 \]
   \tagitem{prvFalse}{$x = \Gn{\lfalse}$。}{}
   \tagitem{prvTrue}{$x = \Gn{\ltrue}$。}{}
@@ -43,13 +43,9 @@ x = \Gn{{\eq}(} \concat z_1 \concat \Gn{,} \concat z_2 \concat{\Gn{)}}.
 
 \begin{proof}
 符号序列~$s$ 是!!a{formula}，当且仅当存在!!{formula}的形成序列
-$s_0$, \dots, $s_{m-1} = s$，记录~$s$ 如何按照形成规则由原子
-!!{formula}构成。选择只含~$s$ 的子公式并以~$s$ 结尾的形成序列。
-令 $x$ 为~$s$ 的编码，$k=\len{x}$，则序列长度为某个 $m\leq k$，
-每个编码~$\Gn{s_i}$ 都不超过~$x$，而序列编码
-$\tuple{\Gn{s_0},\dots,\Gn{s_{m-1}}}$ 不超过~$p_{k-1}^{k(x+1)}$。依照
-\olref[inc][art][trm]{prop:term-primrec}中的方法，对这个有界范围作搜索，
-即可把~$\fn{Frm}(x)$ 表成原始递归关系。
+$s_0$, \dots, $s_{k-1} = s$，记录~$s$ 如何按照形成规则由原子
+!!{formula}构成。每个 $s_i$ 的编码（乃至序列 $\tuple{s_0, \dots, s_{k-1}}$
+的编码）都小于~$s$ 的编码~$x$。
 \end{proof}
 
 \begin{prob}
@@ -79,10 +75,10 @@ $\tuple{\Gn{s_0},\dots,\Gn{s_{m-1}}}$ 不超过~$p_{k-1}^{k(x+1)}$。依照
 
 \begin{proof}
 !!{sentence}就是没有!!{variable}自由出现的!!a{formula}。因此，
-$\fn{Sent}(x)$ 成立，当且仅当~$\fn{Frm}(x)$ 成立，并且
+$\fn{Sent}(x)$ 成立，当且仅当
 \begin{multline*}
-\fn{Frm}(x) \land \bforall{i<\len{x}}{\bforall{z<x}{
-(\bexists{j<z}{z=\Gn{\Obj v_j}} \lif \lnot\fn{FreeOcc}(x,z,i))}}.
+\bforall{i<\len{x}}{\bforall{z<x}{}}\\
+(\bexists{j<z}{z=\Gn{\Obj v_j}} \lif \lnot\fn{FreeOcc}(x,z,i)).
 \end{multline*}
 \end{proof}
 

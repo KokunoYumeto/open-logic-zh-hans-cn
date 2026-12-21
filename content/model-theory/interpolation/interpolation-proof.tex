@@ -12,7 +12,7 @@
 
 \begin{thm}[Craig 插值定理]
 \ollabel{thm:interpol}
-若 $!A$ 与 $!B$ 是!!{sentence}，且 $\Entails !A \lif !B$，则存在!!a{sentence}~$!C$，使得
+若 $\Entails !A \lif !B$，则存在!!a{sentence}~$!C$，使得
 $\Entails !A \lif !C$ 且 $\Entails !C \lif !B$，而且 $!C$ 中的
 每个!!{constant}、!!{function}和!!{predicate}（$\eq$ 除外）都同时
 出现在 $!A$ 与~$!B$ 中。!!{sentence}~$!C$ 称为 $!A$ 与~$!B$ 的
@@ -35,9 +35,9 @@ $\lnot !B$ 都可满足。
 假设 $\{!A\}$ 与 $\{\lnot !B\}$ 在 $\Lang{L}_0$ 中不可分离。
 
 目标是把序对 $(\{!A\}, \{\lnot!B\})$ 扩张成一个极大不可分离对（maximally inseparable pair）
-$(\Gamma^*, \Delta^*)$。令 $!A_0,!A_1,!A_2,\dots$ 枚举
-$\Lang{L}'_1$ 的!!{sentence}，令 $!B_0,!B_1,!B_2,\dots$ 枚举
-$\Lang{L}'_2$ 的!!{sentence}。对 $n \ge 0$，如下定义两个递增的
+$(\Gamma^*, \Delta^*)$。令 $!A_0$、$!A_1$、$!A_2$、\dots 枚举
+$\Lang{L}_1$ 的!!{sentence}，令 $!B_0$、$!B_1$、$!B_2$、\dots 枚举
+$\Lang{L}_2$ 的!!{sentence}。对 $n \ge 0$，如下定义两个递增的
 !!{sentence}集序列 $(\Gamma_n, \Delta_n)$。先令
 $\Gamma_0 = \{!A\}$、$\Delta_0 = \{\lnot !B\}$。假设
 $(\Gamma_n, \Delta_n)$ 已定义，再如下定义 $\Gamma_{n+1}$ 与
@@ -86,12 +86,12 @@ $\Delta_{n+1}$：
 \end{enumerate}
 这就完成了上述 \olref{part-a} 与 \olref{part-b} 的归纳基础。现在证明
 归纳步骤。关于 \olref{part-a}：若
-$\Gamma_{n+1}$ 与 $\Delta_n \cup \{!B_n\}$ 不可分离，则按构造
+$\Delta_{n+1} = \Delta_n \cup \{ !B_n \}$，则按构造
 $\Gamma_{n+1}$ 与 $\Delta_{n+1}$ 不可分离（即使 $!B_n$ 是存在式，
 也可用 \olref[sep]{lem:sep2}）；若 $\Delta_{n+1} = \Delta_n$
 （因为 $\Gamma_{n+1}$ 与 $\Delta_n \cup \{!B_n\}$ 可分离），则使用
 \olref{part-b} 的归纳假设。关于 \olref{part-b} 的归纳步骤：若
-$\Gamma_{n+1} \cup \{!A_{n+1}\}$ 与 $\Delta_{n+1}$ 不可分离，则按构造
+$\Gamma_{n+2} = \Gamma_{n+1} \cup \{!A_{n+1} \}$，则按构造
 $\Gamma_{n+2}$ 与 $\Delta_{n+1}$ 不可分离（即使 $!A_{n+1}$ 是
 存在式，也可用 \olref[sep]{lem:sep2}）；若
 $\Gamma_{n+2} = \Gamma_{n+1}$，则使用刚刚证明的
@@ -99,7 +99,7 @@ $\Gamma_{n+2} = \Gamma_{n+1}$，则使用刚刚证明的
 \olref{part-b} 的归纳完成。
 
 由此可知 $\Gamma^*$ 与 $\Delta^*$ 不可分离；否则，由紧致性，存在
-$n \ge 0$ 使 $\Gamma_n$ 与 $\Delta_n$ 已可分离，这与
+分离 $\Gamma_n$ 与 $\Delta_n$ 的 $n \ge 0$，这与
 \olref{part-a} 矛盾。特别地，$\Gamma^*$ 与 $\Delta^*$ 都一致：
 若前者或后者不一致，则分别可由
 $\lexists[x][\eq/[x][x]]$ 或 $\lforall[x][\eq[x][x]]$ 将二者分离。
@@ -128,8 +128,8 @@ $\Delta^*$ 也是极大的。
 最后证明 $\Gamma^* \cap \Delta^*$ 在 $\Lang{L}'_0$ 中极大一致。
 它显然一致，因为它是两个一致集的交。为证明极大性，任取
 $!S \in \Lang{L}'_0$。$\Gamma^*$ 在
-$\Lang{L}'_1 \supseteq \Lang{L}'_0$ 中极大，$\Delta^*$ 同样在
-$\Lang{L}'_2 \supseteq \Lang{L}'_0$ 中极大。因此，
+$\Lang{L'_1} \supseteq \Lang{L'_0}$ 中极大，$\Delta^*$ 同样在
+$\Lang{L'_2} \supseteq \Lang{L'_0}$ 中极大。因此，
 $!S \in \Gamma^*$ 或 $\lnot !S \in \Gamma^*$，并且
 $!S \in \Delta^*$ 或 $\lnot !S \in \Delta^*$。若
 $!S \in \Gamma^*$ 且 $\lnot !S \in \Delta^*$，则 $!S$ 会分离
@@ -147,12 +147,12 @@ $\Assign{c}{M'_1}$ 组成，这与完备性定理的证明相同
 模型~$\Struct{M}'_2$，其!!{domain} $\Domain{M'_2}$ 由各!!{constant}
 的解释 $\Assign{c}{M'_2}$ 组成。
 
-从 $\Struct{M'_1}$ 中删去 $\Lang{L}'_1 \setminus \Lang{L}'_0$
+从 $\Struct{M'_1}$ 中删去 $\Lang{L'_1} \setminus \Lang{L'_0}$
 内各!!{constant}、!!{function}与!!{predicate}的解释，所得结构记为
 $\Struct{M_1}$；类似地得到 $\Struct{M_2}$。定义映射
 $h \colon M_1 \to M_2$，令
 $h(\Assign{c}{M'_1}) = \Assign{c}{M'_2}$。由于已经证明
-$\Gamma^* \cap \Delta^*$ 在 $\Lang{L}'_0$ 中极大一致，$h$ 是
+$\Gamma^* \cap \Delta^*$ 在 $\Lang{L}'_0$ 中极大一致，它是
 $\Lang{L}'_0$ 中的同构。这是因为，任意 $\Lang{L}'_0$-!!{sentence}
 或者同时属于 $\Gamma^*$ 与 $\Delta^*$，或者二者都不属于；因此，
 $\Assign{c}{M'_1} \in \Assign{P}{M'_1}$ 当且仅当
@@ -160,7 +160,7 @@ $\Atom{P}{c} \in \Gamma^*$，当且仅当
 $\Atom{P}{c} \in \Delta^*$，又当且仅当
 $\Assign{c}{M'_2} \in \Assign{P}{M'_2}$。同构的其他条件也可类似证明。
 
-现在如下定义!!{language} $\Lang{L'_1} \cup \Lang{L'_2}$ 的模型
+现在如下定义!!{language} $\Lang{L_1} \cup \Lang{L_2}$ 的模型
 $\Struct{M}$：
 \begin{enumerate}
 \item !!{domain} $\Domain{M}$ 就是 $\Domain{M_2}$，即所有
@@ -169,7 +169,7 @@ $\Struct{M}$：
   $\Lang{L_2} \setminus \Lang{L_1}$，则
   $\Assign{P}{M} = \Assign{P}{M'_2}$；
 \item 若谓词~$P$ 属于 $\Lang{L}_1\setminus \Lang{L}_2$，则
-  $\Assign{P}{M} = h(\Assign{P}{M'_1})$，也就是说，
+  $\Assign{P}{M} = h(\Assign{P}{M'_2})$，也就是说，
   $\tuple{\Assign{c_1}{M'_2}, \dots, \Assign{c_n}{M'_2}} \in
   \Assign{P}{M}$ 当且仅当
   $\tuple{\Assign{c_1}{M'_1}, \dots, \Assign{c_n}{M'_1}} \in
@@ -177,12 +177,12 @@ $\Struct{M}$：
 \item 若!!a{predicate}~$P$ 属于 $\Lang{L}_0$，则
   $\Assign{P}{M} = \Assign{P}{M'_2} = h(\Assign{P}{M'_1})$；
 \item $\Lang{L}_1 \cup \Lang{L}_2$ 的!!^{function}以及其中的
-  !!{constant}均作类似处理；新的共有常元保留其在~$\Struct{M'_2}$ 中的解释。
+  !!{constant}均作类似处理。
 \end{enumerate}
 
 最后，对!!{formula}作归纳，即可证明：$\Struct{M}$ 在
-$\Lang{L}'_1$ 的所有!!{formula}上与 $\Struct{M'_1}$ 一致，并在
-$\Lang{L}'_2$ 的所有!!{formula}上与 $\Struct{M'_2}$ 一致。特别地，
+$\Lang{L'_1}$ 的所有!!{formula}上与 $\Struct{M'_1}$ 一致，并在
+$\Lang{L'_2}$ 的所有!!{formula}上与 $\Struct{M'_2}$ 一致。特别地，
 $\Struct{M} \Entails \Gamma^* \cup \Delta^*$，所以
 $\Struct{M} \Entails !A$ 且 $\Struct{M} \Entails \lnot!B$，从而
 $\not\Entails !A \lif !B$。Craig 插值定理（Craig's interpolation theorem）得证。

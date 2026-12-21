@@ -31,7 +31,7 @@ $K_0$ 是集合
 \[
 K_0=\Setabs{\tuple{e,x}}{\cfind{e}(x)\fdefined},
 \]
-即 $K_0=\Setabs{\tuple{e,x}}{x\in W_e}$。任何关于~$K$ 不可计算的证明，
+即 $K_0=\Setabs{\tuple{x,e}}{x\in W_e}$。任何关于~$K$ 不可计算的证明，
 都很容易推广成关于~$K_0$ 不可计算的证明：若 $K_0$ 可计算，只要询问
 有序对 $\tuple{x,x}$ 是否属于 $K_0$，就能判定!!{element}~$x$ 是否属于
 $K$。把 $x$ 映到 $\tuple{x,x}$ 的函数~$f$，就是把 $K$ \emph{归约}到
@@ -39,13 +39,13 @@ $K_0$ 的一个例子。
 \end{explain}
 
 \begin{defn}
-设 $A,B$ 为自然数集合。称可计算函数 $f\colon\Nat\to\Nat$ 是把 $A$
+设 $A$ 和 $B$ 为自然数集合。称可计算函数 $f\colon\Nat\to\Nat$ 是把 $A$
 归约到~$B$ 的一个\emph{多一归约}，当且仅当对每个自然数~$x$，
 \[
 x\in A \quad\text{当且仅当}\quad f(x)\in B.
 \]
 若存在这样的归约~$f$，就称 $A$ \emph{多一可归约}到~$B$，记作
-$A\leq_m B$。若 $A$ 多一可归约到 $B$，且 $B$ 也多一可归约到 $A$，
+$A\leq_m B$。若 $A$ 多一可归约到 $B$ 且反之亦然，
 则称 $A$ 与 $B$ \emph{多一等价}（many-one equivalence），记作 $A\equiv_m B$。
 \end{defn}
 
@@ -54,7 +54,7 @@ $A\leq_m B$。若 $A$ 多一可归约到 $B$，且 $B$ 也多一可归约到 $A$
 
 \begin{digress}
 一一归约（one-one reduction）确实比多一归约要求更强；这是真的，却绝不显然。换言之，存在
-无限集合 $A,B$，使 $A$ 多一可归约到~$B$，却不能一一归约到~$B$。
+无限集合 $A$ 与~$B$，使 $A$ 多一可归约到~$B$，却不能一一归约到~$B$。
 \end{digress}
 
 \end{document}

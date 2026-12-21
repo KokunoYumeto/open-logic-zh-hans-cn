@@ -36,12 +36,12 @@ $\Assign{Q}{M}=R$，那么它满足上述公式当且仅当~$R$ 对称。这提�
 \Box(\Box p \lif p) \lif \Box p. \tag{\Ax{W}}
 \end{equation}
 \Ax{W} 定义传递且逆良基（converse well-founded）的框架类。若不存在满足~$Rw_2w_1$、$Rw_3w_2$、
-……的无限序列~$w_1,w_2,\dots$，就称一个关系良基。例如，$\Nat$ 上的关系
+……的无限序列~$w_1$、$w_2$、\dots{}，就称一个关系良基。例如，$\Nat$ 上的关系
 $<$ 是良基的，而~$\Int$ 上的关系~$<$ 不是。一个关系逆良基，当且仅当其
 逆关系良基。因此，逆良基关系（well-founded relation）中不存在满足~$Rw_1w_2$、$Rw_2w_3$、……的
-无限序列~$w_1,w_2,\dots$。
+无限序列~$w_1$、$w_2$、\dots{}。
 
-不过，不存在定义传递逆良基关系的一阶!!{formula}。反设存在~$!F$，使
+不过，不存在定义传递逆良基关系的一阶!!{formula}。反设
 $\Sat{M}{!F}$ 当且仅当~$R=\Assign{Q}{M}$ 传递且逆良基。令~$!A_n$ 为
 !!{formula}
 \[
@@ -52,13 +52,13 @@ $\Sat{M}{!F}$ 当且仅当~$R=\Assign{Q}{M}$ 传递且逆良基。令~$!A_n$ 为
 \[
 \Gamma = \{!F, !A_1, !A_2, \dots\}.
 \]
-$\Gamma$ 的每个有限子集都可满足。令~$k$ 是该子集中出现的~$!A_i$ 的最大下标；若没有这样的公式，则取~$k=1$。
-令~$\Domain{M_k}=\{1,\dots,k\}$；对~$1\le i\le k$ 令~$\Assign{a_i}{M_k}=i$，
-对~$i>k$ 令~$\Assign{a_i}{M_k}=1$；并令~$\Assign{Q}{M_k}=<$。由于~$\{1,\dots,k\}$ 上的~$<$ 传递且逆良基，
+$\Gamma$ 的每个有限子集都可满足。令~$k$ 是使~$!A_k$ 属于该子集的最大值，
+令~$\Domain{M_k}=\{1,\dots,k\}$，$\Assign{a_i}{M_k}=i$，
+并令~$\Assign{Q}{M_k}=<$。由于~$\{1,\dots,k\}$ 上的~$<$ 传递且逆良基，
 $\Sat{M_k}{!F}$；按构造，对每个~$i\le k$ 还有~$\Sat{M_k}{!A_i}$。
 由一阶逻辑紧致性定理，$\Gamma$ 在某个!!{structure}~$\Struct{M}$ 中可满足。
 由假设和~$\Sat{M}{!F}$，关系~$\Assign{Q}{M}$ 逆良基。但显然，
-$\Assign{a_1}{M},\Assign{a_2}{M},\dots$ 会构成一个逆良基性所排除的无限序列。
+$\Assign{a_1}{M}$、$\Assign{a_2}{M}$、\dots{} 会构成一个逆良基性所排除的无限序列。
 
 后一说法的反例由全关系性质给出：对每个~$u$ 与~$v$ 都有~$Ruv$。全关系框架
 由一阶公式~$\lforall[x][\lforall[y][\Atom{Q}{x,y}]]$ 定义。然而，没有任何

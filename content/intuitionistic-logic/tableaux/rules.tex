@@ -14,8 +14,8 @@
 只是加上了前缀。每一种情形中，对带符号!!{formula}
 $\sFmla{S}{!A}[\sigma]$ 应用规则，所得新!!{formula}也都以~$\sigma$ 为
 前缀。这一点直观上很清楚：例如，若 $!A\land !B$ 在~$\sigma$ 所命名的
-世界处为真，则 $!A$ 与~$!B$ 都在~$\sigma$ 处为真；规则把这一事实记录在
-同一前缀处，而不会引入新前缀。$\land$ 与~$\lor$ 的规则汇列于
+世界处为真，则 $!A$ 与~$!B$ 都在~$\sigma$ 处为真（而非在任何其他世界处）。
+$\land$ 与~$\lor$ 的规则汇列于
 \olref{tab:prop-rules}。
 
 \begin{table}
@@ -81,16 +81,16 @@ $\sFmla{S}{!A}[\sigma]$ 应用规则，所得新!!{formula}也都以~$\sigma$ �
 \sFmla{\False}{!A}[1].
 \]
 
-条件词~$\lif$ 的规则不同于经典和模态情形。$\TRule{\True}{\lif}$ 规则
+条件词~$\lif$ 的规则不同于经典和模态情形。$\TRule{\lif}{\True}$ 规则
 扩展含有 $\sFmla{\True}{!A\lif !B}[\sigma]$ 的分支，在两个不同分支上
-分别添加 $\sFmla{\False}{!A}[\sigma.{*}]$ 与
-$\sFmla{\True}{!B}[\sigma.{*}]$。该规则只能选用在被扩展分支上
+分别添加 $\sFmla{\True}{!A}[\sigma.{*}]$ 与
+$\sFmla{\False}{!B}[\sigma.{*}]$。该规则只能选用在被扩展分支上
 \emph{已经}出现的前缀~$\sigma.{*}$。我们把这样的前缀称为该分支上的
 “已用”前缀。（由于 $\sigma.{*}$ 包括 $\sigma$ 自身，总可以选择原前缀，
 在两个分支上分别添加
-$\sFmla{\False}{!A}[\sigma]$ 与~$\sFmla{\True}{!B}[\sigma]$。）
+$\sFmla{\True}{!A}[\sigma]$ 与~$\sFmla{\False}{!B}[\sigma]$。）
 
-$\TRule{\False}{\lif}$ 规则扩展含有
+$\TRule{\lif}{\False}$ 规则扩展含有
 $\sFmla{\False}{!A\lif !B}[\sigma]$ 的分支，在同一分支上添加
 $\sFmla{\True}{!A}[\sigma.n]$ 与~$\sFmla{\False}{!B}[\sigma.n]$，
 其中 $\sigma.n$ 是该分支上的新前缀。

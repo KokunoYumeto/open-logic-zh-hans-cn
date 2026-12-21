@@ -24,7 +24,7 @@
   \]
   有一棵闭合!!{tableau}，则
   $!B_1,\dots,!B_n\Entails !A$。证明其逆否命题更容易：若存在模型
-  $\mModel{M}$ 和世界~$w$，使所有 $i=1,\dots,n$ 都满足
+  $\mModel{M}$ 和世界~$w$，使所有 $i=1$、\dots、$n$ 都满足
   $\mSat{M}{!B_i}[w]$，但 $\mSat/{M}{!A}[w]$，则任何相应!!{tableau}都
   不可能闭合。这样的反模型表明语义树的初始假设可满足。证明策略是说明：
   只要!!a{tableau}某个分支上的全部前缀!!{formula}（prefixed formula）可满足，应用任何规则后，
@@ -97,7 +97,8 @@ $\sFmla{S}{!A}[\sigma]\in\Gamma$ 为规则所应用的!!{signed formula}。若�
 不产生分支，就须证明扩展后的分支，即 $\Gamma$ 与规则结论的并集，仍可满足。
 若规则产生两个分支，就须证明所得两个分支中至少有一个可满足。
 
-先考察不产生分支的各种推理。
+\tagfalse{prvDiamond}
+先考察仅有一个前提的可能推理。
 \begin{enumerate}
 \item 对 $\sFmla{\True}{\lnot !B}[\sigma]\in\Gamma$ 应用
   $\TRule{\True}{\lnot}$ 扩展分支。扩展后的分支含有
@@ -117,7 +118,7 @@ $\sFmla{S}{!A}[\sigma]\in\Gamma$ 为规则所应用的!!{signed formula}。若�
   $\mSat{M}{!C}[f(\sigma)]$。这意味着 $\mModel{M}$ 相对于~$f$
   同时满足 $\sFmla{\True}{!B}[\sigma]$ 与
   $\sFmla{\True}{!C}[\sigma]$。
-\item 对 $\sFmla{\False}{!B\lor !C}[\sigma]\in\Gamma$ 应用
+\item 对 $\sFmla{\False}{!B\lor !C}\in\Gamma$ 应用
   $\TRule{\False}{\lor}$ 扩展分支：习题。
 \item 对 $\sFmla{\False}{!B\lif !C}[\sigma]\in\Gamma$ 应用
   $\TRule{\False}{\lif}$ 扩展分支。该分支上产生两个新的
@@ -126,7 +127,7 @@ $\sFmla{S}{!A}[\sigma]\in\Gamma$ 为规则所应用的!!{signed formula}。若�
   $\mSat{M}{\Gamma}[f]$；特别地，
   $\mSat/{M}{!B\lif !C}[f(\sigma)]$。于是
   $\mSat{M}{!B}[f(\sigma)]$ 且
-  $\mSat/{M}{!C}[f(\sigma)]$。这意味着 $\mModel{M}$ 相对于~$f$
+  $\mSat/{M}{!C}[f(\sigma)]$。这意味着 $\mModel{M}, f$
   同时满足 $\sFmla{\True}{!B}[\sigma]$ 与
   $\sFmla{\False}{!C}[\sigma]$。
 
@@ -138,15 +139,15 @@ $\sFmla{S}{!A}[\sigma]\in\Gamma$ 为规则所应用的!!{signed formula}。若�
     $\sigma.n\in P(\Gamma)$（因为 $\sigma.n$ 必须已经使用）。设
     $\mSat{M}{\Gamma}[f]$；特别地，
     $\mSat{M}{\Box !B}[f(\sigma)]$。由于 $f$ 是前缀解释（interpretation of prefixes），且
-    $\sigma,\sigma.n\in P(\Gamma)$，可知
+    $\sigma$、$\sigma.n\in P(\Gamma)$，可知
     $Rf(\sigma)f(\sigma.n)$。因此
-    $\mSat{M}{!B}[f(\sigma.n)]$；也就是说，$\mModel{M}$ 相对于~$f$
+    $\mSat{M}{!B}[f(\sigma.n)]$；也就是说，$\mModel{M}, f$
     满足 $\sFmla{\True}{!B}[\sigma.n]$。}
 
 \item 对 $\sFmla{\False}{\Box !B}[\sigma]\in\Gamma$ 应用
   $\TRule{\False}{\Box}$ 扩展分支：
   \iftag{probBox}{习题。}{这会产生新的!!{signed formula}
-    $\sFmla{\False}{!B}[\sigma.n]$，其中 $\sigma.n$ 是分支上的新前缀（new prefix），
+    $\sFmla{\False}{!A}[\sigma.n]$，其中 $\sigma.n$ 是分支上的新前缀（new prefix），
     即 $\sigma.n\notin P(\Gamma)$。由于 $\Gamma$ 可满足，存在模型
     $\mModel{M}$ 与~$P(\Gamma)$ 的解释~$f$，使
     $\mSat{M}{\Gamma}[f]$；特别地，
@@ -161,7 +162,7 @@ $\sFmla{S}{!A}[\sigma]\in\Gamma$ 为规则所应用的!!{signed formula}。若�
   $P(\Gamma)\cup\{\sigma.n\}$ 的解释。显然
   $\mSat/{M}{!B}[f'(\sigma.n)]$。又因对每个
   $\sigma'\in P(\Gamma)$ 都有 $f(\sigma')=f'(\sigma')$，所以
-  $\mSat{M}{\Gamma}[f']$。因此，$\mModel{M}$ 相对于~$f'$ 满足
+  $\mSat{M}{\Gamma}[f']$。因此，$\mModel{M}, f'$ 满足
   $\Gamma\cup\{\sFmla{\False}{!B}[\sigma.n]\}$。}
   }{}
 
@@ -169,7 +170,7 @@ $\sFmla{S}{!A}[\sigma]\in\Gamma$ 为规则所应用的!!{signed formula}。若�
 \item 对 $\sFmla{\True}{\Diamond !B}[\sigma]\in\Gamma$ 应用
   $\TRule{\True}{\Diamond}$ 扩展分支：
   \iftag{probDiamond}{习题。}{这会产生新的!!{signed formula}
-    $\sFmla{\True}{!B}[\sigma.n]$，其中 $\sigma.n$ 是分支上的新前缀，
+    $\sFmla{\True}{!A}[\sigma.n]$，其中 $\sigma.n$ 是分支上的新前缀，
     即 $\sigma.n\notin P(\Gamma)$。由于 $\Gamma$ 可满足，存在模型
     $\mModel{M}$ 与~$P(\Gamma)$ 的解释~$f$，使
     $\mSat{M}{\Gamma}[f]$；特别地，
@@ -184,7 +185,7 @@ $\sFmla{S}{!A}[\sigma]\in\Gamma$ 为规则所应用的!!{signed formula}。若�
   $P(\Gamma)\cup\{\sigma.n\}$ 的解释。显然
   $\mSat{M}{!B}[f'(\sigma.n)]$。又因对每个
   $\sigma'\in P(\Gamma)$ 都有 $f(\sigma')=f'(\sigma')$，所以
-  $\mSat{M}{\Gamma}[f']$。因此，$\mModel{M}$ 相对于~$f'$ 满足
+  $\mSat{M}{\Gamma}[f']$。因此，$\mModel{M}, f'$ 满足
   $\Gamma\cup\{\sFmla{\True}{!B}[\sigma.n]\}$。}
 \item 对 $\sFmla{\False}{\Diamond !B}[\sigma]\in\Gamma$ 应用
   $\TRule{\False}{\Diamond}$ 扩展分支：
@@ -193,13 +194,13 @@ $\sFmla{S}{!A}[\sigma]\in\Gamma$ 为规则所应用的!!{signed formula}。若�
     $\sigma.n\in P(\Gamma)$（因为 $\sigma.n$ 必须已经使用）。设
     $\mSat{M}{\Gamma}[f]$；特别地，
     $\mSat/{M}{\Diamond !B}[f(\sigma)]$。由于 $f$ 是前缀解释，且
-    $\sigma,\sigma.n\in P(\Gamma)$，可知
+    $\sigma$、$\sigma.n\in P(\Gamma)$，可知
     $Rf(\sigma)f(\sigma.n)$。因此
-    $\mSat/{M}{!B}[f(\sigma.n)]$；也就是说，$\mModel{M}$ 相对于~$f$
+    $\mSat/{M}{!B}[f(\sigma.n)]$；也就是说，$\mModel{M}, f$
     满足 $\sFmla{\False}{!B}[\sigma.n]$。}
   }{}
 \end{enumerate}
-现在考察产生分支的各种推理。
+现在考察具有两个前提的可能推理。
 \begin{enumerate}
 \item 对 $\sFmla{\False}{!B\land !C}[\sigma]\in\Gamma$ 应用
   $\TRule{\False}{\land}$ 扩展分支，得到两个分支：左分支经由
@@ -208,9 +209,9 @@ $\sFmla{S}{!A}[\sigma]\in\Gamma$ 为规则所应用的!!{signed formula}。若�
   $\mSat{M}{\Gamma}[f]$；特别地，
   $\mSat/{M}{!B\land !C}[f(\sigma)]$。于是
   $\mSat/{M}{!B}[f(\sigma)]$ 或
-  $\mSat/{M}{!C}[f(\sigma)]$。前一种情形下，$\mModel{M}$ 相对于~$f$
+  $\mSat/{M}{!C}[f(\sigma)]$。前一种情形下，$\mModel{M}, f$
   满足 $\sFmla{\False}{!B}[\sigma]$，故左分支可满足；后一种情形下，
-  它满足 $\sFmla{\False}{!C}[\sigma]$，故右分支可满足。
+  $\mModel{M}, f$ 满足 $\sFmla{\False}{!C}[\sigma]$，故右分支可满足。
 \item 对 $\sFmla{\True}{!B\lor !C}[\sigma]\in\Gamma$ 应用
   $\TRule{\True}{\lor}$ 扩展分支：习题。
 \item 对 $\sFmla{\True}{!B\lif !C}[\sigma]\in\Gamma$ 应用
@@ -229,15 +230,15 @@ $\sFmla{S}{!A}[\sigma]\in\Gamma$ 为规则所应用的!!{signed formula}。若�
 
 \begin{proof}
   若 $\Gamma\Proves !A$，则对某些
-  $!B_1,\dots,!B_n\in\Gamma$，集合
+  $!B_1$、\dots、$!B_n\in\Gamma$，集合
   $\Delta=\{\sFmla{\False}{!A}[1],\sFmla{\True}{!B_1}[1],
   \dots,\sFmla{\True}{!B_n}[1]\}$ 有一棵闭合!!{tableau}。须证明
   $\Gamma\Entails !A$。反设不然，则存在 $\mModel{M}$ 与~$w$，使
-  $i=1,\dots,n$ 时均有 $\mSat{M}{!B_i}[w]$，但
+  $i=1$、\dots、$n$ 时均有 $\mSat{M}{!B_i}[w]$，但
   $\mSat/{M}{!A}[w]$。令 $f(1)=w$；则 $f$ 是~$P(\Delta)$ 在
   $\mModel{M}$ 中的一个解释，且 $\mModel{M}$ 相对于~$f$ 满足
   $\Delta$。然而由 \olref{thm:tableau-soundness}，$\Delta$ 因有闭合
-  !!{tableau}而不可满足，矛盾。因此必有 $\Gamma\Entails !A$。
+  !!{tableau}而不可满足，矛盾。因此必有 $\Gamma\Proves !A$。
 \end{proof}
 
 \begin{cor}

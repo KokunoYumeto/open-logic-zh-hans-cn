@@ -11,8 +11,8 @@
 
 \begin{explain}
 上一节给出的项模型构造足以对不含~$\eq$ 的集合~$\Gamma$ 建立一阶逻辑的
-完备性。项模型满足~$\Gamma^*$ 中每个不含~$\eq$ 的 $!A$（从而满足
-$\Gamma$ 中所有 $!A$）。但若出现~$\eq$，这一构造便不再适用。原因是
+完备性。项模型满足每个不含~$\eq$ 的 $!A \in \Gamma^*$（从而满足
+所有 $!A \in \Gamma$）。但若出现~$\eq$，这一构造便不再适用。原因是
 $\Gamma^*$ 可能含有!!a{sentence}~$\eq[t][t']$，而在项模型中，任一项的值
 就是该项本身。因此，若 $t$ 与 $t'$ 是不同的项，它们在项模型中的值——分别
 为 $t$ 与 $t'$——也不同，于是 $\eq[t][t']$ 为假。可以通过称为“取商”（factoring）的
@@ -66,8 +66,7 @@ $\Gamma^* \Proves \eq[t][t']$。因此只需证明：
 $t_{i+1}$、\dots、$t_n$ 均成立。
 \item 若 $\Gamma^* \Proves \eq[t][t']$ 且
 $\Gamma^* \Proves \Atom{R}{t_1,\dots,t_{i-1},t,t_{i+1},\dots,t_n}$，
-则
-\[\Gamma^* \Proves \Atom{R}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}\]
+则 $\Gamma^* \Proves \Atom{R}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}$
 对每个 $n$ 元!!{predicate}~$R$ 以及闭项 $t_1$、\dots、$t_{i-1}$、
 $t_{i+1}$、\dots、$t_n$ 均成立。
 \end{enumerate}
@@ -79,11 +78,11 @@ $t_{i+1}$、\dots、$t_n$ 均成立。
 
 \begin{defn}
 设 $\Gamma^*$ 是语言~$\Lang L$ 中一致且!!{complete}的集合，$t$ 是闭项，
-而 $\approx$ 如前一定义所述。令 $T_0$ 为 $\Lang L$ 的闭项集。则
+而 $\approx$ 如前一定义所述。则
 \[
-\equivrep{t}{\approx} = \Setabs{t'}{t'\in T_0, t \approx t'}
+\equivrep{t}{\approx} = \Setabs{t'}{t'\in \Trm[L], t \approx t'}
 \]
-且 $\equivclass{T_0}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in T_0}$。
+且 $\equivclass{\Trm[L]}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in \Trm[L]}$。
 \end{defn}
 
 \begin{defn}
@@ -92,7 +91,7 @@ $t_{i+1}$、\dots、$t_n$ 均成立。
 \olref[mod]{defn:termmodel} 中 $\Gamma^*$ 的项模型。则
 $\Struct{\equivclass{M}{\approx}}$ 是如下!!{structure}：
 \begin{enumerate}
-\item $\Domain{\equivclass{M}{\approx}} = \equivclass{T_0}{\approx}$.
+\item $\Domain{\equivclass{M}{\approx}} = \equivclass{\Trm[L]}{\approx}$.
 \item $\Assign{c}{\equivclass{M}{\approx}} = \equivrep{c}{\approx}$
 \item $\Assign{f}{\equivclass{M}{\approx}}(\equivrep{t_1}{\approx}, \dots,
   \equivrep{t_n}{\approx}) = \equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx}$
@@ -105,7 +104,7 @@ $\Struct{\equivclass{M}{\approx}}$ 是如下!!{structure}：
 
 \begin{explain}
 注意，我们以 $\equivrep{t}{\approx}$ 指称
-$\equivclass{T_0}{\approx}$ 的元素，即通过\emph{代表元}（representative）
+$\equivclass{\Trm[L]}{\approx}$ 的元素，即通过\emph{代表元}（representative）
 $t \in \equivrep{t}{\approx}$ 来定义
 $\Assign{f}{\equivclass{M}{\approx}}$ 与
 $\Assign{R}{\equivclass{M}{\approx}}$。必须保证这些定义不依赖代表元的选择：
@@ -117,8 +116,8 @@ $\Sat{M}{\Atom{R}{t}}$。若另一项~$t'$ 满足 $t \approx t'$，但
 $\Sat/{M}{\Atom{R}{t'}}$ 不成立，则定义会要求
 $\equivrep{t'}{\approx} \notin \Assign{R}{\equivclass{M}{\approx}}$。
 然而 $t \approx t'$ 蕴涵
-$\equivrep{t}{\approx} = \equivrep{t'}{\approx}$，同一等价类不可能既属于又不属于
-$\Assign{R}{\equivclass{M}{\approx}}$。\olref{prop:approx-equiv}
+$\equivrep{t}{\approx} = \equivrep{t'}{\approx}$，但不可能既有 $\equivrep{t}{\approx} \in \Assign{R}{\equivclass{M}{\approx}}$
+又有 $\equivrep{t}{\approx} \notin \Assign{R}{\equivclass{M}{\approx}}$。\olref{prop:approx-equiv}
 保证这种情况不会发生。
 \end{explain}
 

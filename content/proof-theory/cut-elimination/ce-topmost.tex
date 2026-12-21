@@ -30,7 +30,7 @@ $\pi$ 的\emph{切割秩}是 $\cutrank{\pi} = \depth{!A}$。
 
 \begin{lem}\ollabel{lem:cut-adm-G3c}
 \CutCS{} 规则在~\Log{G3c} 中是可容许的。换言之，如果 $\pi$ 是一个以唯一一次
-~\CutCS{} 结束、除此以外只使用~\Log{G3c} 规则的!!a{proof}，那么同一终相继式
+~\CutCS{} 结束、除此以外只使用~$\Log{G3c}$ 规则的!!a{proof}，那么同一终相继式
 在~\Log{G3c} 中有一个!!a{proof}~$\pi'$。
 \end{lem}
 
@@ -63,10 +63,7 @@ $\cutrank{\pi} > 0$（或二者都成立）。可以使用如下归纳假设：�
 $= \cutrank{\pi}$ 而切割!!{height} $< \cheight{\pi}$，或者其切割秩
 ~$< \cutrank{\pi}$，就可以消去最后一次~\CutCS{}。当
 $\cheight{\pi} = 0$ 时，两个前提都是公理，由情形~A 和~B 覆盖；
-当 $\cheight{\pi} > 0$ 时，由情形 C--E 覆盖。
-
-情形 A 和 B 的第一种版本假设公理是原子同一公理；下面的另一种版本也涵盖
-假公理。
+当 $\cheight{\pi} > 0$ 时，由情形 C--D 覆盖。
 
 \paragraph{情形 A：}
 某个~$!B$ 同时出现在 $\Gamma$ 和~$\Delta$ 中。
@@ -99,7 +96,7 @@ $!C, \Gamma' \Sequent \Delta', !C$ 的公理，其中~$!C$ 为原子公式。
 $\pi_2$ 是 $!A, !A, \Gamma' \Sequent \Delta$ 的!!a{proof}，由
 \LeftR{\Contraction} 的可容许性
 （\olref[seq][inv]{prop:G3c-cont-adm}），可得到
-$\Gamma \Sequent \Delta$ 的!!a{proof}。在第二种情形中，$\pi_1$ 是
+$\Gamma \Sequent \Delta$ 的!!a{proof}。在第二种情形中，$\pi_2$ 是
 $\Gamma \Sequent \Delta', !A, !A$ 的!!a{proof}，由
 \RightR{\Contraction} 的可容许性也可得到
 $\Gamma \Sequent \Delta$ 的!!a{proof}。
@@ -121,7 +118,7 @@ $\cheight{\pi} > 0$，也就是说，至少一个前提是某次推理的结论�
 \paragraph{情形 C 和 D：切割换位。}
 情形~C 和~D 中的各种可能性都有一个共同模式。起初有一个以~\CutCS{}
 结束的!!a{proof}，其中一个前提由规则~$R$ 得到，而切割!!{formula}~$!A$
-不是~$R$ 的主公式（另一个!!{formula}~$!D$ 才是）。在这个!!a{proof}中，
+不是主公式（另一个!!{formula}~$!D$ 才是）。在这个!!a{proof}中，
 \CutCS{} 紧接在规则~$R$ 之后，其示意形式如下：
 \[
 \AxiomC{}
@@ -137,7 +134,7 @@ $\cheight{\pi} > 0$，也就是说，至少一个前提是某次推理的结论�
 \BinaryInf$\Gamma \fCenter \Delta', !D$
 \DisplayProof
 \]
-这只表示如下情形：$R$ 是单前提右规则，$!A$ 不是~$R$ 的主
+这只表示如下情形：$R$ 是单前提右规则，$A$ 不是~$R$ 的主
 !!{formula}，而!!{formula}~$!D$ \emph{才是}主公式，并出现在 \CutCS{} 右前提的
 后件中。若~$!D$ 出现在前件中（即 $R$ 是左规则），或者出现在
 \CutCS{} 的左前提中，示意图当然会不同。$\Pi$ 和~$\Lambda$ 中的
@@ -154,7 +151,7 @@ $\cheight{\pi} > 0$，也就是说，至少一个前提是某次推理的结论�
 \RightLabel{\CutCS}
 \BinaryInf$\Gamma, \Pi \fCenter \Delta', !D, \Lambda$
 \RightLabel{$R$}
-\UnaryInf$\Gamma \fCenter \Delta', !D, !D$
+\UnaryInf$\Gamma, \fCenter \Delta', !D, !D$
 \DisplayProof
 \]
 分别对 $\pi_1$ 和 $\pi_3$ 使用保持!!{height}的弱化（height-preserving weakening），得到
@@ -165,7 +162,7 @@ $\pi_1'$ 和 $\pi_3'$。
 !!{height}。也就是说，可以认为以新 \CutCS{} 的两个前提结束的子
 !!{proof}，其!!{height}分别不大于 $\pi_1$ 和 $\pi_3$ 的高度，故切割
 !!{height}确实降低了（右侧少了一次推理）。此时可应用归纳假设，得知
-\CutCS{} 推理能够消去。最后，利用 \RightR{\Contraction} 的可容许性
+\CutCS{} 推理能够消去。最后，利用 $\RightR{\Contraction}$ 的可容许性
 删去多出的一份~$!D$。
 
 \paragraph{情形 C：}
@@ -174,8 +171,8 @@ $\pi_1$ 和 $\pi_2$ 中至少有一个以单前提规则~$R$ 结束，而且 $!A
 的左前提还是右前提中不是主公式，以及~$R$ 是九条单前提规则中的哪一条
 （\LeftR{\lnot}、\RightR{\lnot}、\RightR{\lor}、\LeftR{\land}、
 \RightR{\lif} 以及四条量词规则）。这里只考察两个例子：$!A$ 在
-~$\pi_2$ 的最后一次推理中不是主公式，而 $\pi_2$ 分别以
-~\RightR{\lif} 或 \LeftR{\lexists} 结束。其余情形类似，留作习题。
+~$\pi_2$ 的最后一次推理中不是主公式，而该推理分别以
+~$\RightR{\lif}$ 或 \LeftR{\lexists} 结束。其余情形类似，留作习题。
 
 设 $\pi$ 的末尾为：
 \[
@@ -242,7 +239,7 @@ $\Gamma \fCenter \Delta', !B \lif !C$ 的!!a{proof}~$\pi'$。
 \UnaryInf$!A, \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
 \RightSubproofLabel{$\pi_2$}
 \RightLabel{\CutCS}
-\BinaryInf$\lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\BinaryInf$\Gamma' \fCenter \Delta$
 \DisplayProof
 \]
 再次对下列推导应用归纳假设：
@@ -268,7 +265,7 @@ $\lexists[x][!B(x)]$、$\Gamma'$ 或~$\Delta$ 中。最后应用
 \paragraph{情形 D：}
 $\pi_1$ 和 $\pi_2$ 中至少有一个以双前提规则~$R$ 结束，而且 $!A$
 在该规则中不是主公式。共有 6 种情形。这里考察~$!A$ 在 $\pi_2$
-的最后一次推理中不是主公式，而 $\pi_2$ 以~\RightR{\land} 结束的情形；
+的最后一次推理中不是主公式，而该推理以~$\RightR{\land}$ 结束的情形；
 其余情形类似。
 
 设 $\pi$ 的末尾为：
@@ -305,7 +302,7 @@ $\pi_1$ 和 $\pi_2$ 中至少有一个以双前提规则~$R$ 结束，而且 $!A
 \[
 \AxiomC{}
 \RightLabel{$\pi_1''$}
-\Deduce$\Gamma \fCenter \Delta', !B \land !C, !C, !A$
+\Deduce$\Gamma \fCenter \Delta, !B \land !C, !C, !A$
 \AxiomC{}
 \RightLabel{$\pi_4'$}
 \Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !C$
@@ -317,13 +314,13 @@ $\pi_1$ 和 $\pi_2$ 中至少有一个以双前提规则~$R$ 结束，而且 $!A
 通过保持!!{height}的弱化
 （\olref[seq][adm]{prop:weak-G3c-adm}）得到的（第一次在右侧加入~$!B$，
 第二次加入~$!C$）。!!{proof}~$\pi_3'$ 和~$\pi_4'$ 也分别从
-$\pi_3$ 和~$\pi_4$ 通过保持!!{height}的弱化得到（在右侧加入
+$\pi_3$ 和~$\pi_4$ 通过对 $\pi_3$ 和~$\pi_4$ 保持!!{height}的弱化得到（在右侧加入
 $!B \land !C$）。
 
 归纳假设给出 \Log{G3c} 中的!!{proof}~$\pi_5$ 和~$\pi_6$，其终相继式
 分别为 $\Gamma \fCenter \Delta', !B \land !C, !B$ 和
 $\Gamma \fCenter \Delta', !B \land !C, !C$。用规则
-~\RightR{\land} 把它们组合成
+~$\RightR{\land}$ 把它们组合成
 $\Gamma \Sequent \Delta', !B \land !C, !B \land !C$ 的!!a{proof}：
 \[
 \AxiomC{}
@@ -333,7 +330,7 @@ $\Gamma \Sequent \Delta', !B \land !C, !B \land !C$ 的!!a{proof}：
 \RightLabel{$\pi_6$}
 \Deduce$\Gamma \fCenter \Delta', !B \land !C, !C$
 \RightLabel{\RightR{\land}}
-\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !B \land !C$
+\BinaryInf$\Gamma \fCenter \Delta, !B \land !C, !B \land !C$
 \DisplayProof
 \]
 再应用 \olref[seq][inv]{prop:G3c-cont-adm}（收缩的可容许性），便得到
@@ -346,8 +343,8 @@ $\Gamma \fCenter \Delta', !B \land !C$ 的!!a{proof}。
 共有六种情形。
 
 在每种情形中，都把一次以~$!A$ 为切割!!{formula}的 \CutCS{}，
-变成一次或多次以~$!A$ 的真子!!{formula}或其量化母式的替换实例为切割
-公式的切割，它们的深度都更小；这些正是以~$!A$ 为主!!{formula}的推理
+变成一次或多次以~$!A$ 的子!!{formula}为切割
+公式的切割，即以~$!A$ 为主!!{formula}的推理
 中的作用!!{formula}。因此，这些情形通常称为
 切割推理的“约化”或“变换”。
 
@@ -419,7 +416,7 @@ $\Gamma \fCenter \Delta', !B \land !C$ 的!!a{proof}。
 \]
 其中 $\pi_2'''$ 由 $\pi_2''$ 通过保持!!{height}的弱化得到。由于
 $\depth{!C} < \depth{!B \lor !C}$，其切割秩
-$< \cutrank{\pi}$，所以归纳假设给出 \Log{G3c} 中
+$< \cutr{\pi}$，所以归纳假设给出 \Log{G3c} 中
 $\Gamma \fCenter \Delta, !B$ 的!!a{proof}~$\pi_1''$。再考察以
 \CutCS{} 结束的!!{proof}
 \[
@@ -465,8 +462,8 @@ $\Gamma \fCenter \Delta, !B$ 的!!a{proof}~$\pi_1''$。再考察以
 \RightLabel{$\pi_1'$}
 \Deduce$!B, \Gamma \fCenter \Delta, !C$
 \AxiomC{}
-\RightLabel{$\pi_2''[!B \Sequent {}]$}
-\Deduce$!C, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
 \RightLabel{\CutCS}
 \BinaryInf$!B, \Gamma \fCenter \Delta$
 \DisplayProof
@@ -524,13 +521,12 @@ $!B(t), \Gamma \fCenter \Delta$ 的!!a{proof}~$\pi_2''$。
 
 !!{proof}~$\pi_1'$ 的终相继式是
 $\Gamma \Sequent \Delta, !B(c)$，其中~$c$ 是一次
-~\RightR{\lforall} 推理的特征变元。因此，$c$ 不出现在
+~$\RightR{\lforall}$ 推理的特征变元。因此，$c$ 不出现在
 ~$!B(x)$、$\Gamma$ 或~$\Delta$ 中。假设!!{proof}~$\pi$ 是正则的，
-所以~$c$ 只作为紧随其后的那次~\RightR{\lforall} 推理的特征变元，
-并且只出现在它上方；也就是说，$c$ 只出现在~$\pi_1'$ 中，而且不是
-~$\pi_1'$ 内某次推理的特征变元。若 $x$ 不在~$!B(x)$ 中自由出现，就把
-$t$ 取为一个新常元；这不会改变~$!B(t)$。将 $\pi_1'$ 中出现在~$t$ 中的
-特征变元重命名为新常元，保持终相继式和高度不变。由
+所以~$c$ 只作为紧随其后的那次~$\RightR{\lforall}$ 推理的特征变元，
+并且只出现在它上方；也就是说，它只出现在~$\pi_1'$ 中，而且不是
+~$\pi_1'$ 内某次推理的特征变元。由于 $c$ 不出现在~$\pi_2$ 中，
+它不可能出现在~$t$ 中。由
 \olref[seq][qua]{lem:subst-regular}，!!{proof}
 ~$\Subst{\pi_1'}{t}{c}$ 是
 $\Gamma \Sequent \Delta, !B(t)$ 的!!a{proof}。现在对下列!!{proof}
@@ -556,14 +552,14 @@ $\Gamma \Sequent \Delta, !B(t)$ 的!!a{proof}。现在对下列!!{proof}
 \begin{prob}
 验证 \olref{lem:cut-adm-G3c} 证明中情形~D 的如下子情形：
 $!A$ 在~$\pi_1$ 的最后一次推理中不是主公式，而该推理以
-~\LeftR{\lif} 结束。（注意：本习题的一部分是明确陈述需要证明什么，
+~$\LeftR{\lif}$ 结束。（注意：本习题的一部分是明确陈述需要证明什么，
 也就是在这种情形下~$\pi$ 具有什么形式。）
 \end{prob}
 
 \begin{prob}
-验证 \olref{lem:cut-adm-G3c} 证明中情形~C 的如下子情形：
+验证 \olref{lem:cut-adm-G3c} 证明中情形~D 的如下子情形：
 $!A$ 在~$\pi_1$ 的最后一次推理中不是主公式，而该推理以
-~\LeftR{\lforall} 结束。
+~$\LeftR{\lforall}$ 结束。
 \end{prob}
 
 \begin{prob}
@@ -591,18 +587,18 @@ $!A \ident (!B \lif !C)$ 的情形中，把 $\pi$ 变换成一个含两次
 \RightLabel{$\pi_1'$}
 \Deduce$!B, \Gamma \fCenter \Delta, !C$
 \AxiomC{}
-\RightLabel{$\pi_2''[!B \Sequent {}]$}
-\Deduce$!C, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
 \RightLabel{\CutCS}
 \BinaryInf$!B, \Gamma \fCenter \Delta$
 \RightSubproofLabel{$\pi_1''$}
 \RightLabel{\CutCS}
-\BinaryInf$\Gamma \fCenter \Delta$
+\BinaryInf$!B, \Gamma \fCenter \Delta$
 \DisplayProof
 \]
 $\pi_1'$ 与 $\pi_2''$ 之间的上方 \CutCS{}，其切割秩和切割
-!!{height}都低于~$\pi$。但是，消去上方切割后所得的!!{proof}可能有更大的高度，因此使用它的
-下方切割，其切割!!{height}不一定低于~$\pi$。不过，
+!!{height}都低于~$\pi$。但是，!!{proof}~$\pi_1''$——即应用归纳假设的结果——
+不再具有低于~$\pi$ 的切割!!{height}。不过，
 下方 \CutCS{} 的切割!!{formula}是~$!B$，所以它的切割\emph{秩}
 仍低于~$\pi$ 的切割秩。
 

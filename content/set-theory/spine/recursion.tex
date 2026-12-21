@@ -43,7 +43,7 @@ $g\cup\{\tuple{\gamma,\tau(g)}\}$ 是 $\ordsucc{\gamma}$-逼近。
 
 若 $\gamma$ 是极限序数，并且对每个 $\delta<\gamma$，$g_\delta$ 都是一个
 $\delta$-逼近，则令 $g=\bigcup_{\delta\in\gamma}g_\delta$。由于各个
-$g_\delta$ 在所有共同的自变量上取值相同，$g$ 是函数。并且，若
+$g_\delta$ 在所有共同的自变量上取值相同，它是函数。并且，若
 $\delta\in\gamma$，则
 $g(\delta)=g_{\ordsucc{\delta}}(\delta)
 =\tau(\funrestrictionto{g_{\ordsucc{\delta}}}{\delta})
@@ -106,8 +106,8 @@ $\sigma(x)$，使得：
 \[
 	\xi(x) = 
 	\begin{cases}
-			A &\text{若 $x$ 不是定义域为序数的函数，}\\
-			&\hspace{1em}\text{或 $\dom{x}=\emptyset$；否则：}\\
+			A &\text{若 $x$ 不是定义域为序数}\\
+			&\hspace{1em}\text{的函数；否则：}\\
 			\tau(x(\alpha)) & \text{若 $\dom{x}=\ordsucc{\alpha}$}\\
 			\theta(\ran{x}) & \text{若 $\dom{x}$ 是极限序数}
 	\end{cases}

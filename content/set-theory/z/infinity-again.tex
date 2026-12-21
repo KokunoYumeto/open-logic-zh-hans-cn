@@ -39,12 +39,8 @@ $x\cup\{x\}\in I$。
 \end{align*}
 \end{axiom}
 
-无穷公理给出的集合 $I$ 是戴德金无限的，不过在不预设基础公理（foundation）时，需要稍加
-留意。令 $s(x)=x\cup\{x\}$，并令 $C$ 为从 $\emptyset$ 出发反复运用 $s$
-所生成的闭包。则 $C\subseteq I$；$s$ 在 $C$ 上是单射，而且其像不含
-$\emptyset$。在 $C$ 上使用 $s$、在 $I\setminus C$ 上使用恒等映射，
-便得到从 $I$ 到其真子集 $I\setminus\{\emptyset\}$ 的单射。因此 $I$ 是
-戴德金无限的。现在，
+容易看出，无穷公理给出的集合 $I$ 是戴德金无限的。它的特指元素是
+$\emptyset$，而 $I$ 上的单射由 $s(x)=x\cup\{x\}$ 给出。现在，
 \olref[sfr][infinite][dedekind]{thm:DedekindInfiniteAlgebra} 已说明如何从
 戴德金无限集中抽取戴德金代数；我们将把这个代数当作自然数集。更准确地说：
 \begin{defn}\ollabel{defnomega}
@@ -89,7 +85,7 @@ h(x) =
 \]
 除 $h(f^{-1}(n))=m\neq n=f(f^{-1}(n))$ 外，$h$ 与 $f$ 处处相同。
 由于 $f$ 是!!a{injection}，$n\notin\ran{h}$；且
-$\ran{h}\subsetneq\dom{h}=s(n)$。现在对 $h$ 运用情形 1 的论证，即得
+$\ran{h}\subsetneq\dom{h}=s(n)$。现在运用情形 1 的论证，即得
 $n$ 是戴德金无限的。
 \end{proof}
 

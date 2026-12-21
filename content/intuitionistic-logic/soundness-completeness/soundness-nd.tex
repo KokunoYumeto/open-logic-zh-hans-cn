@@ -34,7 +34,7 @@
       $\Gamma \Proves !B$ 且~$\Delta \Proves !C$。由归纳假设，
       $\Gamma \Entails !B$ 且~$\Delta \Entails !C$。整个
       !!{derivation}的!!{undischarged}假设是~$\Gamma$ 与~$\Delta$
-      合在一起，故须证明~$\Gamma \cup \Delta \Entails !B \land !C$。
+      合在一起，故须证明~$\Gamma \cup \Delta \Entails !A \land !B$。
       假设~$\mSat{M}{\Gamma \cup \Delta}[w]$，便有
       $\mSat{M}{\Gamma}[w]$。由~$\Gamma \Entails !B$ 得
       $\mSat{M}{!B}[w]$。同理，$\mSat{M}{!C}[w]$。因此
@@ -56,9 +56,8 @@
       $\Gamma \Proves !B$，由归纳假设~$\Gamma \Entails !B$。需要证明
       $\Gamma \Entails !B \lor !C$。假设~$\mSat{M}{\Gamma}[w]$。
       由~$\Gamma \Entails !B$ 得~$\mSat{M}{!B}[w]$，从而
-      $\mSat{M}{!B \lor !C}[w]$。如果前提是~$!C$，同理先得
-      $\Gamma \Entails !C$，再得~$\mSat{M}{!B \lor !C}[w]$，故仍有
-      $\Gamma \Entails !B \lor !C$。}
+      $\mSat{M}{!B \lor !C}[w]$。如果前提是~$!C$，同理可得
+      $\Gamma \Entails !C$。}
     
   \item !!{derivation}以~$\Elim{\lor}$ 结束：
     \iftag{probOr}{练习。}{以三个前提结束的!!{derivation}分别是：
@@ -83,7 +82,7 @@
     $\Delta_1 \cup \{!B\} \Entails !D$ 得~$\mSat{M}{!D}[w]$。
     (b)~$\mSat{M}{!C}[w]$。于是
     $\mSat{M}{\Delta_2 \cup \{!C\}}[w]$。由
-    $\Delta_2 \cup \{!C\} \Entails !D$ 得~$\mSat{M}{!D}[w]$。
+    $\Delta_2 \cup !C \Entails !D$ 得~$\mSat{M}{!D}[w]$。
     所以两种情形下都有~$\mSat{M}{!D}[w]$，正是所需。}
 
   \item !!{derivation}以~$\Intro{\lif}$ 结束，结论为~$!B\lif !C$。

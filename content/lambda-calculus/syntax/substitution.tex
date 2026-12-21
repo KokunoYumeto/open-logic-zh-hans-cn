@@ -68,8 +68,7 @@ $y$。
   \item $M$ 具有~$\lambd[y][P]$ 的形式。由于
     $\Subst{\lambd[y][P]}{N}{x}$ 有定义，它必定是
     $\lambd[y][\Subst{P}{N}{x}]$。因此~$\Subst{P}{N}{x}$ 有定义，
-    $x\neq y$ 且~$y\notin\FV{N}$；又由~$x\notin\FV{M}$ 可得
-    $x\notin\FV{P}$。于是：
+    $x\neq y$ 且~$x\notin\FV{Q}$。于是：
     \begin{multline*}
       \FV{\Subst{\lambd[y][P]}{N}{x}} \\
     \begin{aligned}
@@ -97,24 +96,24 @@ $y$。
   对~$M$ 的构成进行归纳。
   \begin{enumerate}
   \item $M$ 是变元：留作练习。
-  \item $M$ 具有~$PQ$ 的形式。由于~$\Subst{(PQ)}{N}{x}$ 有定义，它必定是
+  \item $M$ 具有~$PQ$ 的形式。由于~$\Subst{(PQ)}{N}{y}$ 有定义，它必定是
     $(\Subst{P}{N}{x})(\Subst{Q}{N}{x})$，其中两个代入都有定义。又由于
     $x\in\FV{PQ}$，故~$x\in\FV{P}$ 或~$x\in\FV{Q}$，或二者同时成立。
     余下部分留作练习。
   \item $M$ 具有~$\lambd[y][P]$ 的形式。由于
     $\Subst{\lambd[y][P]}{N}{x}$ 有定义，它必定是
     $\lambd[y][\Subst{P}{N}{x}]$，其中~$\Subst{P}{N}{x}$ 有定义，
-    $x\neq y$ 且~$y\notin\FV{N}$。又由于~$x\in\FV{\lambd[y][P]}$，
-    故~$x\in\FV{P}$。于是：
+    $x\neq y$ 且~$y\notin\FV{N}$。又由于~$y\in\FV{\lambd[x][P]}$，
+    故~$y\in\FV{P}$。于是：
     \begin{multline*}
       \FV{\Subst{(\lambd[y][P])}{N}{x}} \\
       \begin{aligned}
       & = \FV{\lambd[y][\Subst{P}{N}{x}]} \\
       & = \FV{\Subst{P}{N}{x}} \setminus \{y\} \\
-      & = ((\FV{P} \setminus \{x\}) \cup \FV{N}) \setminus \{y\}
+      & = ((\FV{P} \setminus \{y\}) \cup (\FV{N} \setminus \{x\})
        && \text{由归纳假设} \\
       & = (\FV{P} \setminus \{x, y\}) \cup \FV{N}
-       && y \notin \FV{N} \\
+       && x \notin \FV{N} \\
       & = (\FV{\lambd[y][P]} \setminus \{x\}) \cup \FV{N}
       \end{aligned}
       \end{multline*}
@@ -156,7 +155,7 @@ $y$。
       &= (PQ) \text{，由归纳假设}
     \end{align*}
   \item $M$ 具有~$\lambd[z][N]$ 的形式。由于
-    $\Subst{\lambd[z][N]}{y}{x}$ 有定义，可知~$z\neq x$ 且~$z\neq y$。
+    $\Subst{\lambd[z][N]}{y}{x}$ 有定义，可知~$z\neq y$。
     因此：
     \begin{align*}
       \Subst{\Subst{(\lambd[z][N])}{y}{x}}{x}{y}\\

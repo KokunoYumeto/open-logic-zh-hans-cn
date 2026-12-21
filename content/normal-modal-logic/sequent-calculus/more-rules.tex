@@ -170,33 +170,21 @@
       \hline
       逻辑 & $R$ 的性质 & 规则\\
       \hline
-      $\Log{T} = \Log{KT}$ & 自反 &
-      \iftag{prvBox}{$\Box$}{}%
-      \iftag{notprvBox,notprvDiamond}{}{, }%
-      \iftag{prvDiamond}{$\Diamond$}{},
+      $\Log{T} = \Log{KT}$ & 自反 & $\Box$,
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}
       \\ \hline
-      $\Log{D} = \Log{KD}$ & 串行 &
-      \iftag{prvBox}{$\Box$}{}%
-      \iftag{notprvBox,notprvDiamond}{}{, }%
-      \iftag{prvDiamond}{$\Diamond$}{},
+      $\Log{D} = \Log{KD}$ & 串行 & $\Box$,
       \iftag{prvBox}{%
         \iftag{prvDiamond}{D}{D$\Box$}}{D$\Diamond$}
       \\ \hline
-      $\Log{K4}$ & 传递 &
-      \iftag{prvBox}{$\Box$}{}%
-      \iftag{notprvBox,notprvDiamond}{}{, }%
-      \iftag{prvDiamond}{$\Diamond$}{},
+      $\Log{K4}$ & 传递 & $\Box$,
       \iftag{prvBox}{4$\Box$}{}% 
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{4$\Diamond$}{}
       \\ \hline
-      $\Log{B} = \Log{KTB}$ & 自反、 &
-      \iftag{prvBox}{$\Box$}{}%
-      \iftag{notprvBox,notprvDiamond}{}{, }%
-      \iftag{prvDiamond}{$\Diamond$}{},
+      $\Log{B} = \Log{KTB}$ & 自反、 & $\Box$,
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -205,10 +193,7 @@
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{B$\Diamond$}{}
       \\ \hline
-      $\Log{S4} = \Log{KT4}$ & 自反、 &
-      \iftag{prvBox}{$\Box$}{}%
-      \iftag{notprvBox,notprvDiamond}{}{, }%
-      \iftag{prvDiamond}{$\Diamond$}{},
+      $\Log{S4} = \Log{KT4}$ & 自反、 & $\Box$,
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -217,10 +202,7 @@
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{4$\Diamond$}{}
       \\ \hline
-      $\Log{S5} = \Log{KT5}$ & 自反、 &
-      \iftag{prvBox}{$\Box$}{}%
-      \iftag{notprvBox,notprvDiamond}{}{, }%
-      \iftag{prvDiamond}{$\Diamond$}{},
+      $\Log{S5} = \Log{KT5}$ & 自反、 & $\Box$,
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -284,8 +266,6 @@
     \UnaryInf$\fCenter \Box\lnot!A, \lnot\Box\lnot!A$
     \RightLabel{5$\Box$}
     \UnaryInf$ \fCenter \Box\lnot!A, \Box\lnot\Box\lnot!A$
-    \RightLabel{\RightR{\Exchange}}
-    \UnaryInf$ \fCenter \Box\lnot\Box\lnot!A, \Box\lnot!A$
     \RightLabel{\LeftR{\lnot}}
     \UnaryInf$\lnot\Box\lnot!A \fCenter \Box\lnot\Box\lnot!A$
     \RightLabel{\RightR{\lif}}
@@ -312,8 +292,8 @@
 \begin{ex}
 若没有~\Cut{} 规则，\Log{S5} 的相继式演算并不完备。例如，在~$\Log{S5}$
 中有效的\iftag{prvBox}{$\Diamond\Box !A\lif !A$}{$!A\lif
-\Box\Diamond !A$}在~$!A$ 是!!{propositional variable}时没有无切证明
-（cut-free proof）。下面给出一个对任意~$!A$ 都成立、使用~\Cut 的!!{derivation}：
+\Box\Diamond !A$}没有无切证明
+（cut-free proof）。下面给出一个使用~\Cut 的!!{derivation}：
 \begin{prooftree}
 \iftag{prvBox}{\iftag{prvDiamond}{% both [] and <> primitive
 \Axiom$\Box !A \fCenter \Box!A$
@@ -341,8 +321,6 @@
 \UnaryInf$\Box!A \fCenter !A$
 \RightLabel{\Cut}
 \BinaryInf$ \fCenter \Box\lnot\Box!A, !A$
-\RightLabel{\RightR{\Exchange}}
-\UnaryInf$ \fCenter !A, \Box\lnot\Box!A$
 \RightLabel{\LeftR{\lnot}}
 \UnaryInf$\lnot\Box\lnot\Box!A \fCenter !A$
 \RightLabel{\RightR{\lif}}
@@ -357,13 +335,11 @@
 \UnaryInf$\lnot\Diamond!A , \Diamond!A \fCenter$
 \RightLabel{5$\Diamond$}
 \UnaryInf$\Diamond\lnot\Diamond!A , \Diamond!A\fCenter$
-\RightLabel{\LeftR{\Exchange}}
+\RightLabel{\RightR{\Exchange}}
 \UnaryInf$\Diamond!A, \Diamond\lnot\Diamond!A\fCenter $
 
 \RightLabel{\Cut}
-\BinaryInf$!A, \Diamond\lnot\Diamond!A\fCenter $
-\RightLabel{\LeftR{\Exchange}}
-\UnaryInf$\Diamond\lnot\Diamond!A, !A\fCenter $
+\BinaryInf$\Diamond\lnot\Diamond!A, !A\fCenter $
 \RightLabel{\RightR{\lnot}}
 \UnaryInf$!A \fCenter \lnot\Diamond\lnot\Diamond!A$
 \RightLabel{\RightR{\lif}}

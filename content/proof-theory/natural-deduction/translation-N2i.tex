@@ -12,17 +12,16 @@
 
 \begin{prop}\ollabel{prop:N2-to-G2}
 若 $\Log{N2c}\ (\Log{N2i}) \Proves \Gamma \Sequent !A$，则
-$\Log{G2c}\ (\Log{G2i})+\Cut \Proves \Gamma' \Sequent \Delta$，
+$\Log{G2c}\ (\Log{N2i}) + \Cut \Proves \Gamma' \Sequent \Delta$，
 其中 $\Gamma'$ 是从~$\Gamma$ 中去掉标号所得的!!{formula}多重集；
-若 $!A$ 不是~$\lfalse$，则 $\Delta=\{!A\}$，若 $!A\ident\lfalse$，
+若 $!A$ 不是~$\lfalse$，则 $\Delta=\{!A\}$，若是，
 则 $\Delta=\emptyset$。
 \end{prop}
 
 \begin{proof}
 再次对 $\Gamma \Sequent !A$ 的!!{proof}~$\delta$ 的高度作归纳。
-若 $\delta$ 是公理 $x:!A \Sequent !A$，则当~$!A$ 不是~$\lfalse$ 时，
-$\pi$ 是相应公理 $!A \Sequent !A$；当 $!A\ident\lfalse$ 时，
-$\pi$ 是公理 $\lfalse \Sequent \ $。
+若 $\delta$ 是公理 $x:!A \Sequent !A$，则 $\pi$ 是相应公理
+$!A \Sequent !A$，或在 $!A\ident\lfalse$ 时为 $\lfalse \Sequent \ $。
 
 若 $\delta$ 以一条推理规则结尾，则分类讨论：
 \begin{enumerate}
@@ -37,11 +36,9 @@ $\pi$ 是公理 $\lfalse \Sequent \ $。
   \UnaryInf$\Gamma \fCenter !B \lif !C$
   \DisplayProof
   \]
-  归纳假设给出 $!B,\Gamma' \Sequent !C$ 的一个!!a{proof}~$\pi_1$；
-  若 $!C\ident\lfalse$，则它给出的是
-  $!B,\Gamma' \Sequent \ $ 的证明。在后一种情形中先应用
-  \RightR{\Weakening} 加入~$!C$，然后应用~\RightR{\lif}；在前一种
-  情形中直接应用~\RightR{\lif}。所得证明即为~$\pi$。
+  归纳假设给出 $!B,\Gamma' \Sequent !C$（或在 $!C\ident\lfalse$ 时为
+  $!B,\Gamma' \Sequent \ $）的一个!!a{proof}~$\pi_1$，由此应用~\RightR{\lif}
+  （当 $!C\ident\lfalse$ 时先应用 \RightR{\Weakening}）便得到~$\pi$。
   \item 设 $R$ 为 \Intro{\lif}，但 $x:!B$ 不在前提的语境中。
   此时 $\delta$ 结尾如下：
   \[
@@ -52,12 +49,8 @@ $\pi$ 是公理 $\lfalse \Sequent \ $。
   \UnaryInf$\Gamma \fCenter !B \lif !C$
   \DisplayProof
   \]
-  归纳假设给出 $\Gamma' \Sequent !C$ 的一个!!a{proof}~$\pi_1$；
-  若 $!C\ident\lfalse$，则它给出的是
-  $\Gamma' \Sequent \ $ 的证明。先用~$!B$ 应用
-  \LeftR{\Weakening}；在后一种情形中再应用
-  \RightR{\Weakening} 加入~$!C$；最后应用~\RightR{\lif}，所得
-  证明就是~$\pi$。
+  归纳假设给出 $\Gamma' \Sequent !C$ 的一个!!a{proof}~$\pi_1$；先用~$!B$
+  应用 \LeftR{\Weakening}，再应用~\RightR{\lif}，所得证明就是~$\pi$。
   \item 若 $R$ 为 \Elim{\lif}，则 $\delta$ 结尾如下：
   \[
   \AxiomC{}
@@ -73,14 +66,7 @@ $\pi$ 是公理 $\lfalse \Sequent \ $。
   其中 $\Gamma=\Gamma_1\cup\Gamma_2$。归纳假设给出
   !!{proof}~$\pi_1$ 与~$\pi_2$：前者证明
   $\Gamma_1' \Sequent !B\lif !A$，后者证明
-  $\Gamma_2' \Sequent !B$。若 $!B\ident\lfalse$，后一证明原本以
-  空后件结尾，此时先应用
-  \RightR{\Weakening} 加入~$!B$，并仍把所得!!{proof}记作~$\pi_2$。
-
-  按命题中的约定，$!A \Sequent \Delta$ 表示公理
-  $!A \Sequent !A$（当 $!A$ 不是~$\lfalse$ 时）或公理
-  $\lfalse \Sequent \ $（当 $!A\ident\lfalse$ 时）；这两种公理都给出
-  $!A \Sequent \Delta$ 的一个!!a{proof}。于是可取!!{proof}~$\pi$ 为
+  $\Gamma_2' \Sequent !B$。于是可取!!{proof}~$\pi$ 为
   \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
@@ -88,24 +74,23 @@ $\pi$ 是公理 $\lfalse \Sequent \ $。
   \AxiomC{}
   \RightLabel{$\pi_2$}
   \Deduce$\Gamma_2' \fCenter !B$
-  \Axiom$!A \fCenter \Delta$
+  \Axiom$!A \fCenter !A$
   \RightLabel{\LeftR{\lif}}
-  \BinaryInf$!B \lif !A, \Gamma_2' \fCenter \Delta$
+  \BinaryInf$!B \lif !A, \Gamma_2' \fCenter !A$
   \RightLabel{\Cut}
-  \BinaryInf$\Gamma_1', \Gamma_2' \fCenter \Delta$
+  \BinaryInf$\Gamma_1', \Gamma_2' \fCenter !A$
   \DisplayProof
   \]
-  多重集~$\Gamma_1',\Gamma_2'$ 未必等于
+  多重集~$\Gamma_1' \cup \Gamma_2'$ 未必等于
   $\Gamma'=(\Gamma_1\cup\Gamma_2)'$。例如，若 $\Gamma_1$ 与
-  $\Gamma_2$ 都含有~$x:!C$，则~$\Gamma_1',\Gamma_2'$ 中有两个
+  $\Gamma_2$ 都含有~$x:!C$，则~$\Gamma_1' \cup \Gamma_2'$ 中有两个
   $!C$，而 $(\Gamma_1\cup\Gamma_2)'$ 中只有一个。加入适当的
   \LeftR{\Contraction} 推理即可修正这种差异。
 
-\item 对其余规则，用相应的右规则转换引入，用相应的左规则再接 \Cut
-  转换消去。与条件式的情形一样，假结论使用空后件；需要时用右弱化恢复
-  中间的假公式，用左弱化处理空解除。\FalseInt{} 转换为右弱化。
-  必要时收缩重复上下文，并在 \Log{G2c} 中收缩 \LeftR{\lor} 产生的
-  重复共同后件。去掉标签后，原特征变元条件仍然成立。
+  若 $!A \ident \lfalse$，则对 $\delta_2$ 应用归纳假设给出
+  $\Gamma_2' \Sequent \ $ 的一个!!a{proof}，由此加入适当的
+  \LeftR{\Weakening} 推理并用~$!A$ 应用一次 \RightR{\Weakening}，
+  便可得!!{proof}~$\pi$。
 \item 若 $R$ 为 \FalseCl，则 $\delta$ 结尾如下：
   \[
   \AxiomC{}
@@ -124,19 +109,15 @@ $\pi$ 是公理 $\lfalse \Sequent \ $。
   \UnaryInf$\fCenter !A, \lnot !A$
   \AxiomC{}
   \RightLabel{$\pi_1$}
-  \Deduce$\lnot !A, \Gamma' \fCenter $
+  \Deduce$x: \lnot !A, \Gamma' \fCenter $
   \RightLabel{\Cut}
   \BinaryInf$\Gamma' \fCenter !A$
   \DisplayProof
   \]
-  若 $\FalseCl$ 没有解除假设，则前提中没有 $x:\lnot !A$。归纳假设已给出
-  $\Gamma'\Sequent\ $ 的证明；当 $!A\ident\lfalse$ 时保留该证明，
-  否则用~$!A$ 应用 \RightR{\Weakening}。
-
 \end{enumerate}
-所有非经典情形都可直接在 $\Log{G2i}+\Cut$ 中完成，使用共享后件的
-\LeftR{\lor} 规则。\FalseCl 的构造可能使用右侧含两个公式的经典相继式。
-因此，\Log{N2i} 的!!{proof}转换为 $\Log{G2i}+\Cut$ 的!!{proof}。
+注意，只有对 \FalseCl{} 的转换会产生右侧含多于一个!!{formula}的
+!!a{proof}~$\pi$。也就是说，\Log{N2i} !!{proof}的转换结果是
+\Log{G2i}-!!{proof}。
 \end{proof}
 
 \end{document}

@@ -84,16 +84,16 @@
 
 注意，\olref{thm:soundschemas} 中各蕴涵的反方向并不成立：即使一个模型使
 某个模式为真，也不能断定该模型的可达关系具有相应性质。就~\Ax{T} 与自反
-模型而言，很容易给出一个使~\Ax{T} 本身失败的模型：令~$W=\{w\}$、
-$R=\emptyset$ 且~$V(p)=\emptyset$。于是~$R$ 不自反，但
+模型而言，很容易给出一个使~\Ax{T} 本身失败的模型：令~$W=\{w\}$
+且~$V(p)=\emptyset$。于是~$R$ 不自反，但
 $\mSat{M}{\Box p}[w]$ 且~$\mSat/{M}{p}[w]$。不过，这里只说明~\Ax{T}
 的一个实例在~$\mModel{M}$ 中失败；其他实例，例如
 $\Box\lnot p\lif\lnot p$，仍为真。要找出一个非自反的~$\mModel{M}$，却使
 \Ax{T} 的\emph{每个代入实例}都在~$\mModel{M}$ 中为真，会更困难。但这样的模型确实存在：
 
 \begin{prop}\ollabel{prop:reflexive}
-  设~$\mModel{M}=\tuple{W,R,V}$ 是一个模型，其中~$W=\{u,v\}$ 且
-  $R=\{\tuple{u,v},\tuple{v,u}\}$。再假设对每个~$p$ 都有
+  设~$\mModel{M}=\tuple{W,R,V}$ 是一个模型，其中~$W=\{u,v\}$，世界~$u$ 与~$v$
+  由~$R$ 关联：即~$Ruv$ 且~$Rvu$。再假设对每个~$p$ 都有
   $u\in V(p)\Leftrightarrow v\in V(p)$。那么：
   \begin{enumerate}
   \item 对每个~$!A$，$\mSat{M}{!A}[u]$ 当且仅当
@@ -118,9 +118,9 @@ $\Box\lnot p\lif\lnot p$，仍为真。要找出一个非自反的~$\mModel{M}$�
 （部分）函数。若每当~$Ruv$ 时，都有某个~$w$ 位于~$u$ 与~$v$ “之间”，就称
 该关系弱稠密（weakly dense）。因此，从某种意义上说，弱稠密关系与传递关系方向相反：在传递
 关系中，只要能从~$u$ 经~$w$ 绕行到达~$v$，就能从~$u$ 直接到达~$v$；在弱
-稠密关系中，只要能从~$u$ 直接到达~$v$，也能经某个~$w$ 绕行到达~$v$。若从
-某个世界~$w$ 可到达~$u$ 与~$v$ 时，总存在同一个世界~$t$，使从~$u$ 与~$v$
-都可到达~$t$，就称该关系弱有向（weakly directed）；这一性质有时称为“菱形性质”或“合流性”（confluence）。
+稠密关系中，只要能从~$u$ 直接到达~$v$，也能经某个~$w$ 绕行到达那里。若从
+某个世界~$w$ 可到达~$u$ 与~$v$ 时，总存在一个从~$u$ 与~$v$
+都可到达的共同世界~$t$，就称该关系弱有向（weakly directed）；这一性质有时称为“菱形性质”或“合流性”（confluence）。
 
 \begin{table}[t]
     \begin{tabular}{| p{.50\textwidth} || p{.43\textwidth} |}

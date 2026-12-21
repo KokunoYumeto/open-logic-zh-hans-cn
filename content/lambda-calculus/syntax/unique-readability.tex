@@ -29,7 +29,7 @@
 
 \begin{proof}
 若~$M$ 是应用的结果，它就具有~$(PQ)$ 的形式，因而以左括号开头。由于~$P$
-是项，由\olref{lem:term-start}可知，$P$ 要么以左括号开头，要么以变元开头。
+是项，由\olref{lem:term-start}可知，它要么以左括号开头，要么以变元开头。
 \end{proof}
 
 \begin{lem}\ollabel{lem:initial}
@@ -56,13 +56,13 @@
       \olref[trm]{defn:term}\olref[trm]{defn:term-var}构成。由
       \olref{lem:app-start}，它也不是应用的结果。因此，$M$ 只能是对~$N$
       进行抽象的结果。由归纳假设，$N$ 的构成过程本身是唯一的。
-    \item $M$ 具有~$(PQ)$ 的形式，其中~$P,Q$ 都是项。它以左括号开头，所以
+    \item $M$ 具有~$(PQ)$ 的形式，其中~$P$ 与~$Q$ 都是项。它以左括号开头，所以
       不可能按照\olref[trm]{defn:term}\olref[trm]{defn:term-var}构成。由
       \olref{lem:term-start}，$P$ 不可能以~$\lambd$ 开头，故~$(PQ)$ 不可能
-      是抽象的结果。现设还有另一种以应用构造~$M$ 的方式，例如~$M$ 也具有
+      是抽象的结果。现设还有另一种以应用构造~$M$ 的方式，例如它也具有
       $(P'Q')$ 的形式。那么~$P$ 是~$P'$ 的真前段，或反之；
       由\olref{lem:initial}，这是不可能的。因此
-      $P,Q$ 都由~$M$ 唯一确定。再由归纳假设，$P,Q$ 的构成过程各自唯一。
+      $P$ 与~$Q$ 都唯一确定。再由归纳假设，$P$ 与~$Q$ 的构成过程各自唯一。
   \end{enumerate}
 \end{proof}
 
@@ -73,7 +73,7 @@
     \item $x$，其中~$x$ 是由~$M$ 唯一确定的变元。
     \item $(\lambd[x][N])$，其中~$x$ 是变元，$N$ 是另一个项，二者都由~$M$
       唯一确定。
-    \item $(PQ)$，其中~$P,Q$ 是由~$M$ 唯一确定的两个项。
+    \item $(PQ)$，其中~$P$ 与~$Q$ 是由~$M$ 唯一确定的两个项。
   \end{enumerate}
 \end{prop}
 

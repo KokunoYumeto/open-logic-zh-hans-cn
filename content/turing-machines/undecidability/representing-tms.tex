@@ -20,7 +20,7 @@ $\Obj S_\sigma$。前一类使我们能够描述~$M$ 的状态和读写头位置
 能够描述纸带内容。
 
 为了表示读写头位置和已经执行的步骤数，需要一种表示数的办法。为此采用
-!!a{constant}~$\Obj 0$ 和一元后继函数~$\prime$。按照约定，$\prime$ 写在其
+!!a{constant}~$\Obj 0$ 和~$1$ 元后继函数~$\prime$。按照约定，它写在其
 自变量\emph{之后}，并省略括号。
 
 对每个数~$n$，都有一个典范项~$\num{n}$，即表示~$\Lang L_M$ 中~$n$ 的
@@ -96,7 +96,7 @@ $\sigma_{i_k}$：
 \end{enumerate}
 \item 描述从一个配置到下一配置的转移公理（transition axiom）：
 
-在下文中，令~$!A(x,y)$ 为所有下列形式的!!{formula}的合取：
+在下文中，令~$!A(x,y)$ 为所有下列形式的!!{sentence}的合取：
 \[
 \lforall[z][
   (((z < x \lor x < z) \land \Obj S_\sigma(z, y))
@@ -124,7 +124,7 @@ $\delta(q_i,\sigma)=\tuple{q_j,\sigma',\TMleft}$，取下列!!{sentence}：
 & \lforall[x][\lforall[y][
     ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x', y') \land
-!A(x', y))) \land {}\\
+!A(x, y))) \land {}\\
 & \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
     y)) \lif {}]\\
 & \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},
@@ -134,11 +134,11 @@ $\delta(q_i,\sigma)=\tuple{q_j,\sigma',\TMleft}$，取下列!!{sentence}：
 $x+1$ 号方格\dots”。向左移动意味着下一步机器扫描~$x$ 号方格，但写入发生在
 $x+1$ 号方格。之所以这样处理，是因为语言中没有减法或前驱函数。
 
-注意，形如~$x+1$ 的数是~$1,2,\dots$；因此上述公式没有涵盖机器扫描~$0$ 号方格
+注意，形如~$x+1$ 的数是~$1$、$2$、\dots；因此上述公式没有涵盖机器扫描~$0$ 号方格
 却应当向左移动的情形（它当然无法向左移动，只会留在原处）。第二个合取处理这个
 特殊情形：它断言，如果经过~$y$ 步后，机器在状态~$q_i$ 下扫描~$0$ 号方格，
 且~$0$ 号方格含有符号~$\sigma$，那么经过~$y+1$ 步后，机器仍扫描~$0$ 号方格，
-现在处于状态~$q_j$，$0$ 号方格上的符号为~$\sigma'$，而其他方格所含符号都与
+现在处于状态~$q_j$，$0$ 号方格上的符号为~$\sigma'$，而~$0$ 号方格以外的方格所含符号都与
 经过~$y$ 步后相同。
 \item \ollabel{rep-stay} 对每条指令
 $\delta(q_i,\sigma)=\tuple{q_j,\sigma',\TMstay}$，取下列!!{sentence}：

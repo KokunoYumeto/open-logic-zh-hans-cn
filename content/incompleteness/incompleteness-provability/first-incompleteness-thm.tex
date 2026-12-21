@@ -15,7 +15,7 @@
 的公理。特别地，这意味着~$\Th{T}$ 表示可计算函数与关系。
 
 我们已经论证过：在把公式和证明合理地编码为数之后，关系
-$\Prf[\Th{T}](x,y)$ 可计算；该关系成立，当且仅当~$x$ 是~$\Th{T}$ 中
+$\Prf[\Th{T}](x,y)$ 可计算；$\Prf[\Th{T}](x,y)$ 成立，当且仅当~$x$ 是~$\Th{T}$ 中
 一个!!a{derivation}的哥德尔数，而该推导的结论是哥德尔数为~$y$ 的
 !!{formula}。事实上，对于哥德尔心目中的具体理论，他利用论文中列出的
 45 个函数和关系，证明了该关系是原始递归的。其中第~45 个关系~$x B y$
@@ -63,15 +63,15 @@ $\Th{T}$ 也可推出该式。我们已经说明：如果~$\Th{T}$
 \ollabel{thm:oconsis-q}
 若理论~$\Th{T}$ 满足下列条件，就称它是\emph{$\omega$-一致的}：
 对任意句子~$\lexists[x][!A(x)]$，如果~$\Th{T}$ !!{derive}
-$\lnot !A(\num 0),\lnot !A(\num 1),\lnot !A(\num 2),\dots$，
+$\lnot !A(\num 0)$、$\lnot !A(\num 1)$、$\lnot !A(\num 2)$、\dots，
 那么~$\Th{T}$ 不证明~$\lexists[x][!A(x)]$。
 \end{defn}
 
 注意，每个~$\omega$-一致理论也都一致。理由很简单：若~$\Th{T}$ 不一致，
 则对每个~$!A$ 都有~$\Th{T}\Proves !A$。特别地，若~$\Th{T}$ 不一致，
 它对每个~$n$ 都!!{derive}~$\lnot !A(\num n)$，同时也
-!!{derive}~$\lexists[x][!A(x)]$。所以，不一致理论是~$\omega$-不一致的。
-取逆否命题可知，$\omega$-一致理论必定一致。
+!!{derive}~$\lexists[x][!A(x)]$。所以，若~$\Th{T}$ 不一致，它就是~$\omega$-不一致的。
+取逆否命题可知，若~$\Th{T}$ 是~$\omega$-一致的，它必定一致。
 
 \begin{lem}\ollabel{lem:omega-cons-G-unref}
 若~$\Th{T}$ 是扩张~$\Th{Q}$ 的~$\omega$-一致、

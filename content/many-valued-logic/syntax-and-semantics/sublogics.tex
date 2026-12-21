@@ -25,58 +25,48 @@ $\{\True,\False\}$ 上时，恰好就是经典真值函数。
   $\lnot$、$\land$、$\lor$、$\lif$，且~$\True,\False\in V$。再设其
   真值函数满足：
   \begin{enumerate}
-    \item\ollabel{prop:not} 若~$x\in\{\True,\False\}$，则
+    \item\ollabel{prop:not} 若~$x = \True$ 或~$x = \False$，则
       $\tf{\lnot}[\Log L](x)=\tf{\lnot}[\LogCL](x)$；
-    \item\ollabel{prop:land} 若~$x,y\in\{\True,\False\}$，则
-      $\tf{\land}[\Log L](x,y)=\tf{\land}[\LogCL](x,y)$；
-    \item\ollabel{prop:lor} 若~$x,y\in\{\True,\False\}$，则
-      $\tf{\lor}[\Log L](x,y)=\tf{\lor}[\LogCL](x,y)$；
-    \item\ollabel{prop:lif} 若~$x,y\in\{\True,\False\}$，则
-      $\tf{\lif}[\Log L](x,y)=\tf{\lif}[\LogCL](x,y)$。
+    \item\ollabel{prop:land} $\tf{\land}[\Log L](x,y)=\tf{\land}[\LogCL](x,y)$，
+    \item\ollabel{prop:lor} $\tf{\lor}[\Log L](x,y)=\tf{\lor}[\LogCL](x,y)$，
+    \item\ollabel{prop:lif} $\tf{\lif}[\Log L](x,y)=\tf{\lif}[\LogCL](x,y)$，若~$x, y \in \{\True, \False\}$。
   \end{enumerate}
-  若~$!A$ 是仅由命题变元和上述四个联结词构成的公式，且到~$V$ 的赋值
-  $\pAssign{v}$ 在每个命题变元~$\Obj p_i$ 上都取经典真值，即
-  $\pAssign{v}(\Obj p_i)\in\{\True,\False\}$，则
-  \[
-    \pValue{v}(!A)[\Log L]=\pValue{v}(!A)[\LogCL]
-  \]
-  。
+  那么，对任意到~$V$ 的赋值~$\pAssign v$，若~$\pAssign v(p) \in \{\True,\False\}$，则
+  $\pValue v[\Log L](!A) = \pValue v[\LogCL](!A)$。
 \end{prop}
 
 \begin{proof}
   对~$!A$ 作归纳。
   \begin{enumerate}
-  \item 若~$!A\ident\Obj p_i$ 是原子公式，则
-  $\pValue{v}(!A)[\Log L]=\pAssign{v}(\Obj p_i)
-  =\pValue{v}(!A)[\LogCL]$。
+  \item 若~$!A \ident p$ 是原子公式，则
+  $\pValue v[\Log L](!A) = \pAssign v(p) = \pValue v[\LogCL](!A)$。
   \item 若~$!A\ident\lnot !B$，则
   \begin{align*}
-    \pValue{v}(!A)[\Log L]
-    &=\tf{\lnot}[\Log L](\pValue{v}(!B)[\Log L])
+    \pValue v[\Log L](!A)
+    &=\tf{\lnot}[\Log L](\pValue v[\Log L](!B))
       &&\text{由\olref[val]{defn:pValue}}\\
-    &=\tf{\lnot}[\Log L](\pValue{v}(!B)[\LogCL])
+    &=\tf{\lnot}[\Log L](\pValue v[\LogCL](!B))
       &&\text{由归纳假设}\\
-    &=\tf{\lnot}[\LogCL](\pValue{v}(!B)[\LogCL])
+    &=\tf{\lnot}[\LogCL](\pValue v[\LogCL](!B))
       &&\text{由条件\olref{prop:not}，}\\
-    &&&\text{因为 $\pValue{v}(!B)[\LogCL]\in\{\True,\False\}$，}\\
-    &=\pValue{v}(!A)[\LogCL]
+    &&&\text{因为 $\pValue v[\LogCL](!B) \in \{\True, \False\}$，}\\
+    &=\pValue v[\LogCL](!A)
       &&\text{由\olref[val]{defn:pValue}。}
 \end{align*}
 \item 若~$!A\ident(!B\land !C)$，则
 \begin{align*}
-  \pValue{v}(!A)[\Log L]
+  \pValue v[\Log L](!A)
   &=\tf{\land}[\Log L]
-    (\pValue{v}(!B)[\Log L],\pValue{v}(!C)[\Log L])
+    (\pValue v[\Log L](!B), \pValue v[\Log L](!C))
     &&\text{由\olref[val]{defn:pValue}}\\
   &=\tf{\land}[\Log L]
-    (\pValue{v}(!B)[\LogCL],\pValue{v}(!C)[\LogCL])
+    (\pValue v[\LogCL](!B),\pValue v[\LogCL](!C))
     &&\text{由归纳假设}\\
   &=\tf{\land}[\LogCL]
-    (\pValue{v}(!B)[\LogCL],\pValue{v}(!C)[\LogCL])
+    (\pValue v[\LogCL](!B),\pValue v[\LogCL](!C))
     &&\text{由条件\olref{prop:land}，}\\
-  &&&\text{因为 $\pValue{v}(!B)[\LogCL],\pValue{v}(!C)[\LogCL]
-      \in\{\True,\False\}$，}\\
-  &=\pValue{v}(!A)[\LogCL]
+  &&&\text{因为 $\pValue v[\LogCL](!B),\pValue v[\LogCL](!C) \in \{\True, \False\}$，}\\
+  &=\pValue v[\LogCL](!A)
     &&\text{由\olref[val]{defn:pValue}。}
 \end{align*}
 \end{enumerate}
@@ -84,25 +74,23 @@ $\{\True,\False\}$ 上时，恰好就是经典真值函数。
 \end{proof}
 
 \begin{cor}
-  设多值逻辑~$\Log L$ 满足\olref{prop:mvl-cl}的条件，且
-  $\True\in V^+$、$\False\notin V^+$。在由命题变元和
-  $\lnot$、$\land$、$\lor$、$\lif$ 构成的公共公式片段上，有
-  ${\Entails[\Log L]}\subseteq{\Entails[\LogCL]}$。也就是说，若
-  $\Gamma\cup\{!B\}$ 中的公式都属于这一片段，且
+  若一个多值逻辑满足\olref{prop:mvl-cl}的条件，且
+  $\True\in V^+$、$\False\notin V^+$，则
+  ${\Entails[\Log L]}\subseteq{\Entails[\LogCL]}$，也就是说，若
   $\Gamma\Entails[\Log L]!B$，则~$\Gamma\Entails[\LogCL]!B$。
-  特别地，$\Log L$ 在这一片段中的每个重言式也是经典重言式。
+  特别地，$\Log L$ 的每个重言式也是经典重言式。
 \end{cor}
 
 \begin{proof}
   证明其逆否命题。设~$\Gamma\Entails/[\LogCL]!B$。于是存在
-  !!a{valuation}~$\pAssign{v}\colon\PVar\to\{\True,\False\}$，使得
-  对所有~$!A\in\Gamma$ 都有~$\pValue{v}(!A)[\LogCL]=\True$，而
-  $\pValue{v}(!B)[\LogCL]=\False$。由于~$\True,\False\in V$，
-  $\pAssign{v}$ 也是~$\Log L$ 的一个!!{valuation}。由
+  !!a{valuation}~$\pAssign v\colon \PVar \to \{\True, \False\}$，使得
+  对所有~$!A\in\Gamma$ 都有~$\pValue v[\LogCL](!A) = \True$，而
+  $\pValue v[\LogCL](!B) = \False$。由于~$\True,\False\in V$，
+  $\pAssign v$ 也是~$\Log L$ 的一个!!{valuation}。由
   \olref{prop:mvl-cl}，对所有~$!A\in\Gamma$ 都有
-  $\pValue{v}(!A)[\Log L]=\True$，并且
-  $\pValue{v}(!B)[\Log L]=\False$。再由~$\True\in V^+$ 且
-  $\False\notin V^+$，可得~$\pSat{v}{\Gamma}[\Log L]$ 而
-  $\pSat/{v}{!B}[\Log L]$。因此~$\Gamma\Entails/[\Log L]!B$。
+  $\pValue v[\Log L](!A) = \True$，并且
+  $\pValue v[\Log L](!B) = \False$。再由~$\True\in V^+$ 且
+  $\False\notin V^+$，可得~$\pAssign v \Entails[\Log L] \Gamma$ 而
+  $\pAssign v \Entails/[\Log L] !B$。因此~$\Gamma\Entails/[\Log L]!B$。
 \end{proof}
 \end{document}

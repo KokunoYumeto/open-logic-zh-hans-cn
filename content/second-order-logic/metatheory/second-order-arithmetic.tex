@@ -43,20 +43,17 @@ $\Assign{\prime}{M}(x)$，也就是它“对后继封闭”，那么它包含
 
 归纳公理保证：任何满足它的!!{structure}只含有那些由公理要求存在的
 $\Domain{M}$ 的!!{element}，也就是当~$n\in\Nat$ 时
-$\num n$ 的值。$\Th{PA^2}$ 的模型不含非标准数。
+$\num{n}$ 的值。$\Th{PA^2}$ 的模型不含非标准数。
 
 \begin{thm}
 \ollabel{thm:sol-pa-standard}
-若~$\Sat{M}{\Th{PA^2}}$，则
-\[
-\Domain{M}=\Setabs{\Value{\num n}{M}}{n\in\Nat}.
-\]
+若~$\Sat{M}{\Th{PA^2}}$，则~$\Domain{M}=\Setabs{\Value{\num{n}}{M}}{n\in\Nat}$。
 \end{thm}
 
 \begin{proof}
-令~$N=\Setabs{\Value{\num n}{M}}{n\in\Nat}$，并设
+令~$N=\Setabs{\Value{\num{n}}{M}}{n\in\Nat}$，并设
 $\Sat{M}{\Th{PA^2}}$。当然，对任意~$n\in\Nat$，
-$\Value{\num n}{M}\in\Domain{M}$，所以~$N\subseteq\Domain{M}$。
+$\Value{\num{n}}{M}\in\Domain{M}$，所以~$N\subseteq\Domain{M}$。
 
 下面证明反向包含。考虑满足~$s(X)=N$ 的变元赋值~$s$。由假设，
 \begin{align*}
@@ -70,17 +67,10 @@ $\Value{\num n}{M}\in\Domain{M}$，所以~$N\subseteq\Domain{M}$。
 考虑这个条件式的前件。$\Value{\Obj{0}}{M}\in N$，所以
 $\Sat{M}{X(\Obj{0})}[s]$。第二个合取项
 $\lforall[x][(X(x)\lif X(x'))]$ 也得到满足。事实上，设~$x\in N$；
-按~$N$ 的定义，对某个~$n$ 有~$x=\Value{\num n}{M}$。于是
-\[
-\Assign{\prime}{M}(x)=\Value{\num{n+1}}{M}\in N.
-\]
+按~$N$ 的定义，对某个~$n$ 有~$x=\Value{\num{n}}{M}$。于是~$\Assign{\prime}{M}(x)=\Value{\num{n+1}}{M}\in N$。
 所以~$\Assign{\prime}{M}(x)\in N$。
 
-现在有
-\[
-\Sat{M}{X(\Obj 0)\land
-  \lforall[x][(X(x)\lif X(x'))]}[s].
-\]
+现在有~$\Sat{M}{X(\Obj 0)\land\lforall[x][(X(x)\lif X(x'))]}[s]$。
 因此~$\Sat{M}{\lforall[x][X(x)]}[s]$。这意味着对每个
 $x\in\Domain{M}$ 都有~$x\in s(X)=N$，故
 $\Domain{M}\subseteq N$。
@@ -93,7 +83,7 @@ $\Th{PA^2}$ 的任意两个模型都同构。
 
 \begin{proof}
 由\olref{thm:sol-pa-standard}，$\Th{PA^2}$ 的任意模型之论域都由
-$\Value{\num n}{M}$ 穷尽。这样的模型也是~$\Th{Q}$ 的模型。由
+$\Value{\num{n}}{M}$ 穷尽。这样的模型也是~$\Th{Q}$ 的模型。由
 \olref[mod][mar][stm]{prop:thq-standard}，每个这样的模型都是标准模型，
 也就是与~$\Struct{N}$ 同构。
 \end{proof}
@@ -104,7 +94,7 @@ $\Value{\num n}{M}$ 穷尽。这样的模型也是~$\Th{Q}$ 的模型。由
 
 \begin{prop}\ollabel{prop:sol-pa-definable}
 令~$\Th{PA^{2\dagger}}$ 为包含前两条算术公理，也就是后继公理，以及二阶
-归纳公理的二阶理论。则~$\le,+,\times$ 都可在
+归纳公理的二阶理论。则~$\le$、$+$ 和~$\times$ 都可在
 $\Th{PA^{2\dagger}}$ 中定义。
 \end{prop}
 
@@ -114,23 +104,16 @@ $\Sat{N}{!A_\le(\num n,\num m)}$ 当且仅当~$n\le m$。考虑公式
 \[
 !B(x,Y)\ident Y(x)\land\lforall[y][(Y(y)\lif Y(y'))].
 \]
-如果集合~$Y\subseteq\Nat$ 满足~$!B(\num n,Y)$，则
-$\Setabs{m}{n\le m}\subseteq Y$。这个尾集本身也满足
-$!B(\num n,Y)$。因此，可以取
-\[
-!A_\le(x,y)\ident
-\lforall[Y][(!B(x,Y)\lif Y(y))].
-\]
+显然，集合~$Y\subseteq\Nat$ 满足~$!B(\num n,Y)$，当且仅当
+$\Setabs{m}{n\le m}\subseteq Y$，因此可以取
+$!A_\le(x,y)\ident\lforall[Y][(!B(x,Y)\lif Y(y))]$。
 
 为了说明加法可定义，注意~$k+l=m$ 当且仅当存在函数~$u$，使
 $u(0)=k$，对所有~$n$ 都有~$u(n')=u(n)'$，并且~$m=u(l)$。
 利用这一等价关系，可以用下列公式在~$\Th{PA^{2\dagger}}$ 中定义加法：
 \[
-!A_+(x,y,z)\ident
-\lexists[u][(
-  \eq[u(\Obj 0)][x]\land
-  \lforall[w][\eq[u(w')][u(w)']]\land
-  \eq[u(y)][z])].
+!A_+(x,y,z) \ident \lexists[u][(u(\Obj 0)=x \land \lforall[w][u(x')=u
+ (x)'] \land u(y)=z)]
 \]
 显然，
 $\Sat{N}{!A_+(\num k,\num l,\num m)}$

@@ -33,7 +33,7 @@ $f(x)\in S$。
 
 \begin{defn}
 若对 $f$ 定义域中的任意对象 $a$，$P(a)$ 都蕴涵 $P(f(a))$（即若 $a$
-具有性质 $P$，则 $f(a)$ 也具有性质 $P$），就称性质 $P$ 在函数 $f(x)$
+具有性质 $P$，则 $f(a)$ 亦然），就称性质 $P$ 在函数 $f(x)$
 下\emph{得到保持}。
 \end{defn}
 
@@ -42,18 +42,18 @@ $f(x)\in S$。
 $x+2$ 也是偶数。“是偶数”这一性质在后继函数下却不保持，因为若 $x$
 是偶数，$x+1$ 就是奇数。
 
-归纳法适用于自然数，是因为每个自然数都可从 $0$ 出发，经有限次应用后继
-函数而得到。这刻画了这里所讨论的归纳法形式。
+归纳法适用于自然数，是因为每个自然数都可从 0 出发，经有限次应用后继
+函数而得到。这是任何能够施行归纳法的集合的特征。
 \end{explain}
 
 \begin{defn}[对 $\Nat$ 的归纳法]
-若 $0$ 具有性质 $P$，且 $P$ 在后继函数下得到保持，则每个自然数都具有
+若 0 具有性质 $P$，且 $P$ 在后继函数下得到保持，则每个自然数都具有
 性质 $P$。
 \end{defn}
 
-\begin{ex} 从 $0$ 到 $n$ 的自然数之和为 $\frac{n(n+1)}{2}$。\\
+\begin{ex} 前 $n$ 个自然数之和为 $\frac{n(n+1)}{2}$。\\
 
-\textbf{基础情形。} 从 $0$ 到 $0$ 的自然数之和为
+\textbf{基础情形。} 前 0 个自然数之和为
 $0=\frac{0\cdot 1}{2}$。\\
 
 \textbf{归纳步骤。} 假设该性质对 $k$ 成立。下面证明它对 $k+1$ 也成立。
@@ -63,11 +63,11 @@ $0=\frac{0\cdot 1}{2}$。\\
 \[ 0 + 1 + \ldots + k + (k+1) = \frac{(k+1)(k+2)}{2} \]
 
 \begin{align*}
-0 + 1 + \ldots + k &= \frac{k(k+1)}{2} \tag{归纳假设} \\
+0 + 1 + \ldots + k &= \frac{k(k+1)}{2} \tag{Assumption} \\
 0 + 1 + \ldots + k + (k+1) &= \frac{k(k+1)}{2} + (k+1)
-\tag{两边同加 $k+1$} \\
+\tag{Add $k+1$ to both sides} \\
 &= \frac{k(k+1) + 2(k+1)}{2} \\
-&= \frac{k^2 + k + 2k +2}{2} \\
+&= \frac{2k + k + 2k +2}{2} \\
 &=\frac{(k+1)(k+2)}{2}
 \end{align*}
 因此归纳步骤成立，断言得证。
@@ -76,12 +76,12 @@ $0=\frac{0\cdot 1}{2}$。\\
 \begin{explain}
 对于!!{formula}，基本元素是原子!!{formula}。更复杂的!!{formula}通过
 运算符把较简单的!!{formula}结合起来而得到。每个运算符都可看作对应于
-一个以!!{formula}为输入的函数；该函数把运算符应用于它的参数，返回
-一个新的!!{formula}（否定和固定变量的量词取一个参数，二元联结词取两个）。例如，把两个!!{formula}~$!A$ 与 $!B$ 结合成
+一个以!!{formula}为输入的函数，它用相应的运算符把这两个!!{formula}结合起来，返回
+一个新的!!{formula}。例如，把两个!!{formula}~$!!^a$ 与 $!B$ 结合成
 合取式的函数可写作
-$\mathcal E _\land (!A,!B)=!A\land !B$。可把这些函数称为
-\emph{公式构造函数}（formula-building function）。!!{formula}集对这些函数封闭：只要 $!A$ 与 $!B$
-是!!{formula}，$\lnot !A$、$!A\land !B$ 等也都是公式。
+$\mathcal E _\land (!!^a,!B)=!!^a\land !B$。可把这些函数称为
+\emph{公式构造函数}（formula-building function）。!!{formula}集对这些函数封闭：只要 $!!^a$ 与 $!B$
+是!!{formula}，$\lnot !!^a$、$!!^a\land !B$ 等也都是公式。
 \end{explain}
 
 \begin{defn}[对!!{formula}的归纳法]

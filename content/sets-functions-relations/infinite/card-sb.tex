@@ -18,17 +18,16 @@ $h \colon A \to B$。
 处理。略作网络搜索也会发现，这个定理与 $\sqrt{2}$ 的无理性颇为相似：它有
 \emph{许多}有趣而彼此不同的证明。
 
-采用与 \olref[sfr][infinite][dedekind]{Closure} 类似的记号。设
-$f \colon U \to U$ 且 $B \subseteq U$，令
+采用与 \olref[sfr][infinite][dedekind]{Closure} 类似的记号，对每个集合 $B$ 和函数~$f$，令
 \[
-\Closureofunder{f}{B} = \bigcap \Setabs{X \subseteq U}{B \subseteq X 
+\Closureofunder{f}{B} = \bigcap \Setabs{X}{B \subseteq X 
 \text{ 且 $X$ 对 $f$ 封闭}}
 \]
 这样定义的 $\Closureofunder{f}{B}$ 是包含~$B$ 且对 $f$ 封闭的最小集合，
 具体而言：
 
 \begin{lem}\ollabel{Closureprops}
-	对任意函数 $f \colon U \to U$ 和任意 $B \subseteq U$：
+	对任意函数 $f$ 和任意 $B$：
 	\begin{enumerate}
 		\item\ollabel{Closurehaselem} $B \subseteq \Closureofunder{f}{B}$；
 		\item\ollabel{Closureclosed} $\Closureofunder{f}{B}$ 对 $f$ 封闭；
@@ -44,7 +43,7 @@ $f \colon U \to U$ 且 $B \subseteq U$，令
 要证明施罗德-伯恩斯坦定理，还需要最后一个事实：
 
 \begin{prop}\ollabel{sbhelper}
-若 $A \subseteq B \subseteq C$ 且 $\cardeq{A}{C}$，则 $\cardeq{A}{B}$ 且 $\cardeq{B}{C}$。
+若 $A \subseteq B \subseteq C$ 且 $\cardeq{A}{C}$，则 $\cardeq{A}{B}$ 且 $\cardeq{}{C}$。
 \end{prop}
 
 \begin{proof}

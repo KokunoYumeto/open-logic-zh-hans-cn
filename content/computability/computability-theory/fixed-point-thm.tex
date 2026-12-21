@@ -13,7 +13,7 @@
 把它看作值 $\cfind{x}(y)$ 的一个“名称”。借助这个记号，可以重新表述
 我们关于停机问题不可判定的一个证明。
 
-问题：是否存在具有下列性质的可计算函数 $h$？对每个 $x,y$，
+问题：是否存在具有下列性质的可计算函数 $h$？对每个 $x$ 和 $y$，
 \[
 h(\gn{\cfind{x}(y)}) =
 \begin{cases}
@@ -27,7 +27,7 @@ h(\gn{\cfind{x}(y)}) =
 g(x) \simeq
 \begin{cases}
 0 & \text{若 $h(\gn{\cfind{x}(x)})=0$} \\
-\fundefined & \text{否则}
+\text{无定义} & \text{否则}
 \end{cases}
 \]
 将是可计算的，因而有某个指标~$e$。但这时
@@ -35,7 +35,7 @@ g(x) \simeq
 \cfind{e}(e) \simeq
 \begin{cases}
 0 & \text{若 $h(\gn{\cfind{e}(e)})=0$} \\
-\fundefined & \text{否则，}
+\text{无定义} & \text{否则，}
 \end{cases}
 \]
 于是 $\cfind{e}(e)$ 有定义，当且仅当它无定义，矛盾。
@@ -64,19 +64,19 @@ g(x) \simeq
 \end{lem}
 
 \begin{proof}
-$(1)\Rightarrow(2)$：给定 $f$，定义
+$(1)\Rightarrow(2)$：给定 $f$，定义 $g$ 为
 $g(x,y)\simeq\fn{Un}(f(x),y)$。由 (1)，存在指标~$e$，使得对每个~$y$，
 \begin{align*}
-\cfind{e}(y) &\simeq \fn{Un}(f(e),y) \\
-&\simeq \cfind{f(e)}(y).
+\cfind{e}(y) & = \fn{Un}(f(e),y) \\
+& = \cfind{f(e)}(y).
 \end{align*}
 
 $(2)\Rightarrow(1)$：给定 $g$，由 $s$-$m$-$n$ 定理，存在 $f$，使得
-对每个 $x,y$，$\cfind{f(x)}(y)\simeq g(x,y)$。再由 (2)，存在指标~$e$，
+对每个 $x$ 和~$y$，$\cfind{f(x)}(y)\simeq g(x,y)$。再由 (2)，存在指标~$e$，
 使得
 \begin{align*}
-\cfind{e}(y) &\simeq \cfind{f(e)}(y) \\
-&\simeq g(e,y).
+\cfind{e}(y) & = \cfind{f(e)}(y) \\
+& = g(e,y).
 \end{align*}
 证明完毕。
 \end{proof}
@@ -104,7 +104,7 @@ $f_x(y)\simeq\cfind{x}(x,y)$ 的一个指标，即
 \cfind{\fn{diag}(x)}(y)\simeq\cfind{x}(x,y).
 \]
 可以把 $\fn{diag}$ 看成把二元函数的程序转化为一元函数程序的函数；所得
-一元函数把原程序固定为其第一个变元。形式上可如下定义 $\fn{diag}$：先令
+一元函数把原程序固定为其第一个变元。形式上可如下定义 $\fn{diag}$：先定义 $s$ 为
 \[
 s(x,y)\simeq\fn{Un}^2(x,x,y),
 \]
@@ -160,9 +160,9 @@ print(diag('print(diag(x))'))
 $\fn{print}(x,y)$ 接受字符串 $x$ 和数值参数 $y$，并把字符串 $x$
 重复打印 $y$ 次。那么“程序”
 \begin{quote}
-\footnotesize
 \begin{verbatim}
-getinput(y); print(diag('getinput(y); print(diag(x), y)'), y)
+getinput(y);
+print(diag('getinput(y); print(diag(x), y)'), y)
 \end{verbatim}
 \end{quote}
 在输入 $y$ 上把自身打印 $y$ 次。用任意函数 $g(x,y)$ 替换
@@ -183,8 +183,7 @@ g(diag('g(diag(x), y)'), y)
 \begin{tagblock}{lambda}
 \begin{digress}
 同一想法也能给出一个“不动点”（fixed point）组合子（combinator）。设已有 lambda 项 $g$，并想找到
-另一个项 $k$，使 $k$ 与 $gk$ 在 $\beta$ 意义下等价。选择不在 $g$ 中自由
-出现的 $x$。按照我们的记号约定，
+另一个项 $k$，使 $k$ 与 $gk$ 在 $\beta$ 意义下等价。按照我们的记号约定，
 定义项
 \[
 \fn{diag}(x) = xx

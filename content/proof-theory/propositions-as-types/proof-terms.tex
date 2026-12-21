@@ -10,34 +10,29 @@
 
 \olsection{证明项}
 
-本章的证明项（proof term）对应限于含 $\lif$、$\land$、$\lor$ 和 $\lfalse$ 的命题片段；
-否定作为缩写 $\lnot !A\equiv(!A\lif\lfalse)$ 处理。表中的项标记命题系统
-是 \Log{tN2ip} 和 \Log{tN3ip}，也可分别简记为 \Log{tN2i} 和 \Log{tN3i}；
-下文保留完整名称。
-
 在 \Log{N1i} 中，我们用变量给假设加标（例如 $!A^x$），把这些变量作为解除
 标签。在 \Log{N2i} 中，每个相继式 $\Gamma \Sequent !A$ 的左侧语境
-$\Gamma$ 都是由变量--!!{formula}对组成的相容集合。因此，\Log{N2i} 的
+$\Gamma$ 都是由变量--!!{formula}对组成的列表。因此，\Log{N2i} 的
 !!a{proof}中每个相继式不仅记录该!!{proof}到目前为止!!{prove}了什么（即
 $!A$），还记录该处有哪些假设尚未解除（即 $\Gamma$）。如果再让每个相继式记录
 $!A$ 是\emph{怎样}被!!{prove}的，会怎样？为此，可以定义一个
-\emph{项标记}系统 \Log{tN2ip}，其相继式形如
-$\Gamma \Sequent N : !A$。这里的 $\Gamma$ 与~$!A$ 含义同前：$\Gamma$ 是
-形如 $x:!B$ 的带标号公式所成的集合，而~$!A$ 是以该相继式为末端的
+\emph{项标记}系统 \Log{tN2i}，其相继式形如
+$\Gamma \Sequent N : !A$。这里的 $\Gamma$ 与~$!A$ 含义同前：前者是
+形如 $x:!B$ 的带标号公式所成的集合，后者是以该相继式为末端的
 子!!{proof}从~$\Gamma$ 中假设推出的!!{formula}。$N$ 则是编码这个
 !!{proof}的某个项。
 
-指派给各相继式的项由变量 $x,y,\dots$ 以及编码此前所作推理的函数符号构成。
+指派给各相继式的项由变量 $x$、$y$、\dots 以及编码此前所作推理的函数符号构成。
 每条推理规则都需要一个单独的函数符号。与!!{introduction}规则对应的函数符号
 称为“构造子”（constructor），与!!{elimination}规则对应的称为“析构子”（destructor）。每个函数符号的
 参数个数等于相应规则的前提数。例如，与 \Intro{\land} 和
 \Elim{\land}[1] 对应的函数符号可以分别取为二元的 $c^\land$ 和一元的
-$d^\land_1$。于是，在 \Log{tN2ip} 中这两条规则变为
+$d^\land_1$。于是，在 \Log{tN2i} 中这两条规则变为
 \[
 \Axiom$\Gamma_1 \fCenter N: !A$
 \Axiom$\Gamma_2 \fCenter M: !B$
 \RightLabel{\Intro{\land}}
-\BinaryInf$\Gamma_1, \Gamma_2 \fCenter c^\land(N, M) : !A \land !B $
+\BinaryInf$\Gamma_1, \Gamma_2 \fCenter c^\land(N, m) : !A \land !B $
 \DisplayProof
 \quad
 \Axiom$\Gamma \fCenter N: !A \land !B$
@@ -66,10 +61,8 @@ $x:!A, \Gamma \Sequent !B$ 得到结论 $\Gamma \Sequent !A \lif !B$。
 \[
 \Axiom$\Gamma \fCenter N:!A$
 \RightLabel{\Intro{\lor}[1]}
-\UnaryInf$\Gamma \fCenter c^{\lor{!B}}_1(N):!A \lor !B$
-\DisplayProof
-\quad
-\Axiom$\Gamma \fCenter N:\lfalse$
+\UnaryInf$\Gamma \fCenter c^{\lor{!B}}_1:!A \lor !B$
+\DisplayProof \quad \Axiom$\Gamma \fCenter N:\lfalse$
 \RightLabel{\FalseInt}
 \UnaryInf$\Gamma \fCenter d^\lfalse_{!A}(N):!A$
 \DisplayProof
@@ -96,9 +89,9 @@ $d^\land_i(N)$。
     （\Intro\land）。
   \item 若~$N$ 是证明项，则 $\proj{i}{N}$ 也是证明项，其中
     $i$ 为 $1$ 或~$2$（\Elim\land[i]）。
-  \item 若~$N$ 是证明项，$!A$ 是公式，则 $\inj[!A]{i}{N}$ 是证明项，
+  \item 若~$N$ 是证明项，$!A$ 是公式，则 $\inj[!A]{i}{!M}$ 是证明项，
     其中 $i$ 为 $1$ 或~$2$（\Intro\lor[i]）。
-  \item 若 $M,N_1,N_2$ 是证明项，$x_1,x_2$ 是变量，则
+  \item 若 $M$、$N_1$、$N_2$ 是证明项，$x_1$、$x_2$ 是变量，则
     $\dcase{M}{x_1}{N_1}{x_2}{N_2}$ 是证明项（\Elim\lor）。
   \item 若~$N$ 是证明项，$!A$ 是!!a{formula}，则
     $\abort{!A}{N}$ 是证明项（\FalseInt）。

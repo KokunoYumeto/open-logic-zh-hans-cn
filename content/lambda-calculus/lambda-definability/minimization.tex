@@ -18,25 +18,23 @@
   \ollabel{lem:min} 若~$f(x_1,\dots,x_k,y)$ 是正规且~!!{lambda definable}
   的函数，则由
   \[
-  g(x_1, \dots, x_k) = \umin{y}{f(x_1,\dots,x_k, y) = 0}
+  h(x_1, \dots, x_k) = \umin{y}{f(x_1,\dots,x_k, y) = 0}
   \]
-  所定义的~$g$ 也是~!!{lambda definable}。
+  所定义的~$h$ 也是~!!{lambda definable}。
 \end{lem}
 
 \begin{proof}
   设 lambda 项~$F$ 用~$\lambda$ 定义正规函数~$f(\vec x,y)$。为
-  !!{lambda define}~$g$，使用一个搜索函数和一个不动点组合子：
+  !!{lambda define}~$h$，使用一个搜索函数和一个不动点组合子：
   \begin{align*}
     \fn{Search} & \ident \lambd[g][\lambd[f\,\vec{x}\,y][
         \fn{IsZero} (f\, \vec{x}\, y)\, y\, (g\, f\, \vec{x} (\fn{Succ}\, y))]]\\
-    G & \ident \lambd[\vec x][(Y \, \fn{Search}) F\, \vec{x}\, \num{0}],
+    H & \ident \lambd[\vec x][(Y \, \fn{Search}) F\, \vec{x}\, \num{0}],
   \end{align*}
-  其中~$Y$ 是\olref[fp]{defn:Turing-Y}中的 Turing 不动点组合子。
-  非形式地说，$\fn{Search}$ 描述一个搜索步骤：从~$y$ 开始，检验
-  $f\,\vec x\,y$ 是否为零；若为零，返回~$y$，否则用~$f$、$\vec x$
-  和~$\fn{Succ}\,y$ 调用其参数~$g$。不动点~$Y\,\fn{Search}$ 提供
-  递归搜索。因此，
-  $(Y\,\fn{Search})F\num{n_1}\dots\num{n_k}\,\num0$ 返回满足
+  其中~$Y$ 是任意不动点组合子。非形式地说，$\fn{Search}$ 是一个自指函数：
+  从~$y$ 开始，检验~$f\,\vec x\,y$ 是否为零；若为零，返回~$y$，否则用
+  $\fn{Succ}\,y$ 调用自身。因此，
+  $(Y\,\fn{Search})F\num{n_1}\dots\num{n_k}\,\num{0}$ 返回满足
   $f(n_1,\dots,n_k,m)=0$ 的最小~$m$。
   
   具体地，注意
@@ -48,7 +46,7 @@
     \intertext{成立。由于~$f$ 正规，存在某个~$y$ 使
       $f(n_1,\dots,n_k,y)=0$，因而}
     (Y \, \fn{Search}) F \num{n_1} \dots\num{n_k}\,\num{0}
-    & \red \num{g(n_1, \dots, n_k)}.
+    & \red \num{h(n_1, \dots, n_k)}.
     \end{align*}
 \end{proof}
 

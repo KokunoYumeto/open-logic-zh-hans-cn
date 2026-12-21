@@ -8,13 +8,13 @@
 
 \olfileid[zh]{nml}{seq}{rul}
 
-\olsection{$\Log{K}$ 的规则}
+\olsection{\Log{K} 的规则}
 
 普通命题联结词的规则与通常的相继式演算~$\Log{LK}$ 相同。公理也相同：
 每个形如 $!A\Sequent !A$ 的相继式都算作公理。
 
 对模态算子\iftag{prvBox}{\iftag{prvDiamond}{~$\Box$ 与}{~$\Box$}}{}%
-\iftag{prvDiamond}{~$\Diamond$}{}，还加入下列规则：
+\iftag{prvDiamond}{~$\Diamond$}{}，还加入下列\iftag{notprvBox,notprvDiamond}{规则}{规则}：
 \[
   \iftag{prvBox}{\iftag{prvDiamond}{% <> and [] primitive
     \Axiom$\Gamma \fCenter \Delta, !A$
@@ -38,9 +38,9 @@
   \DisplayProof
 }
 \]
-这里，\iftag{prvBox}{$\Box\Gamma$ 表示在~$\Gamma$ 的每个!!{formula}
+这里，\iftag{prvBox}{$\Box\Gamma$ 表示由~$\Gamma$ 在~$\Gamma$ 的每个!!{formula}
 前加上~$\Box$ 所得的!!{formula}序列\iftag{prvDiamond}{；}{。}}{}%
-\iftag{prvDiamond}{$\Diamond\Delta$ 表示在~$\Delta$ 的每个!!{formula}
+\iftag{prvDiamond}{$\Diamond\Delta$ 表示由~$\Delta$ 在~$\Delta$ 的每个!!{formula}
 前加上~$\Diamond$ 所得的!!{formula}序列。}{}%
 \iftag{notprvDiamond}{$\Box$ 规则前提的右侧至多只能含有一个
 !!{formula}~$!A$。}{}%
@@ -84,7 +84,7 @@
   \]
 但这里所列的\iftag{prvBox}{$\Box!A\lor\Box\lnot !A$%
 \iftag{prvDiamond}{ 与 $\Diamond!A\lif\lnot\Diamond\lnot !A$}{}}%
-{\iftag{prvDiamond}{$\Diamond!A\lif\lnot\Diamond\lnot !A$}{}}
+{$\Diamond!A\lif\lnot\Diamond\lnot !A$}
 并非~$\Log{K}$ 的有效式。
 
 若允许前提在~$!A$ 之外还含有侧!!{formula}（side formula），并允许
@@ -121,7 +121,7 @@
 但这里所列的\iftag{prvBox}{$\lnot!A\lor\Box !A$（它等价于
 $!A\lif\Box!A$）\iftag{prvDiamond}{ 与
 $!A\lif\lnot\Diamond\lnot !A$}{}}%
-{\iftag{prvDiamond}{$!A\lif\lnot\Diamond\lnot !A$}{}}
+{$!A\lif\lnot\Diamond\lnot !A$}
 并非~$\Log{K}$ 的有效式。
 
 \end{document}

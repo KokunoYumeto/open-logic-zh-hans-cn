@@ -109,26 +109,25 @@ $\otimes$ 表示一条分支已经闭合。规则后的行号指明该规则应�
 !!{formula}，即同一分支上所标行号处的!!{formula}。
 
 用语义树进行证明搜索很容易。我们分阶段生成一棵语义树。在第 $0$ 阶段，只需
-把起始!!{formula}写在树顶。在第 $n+1$ 阶段，对每个开放叶节点作如下处理：若该分支上有尚未展开、
-非原子且不形如 $\sFmla{\True}{\lforall}$ 或 $\sFmla{\False}{\lexists}$
-的带符号公式，选取第一个（最靠上的）并应用其分支扩展规则。在该分支上记录此次
-展开。若没有这样的公式，跳过此步，转而处理下面的可重复使用量词。当规则已在
-该带符号公式出现下方的所有开放分支上应用后，给这个出现打勾。
+把起始!!{formula}写在树顶。在第 $n+1$ 阶段，对每个叶节点作如下处理：找出第一个
+（最靠上的）尚未打勾、非原子且不形如 $\sFmla{\True}{\lforall}$ 或 $\sFmla{\False}{\lexists}$
+的带符号公式，并对该公式应用分支扩展规则。当该规则已在包含该带符号公式的
+每条分支上应用后，给它打勾。
 （上例正是用此算法生成的。）
 
-形如 $\sFmla{\True}{\lforall[x][!B(x)]}$ 与
-$\sFmla{\False}{\lexists[x][!B(x)]}$ 的带符号!!{formula}永不打勾，
+形如 $\sFmla{\True}{\lforall}$ 与
+$\sFmla{\False}{\lexists}$ 的带符号!!{formula}永不打勾，
 因此必须特殊处理。若分支上出现此类公式，我们必须保证最终对每个适用项都应用
-$\TRule{\True}{\lforall}$ 或 $\TRule{\False}{\lexists}$ 规则。例如，
+$\TRule{\True}{\forall}$ 或 $\TRule{\False}{\lexists}$ 规则。例如，
 可以在每个阶段、每条分支上对所有此类公式应用相应规则（先处理不属于这两类的
-最上方未打勾带符号!!{formula}）。所用的项 $t$ 是满足如下条件的第一个项：它可
+最上方未打勾带符号!!{formula}）。所用的项 $t$ 是满足如下条件的第一个项~$t$：它可
 由分支上已经出现的!!{constant}（若没有!!{constant}，则使用 $\Obj c_0$）以及
 起始!!{formula}中出现的!!{function}构成，并且相应的带符号!!{formula}
 $\sFmla{\True}{!B(t)}$ 或 $\sFmla{\False}{!B(t)}$ 尚未出现在该分支上。
-若本阶段不存在这样的新项，就暂时跳过该公式；在后续阶段可能有新常元或新实例时，重新考虑它。
 
-若这一证明搜索没有生成闭合语义树，则它要么含有一条有限的开放饱和分支，其中
-所有普通的非原子!!{formula}均已打勾，而且当前所需的每个量词实例均已出现；
+若这一证明搜索没有生成闭合语义树，则它要么含有一条有限的开放分支，其中
+除形如 $\sFmla{\True}{\lforall}$ 和 $\sFmla{\False}{\lexists}$ 的公式（它们已对每个
+可用项应用过规则）之外，所有非原子!!{formula}均已打勾；
 要么生成一棵无限的有限分支树，而该树必含一条无限分支。与
 \olref[cpl]{sec} 中一样，我们可以定义!!a{structure}~$\Struct{M}$，使得：
 若 $\sFmla{\True}{!A}$ 出现在该分支上，则 $\Sat{M}{!A}$；若
@@ -136,37 +135,33 @@ $\sFmla{\False}{!A}$ 出现在该分支上，则 $\Sat/{M}{!A}$。（取
 $\Theta = \Setabs{!A}{\sFmla{\True}{!A} \text{在该分支上}}$ 以及
 $\Xi = \Setabs{!A}{\sFmla{\False}{!A} \text{在该分支上}}$。）
 
-这种证明搜索方法生成的闭合语义树可以转换为 \Log{G3c} 证明：在相继式上下文中
-保留分支上积累的公式，真公式放在左侧，假公式放在右侧。一次展开产生的连续节点
-视作一个块。已展开的主公式仍留在上下文中，因为后面的闭合可能还会引用它。
-
-从闭合分支向上构造。因 $\sFmla{\True}{\lfalse}$ 而闭合的分支给出假左公理。
-一对符号相反的公式给出 $!A,\Pi\Sequent\Lambda,!A$：$!A$ 为原子公式时，
-这是恒等公理；否则使用 \olref[seq][ex]{prop:G3c-axioms} 的广义恒等证明。
-对每个展开块，带着保留的分支上下文使用对应的 \LeftR{\star} 或 \RightR{\star}
-规则。若保留主公式使结论中多出一个副本，就用可容许的收缩消去它。全称左规则
-与存在右规则已经保留其主公式。这样得到起始相继式的证明。对上例，同样的规则
-模式给出如下证明；若图示公式不是原子的，四个顶部相继式使用广义恒等：
+这种证明搜索方法生成的语义树可以很容易地转换为 \Log{G3c} 证明：为每个节点分配
+一个相继式。若起始公式对应于相继式 $\Gamma \Sequent \Delta$，就给每个起始公式
+标上 $\Gamma \Sequent \Delta$。若一条分支通过对带符号!!{formula} $\sFmla{\True}{!A}$
+应用分支扩展规则而延伸，则该叶节点标作 $!A, \Pi \Sequent \Lambda$；若应用于
+带符号!!{formula} $\sFmla{\False}{!A}$，则该叶节点标作 $\Pi \Sequent \Lambda, !A$。
+语义树中应用 \TRule{\True}{\star} 规则之处，对相继式应用 \LeftR{\star} 规则（以
+$!A$ 为主公式）；应用 \TRule{\False}{\star} 规则之处，则应用 \RightR{\star} 规则。
+规则的前提是标在语义树中相应新增节点上的相继式。一旦语义树因 $\sFmla{\True}{!A}$
+与 $\sFmla{\False}{!A}$ 而闭合，最终叶节点的标签就是形如 $!A, \Pi \Sequent \Lambda, !A$
+的相继式。语义树中有些相继节点会被分配相同的相继式；删去重复即可。例如，上面的
+语义树转换为如下!!{proof}：
 \begin{maxwidth}
 $
-\AxiomC{}
-\Deduce$!A \fCenter !A, !B$
+\Axiom$!A \fCenter !A, !B$
 \RightLabel{\RightR{\lor}}
 \UnaryInf$!A \fCenter !A \lor !B$
-\AxiomC{}
-\Deduce$!A \fCenter !A, !C$
+\Axiom$!A \fCenter !A, !C$
 \RightLabel{\RightR{\lor}}
 \UnaryInf$!A \fCenter !A \lor !C$
 \RightLabel{\RightR{\land}}
 \BinaryInf$!A \fCenter (!A \lor !B) \land (!A \lor !C)$
-\AxiomC{}
-\Deduce$!B, !C \fCenter !A, !B$
+\Axiom$!B, !C \fCenter !A, !B$
 \RightLabel{\RightR{\lor}}
 \UnaryInf$!B, !C \fCenter !A \lor !B$
 \RightLabel{\LeftR{\land}}
 \UnaryInf$!B \land !C \fCenter !A \lor !B$
-\AxiomC{}
-\Deduce$!B, !C \fCenter !A, !C$
+\Axiom$!B, !C \fCenter !A, !C$
 \RightLabel{\RightR{\lor}}
 \UnaryInf$!B, !C \fCenter !A \lor !C$
 \RightLabel{\LeftR{\land}}

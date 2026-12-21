@@ -20,8 +20,8 @@
   $\sFmla{S}{!A}[\sigma]$，每条命题规则至多需要应用一次。新前缀只由
   \iftag{prvBox}{$\TRule{\False}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
     与 }\iftag{prvDiamond}{$\TRule{\True}{\Diamond}$}{}
-  \iftag{notprvBox,notprvDiamond}{规则}{规则}生成。每条可应用的规则只须应用
-  一次，并且产生一个新前缀。
+  \iftag{notprvBox,notprvDiamond}{规则}{规则}生成，而且也只须应用
+  一次（并产生一个新前缀）。
   \iftag{prvBox}{$\TRule{\True}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
     与 }\iftag{prvDiamond}{$\TRule{\False}{\Diamond}$}{}
   \iftag{notprvBox,notprvDiamond}{可能需要应用多次}{可能需要应用多次}，
@@ -31,8 +31,8 @@
   一旦构造出含有开放完备分支的!!{tableau}，
   \olref[cpl]{thm:tableau-completeness} 的证明便给出一个满足原前缀
   !!{formula}集的显式模型。因此，不仅当 $\Gamma\Entails !A$ 时存在闭合
-  !!{tableau}且 $\Gamma\Proves !A$；若对有限的~$\Gamma$，我们按上述系统方式寻找闭合
-  !!{tableau}，并得到一个开放的完备分支，那么我们不仅知道
+  !!{tableau}且 $\Gamma\Proves !A$；若我们按正确方式寻找闭合
+  !!{tableau}并最终得到一棵“完备的”!!{tableau}，那么我们不仅知道
   $\Gamma\Entails/ !A$，还能够实际构造一个反模型。
 \end{explain}
 
@@ -63,9 +63,9 @@
       ]
     ]
   \end{oltableau}
-  这棵!!{tableau}当然尚未完成。下一步考察唯一没有勾号的行，即第~2 行的
-  前缀!!{formula}~$\sFmla{\True}{\Box(p \lor q)}[1]$。构造完备
-  !!{tableau}时，要对分支上每个已用前缀应用
+  这棵!!{tableau}当然尚未完成。下一步考察唯一没有勾号的行，即第~$2$ 行的
+  前缀!!{formula}~$\sFmla{\True}{\Box(p \lor q)}[1]$。闭合
+  !!{tableau}的构造要求对分支上每个已用前缀应用
   $\TRule{\True}{\Box}$ 规则，也就是对 $1.1$ 和 $1.2$ 都应用：
   \begin{oltableau}
     [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
@@ -189,12 +189,12 @@
       ]
     ]
   \end{oltableau}
-  这棵!!{tableau}当然尚未完成。下一步考察唯一没有勾号的行，即第~3 行的
-  前缀!!{formula}~$\sFmla{\False}{\Diamond(p\land q)}[1]$。构造完备
-  !!{tableau}时，要对分支上每个已用前缀应用
-  $\TRule{\False}{\Diamond}$ 规则，也就是对 $1.1$ 和 $1.2$ 都应用：
+  这棵!!{tableau}当然尚未完成。下一步考察唯一没有勾号的行，即第~$3$ 行的
+  前缀!!{formula}~$\sFmla{\True}{\Diamond(p\land q)}[1]$。闭合
+  !!{tableau}的构造要求对分支上每个已用前缀应用
+  $\TRule{\True}{\Diamond}$ 规则，也就是对 $1.1$ 和 $1.2$ 都应用：
   \begin{oltableau}
-    [\pFmla{\False}{(\Diamond p \land \Diamond q) \lif \Diamond(p \land q)}{1},
+    [\pFmla{\False}{\Diamond(p \land q) \lif (\Diamond p \land \Diamond q)}{1},
       just = \TAss, checked
       [\pFmla{\True}{\Diamond p \land \Diamond q}{1},
         just = {\TRule{\False}{\lif}[1]}, checked
@@ -230,7 +230,7 @@
       [\pFmla{\True}{\Diamond p \land \Diamond q}{1},
         just = {\TRule{\False}{\lif}[1]}, checked
         [\pFmla{\False}{\Diamond(p \land q)}{1},
-          just = {\TRule{\False}{\lif}[1]}, checked
+          just = {\TRule{\False}{\lif}[1]}
           [\pFmla{\True}{\Diamond p}{1},
             just = {\TRule{\True}{\land}[2]}, checked
             [\pFmla{\True}{\Diamond q}{1},
@@ -268,7 +268,7 @@
   $R=\{\tuple{1,1.1},\tuple{1,1.2}\}$；赋值为
   $V(p)=\{1.1\}$（因为第~6 行含有
   $\sFmla{\True}{p}[1.1]$）及 $V(q)=\{1.2\}$（因为第~7 行含有
-  $\sFmla{\True}{q}[1.2]$）。\olref{fig:counter-Diamond} 画出了这个模型；
+  $\sFmla{\True}{q}[1.1]$）。\olref{fig:counter-Diamond} 画出了这个模型；
   你可以验证，它是
   $(\Diamond p\land\Diamond q)\lif\Diamond(p\land q)$ 的反模型。
   \begin{figure}

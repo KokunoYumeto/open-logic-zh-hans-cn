@@ -31,11 +31,11 @@
 
 \begin{proof}
   \begin{enumerate}
-  \item 假设~$\mSat{M}{\Gamma}[w]$。由~$\Gamma \Entails !A$ 的定义，
-    立即得到~$\mSat{M}{!A}[w]$。
-  \item 假设~$\mSat{M}{\Gamma}$。任取~$u \in W$，便有
-    $\mSat{M}{\Gamma}[u]$；由~\olref{prop:sat-entails1} 得
-    $\mSat{M}{!A}[u]$。因此~$\mSat{M}{!A}$。
+  \item 假设~$\mSat{M}{\Gamma}$。由于~$\Gamma \Entails !A$，我们知道：如果
+    $\mSat{M}{\Gamma}[w]$，那么~$\mSat{M}{!A}[w]$。由于对每个~$u \in W$
+    都有~$\mSat{M}{\Gamma}[u]$，所以~$\mSat{M}{\Gamma}[w]$。因此
+    $\mSat{M}{!A}[w]$。
+  \item 直接由~\olref{prop:sat-entails1} 得到。
   \end{enumerate}
 \end{proof}
 

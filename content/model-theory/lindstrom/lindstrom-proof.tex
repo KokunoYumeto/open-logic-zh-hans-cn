@@ -12,12 +12,11 @@
 
 \begin{lem}
 \ollabel{lem:lindstrom}
-设 $\tuple{L,\models_L}$ 是正规抽象逻辑，$!E \in L(\Lang{L})$，且
-$\Lang{L}$ 有限。再设存在 $n \in \Nat$，使任意两个!!{structure}
+设 $!E \in L(\Lang{L})$，其中 $\Lang{L}$ 有限。再设存在 $n \in \Nat$，使任意两个!!{structure}
 $\Struct{M}$ 与 $\Struct{N}$ 都满足：若 $\Struct{M} \equiv_n
 \Struct{N}$ 且 $\Struct{M} \models_L !E$，则
 $\Struct{N} \models_L !E$。那么 $!E$ 等价于一个一阶!!{sentence}；即存在
-一阶!!{sentence}~$!D$，使 $\Mod(L){!E}=\Mod(F){!D}$。
+一阶的~$!D$，使 $\Mod(L){!E} = \Mod(L){!D}$。
 \end{lem}
 
 \begin{proof}
@@ -26,32 +25,27 @@ $\Struct{N}$ 对~$!E$ 的真值一致。回忆
 \olref[bas][pis]{prop:qr-finite}：在有限!!{language}中，量词秩不超过~$n$
 的一阶!!{sentence}在逻辑等价意义下只有有限多个。对每个固定的
 !!{structure}~$\Struct{M}$，令 $!D_{\Struct{M}}$ 为所有在
-$\Struct{M}$ 中为真且量词秩不超过~$n$ 的一阶!!{sentence}之合取；每个
-逻辑等价类只取一个代表，所以这是有限合取。于是
+$\Struct{M}$ 中为真且满足 $\QuantRank{!E} \le n$ 的一阶!!{sentence}~$!E$ 之合取
+（该合取是有限的），于是
 $\Struct{N} \models !D_{\Struct{M}}$ 当且仅当
 $\Struct{N} \equiv_n \Struct{M}$。再令
-\[
-!D=\textstyle\bigvee
-\Setabs{!D_{\Struct{M}}}{\Struct{M}\models_L !E}.
-\]
-由于可能出现的 $!D_{\Struct{M}}$ 在逻辑等价意义下只有有限多个，这也是
-有限析取。
+$!D = \textstyle\bigvee \Setabs{!D_{\Struct{M}}}{\Struct{M} \models_L !E}$；
+这个析取在逻辑等价意义下也是有限的。
 
-由此得到 $\Mod(L){!E}=\Mod(F){!D}$。事实上，若
-$\Struct{N}\models !D$，则对某个满足
-$\Struct{M}\models_L !E$ 的 $\Struct{M}$，有
-$\Struct{N}\models !D_{\Struct{M}}$，从而
-$\Struct{N}\equiv_n\Struct{M}$；由引理的假设，
+由此得到 $\Mod(L){!E} = \Mod(L){!D}$。事实上，若
+$\Struct{N} \models_L !D$，则对某个
+$\Struct{M}\models_L !E$，有
+$\Struct{N}\models !D_{\Struct{M}}$，从而（由引理的假设）也有
 $\Struct{N}\models_L !E$。反过来，若
-$\Struct{N}\models_L !E$，则 $!D_{\Struct{N}}$ 是 $!D$ 的一个析取项；
-又因 $\Struct{N}\models !D_{\Struct{N}}$，故
-$\Struct{N}\models !D$。
+$\Struct{N}\models_L !E$，则 $!D_\Struct{N}$ 是 $!D$ 的一个析取项；
+又因 $\Struct{N} \models !D_\Struct{N}$，故
+$\Struct{N} \models_L !D$。
 \end{proof}
 
 \begin{thm}[Lindstr\"om 定理]
-  \ollabel{thm:lindstrom} 设 $\tuple{L,\models_L}$ 是具有紧致性质与
-  L\"owenheim--Skolem 性质的正规抽象逻辑。那么
-  $\tuple{L,\models_L}\leq\tuple{F,\models}$；因而
+  \ollabel{thm:lindstrom} 设 $\tuple{L,\models_L}$ 具有紧致性质与
+  L\"owenheim--Skolem 性质。那么
+  $\tuple{L, \models_L} \le \tuple{F, \models}$；因而
   $\tuple{L,\models_L}$ 与一阶逻辑等价。
 \end{thm}
 
@@ -59,9 +53,9 @@ $\Struct{N}\models !D$。
 由 \olref{lem:lindstrom}，只须证明：对任意
 $!E\in L(\Lang{L})$，其中 $\Lang{L}$ 有限，存在 $n\in\Nat$，使任意
 两个!!{structure} $\Struct{M}$ 与 $\Struct{N}$ 都满足：若
-$\Struct{M}\equiv_n\Struct{N}$，则二者对~$!E$ 的真值一致。这样，$!E$
+$\Struct{M}\equiv_n\Struct{N}$，则 $\Struct{M}$ 与 $\Struct{N}$ 对~$!E$ 的真值一致。这样，$!E$
 便等价于一阶!!{sentence}，从而
-$\tuple{L,\models_L}\leq\tuple{F,\models}$。这里所用!!{language}有限，
+$\tuple{L, \models_L} \le \tuple{F, \models}$。这里所用!!{language}有限，
 并且除个体常元外只含关系符号；由
 \olref[bas][pis]{thm:b-n-f}，条件
 $\Struct{M}\equiv_n\Struct{N}$ 可替换为相应的代数条件
@@ -71,10 +65,10 @@ $I_n(\emptyset,\emptyset)$。
 $\Struct{M}_n$ 与 $\Struct{N}_n$，使
 $I_n(\emptyset,\emptyset)$，但例如
 $\Struct{M}_n\models_L !E$ 而
-$\Struct{N}_n\not\models_L !E$。由同构性质，可以选取这些
-结构的同构副本，使所有副本对个体常元使用同一组解释，而各副本
-的其余元素彼此不交。语言中的原子!!{sentence}只有有限多
-个；必要时取子序列，还可假定各 $\Struct{M}_n$ 对它们的真值相同。于是
+$\Struct{N}_n\not\models_L !E$。由同构性质，可以假定所有
+$\Struct{M}_n$ 用相同的对象解释语言的常元；此外，由于语言中的
+原子!!{sentence}只有有限多个，还可假定它们满足相同的原子
+!!{sentence}（否则可取 $\Struct{M}_n$ 的一个子序列）。于是
 可令 $\Struct{M}$ 为所有 $\Struct{M}_n$ 的并，即以每个
 $\Struct{M}_n$ 为子结构的唯一最小!!{structure}。如
 \olref[lsp]{thm:abstract-p-isom} 的证明那样，令 $\Struct{M}^*$ 为
@@ -82,61 +76,35 @@ $\Struct{M}$ 的扩张；其!!{domain}是
 $\Domain{M}\cup\Domain{M}^{<\omega}$，扩张后的!!{language}含有表示拼接
 的谓词 $P$ 与~$Q$。
 
-使用同一个配对子序列，对 $\Struct{N}_n$ 同样选取副本，并定义 $\Struct{N}$ 与
-$\Struct{N}^*$。与前一证明一样，对元素、序列和指标分别取带有不同标记的
-互不相交副本；分量是相应语言约化的子结构，在比较时恢复原来的命名。
-现在令 $\Struct{A}$ 为如下!!{structure}：其!!{domain}
-包含 $\Struct{M}^*$ 与 $\Struct{N}^*$ 的!!{domain}，还包含带自然次序
-$\leq$ 的自然数~$\Nat$。它的!!{language}由两侧互不相交的重命名后的~$\Lang{L}$
-副本组成，并增添若干谓词，分别
-表示 $\Domain{M}$、$\Domain{N}$、$\Domain{M}^{<\omega}$ 与
-$\Domain{N}^{<\omega}$，并按下式编码 $\Struct{M}_n$、
-$\Struct{N}_n$ 及其有限序列的!!{domain}：
+类似地定义 $\Struct{N}_n$、$\Struct{N}$ 与 $\Struct{N}^*$。现在令
+$\Struct{M}$ 为如下!!{structure}：其!!{domain}包含 $\Struct{M}^*$ 与
+$\Struct{N}^*$ 的!!{domain}，还包含带自然次序~$\le$ 的自然数~$\Nat$；
+其!!{language}增添若干谓词，分别表示!!{domain} $\Domain{M}$、$\Domain{N}$、
+$\Domain{M}^{<\omega}$ 与 $\Domain{N}^{<\omega}$，以及按下式编码
+$\Struct{M}_n$ 与 $\Struct{N}_n$ 之论域的谓词：
 \begin{align*}
   \Domain{M_n} & = \Setabs{a \in \Domain{M}}{R(a, n)}; & 
   \Domain{N_n} & = \Setabs{a \in \Domain{N}}{S(a,n)}; \\
-  \Domain{M_n}^{<\omega} & = \Setabs{a \in \Domain{M}^{<\omega}}{R(a,n)}; &
-  \Domain{N_n}^{<\omega} & = \Setabs{a \in \Domain{N}^{<\omega}}{S(a,n)}.
+  \Domain{M}^{<\omega}_n & = \Setabs{a \in \Domain{M}^{<\omega}}{R(a,n)}; &
+  \Domain{N}^{<\omega}_n & = \Setabs{a \in \Domain{N}^{<\omega}}{S(a,n)}.
 \end{align*}
-!!{structure}~$\Struct{A}$ 还带有四元关系~$J$，使
-$J(m,n,\mathbf{a},\mathbf{b})$ 成立，当且仅当 $\mathbf{a}$ 与
-$\mathbf{b}$ 分别是 $\Domain{M_m}$ 与 $\Domain{N_m}$ 中!!{element}的序列，
-且 $I_n(\mathbf{a},\mathbf{b})$ 对 $\Struct{M}_m$ 与 $\Struct{N}_m$ 成立。
+!!{structure}~$\Struct{M}$ 还带有一个三元关系 $J$，使得
+$J(n, \mathbf{a}, \mathbf{b})$ 成立当且仅当 $I_n(\mathbf{a}, \mathbf{b})$。
 
-利用正规性的相对化性质、布尔性质以及它对一阶逻辑的包含关系，可以在
-由 $R$、$S$、$J$ 等扩充的!!{language}中写出一个
-$L$-!!{sentence}~$!D$。它断言：$\leq$ 是有首元而无末元的离散线性序；
-对每个指标~$m$，都有 $J(m,m,\emptyseq,\emptyseq)$；
-对序中的每个~$n$，都有
-$\Struct{M}_n\models_L !E$、
-$\Struct{N}_n\not\models_L !E$；并且对序中的每个~$n$ 和每个~$m$，
-$J(m,n,\mathbf{a},\mathbf{b})$ 编码固定的 $\Struct{M}_m$、$\Struct{N}_m$
-这一对结构在首个秩和后继秩处的条件。要求这些元组在每个秩处都在该对
-结构中满足相同的原子!!{formula}。
+现在，在用 $R$、$S$、$J$ 等扩充的!!{language}~$\Lang{L}$ 中，存在!!a{sentence}~$!D$，
+它断言 $\le$ 是有首元而无末元的离散线性序，并且满足 $\Struct{M}_n \models !E$、
+$\Struct{N}_n \not\models !E$，且对序中的每个 $n$，
+$J(n, \mathbf{a}, \mathbf{b})$ 成立当且仅当 $I_n(\mathbf{a}, \mathbf{b})$。
 
-为明确运用紧致性质，向语言加入常元~$c$，并考虑句子集
-\[
-\Gamma=\{!D\}\cup\{\bar{k}<c:k\in\Nat\},
-\]
-其中 $\bar{k}$ 表示次序中的第~$k$ 个标准位置。$\Gamma$ 的每个有限子集
-都可在 $\Struct{A}$ 的某个扩张中满足：只须把~$c$ 解释为充分大的自然数。
-由紧致性质，$\Gamma$ 有模型 $\Struct{A}^*$；令~$n^*$ 为其中~$c$ 的
-解释，则 $n^*$ 大于每个标准位置，因而是非标准元素。特别地，
-$\Struct{A}^*$ 含有分量约化
+利用紧致性质，可以找到 $!D$ 的一个模型 $\Struct{M}^*$，其中的序含有一个
+非标准元素~$n^*$。特别地，$\Struct{M^*}$ 将含有子!!{structure}
 $\Struct{M_{n^*}}$ 与 $\Struct{N_{n^*}}$，满足
-$\Struct{M_{n^*}}\models_L !E$ 而
-$\Struct{N_{n^*}}\not\models_L !E$。
-
-现在定义由 $\Domain{M_{n^*}}$ 与 $\Domain{N_{n^*}}$ 中 $k$-元组之
-配对组成的集合 $\mathcal{I}$：当 $\mathbf{a}$、$\mathbf{b}$ 的长度均为
-$k$ 时，令
-\[
-\tuple{\mathbf{a},\mathbf{b}}\in\mathcal{I}
-\quad\text{当且仅当}\quad
-J(n^*,n^*-k,\mathbf{a},\mathbf{b}).
-\]
-由于 $n^*$ 非标准，对每个标准~$k$ 都有 $n^*-k>0$；$J$ 所编码的往返
-条件遂表明 $\mathcal{I}$ 见证
+$\Struct{M_{n^*}}\models_L !E$ 且
+$\Struct{N_{n^*}}\not\models_L !E$。但现在可以定义由
+$\Domain{M_{n^*}}$ 与 $\Domain{N_{n^*}}$ 中 $k$-元组之配对组成的集合
+$\mathcal{I}$：令 $\tuple{\mathbf{a}, \mathbf{b}} \in \mathcal{I}$ 当且仅当
+$J(n^*-k, \mathbf{a}, \mathbf{b})$，其中 $k$ 是 $\mathbf{a}$ 与 $\mathbf{b}$ 的长度。
+由于 $n^*$ 非标准，对每个标准~$k$ 都有 $n^* - k >0$，而集合 $\mathcal{I}$ 见证
 $\Struct{M_{n^*}}\simeq_p\Struct{N_{n^*}}$。但由
 \olref[lsp]{thm:abstract-p-isom}，$\Struct{M_{n^*}}$ 与
 $\Struct{N_{n^*}}$ 在~$L$ 中初等等价，矛盾。

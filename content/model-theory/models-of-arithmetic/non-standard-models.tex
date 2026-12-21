@@ -18,16 +18,14 @@
 若 $\Lang{L_A}$ 的一个!!{structure}~$\Struct{M}$ 不与
 $\Struct{N}$ 同构，则称它为\emph{非标准的}。若!!{element}
 $x \in \Domain{M}$ 对某个 $n \in \Nat$ 满足
-$x = \Value{\num{n}}{M}$，则称其为（$\Struct{M}$ 的）\emph{标准数}（standard number）；
+等于 $\Value{\num{n}}{M}$，则称其为（$\Struct{M}$ 的）\emph{标准数}（standard number）；
 否则称其为\emph{非标准数}（non-standard number）。
 \end{defn}
 
 \begin{explain}
 由 \olref[stm]{prop:standard-domain}，$\Lang{L_A}$ 的任意标准
-!!{structure}只含标准!!{element}。因此，只要存在非标准!!{element}，就足以
-保证该!!{structure}是非标准的。反过来，由 \olref[stm]{prop:thq-standard}，
-$\Th{Q}$ 的非标准模型必定至少含有一个非标准元素；对于任意!!{structure}，
-这一点并不成立。
+!!{structure}只含标准!!{element}。因此，一个非标准!!{structure}必定至少含有一个非标准元素。
+事实上，存在非标准!!{element}就足以保证该!!{structure}是非标准的。
 \end{explain}
 
 \begin{prop}
@@ -62,7 +60,7 @@ $\Assign{\prime}{M_i}$。
 
 \begin{explain}
 要给出 $\Lang{L_A}$ 的非标准!!{structure}并不困难。例如，取
-!!{domain}为~$\Int$ 的结构，并按通常方式解释所有非逻辑符号。由于负数不可能是任何
+!!{domain}为~$\Int$ 的结构，并按通常方式解释所有非逻辑符号。由于对任何~$n$，负数都不是
 $\num{n}$ 的值，该结构是非标准的。当然，它不是我们所说的算术
 \emph{模型}（model of arithmetic），因为它不会使与~$\Struct{N}$ 相同的句子为真。例如，
 $\lforall[x][\eq/[x'][\Obj{0}]]$ 为假。不过，利用紧致性定理，可以很容易
@@ -81,20 +79,20 @@ $\Th{TA}$ 有一个!!a{enumerable}非标准模型。
 \eq/[c][\num{2}], \dots\}.
 \]
 $\Gamma$ 的任意模型~$\Struct{M^c}$ 都会含有!!a{element}
-$x = \Assign{c}{M^c}$，且此元素是非标准的，因为对所有
-$n \in \Nat$ 都有 $x \neq \Value{\num{n}}{M^c}$。又显然有
+$x = \Assign{c}{M}$，且此元素是非标准的，因为对所有
+$n \in \Nat$ 都有 $x \neq \Value{\num{n}}{M}$。又显然有
 $\Sat{M^c}{\Th{TA}}$，因为 $\Th{TA} \subseteq \Gamma$。若只需忘掉
 $c$，便可把 $\Struct{M^c}$ 化为 $\Lang{L_A}$ 的!!a{structure}
 $\Struct{M}$；其论域仍含有非标准元素~$x$，并且仍有
 $\Sat{M}{\Th{TA}}$。后一事实成立，是因为 $c$ 不出现在
-$\Th{TA}$ 中。因此，只需证明 $\Gamma$ 有模型：由于其!!{language}可数，L\"owenheim--Skolem 定理保证它也有!!a{enumerable}模型。
+$\Th{TA}$ 中。因此，只需证明 $\Gamma$ 有模型。
 
 我们用紧致性定理证明~$\Gamma$ 有模型。若 $\Gamma$ 的每个有限子集都
 可满足，则 $\Gamma$ 也可满足。任取有限子集
 $\Gamma_0 \subseteq \Gamma$。$\Gamma_0$ 含有若干来自
 $\Th{TA}$ 的!!{sentence}以及若干形如~$\eq/[c][\num{n}]$ 的句子，
 但二者都只有有限多个。设 $k$ 是满足
-$\eq/[c][\num{k}] \in \Gamma_0$ 的最大数；若没有这样的不等式，则取 $k=0$。把~$\Struct{N}$ 扩张为
+$\eq/[c][\num{k}] \in \Gamma_0$ 的最大数。把~$\Struct{N}$ 扩张为
 $\Struct{N_k}$，并规定 $\Assign{c}{N_k} = k+1$。
 则 $\Sat{N_k}{\Gamma_0}$：若 $!A \in \Th{TA}$，由于
 $\Struct{N_k}$ 除了~$c$ 外与~$\Struct{N}$ 完全相同，而 $c$ 又不出现

@@ -25,8 +25,8 @@
     参数~$a$ 是 Church 数码，它便归约到一个 Church 数码。具体来看：}
    (\lambd[a][\lambd[fx][f ({a} f x)]])\,\num{n} & \redone
    \lambd[fx][f ({\num{n}} f x)].
-   \intertext{内嵌项~$\num{n}fx$ 依次含有两个可约式，因为~$\num{n}$ 就是
-     $\lambd[fx][f^nx]$。因此~$\num{n}fx\red f^nx$，从而整个项满足}
+   \intertext{内嵌项~$\num{n}fx$ 是一个可约式，因为~$\num{n}$ 就是
+     $\lambd[fx][f^nx]$。因此~$\num{n}fx\redone f^nx$，从而整个项满足}
    \fn{Succ}\, \num n & \red \lambd[fx][f(f^n(x))],
 \end{align*}
 也就是~$\num{n+1}$。
@@ -65,15 +65,15 @@
 \intertext{第一个加法项的工作方式如下：$\fn{Add}$ 先接受两个数~${a}$ 与
   ${b}$。其结果是一个接受~$f$ 与~$x$ 并返回~$af(bfx)$ 的函数。若~$a$
   与~$b$ 分别是 Church 数码~$\num{n}$ 与~$\num{m}$，则该项归约到
-  $f^{n+m}(x)$，也就是~$f^n(f^m(x))$。逐步写出即为：}
-  (\lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]])\num n\,\num m & \red
+  $f^{n+m}(x)$，也就是~$f^{n}(f^{m}(x))$。逐步写出即为：}
+  (\lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]])\num n\,\num m & \redone
   \lambd[fx][\num{n}\, f (\num {m}\, f x)] \\
-  & \red \lambd[fx][\num{n}\, f (f^m x)] \\
-  & \red \lambd[fx][f^n (f^m x)] \ident \num {n+m}.
-\intertext{加法的第二种表示~$\fn{Add}'$ 采用不同方式。把它应用于两个 Church
+  & \redone \lambd[fx][\num{n}\, f (f^m x)] \\
+  & \redone \lambd[fx][f^n (f^m x)] \ident \num {n+m}.
+\intertext{加法的第二种表示~$\fn{Add'}$ 采用不同方式。把它应用于两个 Church
   数码~$\num{n}$ 与~$\num{m}$，得到}
 \fn{Add}' \num n \,\num m
-& \red \num{n}\, \fn{Succ}\, \num{m}.
+& \redone \num{n}\, \fn{Succ}\, \num{m}.
 \intertext{而~$\num{n}fx$ 总能归约到~$f^n(x)$，所以}
   \num{n}\,  \fn{Succ}\, \num{m} & \red \fn{Succ}^n(\num{m}).
 \end{align*}
@@ -95,7 +95,7 @@
   $\lambd[fx][\num{n}(\num{m}\,f)x]$。项~$\num{m}f$ 定义了一个函数，它
   把~$f$ 对其参数应用~$m$ 次。因此，$\num{n}(\num{m}f)x$ 把“应用~$f$
   共~$m$ 次”这个函数本身对~$x$ 应用~$n$ 次。换言之，我们把~$f$ 对~$x$
-  应用~$n\cdot m$ 次。所得范式恰是 Church 数码~$\num{n\cdot m}$。
+  应用~$n\cdot m$ 次。所得范式恰是 Church 数码~$\num{nm}$。
 \end{proof}
 
 \begin{editorial}

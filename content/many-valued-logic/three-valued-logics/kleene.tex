@@ -35,7 +35,7 @@ $\lnot !A\lor !B$ 等值。
 \begin{defn}
 \emph{Kleene 强逻辑}~$\LogKs$ 由下列矩阵定义：
 \begin{enumerate}
-  \item 由~$\lnot$、$\land$、$\lor$ 和~$\lif$ 组成的无常项命题语言。
+  \item 含有~$\lnot$、$\land$、$\lor$ 和~$\lif$ 的标准命题语言~$\Lang L_0$。
   \item 真值集合~$V=\{\True,\Undef,\False\}$。
   \item $\True$ 是唯一的指定真值，即~$V^+=\{\True\}$。
   \item 真值函数由下表给出：
@@ -78,7 +78,7 @@ $\lnot !A\lor !B$ 等值。
 \begin{defn}
 \emph{Kleene 弱逻辑}~$\LogKw$ 由下列矩阵定义：
 \begin{enumerate}
-  \item 由~$\lnot$、$\land$、$\lor$ 和~$\lif$ 组成的无常项命题语言。
+  \item 含有~$\lnot$、$\land$、$\lor$ 和~$\lif$ 的标准命题语言~$\Lang L_0$。
   \item 真值集合~$V=\{\True,\Undef,\False\}$。
   \item $\True$ 是唯一的指定真值，即~$V^+=\{\True\}$。
   \item 真值函数由下表给出：
@@ -123,9 +123,9 @@ $\lnot !A\lor !B$ 等值。
 \end{prop}
 
 \begin{proof}
-  令每个!!{propositional variable}~$p$ 都满足
-  $\pAssign{v}(p)=\Undef$。对公式作归纳可知，任意公式~$!A$ 在两个逻辑中
-  都有真值~$\pValue{v}(!A)=\Undef$，因为
+  若对每个!!{propositional variable}~$p$ 都有
+  $\pAssign v(p) = \Undef$，则任意公式~$!A$ 都
+  有真值~$\pValue v(!A) = \Undef$，因为
   \[
     \tf{\lnot}(\Undef) = \tf{\lor}(\Undef, \Undef) = \tf{\land}(\Undef,
   \Undef) = \tf{\lif}(\Undef, \Undef) = \Undef

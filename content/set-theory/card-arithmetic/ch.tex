@@ -28,8 +28,8 @@
 
 对 $\cardsucc{\cardfont{a}}$ 的定义是正当的，因为
 \olref[cardinals][classing]{lem:NoLargestCardinal} 告诉我们：对每个基数
-$\cardfont{a}$，都存在一个更大的基数；而超限归纳保证其中有一个\emph{最小}
-基数。$\aleph$ 与 $\beth$ 两个序列的其余部分由超限递归给出。
+$\cardfont{a}$，都存在一个大于 $\cardfont{a}$ 的基数；而超限归纳保证有一个大于 $\cardfont{a}$ 的\emph{最小}
+基数。$\cardfont{a}$ 的定义的其余部分由超限递归给出。
 
 “$\aleph$”记号由康托尔引入；这是希伯来字母 \emph{aleph}（阿列夫），既是
 希伯来字母表的第一个字母，也是希伯来语“无限”一词的首字母。“$\beth$”
@@ -60,26 +60,14 @@ $\cardfont{a}=\aleph_\gamma$。
 \end{prop}
 
 \begin{proof}
-按无限基数作超限归纳。基础情形由
-$\omega=\aleph_0$ 给出。作为归纳假设，设每个满足
-$\omega\leq\cardfont{b}<\cardfont{a}$ 的基数 $\cardfont{b}$ 都可唯一写成
-$\aleph_{\gamma_\cardfont{b}}$。若对某个无限基数 $\cardfont{b}$ 有
+按基数作超限归纳。作为归纳假设，设若 $\cardfont{b}<\cardfont{a}$，则
+$\cardfont{b}=\aleph_{\gamma_\cardfont{b}}$。若对某个 $\cardfont{b}$ 有
 $\cardfont{a}=\cardsucc{\cardfont{b}}$，则
-$\cardfont{a}=\cardsucc{(\aleph_{\gamma_\cardfont{b}})}=
-\aleph_{\gamma_\cardfont{b}+1}$。若 $\cardfont{a}>\omega$ 且不是任何基数的
-后继基数（successor cardinal），则所有较小的无限基数在 $\cardfont{a}$ 中共尾；由于基数是序数，
-有
-\[
-\cardfont{a}=\bigcup_{\substack{\omega\leq\cardfont{b}<\cardfont{a}\\
-\cardfont{b}\text{ 是基数}}}\cardfont{b}
-=\bigcup_{\substack{\omega\leq\cardfont{b}<\cardfont{a}\\
-\cardfont{b}\text{ 是基数}}}\aleph_{\gamma_\cardfont{b}}
-=\aleph_\gamma,
-\]
-其中
-$\gamma=\bigcup_{\substack{\omega\leq\cardfont{b}<\cardfont{a}\\
-\cardfont{b}\text{ 是基数}}}\gamma_\cardfont{b}$。最后，$\aleph$ 序列严格
-递增，所以这样的 $\gamma$ 唯一。
+$\cardfont{a}=\cardsucc{(\aleph_{\gamma_\cardfont{b}})}=\aleph_{\gamma_\cardfont{b}+1}$。
+若 $\cardfont{a}$ 不是任何基数的后继，则由于基数是序数，有
+$\cardfont{a}=\bigcup_{\cardfont{b}<\cardfont{a}}\cardfont{b}=\bigcup_{\cardfont{b}<\cardfont{a}}{\aleph_{\gamma_\cardfont{b}}}$，
+所以 $\cardfont{a}=\aleph_\gamma$，其中
+$\gamma=\bigcup_{\cardfont{b}<\cardfont{a}}\gamma_\cardfont{b}$。
 \end{proof}
 
 既然每个无限基数都是某个 $\aleph$，自然会问：每个无限基数也都是某个
@@ -91,10 +79,10 @@ $\beth$ 吗？如果确实如此，那么无限基数便会与取幂集运算“
 $\aleph_\alpha=\beth_\alpha$。
 \end{defish}
 
-此外，若 GCH 成立，就能大幅化简基数幂。特别地，若 $\cardfont{a}$ 是无限基数且
-$0<\cardfont{b}<\cardfont{a}$，可以证明
+此外，若 GCH 成立，就能大幅化简基数幂。特别地，当 $\cardfont{b}<\cardfont{a}$ 时，
+可以证明 $\cardexpo{\cardfont{a}}{\cardfont{b}}$ 的值落在
 $\cardfont{a}\leq\cardexpo{\cardfont{a}}{\cardfont{b}}\leq
-\cardsucc{\cardfont{a}}$。继而还能给出精确条件，判定两种可能性中哪一种成立
+\cardsucc{\cardfont{a}}$ 之间。继而还能给出精确条件，判定两种可能性中哪一种成立
 （即 $\cardfont{a}=\cardexpo{\cardfont{a}}{\cardfont{b}}$，还是
 $\cardexpo{\cardfont{a}}{\cardfont{b}}=\cardsucc{\cardfont{a}}$）。
 \footnote{该条件由\emph{共尾性}（cofinality）决定。}

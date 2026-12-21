@@ -23,7 +23,7 @@ $n$ 元!!{predicate}~$P$ 的某个!!{language}中的理论~$\Sigma(P)$
 不过，显式定义只是定义一个关系的一种方式；这里所谓定义，是指完全确定该
 关系。一个理论还可能具有如下性质：在其任何模型中，$P$ 的解释都由该
 !!{language}其余部分的解释唯一确定。可定义性定理指出，只要一个理论以这种
-方式固定~$P$ 的解释，也就是\emph{隐式定义}（implicit definition）~$P$，它就也显式定义~$P$。
+方式固定~$P$ 的解释，也就是\emph{隐式定义}（implicit definition）~$P$，它就也显式定义它。
 
 \begin{defn}
 设 $\Lang{L}$ 是不含!!{predicate}~$P$ 的!!a{language}。
@@ -59,7 +59,7 @@ $\Lang{L} \cup \{P\}$ 后所得的!!{structure}~$\Struct{M'}$，满足
 $\Assign{P}{M'} = R$；$\Expan{M}{R'}$ 类似。
 
 \begin{thm}[Beth 可定义性定理]
-$\Lang{L} \cup \{P\}$ 的!!{sentence}集 $\Sigma(P)$ 隐式定义~$P$
+$\Lang{L} \cup \{P\}$ 的!!{formula}集 $\Sigma(P)$ 隐式定义~$P$
 当且仅当 $\Sigma(P)$ 显式定义~$P$。
 \end{thm}
 
@@ -88,8 +88,8 @@ $!A(P) \in \Delta_0$，或 $!A(P') \in \Delta_1$；相应地，令
 $!D(P')$ 为所有满足 $!A(P) \in \Delta_0$ 或
 $!A(P') \in \Delta_1$ 的!!{sentence}~$!A(P')$ 的合取。则
 $!D(P) \land !D(P') \Entails
-\Atom{P}{c_1, \dots, c_n} \to \Atom{P'}{c_1,\dots,c_n}$。
-可以重新排列，使!!{predicate}~$P$ 与~$P'$ 各自只出现在 $\Entails$ 的一侧：
+\Atom{P}{c_1, \dots, c_n} \to P'c_1\dots c_n$。
+可以重新排列，使每个!!{predicate}只出现在 $\Entails$ 的一侧：
 \[
 !D(P) \land \Atom{P}{c_1, \dots, c_n} \Entails
 !D(P') \to \Atom{P'}{c_1, \dots, c_n}.
@@ -97,16 +97,16 @@ $!D(P) \land !D(P') \Entails
 由 Craig 插值定理，存在一个不含 $P$ 或 $P'$ 的!!a{sentence}
 $!C(c_1,\dots,c_n)$，使得
 \begin{align*}
-  {!D}(P) \land \Atom{P}{c_1, \dots, c_n}
+  !D(P) \land \Atom{P}{c_1, \dots, c_n}
   & \Entails !C(c_1,\dots, c_n); \\
-  {!C}(c_1,\dots, c_n)
+  !C(c_1,\dots, c_n)
   & \Entails !D(P') \to \Atom{P'}{c_1, \dots, c_n}.
 \end{align*}
 由前一个后承关系，
 $!D(P) \Entails \Atom{P}{c_1,\dots,c_n} \lif
 !C(c_1,\dots,c_n)$。对后一个后承关系，注意一个
-$\Lang{L} \cup \{P\}$-模型 $\Expan{M}{R}$ 满足~$!A(P)$，当且仅当
-相应的 $\Lang{L} \cup \{P'\}$-模型 $\Expan{M}{R}$ 满足~$!A(P')$；
+$\Lang{L} \cup \{P\}$-模型满足 $\Expan{M}{R} \Entails !A(P)$，当且仅当
+相应的 $\Lang{L} \cup \{P'\}$-模型满足 $\Expan{M}{R} \models !A(P')$；
 于是
 $!C(c_1,\dots,c_n) \Entails
 !D(P) \lif \Atom{P}{c_1,\dots,c_n}$，由此得到

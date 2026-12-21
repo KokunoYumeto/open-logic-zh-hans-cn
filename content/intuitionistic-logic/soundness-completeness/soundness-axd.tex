@@ -25,11 +25,11 @@
   对从~$\Gamma$ 得到~$!A$ 的!!{derivation}中!!{formula}的数目~$n$
   作归纳。我们证明：如果~$!A_1$、\dots、$!A_n = !A$ 是从~$\Gamma$
   出发的一个!!a{derivation}，那么~$\Gamma \Entails !A_n$。注意，如果
-  $!A_1$、\dots、$!A_n$ 是!!a{derivation}，那么对任意~$0<k<n$，
+  $!A_1$、\dots、$!A_n$ 是!!a{derivation}，那么对任意~$k<n$，
   $!A_1$、\dots、$!A_k$ 也是!!a{derivation}。
 
   不存在长度为~$0$ 的!!{derivation}，所以当~$n=0$ 时结论空泛成立。
-  对~$n>0$，假设结论对所有长度小于~$n$ 的!!{derivation}成立。按照
+  因此结论对所有长度为~$<n$ 的!!{derivation}成立。按照
   $!A_n$ 的理由分类讨论。
   
   \begin{enumerate}
@@ -43,7 +43,7 @@
     都是从~$\Gamma$ 出发的!!{derivation}，所以由归纳假设，
     $\Gamma \Entails !A_i$ 且~$\Gamma \Entails !A_i \lif !A_n$。
     
-    假设~$\mSat{M}{\Gamma}[w]$。由~$\Gamma \Entails !A_i \lif !A_n$
+    假设~$\mSat{M}{\Gamma}[w]$。由~$\mSat{M}{\Gamma}[w]$ 与~$\Gamma \Entails !A_i \lif !A_n$
     得~$\mSat{M}{!A_i \lif !A_n}[w]$。按照定义，这意味着对每个满足
     $Rww'$ 的~$w'$，只要~$\mSat{M}{!A_i}[w']$，就有
     $\mSat{M}{!A_n}[w']$。由于~$R$ 自反，$w$ 是满足~$Rww'$ 的

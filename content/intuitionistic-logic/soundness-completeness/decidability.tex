@@ -15,70 +15,31 @@
 只需证明~$\mSat{M}{!A}$ 对所有有限模型（即世界集有限的模型）都成立。
 
 \begin{thm}\ollabel{thm:decidability}
-  如果~$\Entails/ !A$，就存在有限关系模型~$\mModel{M'}$，使得
-  $\mSat/{M'}{!A}$。
+  如果~$\Entails/ !A$，就存在有限模型~$\mSat/{M'}{!A}$。
 \end{thm}
 
 \begin{proof}
-  由~$\Entails/ !A$，可取关系模型
-  $\mModel{M}=\tuple{W,R,V}$ 与世界~$w_0 \in W$，使得
-  $\mSat/{M}{!A}[w_0]$。令~$\Sigma$ 为~$!A$ 的所有子公式组成的有限集；
-  其中把~$\lnot !B$ 看作~$!B \lif \lfalse$ 的缩写。对每个~$w \in W$，
-  定义它的~$\Sigma$-理论
-  \[
-    [w]_\Sigma =
-    \Setabs{!B \in \Sigma}{\mSat{M}{!B}[w]}.
-  \]
-  定义~$\mModel{M'}=\tuple{W',R',V'}$，其中
-  \[
-    W'=\Setabs{[w]_\Sigma}{w\in W},
-    \qquad
-    R'[w]_\Sigma[v]_\Sigma \quad\text{当且仅当}\quad
-    [w]_\Sigma\subseteq[v]_\Sigma,
-  \]
-  并且
-  \[
-    V'(p)=
-    \begin{cases}
-      \Setabs{[w]_\Sigma\in W'}{p\in[w]_\Sigma} & \text{如果 }p\in\Sigma,\\
-      \emptyset & \text{如果 }p\notin\Sigma.
-    \end{cases}
-  \]
-  由于~$W'$ 是~$\Sigma$ 的幂集的子集，它至多有~$2^{|\Sigma|}$ 个元素，
-  因而有限。集合包含关系是偏序，且~$V'$ 相对于它单调，所以
-  $\mModel{M'}$ 是有限关系模型。
+  假设~$\mModel{M}=\tuple{W, R, V}$ 满足~$\mSat/{M}{!A}$，而~$P$ 是出现于~$!A$ 中的
+  !!{propositional variable}的集合。定义~$\mModel{M'}=\tuple{W', R', V'}$：
+  令~$W' = \Setabs{[w]}{w \in W}$，其中~$[w] = \Setabs{p \in P}{w \in V(p)}$；
+  令~$R'$ 为子集关系；令~$V'(p)=\Setabs{[w]}{p \in [w]}$。显然~$W'$ 是有限集，
+  且~$\mModel{M'}$ 是!!a{relational model}。
 
-  对每个~$!B\in\Sigma$，对~$!B$ 的构造作归纳可证
+  对~$!A$ 作归纳可以证明：
   \[
-    \mSat{M}{!B}[w] \quad\text{当且仅当}\quad
-    \mSat{M'}{!B}[[w]_\Sigma].
+    \mSat{M}{!A}[w] \text{ 当且仅当 } \mSat{M'}{!A}[{[w]}]
   \]
-  原子、$\lfalse$、合取与析取情形直接由定义和归纳假设得到。关键的条件式
-  情形如下。若~$\mSat{M}{!C\lif !D}[w]$ 且
-  $R'[w]_\Sigma[v]_\Sigma$，则~$!C\lif !D\in[w]_\Sigma\subseteq
-  [v]_\Sigma$，所以~$\mSat{M}{!C\lif !D}[v]$。如果
-  $\mSat{M'}{!C}[[v]_\Sigma]$，由归纳假设得~$\mSat{M}{!C}[v]$，
-  从而~$\mSat{M}{!D}[v]$，再由归纳假设得
-  $\mSat{M'}{!D}[[v]_\Sigma]$。反过来，如果
-  $\mSat/{M}{!C\lif !D}[w]$，就存在满足~$Rwv$ 的~$v$，使
-  $\mSat{M}{!C}[v]$ 且~$\mSat/{M}{!D}[v]$。真值持久性给出
-  $[w]_\Sigma\subseteq[v]_\Sigma$，归纳假设于是给出~$\mModel{M'}$
-  中反驳~$!C\lif !D$ 的可达世界~$[v]_\Sigma$。否定情形由它作为
-  蕴涵到~$\lfalse$ 的缩写得到。
-
-  最后，$!A\in\Sigma$，所以由~$\mSat/{M}{!A}[w_0]$ 与上述等价式，
-  $\mSat/{M'}{!A}[[w_0]_\Sigma]$。因此~$\mSat/{M'}{!A}$。
+  对所有只含~$P$ 中!!{propositional variable}的!!{formula}~$!A$ 都成立。
+  这一点留给读者作为练习。
 \end{proof}
 
 \begin{prob}
-补全~\olref[int][sc][dec]{thm:decidability} 中过滤真值引理的归纳细节，即证明
-对每个~$!B\in\Sigma$ 与~$w\in W$，
-$\mSat{M}{!B}[w]$ 当且仅当~$\mSat{M'}{!B}[[w]_\Sigma]$。
+通过证明对所有只含~$P$ 中命题变元的!!{formula}~$!A$，都有
+$\mSat{M,w}{!A}$ 当且仅当~$\mSat{M',[w]}{!A}$，补全
+\olref[int][sc][dec]{thm:decidability} 的证明。
 \end{prob}
 
-由~\olref{thm:decidability} 以及界~$|W'|\leq 2^{|\Sigma|}$ 可知：
-可以枚举这个有限范围内的偏序与单调赋值（monotone valuation），从而用算法判定~$\Entails !A$
-是否成立。
+由~\olref{thm:decidability} 可知，存在一个算法可以判定~$\Entails !A$ 是否成立。
 
 
 \end{document}

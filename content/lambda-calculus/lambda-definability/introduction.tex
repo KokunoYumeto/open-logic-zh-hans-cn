@@ -46,18 +46,18 @@ $f(n)=m$ 当且仅当~$F\,\num n\red\num m$。由 Church--Rosser 性质，范式
 是~!!{lambda definable}。这个概念可以推广到多元函数和部分函数。
 
 \begin{defn}
-设~$f$ 是从~$\Nat^k$ 到~$\Nat$ 的~$k$ 元部分函数。称 lambda 项~$F$
-\emph{!!{lambda define}}~$f$，若对所有~$n_0,\dots,n_{k-1}$，
+设~$f\colon \Nat^k \to \Nat$。称 lambda 项~$F$
+\emph{!!{lambda define}}~$f$，若对所有~$n_0$，\dots，~$n_{k-1}$，
 \[
 F \, \num{n_0} \, \num{n_1} \dots \num{n_{k-1}} \red \num{f(n_0, n_1, \dots,
   n_{k-1})}
 \]
-在~$f(n_0,\dots,n_{k-1})$ 有定义时上式成立，而在~$f(n_0,\dots,n_{k-1})$
-无定义时，$F\,\num{n_0}\,\num{n_1}\dots\num{n_{k-1}}$ 没有范式。
+在~$f(n_0,\dots,n_{k-1})$ 有定义时上式成立，否则
+$F\,\num{n_0}\,\num{n_1}\dots\num{n_{k-1}}$ 没有范式。
 \end{defn}
 
 常值函数是一个非常简单的例子。项~$C_k\ident\lambd[x][\num{k}]$
-!!{lambda define} 满足~$c_k(n)=k$ 的函数~$c_k\colon\Nat\to\Nat$。
+!!{lambda define} 满足~$c(n)=k$ 的函数~$c_k\colon\Nat\to\Nat$。
 这是因为，对任意~$n$，
 $C_k\,\num n\ident(\lambd[x][\num{k}])\num n\redone\num{k}$。
 恒等函数由~$\lambd[x][x]$ !!{lambda defined}。更复杂的函数当然更难定义，

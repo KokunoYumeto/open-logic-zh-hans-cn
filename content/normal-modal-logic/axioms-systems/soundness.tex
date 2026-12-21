@@ -13,7 +13,7 @@
 若一个!!a{derivation}系统中所有可!!{derive}的公式都有效，就称该系统
 可靠。考虑模态系统时，除了~\Ax{K} 之外，!!{derivation}中还可使用某些
 !!{formula}~$!A_1$、\dots、$!A_n$ 的实例；我们希望每个可推导公式在
-所有使~$!A_1$、\dots、$!A_n$ 的每个代入实例为真的模型中都为真。
+所有使~$!A_1$、\dots、$!A_n$ 为真的模型中都为真。
 
 \begin{thm}[可靠性定理]\ollabel{thm:soundness}
   若~$!A_1$、\dots、$!A_n$ 的每个实例分别在模型类
@@ -36,10 +36,10 @@
     在~$\mClass{C}_i$ 中有效，且~$\mClass{C}\subseteq\mClass{C}_i$；故由
     \olref[syn][val]{prop:subset-class}，$!B$ 在~$\mClass{C}$ 中也有效。
   \item 归纳步骤：设~$!B$ 有一个长度为~$k>1$ 的推导。若~$!B$ 是重言式
-    实例、\Ax{K} 的实例\iftag{prvDiamond}{、\Dual{} 的实例}{}，或
-    $!A_1$、\dots、$!A_n$ 之一的实例，就与归纳基础中的相应情形同样处理。
+    实例或
+    $!A_1$、\dots、$!A_n$ 之一的实例，就与前一步同样处理。
     现设~$!B$ 由先前的!!{formula}~$!C\lif !B$ 与~$!C$ 依~\MP{} 得到。
-    $!C\lif !B$ 与~$!C$ 都有长度小于~$k$ 的推导，故由归纳假设，它们在~$\mClass{C}$ 中
+    $!C\lif !B$ 与~$!C$ 都有长度 $<k$ 的推导，故由归纳假设，它们在~$\mClass{C}$ 中
     有效。由\olref[syn][sch]{prop:soundMP}，$!B$ 在~$\mClass{C}$ 中也有效。
     最后，设~$!B$ 由~$!C$ 依~\Nec{} 得到（所以~$!B=\Box!C$）。由归纳假设，
     $!C$ 在~$\mClass{C}$ 中有效；再由\olref[syn][val]{prop:Nec-rule}，

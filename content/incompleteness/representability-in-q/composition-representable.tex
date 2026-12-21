@@ -14,11 +14,11 @@
 h(x_0,\dots,x_{l-1}) = f(g_0(x_0,\dots,x_{l-1}), \dots,
 g_{k-1}(x_0,\dots,x_{l-1})).
 \]
-并且已经找到了分别表示函数~$f,g_0,\dots,g_{k-1}$ 的!!{formula}
+并且已经找到了分别表示函数~$f$ 以及~$g_0$, \dots,~$g_{k-1}$ 的!!{formula}
 $!A_f,!A_{g_0},\dots,!A_{g_{k-1}}$。需要找到一个表示~$h$ 的
 !!a{formula}~$!A_h$。
 
-先从所有函数均为一元函数的简单情形入手，即考虑~$h(x)=f(g(x))$。若
+先从所有函数均为~$1$ 元函数的简单情形入手，即考虑~$h(x)=f(g(x))$。若
 $!A_f(y,z)$ 表示~$f$，而~$!A_g(x,y)$ 表示~$g$，则需要一个表示~$h$
 的!!a{formula}~$!A_h(x,z)$。注意，$h(x)=z$ 当且仅当存在~$y$，使
 $z=f(y)$ 且~$y=g(x)$。（若~$h(x)=z$，则~$g(x)$ 就是这样的~$y$；
@@ -29,7 +29,7 @@ $\lexists[y][(!A_g(x,y)\land !A_f(y,z))]$ 是~$!A_h(x,z)$ 的合适候选。
 
 \begin{prop}
 \ollabel{prop:rep1}
-若~$h(n)=m$，则~$\Th{Q}\Proves !A_h(\num n,\num m)$。
+若~$h(n)=m$，则~$\Th{Q}\Proves !A_h(\num{n},\num{m})$。
 \end{prop}
 
 \begin{proof}
@@ -43,13 +43,13 @@ $\lexists[y][(!A_g(x,y)\land !A_f(y,z))]$ 是~$!A_h(x,z)$ 的合适候选。
   \intertext{从而还有}
   \Th{Q} & \Proves \lexists[y][(!A_g(\num{n}, y) \land !A_f(y, \num{m}))],
 \end{align*}
-也就是~$\Th{Q}\Proves !A_h(\num n,\num m)$。
+也就是~$\Th{Q}\Proves !A_h(\num{n},\num{m})$。
 \end{proof}
 
 \begin{prop}
 \ollabel{prop:rep2}
 若~$h(n)=m$，则
-$\Th{Q}\Proves\lforall[z][(!A_h(\num n,z)\lif\eq[z][\num m])]$。
+$\Th{Q}\Proves\lforall[z][(!A_h(\num{n},z)\lif z = \num{m})]$。
 \end{prop}
 
 \begin{proof}
@@ -63,7 +63,7 @@ $\Th{Q}\Proves\lforall[z][(!A_h(\num n,z)\lif\eq[z][\num m])]$。
       !A_f(y, z))] \lif \eq[z][\num{m}])].
 \end{align*}
 也就是
-$\Th{Q}\Proves\lforall[z][(!A_h(\num n,z)\lif\eq[z][\num m])]$。
+$\Th{Q}\Proves\lforall[y][(!A_h(\num n,y)\lif\eq[y][\num m])]$。
 \end{proof}
 
 同一思路也适用于~$f$ 和~$g_i$ 的元数大于~$1$ 的一般情形。
@@ -71,7 +71,7 @@ $\Th{Q}\Proves\lforall[z][(!A_h(\num n,z)\lif\eq[z][\num m])]$。
 \begin{prop}
 \ollabel{prop:rep-composition}
 若~$!A_f(y_0,\dots,y_{k-1},z)$ 在~$\Th{Q}$ 中表示
-$f(y_0,\dots,y_{k-1})$，而对每个~$i<k$，
+$f(y_0,\dots,y_{k-1})$，而
 $!A_{g_i}(x_0,\dots,x_{l-1},y)$ 在~$\Th{Q}$ 中表示
 $g_i(x_0,\dots,x_{l-1})$，则
 \begin{multline*}

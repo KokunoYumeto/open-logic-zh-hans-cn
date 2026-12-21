@@ -12,14 +12,12 @@
 
 \olref[acc]{sec} 的方法不适用于欧几里得模型，也不适用于同时串行且欧几里得
 的模型。考察 \olref{fig:ser-eucl} 上方的模型；它既欧几里得又串行。令
-$\Gamma$ 为先展开定义联结词后~$\{p,\Box p\}$ 的子公式闭包。若~$\Box$
-是原始联结词，这就是~$\{p,\Box p\}$；否则额外公式~$\lnot p$ 和
-$\Diamond\lnot p$ 不改变等价类。通过~$\Gamma$ 作过滤时，
+$\Gamma = \{p, \Box p \}$。通过~$\Gamma$ 作过滤时，
 $[w_1]=[w_3]$，因为~$w_1$ 与~$w_3$ 是仅有的两个在~$\Gamma$ 上
 取值相同的世界。任何过滤还必须继承~$\mModel{M}$ 中的箭头，如
 \olref{fig:ser-eucl2} 所示。该模型并不欧几里得。此外，也无法只靠添加
 箭头使它成为欧几里得模型。我们必须在~$[w_2]$ 与~$[w_4]$ 之间添加
-双向箭头，继而还必须在~$[w_2]$ 与~$[w_5]$ 之间添加双向箭头。但是
+双向箭头，继而还必须在~$w_2$ 与~$w_5$ 之间添加双向箭头。但是
 $\Box p$ 应当在~$w_2$ 处为真，而~$p$ 在~$w_5$ 处为假。
 
 \begin{figure}[htpb]
@@ -68,7 +66,6 @@ $\Box p$ 应当在~$w_2$ 处为真，而~$p$ 在~$w_5$ 处为假。
            label = {below: $\mSat{{}}{\Box p}$},
            right=of w1, yshift=1.5cm] {$[w_2]$}; 
     \draw[->] (w1) to (w2);
-    \draw[reflexive above] (w2) to (w2);
     \node[world] (w4)
          [label={right:\mTrue{p}},
            label={below: $\mSat/{{}}{\Box p}$},
@@ -89,7 +86,7 @@ $\Box p$ 应当在~$w_2$ 处为真，而~$p$ 在~$w_5$ 处为假。
 
 特别地，要得到欧几里得过滤（euclidean filtration），仅考察通过任意对子!!{formula}封闭的
 $\Gamma$ 所作的过滤还不够。我们必须改用\emph{模态封闭}的集合
-$\Gamma$（见 \olref[pre]{defn:modallyclosed}）。任何非空的这种公式集
+$\Gamma$（见 \olref[pre]{defn:modallyclosed}）。这种公式集
 都是无限的，因而不能立即给出有限模型性质或相应系统的可判定性。
 
 \begin{thm}\ollabel{thm:modal-closed-filt}
@@ -105,7 +102,7 @@ $\Gamma$（见 \olref[pre]{defn:modallyclosed}）。任何非空的这种公式�
 
 \begin{proof}
 \begin{enumerate}
-  \item 习题。使用 \Ax{B} 与 $\Ax{B}_\Diamond$ 在所有对称模型中
+  \item 习题。使用 \Ax{B} 与 $\Ax{B_\Diamond}$ 在所有对称模型中
     都有效这一事实。
   \item 若~$\mModel{M^*}$ 是最粗过滤，则依定义，
     $R^*[u][v]$ 当且仅当 $C_1(u,v)$。为证传递性，设
@@ -123,7 +120,7 @@ $\Gamma$（见 \olref[pre]{defn:modallyclosed}）。任何非空的这种公式�
       $\mSat{M}{\Diamond\Diamond!A}[u]$。由于
       $\Ax{4}_\Diamond$ 在所有传递模型中有效，
       $\mSat{M}{\Diamond!A}[u]$。}{}
-  \item 习题。使用 \Ax{5} 与 $\Ax{5}_\Diamond$ 在所有欧几里得模型中
+  \item 习题。使用 \Ax{5} 与 $\Ax{5_\Diamond}$ 在所有欧几里得模型中
     都有效这一事实。
 \end{enumerate}
 \end{proof}

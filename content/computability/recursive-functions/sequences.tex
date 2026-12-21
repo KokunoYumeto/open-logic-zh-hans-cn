@@ -16,16 +16,16 @@
 p_0^{a_0+1} \cdot p_1^{a_1+1} \cdot p_2^{a_2+1} \cdot \dots \cdot
 p_k^{a_k+1}.
 \]
-指数中加~$1$，是为了保证例如序列 $\langle2,7,3\rangle$ 与
+指数中加一，是为了保证例如序列 $\langle2,7,3\rangle$ 与
 $\langle2,7,3,0,0\rangle$ 有不同的数值编码。$0$ 与~$1$ 都可用来编码
 空序列；为明确起见，令 $\emptyseq$ 表示~$0$。
 
-这种序列编码（sequence code）可行，是因为所谓的算术基本定理：每个自然数 $n\geq2$ 都能
+这种序列编码（sequence code）可行，是因为所谓的算术基本定理：每个自然数 $n\ge 2$ 都能
 且只能以一种方式写成
 \[
 n = p_0^{a_0} \cdot p_1^{a_1} \cdot \dots \cdot p_k^{a_k}
 \]
-其中 $a_k\geq1$。这保证映射
+其中 $a_k\ge 1$。这保证映射
 $\tuple{}(a_0,\dots,a_k)=\tuple{a_0,\dots,a_k}$ 是单射：不同序列映到
 不同的数；每个数至多对应一个序列。
 
@@ -101,15 +101,7 @@ $\fn{element}(s,i)$，并用 $\tuple{s_0,\dots,s_k}$ 简记
 \dots),s_k).
 \]
 注意，若 $s$ 的长度为~$k$，则 $s$ 的元素是
-$(s)_0,\dots,~(s)_{k-1}$。
-
-并非每个自然数都是序列的编码。原始递归谓词 $\fn{Seq}(s)$ 检验这一点：
-\[
-\fn{Seq}(s) \defiff s=0 \lor
-  s=\prod_{i<\len{s}} p_i^{(s)_i+1}.
-\]
-空积为 $1$，因此空序列的两种编码都包括在内。这个等式排除了额外的
-素因子以及素数初始序列中的缺口。
+$(s)_0$、\dots、~$(s)_{k-1}$。
 
 \begin{prop}
 拼接两个序列的函数 $\fn{concat}(s,t)$ 是原始递归的。
@@ -134,29 +126,23 @@ $(s)_0,\dots,~(s)_{k-1}$。
 以后用 $s\concat t$ 代替 $\fn{concat}(s,t)$。
 
 能够用序列的长度及其最大元素来界定其数值编码，将会很有用。设 $s$ 是
-长度为~$k$ 的序列，其中每个元素都小于或等于某个数~$x$。那么在~$s$
-的素因数分解中，至多有 $k$ 个素因数，每个至多为~$p_{k-1}$，而各自的
-指数至多为 $x+1$。换言之，若定义
+长度为~$k$ 的序列，其中每个元素都小于或等于某个数~$x$。那么 $s$
+至多有 $k$ 个素因数，每个至多为~$p_{k-1}$，而且在~$s$ 的素因数分解中
+各自的指数至多为 $x+1$。换言之，若定义
 \[
-\fn{sequenceBound}(x,k) =
-\begin{cases}
-  1 & \text{若 $k=0$},\\
-  p_{k-1}^{k \cdot (x+1)} & \text{若 $k>0$},
-\end{cases}
+\fn{sequenceBound}(x,k) = p_{k-1}^{k \cdot (x+1)},
 \]
 则上述序列~$s$ 的数值编码至多为~$\fn{sequenceBound}(x,k)$。
 
 有了这样的序列界（sequence bound），就能用有界搜索来定义新函数。例如，可以用有界搜索
 定义 $\fn{concat}$。只须用原始递归条件\emph{刻画}所求对象（即拼接后
-序列的编码），并给出搜索范围的界。若 $\len{t}=0$，令 $\fn{concat}(s,t)=s$。
-对 $\len{t}>0$，下面的定义可行：
+序列的编码），并给出搜索范围的界。下面的定义可行：
 \begin{align*}
   \fn{concat}(s,t) = {} & \bmin{v < \fn{sequenceBound}(s+t,\len{s} +
     \len{t})}{} \\
   & \quad(\len{v} = \len{s} + \len{t} \land {}\\
-  & \qquad \bforall{i < \len{v}}{(p_i \mid v)} \land {}\\
-  & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i)} \land {} \\
-  & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})
+    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i) \land {} \\
+      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})}
 \end{align*}
 
 \begin{prob}
@@ -176,8 +162,8 @@ $(s)_0,\dots,~(s)_{k-1}$。
 
 \begin{prop}
   \ollabel{prop:subseq}
-  函数 $\fn{subseq}(s,i,n)$ 在 $i+n\leq\len{s}$ 时返回 $s$ 中从第 $i$
-  个元素开始、长度为~$n$ 的子序列，否则返回 $0$；该函数是原始递归的。
+  返回 $s$ 中从第 $i$ 个元素开始、长度为~$n$ 的子序列的函数
+  $\fn{subseq}(s,i,n)$ 是原始递归的。
 \end{prop}
 
 \begin{proof}

@@ -19,7 +19,7 @@
 
 我们已经讨论过一种推理模式：展开或应用定义。展开定义时，只是用定义式重述
 含有被定义项的内容。例如，假设我们在证明过程中已经得到 $D = E$（a）。
-于是可以应用集合相等的定义，推出：“因此，由（a）及定义，$D$ 的每个
+于是可以应用集合的 $=$ 定义，推出：“因此，由（a）及定义，$D$ 的每个
 !!{element}都是 $E$ 的!!a{element}，反之亦然。”
 
 容易令人困惑的是，我们常常不在作出推理时写理由，而是把理由写在前面。假设
@@ -124,7 +124,7 @@ $q$ 为真并再次证明 $r$。这种方法有效，因为我们已经假设或
 同时成立时 $r$ 为真。）为表明这种做法，我们宣布“分情况讨论”。
 
 例如，假设知道 $x \in B \cup C$。按定义，
-$B \cup C=\Setabs{x}{x \in B \text{ 或 } x \in C}$；换言之，
+$B \cup C$ 定义为 $\Setabs{x}{x \in B \text{ 或 } x \in C}$；换言之，
 $x \in B$ 或 $x \in C$。要由此证明 $x \in A$，先假设 $x \in B$ 并从
 该假设证明 $x \in A$，再假设 $x \in C$，又一次证明 $x \in A$。写作时，
 在假设下方写“分情况讨论”，接着写“情况（1）：$x \in B$”，再在页面中间
@@ -138,7 +138,7 @@ $x \in B$ 或 $x \in C$。要由此证明 $x \in A$，先假设 $x \in B$ 并从
 
 \begin{proof}
   假设（a）$B \subseteq D$ 且（b）$C \subseteq E$。按定义，每个
-  $x \in B$ 也属于 $D$（c），每个 $x \in C$ 也属于 $E$（d）。要证明
+  $x \in B$ 也 $\in D$（c），每个 $x \in C$ 也 $\in E$（d）。要证明
   $B \cup C \subseteq D \cup E$，按 $\subseteq$ 的定义，必须证明：若
   $x \in B \cup C$，则 $x \in D \cup E$。按 $\cup$ 的定义，
   $x \in B \cup C$ 当且仅当 $x \in B$ 或 $x \in C$。同样，
@@ -159,7 +159,7 @@ $x \in B$ 或 $x \in C$。要由此证明 $x \in A$，先假设 $x \in B$ 并从
   分情况讨论。
 
   情况 1：$x \in B$。由（c），$x \in D$。所以 $x \in D$ 或
-  $x \in E$。（这里正用了“证明析取”小节讨论的推理！）
+  $x \in E$。（这里正用了前一小节讨论的推理！）
 
   情况 2：$x \in C$。由（d），$x \in E$。所以 $x \in D$ 或 $x \in E$。
 \end{proof}
@@ -193,7 +193,7 @@ $\dots x\dots$”；也就是说，证明有某个对象具有“$\dots x\dots$�
   \end{quote}
   由于 $x \in A$，所以 $A \neq \emptyset$。
   \begin{quote}
-    这里使用了 $A=\{x\}$ 的定义，以及显然的事实
+    这里使用了将 $A$ 定义为 $\{x\}$ 这一点，以及显然的事实
     $x \in \{x\}$ 和 $x \notin \emptyset$。
   \end{quote}
   由于 $x$ 是 $\{x\}$ 唯一的!!{element}，且 $x \in B$，所以 $A$ 的
@@ -207,12 +207,12 @@ $\dots x\dots$”；也就是说，证明有某个对象具有“$\dots x\dots$�
 “对某个 $x$，$x \in A$”或“存在 $x \in A$”。若要在证明中使用它，可以
 假装已经为假设所保证存在的某个对象取了一个名字。由于 $A$ 至少含有一个
 对象，确实有对象可以让这个名字指称。当然，你也许无法把其中某个对象具体
-挑出来，或作进一步描述（除了知道它属于 $A$）；但在证明中，可以假装已将
+挑出来，或作进一步描述（除了知道它 $\in A$）；但在证明中，可以假装已将
 它挑出并命名。重要的是选一个此前没有使用、也没有出现在假设中的名字，否则
 就可能出错。证明中可以从“对某个 $x$，$x \in A$”转到“令 $a \in A$”来
 表示这一步。现在可以继续谈论 $a$，使用其他假设，等等，直到得到结论 $p$。
 若 $p$ 不再提到 $a$，那么 $p$ 就不依赖“$a \in A$”这一临时命名；这样便
-说明 $p$ 由“对某个 $x$，$x \in A$”这个假设连同所使用的其他假设推出。
+说明它仅由“对某个 $x$，$x \in A$”这个假设推出。
 
 \begin{prop}
 若 $A \neq \emptyset$，则 $A \cup B \neq \emptyset$。
@@ -223,18 +223,18 @@ $\dots x\dots$”；也就是说，证明有某个对象具有“$\dots x\dots$�
   \begin{quote}
     这里先只是重述命题的假设。该假设 $A \neq \emptyset$ 隐含着一个存在性
     主张，只有展开几个定义后才显现出来。$=$ 的定义告诉我们，
-    $A = \emptyset$ 当且仅当每个 $x \in A$ 也属于 $\emptyset$，并且每个
-    $x \in \emptyset$ 也属于 $A$。否定两边可得：$A \neq \emptyset$ 当且
-    仅当或者有某个 $x \in A$ 不属于 $\emptyset$，或者有某个
-    $x \in \emptyset$ 不属于 $A$。由于没有任何对象属于 $\emptyset$，
+    $A = \emptyset$ 当且仅当每个 $x \in A$ 也 $\in \emptyset$，并且每个
+    $x \in \emptyset$ 也 $\in A$。否定两边可得：$A \neq \emptyset$ 当且
+    仅当或者有某个 $x \in A$ 为 $\notin \emptyset$，或者有某个
+    $x \in \emptyset$ 为 $\notin A$。由于没有任何对象 $\in \emptyset$，
     第二个析取支永远不真，而“$x \in A$ 且 $x \notin \emptyset$”就简化为
-    $x \in A$。因此，$A \neq \emptyset$ 当且仅当对某个 $x$ 有
+    $x \in A$。因此，$x \neq \emptyset$ 当且仅当对某个 $x$ 有
     $x \in A$。这就是存在性主张。现在通过为 $A$ 的一个!!{element}引入
     名称来使用它：
   \end{quote}
   令 $a \in A$。
   \begin{quote}
-    现在我们为 $A$ 中的一个对象引入了名称。接下来继续讨论 $a$，但要小心，
+    现在我们为 $\in A$ 的一个对象引入了名称。接下来继续讨论 $a$，但要小心，
     除了 $a \in A$ 以外，不对它作任何假设：
   \end{quote}
   因为 $a \in A$，按 $\cup$ 的定义，$a \in A \cup B$。所以对某个 $x$，

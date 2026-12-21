@@ -27,7 +27,7 @@
 
 \begin{thm}[紧致性定理]
 \ollabel{thm:compactness}
-对任意句子集 $\Gamma$ 和句子 $!A$，下列结论成立：
+对任意句子 $\Gamma$ 和 $!A$，下列结论成立：
 \begin{enumerate}
   \item $\Gamma \Entails !A$ 当且仅当存在有限集
     $\Gamma_0 \subseteq \Gamma$，使 $\Gamma_0 \Entails !A$。
@@ -81,21 +81,21 @@ $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ 也满足~$\Gamma$ 的每个有限子集�
 
 \iftag{FOL}{%
 \begin{ex}
-在理论~$\Gamma$ 的每个模型~$\Struct{M}$ 中，每个闭项~$t$ 当然都指称
+在理论~$\Gamma$ 的每个模型~$\Struct{M}$ 中，每个项~$t$ 当然都指称
 $\Domain{M}$ 的某个!!a{element}。能否保证反过来也成立，即
-$\Domain{M}$ 的每个!!{element}都由某个闭项指称？换言之，是否存在这样的
+$\Domain{M}$ 的每个!!{element}都由某个项指称？换言之，是否存在这样的
 理论~$\Gamma$，它的所有模型均被项覆盖？紧致性定理表明，若 $\Gamma$ 有
 无限模型，答案是否定的。证明如下：设 $\Struct{M}$ 是~$\Gamma$ 的一个
 无限模型，$c$ 是~$\Gamma$ 的语言中没有的!!a{constant}。令 $\Delta$ 为
 所有形如 $\eq/[c][t]$ 的句子构成的集合，其中 $t$ 是~$\Gamma$ 的语言
-~$\Lang{L}$ 中的闭项；即
+~$\Lang{L}$ 中的项；即
   \[
-  \Delta = \Setabs{\eq/[c][t]}{t \in \Trm[L]\text{ 是闭项}}.
+  \Delta = \Setabs{\eq/[c][t]}{t \in \Trm[L]}.
   \]
 $\Gamma \cup \Delta$ 的任一有限子集都可写成
 $\Gamma' \cup \Delta'$，其中 $\Gamma' \subseteq \Gamma$ 且
 $\Delta' \subseteq \Delta$。因 $\Delta'$ 有限，其中只出现有限多个项。
-取 $a \in \Domain{M}$，使其不被这些项中的任何一个指称；再令
+取 $\Domain{M}$ 的!!a{element} $a \in \Domain{M}$，使其不被这些项中的任何一个指称；再令
 $\Struct{M'}$ 为除 $\Assign{c}{M'}=a$ 外与 $\Struct{M}$ 完全相同的
 !!{structure}。对~$\Delta'$ 中出现的所有 $t$，都有
 $a \neq \Value{t}{M}$，故 $\Sat{M'}{\Delta'}$。又因
@@ -104,8 +104,8 @@ $\Sat{M}{\Gamma}$、$\Gamma' \subseteq \Gamma$，且 $c$ 不在~$\Gamma$
 $\Gamma \cup \Delta$ 的每个有限子集 $\Gamma' \cup \Delta'$，都有
 $\Sat{M'}{\Gamma' \cup \Delta'}$。于是 $\Gamma \cup \Delta$ 的每个
 有限子集都可满足。由紧致性，$\Gamma \cup \Delta$ 本身可满足，故存在模型
-$\Sat{M}{\Gamma \cup \Delta}$。每个这样的 $\Struct{M}$ 到 $\Lang{L}$ 的约化都是~$\Gamma$
-的模型，却不被项覆盖，因为对~$\Lang{L}$ 的所有闭项~$t$，都有
+$\Sat{M}{\Gamma \cup \Delta}$。每个这样的 $\Struct{M}$ 都是~$\Gamma$
+的模型，却不被项覆盖，因为对~$\Lang{L}$ 的所有项~$t$，都有
 $\Value{c}{M} \neq \Value{t}{M}$。
 \end{ex}
 
@@ -127,12 +127,12 @@ $\Gamma$ 是~$\Lang{L}$ 中关于有理数为真的所有!!{sentence}的集合�
 \]
 （其中 $\num{k} = (\Obj{1} + (\Obj{1} + \dots + (\Obj{1} +
 \Obj{1})\dots))$，共含 $k$ 个~$\Obj{1}$）。对~$\Delta$ 的任一有限
-子集~$\Delta_0$，都存在正整数~$K$，使~$\Delta_0$ 中所有句子
+子集~$\Delta_0$，都存在一个~$K$，使~$\Delta_0$ 中所有句子
 $c \times \num{k} < \Obj{1}$ 的指标均满足 $k<K$。若把 $\Struct{Q}$
 扩张为满足 $\Assign{c}{Q'}=1/K$ 的~$\Struct{Q'}$，则对任意有限集
 $\Gamma_0 \subseteq \Gamma$，都有
 $\Sat{Q'}{\Gamma_0 \cup \Delta_0}$。因此 $\Gamma \cup \Delta$ 有限可满足
-（习题：详细证明）。由紧致性，$\Gamma \cup \Delta$ 可满足。它的任意模型
+（习题：详细证明）。由紧致性，$\Gamma \cup \Delta$ 可满足。$\Gamma \cup \Delta$ 的任意模型
 ~$\Struct{S}$ 都含有无穷小量，即~$\Assign{c}{S}$。
 \end{ex}
 }{}
@@ -143,7 +143,7 @@ $\Sat{Q'}{\Gamma_0 \cup \Delta_0}$。因此 $\Gamma \cup \Delta$ 有限可满足
 $\num{n}<x$ 的!!{element}~$k \in \Domain{N}$（其中 $\num{n}$ 是带有
 $n$ 个~$\prime$ 的 $\Obj{0}^{\prime\dots\prime}$）。用紧致性定理证明：
 算术语言中在标准模型（standard model）~$\Struct{N}$ 里为真的所有!!{sentence}，也在某个
-!!a{structure}~$\Struct{N'}$ 中为真，而 $\Struct{N'}$ 含有一个确实满足
+!!a{structure}~$\Struct{N'}$ 中为真，而它含有一个确实满足
 每个公式 $\num{n}<x$ 的!!a{element}。
 \end{prob}
 \tagendprob
@@ -163,9 +163,9 @@ $\Domain{M}$ 至少含 $n$ 个对象的结构中为真。因此若令
 存在句子集 $\Lambda$，恰好在所有有限!!{structure}中被满足。则
 $\Delta \cup \Lambda$ 有限可满足。理由如下：设有限集
 $\Delta' \cup \Lambda' \subseteq \Delta \cup \Lambda$，其中
-$\Delta' \subseteq \Delta$ 且 $\Lambda' \subseteq \Lambda$。若 $\Delta'$ 为空，令 $n=1$；否则令 $n$ 为满足
+$\Delta' \subseteq \Delta$ 且 $\Lambda' \subseteq \Lambda$。令 $n$ 为满足
 $!A_{\ge n} \in \Delta'$ 的最大整数。因 $\Lambda$ 在所有有限结构中都被
-满足，可取一个有限但至少含 $n$ 个!!{element}的模型~$\Struct{M}$，于是
+满足，可取一个有限但含 $\ge n$ 个!!{element}的模型~$\Struct{M}$，于是
 $\Sat{M}{\Delta' \cup \Lambda'}$。由紧致性，$\Delta \cup \Lambda$ 有无限
 模型，这与 $\Lambda$ 只在有限!!{structure}中被满足的假设矛盾。
 \end{ex}

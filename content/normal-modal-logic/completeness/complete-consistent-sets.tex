@@ -27,7 +27,7 @@ $!A_1\lif(!A_2\lif\cdots(!A_n\lif\lfalse)\dots)$ 的!!{derivation}，其中
 
 完备的~$\Sigma$-一致集~$\Gamma$ 有若干有用的性质。首先，它们是演绎封闭的，
 即若~$\Gamma\Proves[\Sigma]!A$，则~$!A\in\Gamma$。特别地，这意味着
-$\Sigma$ 中每个!!{formula}~$!A$ 的每个实例也属于~$\Gamma$。此外，
+每个!!{formula}~$!A\in\Sigma$ 的每个实例也~$\in\Gamma$。此外，
 $\Gamma$ 中的成员关系与命题联结词的真值条件相对应。这一点在定义“典范模型”
 时十分重要。
 
@@ -81,16 +81,14 @@ $\Gamma$ 中的成员关系与命题联结词的真值条件相对应。这一�
       ~\olref{prop:ccs-closed}，有~$!A\in\Gamma$；同理，
       $!B\in\Gamma$。反过来，设~$!A\in\Gamma$ 且~$!B\in\Gamma$。
       由于~$!A\lif(!B\lif(!A\land!B))$ 是重言式实例，演绎封闭性给出
-      $!A\land!B\in\Gamma$。}}{}
+      $(!A\land!B)\in\Gamma$。}}{}
 
   \tagitem{prvOr}{\iftag{probOr}{练习。}{设~$!A\lor!B\in\Gamma$，并且
       $!A\notin\Gamma$、$!B\notin\Gamma$。由于~$\Gamma$ 是完备的
       $\Sigma$-一致集，$\lnot!A\in\Gamma$ 且~$\lnot!B\in\Gamma$。
       又因为~$\lnot!A\lif(\lnot!B\lif\lnot(!A\lor!B))$ 是重言式实例，
       所以~$\lnot(!A\lor!B)\in\Gamma$。这会使~$\Gamma$ 成为
-      $\Sigma$-不一致的，矛盾。反过来，若~$!A\in\Gamma$，则由重言式实例
-      $!A\lif(!A\lor!B)$ 和演绎封闭性，有~$!A\lor!B\in\Gamma$；
-      若~$!B\in\Gamma$，同理可得。}}{}
+      $\Sigma$-不一致的，矛盾。}}{}
   
   \tagitem{prvIf}{\iftag{probIf}{练习。}{设~$!A\lif!B\in\Gamma$ 且
       $!A\in\Gamma$；于是~$\Gamma\Proves[\Sigma]!B$，再由演绎封闭性得
@@ -105,18 +103,15 @@ $\Gamma$ 中的成员关系与命题联结词的真值条件相对应。这一�
       若~$!A\in\Gamma$，则因为~$(!A\liff!B)\lif(!A\lif!B)$ 是重言式
       实例，有~$!B\in\Gamma$。同理，若~$!B\in\Gamma$，则
       $!A\in\Gamma$。所以，或者~$!A\in\Gamma$ 且~$!B\in\Gamma$，
-      或者~$!A\notin\Gamma$ 且~$!B\notin\Gamma$。
+      或者既非~$!A\in\Gamma$ 也非~$!B\in\Gamma$。
 
-      反过来，设~$!A\liff!B\notin\Gamma$。由于~$\Gamma$ 是完备的
+      反过来，设~$!A\lif!B\notin\Gamma$。由于~$\Gamma$ 是完备的
       $\Sigma$-一致集，$\lnot(!A\liff!B)\in\Gamma$。由于
       $\lnot(!A\liff!B)\lif(!A\lif\lnot!B)$ 是重言式实例，若
       $!A\in\Gamma$，则~$\lnot!B\in\Gamma$，从而由~$\Sigma$-一致性
       得~$!B\notin\Gamma$。同理，若~$!B\in\Gamma$，则
-      $!A\notin\Gamma$，故两者不能同时属于~$\Gamma$。另一方面，若两者
-      都不属于~$\Gamma$，则由完备性有~$\lnot!A,\lnot!B\in\Gamma$；
-      再由重言式实例
-      $\lnot!A\lif(\lnot!B\lif(!A\liff!B))$ 和演绎封闭性，得到
-      $!A\liff!B\in\Gamma$，矛盾。因此两者也不能同时不属于~$\Gamma$。}}{}
+      $!A\notin\Gamma$。所以既非~$!A\in\Gamma$ 且~$!B\in\Gamma$，
+      也非~$!A\notin\Gamma$ 且~$!B\notin\Gamma$。}}{}
   \end{enumerate}
 \end{proof}
 

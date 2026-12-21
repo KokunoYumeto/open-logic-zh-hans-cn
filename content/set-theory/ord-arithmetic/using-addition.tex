@@ -41,8 +41,7 @@ $\setrank{\Pow{A}}=\alpha\ordplus1$。
 \emph{\olref{exranktuple}.} 两次使用 \olref{exrankpair}。
 
 \emph{\olref{exranktimes}.} 注意
-$A\times B\subseteq\Pow{\Pow{A\cup B}}$；再依次使用
-\olref{exrankpow} 两次和 \olref{exrankcup}。
+$A\times B\subseteq\Pow{\Pow{A\cup B}}$，并调用 \olref{exranktuple}。
 
 \emph{\olref{exrankunion}.} 若 $\alpha=\gamma\ordplus1$，则存在某个
 $c\in A$ 满足 $\setrank{c}=\gamma$，且 $A$ 的任何!!{element}都没有更高的
@@ -55,8 +54,8 @@ $\setrank{\bigcup A}=\alpha$。
 为什么 \olref{exranktimes} 中出现的是\emph{不等式}，留作练习。
 
 \begin{prob}
-给出集合 $A,B$，使
-$\setrank{A\times B}=\max(\setrank{A},\setrank{B})$。再给出集合 $A,B$，
+给出集合 $A$ 和 $B$，使
+$\setrank{A\times B}=\max(\setrank{A},\setrank{B})$。再给出集合 $A$ 和 $B$，
 使 $\setrank{A\times B}=\max(\setrank{A},\setrank{B})\ordplus2$。
 还可能出现其他秩吗？
 \end{prob}

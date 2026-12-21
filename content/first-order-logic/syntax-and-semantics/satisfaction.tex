@@ -21,7 +21,7 @@
 规定：结构的规定直接说明原子!!{formula}何时得到满足；对于复合!!{formula}，
 则根据其主联结词或量词以及各直接!!{subformula}是否得到满足来定义。
 
-量词情形稍微棘手，因为量化!!{formula}的直接!!{subformula}可能含有自由
+量词情形稍微棘手，因为量化!!{formula}的直接!!{subformula}含有自由
 !!{variable}，而!!{structure}并不指定!!{variable}的!!{value}。为处理这个
 困难，我们还要引入\emph{变元赋值}，并且不再只相对于一个!!{structure}，
 而是相对于一个!!{structure}连同一个!!{variable}赋值来定义满足。
@@ -57,7 +57,7 @@
 
 \begin{defn}[$x$-变体]
 设 $s$ 是!!{structure}~$\Struct M$ 的!!{variable}赋值。若~$\Struct M$ 的
-!!{variable}赋值~$s'$ 至多只在对~$x$ 的指派上与~$s$ 不同，则称~$s'$ 为
+!!{variable}赋值~$s'$ 至多只在对~$x$ 的指派上与~$s$ 不同，则称它为
 ~$s$ 的\emph{$x$-变体}。若 $s'$ 是~$s$ 的 $x$-变体，记作
 $\varAssign{s'}{s}{x}$。
 \end{defn}
@@ -116,8 +116,8 @@ $\Sat/{M}{!A}[s]$ 表示“$\Sat{M}{!A}[s]$ 不成立”。）
     $\Sat/{M}{!B}[s]$ 或 $\Sat{M}{!C}[s]$（或二者皆成立）。}}{}
 
 \tagitem{prvIff}{%
-  \indcase{!A}{(!B \liff !C)}{$\Sat{M}{\indfrm}[s]$ 当且仅当
-    $\Sat{M}{!B}[s]$ 与 $\Sat{M}{!C}[s]$ 二者皆成立，或二者皆不成立。}}{}
+  \indcase{!A}{(!B \liff !C)}{$\Sat{M}{\indfrm}[s]$ 当且仅当或者
+    $\Sat{M}{!B}[s]$ 与 $\Sat{M}{!C}[s]$ 二者皆成立，或者既不成立 $\Sat{M}{!B}[s]$ 也不成立 $\Sat{M}{!C}[s]$。}}{}
 
 \tagitem{prvAll}{%
   \indcase{!A}{\lforall[x][!B]}{$\Sat{M}{\indfrm}[s]$ 当且仅当对每个
@@ -135,7 +135,7 @@ $\Sat/{M}{!A}[s]$ 表示“$\Sat{M}{!A}[s]$ 不成立”。）
 $\Sat{M}{!B(m)}$”来定义 $\lforall[x][!B(x)]$ 的满足。}{}
 \iftag{prvEx}{我们不能用“至少存在一个 $m \in \Domain{M}$ 使
 $\Sat{M}{!B(m)}$”来定义 $\lexists[x][!B(x)]$ 的满足。}{}
-原因在于：若 $m \in \Domain M$，则 $m$ 并不是该语言的符号，所以
+原因在于：若 $m \in \Domain M$，则它并不是该语言的符号，所以
 $!B(m)$ 不是!!{formula}（即 $\Subst{!B}{m}{x}$ 没有定义）。我们也不能假定
 现有的!!{constant}或项足以命名~$\Struct{M}$ 的每个!!{element}，因为
 !!{structure}的定义并没有提出这一要求。在标准语言中，!!{constant}集是
@@ -145,8 +145,7 @@ $!B(m)$ 不是!!{formula}（即 $\Subst{!B}{m}{x}$ 没有定义）。我们也�
 我们通过引入!!{variable}赋值来解决这个问题；变元赋值使我们能够把变元
 直接同论域的!!{element}联系起来。于是，我们不再说
 \iftag{prvEx}{$\lexists[x][!B(x)]$}{$\lforall[x][!B(x)]$} 在~$\Struct M$
-中得到满足，当且仅当\iftag{prvEx}{至少存在一个 $m \in \Domain{M}$ 使
-$\Sat{M}{!B(m)}$}{对每个 $m \in \Domain{M}$ 都有 $\Sat{M}{!B(m)}$}；
+中得到满足，当且仅当 $\Sat{M}{!B(m)}$ \iftag{prvEx}{对至少一个 $m \in \Domain{M}$}{对每个 $m \in \Domain{M}$}成立；
 而说它在~$\Struct M$ 中\emph{相对于}~$s$ 得到满足，当且仅当
 \iftag{prvEx}{至少存在一个}{对于每一个} $m \in \Domain M$，
 $!B(x)$ 相对于~$\Subst{s}{m}{x}$ 得到满足。
@@ -160,8 +159,7 @@ $f$ 是二元!!{function}，$R$ 是二元!!{predicate}。考虑如下定义的
 \item $\Domain M = \{1, 2, 3, 4\}$
 \item $\Assign{a}{M} = 1$
 \item $\Assign{b}{M} = 2$
-\item 若 $x+y \le 3$，则 $\Assign{f}{M}(x, y) = x+y$；否则
-  $\Assign{f}{M}(x, y) = 3$。
+\item $\Assign{f}{M}(x, y) = x+y$（若 $x+y \le 3$），否则 $= 3$。
 \item $\Assign{R}{M} = \{\tuple{1, 1}, \tuple{1, 2}, \tuple{2, 3}, \tuple{2, 4}\}$
 \end{enumerate}
 函数 $s(x) = 1$ 把 $1 \in \Domain{M}$ 指派给每个!!{variable}；它是
@@ -185,12 +183,12 @@ $f$ 是二元!!{function}，$R$ 是二元!!{predicate}。考虑如下定义的
 原子!!{formula}~$R(t_1, t_2)$ 得到满足，当且仅当其自变量值组成的序对，
 即 $\tuple{\Value{t_1}{M}[s], \Value{t_2}{M}[s]}$，是
 ~$\Assign{R}{M}$ 的!!{element}。例如，$\Sat{M}{R(b,f(a,b))}[s]$ 成立，
-因为 $\tuple{\Value{b}{M}[s], \Value{f(a,b)}{M}[s]} =
+因为 $\tuple{\Value{b}{M}, \Value{f(a,b)}{M}} =
 \tuple{2, 3} \in \Assign{R}{M}$；但 $\Sat/{M}{R(x, f(a,b))}[s]$，
 因为 $\tuple{1, 3} \notin \Assign{R}{M}$。
 
 要判断一个非原子公式~$!A$ 是否得到满足，就应用归纳定义中对应于其
-!!{main operator}（联结词或量词）的子句。例如，$R(a, a) \lif (R(b, x) \lor R(x, b))$ 的主联结词是
+主联结词的子句。例如，$R(a, a) \lif (R(b, x) \lor R(x, b))$ 的主联结词是
 ~$\lif$，并且
 \begin{align*}
   & \Sat{M}{R(a, a) \lif (R(b, x) \lor R(x, b))}[s] \text{ 当且仅当 }\\
@@ -276,8 +274,8 @@ $s_2(y) = s(y) = 1$。由于 $\Domain{M} = \{1, 2, 3, 4\}$，这些就是
   \Sat{M}{\lforall[x][(R(x,a) \lif R(a,x))]}[s],
   \]
   首先，对所有 $m \in \Domain M$ 都有
-  $\Sat{M}{R(x,a) \lif R(a,x)}[\Subst{s}{m}{x}]$（当 $m = 1$ 时有
-  $\Sat{M}{R(a,x)}[\Subst{s}{1}{x}]$；当 $m = 2$、$3$ 或~$4$ 时有
+  $\Sat{M}{R(x,a) \lif R(a,x)}[\Subst{s}{m}{x}]$（$\Sat{M}{R(a,x)}[\Subst{s}{1}{x}]$，
+  且当 $m = 2$、$3$ 或~$4$ 时有
   $\Sat/{M}{R(x,a)}[\Subst{s}{m}{x}]$）。因此，不存在
   $m \in \Domain M$ 使
   $\Sat{M}{\lnot(R(x,a) \lif R(a,x))}[\Subst{s}{m}{x}]$，从而

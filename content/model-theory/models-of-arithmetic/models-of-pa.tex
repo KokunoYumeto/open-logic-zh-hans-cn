@@ -57,7 +57,7 @@ $\Th{PA}$ 证明：
 \ollabel{prop:M-discrete} $\nszero$ 是 $\Domain{M}$ 中按~$\nsless$
 排序的最小!!{element}。对任意~$x$，有 $x \nsless x^\nssucc$，且
 $x^\nssucc$ 是满足该性质的 $\nsless$-最小!!{element}。对任意
-$x \neq \nszero$，存在唯一的~$y$ 使 $y^\nssucc = x$。（我们称~$y$
+$x$，存在唯一的~$y$ 使 $y^\nssucc = x$。（我们称~$y$
 为 $x$ 在~$\Struct{M}$ 中的“前驱”，并记作~$^\nssucc x$。）
 \end{prop}
 
@@ -101,10 +101,10 @@ $x \nsplus n = y$ 或 $y \nsplus n = x$。
 \end{prop}
 
 \begin{proof}
-这样的集合~$[x]$ 显然总是存在：链中的每个非标准!!{element}~$y$
-都有唯一的后继~$y^\nssucc$ 和唯一的前驱~$^\nssucc y$，二者也都是非标准的。对相继的
-!!{element} $y,y^\nssucc$，有 $y \nsless y^\nssucc$，且
-$y^\nssucc$ 是 $\Domain{M}$ 中使 $y$ 小于它的 $\nsless$-最小
+这样的集合~$[x]$ 显然总是存在：$\Domain{M}$ 的每个!!{element}~$y$
+都有唯一的后继~$y^\nssucc$ 和唯一的前驱~$^\nssucc y$。对相继的
+!!{element} $y$、$y^\nssucc$，有 $y \nsless y^\nssucc$，且
+$y^\nssucc$ 是 $\Domain{M}$ 中使 $y$ $\nsless$-小于它的 $\nsless$-最小
 !!{element}。因为总有 $^\nssucc y \nsless y$ 和
 $y \nsless y^\nssucc$，所以 $[x]$ 没有最小或最大!!{element}。
 若 $y \in [x]$，则 $x \in [y]$，因为此时或者
@@ -127,12 +127,12 @@ $v \in [y]$，都有 $u \nsless v$。
 $[u] \neq [v]$，则对任意~$n$，还有
 $u \nsplus n^\nssucc \nsless v$。
 
-任意 $u \in [x]$ 都满足 $u \nsless y$：按假设 $x \nsless y$。
+任意 $u \in [x]$ 都 $\nsless y$：按假设 $x \nsless y$。
 若 $u \nsless x$，则由传递性有 $u \nsless y$。若
 $x \nsless u$ 而 $u \in [x]$，则对某个~$n$ 有
 $u = x\nsplus n^\nssucc$，因而由刚证明的事实仍有 $u \nsless y$。
 
-现设 $v \in [y]$ 且 $v \nsless y$，即对某个标准~$m$ 有
+现设 $v \in [y]$ 为 $\nsless y$，即对某个标准~$m$ 有
 $v \nsplus m^\nssucc = y$。这排除了 $v \nsless x$，否则会有
 $y = v \nsplus m^\nssucc \nsless x$。显然也有 $x \neq v$，否则
 $x \nsplus m^\nssucc = v \nsplus m^\nssucc = y$，从而
@@ -141,7 +141,7 @@ $x \nsplus n^\nssucc \nsless v$。因此，若 $x \nsless u$ 且
 $u \in [x]$，则 $u \nsless v$；若 $u \nsless x$，则由传递性亦有
 $u \nsless v$。
 
-最后，若 $y \nsless v$，由于已经证明 $u \nsless y$，由传递性仍得
+最后，若 $y \nsless v$，由于已经证明 $u \nsless y$ 且 $y \nsless v$，仍得
 $u \nsless v$。
 \end{proof}
 
@@ -157,20 +157,20 @@ $y \nsless x$ 时同理。
 
 \begin{explain}
 这意味着，区块本身也可按尊重~$\nsless$ 的方式排序：
-$[x] \nsless [y]$ 当且仅当 $[x]\neq[y]$ 且 $x \nsless y$；等价地，对任意
+$[x] \nsless [y]$ 当且仅当 $x \nsless y$；等价地，对任意
 $u \in [x]$ 和 $v \in [y]$ 都有 $u \nsless v$。显然，标准区块
 $[0]$ 是最小区块。它与任何非标准区块都不相交，任意两个非标准区块也不
 相交。具体地说，反复取后继或前驱都无法“到达”另一个区块。
 \end{explain}
 
 \begin{prop}
-若 $x,y$ 都是非标准的，则 $x \nsless x \nsplus y$，且
+若 $x$ 和 $y$ 都是非标准的，则 $x \nsless x \nsplus y$，且
 $x \nsplus y \notin [x]$。
 \end{prop}
 
 \begin{proof}
-若 $y$ 非标准，则 $y \neq \nszero$。$\Th{PA}$ 证明
-$\lforall[x][(y \neq \Obj{0} \lif x < (x+y))]$。
+若 $y$ 非标准，则 $y \neq \nszero$。$\Th{PA} \Proves
+\lforall[x][(y \neq \Obj{0} \lif x < (x+y))]$。
 现设 $x \nsplus y \in [x]$。由于 $x \nsless x \nsplus y$，必有
 $x \nsplus n^\nssucc = x \nsplus y$，其中~$n$ 为某个标准数。但
 $\Th{PA} \Proves
@@ -194,7 +194,7 @@ $y \nsless x$ 且 $y \notin [x]$。
 \end{proof}
 
 \begin{prop}
-若 $\Struct{M}$ 非标准，则不存在最大区块。
+不存在最大区块。
 \end{prop}
 
 \begin{proof}
@@ -212,10 +212,10 @@ $[x] \neq [y]$，则存在一个与二者均不同的区块~$[z]$ 位于它们�
 \end{prop}
 
 \begin{proof}
-设 $x \nsless y$。同前，$x \nsplus y$ 可被~$2$ 除（可能有余数）：
+设 $x \nsless y$。同前，$x \nsplus y$ 可被二除（可能有余数）：
 存在 $z \in \Domain{M}$，使得或者
-$x \nsplus y = z \nsplus z$，或者
-$x \nsplus y = (z \nsplus z)^\nssucc$。元素~$z$ 是 $x$ 与~$y$
+$x \oplus y = z \oplus z$，或者
+$x \oplus y = (z \oplus z)^\nssucc$。元素~$z$ 是 $x$ 与~$y$
 的“平均数”，且 $x \nsless z$、$z \nsless y$。
 \end{proof}
 
@@ -227,20 +227,19 @@ $[z] \neq [y]$？
 \end{prob}
 
 \begin{explain}
-任意非标准模型的非标准区块都构成无端点的稠密线性序。
-在可枚举非标准模型中，非标准区块因而像有理数一样排列：它们构成无端点的
+因此，非标准区块像有理数一样排列：它们构成无端点的
 !!a{denumerable}稠密线性序。可以证明，任意两个这样的!!{denumerable}
 序都同构。因此，对真算术（true arithmetic）的任意两个!!{enumerable}非标准模型
-$\Struct{M}_1$ 与 $\Struct{M}_2$，把它们约化到只含 $<$ 与 $=$ 的语言，
+$\Struct{M}_1$ 与 $\Struct{M_2}$，把它们约化到只含 $<$ 与 $=$ 的语言，
 所得约化结构彼此同构。事实上，可以如下定义同构~$h$：
-$\Struct{M}_1$ 与 $\Struct{M}_2$ 的标准部分（standard part）都同构于标准模型
+$\Struct{M_1}$ 与 $\Struct{M_2}$ 的标准部分（standard part）都同构于标准模型
 $\Struct{N}$，因而彼此同构。组成非标准部分（non-standard part）的区块本身都像有理数一样
 排列，故其区块序同构（order-isomorphism）；选定各对应区块中的任意元素相互匹配，再规定
-$\Struct{M}_1$ 中~$x$ 的后继映到 $\Struct{M}_2$ 中~$x$ 的像的后继，
+$\Struct{M_1}$ 中~$x$ 的后继映到 $\Struct{M_2}$ 中~$x$ 的像的后继，
 即可把区块之间的同构扩张为区块\emph{内部}的同构。注意，这并不推出
 $\mathfrak{M}_1$ 与 $\mathfrak{M}_2$ 在完整算术语言中同构（事实上，
 同构总是相对于某个!!a{language}而言），因为可在 $\Domain{M_1}$ 与
 $\Domain{M_2}$ 上以非同构的方式定义加法与乘法。（这也可由 Vaught 的
-一个著名定理推出：完备理论（complete theory）的可数模型数目不可能恰好为~$2$。）
+一个著名定理推出：完备理论（complete theory）的可数模型数目不可能恰好为~2。）
 \end{explain}
 \end{document}

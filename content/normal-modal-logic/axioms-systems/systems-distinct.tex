@@ -21,10 +21,10 @@ $\Sigma'$ 不同：只需找出一个满足~$\Sigma'\Proves !A$ 的!!a{formula}~
 
 \begin{proof} 这是“每个自反关系都是串行关系（serial relation）”这一语义事实的句法对应。
   为证明~$\Log{KD}\subseteq\Log{KT}$，需要说明~$\Log{KD}\Proves !B$
-  蕴涵~$\Log{KT}\Proves !B$；这可由~$\Log{KT}\Proves\Ax{D}$ 得出，
+  蕴涵~$\Log{KT}\Proves !B$；这可由~$\Log{KT}\Proves\Log{D}$ 得出，
   如\olref[prs]{prop:S5facts}第\olref[prs]{prop:S5facts-KT-D}项所示。
   为证明此包含为真包含，由可靠性（\olref[snd]{thm:soundness}），只需给出
-  一个~$\Log{KD}$ 的模型，使~\Ax{T}，即~$\Box p\lif p$，在其中为假
+  一个~\Log{KD} 的模型，使~\Ax{T}，即~$\Box p\lif p$，在其中为假
   （这项简单工作留作练习）。于是再由可靠性即得
   $\Log{KD}\Proves/\Box p\lif p$。
 \end{proof}
@@ -58,7 +58,7 @@ $\Sigma'$ 不同：只需找出一个满足~$\Sigma'\Proves !A$ 的!!a{formula}~
 \end{figure}
  
 \begin{thm}\ollabel{thm:KTBnot45}
-  $\Log{KTB} \Proves/ \Ax{4}$ 且~$\Log{KTB} \Proves/ \Ax{5}$。
+  $\Log{KTB} \Proves/ \Log{4}$ 且~$\Log{KTB} \Proves/ \Log{5}$。
 \end{thm}
 
 \begin{proof}
@@ -66,7 +66,7 @@ $\Sigma'$ 不同：只需找出一个满足~$\Sigma'\Proves !A$ 的!!a{formula}~
   分别在每个自反模型和每个对称模型中为真。因此，由可靠性，只需找出一个
   自反且对称的模型，其中有一个世界使~\Ax{4} 的某个实例为假；对~\Ax{5}
   也同样处理。两个断言使用同一个模型。考虑\olref{fig:KTBnot45}中的对称、
-  自反模型。此时~$\mSat/{M}{\Box p \lif \Box \Box p}[w_1]$，所以~\Ax{4}
+  自反模型。此时~$\mSat/{M}{\Box p \to \Box \Box p}[w_1]$，所以~\Ax{4}
   在~$w_1$ 处为假。类似地，
   $\mSat/{M}{\Diamond\lnot p\lif\Box\Diamond\lnot p}[w_2]$，所以
   以~$!A=\lnot p$ 代入所得的~\Ax{5} 实例在~$w_2$ 处为假。

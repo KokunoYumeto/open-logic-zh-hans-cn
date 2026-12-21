@@ -14,7 +14,7 @@
 定理推广到其他模态系统。
 
 \begin{thm}\ollabel{thm:completeframeprops}
-  若一致的正规模态逻辑~$\Sigma$ 含有\olref{tab:correspondencetable}左栏中的某个
+  若正规模态逻辑~$\Sigma$ 含有\olref{tab:correspondencetable}左栏中的某个
   !!{formula}，则~$\Sigma$ 的典范模型具有右栏中相应的性质。
 \end{thm}
 
@@ -64,7 +64,7 @@
   \Ax{T} 也有~$!A\in\Delta$，正如所需。
 
   现在设~$\Sigma$ 含有~\Ax{B}，并设对
-  $\Delta,\Delta'\in W^\Sigma$ 有~$R^\Sigma\Delta\Delta'$。我们须证明
+  $\Delta$、$\Delta'\in W^\Sigma$ 有~$R^\Sigma\Delta\Delta'$。我们须证明
   $R^\Sigma\Delta'\Delta$，即\iftag{prvBox}{要证明
     $\Box^{-1}\Delta'\subseteq\Delta$。由
     \olref[mod]{lem:box-iff-diamond}，这等价于}{}证明
@@ -118,7 +118,7 @@ $\Log{S5}=\Log{KT5}=\Log{KTB4}$ 相对于所有自反且欧几里得模型组成
 \end{thm}
 
 \begin{prop}
-  设~$\Sigma$ 为一致的正规模态逻辑。则：
+  设~$\Sigma$ 为正规模态逻辑。则：
   \begin{enumerate}
   \item\ollabel{prop:anotherfive-a}%
     若~$\Sigma$ 含有模式~$\Diamond!A\lif\Box!A$，则~$\Sigma$ 的典范
@@ -135,7 +135,7 @@ $\Log{S5}=\Log{KT5}=\Log{KTB4}$ 相对于所有自反且欧几里得模型组成
   \begin{enumerate}
   \item 设~$\Sigma$ 含有模式~$\Diamond!A\lif\Box!A$。为证明
     $R^\Sigma$ 是部分函数性的，须证明：对任意
-    $\Delta_1,\Delta_2,\Delta_3\in W^\Sigma$，若
+    $\Delta_1$、$\Delta_2$、$\Delta_3\in W^\Sigma$，若
     $R^\Sigma\Delta_1\Delta_2$ 且~$R^\Sigma\Delta_1\Delta_3$，则
     $\Delta_2=\Delta_3$。由~$R^\Sigma\Delta_1\Delta_2$ 有
     $\Box^{-1}\Delta_1\subseteq\Delta_2$；由
@@ -174,27 +174,26 @@ $\Log{S5}=\Log{KT5}=\Log{KTB4}$ 相对于所有自反且欧几里得模型组成
     !A_1,\dots,!A_n,\Diamond!B_1,\dots,\Diamond!B_m
     \Proves[\Sigma]\lfalse.
     \]
-    因~$\Box\ltrue\in\Delta_1$ 且~$\ltrue\in\Delta_2$，必要时可用
-    $\ltrue$ 补足有限前提表，故可取~$n,m\geq1$。由于在每个正规
+    由于在每个正规
     模态逻辑中，
-    $\Diamond(!B_1\land\dots\land!B_m)\lif
+    $\Diamond(!B_1\land\dots\land!B_m)\to
     (\Diamond!B_1\land\dots\land\Diamond!B_m)$ 都是!!{derivable}的，
     可作如下推导，并最终与~$\Delta_2$ 的一致性矛盾：
     \begin{align*}
-      {!A_1}, \dots, !A_n, & \Diamond!B_1, \dots,
+      !A_1, \dots, !A_n, & \Diamond!B_1, \dots,
       \Diamond!B_m \Proves[\Sigma] \lfalse \\
-      {!A_1}, \dots,!A_n & \Proves[\Sigma] (\Diamond!B_1 \land
+      !A_1, \dots,!A_n & \Proves[\Sigma] (\Diamond!B_1 \land
       \dots \land \Diamond!B_m) \lif \lfalse\\
       & \qquad\text{由演绎定理}\\
       & \qquad\text{\olref[prf][prp]{prop:derivabilityfacts}\olref[prf][prp]{prop:derivabilityfacts-deduction} 以及 \Taut} \\
-      {!A_1}, \dots,!A_n & \Proves[\Sigma]
+      !A_1, \dots,!A_n & \Proves[\Sigma]
       \Diamond(!B_1 \land
       \dots \land !B_m) \lif \lfalse\\
       & \qquad \text{因为 $\Sigma$ 正规} \\
-      {!A_1}, \dots,!A_n & \Proves[\Sigma]
+      !A_1, \dots,!A_n & \Proves[\Sigma]
       \lnot\Diamond (!B_1 \land \dots \land !B_m)\\
       & \qquad\text{由 \PL} \\
-      {!A_1}, \dots,!A_n & \Proves[\Sigma]
+      !A_1, \dots,!A_n & \Proves[\Sigma]
       \Box\lnot (!B_1 \land \dots \land !B_m)\\
       & \qquad\text{以 $\Box\lnot$ 表示 $\lnot\Diamond$} \\
       \Box!A_1, \dots,\Box!A_n
@@ -217,6 +216,6 @@ $\Log{S5}=\Log{KT5}=\Log{KTB4}$ 相对于所有自反且欧几里得模型组成
 
 根据这些例子，人们或许会以为每个模态逻辑系统~$\Sigma$ 都是\emph{完备的}：
 也就是说，凡是在每个使~$\Sigma$ 的所有定理都有效的框架中有效的公式，
-$\Sigma$ 都能证明。遗憾的是，许多系统在这个意义下并不完备。
+它都能证明。遗憾的是，许多系统在这个意义下并不完备。
 
 \end{document}

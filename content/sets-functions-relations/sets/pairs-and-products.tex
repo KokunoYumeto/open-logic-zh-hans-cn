@@ -100,7 +100,7 @@ $A\times B=B_{x_1}\cup\dots\cup B_{x_n}$，因而含有 $n\cdot m$ 个
 \end{proof}
 
 \begin{prob}
-对~$k$ 作归纳，证明：对所有 $k\geq1$，若 $A$ 含有 $n$ 个 !!{element}，
+对~$k$ 作归纳，证明：对所有 $k \ge 1$，若 $A$ 含有 $n$ 个 !!{element}，
 则 $A^k$ 含有 $n^k$ 个 !!{element}。
 \end{prob}
 
@@ -108,13 +108,11 @@ $A\times B=B_{x_1}\cup\dots\cup B_{x_n}$，因而含有 $n\cdot m$ 个
 若 $A$ 是集合，则 $A$ 上的一个\emph{字}是由 $A$ 的 !!{element} 组成的任意
 序列。可以把一个序列看作由 $A$ 的 !!{element} 组成的 $n$ 元组。例如，若
 $A=\{a,b,c\}$，则序列“$bac$”可看作三元组~$\tuple{b,a,c}$。字，也就是
-符号序列，在计算机科学中至关重要。为区分不同长度的字，用
-$\tuple{n,w}$ 表示长度为~$n$ 的字，其中 $w\in A^n$，并规定
-$A^0=\{\emptyset\}$。于是 $\tuple{0,\emptyset}$ 表示空字，
-$\tuple{1,a}$ 表示仅有一个字母~$a$ 的字。$A$ 上\emph{所有}
+符号序列，在计算机科学中至关重要。按照约定，我们把~$A$ 的 !!{element} 计作
+长度为~$1$ 的序列，把 $\emptyset$ 计作长度为~$0$ 的序列。于是，$A$ 上\emph{所有}
 字所成的集合为
 \[
-A^*=\bigcup_{n\in\Nat}(\{n\}\times A^n).
+A^* = \{\emptyset\} \cup A \cup A^2 \cup A^3 \cup \dots
 \]
 \end{ex}
 

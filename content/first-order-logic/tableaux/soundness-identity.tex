@@ -11,8 +11,7 @@
 \olsection{含\usetoken{S}{identity}时的可靠性}
 
 \begin{prop}
-带同一性规则的!!^{tableau}是可靠的：若!!{signed formula}集~$\Gamma$
-有一棵闭合!!{tableau}，则 $\Gamma$ 不可满足。
+带同一性规则的!!^{tableau}是可靠的：没有闭合!!{tableau}是可满足的。
 \end{prop}
 
 \begin{proof}
@@ -25,7 +24,7 @@
 满足 $\Gamma \cup \{\sFmla{\True}{\eq[t][t]}\}$。
 
 若使用 $\TRule{\True}{\eq}$ 扩展分支，就添加带符号!!{formula}
-~$\sFmla{\True}{!A(t_2)}$；而 $\Gamma$ 同时含有
+~$\sFmla{S}{!A(t_2)}$；而 $\Gamma$ 同时含有
 ~$\sFmla{\True}{\eq[t_1][t_2]}$ 和 $\sFmla{\True}{!A(t_1)}$。所以
 $\Sat{M}{\eq[t_1][t_2]}$ 且 $\Sat{M}{!A(t_1)}$。令 $s$ 为满足
 $s(x) = \Value{t_1}{M}$ 的变元指派。由

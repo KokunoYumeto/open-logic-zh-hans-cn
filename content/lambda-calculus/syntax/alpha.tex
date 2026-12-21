@@ -14,7 +14,7 @@ $\lambd[x][x]$ 与~$\lambd[y][y]$ 有什么关系？二者都表示恒等函数�
 “重命名”受约束变元而得。这称为\emph{$\alpha$-变换}。
 
 \begin{defn}[改变受约束变元，$\aconvone$]
-  设项~$M$ 含有~$\lambd[x][N]$ 的一次出现，$x\ne y$、$y\notin\FV{N}$，并且
+  设项~$M$ 含有~$\lambd[x][N]$ 的一次出现，$y\notin\FV{N}$，并且
   $\Subst{N}{y}{x}$ 有定义。把这次出现替换为
   \begin{equation*}
     \lambd[y][\Subst{N}{y}{x}]
@@ -24,7 +24,7 @@ $\lambd[x][x]$ 与~$\lambd[y][y]$ 有什么关系？二者都表示恒等函数�
 \end{defn}
 
 \begin{defn}[关系的相容性]
-  若项上的关系~$R$ 满足下列条件，就称~$R$ 是\emph{相容的}：
+  若项上的关系~$R$ 满足下列条件，就称它是\emph{相容的}：
   \begin{enumerate}
   \item 若~$RNN'$，则~$R\lambd[x][N]\lambd[x][N']$；
   \item 若~$RPP'$，则~$R(PQ)(P'Q)$；
@@ -66,7 +66,7 @@ $\lambd[x][x]$ 与~$\lambd[y][y]$ 有什么关系？二者都表示恒等函数�
   \emph{$\alpha$-变换}（$\aconv$）是包含~$\aconvone$ 的最小自反、传递项关系。
 \end{defn}
 
-同上，“最小”表示该关系只含有自反性、传递性和~$\aconvone$ 所要求的项对。由此得到下面
+同上，“最小”表示该关系只含有传递性和~$\aconvone$ 所要求的项对。由此得到下面
 这个等价定义。
 
 \begin{defn}[$\alpha$-变换，$\aconv$] \ollabel{defn:aconv}
@@ -85,7 +85,7 @@ $\lambd[x][x]$ 与~$\lambd[y][y]$ 有什么关系？二者都表示恒等函数�
   指向环境变元。
 
   $\lambd[x][f x]$ 不能~$\alpha$-变换到~$\lambd[x][g x]$。非形式地说，二者
-  分别指向环境变元~$f,g$，因而是不同的函数：在~$f,g$ 取值不同的环境中，它们
+  分别指向环境变元~$f$ 与~$g$，因而是不同的函数：在~$f$ 与~$g$ 取值不同的环境中，它们
   的行为不同。
 \end{ex}
 
@@ -107,10 +107,10 @@ $\lambd[x][x]$ 与~$\lambd[y][y]$ 有什么关系？二者都表示恒等函数�
   \begin{enumerate}
   \item 若最后使用的规则是\olref{defn:aconvone4}，则~$P$ 具有
     $\lambd[x][N]$ 的形式，$Q$ 具有~$\lambd[y][\Subst{N}{y}{x}]$ 的形式，
-    其中~$x\neq y$、$y\notin\FV{N}$，且~$\Subst{N}{y}{x}$ 有定义。按照
-    $x$ 是否属于~$\FV{N}$ 分情形讨论：
+    其中~$x\neq y$、$y\notin\FV{N}$，且~$\Subst{N}{y}{x}$ 有定义。按照是否
+    $x \in \FV{N}$ 分情形讨论：
     \begin{enumerate}
-    \item 若~$x\in\FV{N}$，则：
+    \item 若~$x \in FV(N)$，则：
       \begin{align*}
         \FV{\lambd[y][\Subst{N}{y}{x}]} &=
         \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
@@ -119,7 +119,7 @@ $\lambd[x][x]$ 与~$\lambd[y][y]$ 有什么关系？二者都表示恒等函数�
         & = \FV{N} \setminus \{x\} \\
         & = \FV{\lambd[x][N]}
       \end{align*}
-    \item 若~$x\notin\FV{N}$，则：
+    \item 若~$x \notin FV(N)$，则：
       \begin{align*}
         \FV{\lambd[y][\Subst{N}{y}{x}]}
         & = \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
@@ -146,7 +146,7 @@ $\lambd[x][x]$ 与~$\lambd[y][y]$ 有什么关系？二者都表示恒等函数�
   \item 若最后使用的规则是\olref{defn:aconvone4}，则~$P$ 具有
     $\lambd[x][N]$ 的形式，$Q$ 具有~$\lambd[y][\Subst{N}{y}{x}]$ 的形式，
     其中~$x\neq y$、$y\notin\FV{N}$，且~$\Subst{N}{y}{x}$ 有定义。首先，由
-    \olref[sub]{thm:clr}有~$x\notin\FV{\Subst{N}{y}{x}}$。由
+    \olref[sub]{thm:clr}有~$y\notin\FV{\Subst{N}{y}{x}}$。由
     \olref[sub]{thm:inv}，$\Subst{\Subst{N}{y}{x}}{x}{y}$ 不但有定义，而且
     等于~$N$。于是由\olref{defn:aconvone4}，
     $\lambd[y][\Subst{N}{y}{x}]
@@ -173,7 +173,7 @@ $\lambd[x][x]$ 与~$\lambd[y][y]$ 有什么关系？二者都表示恒等函数�
   \end{enumerate}
 \end{proof}
 
-从现在起，称~$M,N$ \emph{$\alpha$-等价}，记作~$M\aeq N$，当且仅当~$M$
+从现在起，称~$M$ 与~$N$ \emph{$\alpha$-等价}，记作~$M\aeq N$，当且仅当~$M$
 可以~$\alpha$-变换到~$N$。由刚才的证明，这又等价于~$N$ 可以~$\alpha$-变换
 到~$M$。
 
@@ -203,34 +203,40 @@ $\lambd[x][x]$ 与~$\lambd[y][y]$ 有什么关系？二者都表示恒等函数�
 定理所示。
 
 \begin{thm}\ollabel{thm:sub}
-  对任意~$M,R,y$，都存在~$M'$，使~$M\aeq M'$ 且~$\Subst{M'}{R}{y}$
+  对任意~$M$、$R$ 和~$y$，都存在~$M'$，使~$M\aeq M'$ 且~$\Subst{M'}{R}{y}$
   有定义。此外，若另有~$M''\aeq M$ 与~$R''$，使
   $\Subst{M''}{R''}{y}$ 有定义且~$R''\aeq R$，则
   $\Subst{M'}{R}{y}\aeq\Subst{M''}{R''}{y}$。
 \end{thm}
 
 \begin{proof}
-用一棵记录约束关系的树表示一个项：应用和抽象结点保留其位置；每个
-变元叶结点的标记，要么是其自由变元名称，要么是指向约束它的最近抽象的
-指针。每次允许的受约束变元改变都保持这棵树，这由新变元条件和有定义性
-条件直接推出。
+  对~$M$ 的构成进行归纳：
+  \begin{enumerate}
+  \item $M$ 是变元~$z$：留作练习。
+  \item 设~$M$ 具有~$\lambd[x][N]$ 的形式。选取一个异于~$x$ 和~$y$、且
+    满足~$z \notin \FV{N}$ 与~$z \notin \FV{R}$ 的变元~$z$。由归纳假设，
+    存在~$N'$，使~$N' \aeq N$ 且~$\Subst{N'}{z}{x}$ 有定义。于是，由
+    \olref{defn:aconvone}\olref{defn:aconvone1}，也有
+    $\lambd[x][N] \aeq \lambd[x][N']$。再由
+    \olref{defn:aconvone}\olref{defn:aconvone4}，有
+    $\lambd[x][N'] \aeq \lambd[z][\Subst{N'}{z}{x}]$。之所以能这样做，
+    是因为~$z \ne x$、$z \notin FV(N')$，且~$\Subst{N'}{z}{x}$ 有定义。
+    最后，因为~$z \neq y$ 且~$z \notin FV(R)$，所以
+    $\Subst{\lambd[z][\Subst{N'}{z}{x}]}{R}{y}$ 有定义。
 
-反过来，具有同一棵树的项是~$\alpha$-等价的。对所有抽象位置，选择两两
-不同的新名称，并避开两个原项中的所有名称。在每个项中，按从最内层到
-最外层的顺序重命名约束者，在对应位置使用同一个新名称。每次改变都合法：
-内层约束者已经具有不同的新名称，因而所需的部分代入有定义，而新名称
-不在主体的任何位置出现。所得项在字面上完全相同。由~$\alpha$-变换的
-可逆性和传递性，得到所述结论。
-
-对于存在性，对~$M$ 应用这个选择新名称的过程，同时避开~$y$ 和~$R$ 中的
-所有名称。所得~$M'$ 的每个约束者都异于~$y$，且不在~$\FV{R}$ 中。利用
-代入条款对~$M'$ 归纳，便得到~$\Subst{M'}{R}{y}$ 有定义。
-
-对于唯一性，有定义的代入恰好把树中的自由~$y$ 叶结点替换为代入项的树的
-副本。内部约束指针仍指向内部，而有定义性条件防止代入项的自由名称被
-捕获。若~$M''\aeq M$ 且~$R''\aeq R$，它们各自的树相同。因此，定理中的
-两个有定义的代入具有同一棵树。由刚刚证明的逆向刻画，得到
-$\Subst{M'}{R}{y}\aeq\Subst{M''}{R''}{y}$。
+    此外，若另有满足同样条件的~$N''$ 和~$R''$，则
+    \begin{multline*}
+      \Subst{(\lambd[z][\Subst{N''}{z}{x}])}{R''}{y} =\\
+    \begin{aligned}
+      &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R''}{y}] \\
+      &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R}{y}] && \text{由\olref{lem:sub:R}}\\
+      &=\lambd[z][\Subst{\Subst{N'}{z}{x}}{R}{y}]
+      && \text{由归纳假设}\\
+      &=\Subst{(\lambd[z][\Subst{N'}{z}{x}])}{R}{y}
+    \end{aligned}
+    \end{multline*}
+    \item $M$ 具有~$(PQ)$ 的形式：留作练习。
+  \end{enumerate}
 \end{proof}
 
 \begin{prob}
@@ -238,9 +244,9 @@ $\Subst{M'}{R}{y}\aeq\Subst{M''}{R''}{y}$。
 \end{prob}
 
 \begin{cor}\ollabel{cor:sub}
-  对任意~$M,R,y$，都存在一对~$M',R'$，使~$M'\aeq M$、$R\aeq R'$，且
-  $\Subst{M'}{R'}{y}$ 有定义。此外，若另有~$M''\aeq M$ 与~$R''\aeq R$，
-  并且~$\Subst{M''}{R''}{y}$ 有定义，则~$\Subst{M'}{R'}{y}\aeq
+  对任意~$M$、$R$ 和~$y$，都存在一对~$M'$ 与~$R'$，使~$M'\aeq M$、$R\aeq R'$，且
+  $\Subst{M'}{R'}{y}$ 有定义。此外，若另有~$M''\aeq M$ 与~$R''$，
+  并且~$\Subst{M'}{R'}{y}$ 有定义，则~$\Subst{M'}{R'}{y}\aeq
   \Subst{M''}{R''}{y}$。
 \end{cor}
 

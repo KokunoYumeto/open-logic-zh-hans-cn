@@ -30,7 +30,7 @@ $M'=\tuple{Q',\Sigma',q_0',\delta'}$？我们把~$M$ 停机后的纸带配置用
     \item 转移函数为下列函数~$\delta''$：
     \[\delta''(q,\sigma) =
     \begin{cases}
-      \delta(q,\sigma) & \text{若~$q\in Q$ 且~$\delta(q,\sigma)$ 有定义},\\
+      \delta(q,\sigma) & \text{若~$q\in Q$},\\
       \delta'(q,\sigma) & \text{若~$q\in Q'$},\\
       \tuple{q_0',\sigma,\TMstay} & \text{若~$q\in Q$ 且
       $\delta(q,\sigma)$ 没有定义}.
@@ -60,7 +60,7 @@ $M$ 的停机配置未必使读写头扫描~$1$ 号方格。组合机器时，�
   \node[state]         (C) [right of=B] {$q_2$};
 
   \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
-            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
         (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
             edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
         (C) edge [loop above] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (C);
@@ -81,7 +81,7 @@ $M$ 的停机配置未必使读写头扫描~$1$ 号方格。组合机器时，�
   \node[state]         (E) [below left of=D] {$q_4$};
 
   \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
-            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
         (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
             edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
         (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
@@ -109,7 +109,7 @@ $M$ 的停机配置未必使读写头扫描~$1$ 号方格。组合机器时，�
   \node[state]         (6) [left of=5]  {$q_9$};
 
   \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
-            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
         (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
             edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
         (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
@@ -136,14 +136,13 @@ $M$ 的停机配置未必使读写头扫描~$1$ 号方格。组合机器时，�
 \begin{prop}
     若~$M$ 和~$M'$ 都是规范图灵机，并分别计算函数
     $f\colon\Nat^k\to\Nat$ 和~$f'\colon\Nat\to\Nat$，则~$M\frown M'$
-    计算~$\comp{f}{f'}$。若 $M$ 与 $M'$ 的纸带字母表相同，
-    $M\frown M'$ 也是规范图灵机。
+    是规范图灵机，并计算~$\comp{f}{f'}$。
 \end{prop}
 
 \begin{proof}
     因为~$M$ 是规范的，所以当它以输出~$f(n_1,\dots,n_k)=m$ 停机时，读写头
     正在扫描~$1$ 号方格。此时若转入~$M'$ 的初始状态，机器就会以输出~$f'(m)$
-    停机，且读写头同样扫描~$1$ 号方格。若纸带字母表相同，
+    停机，且读写头同样扫描~$1$ 号方格。
     \olref[dis]{defn:disciplined}中的其他条件也都得到满足。
 \end{proof}
 

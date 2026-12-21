@@ -90,15 +90,15 @@ $A \subseteq A \cup B$。
   我们要证明 $A \subseteq A \cup B$。
   \begin{quote}
     表面上这是肯定主张：每个 $x \in A$ 也属于 $A \cup B$。其否定是：
-    有某个 $x \in A$ 不属于 $A \cup B$。所以，可以假设这个否定主张并说明
+    有某个 $x \in A$ 为 $\notin A \cup B$。所以，可以假设这个否定主张并说明
     它导致矛盾，从而间接证明原主张。
   \end{quote}
   反设 $A \nsubseteq A \cup B$。
   \begin{quote}
-    $A \subseteq A \cup B$ 的定义是：每个 $x \in A$ 也属于
-    $A \cup B$。要理解 $A \nsubseteq A \cup B$ 的含义，必须对展开后的定义
-    作一点基本逻辑变换：“每个 $x \in A$ 也都属于 $A \cup B$”为假，
-    当且仅当有\emph{某个} $x \in A$ 不属于 $A \cup B$。（这里要格外小心：
+    $A \subseteq A \cup B$ 的定义是：每个 $x \in A$ 也
+    $\in A \cup B$。要理解 $A \nsubseteq A \cup B$ 的含义，必须对展开后的定义
+    作一点基本逻辑变换：“每个 $x \in A$ 也都 $\in A \cup B$”为假，
+    当且仅当有\emph{某个} $x \in A$ 为 $\notin C$。（这里要格外小心：
     很多学生的反证尝试失败，正是因为错误分析了“所有 $A$ 都是 $B$”这类主张
     的否定。）换言之，$A \nsubseteq A \cup B$ 当且仅当存在 $x$，使得
     $x \in A$ 且 $x \notin A \cup B$。以后就很容易了。
@@ -123,8 +123,8 @@ $A \subseteq A \cup B$。
   \end{quote}
   反设 $A \nsubseteq C$。
   \begin{quote}
-    与前面一样，$A \nsubseteq C$ 当且仅当并非每个 $x \in A$ 也都属于
-    $C$；也就是有某个 $x \in A$ 不属于 $C$。不用担心，练习以后，展开这种
+    与前面一样，$A \nsubseteq C$ 当且仅当并非每个 $x \in A$ 也都
+    $\in C$；也就是有某个 $x \in A$ 为 $\notin C$。不用担心，练习以后，展开这种
     否定就不再需要费力思考了。
   \end{quote}
   换言之，存在 $x$，使得 $x \in A$ 且 $x \notin C$。
@@ -155,7 +155,7 @@ $A \subseteq A \cup B$。
   $A \neq B$ 当且仅当 $A \nsubseteq B$ 或 $B \nsubseteq A$。分情况讨论。
   \begin{quote}
     第一种情况假设 $A \nsubseteq B$，也就是对某个 $x$ 有 $x \in A$ 但
-    $x \notin B$。$A \cap B$ 定义为 $A$ 与 $B$ 共有的!!{element}所成的
+    $\notin B$。$A \cap B$ 定义为 $A$ 与 $B$ 共有的!!{element}所成的
     集合，所以一个对象若不属于其中一个集合，就不属于它们的交。$A \cup B$
     是 $A$ 与 $B$ 合在一起，所以属于任一集合的对象也属于并集。由此得到
     $x \in A \cup B$ 但 $x \notin A \cap B$，因而

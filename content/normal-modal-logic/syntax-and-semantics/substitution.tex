@@ -10,8 +10,8 @@
 
 \olsection{同时代入}
 
-!!a{formula}~$!A$ 的一个\emph{实例}，是把~$!A$ 中一个或多个
-!!{propositional variable}的所有出现同时换成各自对应的!!{formula}所得的结果。
+!!a{formula}~$!A$ 的一个\emph{实例}，是把~$!A$ 中某个
+!!{propositional variable}的所有出现换成其他某个!!{formula}所得的结果。
 !!{formula}的实例在讨论有效性与!!{derivability}时都会经常用到，因此有必要
 精确定义这个概念。
 
@@ -84,7 +84,7 @@
     \intertext{注意，同时代入一般不同于迭代代入（iterated substitution）。例如，把上面的
       $\SSubst{!A}{\subst{!D_1}{p_1}, \subst{!D_2}{p_2}}$ 与
       $\Subst{(\Subst{!A}{!D_1}{p_1})}{!D_2}{p_2}$ 比较；后者为}
-    & \Subst{\Diamond(p_2 \lif p_3) \lif
+    \Diamond(p_2 \lif p_3) & \Subst{\lif
       \Box(\Diamond(p_2 \lif p_3) \land p_2)}
       {\lnot\Box p_1}{p_2}, \quad \text{即}\\
     \Diamond(\lnot\Box p_1 \lif p_3) &
@@ -92,7 +92,7 @@
     \lif p_3) \land \lnot\Box p_1)\\
     \intertext{再与
       $\Subst{(\Subst{!A}{!D_2}{p_2})}{!D_1}{p_1}$ 比较：}
-    & \Subst{p_1 \lif \Box(p_1 \land \lnot\Box p_1)}
+    p_1 & \lif \Subst{\Box(p_1 \land \lnot\Box p_1)}
       {\Diamond(p_2 \lif p_3)}{p_1}, \quad \text{即}\\
     \Diamond(p_2 \lif p_3) &
     \lif \Box(\Diamond(p_2

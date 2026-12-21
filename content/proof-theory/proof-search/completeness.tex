@@ -10,8 +10,6 @@
 
 \olsection{完备性}
 
-本节始终设 $\Gamma\Sequent\Delta$ 是由无等词的一阶句子组成的有限相继式。
-
 现在证明，证明搜索算法不会漏证：若算法中止或永不
 停机，起始相继式~$\Gamma \Sequent \Delta$ 就没有!!a{proof}。为此，
 我们构造一个!!a{structure}~$\Struct M$，使每个 $!A\in\Gamma$ 都满足
@@ -21,14 +19,14 @@ $\Gamma$ 中的所有!!{formula}在~$\Struct M$ 中为真，$\Delta$ 中的所�
 \Log{G3c} 是可靠的，$\Gamma \Sequent \Delta$ 没有!!a{proof}。
 
 我们从两个!!{formula}集合~$\Theta,\Xi$ 和一个!!{constant}集合~$C$
-定义~$\Struct{M}$。这些集合取自证明搜索一次失败运行（即中止或不终止
-的运行）的一个\emph{失败分支}（failure branch）。失败分支由有限或无限的一列相继式
-$\Pi_n\Sequent\Lambda_n$ 及其!!{constant}集合~$C_n$ 构成，
-$\Pi_0\Sequent\Lambda_0$ 是终相继式 $\Gamma\Sequent\Delta$。
-在每个非终点位置，$\Pi_{n+1}\Sequent\Lambda_{n+1}$ 是阶段~$n+1$ 在
-$\Pi_n\Sequent\Lambda_n$ 上生成、且搜索尚未闭合的一个前提。
-这样的前提必然存在，否则相应的搜索子树已经闭合。
-令~$C_n$ 为与 $\Pi_n\Sequent\Lambda_n$ 关联的!!{constant}集合。
+定义~$\Struct{M}$。我们从证明搜索一次失败运行（即中止或不终止
+的运行）的一个\emph{失败分支}（failure branch）得到 $\Theta, \Xi$ 和~$C$。失败分支是一列相继式
+$\Pi_n\Sequent\Lambda_n$ 及其!!{constant}集合~$C_n$，使得
+$\Pi_0\Sequent\Lambda_0$ 是终相继式 $\Gamma\Sequent\Delta$，
+且 $\Pi_{n+1}\Sequent\Lambda_{n+1}$ 是阶段~$n+1$ 在
+$\Pi_n\Sequent\Lambda_n$ 上生成、且算法找不到!!a{proof}的一个前提。
+对每个~$n$，这样的前提显然必然存在，否则算法就已经找到了!!a{proof}。
+令~$C_n$ 为与 $\Pi_n\Sequent\Delta_n$ 关联的!!{constant}集合。
 
 若算法在一个只含原子!!{formula}的最上端相继式处中止，则以该相继式
 结尾的分支就是失败分支。若算法永不终止，它会生成越来越大的有限树。
@@ -37,7 +35,7 @@ $\Pi_n\Sequent\Lambda_n$ 上生成、且搜索尚未闭合的一个前提。
 也就是紧邻其上方的相继式。由柯尼希引理，每棵无限的有限分支树都有一条
 无限分支。在搜索算法永远运行的情形中，这样的无限分支就是失败分支。
 
-给定失败分支 $\Pi_n\Sequent\Lambda_n,C_n$，令
+若相继式列 $\Pi_n\Sequent\Lambda_n$ 与 $C_n$ 是失败分支，令
 $\Theta=\bigcup_n\Pi_n$、$\Xi=\bigcup_n\Lambda_n$（去掉指标，并删除
 !!{formula}的重复出现），以及 $C=\bigcup_n C_n$。
 
@@ -48,19 +46,19 @@ $\Theta=\bigcup_n\Pi_n$、$\Xi=\bigcup_n\Lambda_n$（去掉指标，并删除
   !!{variable}的所有项所成的集合。
 \item 若 $c\in\Domain{M}$，则 $\Assign{c}{M}=c$。
 \item 若~$f$ 是 $\Gamma\Sequent\Delta$ 中的一个 $m$ 元
-  !!{function}，且 $t_1,\dots,t_m\in\Domain{M}$，则
-  $\Assign{f}{M}(t_1,\dots,t_m)=f(t_1,\dots,t_m)$。
+  !!{function}，且 $t_1$、\dots、$t_m\in\Domain{M}$，则
+  $\Assign{f}{M}(t_1,\dots,t_m)=f(t_1,\dots,t_n)$。
 \item 若~$R$ 是 $\Gamma\Sequent\Delta$ 中的一个 $m$ 元
   !!{predicate}，则
   $\Assign{R}{M}
-  =\Setabs{\tuple{t_1,\dots,t_m}\in\Domain{M}^m}
-    {R(t_1,\dots,t_m)\in\Theta}$。
+  =\Setabs{\tuple{t_1,\dots,t_m}\in\Domain{M}^n}
+    {R(t_1,\dots,t_n)\in\Theta}$。
 \end{enumerate}
 $\Struct{M}$ 是一个\emph{项模型}：其论域是项的集合，而对!!{constant}与
 !!{function}的解释保证 $\Value{t}{M}=t$。用~$\Theta$ 中的原子
 !!{formula}定义~$\Assign{R}{M}$，便保证
-$\Sat{M}{R(t_1,\dots,t_m)}$ 当且仅当
-$R(t_1,\dots,t_m)\in\Theta$。
+$\Sat{M}{R(t_1,\dots,t_n)}$ 当且仅当
+$R(t_1,\dots,t_n)\in\Theta$。
 
 \begin{lem}\ollabel{lem:truth}
 对每个 $!A\in\Theta\cup\Xi$：
@@ -83,7 +81,7 @@ $\Sat{M}{R(t_1,\dots,t_m)}$ 当且仅当
 $R(t_1,\dots,t_m)\in\Theta$。两者合起来说明：若
 $!A\in\Theta$，则 $\Sat{M}{!A}$。
 
-在非终点位置，若原子~$!A$ 属于~$\Pi_n$，则 $!A\in\Pi_{n+1}$；若
+若 $!A$ 是原子的且 $!A\in\Pi_n$，则 $!A\in\Pi_{n+1}$；若
 $!A\in\Lambda_n$，则 $!A\in\Lambda_{n+1}$。（这是证明搜索算法生成
 后继相继式的方式所决定的。）因此，若 $!A\in\Theta\cap\Xi$，就存在
 某个~$n$ 使 $!A\in\Pi_n\cap\Lambda_n$。这会使
@@ -97,35 +95,33 @@ $\Sat/{M}{!A}$。
 归纳步骤中，假设 (1) 与 (2) 对所有!!{depth}小于~$!A$ 的!!{formula}
 都成立。下面分类证明它们对~$!A$ 也成立。
 
-先考虑非原子公式的出现。若 $!A^i$ 出现在 $\Pi_n\Sequent\Lambda_n$ 中，则它也出现在
-$\Pi_{n+1}\Sequent\Lambda_{n+1}$ 中，除非~$i$ 是该相继式所有非原子
-公式指标中的最小者。由于每个阶段在最上端相继式中归约具有最小指标的
-非原子公式，而新产生的公式取得大于当前最大指标的新指标，最终总会到达
-一个仍含~$!A^i$、且~$i$ 为非原子公式最小指标的
+首先注意，当 $!A^i$ 出现在 $\Pi_n\Sequent\Lambda_n$ 中时，$!A^i$ 也出现在
+$\Pi_{n+1}\Sequent\Lambda_{n+1}$ 中，除非~$i$ 是 $\Pi_n\Sequent\Lambda_n$ 中的
+最小指标。由于在每个阶段所添加的最上端相继式中最小指标都会增大，最终总会到达
+一个含有~$!A^i$、且~$i$ 为最小指标的
 $\Pi_n\Sequent\Lambda_n$；在阶段~$n+1$，算法就归约~$!A^i$。换言之，
 若 $!A\in\Theta$，则对某个~$n$，
-$\Pi_n=\Pi_n',!A^i$，且~$i$ 是非原子公式的最小指标；若
+$\Pi_n=\Pi_n',!A^i$，且~$i$ 是最小指标；若
 $!A\in\Xi$，则对某个~$n$，
-$\Lambda_n=\Lambda_n',!A^i$，且~$i$ 也是这样的最小指标。有限失败分支不能在
-仍有非原子公式出现时终止。以下令 $k$ 表示该次归约前的最大指标。
+$\Lambda_n=\Lambda_n',!A^i$，且~$i$ 是最小指标。
 
 \begin{enumerate}
   \item 设 $!A\in\Theta$ 且 $!A\ident !B\land !C$。则对某个~$n$，
   $\Pi_n=\Pi_n',(!B\land !C)^i$。相继式
   $\Pi_{n+1}\Sequent\Lambda_{n+1}$ 是相应
-  \LeftR{\land} 推理的前提；若~$k$ 是结论的最大指标，则
-  $\Pi_{n+1}=\Pi_n',!B^{k+1},!C^{k+2}$。
+  \LeftR{\land} 推理的前提，即
+  $\Pi_{n+1}=\Pi_n',!B^k,!C^{k+1}$。
   因而 $!B,!C\in\Theta$。由归纳假设，
   $\Sat{M}{!B}$ 且 $\Sat{M}{!C}$；再由 $\Sat{M}{}$ 的定义，
   $\Sat{M}{!B\land !C}$。
 
   \item 设 $!A\in\Xi$ 且 $!A\ident !B\land !C$。则对某个~$n$，
-  $\Lambda_n=\Lambda_n',(!B\land !C)^i$。
+  $\Lambda_n=\Lambda_n',!B\land !C$。
   $\Pi_{n+1}\Sequent\Lambda_{n+1}$ 是以
-  $\Pi_n\Sequent\Lambda_n',(!B\land !C)^i$ 为结论的
-  \RightR{\land} 推理的两个前提之一。若~$k$ 是结论的最大指标，则
-  $\Lambda_{n+1}=\Lambda_n',!B^{k+1}$ 或
-  $\Lambda_{n+1}=\Lambda_n',!C^{k+1}$。
+  $\Pi_n\Sequent\Lambda'_n,!B\land !C$ 为结论的
+  \RightR{\land} 推理的两个前提之一，即
+  $\Lambda_{n+1}=\Lambda_n',!B^k$ 或
+  $\Lambda_{n+1}=\Lambda_n',!C^k$。
   因而 $!B\in\Xi$ 或 $!C\in\Xi$。由归纳假设，
   $\Sat/{M}{!B}$ 或 $\Sat/{M}{!C}$；再由 $\Sat{M}{}$ 的定义，
   $\Sat/{M}{!B\land !C}$。
@@ -137,8 +133,8 @@ $\Lambda_n=\Lambda_n',!A^i$，且~$i$ 也是这样的最小指标。有限失败
   $!A\ident\lexists[x][!B(x)]$。则对某个~$n$，
   $\Pi_n=\Pi_n',\lexists[x][!B(x)]^i$。
   $\Pi_{n+1}\Sequent\Lambda_{n+1}$ 是相应
-  \LeftR{\lexists} 推理的前提；若~$k$ 是结论的最大指标，则
-  $\Pi_{n+1}=\Pi_n',!B(c)^{k+1}$，其中~$c$ 是新常项。因此
+  \LeftR{\lexists} 推理的前提，即对某个~$c$ 有
+  $\Pi_{n+1}=\Pi_n',!B(c)^k$。因此
   $!B(c)\in\Theta$ 且 $c\in C$。由归纳假设
   $\Sat{M}{!B(c)}$；再由 $\Sat{M}{}$ 的定义，
   $\Sat{M}{\lexists[x][!B(x)]}$。
@@ -146,8 +142,8 @@ $\Lambda_n=\Lambda_n',!A^i$，且~$i$ 也是这样的最小指标。有限失败
   \item 设 $!A\in\Xi$ 且
   $!A\ident\lexists[x][!B(x)]$。则对某个~$n$，
   $\Lambda_n=\Lambda_n',\lexists[x][!B(x)]^i$。每当右侧的
-  $\lexists[x][!B(x)]$ 被归约时，它都会带着新指标保留在前提相继式
-  的右侧；所以，只要它出现在失败分支右侧，就会被归约无穷多次。
+  $\lexists[x][!B(x)]$ 被归约时，$\lexists[x][!B(x)]$ 都会带着新指标保留在前提相继式
+  的右侧；所以，只要它出现在失败分支右侧，$\lexists[x][!B(x)]$ 就会被归约无穷多次。
   在失败分支上，每个项 $t\in\Domain{M}$ 最终都会成为“只含~$C_n$
   中的常项、且尚未用于在右侧归约 $\lexists[x][!B(x)]$ 的第一个项”。
   于是对任意 $t\in\Domain{M}$，对某个~$n$

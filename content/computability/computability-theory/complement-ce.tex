@@ -23,21 +23,21 @@ $\Complement{A}$ 都可计算枚举。
 （$\Char{A}=1\tsub\Char{\Complement{A}}$），因而二者都可计算枚举。
 
 反过来，设 $A$ 与~$\Complement{A}$ 都可计算枚举。令 $A$ 为
-$\cfind{d}$ 的定义域，$\Complement{A}$ 为~$\cfind{e}$ 的定义域，并定义
+$\cfind{d}$ 的定义域，$\Complement{A}$ 为~$\cfind{e}$ 的定义域，并定义 $h$ 为
 \[
 h(x)=\umin{s}{(T(d,x,s)\lor T(e,x,s))}.
 \]
 换言之，在输入~$x$ 上，$h$ 搜索~$\cfind{d}$ 或~$\cfind{e}$ 的停机
 计算。若 $x\in A$，第一种搜索就会成功；若 $x\in\Complement{A}$，
 第二种搜索就会成功。因此 $h$ 是全可计算函数。现在，对每个~$x$，都有
-$x\in A$ 当且仅当 $T(d,x,h(x))$，也就是当且仅当有定义的是
-$\cfind{d}$。由于 $T(d,x,h(x))$ 是可计算关系，$A$ 可计算。
+$x\in A$ 当且仅当 $T(e,x,h(x))$，也就是当且仅当有定义的是
+$\cfind{e}$。由于 $T(e,x,h(x))$ 是可计算关系，$A$ 可计算。
 \end{proof}
 
 \begin{explain}
 用非形式的计算语言更容易理解这里发生的事情：要判定 $A$，就在输入 $x$
-上同时搜索~$\cfind{d}$ 与~$\cfind{e}$ 的停机计算。二者必有一个停机；
-若停机的是 $\cfind{d}$，则 $x\in A$，否则 $x\in\Complement{A}$。
+上同时搜索~$\cfind{e}$ 与~$\cfind{f}$ 的停机计算。二者必有一个停机；
+若停机的是 $\cfind{e}$，则 $x$ 属于~$A$，否则 $x$ 属于~$\Complement{A}$。
 \end{explain}
 
 \begin{cor}

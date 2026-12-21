@@ -18,7 +18,7 @@ $\lambd[b][\lambd[a][b c]]$ 等。
 对象是这些类，而不是原来的项。$x,y$ 等字母仍表示变元。
 
 还采用记号~$\rep{M}$ 表示类~$M$ 的任意!!{element}；若需要多个代表元，则写
-$\rep{M}[0],\rep{M}[1]$ 等。
+$\rep{M}[0], \rep{M}[1], etc. $。
 
 为简化表述，我们在类上复用原来用于项的记号，作如下定义。
 \begin{defn}
@@ -31,16 +31,16 @@ $\rep{M}[0],\rep{M}[1]$ 等。
 由于~$\alpha$-变换具有相容性，不难看出这些定义是良定义的。
 
 \begin{defn} \ollabel{def:fv}
-  $\alpha$-等价类~$M$ 的\emph{自由变元}~$\FV{M}$ 定义为~$\FV{\rep{M}}$。
+  $\alpha$-等价类~$M$ 的\emph{自由变元}~$FV(M)$ 定义为~$FV(\rep{M})$。
 \end{defn}
 
-由\olref[alp]{thm:fv}，$\FV{\rep{M}[0]}=\FV{\rep{M}[1]}$，所以该定义是良
+由\olref[alp]{thm:fv}，$FV(\rep{M}[0]) = FV(\rep{M}[1])$，所以该定义是良
 定义的。
 
 对于类上的代入，也复用原来的记号。
 \begin{defn} \ollabel{def:sub}
   在~$M$ 中以~$R$ 代入~$y$ 所得的\emph{代入}~$\Subst{M}{R}{y}$，定义为
-  包含~$\Subst{\rep{M}}{\rep{R}}{y}$ 的~$\alpha$-等价类；其中可任取使右端代入有定义的~$\rep{M}$ 与
+  $\Subst{\rep{M}}{\rep{R}}{y}$，其中可任取使代入有定义的~$\rep{M}$ 与
   $\rep{R}$。
 \end{defn}
 
@@ -60,7 +60,7 @@ $\rep{M}[0],\rep{M}[1]$ 等。
 
 出于同样的理由，从现在起都假定所选代表元满足代入所需的条件。例如，看到
 $\Subst{\lambd[x][N]}{R}{y}$ 时，就假定代表元~$\lambd[x][N]$ 的选择满足
-$x\neq y$ 且~$x\notin\FV{R}$。
+$x\neq y$ 且~$x \notin FV(R)$。
 
 由于把~$\lambd[x][x]$ 称作“类”略显奇怪，从现在起把这类对象称为
 $\Lambda$-项（在本部分余下内容中简称“项”），以区别于此前熟悉的

@@ -18,7 +18,7 @@ h_0(\vec x, y+1) & = g_0(\vec x, y, h_0(\vec x, y), h_1(\vec x, y)) \\
 h_1(\vec x, y+1) & = g_1(\vec x, y, h_0(\vec x, y), h_1(\vec x, y))
 \end{align*}
 这是\emph{同时递归}（simultaneous recursion）的一个实例。另一种有用的函数定义方式，是根据
-$h(\vec x,0),\dots,~h(\vec x,y)$ 的\emph{全部}值给出
+$h(\vec x,0)$、\dots、~$h(\vec x,y)$ 的\emph{全部}值给出
 $h(\vec x,y+1)$ 的值，如下所示：
 \begin{align*}
 h(\vec x, 0) & = f(\vec x) \\
@@ -28,7 +28,7 @@ h(\vec x, y+1) & = g(\vec x, y, \tuple{h(\vec x, 0), \dots, h(\vec x, y)}).
 \[
 h(\vec x, y) = g(\vec x, y, \tuple{h(\vec x, 0), \dots, h(\vec x, y-1)})
 \]
-这里约定：当 $y=0$ 时，$g$ 的最后一个参数就是空序列。无论采用哪种
+这里约定：当 $y$ 为 $0$ 时，$g$ 的最后一个参数就是空序列。无论采用哪种
 写法，其要点都是：计算“后继步骤”时，函数 $h$ 可以使用此前已经算出的
 整个值序列。这称为\emph{值过程递归}（course-of-values recursion）。特别地，它可以说明下列类型的
 定义是可行的：
@@ -43,7 +43,7 @@ h(\vec x, y) & = \begin{cases}
 
 
 \begin{prob}
-  用值过程递归定义余数函数（remainder function） $r(x,y)$。（若 $x,y$ 是自然数且 $y>0$，
+  用值过程递归定义余数函数（remainder function） $r(x,y)$。（若 $x$、$y$ 是自然数且 $y>0$，
   则 $r(x,y)$ 是小于~$y$ 且使某个~$z$ 满足
   $x=z\times y+r(x,y)$ 的数。为使定义确定，约定当 $y=0$ 时
   $r(x,0)=0$。）

@@ -28,7 +28,7 @@ $P(Y)$：它不是二阶逻辑的!!a{formula}，因为像~$P$ 这样的一元关
 $\Setabs{y \in \Domain{M}}{R(x,y)}$ 就是由~$x$ “编码”的集合。反过来，若
 $Z \subseteq \Pow{\Domain{M}}$ 是~$\Domain{M}$ 的某个子集族，且
 $\Domain{M}$ 中!!{element}的数量至少与~$Z$ 中集合的数量一样多，那么也存在
-关系~$R \subseteq \Domain{M}^2$，使~$Z$ 中每个~$Y$ 都由某个~$x$ 借助~$R$
+关系~$R \subseteq \Domain{M}^2$，使每个~$Y \in Z$ 都由某个~$x$ 借助~$R$
 编码。
 \end{explain}
 
@@ -41,7 +41,7 @@ $\Setabs{y \in \Domain{M}}{R(x, y)}$。
 $Z \subseteq \Domain{M}$，那么集合~$Y \subseteq \Domain{M}$ 便可以编码一个集合族，
 即由~$Y$ 的!!{element}所编码的那些集合。因此，集合~$Y$ 可以借助~$R$ 编码
 $\Pow{X}$。这当且仅当：对每个~$Z \subseteq X$，都有某个~$x \in Y$ 以~$R$
-编码~$Z$；而每个~$x \in Y$ 所编码的集合都是~$X$ 的子集。
+编码~$Z$；而每个~$x \in Y$ 都以~$R$ 编码一个~$Z \subseteq X$。
 
 \begin{prop}
 !!{formula}
@@ -54,7 +54,7 @@ $\Pow{X}$。这当且仅当：对每个~$Z \subseteq X$，都有某个~$x \in Y$
   \fn{Pow}(Y, R, X) \ident \\
   \lforall[Z][(Z \subseteq X \lif \lexists[x][(Y(x) \land
     \fn{Codes}(x, R, Z))])] \land {} \\ \lforall[x][(Y(x) \lif
-  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)])]
+  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)]]
 \end{multline*}
 表达~$s(Y)$ 借助~$s(R)$ 编码~$s(X)$ 的幂集；也就是说，$s(Y)$ 的元素
 借助~$s(R)$ 编码的恰好是~$s(X)$ 的全部子集。
@@ -62,8 +62,8 @@ $\Pow{X}$。这当且仅当：对每个~$Z \subseteq X$，都有某个~$x \in Y$
 
 \begin{explain}
 借助这一技巧，我们可以通过量化遍历子集的编码，而不是子集本身，来表达
-有关幂集的陈述。例如，现在可将康托尔定理表达为：从任何借助关系编码
-$X$ 的幂集的编码集到~$X$ 本身，不存在!!{injective}函数。
+有关幂集的陈述。例如，现在可将康托尔定理表达为：从编码
+$X$ 的幂集的任意关系的定义域到~$X$ 本身，不存在!!{injective}函数。
 \end{explain}
 
 \begin{prop}
@@ -81,8 +81,8 @@ $X$ 的幂集的编码集到~$X$ 本身，不存在!!{injective}函数。
 !!a{denumerable}集合的幂集是!!{nonenumerable}的，因而其基数大于任何
 !!{denumerable}集合的基数（即~$\aleph_0$）。$\Pow{\Nat}$ 的大小称为
 “连续统的势”（power of the continuum），因为它与实数直线~$\Real$ 上点的集合等势。如果!!{domain}大到
-足以编码一个!!a{denumerable}集合的幂集，就可以说，某集合与任一个把
-大小为~$\aleph_0$ 的集合~$X$ 的每个子集恰好编码一次的集合~$Y$ 等势，从而表达它具有连续统
+足以编码一个!!a{denumerable}集合的幂集，就可以说，某集合与任一个
+编码大小为~$\aleph_0$ 的集合~$X$ 之幂集的集合~$Y$ 等势，从而表达它具有连续统
 大小。（若论域不够大，也就是它不含任何与~$\Real$ 等势的子集，那么也不可能有
 关系编码~$\Pow{X}$。）
 \end{explain}
@@ -101,19 +101,17 @@ $X$ 的幂集的编码集到~$X$ 本身，不存在!!{injective}函数。
 
 \begin{proof}
   $\fn{Pow}(Y, R, X)$ 表达~$s(Y)$ 借助~$s(R)$ 编码~$s(X)$ 的幂集，而
-  $\fn{Aleph}_0(X)$ 表明~$s(X)$ 是可数无限集。所以~$s(Y)$ 至少与连续统一样大，
-  但它也可能更大（若~$s(Y)$ 的多个元素编码~$s(X)$ 的同一子集）。最后一个合取项
-  排除了这种可能：它要求，由~$s(R)$ 确定的~$s(Y)$ 之元素与~$s(X)$ 之子集
+  $\fn{Aleph}_0(X)$ 表明它是可数的。所以~$s(Y)$ 至少与连续统一样大，
+  但它也可能更大（若~$s(Y)$ 的多个元素编码~$X$ 的同一子集）。最后一个合取项
+  排除了这种可能：它要求，由~$s(R)$ 确定的~$s(Y)$ 之元素与~$s(Z)$ 之子集
   之间的对应是!!{injective}的。
 \end{proof}
 
 \begin{prop}
 $\cardeq{\Domain{M}}{\Real}$ 当且仅当
 \begin{multline*}
-  \Sat{M}{\lexists[Y][(\fn{Cont}(Y) \land {}\\
-    \lexists[u][(\lforall[x][Y(u(x))] \land {}
-      \lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif
-        \eq[x][y])]])])]}.
+  \Sat{M}{\lexists[X][\lexists[Y][\lexists[R][(\fn{Aleph}_0(X) \land \fn{Pow}(Y, R, X) \land \\
+          \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lforall[y][(Y(y) \lif \lexists[x][\eq[y][u(x)]])])])]]]}.
 \end{multline*}
 \end{prop}
 

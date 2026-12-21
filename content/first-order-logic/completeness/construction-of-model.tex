@@ -119,7 +119,7 @@
     $\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ 当且仅当至少存在一个变元赋值
     ~$s$，使 $\Sat{M(\Gamma^*)}{!A(x)}[s]$。由于
     $\Domain{M(\Gamma^*)}$ 由~$\Lang{L}$ 的闭项组成，此条件又当且仅当
-    存在变元指派~$s$ 和闭项~$t$，使 $s(x)=t$ 且
+    至少存在一个闭项~$t$，使 $s(x)=t$ 且
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$。由
     \olref[fol][syn][ext]{prop:ext-formulas},
     当 $s(x)=t$ 时，$\Sat{M(\Gamma^*)}{!A(x)}[s]$ 当且仅当
@@ -132,7 +132,7 @@
     $\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ 当且仅当对每个变元赋值~$s$，
     都有 $\Sat{M(\Gamma^*)}{!A(x)}[s]$。回忆
     $\Domain{M(\Gamma^*)}$ 由~$\Lang{L}$ 的闭项组成；因此对每个闭项~$t$，
-    都有满足 $s(x)=t$ 的变元赋值，而任一变元赋值的 $s(x)$ 也都是某个闭项
+    $s(x)=t$ 就是这样一个变元赋值，而对任一变元赋值，$s(x)$ 都是某个闭项
     ~$t$。由 \olref[fol][syn][ext]{prop:ext-formulas}，当 $s(x)=t$ 时，
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$ 当且仅当
     $\Sat{M(\Gamma^*)}{!A(t)}[s]$。再由
@@ -221,35 +221,24 @@ $!A \in \Gamma^*$。
     \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if}，这又当且仅当
     $(!B \lif !C) \in \Gamma^*$。}}}{}
 
-\tagitem{prvIff}{%
-\iftag{probIff}{%
-  \indcase!{!A}{!B \liff !C}{}}{%
-  \indcase{!A}{!B \liff !C}
-    {由命题规则、\olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in}，以及
-    对两个蕴涵应用 \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if}，
-    $(!B\liff !C)\in\Gamma^*$ 当且仅当 $!B$、$!C$ 同属于~$\Gamma^*$ 或都不属于。
-    由归纳假设，这当且仅当 $!B$ 与 $!C$ 在
-    \iftag{FOL}{$\Struct{M(\Gamma^*)}$}{$\pAssign{v(\Gamma^*)}$} 中真值相同，
-    而这恰是 $!B\liff !C$ 的满足条件。}}}{}
-
 \iftag{FOL}{%
 \tagitem{prvAll}{%
   \iftag{probAll}{%
     \indcase!{!A}{\lforall[x][!B(x)]}{}}{%
     \indcase{!A}{\lforall[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ 当且仅当
-      对所有闭项~$t$ 都有 $\Sat{M(\Gamma^*)}{!B(t)}$
-      （\olref{prop:quant-termmodel}）。由归纳假设，这又当且仅当对所有闭项~$t$
+      对所有项~$t$ 都有 $\Sat{M(\Gamma^*)}{!B(t)}$
+      （\olref{prop:quant-termmodel}）。由归纳假设，这又当且仅当对所有项~$t$
       都有 $!B(t) \in \Gamma^*$；再由
       \olref[hen]{prop:saturated-instances}，这又当且仅当
-      $\lforall[x][!B(x)] \in \Gamma^*$。}}}{}
+      $\lforall[x][!A(x)] \in \Gamma^*$。}}}{}
 
 \tagitem{prvEx}{%
   \iftag{probEx}{%
     \indcase!{!A}{\lexists[x][!B(x)]}{}}{%
     \indcase{!A}{\lexists[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ 当且仅当
-      至少存在一个闭项~$t$，使 $\Sat{M(\Gamma^*)}{!B(t)}$
+      至少存在一个项~$t$，使 $\Sat{M(\Gamma^*)}{!B(t)}$
       （\olref{prop:quant-termmodel}）。由归纳假设，这又当且仅当至少存在一个
-      闭项~$t$，使 $!B(t) \in \Gamma^*$。再由
+      项~$t$，使 $!B(t) \in \Gamma^*$。再由
       \olref[hen]{prop:saturated-instances}，这又当且仅当
       $\lexists[x][!B(x)] \in \Gamma^*$。}}}{}
 }{}

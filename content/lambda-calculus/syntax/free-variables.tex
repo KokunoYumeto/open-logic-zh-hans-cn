@@ -18,7 +18,7 @@ $\lambd[x][M]$ 无关。因此，$\lambd[x][M]$ 内的 lambda 抽象~$\lambd[x]$
 $x$ 在~$M$ 中的\emph{自由}出现。
 
 \begin{defn}[辖域]
-若~$\lambd[x][M]$ 出现在项~$N$ 内，则其中相应的~$M$ 的出现称为
+若~$\lambd[x][M]$ 出现在项~$N$ 内，则其中相应的~$N$ 的出现称为
 $\lambd[x]$ 的\emph{辖域}。
 \end{defn}
 
@@ -30,7 +30,7 @@ $\lambd[x]$ 的\emph{辖域}。
 \end{defn}
 
 \begin{ex}
-  在~$\lambd[x][x y]$ 中，$x,y$ 都处于~$\lambd[x]$ 的辖域内，所以~$x$ 由
+  在~$\lambd[x][x y]$ 中，$x$ 与~$y$ 都处于~$\lambd[x]$ 的辖域内，所以~$x$ 由
   $\lambd[x]$ 约束。由于~$y$ 不在任何~$\lambd[y]$ 的辖域内，所以它是自由的。
   在~$\lambd[x][x x]$ 中，$x$ 的两次出现都由~$\lambd[x]$ 约束，因为它们在
   $xx$ 中都是自由的。在~$((\lambd[x][xx])x)$ 中，$x$ 的最后一次出现是自由的，

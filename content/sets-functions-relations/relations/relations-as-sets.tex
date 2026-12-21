@@ -20,7 +20,7 @@ $\Nat$、$\Int$、$\Rat$、$\Real$。你无疑还记得其中一些集合的 !!{
 为此，回忆 \olref[sfr][set][pai]{sec} 中的两个概念。第一是\emph{有序对}：
 给定 $a$ 和 $b$，可以构成~$\tuple{a,b}$。重要的是，这里元素的次序
 \emph{确实}有影响。因此，若 $a\neq b$，则
-$\tuple{a,b}\neq\tuple{b,a}$。（这与无序对，即含两个元素的集合不同；
+$\tuple{a,b}\neq\tuple{b,a}$。（这与无序对，即含 $2$ 个元素的集合不同；
 对无序对有 $\{a,b\}=\{b,a\}$。）第二是\emph{笛卡尔积}：若 $A$ 和 $B$
 是集合，就可以构成~$A\times B$，即由所有满足 $x\in A$、$y\in B$ 的有序对
 $\tuple{x,y}$ 组成的集合。特别地，$A^{2}=A\times A$ 是由 $A$ 中元素构成的
@@ -66,7 +66,7 @@ $R\subseteq A^{2}$ 是 $A$ 上的二元关系，且 $x,y\in A$，有时用 $Rxy$
   \vdots & \vdots & \vdots & \vdots & \mathbf{\ddots}
   \end{array}
 \]
-这里把对角线上的项排成粗体，因为 $\Nat^{2}$ 中由对角线上的有序对组成的子集，
+这里把对角线上的项排成粗体，因为 $\Nat^2$ 中由对角线上的有序对组成的子集，
 即
 \[
   \{\tuple{0,0 }, \tuple{ 1,1 }, \tuple{ 2,2 }, \dots\},
@@ -84,9 +84,9 @@ $R\subseteq A^{2}$ 是 $A$ 上的二元关系，且 $x,y\in A$，有时用 $Rxy$
   G=\{ \tuple{ 1,0 },\tuple{ 2,0 },\tuple{
     2,1 }, \tuple{ 3,0 },\tuple{ 3,1 },\tuple{ 3,2 }, \dots\},
 \]
-是\emph{大于}关系，即 $Gnm$ 当且仅当 $n>m$。把 $L$ 与恒等关系 $\Id{\Nat}$ 取并，
-记作 $K=L\cup\Id{\Nat}$，就得到\emph{小于等于}关系：$Knm$ 当且仅当 $n\le m$。
-类似地，$H=G\cup\Id{\Nat}$ 是\emph{大于等于关系}。关系 $L$、$G$、$K$ 和 $H$
+是\emph{大于}关系，即 $Gnm$ 当且仅当 $n>m$。把 $L$ 与 $I$ 取并，
+记作 $K=L\cup I$，就得到\emph{小于等于}关系：$Knm$ 当且仅当 $n\le m$。
+类似地，$H=G\cup I$ 是\emph{大于等于关系}。关系 $L$、$G$、$K$ 和 $H$
 都是称为\emph{序}的特殊关系。$L$ 和 $G$ 具有如下性质：任何数都不与自身
 满足 $L$ 或 $G$（即对每个 $n$，$Lnn$ 与 $Gnn$ 均不成立）。具有这一性质的
 关系称为\emph{反自反（irreflexive）关系}；如果它们同时又是序，就称为\emph{严格序}（strict order）。

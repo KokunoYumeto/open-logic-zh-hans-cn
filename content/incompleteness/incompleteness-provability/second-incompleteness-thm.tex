@@ -11,9 +11,9 @@
 \olsection{第二不完备性定理}
 
 怎样表达~$\Th{PA}$ 不证明自身一致性这一断言？说~$\Th{PA}$ 不一致，
-等价于说~$\Th{PA}\Proves\eq[\Obj 0][\num 1]$。因此，可以把一致性陈述
+等价于说~$\Th{PA}\Proves\eq[0][1]$。因此，可以把一致性陈述
 $\OCon[\Th{PA}]$ 取为!!{sentence}
-$\lnot\OProv[\Th{PA}](\gn{\eq[\Obj 0][\num 1]})$。于是下列定理正好给出
+$\lnot\OProv[\Th{PA}](\gn{\eq[0][1]})$。于是下列定理正好给出
 所需结论：
 
 \begin{thm}
@@ -36,7 +36,7 @@ $\OProv[\Th{PA}](y)$ 的表示满足三个!!{derivability}条件这一事实，
 \lnot \OProv[\Th{PA}](\gn{!G_\Th{PA}}).
 \]
 现在设~$\Th{PA}$ !!{derive}~$\OCon[\Th{PA}]$。那么它也
-!!{derive}~$\lnot\OProv[\Th{PA}](\gn{!G_\Th{PA}})$。但
+!!{derive}~$\lnot\Prov[\Th{PA}](\gn{!G_\Th{PA}})$。但
 $!G_\Th{PA}$ 是哥德尔句，所以后一式等价于~$!G_\Th{PA}$。因此
 $\Th{PA}$ !!{derive}~$!G_\Th{PA}$。
 
@@ -47,9 +47,7 @@ $\Th{PA}$ !!{derive}~$!G_\Th{PA}$。
 !!{derivability}条件~(P1)--(P3) 证明~$\Th{PA}$ !!{derive}
 $\OCon[\Th{PA}]\lif !G_\Th{PA}$。由此可知~$\Th{PA}$ 不
 !!{derive}~$\OCon[\Th{PA}]$。下面是在~$\Th{PA}$ 内进行的证明梗概；
-为简便起见，省略~$\Th{PA}$ 下标。由于 $\Th{PA}$ 证明
-$\eq[0][1]\liff\lfalse$，条件 P1 和 P2 给出相应可证性陈述的等价性。
-因此，$\Th{PA}$ 证明 $\OCon\liff\lnot\OProv(\gn{\lfalse})$。
+为简便起见，省略~$\Th{PA}$ 下标。
 \begin{align}
 & !G \liff \lnot \OProv(\gn{!G}) \ollabel{G2-1}\\
 & \qquad\text{$!G$ 是哥德尔句}\notag \\
@@ -78,19 +76,15 @@ $\eq[0][1]\liff\lfalse$，条件 P1 和 P2 给出相应可证性陈述的等价�
 & \OProv(\gn{!G}) \lif \OProv(\gn{\lfalse}) \ollabel{G2-8}\\
   & \qquad\text{由\olref{G2-6}和\olref{G2-7}及逻辑}\notag\\
 & \OCon \lif \lnot \OProv(\gn{!G}) \ollabel{G2-9}\\
-  & \qquad\text{由\olref{G2-8}取逆否，并用可证等价式}\notag\\
-  & \qquad\text{$\OCon\liff\lnot\OProv(\gn{\lfalse})$}\notag\\
+  & \qquad\text{由\olref{G2-8}取逆否及~$\OCon \ident \lnot \OProv(\gn{\lfalse})$}\notag\\
 & \OCon \lif !G \notag\\
   & \qquad\text{由\olref{G2-1}和\olref{G2-9}及逻辑}\notag
 \end{align}
 上面使用的逻辑只是命题逻辑的基本事实。例如，\olref{G2-3}使用
 $\Proves\lnot !A\liff(!A\lif\lfalse)$；\olref{G2-8}使用
 $!A\lif(!B\lif !C),\,!A\lif !B\Proves !A\lif !C$。
-\olref{G2-5}和\olref{G2-6}对条件~P2 的使用，依赖下列~P2 实例：
-\[
-\OProv(\gn{!A\lif !B})\lif
-(\OProv(\gn{!A})\lif\OProv(\gn{!B})).
-\]
+\olref{G2-5}和\olref{G2-6}对条件~P2 的使用，依赖~P2 实例
+$\OProv(\gn{!A\lif !B})\lif(\OProv(\gn{!A})\lif\OProv(\gn{!B}))$。
 在第一个实例中，$!A\ident !G$ 且
 $!B\ident\OProv(\gn{!G})\lif\lfalse$；在第二个实例中，
 $!A\ident\OProv(\gn{!G})$ 且~$!B\ident\lfalse$。
@@ -101,7 +95,7 @@ $!A\ident\OProv(\gn{!G})$ 且~$!B\ident\lfalse$。
 \ollabel{thm:second-incompleteness-gen} 设~$\Th{T}$ 是扩张~$\Th{Q}$ 的任意
 一致、!!{axiomatized}理论，且~$\OProv[\Th{T}](y)$ 是对~$\Th{T}$
 满足!!{derivability}条件~P1--P3 的任意公式。则~$\Th{T}$ 不
-!!{derive}~$\OCon[\Th{T}]$。
+!!{derive}~$\OCon[T]$。
 \end{thm}
 
 \begin{prob}
@@ -112,7 +106,7 @@ $!A\ident\OProv(\gn{!G})$ 且~$!B\ident\lfalse$。
 这个故事的寓意是：任何“合理的”一致数学理论都不能!!{derive}自身的一致性
 陈述。设~$\Th{T}$ 是一个包含~$\Th{Q}$ 以及希尔伯特“有穷”推理
 （无论它具体是什么）的数学理论。那么，整个~$\Th{T}$ 都不能!!{derive}
-$\Th{T}$ 的一致性陈述；所以更不必说，它的有穷片段也不能!!{derive}该
+$\Th{T}$ 的一致性陈述；所以更不必说，它的有穷片段也不能!!{derive}~$\Th{T}$ 的
 一致性陈述。从这个意义上说，不可能为“全部数学”给出有穷的一致性证明。
 
 “有穷”一词的解释存在一定余地。哥德尔在~1931 年论文中承认：某些我们可能

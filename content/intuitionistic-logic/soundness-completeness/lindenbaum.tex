@@ -21,7 +21,7 @@ $\lnot\lnot!A \lif !A$ 在直觉主义逻辑中不成立，不能推出~$\Proves
 
 因此，构造模型~$\mModel{M}$ 时，必须持续保留!!{formula}~$!A$ 的不可
 !!{derivability}性；也就不能像经典情形那样，用一个满足
-$\Gamma^* \supseteq \Gamma$ 的完备集~$\Gamma^*$ 来构造~$\mModel{M}$，
+$\Gamma^* \supseteq \Gamma$ 的完备集来构造~$\mModel{M}$，
 因为在每个完备集~$\Gamma^*$ 中都有
 $\Gamma^* \Proves !A \lor \lnot !A$。
 
@@ -48,7 +48,7 @@ $\Gamma^* \Proves !A \lor \lnot !A$。
   把所有形如~$!B \lor !C$ 的!!{formula}枚举为
   $!B_1 \lor !C_1$、$!B_2 \lor !C_2$、\dots。定义一个递增的
   !!{formula}集序列~$\Gamma_n$，其中每个~$\Gamma_{n+1}$ 由
-  $\Gamma_n$ 至多加入一个新!!{formula}得到；$\Gamma^*$ 将是所有
+  $\Gamma_n$ 加入一个新!!{formula}得到；$\Gamma^*$ 将是所有
   $\Gamma_n$ 的并。选择新!!{formula}，使~$\Gamma^*$ 成为素集而仍满足
   $\Gamma^* \Proves/ !A$。为此，每一步寻找第一个满足下列条件的析取式
   $!B_i \lor !C_i$：
@@ -74,7 +74,7 @@ $\Gamma^* \Proves !A \lor \lnot !A$。
   $\Gamma^* = \bigcup_{n=0}^\infty \Gamma_n$。
 
   首先证明，对所有~$n$ 都有~$\Gamma_n \Proves/ !A$。对~$n$ 作归纳。
-  当~$n = 0$ 时，这就是引理的假设~$\Gamma \Proves/ !A$。对于归纳步骤，
+  当~$n = 0$ 时，这就是引理的假设~$\Gamma \Proves/ !A$。若~$n>0$，需要
   证明：如果~$\Gamma_n \Proves/ !A$，那么
   $\Gamma_{n+1} \Proves/ !A$。如果~$i(n)$ 未定义，则
   $\Gamma_{n+1} = \Gamma_n$，无需证明。故假设~$i(n)$ 已定义；为简便，
@@ -86,13 +86,14 @@ $\Gamma^* \Proves !A \lor \lnot !A$。
   $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\}$。不可能是第一种情形，因为那样
   就有~$\Gamma_{n+1} \Proves/ !A$。所以
   $\Gamma_n \cup \{!B_i\} \Proves !A$，并且
-  $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\} \Proves !A$。由~$i(n)$ 的定义，
-  $\Gamma _n \Proves !B_i \lor !C_i$。对这个析取式使用析取消去，得到
-  $\Gamma_n \Proves !A$，正是逆否命题所需。
+  $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\}$。由~$i(n)$ 的定义，
+  $\Gamma _n \Proves !B_i \lor !C_i$。我们有~$\Gamma_n \cup \{!B_i\} \Proves !A$，
+  并且也有~$\Gamma_{n+1} = \Gamma_n \cup \{!C_i\} \Proves !A$。因此
+  $\Gamma_n \Proves !A$，这正是所要证明的。
 
   如果~$\Gamma^* \Proves !A$，就存在有限子集
   $\Gamma' \subseteq \Gamma^*$，使~$\Gamma' \Proves !A$。
-  每个~$!D \in \Gamma'$ 都属于某个~$\Gamma_i$。取这些有限多个指标中
+  每个~$!D \in \Gamma'$ 对某个~$i$ 属于~$\Gamma_i$。取这些指标中
   最大的一个~$n$。当~$i \le n$ 时~$\Gamma_i \subseteq \Gamma_n$，所以
   $\Gamma' \subseteq \Gamma_n$。于是~$\Gamma_n \Proves !A$，与上面已经
   证明的~$\Gamma_n \Proves/ !A$ 矛盾。
@@ -108,19 +109,18 @@ $\Gamma^* \Proves !A \lor \lnot !A$。
   \olref{defn:prime3}，因为如果~$!B \lor !C \in \Gamma^*$，当然也有
   $\Gamma^* \Proves !B \lor !C$。反设
   $\Gamma^* \Proves !B \lor !C$，但~$!B \notin \Gamma^*$ 且
-  $!C \notin \Gamma^*$。由于证明只使用有限多个假设，对某个~$n$ 有
-  $\Gamma_n \Proves !B \lor !C$。设~$!B \lor !C$ 在全部析取式的枚举中
-  是~$!B_j \lor !C_j$。从该~$n$ 起，指标~$j$ 一直满足
-  \olref{gamma-1} 与~\olref{gamma-2}：可推导性随集合增大而保持，而
-  两个析取支按反设从未进入~$\Gamma^*$。在~$j$ 被选中以前，每次选到
-  小于~$j$ 的合格指标，都会永久把它的一个析取支加入序列；小于~$j$
-  的指标只有有限多个。因此，经过有限多步后，不再有更小的合格指标，
-  必有某一步~$m$ 满足~$j=i(m)$。但这样一来，
-  $!B \in \Gamma_{m+1}$ 或~$!C \in \Gamma_{m+1}$，与
-  $!B \notin \Gamma^*$ 且~$!C \notin \Gamma^*$ 矛盾。
+  $!C \notin \Gamma^*$。由于~$\Gamma^* \Proves !B \lor !C$，对某个~$n$ 有
+  $\Gamma_n \Proves !B \lor !C$。$!B \lor !C$ 出现在全部析取式的枚举中，
+  比如作为~$!B_j \lor !C_j$。$!B_j \lor !C_j$ 满足~$i(n)$ 定义中的性质，
+  即~$\Gamma_n \Proves !B_j \lor !C_j$，而~$!B_j \notin \Gamma_n$ 且
+  $!C_j \notin \Gamma_n$。在每一步，满足这些条件的析取式~$!B_i \lor !C_i$
+  至少减少一个（因为每一步都会加入~$!B_i$ 或~$!C_i$），所以在某一步~$m$
+  会有~$j = i(m)$。但这样一来，或者~$!B \in \Gamma_{m+1}$，或者
+  $!C \in \Gamma_{m+1}$，与~$!B \notin \Gamma^*$ 且~$!C \notin \Gamma^*$
+  的假设矛盾。
 
   最后，假设~$\Gamma^* \Proves !B$。于是
-  $\Gamma^* \Proves !B \lor !B$。刚才已经证明，后一事实蕴涵
+  $\Gamma^* \Proves !B \lor !B$。刚才已经证明，如果~$\Gamma^* \Proves !B \lor !B$，那么
   $!B \in \Gamma^*$。因此，$\Gamma^*$ 满足~\olref{defn:prime} 的
   \olref{defn:prime2}。
 \end{proof}

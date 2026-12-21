@@ -32,7 +32,7 @@ $\Box p\lor\lnot\Box p$ 是否有效？\emph{重言式实例}（tautological ins
   设~$!A$ 是一个不含模态算子的!!{formula}，其!!{propositional variable}
   为~$p_1$, \dots, $p_n$；再设~$!D_1$, \dots, $!D_n$ 是模态
   !!{formula}。任取赋值~$\pAssign{v}$、模型
-  $\mModel{M}=\tuple{W,R,V}$ 和~$w\in W$，若对每个~$i$ 都有
+  $\mModel{M}=\tuple{W,R,V}$ 和~$w\in W$，若
   $\pAssign{v}(p_i)=\True$ 当且仅当~$\mSat{M}{!D_i}[w]$，则
   $\pSat{v}{!A}$ 当且仅当
   $\mSat{M}{\SSubst{!A}{\subst{!D_1}{p_1}, \dots,
@@ -67,7 +67,7 @@ $\Box p\lor\lnot\Box p$ 是否有效？\emph{重言式实例}（tautological ins
         \Leftrightarrow {} &
         \mSat{M}{\SSubst{\lnot !B}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}}}[w]\\
-        &\qquad \text{由 $\mSat{M}{}[w]$ 的定义}.
+        &\qquad \text{由 $\pSat{v}{}$ 的定义}.
       \end{align*}}}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{%
       \begin{align*}
@@ -118,7 +118,7 @@ $\Box p\lor\lnot\Box p$ 是否有效？\emph{重言式实例}（tautological ins
       \end{align*}}}{}
   \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{%
       \begin{align*}
-        \pSat{v}{!B \liff !C} \Leftrightarrow {} &
+        \pSat{v}{!B \lif !C} \Leftrightarrow {} &
         \pSat{v}{!B} \text{ 与 } \pSat{v}{!C}\text{ 二者都成立}\\
         & \text{或者 } \pSat/{v}{!B} \text{ 与 } \pSat/{v}{!C}
           \text{ 二者都成立}\\
@@ -147,7 +147,7 @@ $\Box p\lor\lnot\Box p$ 是否有效？\emph{重言式实例}（tautological ins
 \end{prop}
 
 \begin{proof}
-  用逆否法。假设对某个模型~$\mModel{M}$ 和世界~$w$ 有
+  用逆否法。假设~$!A$ 满足：对某个模型~$\mModel{M}$ 和世界~$w$ 有
   $\mSat/{M}{\SSubst{!A}{\subst{!D_1}{p_1}, \dots,
   \subst{!D_n}{p_n}}}[w]$。定义赋值~$\pAssign{v}$，使
   $\pAssign{v}(p_i)=\True$ 当且仅当~$\mSat{M}{!D_i}[w]$

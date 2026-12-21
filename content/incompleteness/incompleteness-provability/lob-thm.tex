@@ -15,7 +15,7 @@
 \[
 \Th{T}\Proves\lnot\OProv[\Th{T}](\gn{!G})\liff !G.
 \]
-若 $\Th{T}$ 一致，它就不是!!{derivable}的。因为若~$\Th{T}\Proves !G$，则
+它不是!!{derivable}的。因为若~$\Th{T}\Proves !G$，则
 （a）由!!{derivability}条件~(1)，
 $\Th{T}\Proves\OProv[\Th{T}](\gn{!G})$；（b）
 $\Th{T}\Proves !G$ 连同
@@ -32,9 +32,7 @@ $\Th{T}\Proves\OProv[\Th{T}](\gn{!H})$；但对上面的等价式应用分离规
 当然，这并没有说明~$\Th{T}$ \emph{确实}!!{derive}~$!H$。
 
 稍作推广，就能推进这个问题。不动点等价式从左到右的方向
-\[
-\OProv[\Th{T}](\gn{!H})\lif !H
-\]
+$\OProv[\Th{T}](\gn{!H})\lif !H$，
 是一个称为\emph{反射原理}（reflection principle）的一般模式
 $\OProv[\Th{T}](\gn{!A})\lif !A$ 的实例。这个名称的缘由是，它在某种
 意义上表达~$\Th{T}$ 能够“反思”自身可!!{derive}的内容；基本意思是：
@@ -139,12 +137,12 @@ $\OProv[\Th{T}](x)$ 的不动点，是!!{derivable}的。因为
 设~$\Th{T}$ 是可计算公理化理论，$\OProv[\Th{T}]$ 是~$\Th{T}$ 的
 !!a{derivability}谓词。考虑以下四个陈述：
 \begin{enumerate}
-\item 若~$\Th{T}\Proves !A$，则
-  $\Th{T}\Proves\OProv[\Th{T}](\gn{!A})$。
-\item $\Th{T}\Proves !A\lif\OProv[\Th{T}](\gn{!A})$。
-\item 若~$\Th{T}\Proves\OProv[\Th{T}](\gn{!A})$，则
-  $\Th{T}\Proves !A$。
-\item $\Th{T}\Proves\OProv[\Th{T}](\gn{!A})\lif !A$。
+\item 若~$T\Proves !A$，则
+  $T\Proves\OProv[\Th{T}](\gn{!A})$。
+\item $T\Proves !A\lif\OProv[\Th{T}](\gn{!A})$。
+\item 若~$T\Proves\OProv[\Th{T}](\gn{!A})$，则
+  $T\Proves !A$。
+\item $T\Proves\OProv[\Th{T}](\gn{!A})\lif !A$。
 \end{enumerate}
 分别在什么条件下，这四个陈述成立？
 \end{prob}

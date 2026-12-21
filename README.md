@@ -4,6 +4,8 @@
 
 **[下载完整版（PDF）](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/latest/download/open-logic-complete-zh.pdf)**
 
+**教科书:** 《[集合、逻辑、计算](textbooks/sets-logic-computation)》，Richard Zach 所著 _Sets, Logic, Computation_ 的简体中文译本：[屏幕版（PDF）](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/latest/download/slc-screen-zh.pdf)、[打印版（PDF）](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/latest/download/slc-print-zh.pdf)、[封面（PDF）](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases/latest/download/slc-print-cover-zh.pdf)。
+
 ## 编译
 
 本仓库采用 OpenLogic 本地化版本的目录结构（[LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)）：把它克隆为 OpenLogic 仓库中的 `locale/zh`。需要较新的 TeX 发行版，包括 XeLaTeX、xeCJK 与 latexmk。`latexmkrc` 选定 XeLaTeX，并在 PDF 文件名中加上 `-zh`。中文字体使用 Noto Serif CJK SC 与 Noto Sans CJK SC；若未安装，则使用 TeX 发行版自带的 Fandol 字体。
