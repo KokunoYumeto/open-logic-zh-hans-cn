@@ -1,0 +1,280 @@
+% !TeX root = ic-screen.tex
+
+% ic.tex
+%
+% driver file ic.tex to produce text
+
+\preto\OLEndChapterHook{\IfFileExists{include/summary-\thechapter}
+        {\section*{小结}\addcontentsline{toc}{section}{小结}
+        \let\emph\textbf\input{include/summary-\thechapter}\let\emph\textit}{}}
+
+\problemsperchapter
+\allowdisplaybreaks
+
+\frontmatter
+
+\OLPfrontmatter
+
+\input{include/preface}
+
+\mainmatter
+
+\olimport*[incompleteness/introduction]{introduction}
+
+\olimport*[computability/recursive-functions]{recursive-functions}
+
+\olimport*[incompleteness/arithmetization-syntax]{arithmetization-syntax}
+
+\olimport*[incompleteness/representability-in-q]{representability-in-q}
+
+\olimport*[incompleteness/incompleteness-provability]{incompleteness-provability}
+
+\chapter{可计算性与不完备性}\label{comp-inc:chap}
+
+\olimport*[computability/computability-theory]{introduction}
+\olimport*[computability/computability-theory]{coding-computations}
+\olimport*[computability/computability-theory]{normal-form}
+\olimport*[computability/computability-theory]{s-m-n}
+\olimport*[computability/computability-theory]{universal-part-function}
+\olimport*[computability/computability-theory]{no-universal-function}
+\olimport*[computability/computability-theory]{halting-problem}
+%\olimport*[computability/computability-theory]{russells-paradox}
+\olimport*[computability/computability-theory]{computable-sets}
+\olimport*[computability/computability-theory]{ce-sets}
+\olimport*[computability/computability-theory]{equiv-ce-defs}
+\olimport*[computability/computability-theory]{non-comp-set}
+\olimport*[computability/computability-theory]{complement-ce}
+\olimport[include]{ce-theories}
+\olimport[include]{g1-halting-problem}
+
+\OLEndChapterHook
+
+\chapter{算术模型}\label{mod:chap}
+
+\olimport*[model-theory/models-of-arithmetic]{introduction}
+
+\olimport*[model-theory/basics]{reducts-and-expansions}
+
+\olimport*[model-theory/basics]{isomorphism}
+
+\olimport*[model-theory/basics]{theory-of-m}
+
+\olimport*[model-theory/models-of-arithmetic]{standard-models}
+
+\olimport*[model-theory/models-of-arithmetic]{non-standard-models}
+
+\olimport*[model-theory/models-of-arithmetic]{models-of-q}
+
+\olimport*[model-theory/models-of-arithmetic]{models-of-pa}
+
+\olimport*[model-theory/models-of-arithmetic]{computable-models}
+
+\OLEndChapterHook
+
+\chapter{二阶逻辑}\label{sol:chap}
+
+\olimport*[second-order-logic/syntax-and-semantics]{introduction}
+
+\let\oldolsection\olsection
+\let\olsection\nosection
+\olimport*[second-order-logic/sol-and-set-theory]{introduction}
+\let\olsection\oldolsection
+
+\olimport*[second-order-logic/syntax-and-semantics]{terms-formulas}
+
+\olimport*[second-order-logic/syntax-and-semantics]{satisfaction}
+
+\olimport*[second-order-logic/syntax-and-semantics]{semantic-notions}
+
+\olimport*[second-order-logic/syntax-and-semantics]{expressive-power}
+
+\olimport*[second-order-logic/syntax-and-semantics]{inf-count}
+
+\olimport*[second-order-logic/metatheory]{second-order-arithmetic}
+
+\olimport*[second-order-logic/metatheory]{undecidability-and-axiomatizability}
+
+\olimport*[second-order-logic/metatheory]{compactness}
+
+\olimport*[second-order-logic/metatheory]{loewenheim-skolem}
+
+\olimport*[second-order-logic/sol-and-set-theory]{comparing-sets}
+
+\olimport*[second-order-logic/sol-and-set-theory]{cardinalities}
+
+\olimport*[second-order-logic/sol-and-set-theory]{power-of-continuum}
+
+\OLEndChapterHook
+
+\chapter{Lambda 演算}\label{lambda:chap}
+
+\olimport*[lambda-calculus/introduction]{overview}
+
+\olimport*[lambda-calculus/introduction]{syntax}
+
+\olimport*[lambda-calculus/introduction]{reduction}
+
+\olimport*[lambda-calculus/introduction]{church-rosser}
+
+\olimport*[lambda-calculus/introduction]{currying}
+
+\olsection{Lambda 可定义性}
+
+\let\oldolsection\olsection
+\def\olsection#1{}
+\olimport*[lambda-calculus/lambda-definability]{introduction}
+\let\olsection\oldolsection
+
+\olimport*[lambda-calculus/lambda-definability]{arithmetical-functions}
+\olimport*[lambda-calculus/lambda-definability]{pairs}
+\olimport*[lambda-calculus/lambda-definability]{truth-values}
+%\olimport{lists}
+\olimport*[lambda-calculus/lambda-definability]{primitive-recursive-functions}
+\olimport*[lambda-calculus/lambda-definability]{fixpoints}
+\olimport*[lambda-calculus/lambda-definability]{minimization}
+\olimport*[lambda-calculus/lambda-definability]{partial-recursive-functions}
+\olimport*[lambda-calculus/lambda-definability]{lambda-definable-recursive}
+
+\OLEndChapterHook
+
+\appendix
+
+\input{include/ic-derivations}
+
+\let\intro\comment
+\let\endintro\endcomment
+
+\chapter{一阶逻辑}\label{fol:chap}
+
+\olimport*[first-order-logic/syntax-and-semantics]{first-order-languages}
+
+\olimport*[first-order-logic/syntax-and-semantics]{terms-formulas}
+
+\olimport*[first-order-logic/syntax-and-semantics]{free-vars-sentences}
+
+\olimport*[first-order-logic/syntax-and-semantics]{substitution}
+
+\olimport*[first-order-logic/syntax-and-semantics]{structures}
+
+\olimport*[first-order-logic/syntax-and-semantics]{satisfaction}
+
+\olimport*[first-order-logic/syntax-and-semantics]{assignments}
+
+\olimport*[first-order-logic/syntax-and-semantics]{extensionality}
+
+\olimport*[first-order-logic/syntax-and-semantics]{semantic-notions}
+
+\section{理论}
+
+\begin{defn}
+!!{sentence}s集~$\Gamma$ 称为\emph{闭合的}，当且仅当每当
+$\Gamma \Entails !A$ 时都有 $!A \in \Gamma$。
+!!{sentence}s集~$\Gamma$ 的\emph{闭包}是 $\Setabs{!A}{\Gamma \Entails !A}$。
+
+我们说~$\Gamma$ \emph{由
+句子集~$\Delta$ 公理化}，如果 $\Gamma$ 是~$\Delta$ 的闭包。
+\end{defn}
+
+\begin{ex}
+语言~$\Lang L_<$ 中的严格线性序理论
+由下列集合公理化：
+\begin{align*}
+& \lforall[x][\lnot x < x], \\
+& \lforall[x][\lforall[y][((x < y \lor y <
+    x) \lor x = y)]], \\
+& \lforall[x][\lforall[y][\lforall[z][((x < y
+      \land y < z) \lif x < z)]]]
+\end{align*}
+它完全刻画了预期的!!{structure}s：每个严格
+线性序都是这个公理系统的模型；反过来，如果 $R$
+是集合 $X$ 上的线性序，那么结构 $\Struct M$（满足
+$\Domain M = X$ 且 $\Assign{<}{M} = R$）是这个理论的一个模型。
+\end{ex}
+
+\begin{ex}
+语言 $\Obj 1$（!!{constant}）、$\cdot$
+（二元!!{function}）中的群论由下列各式公理化：
+\begin{align*}
+& \lforall[x][(x \cdot \Obj 1) = x]\\
+& \lforall[x][\lforall[y][\lforall[z][\eq[(x \cdot (y \cdot z))][((x
+          \cdot y) \cdot z)]]]]\\
+& \lforall[x][\lexists[y][(x \cdot y) = \Obj 1]]
+\end{align*}
+\end{ex}
+
+\begin{ex}
+皮亚诺算术理论由算术语言
+~$\Lang L_A$ 中的下列句子公理化：
+\begin{align*}
+& \lnot\lexists[x][x' = \Obj 0]\\
+& \lforall[x][\lforall[y][(x' = y' \lif x = y)]]\\
+& \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y]])]]\\
+& \lforall[x][\eq[(x + \Obj 0)][x]]\\
+& \lforall[x][\lforall[y][\eq[(x + y')][(x + y)']]]\\
+& \lforall[x][\eq[(x \times \Obj 0)][\Obj 0]]\\
+& \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]]\\
+\intertext{以及所有具有下列形式的句子：}
+& (!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif \lforall[x][!A(x)]
+\end{align*}
+由于后一种形式的句子有无限多个，这个
+公理系统是无限的。后一种形式称为
+\emph{归纳模式}。（实际上，归纳模式比我们这里所说的
+还要复杂一些。）
+
+第三条公理是~$<$ 的一个\emph{显式定义}。
+\end{ex}
+
+\OLEndChapterHook
+
+\chapter{自然演绎}\label{nd:chap}
+
+\olimport*[first-order-logic/proof-systems]{natural-deduction}[\nosection]
+
+\olimport*[first-order-logic/natural-deduction]{rules-and-proofs}
+
+\olimport*[first-order-logic/natural-deduction]{propositional-rules}
+
+\olimport*[first-order-logic/natural-deduction]{quantifier-rules}
+
+\olimport*[first-order-logic/natural-deduction]{derivations}
+
+\olimport*[first-order-logic/natural-deduction]{proving-things}
+
+\olimport*[first-order-logic/natural-deduction]{proving-things-quant}
+
+\olimport*[first-order-logic/natural-deduction]{identity}
+
+\olimport*[first-order-logic/natural-deduction]{proof-theoretic-notions}
+
+\olimport*[first-order-logic/natural-deduction]{soundness}
+
+\OLEndChapterHook
+
+%\olimport[additions]{computing-recursive}
+
+\stopproblems
+\def\ifproblems#1{}
+
+\def\figurename{图}
+
+\chapter{人物传记}\label{bios:chap}
+
+\olimport*[history/biographies]{alonzo-church}
+
+\olimport*[history/biographies]{kurt-goedel}
+
+\olimport*[history/biographies]{rozsa-peter}
+
+\olimport*[history/biographies]{julia-robinson}
+
+\olimport*[history/biographies]{alfred-tarski}
+
+\backmatter
+
+\clearpage
+\photocredits
+
+\bibliographystyle{\olpath/bib/natbib-oup}
+\bibliography{\olpath/bib/open-logic.bib}
+
+\olimport*{\olpath/locale/\ollangid/content/open-logic-about}

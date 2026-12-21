@@ -1,0 +1,347 @@
+% !TeX root = ./settheory-screen.tex
+% settheory.tex
+%
+% driver file settheory.tex to produce text
+
+\preto\OLEndChapterHook{\IfFileExists{include/summary-\thechapter}
+        {\section*{小结}\addcontentsline{toc}{section}{小结}
+        \let\emph\textbf\input{include/summary-\thechapter}\let\emph\textit}{}}
+
+\problemsperchapter
+
+\allowdisplaybreaks
+
+\frontmatter
+
+\OLPfrontmatter
+
+\input{include/preface}
+
+\mainmatter
+
+\part{序曲}
+
+\olchapter{his}{set}{历史与神话}
+
+为了理解集合论的哲学意义，
+了解一下集合论究竟为何产生会有所帮助。而为了理解
+这一点，稍微思考一下数学的历史与
+神话会有所帮助。因此，在开始讨论集合
+论之前，我们先从一段非常简短的“历史”讲起。不过我们给
+它加上了引号以示保留，因为它非常简短、极其片面，
+而且多少有些可争议。
+
+\olimport*[history/set-theory]{infinitesimals}
+\olimport*[history/set-theory]{limits}
+\olimport*[history/set-theory]{pathologies}
+\olimport*[history/set-theory]{mythology}
+
+\section{路线图}
+
+上一节的部分寓意在于：数学的历史
+在很大程度上是由胜利者书写的。他们各有所图，
+有哲学上的，也有数学上的。认真研究
+数学史是极其困难的（也是极有收获的），而且
+密涅瓦的猫头鹰只在黄昏时才起飞。
+
+尽管如此，无可争议的是，那些“病态”结果
+涉及迷人的新数学工具的发展，以及
+对数学严格性标准的重新思考。例如，它们
+要求以一种特定的方式来思考连续统（“实直线”），
+并把函数看作逐点的映射。而且，
+所有这些工具的充分发展最终需要对集合论
+进行严格的发展。本书的其余部分将解释
+这一发展的一部分。
+
+\Olref[sfr][][]{part}将介绍某个版本的\emph{朴素}集合
+论，它足以轻松地发展出刚才描述的
+全部数学。这需要一些时间。不过，到
+\olref[sfr][][]{part}结束时，我们将能够理解如何
+把实数当作某些集合，以及如何把实数上的函数
+——包括空间填充曲线——当作\emph{更多的}集合。
+
+但这一集合论的\emph{朴素性}将在
+\olref[sth][][]{part}中显露出来：我们会遇到集合论悖论，并
+感到有必要更加精确地描述事物。到那时，
+我们将需要发展一种对集合的公理化处理，用它
+来重新得到我们所有的朴素结果，同时（但愿能）
+避免悖论。（数学严格性的猫头鹰也只在
+黄昏时才起飞。）
+
+\OLEndChapterHook
+
+\olpart{sfr}{朴素集合论}
+
+\section*{\Olref[sfr][][]{part}导言}
+
+在\olref[sfr][][]{part}中，我们将以朴素的、非形式的
+方式考察集合。\Olref[sfr][set][]{chap}将介绍基本思想，即集合
+是从外延上看待的汇集，并介绍一些非常
+基本的运算。然后\zcref[range]{sfr:rel::chap,sfr:fun::chap}将
+解释集合论如何使我们能够谈论关系以及
+（从而）函数。
+
+接着，\zcref[S,range]{sfr:siz::chap,sfr:infinite::chap}将考察
+朴素集合论的一些早期成就。在
+\olref[sfr][siz][]{chap}中，我们探讨如何就大小
+来比较集合。在\olref[sfr][arith][]{chap}中，我们探讨如何
+把整数、有理数和实数归约为集合论加上
+基本算术。在\olref[sfr][infinite][]{chap}中，我们考察如何
+在集合论中实现基本算术。
+
+再说一遍，所有这些都将以\emph{朴素的}方式进行。但我们
+在\olref[sfr][][]{part}中所做的一切，都可以在
+我们于\olref[sth][][]{part}中引入的形式集合论里完全严格地完成。
+
+\olchapter{sfr}{set}{入门}
+
+\olimport*[sets-functions-relations/sets]{basics}
+\olimport*[sets-functions-relations/sets]{subsets}
+\olimport*[sets-functions-relations/sets]{important-sets}
+\olimport*[sets-functions-relations/sets]{unions-and-intersections}
+\olimport*[sets-functions-relations/sets]{pairs-and-products}
+\olimport*[sets-functions-relations/sets]{russells-paradox}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{rel}{关系}
+
+\olimport*[sets-functions-relations/relations]{relations-as-sets}
+\olimport*[sets-functions-relations/relations]{reflections}
+\olimport*[sets-functions-relations/relations]{special-properties}
+\olimport*[sets-functions-relations/relations]{equivalence-relations}
+\olimport*[sets-functions-relations/relations]{orders}
+\olimport*[sets-functions-relations/relations]{operations}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{fun}{函数}
+
+\olimport*[sets-functions-relations/functions]{function-basics}
+\olimport*[sets-functions-relations/functions]{function-kinds}
+\olimport*[sets-functions-relations/functions]{functions-relations}
+\olimport*[sets-functions-relations/functions]{inverses}
+\olimport*[sets-functions-relations/functions]{composition}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{siz}{集合的大小}
+
+\olimport*[sets-functions-relations/size-of-sets]{introduction}
+\olimport*[sets-functions-relations/size-of-sets]{enumerability-alt}
+\olimport*[sets-functions-relations/size-of-sets]{zig-zag}
+\olimport*[sets-functions-relations/size-of-sets]{pairing}
+\olimport*[sets-functions-relations/size-of-sets]{non-enumerability-alt}
+\olimport*[sets-functions-relations/size-of-sets]{reduction-alt}
+\olimport*[sets-functions-relations/size-of-sets]{equinumerous-sets}
+\olimport*[sets-functions-relations/size-of-sets]{comparing-size}
+\olimport*[sets-functions-relations/size-of-sets]{schroder-bernstein}
+\olimport*[history/set-theory]{cantor-plane}
+\olimport*[history/set-theory]{hilbert-curve}
+
+\OLEndChapterHook
+
+\olsetchapter{nosection}
+\chapter{算术化}
+
+在\olref[his][set][]{chap}中，我们考察了一些历史
+背景，即我们\emph{为什么}会有集合论。
+接着，\zcref[range]{sfr:set::chap,sfr:siz::chap}逐一阐述了
+朴素集合论的一些原则。所以我们现在已经
+朴素地理解了如何构造关系和函数、如何比较
+集合的大小，\emph{诸如此类}。
+
+有了这些知识，我们就可以着手讨论集合论的一些早期
+成就，即把大块的数学（在某种意义上）
+归约为集合论和算术。这就是本
+章的目的。
+
+\olimport*[sets-functions-relations/arithmetization]{arithmetization}
+
+\chapter{无限集}
+
+在上一章中，我们说明了如何在假定一些
+朴素集合论和自然数的前提下，构造出一系列
+东西——整数、有理数和实数。本章的问题是：能否
+用集合论来构造自然数集
+\emph{本身}？
+
+\olimport*[sets-functions-relations/infinite]{infinite}
+\olresetchapter
+
+\OLEndPartHook
+
+\olpart{sth}{集合的迭代观}
+
+\section*{\Olref[sth][][]{part}导言}
+
+\Olref[sfr][][]{part}以朴素的、非形式的方式讨论了集合。
+现在是时候使之严格起来，并给出一个形式的集合理论了。
+这就是\olref[sth][][]{part}的目的。
+
+我们的形式理论是一个只有一个二元
+谓词 $\in$ 的一阶理论。我们将规定若干条支配
+属于关系之行为的公理。不过，我们只会在需要时
+才引入这些公理，并在遇到它们时考虑如何
+为它们提供辩护。因此，我们将在随后的各章中
+\emph{陆续}引入我们的公理。
+
+不过，把所有公理集中列在一处，
+也许对读者有所帮助。因此，下面列出了我们将在
+\olref[sth][][]{part}中考虑的\emph{全部}公理。与\olref[sfr][][]{part}中一样，
+小写字母与大写字母的选择仅仅出于
+可读性的考虑：
+
+\begin{defish}
+\emph{外延公理。}
+\[\forall A \forall B(\forall x(x \in A \liff x \in B) \lif A = B)\]
+\end{defish}
+
+\begin{defish}
+\emph{并集公理。}
+\[
+\forall A \exists U \forall x(x \in U \liff (\exists b \in A)x \in b),
+\]
+即 $\bigcup A$ 存在，其中~$A$ 为任意集合。
+\end{defish}
+
+\begin{defish}
+\emph{配对公理。}
+\[
+\forall a \forall b \exists P \forall x (x \in P \liff
+(x = a \lor x = b)),
+\]
+即 $\{a, b\}$ 存在，这里 $a$ 和~$b$ 是任意的。
+\end{defish}
+
+\begin{defish}
+\emph{幂集公理。}
+\[
+\forall A \exists P \forall x(x \in P \liff (\forall z \in x)z \in A),
+\]
+即 $\Pow{A}$ 存在，其中~$A$ 为任意集合。
+\end{defish}
+
+\begin{defish}
+\emph{无穷公理。}
+\begin{multline*}
+\exists I((\exists o \in I)\forall x(x \notin o) \land {}\\
+(\forall x \in I)(\exists s \in I)\forall z(z \in s \liff (z \in x \lor z = x))),
+\end{multline*}
+即存在一个集合，它以 $\emptyset$ 为!!a{element}，并且
+对 $x \mapsto x \cup \{x\}$ 封闭。
+\end{defish}
+
+\begin{defish}
+\emph{基础公理。}
+\[
+\forall A(\forall x\, x \notin A \lor (\exists b \in A)(\forall x \in A)x \notin b),
+\]
+即 $A = \emptyset$ 或 $(\exists b \in A)A\cap b = \emptyset$。
+\end{defish}
+
+\begin{defish}
+\emph{良序公理。}
+对每个集合 $A$，都存在一个良序化 $A$ 的关系。
+（用一阶逻辑把这条公理写出来太麻烦了，不值得费这个劲。）
+\end{defish}
+
+\begin{defish}
+\emph{分离公理模式。}
+对任何公式 $\phi(x)$（其中不含~“$S$”）：
+\[
+\forall A \exists S \forall x(x \in S \liff (\phi(x) \land x \in A)),
+\]
+即 $\Setabs{x \in A}{\phi(x)}$ 存在，其中~$A$ 为任意集合。
+\end{defish}
+
+\begin{defish}
+\emph{替换公理模式。}对任何公式 $\phi(x, y)$（其中不含~“$B$”）：
+\[
+\forall A((\forall x \in A)\lexists![y][\phi(x,y)] \lif \exists B \forall y (y \in B \liff (\exists x \in A)\phi(x,y))),
+\]
+即 $\Setabs{y}{(\exists x \in A)\phi(x,y)}$ 存在，其中 $A$ 任意，只要 $\phi$ 是“函数性的”。
+\end{defish}
+
+在这两个模式中，公式都可以含有参数。事实上，
+在整个\olref[sth][][]{part}中，我们都遵循这样的约定：任何
+公式都可以含有参数。（参见
+\olref[sfr][infinite][induction]{sec}，以回顾说一个公式
+可以含有参数是什么意思。）
+
+\begin{description}
+\item[$\Zminus$] 是外延公理、并集公理、配对公理、幂集公理、无穷公理和分离公理。
+\item[$\Z$] 是 $\Zminus$ 加上基础公理。
+\item[$\ZFminus$] 是 $\Z$ 加上替换公理。
+\item[$\ZF$] 是 $\ZFminus$ 加上基础公理。
+\item[$\ZFC$] 是 $\ZF$ 加上良序公理。
+\end{description}
+
+\olimport*[set-theory/story]{story}
+
+\chapter{迈向 $\Z$}
+
+在上一章中，我们考察了集合的迭代观。
+在这一章中，我们将尝试提取出 Zermelo 集合论
+（即~$\Z$）的大部分公理。这一做法\emph{完全}
+受到 \citet{Boolos1971}、\citet{Scott1974} 和
+\citet{Shoenfield:AST} 的启发。
+
+\olsetchapter{nosection}
+\olimport*[set-theory/z]{z}
+\olresetchapter
+
+\olimport*[set-theory/ordinals]{ordinals}
+
+\olimport*[set-theory/spine]{spine}
+
+\olimport*[set-theory/replacement]{replacement}
+
+\olimport*[set-theory/ord-arithmetic]{ord-arithmetic}
+
+\olimport*[set-theory/cardinals]{cardinals}
+
+\chapter{基数算术}
+
+在\olref[sth][cardinals][]{chap}中，我们发展了一套基数理论。
+我们的下一步是概述一套基数算术理论。本
+章简要地总结一些基本事实，然后
+指出一些困难，这些困难原来既迷人
+又富有哲学意味。
+
+\olsetchapter{nosection}
+\olimport*[set-theory/card-arithmetic]{card-arithmetic}
+\olresetchapter
+
+\olimport*[set-theory/choice]{choice}
+
+\stopproblems
+\def\ifproblems#1{}
+
+\appendix
+\part*{附录}\addcontentsline{toc}{part}{附录}
+\def\figurename{图}
+\setlength{\olphotowidth}{.45\textwidth}
+
+\chapter{人物传记}
+
+\olimport*[history/biographies]{georg-cantor}
+
+\olimport*[history/biographies]{kurt-goedel}
+
+\olimport*[history/biographies]{bertrand-russell}
+
+\olimport*[history/biographies]{alfred-tarski}
+
+\olimport*[history/biographies]{ernst-zermelo}
+
+\backmatter
+
+\clearpage
+
+\photocredits
+
+\bibliographystyle{\olpath/bib/natbib-oup}
+\bibliography{\olpath/bib/open-logic}
+
+\olimport*{\olpath/locale/\ollangid/content/open-logic-about}

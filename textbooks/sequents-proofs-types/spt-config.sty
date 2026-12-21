@@ -1,0 +1,88 @@
+% Configuration file for Logic II textbook
+
+% Let's be unpretentious and use A, B, C, etc. for formulas ...
+
+\ollatinformulas
+
+% ... and use bold italic instead of Fraktur for structures
+
+\DeclareMathAlphabet{\mathbi}{OT1}{pplx}{b}{it}
+
+% use the complex formula in induction cases rather
+
+\DeclareDocumentCommand \indcase { s t{!} m m +m }{%
+  \DeclareDocumentMacro \indfrm {#3}%
+  \DeclareDocumentMacro \indfrmp {#3}%
+  \DeclareDocumentMacro \indcomplex {#4}%
+  \IfBooleanTF{#1}
+     {$#3$ 是原子公式：}{$#3 \ident #4$：}%
+  \IfBooleanTF{#2}
+     {练习。}
+     {#5}}
+
+% no Fraktur
+
+\DeclareDocumentCommand \Struct { m }{\applytofirst{\mathbi}{#1}}
+\DeclareDocumentCommand \mModel { m }{\applytofirst{\mathbi}{#1}}
+\DeclareDocumentCommand \pAssign { m }{\applytofirst{\mathbi}{#1}}
+
+% Rule names
+
+\DeclareDocumentMacro \FalseInt {\ensuremath{\mathrm{X}}}
+\DeclareDocumentMacro \FalseCl {\ensuremath{\mathrm{IP}}}
+
+\DeclareDocumentCommand \Intro { m o } {\ensuremath{{#1}\mathrm{I}\IfNoValueTF{#2}{}{_{#2}}}}
+
+\DeclareDocumentCommand \Elim { m o } {\ensuremath{{#1}\mathrm{E}\IfNoValueTF{#2}{}{_{#2}}}}
+
+\DeclareDocumentMacro \TAss {AS}
+
+% I think I like ``countable'' and ``uncountable'' better?
+
+\settexttoken{enumerable}{可数}{可数}[可数][可数]
+
+\settexttoken{nonenumerable}{不可数}{不可数}[不可数][不可数]
+
+\settexttoken{denumerable}{可数无限}{可数无限}[可数无限][可数无限]
+
+% proof theory - so say "proof", "provable", etc.
+
+% - `derivation`: derivation in a calculus, proof
+
+\settexttoken{derivation}{证明}{证明}[证明][证明]
+
+% - `derive`: derive in a calculus, prove
+
+\settexttoken{derive}{证明}{证明}[证明][证明]
+
+% - `derivable`: derivable in a calculus, provable
+
+\settexttoken{derivable}{可证}{可证}[可证][可证]
+
+% - `derivability`: derivability in a calculus, provability
+
+\settexttoken{derivability}{可证性}{可证性}[可证性][可证性]
+
+% - `nonderivability`: derivability in a calculus, unprovability
+
+\settexttoken{nonderivability}{不可证性}{不可证性}[不可证性][不可证性]
+
+
+% Biconditional, verum are defined symbols
+
+\tagtrue{defIff,defTrue}
+\tagfalse{prvIff,prvTrue}
+
+% I'll leave cases for conditional, universal quantifier as exercises
+
+\tagtrue{probAnd,probIf,probAll}
+
+% Proof theory, so "proof" instead of "derivation"
+
+\settexttoken{proof}{证明}{证明}[证明][证明]
+\settexttoken{prove}{证明}{证明}[证明][证明]
+\settexttoken{proving}{证明}{证明}[证明][证明]
+\settexttoken{provable}{可证}{可证}[可证][可证]
+\settexttoken{provability}{可证性}{可证性}[可证性][可证性]
+\settexttoken{nonprovability}{不可证性}{不可证性}[不可证性][不可证性]
+

@@ -1,0 +1,418 @@
+
+\chapter{算术理论中的推导}\label{deriv:chap}
+
+
+当我们证明所有一般递归函数都
+在~$\Th{Q}$ 中可表示时，以及在不完备性定理的证明中，我们
+声称各种事情在 $\Th{Q}$ 和~$\Th{PA}$ 中可证。然而，
+这些断言的证明只是非形式地给出了论证，
+而没有展示自然演绎中实际的!!{derivation}s。我们在本章中
+给出其中一些!!{derivation}s。
+
+例如，在\olref[inc][req][bre]{lem:q-proves-add}中我们证明了：
+对所有 $n$ 和 $m \in \Nat$，都有 $\Th{Q} \Proves (\num{n} +
+\num{m}) = \num{n+m}$。我们是通过对 $m$ 归纳来证明这一点的。
+
+\begin{proof}[{\olref[inc][req][bre]{lem:q-proves-add}}的证明]
+基础情形：$m = 0$。这时需要证明的是：对所有 $n$，
+$\Th{Q} \Proves \num{n} + \num{0} = \num{n+0}$。由于 $\num{0}$ 就是
+$\Obj 0$，而 $\num{n+0}$ 就是 $\num{n}$，这相当于证明
+$\Th{Q} \Proves (\num{n} + \Obj 0) = \num{n}$。!!{derivation}
+\begin{prooftree}
+  \AxiomC{$\lforall[x][(x + \Obj 0) = x]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$(\num{n} + \Obj 0) = \num{n}$}
+\end{prooftree}
+是 $(\num{n} + \Obj 0) = \num{n}$ 的一个自然演绎!!{derivation}，
+它只有一个未解除的假设，而这个未解除的假设是
+~$\Th{Q}$ 的一条公理。
+
+归纳步骤：假设对任意 $n$，$\Th{Q} \Proves (\num{n} +
+\num{m}) = \num{n+m}$（比如说，通过!!a{derivation} $\delta_{n,m}$）。我们
+必须证明也有 $\Th{Q} \Proves (\num{n} + \num{m+1}) =
+\num{n+m+1}$。注意 $\num{m+1} \ident \num{m}'$，并且
+$\num{n+m+1} \ident \num{n+m}'$。所以我们要寻找
+$(\num{n} + \num{m}') = \num{n+m}'$ 的一个从~$\Th{Q}$ 的公理出发的!!a{derivation}。我们的
+!!{derivation}可以使用!!{derivation}~$\delta_{n,m}$，由归纳
+假设，它是存在的。
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$\delta_{n,m}$}
+  \DeduceC{$(\num{n} + \num{m}) = \num{n+m}$}
+  \AxiomC{$\lforall[x][\lforall[y][(x+y') = (x+y)']]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lforall[y][(\num{n}+y') = (\num{n}+y)']$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$(\num{n}+\num{m}') = (\num{n}+\num{m})'$}
+    \RightLabel{\Elim=}
+    \BinaryInfC{$(\num{n}+\num{m}') = \num{n+m}'$}
+\end{prooftree}
+在最后一次 $\Elim=$ 推理中，我们把子项 $\num{n} +
+\num{m}$（它在右前提的右边 $(\num{n} + \num{m})'$ 之中）
+替换为项 $\num{n+m}$。
+\end{proof}
+
+在\olref[inc][req][min]{lem:less-zero}中，我们证明了 $\Th{Q} \Proves
+\lforall[x][\lnot x < \Obj 0]$。一个实际的!!{derivation}是什么样子的呢？
+
+\begin{proof}[{\olref[inc][req][min]{lem:less-zero}}的证明]
+要证明这样的全称断言，我们使用 $\Intro\lforall$，它
+需要 $\lnot a < \Obj 0$ 的!!a{derivation}。看一下公理 $!Q_8$，
+这意味着要证明 $\lnot \exists z (z' + a) = \Obj 0$。具体地说，
+如果我们有后者的证明，$!Q_8$ 就能让我们证明
+前者（回想一下，$A \liff B$ 是 $(A \lif B) \land (B \lif
+A)$ 的简写。
+\begin{prooftree}\footnotesize
+  \AxiomC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
+  \AxiomC{$\lforall[x][\lforall[y][(x < y \liff \lexists[z][(z' + x) = y])]]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lforall[y][(a < y \liff \lexists[z][(z' + a) = y])]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$a < \Obj 0 \liff \lexists[z][(z' + a) = \Obj 0]$}
+  \RightLabel{\Elim\land}
+  \UnaryInfC{$a < \Obj 0 \lif \lexists[z][(z' + a) = \Obj 0]$}
+  \AxiomC{$\Discharge{a < \Obj 0}{1}$}
+  \RightLabel{\Elim\lif}
+  \BinaryInfC{$\lexists[z][(z' + a) = \Obj 0]$}
+  \RightLabel{\Elim\lnot}
+  \insertBetweenHyps{\hskip -3em}
+  \BinaryInfC{$\lfalse$}
+  \DischargeRule{\Intro\lnot}{1}
+  \UnaryInfC{$\lnot a<\Obj 0$}
+\end{prooftree}
+这是 $\lnot a<\Obj 0$ 的一个!!a{derivation}，出发点是 $\lnot\lexists[z][(z' +
+a) = \Obj 0]$（以及~$!Q_8$）；我们称它为~$\delta_1$。
+
+那么，我们如何证明 $\lnot\lexists[z][(z' + a) = \Obj 0]$，
+从~$\Th{Q}$ 的公理出发？要证明这样一个否定断言，我们需要
+如下形式的!!a{derivation}：
+\begin{prooftree}
+  \AxiomC{$\Discharge{\lexists[z][(z' + a) = \Obj 0]}{2}$}
+  \DeduceC{$\lfalse$}
+  \DischargeRule{\Intro\lnot}{2}
+  \UnaryInfC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
+  \end{prooftree}
+为了从一个存在断言得到矛盾，我们引入一个
+常元~$b$ 来代替被存在量化的变元~$z$，并使用
+\Elim\lexists：
+\begin{prooftree}
+  \AxiomC{$\Discharge{\lexists[z][(z' + a) = \Obj 0]}{2}$}
+  \AxiomC{$\Discharge{(b'+a) = \Obj 0}{3}$}
+  \RightLabel{$\delta_2$}
+    \DeduceC{$\lfalse$}
+    \DischargeRule{\Elim\exists}{3}
+    \BinaryInfC{$\lfalse$}
+  \DischargeRule{\Intro\lnot}{2}
+  \UnaryInfC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
+  \end{prooftree}
+现在的任务是填出 $\delta_2$，即证明 $\lfalse$，所用前提为
+$(b'+a) = \Obj 0$ 和~$\Th{Q}$ 的公理。$Q_2$ 说 $\Obj 0$
+不可能是某个数的后继，因此做到这一点的一种方法
+就是证明 $(b' + a)$ 等于某个数的后继。
+由于这个表达式本身是一个和，加法公理必定
+要发挥作用。如果 $\eq[a][\Obj 0]$，$Q_5$ 会告诉我们 $\eq[(b'
++ a)][b']$，即 $b' + a$ 是某个数的后继，也就是
+~$b$ 的后继。另一方面，如果 $\eq[a][c']$ 对某个 $c$ 成立，那么
+$\eq[(b'+a)][(b'+c')]$（由 \Elim\eq），并且 $\eq[(b'+c')][(b'+c)']$
+（由~$Q_6$）。所以 $b'+a$ 同样是某个数的后继——在这种
+情形下就是 $b'+c$ 的后继。因此，策略是把任务分为这两种
+情形。我们还必须验证 $\Th{Q}$ 能证明这两种
+情形之一成立，即 $\Th{Q} \Proves a = 0 \lor \lexists[y][(a = y')]$，
+但这可由 $Q_3$ 通过 \Elim\lforall 直接得到。下面是这
+两种情形：
+
+情形 1：证明 $\lfalse$，前提为 $\eq[a][\Obj 0]$ 和 $\eq[(b'+a)][\Obj
+  0]$（以及公理 $Q_2$、$Q_5$）：
+\begin{prooftree}\footnotesize
+  \AxiomC{$\lforall[x][\lnot \Obj 0 = x']$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lnot \Obj 0 = b'$}
+  \AxiomC{$\lforall[x][(x+\Obj 0) = x]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$(b' + \Obj 0) = b'$}
+  \AxiomC{$a = \Obj 0$}
+  \AxiomC{$(b'+a) = \Obj 0$}
+  \RightLabel{\Elim=}
+  \BinaryInfC{$(b' + \Obj 0) = \Obj 0$}
+  \doubleLine
+  \UnaryInfC{$\Obj 0 = (b' + \Obj 0)$}
+      \insertBetweenHyps{\hskip -.5em}
+  \RightLabel{\Elim=}
+  \BinaryInfC{$\Obj 0 = b'$}
+  \RightLabel{\Elim\lnot}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+称这个!!{derivation}为~$\delta_3$。（我们把
+$\Obj 0 = (b' + \Obj 0)$ 从 $(b' + \Obj 0) = \Obj 0$ 出发的!!{derivation}简写成了一条双
+推理线。）
+
+情形 2：证明 $\lfalse$，前提为 $\lexists[y][a = y']$ 和
+$\eq[(b'+a)][\Obj 0]$（以及公理 $Q_2$、$Q_6$）。我们先说明如何
+推导出 $\lfalse$——从 $\eq[a][c']$ 和 $\eq[(b'+a)][\Obj 0]$ 出发。
+\begin{prooftree}\footnotesize
+  \AxiomC{$\lforall[x][\lnot \Obj 0 = x']$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lnot \Obj 0 = (b'+c)'$}
+  \AxiomC{$a = c'$}
+  \AxiomC{$(b'+a) = \Obj 0$}
+  \RightLabel{\Elim=}
+          \insertBetweenHyps{\hskip -.3em}
+  \BinaryInfC{$\Obj (b'+c') = \Obj 0$}
+  \AxiomC{$\lforall[x][\lforall[y][(x+y') = (x+y)']]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lforall[y][(b'+y') = (b'+y)']$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$(b' + c') = (b'+c)'$}
+  \RightLabel{\Elim=}
+        \insertBetweenHyps{\hskip .5em}
+  \BinaryInfC{$\Obj 0 = (b' + c)'$}
+  \RightLabel{\Elim\lnot}
+          \insertBetweenHyps{\hskip -.5em}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+称它为 $\delta_4$。我们得到所需的!!{derivation}~$\delta_5$，方法是
+应用 $\Elim\lexists$ 并解除假设 $\eq[a][c']$：
+\begin{prooftree}
+  \AxiomC{$\lexists[y][a=y']$}
+  \AxiomC{$\Discharge{a = c'}{6} \quad \eq[(b'+a)][\Obj 0]$}
+  \RightLabel{$\delta_4$}
+  \DeduceC{$\lfalse$}
+  \DischargeRule{\Elim\exists}{6}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+
+  
+把所有部分放在一起，完整的证明如下：
+\begin{prooftree}\footnotesize
+  \AxiomC{$\Discharge{\lexists[z][(z' + a) = \Obj 0]}{2}$}
+  \AxiomC{$\begin{gathered}
+  \lforall[x][(x = 0 \lor {}]\\
+  \lexists[y][(a = y')])
+  \end{gathered}$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\begin{gathered}a = 0 \lor {}\\
+  \lexists[y][(a = y')]
+  \end{gathered}$}
+  \AxiomC{$\begin{gathered}[b]
+      \Discharge{a = \Obj 0}{7} \\
+      \Discharge{(b'+a) = \Obj 0}{3}
+      \end{gathered}$}
+    \RightLabel{$\delta_3$}
+    \DeduceC{$\lfalse$}
+    \AxiomC{$\begin{gathered}[b]
+        \Discharge{\lexists[y][a=y']}{7} \\
+        \Discharge{(b'+a) = \Obj 0}{3}
+        \end{gathered}$\quad}
+    \RightLabel{$\delta_5$}
+    \DeduceC{$\lfalse$}
+    \DischargeRule{\Elim\lor}{7}
+    \insertBetweenHyps{\hskip -.5em}
+    \TrinaryInfC{$\lfalse$}
+    \RightSubproofLabel{$\delta_2$}
+    \DischargeRule{\Elim\exists}{3}
+    \BinaryInfC{$\lfalse$}
+  \DischargeRule{\Intro\lnot}{2}
+  \UnaryInfC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$\lnot a<\Obj 0$}
+  \RightLabel{\Intro\lforall}
+  \UnaryInfC{$\lforall[x][\lnot x < \Obj 0]$}
+\end{prooftree}
+\end{proof}
+
+在\olref[inc][inp][ros]{thm:rosser}的证明中，我们把
+$\ORProv(y)$ 定义为 \[\lexists[x][(\OPrf(x, y) \land \lforall[z][(z < x
+    \lif \lnot \ORefut(z, y))])].\] $\OPrf(x,y)$ 是
+表示~$\Th{T}$（一个一致的、
+可公理化的~$\Th{Q}$ 的扩张）之证明关系的公式（在 $\Th{Q}$ 中），而 $\ORefut(z, y)$
+是表示反驳关系的公式。这意味着，
+如果 $n$ 是~$!A$ 的一个证明的哥德尔数，那么 $\Th{Q} \Proves
+\OPrf(\num{n}, \gn{!A})$，否则 $\Th{Q} \Proves
+\lnot\OPrf(\num{n}, \gn{!A})$。类似地，如果 $n$ 是
+$\lnot !A$ 的一个证明的哥德尔数，那么 $\Th{Q} \Proves \ORefut(\num{n},
+\gn{!A})$，否则 $\Th{Q} \Proves \lnot\ORefut(\num{n},
+\gn{!A})$。我们用对角线引理找到一个句子 $!R$，使得
+$\Th{Q} \Proves !R \liff \lnot \ORProv(\gn{!R})$。Rosser 定理
+断言 $\Th{T} \Proves/ !R$ 并且 $\Th{T} \Proves/ \lnot !R$。这两个
+断言都是间接证明的：我们证明，如果 $\Th{T} \Proves !R$，
+那么 $\Th{T}$ 是不一致的，即 $\Th{T} \Proves \lfalse$；
+如果 $\Th{T} \Proves \lnot !R$，情况也一样。
+
+\begin{proof}[{\olref[inc][inp][ros]{thm:rosser}}的证明]
+首先我们证明关于~$<$ 的一些事实。由
+\olref[inc][req][min]{lem:less-nsucc}，我们知道 $\Th{Q} \Proves
+\lforall[x][(x < \num {n+1} \lif (\eq[x][\Obj 0] \lor \dots \lor
+  \eq[x][\num n]))]$ 对每个~$n$ 成立。所以当然也有（如果 $n>1$），
+$\Th{Q} \Proves \lforall[x][(x < \num {n} \lif (\eq[x][\Obj 0] \lor
+  \dots \lor \eq[x][\num{n-1}]))]$。我们可以利用这一点推导出
+$\eq[a][\Obj 0] \lor \dots \lor \eq[a][\num{n-1}]$，出发点是 $a < \num{n}$：
+\begin{prooftree}
+  \AxiomC{$a < \num{n}$}
+  \AxiomC{}
+  \DeduceC{$\lforall[x][(x < \num{n} \lif (x = \num{0} \lor 
+      \dots \lor x = \num{n-1}))]$}
+  \RightLabel{\Elim\forall}
+  \UnaryInfC{$a < \num{n} \lif (a = \num{0} \lor 
+      \dots \lor a = \num{n-1})$}
+  \RightLabel{\Elim\lif}
+  \BinaryInfC{$a = \num{0} \lor \dots \lor a = \num{n-1}$}
+\end{prooftree}
+我们称这个!!{derivation}为 $\lambda_1$。
+
+现在，为了证明 $\Th{T} \Proves/ !R$，我们假设 $\Th{T}
+\Proves !R$（通过!!a{derivation}~$\delta$），并证明这时 $\Th{T}$
+将是不一致的。令 $n$ 为
+~$\delta$ 的哥德尔数。由于 $\OPrf$ 在~$\Th{Q}$ 中表示证明关系，
+存在!!a{derivation}~$\delta_1$，它推导出 $\OPrf(\num{n},
+\gn{!R})$。此外，没有任何 $k < n$ 是
+~$!R$ 的反驳的哥德尔数，因为 $\Th{T}$ 被假定是一致的；所以对
+每个 $k < n$，都有 $\Th{Q} \Proves \lnot \ORefut(\num{k}, \gn{!R})$；令
+$\rho_k$ 为相应的!!{derivation}。我们得到
+$\ORProv(\gn{!R})$ 的!!a{derivation}：
+\begin{prooftree}\footnotesize
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$\OPrf(\num{n}, \gn{!R})$}
+
+  \AxiomC{$\Discharge{a < \num{n}}{1}$}
+  \RightLabel{$\lambda_1$}
+  \DeduceC{$\begin{gathered}[b]
+      a= \num{0} \lor \dots {} \\
+      {} \lor a = \num{n-1}
+      \end{gathered}$}
+  \AxiomC{$\dots$}
+
+  \AxiomC{$\Discharge{a=\num{k}}{2}$}
+  \AxiomC{}
+  \RightLabel{$\rho_k$}
+  \DeduceC{$\lnot \ORefut(\num{k}, \gn{!R})$}
+  \RightLabel{\Elim=}
+  \BinaryInfC{$\lnot \ORefut(a, \gn{!R})$}
+  \AxiomC{$\dots$}
+  \DischargeRule{$\Elim\lor^*$}{2}
+  \doubleLine
+  \insertBetweenHyps{\hskip -1pt}
+  \QuaternaryInfC{$\lnot \ORefut(a, \gn{!R})$}
+  \DischargeRule{\Intro\lif}{1}
+  \UnaryInfC{$a < \num{n} \lif \lnot \ORefut(a, \gn{!R})$}
+  \RightLabel{\Intro\lforall}
+  \UnaryInfC{$\lforall[z][(z < \num{n} \lif \lnot \ORefut(z, \gn{!R}))]$}
+
+    \insertBetweenHyps{\hskip -5pt}
+  \RightLabel{\Intro\land}
+  \BinaryInfC{$\OPrf(\num{n}, \gn{!R}) \land \lforall[z][(z < \num{n} \lif \lnot \ORefut(\num{z}, \gn{!R}))]$}
+  \RightLabel{\Intro\lexists}
+  \UnaryInfC{$\lexists[x][(\OPrf(x, \gn{!R}) \land \lforall[z][(z < x \lif \lnot \ORefut(z, \gn{!R}))])]$}
+\end{prooftree}
+（在上面，我们把 $\Elim\lor$ 的多次应用简写为 $\Elim\lor^*$。）
+我们已经证明，如果 $\Th{T} \Proves !R$，就会有
+~$\ORProv(\gn{!R})$ 的!!a{derivation}。那么，由于 $\Th{T} \Proves R \liff
+\lnot \ORProv(\gn{!R})$，也有 $\Th{T} \Proves \ORProv(\gn{!R}) \lif
+\lnot R$，我们就会有 $\Th{T} \Proves \lnot !R$，从而 $\Th{T}$ 将是
+不一致的。
+
+现在我们来证明 $\Th{T} \Proves/ \lnot !R$。同样，假设
+它能证明。那么存在!!a{derivation}~$\rho$，它推导出 $\lnot !R$，其哥德尔
+数为 $m$——它是~$!R$ 的一个反驳——因此 $\Th{Q} \Proves
+\ORefut(\num{m}, \gn{!R})$，通过!!a{derivation}~$\rho_1$。由于我们假定
+$\Th{T}$ 是一致的，所以 $\Th{T} \Proves/ !R$。因此对所有 $k$，$k$ 都
+不是~$!R$ 的!!a{derivation}的哥德尔数，从而 $\Th{Q} \Proves \lnot
+\OPrf(\num{k}, \gn{!R})$，通过!!a{derivation}~$\pi_k$。于是我们有：
+  
+\begin{prooftree}\footnotesize
+  \AxiomC{}
+  \RightLabel{$\lambda_2$}
+  \DeduceC{$\begin{gathered}[b] a = \num{0} \lor \dots \lor\\
+      a = \num{m} \lor \num{m} < a\end{gathered}$}
+  \AxiomC{$\dots$}
+  \AxiomC{$\begin{gathered}\Discharge{\OPrf(a, \gn{!R})}{1}\\
+    \Discharge{a = \num{k}}{2}\end{gathered}$}
+  \RightLabel{$\pi_k'$}
+  \DeduceC{$\lfalse$}
+  \RightLabel{$\lfalse_I$}
+  \UnaryInfC{$\num{m}<a$}
+  \AxiomC{$\dots$}
+  \AxiomC{$\Discharge{\num{m} < a}{2}$}
+  \DischargeRule{$\Elim\lor^*$}{2}
+  \insertBetweenHyps{\hspace{-.1em}}
+  \doubleLine
+  \QuinaryInfC{$\num{m} < a$}
+  \AxiomC{}
+  \RightLabel{$\rho_1$}
+  \DeduceC{$\ORefut(\num{m}, \gn{!R})$}
+  \RightLabel{\Intro\land}
+    \insertBetweenHyps{\hspace{-.1em}}
+  \BinaryInfC{$\num{m}
+    < a \land \ORefut(\num{m}, \gn{!R})$}
+  \RightLabel{\Intro\exists}
+  \UnaryInfC{$\exists z(z
+    < a \land \ORefut(z, \gn{!R}))$}
+  \DischargeRule{\Intro\lif}{1}
+  \UnaryInfC{$\OPrf(a, \gn{!R}) \lif \exists z(z
+    < a \land \ORefut(z, \gn{!R}))$}
+  \RightLabel{\Intro\forall}
+  \UnaryInfC{$\forall x(\OPrf(x, \gn{!R}) \lif \exists z(z
+    < x \land \ORefut(z, \gn{!R})))$}
+  \DeduceC{$\lnot\exists x(\OPrf(x, \gn{!R}) \land \forall z(z
+    < x \lif \lnot \ORefut(z, \gn{!R})))$}
+\end{prooftree}
+其中 $\pi_k'$ 是!!{derivation}
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$\pi_k$}
+  \DeduceC{$\lnot \OPrf(\num{k}, \gn{!R})$}
+  \AxiomC{$a = \num{k}$}
+  \AxiomC{$\OPrf(a, \gn{!R})$}
+  \RightLabel{\Elim=}
+  \BinaryInfC{$\OPrf(\num{k}, \gn{!R})$}
+  \RightLabel{\Elim\lnot}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+而 $\lambda_2$ 是
+\begin{prooftree}\footnotesize
+  \AxiomC{}
+  \RightLabel{$\lambda_3$}
+  \DeduceC{$\begin{gathered}[b](a < \num{m} \lor {}\\a = \num{m}) \lor {}\\ \num{m} < a\end{gathered}$}
+
+  \AxiomC{$\Discharge{a < \num{m}}{3}$}
+  \RightLabel{$\lambda_1$}
+  \DeduceC{$\begin{gathered}[b]a = \num{0} \lor \dots \lor {}\\
+  a = \num{m-1}\end{gathered}$}
+  %\RightLabel{\Intro\lor}
+  \doubleLine
+  \UnaryInfC{$\begin{gathered}[b]
+      a = \num{0} \lor \dots \lor \\
+      a = \num{m} \lor \num{m} < a
+    \end{gathered}$}
+
+  \AxiomC{$\Discharge{a = \num{m}}{3}$}
+  %\RightLabel{\Intro\lor}
+  \doubleLine
+  \UnaryInfC{$\begin{gathered}[b]
+      a = \num{0} \lor \dots \lor \\
+      a = \num{m} \lor \num{m} < a
+    \end{gathered}$}
+  
+  \AxiomC{$\Discharge{\num{m} < a}{3}$}
+  \doubleLine
+  \RightLabel{$\Intro\lor^*$}
+  \UnaryInfC{$\begin{gathered}[b]
+      a = \num{0} \lor \dots \lor \\
+      a = \num{m} \lor \num{m} < a
+    \end{gathered}$}
+
+  %\insertBetweenHyps{\hskip 5pt}
+  \doubleLine
+  \DischargeRule{$\Elim\lor^2$}{3}
+  \QuaternaryInfC{$a = \num{0} \lor \dots \lor a = \num{m} \lor \num{m} < a$}
+\end{prooftree}
+（!!{derivation}~$\lambda_3$ 的存在由
+\olref[inc][req][min]{lem:trichotomy}保证。我们把
+$\Intro\lor$ 的重复使用简写为 $\Intro\lor^*$，并把两次使用 $\Elim\lor$ 来
+推导出 $a = \num{0} \lor \dots \lor a = \num{m} \lor \num{m} < a$
+（从 $(a < \num{m} \lor a = \num{m}) \lor \num{m} < a$ 出发）的做法简写为 $\Elim\lor^2$。）
+\end{proof}
+
+\OLEndChapterHook
+
+

@@ -1,0 +1,56 @@
+\textbf{第一不完备性定理}断言：对于任何
+一致的、!!{axiomatizable}理论~$\Th{T}$，只要它扩张了 $\Th{Q}$，
+都存在!!a{sentence}~$!G_\Th{T}$，使得 $\Th{T} \Proves/
+!G_\Th{T}$。$!G_\Th{T}$ 的构造方式使得 $!G_\Th{T}$
+以一种迂回的方式说：“$\Th{T}$ 不能证明~$!G_\Th{T}$。”
+由于 $\Th{T}$ 事实上确实不能证明它，所以它所说的是真的。如果
+$\Sat{N}{\Th{T}}$，那么 $\Th{T}$ 不证明任何错误的断言，因此
+$\Th{T} \Proves/ \lnot !G_\Th{T}$。这样的!!a{sentence}
+在~$\Th{T}$ 中是\textbf{独立的}或\textbf{不可判定的}。哥德尔的
+原始证明确立了 $!G_\Th{T}$ 是独立的，所依据的
+假设是 $\Th{T}$ 为\textbf{$\omega$-一致的}。Rosser
+改进了这一结果，他找到了另一个句子~$!R_\Th{T}$，
+它在~$\Th{T}$ 中既不可证也不可驳斥，只要 $\Th{T}$ 是
+简单一致的。
+
+~$!G_\Th{T}$ 的构造是能行的：给定
+~$\Th{T}$ 的一个公理化，我们原则上就能写出~$!G_\Th{T}$。
+$!G_\Th{T}$ 断言自身不可证的那种“迂回方式”，
+是一个一般结果——\textbf{不动点
+  引理}——的特例。它断言：对于任何!!{formula}~$!B(y)$（属于~$\Lang{L_A}$），
+都存在!!a{sentence}~$!A$，使得 $\Th{Q} \Proves !A \liff
+!B(\gn{!A})$。（这里，$\gn{!A}$ 是
+~$!A$ 的哥德尔数的标准数码，即 $\num{\Gn{!A}}$。）为了得到 $!G_\Th{T}$，我们用
+!!{formula}~$\lnot\OProv[\Th{T}](y)$ 作为~$!B(y)$。
+$\OProv[\Th{T}]$ 是我们此前全部努力的最终成果：我们知道，
+$\Prf[\Th{T}](n, m)$——如果 $n$ 是
+哥德尔数为~$m$ 的!!{sentence}的一个
+从~$\Th{T}$ 出发的!!a{derivation}的哥德尔数，它就成立——是原始递归的。我们还知道 $\Th{Q}$
+表示所有原始递归关系，因此存在某个
+!!{formula}~$\OPrf[\Th{T}](x,y)$，它表示~$\Prf[\Th{T}]$
+（在~$\Th{Q}$ 中）。$\Th{T}$ 的\textbf{可证性谓词}是
+$\Prov[\Th{T}](y)$，即 $\lexists[x][\Prf[\Th{T}](x, y)]$，它于是表达了
+~$\Th{T}$ 中的可证性。（不过它并不表示可证性：如果 $\Th{T}
+\Proves !A$，那么 $\Th{Q} \Proves \OProv[\Th{T}](\gn{!A})$；但如果
+$\Th{T} \Proves/ !A$，那么 $\Th{Q}$ 一般并不能证明 $\lnot
+\OProv[\Th{T}](\gn{!A})$。）
+
+\textbf{第二不完备性定理}确立了：$\Th{T}$
+也不能证明!!{sentence}~$\OCon[\Th{T}]$，它表达的是
+$\Th{T}$ 是一致的；也就是说，$\Th{T}$~不能证明 $\lnot
+\OProv[\Th{T}](\gn{\lfalse})$。第二不完备性
+定理的证明需要对~$\Th{T}$ 附加一些条件，即
+\textbf{可证性条件}。$\Th{PA}$ 满足这些条件，
+而~$\Th{Q}$ 不满足。满足可证性
+条件的理论也满足\textbf{L\"ob 定理}：$\Th{T} \Proves
+\OProv[\Th{T}](\gn{!A}) \lif !A$ 当且仅当 $\Th{T} \Proves !A$。
+
+不动点定理还有另一个重要推论。我们说，
+关系 $R(n)$ 在 $\Lang{L_A}$ 中是\textbf{可定义的}，如果存在
+!!a{formula}~$!A_R(x)$，使得 $\Sat{N}{!A_R(\num{n})}$ 当且仅当 $R(n)$
+成立。例如，$\Prov[\Th{T}]$ 是可定义的，因为
+$\OProv[\Th{T}]$ 定义了它。然而，作为
+一个真!!{sentence}的哥德尔数这一性质（即 $n$ 具有该性质当且仅当 $n = \Gn{!A}$
+对某个!!{sentence}成立并且 $\Sat{N}{!A}$）却不是
+可定义的。这就是关于真理
+不可定义性的\textbf{Tarski 定理}。

@@ -1,0 +1,134 @@
+% Part: incompleteness
+% Chapter: computability-incompleteness
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{cpi}{int}
+\olsection{可计算枚举性与可公理化理论}
+
+不完备性定理与可计算性之间有着密切的联系。
+这一点从下述事实应当就能看出：为了得到
+第一和第二不完备性定理的证明论版本，
+我们必须先发展相当一部分
+可计算函数理论。我们必须定义原始递归
+函数，证明可以用原始递归函数把可证性算术化，
+并证明 $\Th{Q}$ 表示所有原始递归
+函数与关系，特别是证明
+关系~$\Prf[\Th{T}]$，其中~$\Th{T}$ 是任意可公理化理论。不完备性定理的
+假设中有两条本质上是关于
+可计算性的假设。$\Th{T}$ 可公理化这一假设
+意味着 $\Th{T}$ 由一个\emph{可判定的}公理集
+公理化。$\Th{T}$ 扩张 $\Th{Q}$ 这一假设之所以需要，是为了
+保证 $\Th{T}$ 表示所有原始递归函数
+与关系。
+
+事实上，借助可计算性理论中的思想，
+我们可以推广不完备性定理。这只要求我们的计算模型
+能够处理!!{formula}s和证明。可证性的算术化
+表明，那些直接只适用于
+数的计算模型也能做到这一点——借助哥德尔编号。其他
+可计算性模型也许不需要那么多工作，可以免去我们
+对序列、!!{formula}s和!!{derivation}s进行编码时所经历的种种麻烦，
+那些编码是为了证明 $\Prf[\Th{T}]$ 是原始递归的。例如，一个
+适当一般的图灵机概念能让我们把
+!!{formula}s和证明直接表示为符号序列，只要把
+逻辑联结词与量词的符号、!!{variable}s、
+!!{predicate}s等都作为纸带上允许出现的符号。
+\emph{某些}编码仍然是必要的，因为图灵机
+的字母表只允许有穷多个符号，而
+!!{variable}s、!!{constant}s等却有无穷多个。事实上，要验证
+为了证明存在一台图灵机
+能判定证明关系而需要的全部细节，会比证明
+该关系（理解为哥德尔数之间的关系）是
+原始递归的要复杂得多。
+
+$\Th{T}$ 可公理化这一假设可以推广为
+这样的假设：~$\Th{T}$ 的定理集是!!{computably
+enumerable}的。如果我们的可计算性模型需要哥德尔编号
+（例如部分递归函数），那么这就相当于说
+集合
+\[
+  \Gn{\Th{T}} = \Setabs{\Gn{!A}}{\Th{T} \Proves !A}
+\]
+是!!{c.e.}的。由 $\Th{T}$ 是
+可公理化的这一假设即可推出这一点。
+
+\begin{prop}\ollabel{prop:ax-theory-ce} 假设 $\Th{T}$ 由
+一个可判定的公理集~$\Gamma$ 公理化。那么 $\Th{T}$ 是
+!!{c.e.}的。
+\end{prop}
+
+\begin{proof}
+  非形式地说，我们可以可计算地枚举~$\Th{T}$ 的所有定理，方法是
+  在我们偏好的任意证明系统中，搜索以
+  ~$\Th{T}$ 的语言写出的所有可能的证明。可接受的证明
+  系统具有这样的性质：可以判定一个由
+  符号和!!{formula}s构成的排列是否是正确的证明；例如，检验
+  自然演绎中某个给定的、据称是推理规则的应用
+  是否正确，是可判定的。$\Gamma$ 可判定这一假设
+  使我们能够检查一个正确的!!{derivation}是否是
+  \emph{从}~$\Gamma$ 出发的!!a{derivation}。例如，我们可以对一个自然演绎
+  !!{derivation}的每个开放假设检查它是否是~$\Gamma$ 中的公理。
+  如果!!a{derivation}通过了这些检查，我们就输出它的末!!{formula}；它
+  是~$\Th{T}$ 的一条定理。
+
+  更形式地，我们可以如下进行。如果 $\Gn{\Gamma}$ 是
+  原始递归的，那么\tagrefs{prfAX/{inc:art:pax:prop:prf-prim-rec},
+  prfSC/{inc:art:plk:prop:prf-prim-rec},
+  prfND/{inc:art:pnd:prop:prf-prim-rec}}表明
+  证明谓词 $\Prf[\Gamma]$ 是原始递归的。
+  不难验证，同样的证明表明：如果
+  $\Gn{\Gamma}$ 是可计算的，那么 $\Prf[\Gamma]$ 是可计算的。令
+  $f(y) = \umin{x}{\Prf[\Gamma](x,y)}$。显然，$f(y)\fdefined$ 当且仅当
+  $y$ 是~$\Th{T}$ 的某条定理的哥德尔数。因此，
+  $\Gn{\Th{T}}$ 是一个部分可计算函数的定义域，于是由
+  \olref[cmp][thy][eqc]{thm:ce-equiv}，它是!!{c.e.}的。
+\end{proof}
+
+也许令人惊讶的是，
+\olref{prop:ax-theory-ce}的逆命题也成立：每个!!{c.e.}理论都是
+可公理化的。这一点是用所谓的“Craig 技巧”证明的。
+
+\begin{prop}\ollabel{prop:ce-ax}
+如果\/ $\Th{T}$ 是!!a{c.e.}理论，那么 $\Th{T}$ 可以由一个
+可判定的（事实上是原始递归的）公理集公理化。
+\end{prop}
+
+\begin{proof}
+  由于 $\Th{T}$ 是!!{c.e.}的，存在它的一个可计算枚举~$f$。
+  根据
+  \olref[cmp][thy][eqc]{thm:ce-equiv}
+  的情形~\olref[cmp][thy][eqc]{case:ran-prim}，我们可以假定这个枚举是原始递归的。令 $!A_n$ 为这个枚举的第 $n$ 个
+  元素。考虑
+  集合
+  \[
+  \Gamma = \{!A_0, !A_1 \land !A_1, !A_2 \land (!A_2 \land !A_2), \dots\}
+  \]
+  显然 $\Gamma$ 公理化了~$\Th{T}$，因为
+  ~$\Th{T}$ 的每条定理都作为某个 $!A_n$ 出现在该枚举中，并且可由
+  $!A_n \land \dots \land !A_n$（$n+1$ 个 $!A_n$ 的副本）推出，而后者
+  是排在第 $(n+1)$ 位的 $\Gamma$ 的元素。$\Gamma$ 也是可判定的：要
+  检验是否 $!A \in \Gamma$，只需判定它是否具有形式 $!B \land
+  (!B \land \dots \land !B)\dots)$，如果是，再判定其中合取项
+  ~$!B$ 出现了多少次。令 $n$ 为这个数。如果 $!A$ 不是
+  由相同合取项组成的合取式，则令 $n=0$ 且 $!B \ident !A$。
+  那么 $!A \in \Gamma$ 当且仅当 $!B \ident !A_{n}$
+
+  更形式地，我们可以如下进行。令 $f(n) = \Gn{!A_n}$ 为
+  ~$\Th{T}$ 的一个原始递归枚举。验证
+  函数~$i$ 和 $b$（满足 $i(\Gn{A}) = n$ 且 $b(\Gn{A}) =
+  \Gn{B}$）是原始递归的。$!A \in \Gamma$ 当且仅当 $b(\Gn{A}) =
+  f(i(\Gn{A}))$。后一个表达式定义了一个原始递归
+  谓词。
+\end{proof}
+
+\begin{prob}
+  假设 $f$ 是某个由
+  !!{formula}s集~$\Gamma$ 的哥德尔数构成的集合的原始递归枚举。验证\olref{prop:ce-ax}的证明中的函数 $b$
+  和~$i$ 是原始递归的。
+\end{prob}
+
+\end{document}

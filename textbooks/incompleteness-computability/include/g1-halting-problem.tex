@@ -1,0 +1,145 @@
+% Part: incompleteness
+% Chapter: computability-incompleteness
+% Section: g1-halting-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[zh]{inc}{cpi}{hal}
+\olsection{由停机问题得出的不完备性}
+
+\begin{thm}\ollabel{thm:undecidable}
+若 $\Th{T}$ 是一个 $\omega$-一致的理论，并且表示所有
+原始递归关系，那么 $\Th{T}$~是不可判定的。
+\end{thm}
+
+\begin{proof}
+  由于 $\Th{T}$ 表示所有原始递归函数，它
+  特别地表示 Kleene 的 $T$ 谓词。也就是说，存在
+  一个!!{formula}~$!T(e, x, s)$，使得：
+  \begin{enumerate}
+    \item\ollabel{case:def} 若 $\cfind{e}(n) \fdefined$，则存在~$k \in \Nat$，使得
+    $\Th{T} \Proves !T(\num{e}, \num{n}, \num{k})$；并且
+    \item\ollabel{case:undef} 若 $\cfind{e}(n) \fundefined$，则对所有 $k \in \Nat$，
+    $\Th{T} \Proves \lnot !T(\num{e}, \num{n}, \num{k})$。
+  \end{enumerate}
+  我们将证明：如果 $\Th{T}$ 是 $\omega$-一致的并且表示
+  所有原始递归关系，那么我们就能够判定
+  集合 $K = \Setabs{e}{\cfind{e}(e) \fdefined}$，即“自停机
+  问题”。
+
+  由于 $\Th{T}$ 是一个理论，它对后承封闭。特别地，
+  如果 $\Th{T} \Proves !T(\num{e}, \num{e}, \num{k})$，那么
+  也有 $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$。结合
+  \olref{case:def}，这意味着：如果 $\cfind{e}(e) \fdefined$，
+  那么 $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$。另一方面，
+  由于 $\Th{T}$ 是 $\omega$-一致的，我们不可能既有
+  $\Th{T} \Proves \lnot !T(\num{e}, \num{e}, \num{k})$（对所有 $k
+  \in \Nat$），又有 $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e},
+  z)]$。所以，由\olref{case:undef}，如果 $\cfind{e}(e) \fundefined$，那么 $\Th{T} \Proves/
+  \lexists[z][!T(\num{e}, \num{n}, z)]$。综上，我们有
+  $\cfind{e}(e) \fdefined$ 当且仅当 $\Th{T} \Proves \lexists[z][!T(\num{e},
+  \num{n}, z)]$。
+
+  如果 $\Th{T}$ 是可判定的，那么这将使我们能够回答
+  $\cfind{e}(e)$ 是否有定义，即是否 $e \in K$——只需判定
+  是否 $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$ 即可。
+  然而，$K$ 是不可判定的（\olref[cmp][thy][ncp]{thm:K}）。
+\end{proof}
+
+\begin{thm}
+  \ollabel{thm:complete-decidable}
+  如果\/ $\Th{T}$ 是!!a{complete}、一致的!!{c.e.}理论，那么
+  $\Th{T}$ 是可判定的。
+\end{thm}
+
+\begin{proof}
+  非形式地说，我们可以可计算地枚举!!a{c.e.}
+  理论的所有定理。要判定是否 $\Th{T} \Proves !A$（这里 $!A$ 是给定的），只需
+  在所有定理的这个枚举中搜索，直到找到
+  $!A$ 或~$\lnot !A$ 为止。由于 $\Th{T}$ 是!!{complete}的，这必定
+  最终会发生。当 $!A$ 出现在该枚举中时，我们
+  就知道 $\Th{T} \Proves !A$。一致性保证了 $!A$ 与
+  $\lnot !A$ 中只有一个是定理。因此，当 $\lnot !A$ 出现在该枚举中时，我们
+  就知道 $\Th{T} \Proves/ !A$。
+
+  更形式地，由于 $\Th{T}$ 是完备的、一致的，并且
+  由可计算函数~$f$ 枚举，
+  $\Th{T}$ 的定理的哥德尔数集合的补集是
+  \[\Complement{\Gn{\Th{T}}} = \Setabs{n}{\lexists[k][(\lnot
+  \fn{Sent}(n) \lor (\Gn{\lnot} \concat f(k)) = n)]},\] ($\Gn{!A} \in
+  \Nat \setminus \Gn{\Th{T}}$ 当且仅当 $!A$ 根本不是句子，或者它的
+  否定是~$\Th{T}$ 的定理。由
+  \olref[cmp][thy][eqc]{thm:exists-char}，$\Complement{\Gn{\Th{T}}}$
+  是!!{c.e.}的，因此由\olref[cmp][thy][cmp]{thm:ce-comp}，$\Th{T}$
+  是可判定的。
+\end{proof}
+
+\begin{cor}
+  如果\/ $\Th{T}$ 是 $\omega$-一致的、!!{c.e.}的，并且表示所有
+  原始递归关系，那么它是不完备的。
+\end{cor}
+
+\begin{proof}
+  假设 $\Th{T}$ 是完备的。由于 $\omega$-一致的理论
+  都是一致的，$\Th{T}$ 是一致的，并且由
+  \olref{thm:complete-decidable}可知它是可判定的。这与
+  \olref{thm:undecidable}矛盾。
+\end{proof}
+
+哥德尔第一不完备性定理的这个证明并不像借助
+对角线引理的证明那样，给出一个不可判定句子的例子
+（参见\olref[inc][inp][1in]{sec}）。
+
+\begin{thm}\ollabel{thm:g1} 假设 $\Th{T}$ 是一个 $\omega$-一致的、
+  表示所有原始递归关系的!!{c.e.}理论。
+  那么存在!!a{sentence}~$G$，使得 $\Th{T} \Proves/ G$ 并且
+  $\Th{T} \Proves/ \lnot G$。$G$~可以
+  从\/~$\Th{T}$ 的可计算枚举中显式地确定。
+\end{thm}
+
+\begin{proof}
+  令 $f$ 为~$\Th{T}$ 的一个可计算枚举。考虑
+  函数~$g(e)$：它返回 $0$，如果对
+  $\lnot\lexists[z][!T(\num{e}, \num{e}, z)]$ 的证明的搜索（使用~$f$）成功；
+  否则它无定义。令 $k$ 为~$g$ 的指标，即 $g
+  = \cfind{k}$。那么 $g(e) \fdefined$ 当且仅当 $\Th{T} \Proves
+  \lnot\lexists[z][!T(\num{e}, \num{e}, z)]$，这由 $g$ 的定义可知。
+  因此存在 $m$，使得 $T(k, e, m)$ 当且仅当 $\Th{T}
+  \Proves \lnot\lexists[z][!T(\num{e}, \num{e}, z)]$。取 $e = k$，
+  我们得到：存在 $m$，使得 $T(k, k, m)$ 当且仅当 $\Th{T}
+  \Proves \lnot\lexists[z][!T(\num{k}, \num{k}, z)]$。
+
+  假设 $g(k) \fdefined$，即 $\cfind{k}(k) \fdefined$，也就是说，
+  对某个 $m$，$T(k, k, m)$ 成立。由前面的等价式，我们
+  有 $\Th{T} \Proves \lnot\lexists[z][!T(\num{k}, \num{k},
+  z)]$。另一方面，由于 $\Th{T}$ 表示~$T$，我们有
+  $\Th{T} \Proves !T(\num{k}, \num{k}, \num{m})$，因此也有 $\Th{T}
+  \Proves \lexists[z][!T(\num{k}, \num{k}, z)]$。这与
+  ~$\Th{T}$ 的一致性矛盾。我们可以断定 $g(k) \fundefined$，
+  即 $\Th{T} \Proves/ \lnot\lexists[z][!T(\num{k}, \num{k}, z)]$。
+
+  由于 $g(k) \fundefined$，$T(k, k, m)$ 对任何~$m$ 都不成立。由于
+  $\Th{T}$ 表示~$T$，我们有 $\Th{T} \Proves \lnot
+  !T(\num{k}, \num{k}, \num{m})$ 对所有~$m$ 成立。由于 $\Th{T}$ 是
+  $\omega$-一致的，$\Th{T} \Proves/ \lexists[z][!T(\num{k},
+  \num{k}, z)]$。
+
+  我们已经证明，可以把句子 $G$ 取为
+  $\lnot\lexists[z][!T(\num{k}, \num{k}, z)]$。如果我们有
+  ~$g$ 的显式描述，就能确定指标~$k$（即~$g$ 的指标）。再结合
+  对~$T$ 的显式描述，以及对
+  $T$ 在~$\Th{T}$ 中可表示为!!a{formula}~$!T$ 的能行证明，我们就得到：
+  $G$ 可以从
+  ~$\Th{T}$ 的可计算枚举中能行地找到。
+\end{proof}
+
+回想一下，$\lexists[z][!T(\num{e}, \num{k}, z)]$“说的是”
+$\cfind{e}(k)\fdefined$。因此，$\lexists[z][!T(\num{k},
+\num{k}, z)]$“说的是”$g(k) = \cfind{k}(k)\fdefined$，或者说
+$g$ 自停机。换言之，$g$ 在
+~$\Th{T}$ 中搜索某个公式的证明——该公式说的是“$g$ 不自停机”——并且
+如果这样的证明存在就停机，如果不存在就不停机。
+
+\end{document}
