@@ -33,13 +33,11 @@ latexmk -r ../../../latexmkrc completeness
 
 最后两行单独编译一章。节与部分的编译方法相同。
 
-*In English:* this repository has the layout of an OpenLogic localization. Clone it as `locale/zh` of an OpenLogic checkout and run `latexmk` (XeLaTeX) as above, on the complete text or on any section, chapter or part. It compiles with the version of OpenLogic that uses `cleveref` and with the one that uses `zref-clever`. Corrections are welcome as pull requests to the files in `content/`, or as remarks on a term (“X should be translated as Y”) in an issue. This text still contains corrections of ours that the English text does not have yet (pull requests 470 to 484 and others). They are being taken out; [list](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/blob/archive/edition-2026-12/PROPOSED_CORRECTIONS_CARRIED.tsv).
+*In English:* this repository has the layout of an OpenLogic localization. Clone it as `locale/zh` of an OpenLogic checkout and run `latexmk` (XeLaTeX) as above, on the complete text or on any section, chapter or part. It compiles with the version of OpenLogic that uses `cleveref` and with the one that uses `zref-clever`. Corrections are welcome as pull requests to the files in `content/`, or as remarks on a term (“X should be translated as Y”) in an issue.
 
 ## 更正
 
 正文的更正请以 *pull request* 的形式提交，修改 `content/` 中的文件。若认为某个术语应另作翻译，请提交 *issue*，说明“X 应译为 Y”。术语见 `open-logic-config.sty` 与 [TERMS.tsv](TERMS.tsv)。
-
-译文目前仍含有我们向英文原文提出、而原文尚未采纳的更正（*pull request* 470–484 等）。这些更正正在从译文中移出；[清单](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/blob/archive/edition-2026-12/PROPOSED_CORRECTIONS_CARRIED.tsv)保存在存档分支中。
 
 ## 致谢与许可
 
