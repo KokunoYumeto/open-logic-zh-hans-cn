@@ -60,7 +60,9 @@
 \vfill
 
 \appendix
-\part*{附录}\addcontentsline{toc}{part}{附录}
+% the entry in the contents is written on the part page itself (memoir has set its link target there)
+\AddToHookNext{cmd/mempartstarinfo/after}{\addcontentsline{toc}{part}{附录}}
+\part*{附录}
 
 \olimport*[methods/proofs]{proofs}
 

@@ -37,7 +37,7 @@ latexmk -r ../../../latexmkrc completeness
 
 原书由 [Open Logic Project](https://openlogicproject.org/) 及其贡献者撰写。各部分的来源见 `content/` 中的文件。
 
-翻译、修订与排版均由人工智能完成（KokunoYumeto 译丛），未经人工审校。翻译：OpenAI Codex，GPT-5.6 Sol（Ultra）。依 2026 年 11 月与 12 月的英文原文更新：GPT-6.0 Astra 与 GPT-6 Astra（ChatGPT Pro 模式）。目前的目录结构：Claude Opus 5.5（Anthropic，effort max）。此前的各版本及其说明和记录保存在 [archive/edition-2026-12](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/tree/archive/edition-2026-12) 分支和[发布页](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases)。
+翻译、修订与排版均由人工智能完成（KokunoYumeto 译丛），未经人工审校。翻译：OpenAI Codex，GPT-5.6 Sol（Ultra）。依 2026 年 11 月与 12 月的英文原文更新：GPT-6.0 Astra 与 GPT-6 Astra（ChatGPT Pro 模式）。目前的目录结构：Claude Opus 5.5（Anthropic，effort max）。此前的各版本及其说明和记录保存在 [archive/edition-2026-12](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/tree/archive/edition-2026-12) 分支和[发布页](https://github.com/KokunoYumeto/open-logic-zh-hans-cn/releases)。 2026 年 12 月 21 日，Gemini 4 Neon（Google，effort extra high）将译文与英文原文（修订号 `0c87d6b9`）对照，移除了我们为英文原文提出的修正，使译文重新依照英文原文；Claude Opus 5.5（Anthropic，effort max）核查并合并了这些修改。教科书的前言、各章小结与术语表由 Gemini 4 Neon（Google，effort extra high）翻译。
 
 本书依[知识共享署名 4.0 国际许可协议](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)发布。[照片](https://github.com/OpenLogicProject/photos)另有各自的使用条件，见书末的图片来源。
 
