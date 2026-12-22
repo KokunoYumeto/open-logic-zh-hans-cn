@@ -40,7 +40,7 @@ $!A \Proves !B$，则 $\Gamma \Proves !B$。下面是另一个简单结果，即
   由 \olref[ptn]{prop:transitivity}，$\Gamma \Proves !B$。
 \end{proof}
 
-这里要使用的最重要结果是演绎定理：
+这里要使用的最重要结果是演绎定理（deduction theorem）：
 
 \begin{thm}[演绎定理]
 \ollabel{thm:deduction-thm} $\Gamma \cup \{!A\} \Proves !B$，当且仅当
@@ -95,9 +95,9 @@ $\Gamma \cup \{!A\} \Proves !C$。相应的!!{derivation}都更短，故归纳�
   \lif (!A \lif !C))$；\ollabel{derivfacts:a}
 \item 若 $\Gamma \cup \{ \lnot !A\}
   \Proves \lnot !B$，则 $\Gamma \cup \{ !B\} \Proves
-  !A$（逆否）；\ollabel{derivfacts:b}
+  !A$（逆否（Contraposition））；\ollabel{derivfacts:b}
 \item  $\{ !A, \lnot!A\} \Proves
-    !B$（从假推出任意式，即爆炸律）；\ollabel{derivfacts:c}
+    !B$（从假推出任意式（Ex Falso Quodlibet），即爆炸律）；\ollabel{derivfacts:c}
 \item  $\{ \lnot\lnot!A\} \Proves
   !A$（双重否定消去）；\ollabel{derivfacts:d}
 \item 若 $\Gamma \Proves \lnot\lnot!A$，则 $\Gamma \Proves
