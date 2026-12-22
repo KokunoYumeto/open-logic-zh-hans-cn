@@ -162,10 +162,10 @@ $\Gamma \Sequent \Delta, !A$”“$\pi_2$ 的终相继式是
 $\Gamma \Sequent \Delta, !B$”，以及“$\pi$ 有两个直接子推导，最后使用的
 推理规则是编号为~$10$ 的~$\RightR\land$”。
 
-若存在序列~$\Gamma$、$\Delta$，!!a{formula}~$!A$、变量~$x$ 和项~$t$，
+当且仅当存在序列~$\Gamma$、$\Delta$，!!a{formula}~$!A$、变量~$x$ 和项~$t$，
 使~$\pi$ 的终相继式为
 $\Gamma \Sequent \Delta, \lexists[x][!A]$，而~$\pi_1$ 的终相继式为
-$\Gamma \Sequent \Delta, \Subst{!A}{t}{x}$，则~$\pi$ 的最后一步推理是~$\RightR\lexists$ 的正确应用。
+$\Gamma \Sequent \Delta, \Subst{!A}{t}{x}$~时，$\pi$ 的最后一步推理是~$\RightR\lexists$ 的正确应用。
 所以，用哥德尔数表示，$\fn{FollowsBy}_{\RightR\lexists}(p)$ 成立，当且仅当
 \begin{align*}
   & \bexists{g<p}{\bexists{d<p}{\bexists{a<p}{\bexists{x<p}{\bexists{t<p}{\quad}}}}}\\

@@ -11,11 +11,11 @@
 \olsection{语义概念}
 
 \begin{defn}
-  如果对每个~$w \in W$ 都有~$\mSat{M}{!A}[w]$，就称~$!A$
+  当且仅当对每个~$w \in W$ 都有~$\mSat{M}{!A}[w]$ 时，称~$!A$
   \emph{在模型~$\mModel{M} = \tuple{W,R,V}$ 中为真}，记作
-  $\mSat{M}{!A}$。如果~$!A$ 在所有模型中都为真，就称它\emph{有效}，
-  记作~$\Entails !A$。如果对每个模型~$\mModel{M}$ 以及每个满足
-  $\mSat{M}{\Gamma}[w]$ 的~$w$，都有~$\mSat{M}{!A}[w]$，就称
+  $\mSat{M}{!A}$。当且仅当~$!A$ 在所有模型中都为真时，称它\emph{有效}，
+  记作~$\Entails !A$。当且仅当对每个模型~$\mModel{M}$ 以及每个满足
+  $\mSat{M}{\Gamma}[w]$ 的~$w$，都有~$\mSat{M}{!A}[w]$ 时，称
   !!{formula}集~$\Gamma$ \emph{蕴涵}~$!A$，记作
   $\Gamma \Entails !A$。
 \end{defn}
