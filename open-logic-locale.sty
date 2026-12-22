@@ -270,9 +270,9 @@
   \href{http://creativecommons.org/licenses/by/4.0/}{CC--BY}。}
 \renewcommand*{\olremixedby}{改编者：\OLPauthor}
 \renewcommand*{\olacknowledgements}
-  {开放逻辑项目感谢卡尔加里大学
-  \href{https://taylorinstitute.ucalgary.ca/}{Taylor 教学与学习研究所}
-  以及由艾伯塔省政府投资支持的艾伯塔开放教育资源计划（ABOER）。}
+  {开放逻辑项目感谢卡尔加里大学 Taylor 教学与学习研究所以及由艾伯塔省政府投资
+  支持的艾伯塔开放教育资源计划（ABOER）的慷慨支持，并感谢加拿大自然科学与
+  工程研究委员会（NSERC）的支持。}
 \renewcommand*{\olillustrations}
   {封面插图由 \href{http://mattleadbeater.com}{Matthew Leadbeater} 创作，
   依\href{https://creativecommons.org/licenses/by-nc/4.0/}{知识共享署名—非商业性使用 4.0 国际许可协议}使用。}
@@ -282,20 +282,34 @@
   \gitAbbrevHash{}（\gitAuthorDate）生成。免费下载地址：\\[.5ex]
   \url{\OLPsourcelink}}
 
-% The notes in the bibliography, see `open-logic-locale.sty` in the main
-% directory. The words "and", "In", "ed.", etc., stay in English, the
-% language of the works (GB/T 7714).
+% The words of the bibliography, for biblatex
+% The words "and", "in", "ed.", etc., stay in English, the language of the
+% works (GB/T 7714).
+\DefineBibliographyStrings{english}{%
+  bibliography = {参考文献},
+  correctedreprint = {修订重印},
+  audiorecording = {录音},
+  audiobooks = {公有领域有声书合集},
+  interview = {访谈},
+  motionpicture = {电影},
+  podcast = {播客音频},
+  videointerview = {视频访谈},
+  videolecture = {视频讲座},
+  englishtranslationin = {英译本见},
+  translationin = {译本见},
+  reprintedtranslatedin = {重印并翻译于},
+  correctedreprintof = {修订重印本：},}
 
-\setlocalecaption{english}{bibcorrectedreprint}{修订重印}
-\setlocalecaption{english}{bibaudiorecording}{录音}
-\setlocalecaption{english}{bibaudiobooks}{公有领域有声书合集}
-\setlocalecaption{english}{bibinterview}{访谈}
-\setlocalecaption{english}{bibmotionpicture}{电影}
-\setlocalecaption{english}{bibpodcast}{播客音频}
-\setlocalecaption{english}{bibvideointerview}{视频访谈}
-\setlocalecaption{english}{bibvideolecture}{视频讲座}
+% The imprint of the textbooks is longer here than in English, because it names
+% the models that made the translation. All of it is set in the size of the
+% licence at its foot, so that it stays on one page.
 
-\def\bibtranslationin#1{英译本见 #1}
-\def\bibtranslatedin#1{译本见 #1}
-\def\bibreprintedin#1{重印并翻译于 #1}
-\def\bibcorrectedreprintof#1{#1 的修订重印本}
+\makeatletter
+\newcommand{\olp@imprint}[1]{{\fontsize{8.5pt}{11pt}\selectfont#1\par}}
+\AtBeginDocument{%
+  \@for\olp@part:=olacknowledgements,olillustrations,olcolophon,olbookrevision\do{%
+    \expandafter\let\csname olp@full@\olp@part\expandafter\endcsname
+      \csname\olp@part\endcsname
+    \expandafter\edef\csname\olp@part\endcsname{\noexpand\olp@imprint{%
+      \expandafter\noexpand\csname olp@full@\olp@part\endcsname}}}}
+\makeatother
