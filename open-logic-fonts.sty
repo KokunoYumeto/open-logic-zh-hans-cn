@@ -1,28 +1,26 @@
-% 中文字体：LuaLaTeX 用 LuaTeX-ja（luatexja-fontspec），XeLaTeX 用 xeCJK，两者字体相同。没有 Noto 字体时使用 TeX 发行版自带的 Fandol 字体。
+% 中文字体：LuaLaTeX 用 LuaTeX-ja（luatexja-fontspec），XeLaTeX 用 xeCJK，两者字体相同。字体文件在本仓库的 fonts/ 中：
+% OLP Serif CJK SC 与 OLP Sans CJK SC，即 Noto Serif CJK SC 与 Noto Sans CJK SC 的子集（GB 2312 的全部字符及本译本
+% 用到的所有字符；SIL Open Font License 1.1；见 fonts/FONT_DERIVATION.md），因此除 TeX 发行版外无需另装字体。
 \usepackage[no-math]{fontspec}
 \setmainfont{TeX Gyre Pagella}
 \setsansfont{TeX Gyre Heros}
 \setmonofont{TeX Gyre Cursor}
 \ifdefined\directlua
+% The whole path, because luaotfload keeps the path of a font in its cache and chapters are compiled in other folders
+\edef\olcjkfontpath{\directlua{tex.sprint((lfs.currentdir():gsub("\string\\","/")))}/\olpath/locale/\ollangid/fonts/}
 \usepackage{luatexja-fontspec}
-\IfFontExistsTF{Noto Serif CJK SC}{%
-  \setmainjfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
-  \setsansjfont{Noto Sans CJK SC}[ItalicFont={Noto Sans CJK SC}]
-  \setmonojfont{Noto Sans CJK SC}[ItalicFont={Noto Sans CJK SC}]
-}{%
-  \setmainjfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
-  \setsansjfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
-  \setmonojfont{FandolHei-Regular.otf}
-}
+\setmainjfont{OLPSerifCJKsc-Regular.otf}[Path=\olcjkfontpath,BoldFont=OLPSerifCJKsc-Bold.otf,
+  ItalicFont=OLPSerifCJKsc-Regular.otf,BoldItalicFont=OLPSerifCJKsc-Bold.otf]
+\setsansjfont{OLPSansCJKsc-Regular.otf}[Path=\olcjkfontpath,BoldFont=OLPSansCJKsc-Bold.otf,
+  ItalicFont=OLPSansCJKsc-Regular.otf,BoldItalicFont=OLPSansCJKsc-Bold.otf]
+\setmonojfont{OLPSansCJKsc-Regular.otf}[Path=\olcjkfontpath,BoldFont=OLPSansCJKsc-Bold.otf,
+  ItalicFont=OLPSansCJKsc-Regular.otf,BoldItalicFont=OLPSansCJKsc-Bold.otf]
 \else
 \usepackage{xeCJK}
-\IfFontExistsTF{Noto Serif CJK SC}{%
-  \setCJKmainfont{Noto Serif CJK SC}[ItalicFont={Noto Serif CJK SC}]
-  \setCJKsansfont{Noto Sans CJK SC}[ItalicFont={Noto Sans CJK SC}]
-  \setCJKmonofont{Noto Sans CJK SC}[ItalicFont={Noto Sans CJK SC}]
-}{%
-  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
-  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
-  \setCJKmonofont{FandolHei-Regular.otf}
-}
+\setCJKmainfont{OLPSerifCJKsc-Regular.otf}[Path=\olpath/locale/\ollangid/fonts/,BoldFont=OLPSerifCJKsc-Bold.otf,
+  ItalicFont=OLPSerifCJKsc-Regular.otf,BoldItalicFont=OLPSerifCJKsc-Bold.otf]
+\setCJKsansfont{OLPSansCJKsc-Regular.otf}[Path=\olpath/locale/\ollangid/fonts/,BoldFont=OLPSansCJKsc-Bold.otf,
+  ItalicFont=OLPSansCJKsc-Regular.otf,BoldItalicFont=OLPSansCJKsc-Bold.otf]
+\setCJKmonofont{OLPSansCJKsc-Regular.otf}[Path=\olpath/locale/\ollangid/fonts/,BoldFont=OLPSansCJKsc-Bold.otf,
+  ItalicFont=OLPSansCJKsc-Regular.otf,BoldItalicFont=OLPSansCJKsc-Bold.otf]
 \fi
