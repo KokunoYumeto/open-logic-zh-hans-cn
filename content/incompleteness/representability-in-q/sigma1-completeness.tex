@@ -211,8 +211,8 @@ $\Th{Q}\Proves\lnot !A$ 且~$\Th{Q}\Proves\lnot !B$。因此由逻辑，
 $\Th{Q}\Proves\lnot(!A\lor !B)$。
 %
 \item 设~$\bforall{x<t}{!A(x)}$ 在~$\Struct{N}$ 中为真，其中~$t$ 是闭项，
-且~$k=\Value{t}{N}$。对每个~$n<\Value{t}{N}$，$!A(\num n)$ 都在
-$\Struct{N}$ 中为真；由归纳假设及逻辑，
+且~$k=\Value{t}{N}$。若对每个~$n<\Value{t}{N}$，$!A(\num n)$ 都在
+$\Struct{N}$ 中为真，则由归纳假设及逻辑，
 $\Th{Q}\Proves !A(\num 0)\land\dots\land !A(\num{k-1})$。再由
 \olref{lem:bounded-quant-equiv}，
 $\Th{Q}\Proves\bforall{x<t}{!A(x)}$。
