@@ -50,9 +50,11 @@ the same files.
 
 | Font | Full name | Characters | Glyphs | SHA-256 |
 | --- | --- | --- | --- | --- |
-| `OLPSerifCJKsc-Regular.otf` | OLP Serif CJK SC | 7595 | 8261 | `a952084a45efd753223572c79580adfb7108e758c70c9a9668f32df3a89c7eaf` |
-| `OLPSerifCJKsc-Bold.otf` | OLP Serif CJK SC Bold | 7595 | 8261 | `e9e90aed1d8cd518f28a16f3157dee7b4d01fabbd725510e2ea9b91384bba1bf` |
-| `OLPSansCJKsc-Regular.otf` | OLP Sans CJK SC | 7595 | 8260 | `579d160c5d4269cb8562c742f84b56cbb25e82fe4ab3269821d1562d053f91d1` |
-| `OLPSansCJKsc-Bold.otf` | OLP Sans CJK SC Bold | 7595 | 8260 | `537cd37d332547af637828123f4394607be9fd730388a439f15552143b1bc263` |
+| `OLPSerifCJKsc-Regular.otf` | OLP Serif CJK SC | 7596 | 8262 | `1ce20543661280841024f5ff67202b945de2271721f4160bca025add4e0bab5a` |
+| `OLPSerifCJKsc-Bold.otf` | OLP Serif CJK SC Bold | 7596 | 8262 | `b8677d06e58d72ec5e0404f6bfd3b165348cc369f3fc2c502fd99eadeca5768c` |
+| `OLPSansCJKsc-Regular.otf` | OLP Sans CJK SC | 7596 | 8261 | `f8cfb52ece15995df736506f02329583c7230be73588bc2bac87944ce16cd982` |
+| `OLPSansCJKsc-Bold.otf` | OLP Sans CJK SC Bold | 7596 | 8261 | `590a828218b36d9b3fcf5dee7ae82410caff0df6ec451ef5e96cf5b44ba5684f` |
 
 Made by Claude Opus 5.5 at effort max for the Chinese translation of the Open Logic Project, 22 Dec 2026.
+Made again on 22 Dec 2026 (fork 1, Claude Opus 5.5 at effort max) from the same sources, when the bibliography of
+published translations (`bib/open-logic-zh.bib`) brought in 槚 (in 朱梧槚).

@@ -300,6 +300,39 @@
   reprintedtranslatedin = {重印并翻译于},
   correctedreprintof = {修订重印本：},}
 
+% Works that have been translated into this language: the translation is printed
+% together with the original (bib/open-logic-zh.bib)
+\DeclareSourcemap{\maps[datatype=bibtex]{%
+  \map{
+    \step[fieldsource=entrykey, match=\regexp{\A(Benacerraf1965|Berkeley1734|Boolos1971|Cantor1883|Cohen1963|Conway2006|Dauben1990|Dawson1997|Dedekind1888|Frege1884|Godel1931|Hodges2014|Hume1740|Peter1951|Peter2010|Potter2004|Russell1905|Russell1919|Russell1967|Russell1968|Russell1969|Solow2013|Turing1937|Wang1990)\Z}, final]
+    \step[fieldset=related, fieldvalue={$1-zh}]
+    \step[fieldset=relatedtype, fieldvalue={translationas}]}
+  \map{
+    \step[fieldsource=entrykey, match=\regexp{\AFrege1953\Z}, final]
+    \step[fieldset=related, fieldvalue={Frege1884-zh}]
+    \step[fieldset=relatedtype, fieldvalue={translationas}]}
+  \map{
+    \step[fieldsource=entrykey, match=\regexp{\APeter1967\Z}, final]
+    \step[fieldset=related, fieldvalue={Peter1951-zh}]
+    \step[fieldset=relatedtype, fieldvalue={translationas}]}
+}}
+\DefineBibliographyStrings{english}{%
+  translationas = {中译本：}}
+\makeatletter
+\DeclareNameFormat{olrelated}{\ifnumequal{\value{listcount}}{1}{}{、}\namepartfamily}
+\DeclareListFormat{olrelated}{#1}
+\newcommand*{\olrel}[3]{\iffieldundef{#1}{}{#2\thefield{#1}#3}}
+\makeatother
+\newbibmacro*{related:translationas}[1]{\entrydata{#1}{%
+  \printnames[olrelated]{author}%
+  \iffieldundef{booktitle}
+    {《\thefield{title}》}
+    {：“\thefield{title}”，载\ifnameundef{editor}{}{\printnames[olrelated]{editor}编}《\thefield{booktitle}》}%
+  \ifnameundef{translator}{}{，\printnames[olrelated]{translator}译}%
+  \olrel{note}{，}{}%
+  \iflistundef{publisher}{}{，\iflistundef{location}{}{\printlist[olrelated]{location}：}\printlist[olrelated]{publisher}}%
+  \olrel{year}{，}{年}\olrel{pages}{，第}{页}}}
+
 % The imprint of the textbooks is longer here than in English, because it names
 % the models that made the translation. All of it is set in the size of the
 % licence at its foot, so that it stays on one page.
