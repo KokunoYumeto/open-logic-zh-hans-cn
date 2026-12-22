@@ -400,3 +400,7 @@
   \else\OLP@locnumalignorig{#1}\fi
   \OLP@locnumwraptrue}
 \OLPlocfitrestoreat
+% Chinese has no spaces between its characters: open-logic-cjk-space.lua removes a space or line end of the source that
+% stands between two Chinese characters (after a term, around a reference or an emphasis, also the space of a tie, whose
+% penalty stays) before LuaTeX-ja spaces the text. LuaLaTeX only.
+\ifdefined\directlua\AtBeginDocument{\directlua{dofile("\olpath/locale/\ollangid/open-logic-cjk-space.lua")}}\fi
