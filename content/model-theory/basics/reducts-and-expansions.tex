@@ -9,7 +9,7 @@
 \olfileid[zh]{mod}{bas}{red}
 \section{约化与扩张}
 
-我们经常需要比较具有公共符号的语言，以及这些语言的!!{structure}。最常见的
+比较具有公共符号的语言以及这些语言的!!{structure}，常常是有用的或必要的。最常见的
 情形是!!a{language}~$\Lang{L}$ 的所有符号也都是!!a{language}~$\Lang{L'}$
 的符号，即 $\Lang{L} \subseteq \Lang{L'}$。此时，只需为新增符号添加解释，
 同时保持公共符号的解释不变，就总能把一个 $\Lang{L}$-!!{structure}
@@ -20,9 +20,9 @@ $\Lang{L'}$-!!{structure}~$\Struct{M'}$ 出发，只需“忘掉”不在~$\Lang
 \begin{defn}
 \ollabel{defn:reduct}
 设 $\Lang L \subseteq \Lang L'$，$\Struct M$ 是一个 $\Lang L$-
-!!{structure}，$\Struct M'$ 是一个 $\Lang L'$-!!{structure}。若且唯若满足
-下列条件，称 $\Struct M$ 是 $\Struct M'$ 在 $\Lang L$ 上的\emph{约化}（reduct），
-并称 $\Struct M'$ 是 $\Struct M$ 到 $\Lang L'$ 的\emph{扩张}（expansion）：
+!!{structure}，$\Struct M'$ 是一个 $\Lang L'$-!!{structure}。称 $\Struct M$ 是 $\Struct M'$ 在 $\Lang L$ 上的\emph{约化}（reduct），
+并称 $\Struct M'$ 是 $\Struct M$ 到 $\Lang L'$ 的\emph{扩张}（expansion），
+当且仅当满足下列条件：
 \begin{enumerate}
 \item $\Domain{M} = \Domain{M'}$
 \item 对每个!!{constant}~$c \in \Lang L$，$\Assign{c}{M} =

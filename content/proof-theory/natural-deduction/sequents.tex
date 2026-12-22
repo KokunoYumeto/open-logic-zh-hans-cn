@@ -16,12 +16,12 @@ $!A$ 可由未解除假设得出。若 $\Gamma$ 是所有这样的!!{formula}~$!
 $\delta \Proves \Gamma \Sequent !A$。这提示我们也可以为相继式表述一个
 自然演绎系统。在这种系统中，每个相继式都携带如下信息：右侧!!{formula}
 依赖哪些未解除假设，也就是在以该相继式结尾的子!!{proof}中哪些假设尚未
-解除。这称为相继式形式的自然演绎，所得系统记为 \Log{N2c} 与~\Log{N2i}。
+解除。这称为相继式形式的自然演绎，或“相继式风格”的自然演绎；所得系统记为 \Log{N2c} 与~\Log{N2i}。
 
 为使 \Log{N1} 与 \Log{N2} 的对应更紧密，规定左侧集合~$\Gamma$ 由带标签的
 !!{formula}~$x:!B$ 构成。\Log{N1} 的规则只作用于各前提中的!!{formula}，
 即各直接子!!{proof}的终!!{formula}；相应地，\Log{N2} 的规则只作用于
-相继式的后件。因此，我们把相继式左侧带标签的公式统称为\emph{语境}。
+相继式的后件。因此，我们把相继式左侧带标签的公式统称为语境。
 
 \Log{N2} 的推导不以假设而以如下形式的公理作为最上端相继式：
 \[x:!A \Sequent !A.\]
@@ -111,7 +111,7 @@ $x:!B\in\Gamma$，都有未解除假设~$!B^x$。
   \RightLabel{\Intro{\lif}}
   \UnaryInf$\Gamma \fCenter !B \lif !C$
   \DisplayProof
-  \quad\text{ or }\quad
+  \quad\text{ 或 }\quad
   \bottomAlignProof
   \AxiomC{}
   \RightLabel{$\delta_1$}
@@ -131,7 +131,7 @@ $x:!B\in\Gamma$，都有未解除假设~$!B^x$。
   \DischargeRule{\Intro{\lif}}{x}
   \UnaryInfC{$!B \lif !C$}
   \DisplayProof
-  \quad\text{ or }\quad
+  \quad\text{ 或 }\quad
   \bottomAlignProof
   \AxiomC{}
   \RightLabel{$\delta_1$}

@@ -52,7 +52,7 @@ $x:!A \Sequent !A$ 又是某!!a{elimination}规则的大前提，就会在~$\del
 
 设~$\delta$ 是一个 \Log{N2i}-!!{proof}。若其中相继式出现的列表
 $S_1$、\dots、~$S_n$ 满足：$S_1$ 是公理，且每当 $S_i$ 是某次推理的
-主前提时，$S_{i+1}$ 是该推理的结论，则称该列表为一个
+大前提时，$S_{i+1}$ 是该推理的结论，则称该列表为一个
 \emph{分支}。换言之，一个分支从公理开始，沿~$\delta$ 中的相继式向下
 追踪，但在!!{elimination}规则的次前提处停止。若~$S_n$ 是终相继式，
 就称该分支为~$\delta$ 的一个\emph{主分支}（main branch）。每个!!{proof}~$\delta$
@@ -222,8 +222,8 @@ $!A \Sequent !A$，或在 $!A\ident\lfalse$ 时为 $\lfalse \Sequent \ $。
   \Deduce$x:!D \lif !E, \Gamma_1, \Gamma_2 \fCenter !A$
   \DisplayProof
   \]
-  注意，主分支从 $x:!D\lif !E,\Gamma_1 \Sequent !E$ 开始的部分既不
-  经过 \Intro{\lif} 或 \Intro{\lnot} 的前提，也不经过
+  注意，包含 $x:!D\lif !E,\Gamma_1 \Sequent !E$ 的主分支既不
+  经过 \Intro{\lif} 或 \Intro{\lnot} 的大前提，也不经过
   \Elim{\lor} 或 \Elim{\lexists} 的次前提。因此，其语境中的
   !!{formula} $x:!D\lif !E,\Gamma_1$ 沿主分支保持不变；这说明终相继式
   的语境必定包含 $x:!D\lif !E,\Gamma_1$。此外，把以

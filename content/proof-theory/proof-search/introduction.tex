@@ -45,11 +45,10 @@
 $\Gamma\Sequent\Delta,!A\land !B$ 的!!a{proof}，其中
 $!A\land !B$ 位于右侧，就应反向应用 \RightR{\land}，生成两个相应前提
 $\Gamma\Sequent\Delta,!A$ 与 $\Gamma\Sequent\Delta,!B$。然而，若系统
-是 \Log{G1c}，紧缩规则会增加选择，使问题更困难：也可以反向应用
+是 \Log{G1c}，收缩规则会增加选择，使问题更困难：也可以反向应用
 \RightR{\Contraction}，生成前提
 $\Gamma\Sequent\Delta,!A\land !B,!A\land !B$；然后又可生成前提
 $\Gamma\Sequent\Delta,!A\land !B,!A\land !B,!A\land !B$，如此继续。
-
 在 \Log{G2c} 中情况更糟。反向应用 \RightR{\land} 时，还必须猜测满足
 $\Gamma=\Gamma_1\cup\Gamma_2$ 的 $\Gamma_1$、$\Gamma_2$，以及满足
 $\Delta=\Delta_1\cup\Delta_2$ 的 $\Delta_1$、$\Delta_2$，再尝试前提

@@ -51,7 +51,7 @@ $\cardeq{\alpha\times\alpha}{\beta\times\beta}$。
 \end{prop}
 
 \begin{proof}
-取一个双射 $f\colon\alpha\to\beta$，令它诱导
+只需令 $f\colon\alpha\to\beta$ 诱导
 $\tuple{\gamma_1,\gamma_2}\mapsto
 \tuple{f(\gamma_1),f(\gamma_2)}$ 即可。
 \end{proof}
@@ -68,7 +68,7 @@ $\cardeq{\omega}{\omega\times\omega}$，所以 $\omega\in\alpha$。
 此外，$\alpha$ 是基数。反证，若不然，则 $\card{\alpha}\in\alpha$，故由假设，
 $\cardeq{\card{\alpha}}{\card{\alpha}\times\card{\alpha}}$。按定义又有
 $\cardeq{\card{\alpha}}{\alpha}$；结合 \olref{simplecardproduct}，得到
-$\cardeq{\alpha}{\alpha\times\alpha}$，矛盾。
+$\cardeq{\alpha}{\alpha\times\alpha}$。
 
 现在，对每个 $\tuple{\gamma_1,\gamma_2}\in\alpha\times\alpha$，考察
 初始段：
@@ -84,8 +84,8 @@ $\gamma$ 无限，则：
 	&\approx (\gamma\ordtimes \gamma)
 	\text{，由 \olref[ord-arithmetic][using-addition]{ordinfinitycharacter} 和
 	\olref{simplecardproduct}}\\
-	&\approx\gamma\text{，由最小性假设}\\
-	&\prec\alpha\text{，因为 $\alpha$ 是基数。}
+	&\approx\gamma\text{，由归纳假设}\\
+	&\prec\alpha\text{，因为 $\alpha$ 是基数}
 \end{align*}
 因此 $\ordtype{\alpha\times\alpha,\canonord}\leq\alpha$，从而
 $\cardle{\alpha\times\alpha}{\alpha}$。显然也有

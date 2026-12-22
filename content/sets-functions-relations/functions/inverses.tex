@@ -33,7 +33,7 @@ $f(g(y)) = y$ 且 $g(f(x)) = x$ 对所有 $x \in A$ 和 $y \in B$ 成立。
 \[
 g(y) = \text{“那个”$x$，它满足 $f(x) = y$。}
 \]
-“定义”以及“那个”上的引号表明，这并非总是一个真正的定义。要使它规定一个
+“定义”以及“那个”上的引号暗示这并不是一个定义。至少，在完全一般的情况下，它并不总能奏效。要使它规定一个
 函数，必须有且仅有一个~$x$ 满足 $f(x) = y$，也就是说~$g$ 的输出必须唯一
 确定。此外，还必须为每个 $y \in B$ 规定输出。若有 $x_1$ 和 $x_2 \in A$
 满足 $x_1 \neq x_2$ 但 $f(x_1) = f(x_2)$，那么 $g(y)$ 就不是唯一确定的，
@@ -41,7 +41,7 @@ g(y) = \text{“那个”$x$，它满足 $f(x) = y$。}
 $f(x) = y$，则 $g(y)$ 完全没有定义。换言之，要使 $g$ 得到定义，$f$ 必须
 同时为 !!{injective} 和 !!{surjective}。
 
-把问题分成两部分。给定函数~$f\colon A \to B$，何时存在函数
+我们慢慢来。把问题分成两部分。给定函数~$f\colon A \to B$，何时存在函数
 $g\colon B \to A$ 使 $g(f(x)) = x$？这样的 $g$ 会“撤销”$f$ 的作用，称为
 ~$f$ 的\emph{左逆}（left inverse）。其次，何时存在函数 $h\colon B \to A$ 使
 $f(h(y)) = y$？这样的 $h$ 称为~$f$ 的\emph{右逆}（right inverse），因为 $f$ 会“撤销”$h$
@@ -49,8 +49,8 @@ $f(h(y)) = y$？这样的 $h$ 称为~$f$ 的\emph{右逆}（right inverse），�
 \end{explain}
 
 \begin{prop}
-若 $f\colon A \to B$ 是 !!{injective} 且 $A \neq \emptyset$，则存在一个\emph{左逆}
-$g\colon B \to A$；它是~$f$ 的左逆，并且 $g(f(x)) = x$ 对所有 $x \in A$
+若 $f\colon A \to B$ 是 !!{injective} 且 $A \neq \emptyset$，则存在~$f$ 的一个\emph{左逆}
+$g\colon B \to A$，使得 $g(f(x)) = x$ 对所有 $x \in A$
 成立。
 \end{prop}
 
@@ -77,8 +77,8 @@ $g(f(x)) = x$。
 \end{prob}
 
 \begin{prop}
-    若 $f\colon A \to B$ 是 !!{surjective}，则存在一个\emph{右逆}
-    $h\colon B \to A$；它是~$f$ 的右逆，并且 $f(h(y)) = y$ 对所有~$y \in B$
+    若 $f\colon A \to B$ 是 !!{surjective}，则存在~$f$ 的一个\emph{右逆}
+    $h\colon B \to A$，使得 $f(h(y)) = y$ 对所有~$y \in B$
     成立。
 \end{prop}
 
@@ -90,8 +90,8 @@ $f(x) = y$。由于 $f$ 是 !!{surjective}，总有至少一个可供选择。\f
 $f$ 是 !!{surjective}，所以对每个~$y \in B$，集合
 $\Setabs{x}{f(x) = y}$ 都非空。$h$ 的定义要求从每个这样的集合中选取一个
 $x$。总能完成这些选择其实并不显然；这里把进行这些选择的可能性直接假设为
-一条公理。换言之，该命题假设了所谓的选择公理（axiom of choice）；这个问题将在后文
-\oliflabeldef{sth:choice::chap}{于\olref[sth][choice][]{chap} 中重新讨论}{略过}。
+一条公理。换言之，该命题假设了所谓的选择公理（axiom of choice）；这个问题我们将
+\oliflabeldef{sth:choice::chap}{在\olref[sth][choice][]{chap} 中重新讨论}{略过}。
 不过，在许多具体情形下，例如 $A = \Nat$、它为有限集，或 $f$ 是
 !!{bijective} 时，并不需要选择公理。（特别地，当 $f$ 是 !!{bijective} 时，
 对每个 $y \in B$，集合 $\Setabs{x}{f(x) = y}$ 恰有一个 !!{element}，因而

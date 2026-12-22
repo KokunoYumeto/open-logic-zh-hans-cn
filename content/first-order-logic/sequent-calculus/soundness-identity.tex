@@ -17,7 +17,7 @@
 \begin{proof}
 形如 ${} \Sequent \eq[t][t]$ 的初始相继式有效，因为对每个!!{structure}
 ~$\Struct M$，都有 $\Sat{M}{\eq[t][t]}$。（注意，假定项 $t$ 是闭项，也就是
-不含变元，所以变元指派无关紧要。）
+不含变元，所以变元赋值无关紧要。）
 
 假设一项!!{derivation}的最后一次推理是 $=$。此时前提是
 $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_1)$，结论是
@@ -29,7 +29,7 @@ $\Sat{M}{!A(t_2)}$。
 由归纳假设，前提有效。这意味着，若 $\Sat{M}{\eq[t_1][t_2]}$ 且
 $\Sat{M}{\Gamma}$，则或者 (a) 对某个 $!C \in \Delta$ 有 $\Sat{M}{!C}$，
 或者 (b) $\Sat{M}{!A(t_1)}$。在 (a) 中证明已完成。考察 (b)。取满足
-$s(x) = \Value{t_1}{M}$ 的变元指派 $s$。由
+$s(x) = \Value{t_1}{M}$ 的变元赋值 $s$。由
 \olref[syn][ass]{prop:sentence-sat-true}，有 $\Sat{M}{!A(t_1)}[s]$。由于
 $\varAssign{s}{s}{x}$，由 \olref[syn][ext]{prop:ext-formulas} 得
 $\Sat{M}{!A(x)}[s]$。又因 $\Sat{M}{\eq[t_1][t_2]}$，有

@@ -31,7 +31,7 @@ $X \cup Y$ 和~$\Pow{X}$），似乎都不清楚，更不用说关系与函数�
 \lforall[z][(z \in x \lif z \in y)]
 \]
 此后，每当想在公式中使用关系~$\subseteq$ 时，都可以改用这个公式（适当替换
-$x$ 和~$y$，并在必要时重命名约束变量~$z$）。例如，集合的外延性是指：
+$x$ 和~$y$，并在必要时重命名约束变元~$z$）。例如，集合的外延性是指：
 如果任意集合~$x$ 和~$y$ 互相包含，那么~$x$ 和~$y$ 必须是同一个集合。
 这可以表达为
 $\lforall[x][\lforall[y][((x \subseteq y \land y \subseteq x) \lif x = y)]]$；
@@ -123,26 +123,26 @@ $\mathrm{inj}(f, X, Y)$，我们就已经能够在集合论的语言中陈述康
 \]
 
 人们或许会认为，集合论还需要另一条公理，以保证每个定义性质都对应一个集合。
-如果~$!A(x)$ 是集合论的一个公式，其中变量~$x$ 自由出现，可以考虑!!{sentence}
+如果~$!A(x)$ 是集合论的一个公式，其中变元~$x$ 自由出现，可以考虑!!{sentence}
 \[
 \lexists[y][\lforall[x][(x \in y \liff !A(x))]].
 \]
 这个!!{sentence}断言存在集合~$y$，其!!{element}恰好是所有满足~$!A(x)$
-的~$x$。这个模式称为“概括原则”（comprehension principle）。它看起来十分有用，但不幸的是，它并不相容。
+的~$x$。这个模式称为“概括原则”（comprehension principle）。它看起来十分有用，但不幸的是，它是不一致的。
 令~$!A(x) \ident \lnot x \in x$，概括原则便断言
 \[
 \lexists[y][\lforall[x][(x \in y \liff x \notin x)]],
 \]
 即断言存在由所有不以自身为!!{element}的集合组成的集合。这样的集合不可能
 存在——这就是罗素悖论。事实上，$\Log{ZFC}$ 包含这个原则的一个受限而且
-相容的版本，即分离原则（separation principle）：
+一致的版本，即分离原则（separation principle）：
 \[
 \lforall[z][\lexists[y][\lforall[x][(x \in y \liff (x \in z \land
       !A(x)))]]].
 \]
 
 \begin{prob}
-给出一个证明下列关系的!!a{derivation}，从而说明概括原则不相容：
+给出一个证明下列关系的!!a{derivation}，从而说明概括原则不一致：
 \[
 \lexists[y][\lforall[x][(x \in y \liff x \notin x)]] \Proves \lfalse.
 \]

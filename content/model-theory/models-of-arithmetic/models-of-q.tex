@@ -45,7 +45,7 @@ $\Domain{K} = \Nat \cup \{a\}$，各符号解释如下：
   \end{cases}\\
   \Assign{<}{K} & =
   \Setabs{\tuple{x,y}}{x, y \in \Nat \text{ 且 } x<y} \cup
-  \Setabs{\tuple{x,a}}{x \in \Domain{K}}.
+  \Setabs{\tuple{x,a}}{x \in \Domain{K}}
 \end{align*}
 要证明 $\Sat{K}{\Th{Q}}$，必须验证 $\Th{Q}$ 的所有公理在
 $\Struct{K}$ 中都为真。为方便起见，以 $x^\nssucc$ 表示
@@ -102,13 +102,13 @@ $\Sat{K}{\lforall[x][\lforall[y][\eq[(x + y')][(x + y)']]]}$
 \intertext{因为在标准数上，$\nsplus$ 与 $^\nssucc$ 分别同 $+$ 与
   $\prime$ 一致。现设 $x \in \Domain{K}$，则}
 (x \nsplus a^\nssucc) & = (x \nsplus a) = a = a^\nssucc =
-(x \nsplus a)^\nssucc.
+(x \nsplus a)^\nssucc
 \intertext{余下情形是 $x=a$ 而 $y\in\Domain{K}$。还须按 $y=n$
   为标准数或 $y=b$ 分别讨论：}
 (a \nsplus n^\nssucc) & = (a \nsplus (n+1)) = a = a^\nssucc =
 (a \nsplus n)^\nssucc\\
 (a \nsplus a^\nssucc) & = (a \nsplus a) = a = a^\nssucc =
-(a \nsplus a)^\nssucc.
+(a \nsplus a)^\nssucc
 \end{align*}
 当然，这比实际所需更为细致。例如，由于无论~$z$ 是什么都有
 $a \nsplus z = a$，可以立即得出 $a \nsplus a^\nssucc = a$。其余公理
@@ -128,7 +128,7 @@ $\Th{Q}$ 的其余公理：
 \begin{align*}
   & \lforall[x][\eq[(x \times \Obj 0)][\Obj 0]] \tag{$!Q_6$}\\
   & \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]] \tag{$!Q_7$}\\
-  & \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y]])]] \tag{$!Q_8$}.
+  & \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y]])]] \tag{$!Q_8$}
 \end{align*}
 找出一个只含~$\prime$、在~$\Struct{N}$ 中为真而在~$\Struct{K}$ 中
 为假的!!a{sentence}。
@@ -153,7 +153,7 @@ $\Assign{\prime}{L} = \nssucc$ 与 $\Assign{+}{L} = \nsplus$ 由下表给出：
   n & n+m & b & a\\
   a & a & b & a\\
   b & b & b & a
-\end{array}.
+\end{array}
 \]
 由于 $\nssucc$ 是!!{injective}的，$0$ 不在其值域中，而
 除~$0$ 外的每个 $x \in \Domain{L}$ 都在其值域中，公理
@@ -173,7 +173,7 @@ $x \nsplus y^\nssucc = x = x^\nssucc = (x \nsplus y)^\nssucc$。
 &  n \nsplus a^\nssucc  = n \nsplus a = b = b^\nssucc =
 (n \nsplus a)^\nssucc\\
 &  n \nsplus b^\nssucc  = n \nsplus b = a = a^\nssucc =
-(n \nsplus b)^\nssucc.
+(n \nsplus b)^\nssucc
 \end{align*}
 所以 $\Sat{L}{!Q_5}$。然而 $a \nsplus 0 \neq 0 \nsplus a$，故
 $\Sat/{L}{\lforall[x][\lforall[y][\eq[(x+y)][(y+x)]]]}$。
@@ -187,7 +187,7 @@ $\Th{Q}$ 的其余公理：
 & \lforall[x][\eq[(x \times \Obj 0)][\Obj 0]] \tag{$!Q_6$}\\ &
   \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]]
   \tag{$!Q_7$}\\ & \lforall[x][\lforall[y][(x < y \liff
-  \lexists[z][\eq[(z'+x)][y]])]] \tag{$!Q_8$}.
+  \lexists[z][\eq[(z'+x)][y]])]] \tag{$!Q_8$}
 \end{align*}
 \end{prob}
 

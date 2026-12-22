@@ -8,7 +8,7 @@
 
 \olfileid[zh]{pl}{prp}{com}
 
-\olsection{命题逻辑的完全性}
+\olsection{命题逻辑的完备性}
 
 \begin{defn}
 \ollabel{def:MaxCon}
@@ -52,7 +52,7 @@ $!A\in\Gamma$。
   补全 \olref{lem:truth} 的证明。
 \end{prob}
 
-\begin{thm}[完全性]
+\begin{thm}[完备性]
 \ollabel{thm:completeness} 
 若 $\Gamma$ 一致，则 $\Gamma$ 可满足。
 \end{thm}
@@ -93,7 +93,7 @@ $\Gamma$ 也可满足，证毕。
 
 \begin{proof}
 若 $\Gamma\Proves/ !A$，则由 \olref[pl][axd][prv]{prop:prov-incons}，
-$\Gamma\cup\{\lnot !A\}$ 一致。因此由完全性定理，
+$\Gamma\cup\{\lnot !A\}$ 一致。因此由完备性定理，
 $\Gamma\cup\{\lnot !A\}$ 可满足，从而 $\Gamma\Entails/ !A$。
 \end{proof}
 

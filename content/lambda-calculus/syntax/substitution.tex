@@ -33,8 +33,8 @@ $\lambd[x][f x]$ 中的~$f$，所得结果是~$\lambd[x][(\lambd[y][y]) x]$。
 
 \begin{explain}
 在\olref{defn:substitution}\olref{defn:substitution-4}中要求~$x\neq y$，
-是因为我们不想用~$N$ 替换~$M$ 中变元~$x$ 的\emph{受约束}出现。例如，从代入
-$\Subst{\lambd[x][x]}{y}{x}$ 的意图来看，结果不应是~$\lambd[x][y]$，而应仍是
+是因为我们不想用~$N$ 替换~$M$ 中变元~$x$ 的\emph{受约束}出现。例如，若计算代入
+$\Subst{\lambd[x][x]}{y}{x}$，结果不应是~$\lambd[x][y]$，而只是
 $\lambd[x][x]$。
 
 在~$\lambd[y][P]$ 中以~$N$ 代入~$x$ 时，还要求~$y\notin\FV{N}$。例如，

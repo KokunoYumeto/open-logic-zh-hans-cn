@@ -31,7 +31,7 @@ $\alpha$-逼近。
 自变量作超限归纳可知，对任意
 $\beta\in\dom{g}\cap\dom{h}=\gamma\cap\delta=\min(\gamma,\delta)$，
 都有 $g(\beta)=h(\beta)$。所以，只要这些逼近存在，它们就是唯一的，并在
-所有共同的自变量上取值相同。
+所有取值上一致。
 
 为证明存在性，现在对序数 $\delta\leq\alpha$ 运用简单超限归纳（simple transfinite induction）
 （\olref[ordinals][opps]{simpletransrecursion}）。
@@ -43,7 +43,7 @@ $g\cup\{\tuple{\gamma,\tau(g)}\}$ 是 $\ordsucc{\gamma}$-逼近。
 
 若 $\gamma$ 是极限序数，并且对每个 $\delta<\gamma$，$g_\delta$ 都是一个
 $\delta$-逼近，则令 $g=\bigcup_{\delta\in\gamma}g_\delta$。由于各个
-$g_\delta$ 在所有共同的自变量上取值相同，它是函数。并且，若
+$g_\delta$ 在所有取值上一致，它是函数。并且，若
 $\delta\in\gamma$，则
 $g(\delta)=g_{\ordsucc{\delta}}(\delta)
 =\tau(\funrestrictionto{g_{\ordsucc{\delta}}}{\delta})

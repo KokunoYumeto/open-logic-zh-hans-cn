@@ -49,7 +49,7 @@ $M$ 对输入~$I\in\Sigma^*$ 的\emph{初始配置}是
 \end{explain}
 
 \begin{defn}
-若且唯若下列条件成立，我们称配置~$\tuple{C,m,q}$（依照~$M$）\emph{一步产生
+当且仅当下列条件成立，我们称配置~$\tuple{C,m,q}$（依照~$M$）\emph{一步产生
 配置~$\tuple{C',m',q'}$}：
 \begin{enumerate}
 \item $C$ 的第~$m$ 个符号是~$\sigma$；
@@ -59,8 +59,8 @@ $M$ 对输入~$I\in\Sigma^*$ 的\emph{初始配置}是
 \item
 \begin{enumerate}
 \item $D=L$，且若~$m>0$ 则~$m'=m-1$，否则~$m'=0$；或
-\item 若~$D=R$，则~$m'=m+1$；或
-\item 若~$D=N$，则~$m'=m$；
+\item $D=R$ 且~$m'=m+1$；或
+\item $D=N$ 且~$m'=m$；
 \end{enumerate}
 \item 若~$m'=\len{C}$，则~$\len{C'}=\len{C}+1$，且~$C'$ 的第~$m'$ 个符号
   是~$\TMblank$；否则~$\len{C'}=\len{C}$；

@@ -14,7 +14,7 @@
 \lfalse \quad \lnot \quad \lor \quad \land \quad \lif \quad \lforall
 \quad \lexists \quad \eq \quad ( \quad ) \quad ,
 \]
-此外还使用!!{enumerable}变量集与!!{constant}集，以及任意元数的
+此外还使用!!{enumerable}变元集与!!{constant}集，以及任意元数的
 !!{enumerable}~!!{function}集与!!{predicate}集。我们可以为每个符号指派一个
 \emph{编码}，使每个符号都以唯一的数为编码，而且任意两个不同符号的编码都不
 相同。全部符号组成的集合!!{enumerable}，因而与自然数集之间存在!!a{bijection}，
@@ -37,7 +37,7 @@ $\tuple{n_0, \dots, n_k}$ 是数列~$n_0$, \dots, $n_k$ 的编码。）
 \tuple{0, 8} & \tuple{0, 9} & \tuple{0, 10}
 \end{array}
 \]
-\item 若~$s$ 是第~$i$ 个变量~$\Obj v_i$，则
+\item 若~$s$ 是第~$i$ 个变元~$\Obj v_i$，则
   $\scode s = \tuple{1, i}$。
 \item 若~$s$ 是第~$i$ 个!!{constant}~$\Obj c_i$，则
   $\scode s = \tuple{2, i}$。
@@ -65,9 +65,9 @@ $\tuple{\scode{s_0}, \dots, \scode{s_{n-1}}}$。
 \end{defn}
 
 \begin{explain}
-请注意，\emph{编码}与\emph{哥德尔数}并不是同一回事。例如，变量
+请注意，\emph{编码}与\emph{哥德尔数}并不是同一回事。例如，变元
 $\Obj v_5$ 的编码为
-$\scode{\Obj v_5} = \tuple{1, 5} = 2^2\cdot 3^6$。但把变量~$\Obj v_5$
+$\scode{\Obj v_5} = \tuple{1, 5} = 2^2\cdot 3^6$。但把变元~$\Obj v_5$
 视为项时，它同时也是一个（长度为~$1$ 的）符号序列。\emph{项}~$\Obj v_5$
 的\emph{哥德尔数}~$\Gn{\Obj v_5}$ 为
 $\tuple{\scode{\Obj v_5}} = 2^{\scode{\Obj v_5} + 1}

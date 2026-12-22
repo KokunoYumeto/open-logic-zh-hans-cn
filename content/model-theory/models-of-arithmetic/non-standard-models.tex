@@ -17,7 +17,7 @@
 \begin{defn}
 若 $\Lang{L_A}$ 的一个!!{structure}~$\Struct{M}$ 不与
 $\Struct{N}$ 同构，则称它为\emph{非标准的}。若!!{element}
-$x \in \Domain{M}$ 对某个 $n \in \Nat$ 满足
+$x \in \Domain{M}$ 对某个 $n \in \Nat$
 等于 $\Value{\num{n}}{M}$，则称其为（$\Struct{M}$ 的）\emph{标准数}（standard number）；
 否则称其为\emph{非标准数}（non-standard number）。
 \end{defn}
@@ -46,7 +46,7 @@ $\Struct{N}$ 的标准数映到 $\Struct{M}$ 的标准数。若 $\Struct{M}$
 \begin{align*}
 & \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]] \tag{$!Q_1$}\\
 & \lforall[x][\eq/[\Obj 0][x']] \tag{$!Q_2$}\\
-& \lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[x][y']])] \tag{$!Q_3$}.
+& \lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[x][y']])] \tag{$!Q_3$}
 \end{align*}
 给出!!{structure}~$\Struct{M_1}$、$\Struct{M_2}$、$\Struct{M_3}$，使得
 \begin{enumerate}
@@ -76,7 +76,7 @@ $\Th{TA}$ 有一个!!a{enumerable}非标准模型。
 在 $\Lang{L_A}$ 中加入一个新的!!{constant}~$c$，并考虑!!{sentence}集
 \[
 \Gamma = \Th{TA} \cup \{\eq/[c][\num{0}], \eq/[c][\num{1}],
-\eq/[c][\num{2}], \dots\}.
+\eq/[c][\num{2}], \dots\}
 \]
 $\Gamma$ 的任意模型~$\Struct{M^c}$ 都会含有!!a{element}
 $x = \Assign{c}{M}$，且此元素是非标准的，因为对所有

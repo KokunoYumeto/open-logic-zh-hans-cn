@@ -29,7 +29,7 @@ $!A \Sequent !B$ 的!!a{proof}）计算出插值式。
 
 令 $\Lang L(!A)$ 表示~$!A$ 中所有!!{constant}和!!{predicate}组成的
 集合，并令 $\Lang L(\Gamma) = \bigcup \Setabs{\Lang L(!A)}{!A \in
-\Gamma}$。本节始终只讨论!!{formula}，并假设其中不含!!{function}。
+\Gamma}$。本节始终假设所讨论的!!{formula}不含!!{function}。
 
 \begin{thm}[Craig 插值定理]\ollabel{thm:interpolation}
 设~$!A$ 与~$!B$ 的!!{language}分别为 $\Lang L(!A)$ 与
@@ -224,7 +224,7 @@ $\Gamma_2$ 与~$\Delta_2$ 属于第二部分。插值定理将由下列引理立
     \[
     !A \lif !B, \Gamma_1 \fCenter \Delta_1, !C_1 \lor !C_2
     \]
-    这表明在此情形中可以把 $!C_1 \lor !C_2$ 作为插值式。事实上，从剩下的
+    这提示 $!C_1 \lor !C_2$ 或许就是此情形中的插值式。事实上，从剩下的
     (2) 与~(4) 可以!!{prove}另一个所需相继式：
     \[
     \AxiomC{}
@@ -470,8 +470,8 @@ $R' \notin \Lang L$ 所得的理论。称~$\Gamma$ \emph{显式定义}~$R$，
 
 \begin{proof}
   设 $\Gamma$ 隐式定义~$R$。令 $R'$、$\Gamma'$ 如上，并令
-  $\Lang L' = \Lang L(\Gamma') = \Lang L \setminus \{R\} \cup \{R'\}$。由假设及
-  ~\Log{G3c} 对经典一阶逻辑的完备性，下列相继式可证：
+  $\Lang L' = \Lang L(\Gamma') = \Lang L \setminus \{R\} \cup \{R'\}$。由假设，
+  有
   \begin{align*}
     \Gamma, \Gamma' & 
     \Sequent \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) 
@@ -507,11 +507,11 @@ $\Gamma \Proves !A$ 或 $\Gamma \Proves \lnot !A$。由于~$\Gamma_1$
 和~$\Gamma_2$ 是~$\Gamma$ 的一致扩张，$\Gamma$ 本身必定一致。因此，
 对 $\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$ 中的!!a{sentence}~$!A$，
 不可能同时有 $\Gamma_1 \Entails !A$ 与 $\Gamma_2 \Entails \lnot !A$。
-事实上，反设存在这样的~$!A$。由~$\Gamma$ 的完备性，或者
-$\Gamma \Entails !A$，或者 $\Gamma \Entails \lnot !A$。后一种情形会因
-$\Gamma \subseteq \Gamma_1$ 而推出 $\Gamma_1 \Entails \lnot !A$，这与
-$\Gamma_1 \Entails !A$ 及~$\Gamma_1$ 的一致性矛盾。故必有
-$\Gamma \Entails !A$。再由 $\Gamma \subseteq \Gamma_2$ 得
+为说明这一点，设存在这样的~$!A$。若 $\Gamma_1 \Entails !A$，则
+$\Gamma \Entails !A$。否则，由~$\Gamma$ 的完备性，$\Gamma \Entails \lnot !A$；
+又因 $\Gamma \subseteq \Gamma_1$，得 $\Gamma_1 \Entails \lnot !A$，从而
+$\Gamma_1$ 不一致。故 $\Gamma \Entails !A$；
+再由 $\Gamma \subseteq \Gamma_2$ 得
 $\Gamma_2 \Entails !A$。因此 $\Gamma \Entails/ \lnot !A$，否则
 ~$\Gamma_2$ 就会不一致。
 

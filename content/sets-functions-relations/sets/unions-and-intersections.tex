@@ -31,7 +31,7 @@ $\Setabs{x}{x\in A\lor x\in B}$ 由属于 $A$ 或 $B$ 的所有对象组成；�
 两个集合 $A$ 与 $B$ 的\emph{并集}（union）记作 $A\cup B$，它由属于 $A$、属于 $B$
 或同时属于二者的所有对象组成。
 \[
-A\cup B=\Setabs{x}{x\in A\lor x\in B}.
+A\cup B=\Setabs{x}{x\in A\lor x\in B}
 \]
 \end{defn}
 
@@ -66,7 +66,7 @@ $\{a,b,c\}\cup\emptyset=\{a,b,c\}$。
 两个集合 $A$ 与 $B$ 的\emph{交集}记作 $A\cap B$，它由同时属于 $A$ 与 $B$
 的所有对象组成。
 \[
-A\cap B=\Setabs{x}{x\in A\land x\in B}.
+A\cap B=\Setabs{x}{x\in A\land x\in B}
 \]
 若两个集合的交集为空，就称它们\emph{不相交}（disjoint）；这表示它们没有共同的
 !!{element}。
@@ -103,7 +103,7 @@ $\{a,b,c\}\cap\emptyset=\emptyset$。
 \begin{align*}
 \bigcup A&=\Setabs{x}{x\text{ 属于 }A\text{ 的某个 !!{element}}},
 \text{ 即}\\
-&=\Setabs{x}{\text{存在 }B\in A\text{ 使得 }x\in B}.
+&=\Setabs{x}{\text{存在 }B\in A\text{ 使得 }x\in B}
 \end{align*}
 \end{defn}
 
@@ -113,7 +113,7 @@ $\{a,b,c\}\cap\emptyset=\emptyset$。
 \begin{align*}
 \bigcap A&=\Setabs{x}{x\text{ 属于 }A\text{ 的每个 !!{element}}},
 \text{ 即}\\
-&=\Setabs{x}{\text{对所有 }B\in A\text{，均有 }x\in B}.
+&=\Setabs{x}{\text{对所有 }B\in A\text{，均有 }x\in B}
 \end{align*}
 \end{defn}
 
@@ -127,15 +127,15 @@ $\bigcup A=\{a,b,d,e\}$，且 $\bigcap A=\{a\}$。
 
 对于集合序列 $A_1$、$A_2$、\dots，也可以作同样的定义：
 \begin{align*}
-\bigcup_i A_i&=\Setabs{x}{x\text{ 属于某个 }A_i},\\
+\bigcup_i A_i&=\Setabs{x}{x\text{ 属于某个 }A_i}\\
 \bigcap_i A_i&=\Setabs{x}{x\text{ 属于每个 }A_i}.
 \end{align*}
 
 当集合族带有\emph{指标}（index）时，也就是说，有一个集合 $I$，并对每个 $i\in I$
 考察 $A_i$，还可以采用以下简写：
 \begin{align*}
-	\bigcup_{i\in I}A_i&=\bigcup\Setabs{A_i}{i\in I},\\
-	\bigcap_{i\in I}A_i&=\bigcap\Setabs{A_i}{i\in I}.
+	\bigcup_{i\in I}A_i&=\bigcup\Setabs{A_i}{i\in I}\\
+	\bigcap_{i\in I}A_i&=\bigcap\Setabs{A_i}{i\in I}
 \end{align*}
 
 最后，还可以考察 $A$ 中所有不属于 $B$ 的 !!{element} 所成的集合，

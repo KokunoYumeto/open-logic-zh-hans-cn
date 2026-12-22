@@ -19,8 +19,8 @@ $!A$ 的否定不一致。直觉主义逻辑中不能这样做。如果~$\lnot!A
 在直觉主义逻辑中只能得到~$\Proves \lnot\lnot !A$。由于一般而言
 $\lnot\lnot!A \lif !A$ 在直觉主义逻辑中不成立，不能推出~$\Proves !A$。
 
-因此，构造模型~$\mModel{M}$ 时，必须持续保留!!{formula}~$!A$ 的不可
-!!{derivability}性；也就不能像经典情形那样，用一个满足
+因此，构造模型~$\mModel{M}$ 时，必须持续跟踪!!{formula}~$!A$ 的
+!!{nonderivability}；也就不能用一个满足
 $\Gamma^* \supseteq \Gamma$ 的完备集来构造~$\mModel{M}$，
 因为在每个完备集~$\Gamma^*$ 中都有
 $\Gamma^* \Proves !A \lor \lnot !A$。
@@ -74,7 +74,7 @@ $\Gamma^* \Proves !A \lor \lnot !A$。
   $\Gamma^* = \bigcup_{n=0}^\infty \Gamma_n$。
 
   首先证明，对所有~$n$ 都有~$\Gamma_n \Proves/ !A$。对~$n$ 作归纳。
-  当~$n = 0$ 时，这就是引理的假设~$\Gamma \Proves/ !A$。若~$n>0$，需要
+  当~$n = 0$ 时，这就是定理的假设~$\Gamma \Proves/ !A$。若~$n>0$，需要
   证明：如果~$\Gamma_n \Proves/ !A$，那么
   $\Gamma_{n+1} \Proves/ !A$。如果~$i(n)$ 未定义，则
   $\Gamma_{n+1} = \Gamma_n$，无需证明。故假设~$i(n)$ 已定义；为简便，
@@ -83,7 +83,7 @@ $\Gamma^* \Proves !A \lor \lnot !A$。
   证明所需断言的逆否命题。假设~$\Gamma_{n+1} \Proves !A$。按构造，
   如果~$\Gamma_n \cup \{!B_i\} \Proves/ !A$，则
   $\Gamma_{n+1} = \Gamma_n \cup \{!B_i\}$；否则
-  $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\}$。不可能是第一种情形，因为那样
+  $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\}$。显然不可能是第一种情形，因为那样
   就有~$\Gamma_{n+1} \Proves/ !A$。所以
   $\Gamma_n \cup \{!B_i\} \Proves !A$，并且
   $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\}$。由~$i(n)$ 的定义，

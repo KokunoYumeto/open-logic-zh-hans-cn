@@ -41,7 +41,7 @@ $(\Nat \to \Nat) \to \Nat$ 型对象则是“泛函”（functional），也就�
 $\tau$ 的函数类型，而~$\sigma \times \tau$ 表示对象对的类型，其中一个
 对象来自~$\sigma$，另一个来自~$\tau$。然后可以如下归纳定义项集：
 \begin{enumerate}
-\item 对每种类型~$\sigma$，都有一批~$\sigma$ 型变量~$x$、$y$、$z$、\dots。
+\item 对每种类型~$\sigma$，都有一批~$\sigma$ 型变元~$x$、$y$、$z$、\dots。
 \item $\Obj 0$ 是~$\Nat$ 型项。
 \item $\Obj S$（后继）是~$\Nat \to \Nat$ 型项。
 \item 如果~$s$ 是~$\sigma$ 型项，$t$ 是
@@ -49,7 +49,7 @@ $\tau$ 的函数类型，而~$\sigma \times \tau$ 表示对象对的类型，其
   $\Nat \to \sigma$ 型项。
 \item 如果~$s$ 是~$\tau \to \sigma$ 型项，$t$ 是~$\tau$ 型项，那么
   $s(t)$ 是~$\sigma$ 型项。
-\item 如果~$s$ 是~$\sigma$ 型项，$x$ 是~$\tau$ 型变量，那么
+\item 如果~$s$ 是~$\sigma$ 型项，$x$ 是~$\tau$ 型变元，那么
   $\lambd[x][s]$ 是~$\tau \to \sigma$ 型项。
 \item 如果~$s$ 是~$\sigma$ 型项，$t$ 是~$\tau$ 型项，那么
   $\tuple{s, t}$ 是~$\sigma \times \tau$ 型项。
@@ -78,10 +78,10 @@ f(x) = s
 20 世纪 30 年代提出的\emph{简单类型论}（simple theory of types）。
 
 与二阶逻辑一样，高阶类型语义也有不同版本可供选择。在完全版本中，
-$\sigma \to \tau$ 型变量在从~$\sigma$ 型对象到~$\tau$ 型对象的\emph{所有}
-函数组成的集合上取值。不出所料，这种语义太强，不可能有完备而有效的
+$\sigma \to \tau$ 型变元在从~$\sigma$ 型对象到~$\tau$ 型对象的\emph{所有}
+函数组成的集合上取值。不出所料，这种语义太强，不可能有完备而能行的
 !!{derivation}系统。不过，也可以考虑一种较弱语义：其中每种类型~$\tau$
-对应一个元素集~$T_\tau$，!!a{structure}还包含适用于函数应用、投影等操作。
+对应一个元素集~$T_\tau$，!!a{structure}还包含用于函数应用、投影等的相应运算。
 只要妥善处理细节，就能为上述各类!!{derivation}系统得到完备性定理。
 
 高阶类型逻辑很有吸引力，因为它提供了一种框架，使我们能以自然方式嵌入大量

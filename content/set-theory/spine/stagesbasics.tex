@@ -6,8 +6,8 @@
 \olsection{阶段的基本性质}
 
 为了显示 $V_\alpha$ 定义在基础上的重要性，下面给出它们的几个基本结果。
-先作一个定义：\footnote{“potent”没有通行术语；本文根据其性质译作“幂闭”。
-英文名称沿用 \citet{ButtonLT1} 的用法。}
+先作一个定义：\footnote{“幂闭”（potent）没有通行术语；这是 \citet{ButtonLT1}
+所用的名称。}
 \begin{defn}
 	集合 $A$ 是\emph{幂闭的}，当且仅当
 	$\forall x((\exists y\in A)x\subseteq y\lif x\in A)$。
@@ -30,19 +30,19 @@
 $\alpha=\emptyset$ 的情形显然。
 
 假设 $\alpha=\ordsucc{\beta}$。为证明 \olref{Valphacum}，若
-$\gamma\in\alpha$，则由归纳假设有
+$\gamma\in\alpha$，则由假设有
 $V_\gamma\subseteq V_\beta$，所以
 $V_\gamma\in\Pow{V_\beta}=V_\alpha$。为证明 \olref{Valphapotent}，
 假设 $A\subseteq B\in V_\alpha$；也就是说，
 $A\subseteq B\subseteq V_\beta$。于是 $A\subseteq V_\beta$，故
 $A\in V_\alpha$。为证明 \olref{Valphatrans}，注意若
 $x\in A\in V_\alpha$，则 $A\subseteq V_\beta$，所以 $x\in V_\beta$；
-由归纳假设，$V_\beta$ 是传递的，故 $x\subseteq V_\beta$，从而
+由假设，$V_\beta$ 是传递的，故 $x\subseteq V_\beta$，从而
 $x\in V_\alpha$。
 
 假设 $\alpha$ 是极限序数。为证明 \olref{Valphacum}，若
 $\gamma\in\alpha$，则
-$\gamma\in\ordsucc{\gamma}\in\alpha$；所以由归纳假设，
+$\gamma\in\ordsucc{\gamma}\in\alpha$；所以由假定，
 $V_\gamma\in V_{\ordsucc{\gamma}}$，进而
 $V_\gamma\in\bigcup_{\beta\in\alpha}V_\beta=V_\alpha$。为证明
 \olref{Valphatrans} 和 \olref{Valphapotent}，只须注意：传递集的并仍是

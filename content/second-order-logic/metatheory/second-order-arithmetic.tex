@@ -25,7 +25,7 @@
 & (!A(\Obj 0)\land\lforall[x][(!A(x)\lif !A(x'))])
   \lif\lforall[x][!A(x)].
 \end{align*}
-后者是一个“模式”，也就是生成算术语言中的无穷多个!!{sentence}，分别对应
+后者是一个“模式”，也就是一种样式，它生成算术语言中的无穷多个!!{sentence}，分别对应
 每个!!{formula}~$!A(x)$。我们称它为（一阶）
 \emph{归纳公理模式}。
 在\emph{二阶}皮亚诺算术（second-order Peano arithmetic）~$\Th{PA^2}$ 中，归纳可以由一个句子表达。
@@ -101,7 +101,7 @@ $\Th{PA^{2\dagger}}$ 中定义。
 为了说明~$\le$ 可定义，需要找出公式~$!A_\le(x,y)$，使
 $\Sat{N}{!A_\le(\num n,\num m)}$ 当且仅当~$n\le m$。考虑公式
 \[
-!B(x,Y)\ident Y(x)\land\lforall[y][(Y(y)\lif Y(y'))].
+!B(x,Y)\ident Y(x)\land\lforall[y][(Y(y)\lif Y(y'))]
 \]
 显然，集合~$Y\subseteq\Nat$ 满足~$!B(\num n,Y)$，当且仅当
 $\Setabs{m}{n\le m}\subseteq Y$，因此可以取

@@ -17,7 +17,7 @@
 \begin{proof}
 任何形如 $\eq[t][t]$ 的!!{formula}都有效，因为对每个!!{structure}~$\Struct M$，
 都有 $\Sat{M}{\eq[t][t]}$。（注意，我们假设项 $t$ 是闭项，即不含变元，
-所以变元指派无关紧要。）
+所以变元赋值无关紧要。）
 
 设一个!!{derivation}的最后一次推理是 \Elim{\eq}，即该!!{derivation}具有如下形式：
 \begin{prooftree}
@@ -34,7 +34,7 @@
 和 $\Gamma_2$ !!{derive}。要证明 $!A(t_2)$ 是 $\Gamma_1 \cup \Gamma_2$
 的后承。任取满足 $\Sat{M}{\Gamma_1 \cup \Gamma_2}$ 的!!{structure}~$\Struct{M}$。
 由归纳假设，$\Sat{M}{!A(t_1)}$ 且 $\Sat{M}{\eq[t_1][t_2]}$。因此
-$\Value{t_1}{M} = \Value{t_2}{M}$。任取变元指派 $s$，并令
+$\Value{t_1}{M} = \Value{t_2}{M}$。任取变元赋值 $s$，并令
 $m = \Value{t_1}{M} = \Value{t_2}{M}$。由
 \olref[fol][syn][ext]{prop:ext-formulas}，$\Sat{M}{!A(t_1)}[s]$ 当且仅当
 $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$，又当且仅当 $\Sat{M}{!A(t_2)}[s]$。

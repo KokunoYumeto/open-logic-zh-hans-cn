@@ -35,20 +35,20 @@
 
 为表达式赋予意义属于语义学的领域。命题逻辑语义学的核心概念是!!{valuation}
 中的满足。!!^{valuation}~$\pAssign{v}$ 给!!{propositional variable}赋予真值
-$\True$ 或 $\False$。任意!!{valuation}都确定真值 $\pValue{v}(!A)$，它对应于
-任意!!{formula}~$!A$。!!^{formula}在!!{valuation}~$\pAssign{v}$ 中得到满足，当且
+$\True$ 或 $\False$。任意!!{valuation}都为任意!!{formula}~$!A$ 确定一个真值
+$\pValue{v}(!A)$。!!^{formula}在!!{valuation}~$\pAssign{v}$ 中得到满足，当且
 仅当 $\pValue{v}(!A) = \True$；我们把它记作 $\pSat{v}{!A}$。这一关系也可以
-按~$!A$ 的结构归纳定义：利用各逻辑联结词（logical operator）的真值函数，例如用
+按~$!A$ 的结构归纳定义：利用各逻辑联结词的真值函数，例如用
 $!A \land !B$ 中 $!A$ 与~$!B$ 是否得到满足来定义合取式是否得到满足。
 
 以句子的满足关系 $\pSat{v}{!A}$ 为基础，我们进而可以定义重言式（tautology）、语义蕴涵（semantic entailment）和
 可满足性（satisfiability）这些基本语义概念。若一个!!^{formula}得到每个!!{valuation}满足，它就是
 重言式，记作 $\Entails !A$；也就是说，有 $\pValue{v}(!A) = \True$，其中
-~$\pAssign{v}$ 任意。若每个满足一组!!{formula}的!!{valuation}也都满足
-相应公式，就说该公式由这组公式语义蕴涵，记作 $\Gamma \Entails !A$；具体地，
-每个满足~$\Gamma$ 中全部!!{formula}的赋值也都满足~$!A$。若一组
-!!{formula}中的全部公式都由某个!!{valuation}同时满足，
-全部公式，这组!!{formula}就是可满足（satisfiable）的。由于!!{formula}由归纳定义给出，而
+~$\pAssign{v}$ 任意。若每个满足~$\Gamma$ 中全部!!{formula}的!!{valuation}
+也都满足~$!A$，就说 $!A$ 由这组!!{formula}语义蕴涵，记作
+$\Gamma \Entails !A$。若一组
+!!{formula}中的全部!!{formula}都由某个!!{valuation}同时满足，
+这组!!{formula}就是可满足（satisfiable）的。由于!!{formula}由归纳定义给出，而
 满足关系又按!!{formula}的结构归纳定义，我们便可以利用归纳法证明语义系统的
 性质，并建立上述语义概念之间的联系。
 

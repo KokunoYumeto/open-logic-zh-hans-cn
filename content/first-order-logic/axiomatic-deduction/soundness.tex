@@ -72,7 +72,7 @@ $\Gamma \cup \{!C\} \Entails !B(c)$。
 
 任取满足 $\Sat{M}{\Gamma \cup \{!C\}}$ 的!!{structure}~$\Struct{M}$。需要证明
 $\Sat{M}{\lforall[x][!B(x)]}$。由于 $\lforall[x][!B(x)]$ 是!!a{sentence}，这等价于
-对每个变量指派~$s$ 证明 $\Sat{M}{!B(x)}[s]$
+对每个变元赋值~$s$ 证明 $\Sat{M}{!B(x)}[s]$
 （\olref[syn][ass]{prop:sat-quant}）。由于 $\Gamma \cup \{!C\}$ 完全由句子组成，
 由 \olref[syn][ass]{defn:sat} 和 \olref[syn][ass]{defn:satisfaction}，对每个 $!D \in \Gamma$ 都有
 $\Sat{M}{!D}[s]$。令 $\Struct{M'}$ 除 $\Assign{c}{M'} = s(x)$ 外与
@@ -85,7 +85,7 @@ $\Sat{M'}{!B(c)}[s]$。由 \olref[syn][ext]{prop:ext-formulas}，
 $\Sat{M'}{!B(x)}[s]$ 当且仅当 $\Sat{M'}{!B(c)}[s]$（回忆 $!B(c)$ 正是
 $\Subst{!B(x)}{c}{x}$）。所以 $\Sat{M'}{!B(x)}[s]$。由于 $c$ 不出现在~$!B(x)$
 中，由 \olref[syn][ext]{prop:extensionality}，$\Sat{M}{!B(x)}[s]$。而 $s$ 是任意
-变量指派，故 $\Sat{M}{\lforall[x][!B(x)]}$。于是
+变元赋值，故 $\Sat{M}{\lforall[x][!B(x)]}$。于是
 $\Gamma \cup \{!C\} \Entails \lforall[x][!B(x)]$。再由
 \olref[syn][sem]{thm:sem-deduction}，
 $\Gamma \Entails !C \lif \lforall[x][!B(x)]$。

@@ -30,7 +30,7 @@
     \begin{align*}
       & \tuple{0, \Gn{!A}, n, k}, \\
       & \tuple{1, \Gn{\delta_1}, \Gn{!A}, n, k}, \\
-      & \tuple{2, \Gn{\delta_1}, \Gn{\delta_2}, \Gn{!A}, n, k}, \text{，或}\\
+      & \tuple{2, \Gn{\delta_1}, \Gn{\delta_2}, \Gn{!A}, n, k}, \text{ 或}\\
       & \tuple{3, \Gn{\delta_1}, \Gn{\delta_2}, \Gn{\delta_3}, \Gn{!A}, n,
         k}.
     \end{align*}
@@ -102,7 +102,7 @@ $\fn{LastRule}(d)=(d)_{(d)_0+3}$ 给出表示最后一步推理类型的数。�
   \begin{enumerate}
   \item 先证明~$\fn{Assum}(x,d,n)$ 是原始递归的。该关系在~$x$ 是哥德尔数
     为~$d$ 的!!{derivation}中带标签~$n$ 的一个假设之哥德尔数时成立。
-    这恰好等价于：哥德尔数为~$\tuple{0,x,n}$ 的!!{derivation}是~$d$ 的
+    如果下述情形成立，情况就是如此：哥德尔数为~$\tuple{0,x,n}$ 的!!{derivation}是~$d$ 的
     一个子!!{derivation}。请注意，这里的!!{derivation}编码（proof code）是
     \olref[cmp][rec][tre]{sec}所介绍树编码的特例；所以，原始递归函数
     $\fn{SubtreeSeq}(d)$ 给出~$d$ 的全部子!!{derivation}之哥德尔数序列
@@ -220,7 +220,7 @@ $\fn{LastRule}(d)=(d)_{(d)_0+3}$ 给出表示最后一步推理类型的数。�
 
 \begin{prop}
   \ollabel{prop:deriv}
-  关系~$\fn{Deriv}(d)$ 在且仅在~$d$ 是正确!!{derivation}~$\delta$ 的哥德尔数时
+  关系~$\fn{Deriv}(d)$ 当~$d$ 是正确!!{derivation}~$\delta$ 的哥德尔数时
   成立；该关系是原始递归的。
 \end{prop}
 
@@ -235,7 +235,7 @@ $\fn{LastRule}(d)=(d)_{(d)_0+3}$ 给出表示最后一步推理类型的数。�
 
 \begin{prop}
   \ollabel{prop:openassum}
-  关系~$\fn{OpenAssum}(z,d)$ 在且仅在~$z$ 是哥德尔数为~$d$ 的
+  关系~$\fn{OpenAssum}(z,d)$ 当~$z$ 是哥德尔数为~$d$ 的
   !!{derivation}~$\delta$ 中某个!!a{undischarged}假设~$!A$ 的哥德尔数时
   成立；该关系是原始递归的。
 \end{prop}

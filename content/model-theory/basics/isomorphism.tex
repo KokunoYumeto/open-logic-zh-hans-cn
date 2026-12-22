@@ -21,16 +21,16 @@
 \begin{defn}
 \ollabel{defn:elem-equiv} 
 给定同一!!{language}~$\Lang{L}$ 的两个!!{structure}~$\Struct{M}$ 和
-$\Struct M'$。若且唯若对~$\Lang{L}$ 的每个!!{sentence}~$!A$，
-$\Sat{M}{!A}$ 当且仅当 $\Sat{M'}{!A}$，称 $\Struct{M}$ 与 $\Struct M'$
-\emph{初等等价}，记作 $\Struct{M} \equiv \Struct M'$。
+$\Struct M'$。称 $\Struct{M}$ 与 $\Struct M'$ \emph{初等等价}，记作 $\Struct{M} \equiv \Struct M'$，
+当且仅当对~$\Lang{L}$ 的每个!!{sentence}~$!A$，
+$\Sat{M}{!A}$ 当且仅当 $\Sat{M'}{!A}$。
 \end{defn}
 
 \begin{defn}
 \ollabel{defn:isomorphism} 给定同一!!{language}~$\Lang L$ 的两个
-!!{structure}~$\Struct{M}$ 和 $\Struct M'$。若且唯若存在函数
-$h \colon \Domain{M} \to \Domain{M'}$ 满足下列条件，称 $\Struct{M}$
-与~$\Struct M'$ \emph{同构}，记作 $\Struct{M} \simeq \Struct M'$：
+!!{structure}~$\Struct{M}$ 和 $\Struct M'$。称 $\Struct{M}$ 与~$\Struct M'$ \emph{同构}，记作 $\Struct{M} \simeq \Struct M'$，
+当且仅当存在函数 $h \colon \Domain{M} \to \Domain{M'}$，
+满足下列条件：
 \begin{enumerate}
 \item $h$ 是!!{injective}的：若 $h(x) = h(y)$，则 $x = y$；
 \item $h$ 是!!{surjective}的：对每个 $y \in \Domain{M'}$，存在

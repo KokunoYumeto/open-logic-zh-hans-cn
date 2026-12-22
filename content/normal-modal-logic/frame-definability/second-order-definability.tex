@@ -88,7 +88,7 @@ $V(\Obj p_i)$。因此，$!A$ 在模态模型中的满足与~$\ST_x(!A)$ 在相�
 \end{proof}
 
 \begin{defn}
-  若在量词只对一元集合变量量化的二阶语言中存在!!a{sentence}~$!A$，且该语言
+  若在量词只对一元集合变元量化的二阶语言中存在!!a{sentence}~$!A$，且该语言
   只含一个二元!!{predicate}~$P$，使~$\mModel{F}=\tuple{W,R}\in\mClass{F}$
   当且仅当满足~$\Domain{M}=W$ 与~$\Assign{P}{M}=R$ 的!!{structure}
   $\Struct{M}$ 有~$\Sat{M}{!A}$，就称框架类~$\mClass{F}$
@@ -124,7 +124,7 @@ $\Sat{M}{\lforall[y][(\Atom{Q}{x,y}\lif\Atom{Q}{x,y})]
 
 再设~$\Sat{M}{\lforall[x][\Atom{Q}{x,x}]}$，并来证明
 $\Sat{M}{\lforall[X][\lforall[x][(\lforall[y][(\Atom{Q}{x,y}\lif
-        \Atom{X}{y})]\lif\Atom{X}{x})]]}$。任取赋值~$s$，并假设
+        \Atom{X}{y})]\lif\Atom{X}{x})]]}$。任取指派~$s$，并假设
 $\Sat{M}{\lforall[y][(\Atom{Q}{x,y}\lif\Atom{X}{y})]}[s]$。令~$s'$
 为~$s$ 的~$y$-变体，且~$s'(y)=s(x)$。于是
 $\Sat{M}{\Atom{Q}{x,y}\lif\Atom{X}{y}}[s']$，也就是
@@ -134,6 +134,6 @@ $\Sat{M}{\Atom{X}{x}}[s]$，这正是所需结论。
 
 由于某些可定义框架类并非一阶可定义，并非每个形如~$!A'$ 的一元二阶
 !!{sentence}都等价于一个一阶!!{sentence}。不存在判定哪些句子具有这种
-等价性的有效方法。
+等价性的能行方法。
 
 \end{document}

@@ -30,11 +30,10 @@
   $\fn{toChurch}(n_i)$ 得到各个相应 Church 数码的 Gödel 数，再把它们接在
   $\Gn{F}$ 后面，得到项~$F\num{n_1}\dots\num{n_k}$ 的 Gödel 数。随后对这个
   Gödel 数应用~$\fn{normalize}$。若~$f(n_1,\dots,n_k)$ 有定义，则
-  $F\num{n_1}\dots\num{n_k}$ 有范式，而且由定义该范式必为 Church 数码；
+  $F\num{n_1}\dots\num{n_k}$ 有范式（它必定是 Church 数码）；
   否则它没有范式，因而
   \[\fn{normalize}(\Gn{F\num{n_1}\dots\num{n_k}})\]
-  无定义。最后，仅在归一化成功后，才把~$\fn{fromChurch}$ 应用于所得范式的
-  Gödel 数。
+  无定义。最后，把~$\fn{fromChurch}$ 应用于归一化所得项的 Gödel 数。
 \end{proof}
 
 \end{document}

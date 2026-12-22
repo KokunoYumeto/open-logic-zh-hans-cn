@@ -157,7 +157,7 @@ $\Gamma \Entails !A$。
   由归纳假设，前提 $!A(a)$ 是!!{undischarged}假设 $\Gamma$ 的后承。任取满足
   $\Sat{M}{\Gamma}$ 的结构~$\Struct{M}$。要证明
   $\Sat{M}{\lforall[x][!A(x)]}$。由于 $\lforall[x][!A(x)]$ 是一个!!{sentence}，
-  这等价于证明对每个变元指派~$s$ 都有 $\Sat{M}{!A(x)}[s]$
+  这等价于证明对每个变元赋值~$s$ 都有 $\Sat{M}{!A(x)}[s]$
   （\olref[syn][ass]{prop:sat-quant}）。由于 $\Gamma$ 全由句子组成，依
   \olref[syn][sat]{defn:satisfaction}，对所有 $!B \in \Gamma$ 都有
   $\Sat{M}{!B}[s]$。令 $\Struct{M'}$ 除 $\Assign{a}{M'} = s(x)$ 外与

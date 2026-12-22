@@ -224,7 +224,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ 成立。
   两者都不成立：对所有 $!C \in \Gamma$，有 $\Sat{M}{!C}$，而对所有
   $!C \in \Delta$，有 $\Sat/{M}{!C}$。要证明 (a)，即
   $\Sat{M}{\lforall[x][!A(x)]}$。由 \olref[syn][ass]{prop:sat-quant}，只需
-  证明对所有变元指派~$s$ 都有 $\Sat{M}{!A(x)}[s]$。任取变元指派~$s$。考察
+  证明对所有变元赋值~$s$ 都有 $\Sat{M}{!A(x)}[s]$。任取变元赋值~$s$。考察
   !!{structure}~$\Struct{M'}$：它与~$\Struct{M}$ 完全相同，惟有
   $\Assign{a}{M'} = s(x)$。由 \olref[syn][ext]{cor:extensionality-sent}，因为
   $a$ 不出现在~$\Gamma$ 中，对任意 $!C \in \Gamma$ 都有 $\Sat{M'}{!C}$；对
@@ -234,7 +234,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ 成立。
   所以 $\varAssign{s}{s}{x}$，并且 $s(x) = \Value{a}{M'}[s]$。于是可以应用
   \olref[syn][ext]{prop:ext-formulas}，得到 $\Sat{M'}{!A(x)}[s]$。由于 $a$ 不
   出现在~$!A(x)$ 中，再由 \olref[syn][ext]{prop:extensionality}，得到
-  $\Sat{M}{!A(x)}[s]$。$s$ 是任取的，故已证明对所有变元指派都有
+  $\Sat{M}{!A(x)}[s]$。$s$ 是任取的，故已证明对所有变元赋值都有
   $\Sat{M}{!A(x)}[s]$。
 \item 最后一次推理是 \LeftR{\lexists}：留作习题。
 }{}

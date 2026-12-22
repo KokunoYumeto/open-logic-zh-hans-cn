@@ -40,7 +40,7 @@ $\Struct{N}$ 同构的模型。这样的结构称为\emph{非标准的}。有趣
 同构的!!{structure}）
 恰好由标准数词（standard numeral）~$\num{n}$ 的值穷尽，即
 \[
-\Domain{N} = \Setabs{\Value{\num{n}}{N}}{n \in \Nat},
+\Domain{N} = \Setabs{\Value{\num{n}}{N}}{n \in \Nat}
 \]
 而非标准模型（non-standard model）并非如此：若 $\Struct{M}$ 是非标准的，则至少存在一个
 $x \in \Domain{M}$，使得对每个~$n$ 都有
@@ -51,7 +51,7 @@ $x \neq \Value{\num{n}}{M}$。
 $\OCon[\Th{PA}]$ 为例，即 $\lnot
 \lexists[x][\OPrf[\Th{PA}](x, \gn{\lfalse})]$。由于 $\Th{PA}$
 既不证明 $\OCon[\Th{PA}]$，也不证明 $\lnot \OCon[\Th{PA}]$，二者中
-任何一个都可相容地加入~$\Th{PA}$。由于 $\Th{PA}$ 是一致的，
+任何一个都可一致地加入~$\Th{PA}$。由于 $\Th{PA}$ 是一致的，
 $\Sat{N}{\OCon[\Th{PA}]}$，从而
 $\Sat/{N}{\lnot \OCon[\Th{PA}]}$。所以 $\Struct{N}$
 \emph{不是} $\Th{PA} \cup \{\lnot \OCon[\Th{PA}]\}$ 的模型，

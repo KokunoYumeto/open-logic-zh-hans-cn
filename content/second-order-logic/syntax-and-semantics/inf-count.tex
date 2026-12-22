@@ -69,7 +69,7 @@ $M$ 是!!{enumerable}的。可以在二阶逻辑中表达~$z$ 和~$f$ 的存在�
 \fn{Count}\ident
 \lexists[z][\lexists[u][\lforall[X][((X(z)\land
   \lforall[x][(X(x)\lif X(u(x)))])\lif
-  \lforall[x][X(x)])]]].
+  \lforall[x][X(x)])]]]
 \]
 
 \begin{prop}
@@ -83,7 +83,7 @@ $f(m_k)=m_{k+1}$，并令~$s(z)=m_0$ 且~$s(u)=f$。下面证明
 \[
 \Sat{M}{\lforall[X][((X(z)\land
   \lforall[x][(X(x)\lif X(u(x)))])
-  \lif\lforall[x][X(x)])]}[s].
+  \lif\lforall[x][X(x)])]}[s]
 \]
 任取~$M\subseteq\Domain{M}$，并进一步假设
 $\Sat{M}{(X(z)\land\lforall[x][(X(x)\lif X(u(x)))])}[\Subst{s}{M}{X}]$。
@@ -101,19 +101,19 @@ $\Sat{M}{\fn{Count}}$。
 \[
 \Sat{M}{\lforall[X][((X(z)\land
   \lforall[x][(X(x)\lif X(u(x)))])
-  \lif\lforall[x][X(x)])]}[s].
+  \lif\lforall[x][X(x)])]}[s]
 \]
 令~$m=s(z)$、$f=s(u)$，并考虑~$M=\{m,f(m),f(f(m)),\dots\}$。
 按定义，$M$ 显然!!{enumerable}。由假设，
 \[
 \Sat{M}{(X(z)\land\lforall[x][(X(x)\lif X(u(x)))])
-  \lif\lforall[x][X(x)]}[\Subst{s}{M}{X}].
+  \lif\lforall[x][X(x)]}[\Subst{s}{M}{X}]
 \]
 又因为~$M\ni m=\Subst{s}{M}{X}(z)$，有
 $\Sat{M}{X(z)}[\Subst{s}{M}{X}]$；并且只要~$x\in M$ 就有
 $f(x)\in M$，所以~$\Sat{M}{\lforall[x][(X(x)\lif X(u(x)))]}[\Subst{s}{M}{X}]$。
 既然前件与条件式都得到满足，后件也必须得到满足：$\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{M}{X}]$。
-这意味着~$M=\Domain{M}$。由于~$M$ 按定义可列举，
+这意味着~$M=\Domain{M}$。由于~$M$ 按定义!!{enumerable}，
 $\Domain{M}$ 也!!{enumerable}。
 \end{proof}
 

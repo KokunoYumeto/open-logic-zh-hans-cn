@@ -52,7 +52,7 @@ $\oplus = \Assign{+}{M}, \otimes = \Assign{\times}{M} \colon
 
 现在，若~$h$ 是~$\Struct{N}$ 与~$\Struct{M}$ 之间的同构，则存在
 $n \in \Nat$，使得 $h(n) = \Assign{c}{M}$。取~$\Struct{N}$ 中满足
-$s(x) = n$ 的任意赋值~$s$。于是
+$s(x) = n$ 的任意指派~$s$。于是
 $\Sat{N}{\eq[\num{n}][x]}[s]$；根据 \olref[iso]{thm:isom} 的证明，还有
 $\Sat{M}{\eq[\num{n}][x]}[h \circ s]$，所以
 $\Assign{c}{M} = \mathbf{z}^{*\cdots *}$（其中~$*$ 迭代~$n$ 次）。但这不可能，因为由假设
@@ -75,11 +75,11 @@ $\Theory{N}$ 的!!{enumerable}非标准模型。
 \item $\Domain{M}$ 中没有元素在~$\prec$ 下小于自身：句子
   $\lforall[x][\lnot x < x]$ 在~$\Struct{N}$ 中为真，因而也在
   $\Struct{M}$ 中为真。
-\item 类似地可知，$\prec$ 是~$\Domain{M}$ 上的\emph{严格线性序}；也就是说，
+\item 类似地可知，$\prec$ 是~$\Domain{M}$ 上的\emph{线性序}；也就是说，
   它是~$\Domain{M}$ 上全的、反自反且传递的关系。
 \item 元素~$\mathbf{z}$ 是~$\Domain{M}$ 中按~$\prec$ 的最小元素。
 \item $\Domain{M}$ 的每个元素在~$\prec$ 下都小于它的~$*$-后继，而 $x^*$ 是
-  $\Domain{M}$ 中按~$\prec$ 严格大于~$x$ 的最小元素。
+  $\Domain{M}$ 中按~$\prec$ 大于~$x$ 的最小元素。
 \item $\Struct{M}$ 含有一个（关于~$\prec$ 的）初始段，它同构于~$\Nat$：
   $\mathbf{z}, \mathbf{z}^*, \mathbf{z}^{**}, \dots$。我们称它为
   $\Domain{M}$ 的\emph{标准部分}。$\Domain{M}$ 的其他元素都称为
@@ -182,7 +182,7 @@ $!A(x)$。对任意这样的~$!A$，考察句子~$!D$：
 现令~$\Struct{M}$ 为与~$\Struct{N}$ 初等等价的非标准模型。若
 $a \in \Domain{M}$ 非标准，任取大于~$a$ 的
 $b, c \in \Domain{M}$，并令~$b$ 是~$c$ 的直接前驱。则
-$\Domain{M}$ 上的序结构存在自同构~$h$，使得 $h(b)=c$（为什么？）。
+存在~$\Domain{M}$ 的自同构~$h$，使得 $h(b)=c$（为什么？）。
 因此，若~$b$ 满足~$!A$，则~$c$ 也如此（为什么？）。由此可知
 $!D$ 在~$\Struct{M}$ 中为真，因而也在~$\Struct{N}$ 中为真。但这就蕴涵
 由~$!A$ 定义的~$\Struct{N}$ 子集有限或余有限。）

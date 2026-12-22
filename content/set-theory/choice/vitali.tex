@@ -46,7 +46,7 @@ $\rho,\sigma,\tau\in\rotationsgroup$，
 $\comp{\rho}{(\comp{\sigma}{\tau})}=
 \comp{(\comp{\rho}{\sigma})}{\tau}$。
 
-这些绕同一中心的旋转还满足交换律：对任意
+复合满足交换律：对任意
 $\rho,\sigma\in\rotationsgroup$，
 $\comp{\rho}{\sigma}=\comp{\sigma}{\rho}$。
 \end{proof}
@@ -163,7 +163,7 @@ $\onesphere$ 划分为等价类，再用选择公理从每个等价类选取元�
 使用\emph{四}部分的结果归功于 \cite{Robinson1947}。近期证明见
 \citet[Theorem 5.2]{Wagon2016}。我们沿用 \citet[p.~3]{Weston2003} 的
 说法，把群的这些部分称为可被“移动”。}然后证明，$\Real^3$ 中绕原点的两个
-特定旋转生成一个抽象自由旋转群 $F$。\footnote{见
+特定旋转生成一个自由旋转群 $F$。\footnote{见
 \citet[Theorem 2.1]{Wagon2016}。}到这里尚未使用选择公理。
 现在把球面上的两点视为“相似的”，当且仅当可以通过~$F$ 中的旋转从一点得到
 另一点。然后\emph{使用选择公理}，从每个“相似”点等价类中恰选一点。像
@@ -172,7 +172,7 @@ $\onesphere$ 划分为等价类，再用选择公理从每个等价类选取元�
 
 \begin{thm}[豪斯多夫悖论（在 $\ZFC$ 中）]
 任意球面都能分解为有限多个部分；这些部分经过旋转和平移后，可以重新拼成
-该球面的两个互不相交的副本。
+该球的两个互不相交的副本。
 \end{thm}
 
 要得到完整的巴拿赫--塔斯基定理，还需要几个代数技巧，因为它不仅涉及球面，
@@ -198,7 +198,7 @@ $\onesphere$ 划分为等价类，再用选择公理从每个等价类选取元�
 仍需简述一些背景（但这\emph{只是}梗概；读者可查阅关于\emph{测度}的教材）。
 在集合 $X$ 上定义测度，是在 $X$ 的某个“$\sigma$-代数”上给每个集合 $E$
 指派数值 $\mu(E)\in\Real$。细节并不重要，只需知道 $\mu$ 必须满足可数可加
-性（countable additivity）：两两不交的可数族（countable family）之并的测度，等于各集合测度之和；即当各 $X_n$ 两两
+性（countable additivity）：两两不交的可数族之并的测度，等于各集合测度之和；即当各 $X_n$ 两两
 不交时，
 $\mu(\bigcup_{n<\omega}X_n)=\sum_{n<\omega}\mu(X_n)$。说某个集合
 “不可测”，是说无法合适地给它指派测度。现在再次使用

@@ -55,7 +55,7 @@ $\lexists[x][\lnot !A(x)] \lif \lnot \lforall[x][!A(x)]$ 的一个!!{derivation}
 \DischargeRule{\Intro{\lif}}{1}
 \UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
 \end{prooftree}
-现在已接近得到矛盾。最容易应用的是没有特征变元条件的 \Elim{\lforall}。
+看来现在已接近得到矛盾。最容易应用的是没有特征变元条件的 \Elim{\lforall}。
 由于可以用任意项代换全称量化的~$x$，继续使用~$a$ 最为合适，从而可以得到矛盾。
 \begin{prooftree}
 \AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
@@ -100,7 +100,7 @@ $\lexists[x][!C(x,b)]$ 的一个!!{derivation}。照例先把结论写在底端�
 \DischargeRule{\Elim{\lexists}}{1}
 \BinaryInfC{$\lexists[x][!C(x,b)]$}
 \end{prooftree}
-正在使用的两个假设都涉及~$!B$。此时应用 \Elim{\land} 分离出~$!B(a)$ 会有所帮助。
+正在使用的两个假设都涉及~$!B$。此时应用 \Elim{\land} 分离出~$!B(a)$ 可能会有所帮助。
 \begin{prooftree}
 \AxiomC{$\lexists[x][(!A(x) \land !B(x)])$}
 \AxiomC{$\Discharge{!A(a) 
