@@ -16,6 +16,8 @@
 \newcommand*{\OLPloadSansFont}{}
 \newcommand*{\OLPloadMainFont}{}
 \newcommand*{\OLPloadMathFont}{\usepackage{mathpazo}}
+% LuaLaTeX: the PDF version that pdfx needs, set before the class is loaded
+\RequirePackage{luatex85}
 \documentclass[screen]{../../../../sty/open-logic-book}
 \input{\olpath/locale/\ollangid/open-logic-fonts.tex}
 

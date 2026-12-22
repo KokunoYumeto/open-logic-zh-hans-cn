@@ -2,6 +2,8 @@
 
 % make a cover PDF for KDP Crown Quarto booksize.
 
+% LuaLaTeX: the PDF version that pdfx needs, set before the class is loaded
+\RequirePackage{luatex85}
 % Unicode fonts for the script of the translation, as in the SLC of this localization: math in
 % Palatino, text fonts from the locale's font file (loaded after \ollangid below)
 \newcommand*{\OLPloadCoverSansFont}{}
@@ -23,7 +25,7 @@
 \input{il-metadata.tex}
 
 % the width of the spine: the number of pages of the print version
-\IfFileExists{il-print-zh.pdf}{\edef\olpages{\number\XeTeXpdfpagecount "il-print-zh.pdf" }}{\PackageError{OpenLogic}{Typeset il-print.tex first}{}}
+\IfFileExists{il-print-zh.pdf}{\saveimageresource{il-print-zh.pdf}\edef\olpages{\the\lastsavedimageresourcepages}}{\PackageError{OpenLogic}{Typeset il-print.tex first}{}}
 \expandafter\setOLPpagenumber\expandafter{\olpages}
 
 \definecolor{OLPcolor}{RGB}{237, 27, 47}

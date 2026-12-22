@@ -16,7 +16,7 @@
 
 ## 编译
 
-本仓库采用 OpenLogic 本地化版本的目录结构（[LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)）：把它克隆为 OpenLogic 仓库中的 `locale/zh`。需要较新的 TeX 发行版，包括 XeLaTeX、xeCJK 与 latexmk。`latexmkrc` 选定 XeLaTeX，并在 PDF 文件名中加上 `-zh`。中文字体使用 Noto Serif CJK SC 与 Noto Sans CJK SC；若未安装，则使用 TeX 发行版自带的 Fandol 字体。
+本仓库采用 OpenLogic 本地化版本的目录结构（[LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)）：把它克隆为 OpenLogic 仓库中的 `locale/zh`。需要较新的 TeX 发行版，包括 LuaLaTeX、LuaTeX-ja 与 latexmk。`latexmkrc` 选定 LuaLaTeX，并在 PDF 文件名中加上 `-zh`。中文字体使用 Noto Serif CJK SC 与 Noto Sans CJK SC；若未安装，则使用 TeX 发行版自带的 Fandol 字体。
 
 ```sh
 git clone https://github.com/OpenLogicProject/OpenLogic
@@ -33,7 +33,7 @@ latexmk -r ../../../latexmkrc completeness
 
 最后两行单独编译一章。节与部分的编译方法相同。
 
-*In English:* this repository has the layout of an OpenLogic localization. Clone it as `locale/zh` of an OpenLogic checkout and run `latexmk` (XeLaTeX) as above, on the complete text or on any section, chapter or part. It compiles with the version of OpenLogic that uses `cleveref` and with the one that uses `zref-clever`. Corrections are welcome as pull requests to the files in `content/`, or as remarks on a term (“X should be translated as Y”) in an issue.
+*In English:* this repository has the layout of an OpenLogic localization. Clone it as `locale/zh` of an OpenLogic checkout and run `latexmk` (LuaLaTeX) as above, on the complete text or on any section, chapter or part. It compiles with the version of OpenLogic that uses `cleveref` and with the one that uses `zref-clever`. Corrections are welcome as pull requests to the files in `content/`, or as remarks on a term (“X should be translated as Y”) in an issue.
 
 ## 更正
 

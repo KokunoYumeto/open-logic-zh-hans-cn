@@ -3,6 +3,8 @@
 % driver file spt-print.tex to produce the Sequents, Proofs, Types textbook
 % with same type block as in screen version.
 
+% LuaLaTeX: the PDF version that pdfx needs, set before the class is loaded
+\RequirePackage{luatex85}
 % Unicode fonts for the script of the translation, as in the SLC of this localization: math in
 % Palatino, text fonts from the locale's font file (loaded after \ollangid below)
 \newcommand*{\OLPloadCoverSansFont}{}
@@ -10,7 +12,7 @@
 \newcommand*{\OLPloadMainFont}{}
 \newcommand*{\OLPloadMathFont}{\usepackage{mathpazo}}
 
-% \pdfminorversion=3 (pdfTeX and LuaLaTeX only)
+\pdfminorversion=3
 \documentclass[print]{../../../../sty/open-logic-book}
 
 %\usepackage[nonumberlist,toc,style=index]{glossaries}

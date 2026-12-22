@@ -23,7 +23,7 @@ _[Open Logic Text](https://github.com/OpenLogicProject/OpenLogic/)_ 及其
 - 将简体中文译本克隆到该副本的 `locale/zh`。
 - 在 `locale/zh/textbooks/boxes-and-diamonds/` 中运行
   `latexmk -r ../../latexmkrc bd-screen.tex`，或直接运行 `make`。需要较新的
-  TeX 发行版，包括 XeLaTeX、xeCJK 与 latexmk。
+  TeX 发行版，包括 LuaLaTeX、LuaTeX-ja 与 latexmk。
 
 使用 git：
 ```

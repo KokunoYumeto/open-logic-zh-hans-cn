@@ -3,7 +3,9 @@
 % driver file slc-print.tex to produce the Sets, Logic, Computation
 % textbook for printing on KDPs's quarto stock.
 
-% \pdfminorversion=3 (pdfTeX only)
+% LuaLaTeX: the PDF version that pdfx needs, set before the class is loaded
+\RequirePackage{luatex85}
+\pdfminorversion=3
 % For the localization: OpenLogic is four levels up, and the language of
 % the translation is set before the class is loaded
 \newcommand*{\olpath}{../../../..}

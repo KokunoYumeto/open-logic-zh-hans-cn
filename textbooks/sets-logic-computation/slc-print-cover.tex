@@ -14,6 +14,8 @@
 \newcommand*{\OLPloadSansFont}{}
 \newcommand*{\OLPloadMainFont}{}
 \newcommand*{\OLPloadMathFont}{\usepackage{mathpazo}}
+% LuaLaTeX: the PDF version that pdfx needs, set before the class is loaded
+\RequirePackage{luatex85}
 \documentclass[cover]{../../../../sty/open-logic-book}
 \input{\olpath/locale/\ollangid/open-logic-fonts.tex}
 
@@ -24,7 +26,7 @@
 \input{slc-metadata.tex}
 
 % the width of the spine: the number of pages of the print version
-\IfFileExists{slc-print-zh.pdf}{\edef\olpages{\number\XeTeXpdfpagecount "slc-print-zh.pdf" }}{\PackageError{OpenLogic}{Typeset slc-print.tex first}{}}
+\IfFileExists{slc-print-zh.pdf}{\saveimageresource{slc-print-zh.pdf}\edef\olpages{\the\lastsavedimageresourcepages}}{\PackageError{OpenLogic}{Typeset slc-print.tex first}{}}
 \expandafter\setOLPpagenumber\expandafter{\olpages}
 
 \definecolor{OLPcolor}{RGB}{248,154,14}

@@ -1,5 +1,5 @@
 # latexmk 的设置，用于完整版、教材以及各部分、章、节
-$pdf_mode = 5;
+$pdf_mode = 4;
 
 # 在 PDF 文件名中加上语言代码：open-logic-complete-zh.pdf
 $jobname = '%A-zh';
