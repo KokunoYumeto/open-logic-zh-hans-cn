@@ -346,3 +346,6 @@
     \expandafter\edef\csname\olp@part\endcsname{\noexpand\olp@imprint{%
       \expandafter\noexpand\csname olp@full@\olp@part\endcsname}}}}
 \makeatother
+
+% 术语表每个条目的末尾用中文句号：glossaries 宏包默认加英文句点（与孟加拉语本 open-logic-locale.sty 中的做法相同）
+\AtBeginDocument{\ifdefined\glspostdescription\renewcommand*{\glspostdescription}{。}\fi}
