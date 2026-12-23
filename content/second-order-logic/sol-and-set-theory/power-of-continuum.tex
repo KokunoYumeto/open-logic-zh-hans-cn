@@ -54,7 +54,7 @@ $\Pow{X}$。这当且仅当：对每个~$Z \subseteq X$，都有某个~$x \in Y$
   \fn{Pow}(Y, R, X) \ident \\
   \lforall[Z][(Z \subseteq X \lif \lexists[x][(Y(x) \land
     \fn{Codes}(x, R, Z))])] \land {} \\ \lforall[x][(Y(x) \lif
-  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)]]
+  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)])]
 \end{multline*}
 表达~$s(Y)$ 借助~$s(R)$ 编码~$s(X)$ 的幂集；也就是说，$s(Y)$ 的元素
 借助~$s(R)$ 编码的恰好是~$s(X)$ 的全部子集。
@@ -82,7 +82,7 @@ $X$ 的幂集的任意关系的定义域到~$X$ 本身，不存在!!{injective}�
 !!{denumerable}集合的基数（即~$\aleph_0$）。$\Pow{\Nat}$ 的大小称为
 “连续统的势”（power of the continuum），因为它与实数直线~$\Real$ 上点的集合等势。如果!!{domain}大到
 足以编码一个!!a{denumerable}集合的幂集，就可以说，某集合与任一个
-编码大小为~$\aleph_0$ 的集合~$X$ 之幂集的集合~$Y$ 等势，从而表达它具有连续统
+编码大小为~$\aleph_0$ 的集合~$X$ 之幂集、且其中没有两个!!{element}编码同一集合的集合~$Y$ 等势，从而表达它具有连续统
 大小。（若论域不够大，也就是它不含任何与~$\Real$ 等势的子集，那么也不可能有
 关系编码~$\Pow{X}$。）
 \end{explain}
@@ -103,16 +103,16 @@ $X$ 的幂集的任意关系的定义域到~$X$ 本身，不存在!!{injective}�
   $\fn{Pow}(Y, R, X)$ 表达~$s(Y)$ 借助~$s(R)$ 编码~$s(X)$ 的幂集，而
   $\fn{Aleph}_0(X)$ 表明它是可数的。所以~$s(Y)$ 至少与连续统一样大，
   但它也可能更大（若~$s(Y)$ 的多个元素编码~$X$ 的同一子集）。最后一个合取项
-  排除了这种可能：它要求，由~$s(R)$ 确定的~$s(Y)$ 之元素与~$s(Z)$ 之子集
+  排除了这种可能：它要求，由~$s(R)$ 确定的~$s(Y)$ 之元素与~$s(X)$ 之子集
   之间的对应是!!{injective}的。
 \end{proof}
 
 \begin{prop}
 $\cardeq{\Domain{M}}{\Real}$ 当且仅当
 \begin{multline*}
-  \Sat{M}{\lexists[X][\lexists[Y][\lexists[R][(\fn{Aleph}_0(X) \land \fn{Pow}(Y, R, X) \land \\
-          \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lforall[y][(Y(y) \lif \lexists[x][\eq[y][u(x)]])])])]]]}.
-\end{multline*}
+  \Sat{M}{\lexists[Y][(\fn{Cont}(Y) \land {} \\
+          \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land \lforall[x][Y(u(x))])])]}.
+        \end{multline*}
 \end{prop}
 
 \begin{explain}

@@ -19,9 +19,9 @@
 \begin{prop}
 公式 $\fn{Inf}(X) \ident$
 \begin{multline*}
-\lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif 
+\lexists[u][(\lforall[x][(X(x) \lif X(u(x)))] \land {} \\\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif
       \eq[x][y])]] \land {} \\\lexists[y][(X(y) \land \lforall[x][(X(x)
-      \lif \eq/[y][u(x)])]])]
+      \lif \eq/[y][u(x)])])])]
 \end{multline*}
 相对于变元赋值~$s$ 得到满足，当且仅当~$s(X)$ 无限。
 \end{prop}
@@ -29,9 +29,10 @@
 \begin{prop}
 公式 $\fn{Count}(X) \ident$
 \begin{multline*}
-\lexists[z][\lexists[u][(X(z) \land 
+\lforall[x][\lnot X(x)] \lor {} \\
+\lexists[z][\lexists[u][(X(z) \land
     \lforall[x][(X(x) \lif X(u(x)))] \land {} \\ \lforall[Y][((Y(z) \land
-      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X = Y])]])
+      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X \subseteq Y)])]]
 \end{multline*}
 相对于变元赋值~$s$ 得到满足，当且仅当~$s(X)$ !!{enumerable}。
 \end{prop}
@@ -42,9 +43,11 @@
 记作~$\aleph_0$，读作“aleph-nought”或“aleph-zero”。下一个无限大小是
 $\aleph_1$，即集合在不是可数（即大小为~$\aleph_0$）的情况下能够具有的最小大小。
 可以把“$X$ 的大小为~$\aleph_0$”定义为~$\fn{Aleph}_0(X)\liff\fn{Inf}(X)\land\fn{Count}(X)$。
-$X$ 的大小为~$\aleph_1$，当且仅当它的所有子集都是有限的或大小为~$\aleph_0$，
-但它本身的大小不是~$\aleph_0$。因此，我们可以用公式
-$\fn{Aleph_1}(X)\ident\lforall[Y][(Y\subseteq X\lif(\lnot\fn{Inf}(Y)\lor\fn{Aleph}_0(Y)))]\land\lnot\fn{Aleph}_0(X)$
+$X$ 的大小为~$\aleph_1$，当且仅当它是无限的，大小不是~$\aleph_0$，
+并且它的每个不与它等势的子集都是有限的或大小为~$\aleph_0$。因此，我们可以用公式
+$\fn{Aleph_1}(X) \ident \fn{Inf}(X) \land \lnot\fn{Aleph}_0(X) \land
+\lforall[Y][((Y \subseteq X \land \lnot\cardeq{X}{Y}) \lif
+  (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))]$
 来表达这一点。大小为~$\aleph_2$ 可以类似地定义，依此类推。
 
 还有一个大小特别重要，即所谓连续统的基数（cardinality of the continuum）。它是~$\Pow{\Nat}$ 的大小，

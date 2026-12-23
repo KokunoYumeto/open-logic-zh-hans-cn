@@ -62,7 +62,7 @@ $x$-变体，记作~$\varAssign{s'}{s}{x}$。（二阶变元~$X$ 或~$u$ 的
 若~$s$ 是!!a{variable}赋值，其所对应的!!a{structure}为~$\Struct M$，且
 $m\in\Domain{M}$，则赋值~$\Subst{s}{m}{x}$ 是如下!!{variable}赋值：
 \[
-\Subst{s}{m}{y}=
+\Subst{s}{m}{x}(y)=
 \begin{cases}
 m & \text{若 }y\ident x,\\
 s(y) & \text{否则。}
@@ -72,20 +72,20 @@ s(y) & \text{否则。}
 $M\subseteq\Domain{M}^n$，则~$\Subst{s}{M}{X}$ 是如下
 !!{variable}赋值：
 \[
-\Subst{s}{M}{y}=
+\Subst{s}{M}{X}(Y)=
 \begin{cases}
-M & \text{若 }y\ident X,\\
-s(y) & \text{否则。}
+M & \text{若 }Y\ident X,\\
+s(Y) & \text{否则。}
 \end{cases}
 \]
 若~$u$ 是~$n$ 元函数!!{variable}，且
 $f\colon\Domain{M}^n\to\Domain{M}$，则~$\Subst{s}{f}{u}$ 是如下
 !!{variable}赋值：
 \[
-\Subst{s}{f}{y}=
+\Subst{s}{f}{u}(v)=
 \begin{cases}
-f & \text{若 }y\ident u,\\
-s(y) & \text{否则。}
+f & \text{若 }v\ident u,\\
+s(v) & \text{否则。}
 \end{cases}
 \]
 每种情形中的~$y$ 都可以是任意一阶或二阶!!{variable}。
@@ -127,7 +127,7 @@ $\lforall[z][(\Atom{X}{z}\liff\lnot\Atom{Y}{z})]$。它不含二阶量词，
 却含有二阶!!{variable}~$X$ 和~$Y$，这里二者均理解为一元。相应的一阶
 !!{sentence}
 $\lforall[z][(\Atom{P}{z}\liff\lnot\Atom{R}{z})]$
-断言：凡落在~$P$ 的解释之下的对象都不落在~$R$ 的解释之下，反之亦然。在
+断言：每个对象落在~$P$ 的解释之下，当且仅当它不落在~$R$ 的解释之下。在
 !!a{structure}中，!!a{predicate}~$P$ 的解释由~$\Assign{P}{M}$ 给出；
 但对于~$X$ 和~$Y$ 这样的二阶!!{variable}，解释不是由!!{structure}本身给出，
 而是由!!a{variable}赋值给出。由于这个二阶!!{formula}不是
@@ -136,7 +136,7 @@ $\lforall[z][(\Atom{P}{z}\liff\lnot\Atom{R}{z})]$
 它是否得到满足。
 
 $\Sat{M}{\lforall[z][(\Atom{X}{z}\liff\lnot\Atom{Y}{z})]}[s]$
-每当~$s(X)$ 的!!{element}都不是~$s(Y)$ 的!!{element}、反之亦然时成立，也就是当且仅当
+当且仅当每个对象恰好属于~$s(X)$ 与~$s(Y)$ 之一，也就是当且仅当
 $s(Y)=\Domain{M}\setminus s(X)$。例如，取
 $\Domain{M}=\{1,2,3\}$。由于这里不涉及任何!!{predicate}、
 !!{function}或!!{constant}，$\Struct{M}$ 只有论域是相关的。若
@@ -194,7 +194,8 @@ $\Sat{M}{!A\lif\lforall[X][\lforall[y][X(y)]]}$ 当且仅当~$\Sat{M}{\lnot !A}$
 \begin{prob}
 证明在二阶逻辑中，$\lforall$ 与~$\lif$ 可以定义其他联结词：
 \begin{enumerate}
-\item 证明在二阶逻辑中，$!A\land !B$ 等价于~$\lforall[X][(!A\lif(!B\lif\lforall[x][X(x)])\lif\lforall[x][X(x)])]$。
+\item 证明在二阶逻辑中，$!A\land !B$ 等价于~$\lforall[X][((!A\lif(!B\lif\lforall[x][X(x)]))\lif\lforall[x][X(x)])]$，
+  其中一元关系变元~$X$ 不在~$!A$ 或~$!B$ 中自由出现。
 \item 找出一个只使用~$\lforall$ 与~$\lif$、且等价于
   $!A\lor !B$ 的二阶公式。
 \end{enumerate}

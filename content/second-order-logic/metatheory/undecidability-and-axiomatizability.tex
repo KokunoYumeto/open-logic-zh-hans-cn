@@ -30,11 +30,12 @@
 $\Sat{N}{!A}$ 当且仅当~$\Th{PA^2}\Entails !A$。令~$!P$ 为
 $\Th{PA^2}$ 九条公理的合取。于是
 $\Th{PA^2}\Entails !A$ 当且仅当
-$\Entails !P\lif !A$，也就是
+$\Entails !P\lif !A$，也就是对每个!!{structure}~$\Struct{M}$ 都有
 $\Sat{M}{!P\lif !A}$。
 现在考虑!!{sentence}
 $\lforall[z][\lforall[u][\lforall[u'][\lforall[u''][\lforall[L][(!P'\lif !A')]]]]]$，
-它通过把~$\Obj{0}$ 替换为~$z$，把~$\prime$ 替换为一元函数变元~$u$，
+它通过先重命名约束变元，使~$z$、$u$、$u'$、$u''$ 和~$L$ 不出现在~$!P$
+或~$!A$ 中，然后把~$\Obj{0}$ 替换为~$z$，把~$\prime$ 替换为一元函数变元~$u$，
 分别把~$+$ 与~$\times$ 替换为二元函数变元~$u'$ 与~$u''$，
 再把~$<$ 替换为二元关系变元~$L$，并对这些变元全称量化而得到。
 它是纯二阶逻辑的有效句子，当且仅当原句有效，当且仅当
