@@ -31,8 +31,7 @@ $\pheight{\pi''}\le\pheight{\pi}$）且 (b)~$\pi'$（以及 $\pi''$）中
 
 \begin{proof}
 考察
-\zcref{pt:seq:inv:lem:G3c-invert,pt:seq:inv:lem:invert-quant} 的证明。该证明对
-~$\pheight{\pi}$ 作归纳。在基础情形中，我们只把一个公理换成另一个公理，所以
+\zcref{pt:seq:inv:lem:G3c-invert,pt:seq:inv:lem:invert-quant} 的证明。该证明对~$\pheight{\pi}$ 作归纳。在基础情形中，我们只把一个公理换成另一个公理，所以
 条件 (a) 和~(b) 显然成立。如果~$\pi$ 的最后一条规则就是~$R$，那么它的直接
 子!!{proof}正是所需的!!{proof}~$\pi_i$，且 (a) 和~(b) 都成立。在其余情形中，
 我们对~$\pi$ 的各直接子!!{proof}，也就是通向最后一次推理~$R$ 各前提的那些对象，
@@ -138,8 +137,7 @@ operator}分类讨论。在每种
   $\Gamma \Sequent \Delta, \lnot !B$ 和
   $\lnot !B, \Gamma \Sequent \Delta$ 结束。由
   \olref{lem:inv-G3c-cut}，分别存在 $!B, \Gamma \Sequent
-  \Delta$ 和 $\Gamma \Sequent \Delta, !B$ 的!!{proof}~$\pi_1'$ 与
-  ~$\pi_2'$。!!{proof}~$\pi'$ 为：
+  \Delta$ 和 $\Gamma \Sequent \Delta, !B$ 的!!{proof}~$\pi_1'$ 与~$\pi_2'$。!!{proof}~$\pi'$ 为：
   \[
   \AxiomC{}
   \RightLabel{$\pi_2'$}
@@ -158,8 +156,7 @@ operator}分类讨论。在每种
   $\Gamma \Sequent \Delta, !B, !C$ 的!!a{proof}~$\pi_1'$。由
   \olref{lem:inv-G3c-cut}（对~$\pi_2$ 应用 \LeftR{\lor} 的可逆性），存在
   $!B, \Gamma \Sequent \Delta$ 的!!a{proof}~$\pi_2'$，以及
-  $!C, \Gamma \Sequent \Delta$ 的!!a{proof}~$\pi_2''$。再对
-  ~$\pi_2''$ 应用 \olref[seq][adm]{prop:weak-G3c-adm}，还可得到
+  $!C, \Gamma \Sequent \Delta$ 的!!a{proof}~$\pi_2''$。再对~$\pi_2''$ 应用 \olref[seq][adm]{prop:weak-G3c-adm}，还可得到
   $!C, \Gamma \Sequent \Delta, !B$ 的!!a{proof}~$\pi_2'''$。
   !!{proof}~$\pi'$ 为：
   \[
@@ -186,8 +183,7 @@ operator}分类讨论。在每种
   $!B, \Gamma \Sequent \Delta, !C$ 的!!a{proof}~$\pi_1'$。由
   \olref{lem:inv-G3c-cut}（对~$\pi_2$ 应用 \LeftR{\lif} 的可逆性），存在
   $\Gamma \Sequent \Delta, !B$ 的!!a{proof}~$\pi_2'$，以及
-  $!C, \Gamma \Sequent \Delta$ 的!!a{proof}~$\pi_2''$。再对
-  ~$\pi_2''$ 应用 \olref[seq][adm]{prop:weak-G3c-adm}，还可得到
+  $!C, \Gamma \Sequent \Delta$ 的!!a{proof}~$\pi_2''$。再对~$\pi_2''$ 应用 \olref[seq][adm]{prop:weak-G3c-adm}，还可得到
   $!C, !B, \Gamma \Sequent \Delta$ 的!!a{proof}~$\pi_2'''$。
   !!{proof}~$\pi'$ 为：
   \[
@@ -254,12 +250,10 @@ operator}分类讨论。在每种
   \DisplayProof
   \]
   并在它下方的每个相继式左侧添加~$\Gamma$、右侧添加~$\Delta$。重复这一过程，
-  直到所有前提中带有已标记 $!B(t)$ 的 \LeftR{\lforall}“推理”都被以某个
-  ~$!B(t)$ 为切割公式的 \CutCS{} 推理取代。所得!!{proof}的终相继式
+  直到所有前提中带有已标记 $!B(t)$ 的 \LeftR{\lforall}“推理”都被以某个~$!B(t)$ 为切割公式的 \CutCS{} 推理取代。所得!!{proof}的终相继式
   （此时它确已是正确的!!a{proof}）形如
   $\Gamma, \dots, \Gamma \Sequent \Delta, \dots, \Delta$。应用收缩的
-  可容许性，把它变成 $\Gamma \Sequent \Delta$ 的!!a{proof}，并用它替换
-  ~$\pi$。这样，我们把一次以 $\lforall[x][!B(x)]$ 为切割公式的切割，
+  可容许性，把它变成 $\Gamma \Sequent \Delta$ 的!!a{proof}，并用它替换~$\pi$。这样，我们把一次以 $\lforall[x][!B(x)]$ 为切割公式的切割，
   换成了（可能有许多次）以 $!B(t)$ 为切割公式的切割，而后者的秩都更
   小。$\pi_1$ 或 $\pi_2$ 中原本已有的任何切割仍然存在，但它们的秩也都更小。
 \end{enumerate}

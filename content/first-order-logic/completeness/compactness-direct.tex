@@ -14,8 +14,7 @@
 
 利用完备性定理证明中的同一思想，可以不借助完备性定理而直接证明紧致性
 定理。在完备性定理的证明中，我们从!!{sentence}一致集~$\Gamma$ 出发，
-将其扩张为一致、\iftag{FOL}{饱和且}{}!!{complete}的!!{sentence}集
-~$\Gamma^*$，再证明在由 $\Gamma^*$ 构造的
+将其扩张为一致、\iftag{FOL}{饱和且}{}!!{complete}的!!{sentence}集~$\Gamma^*$，再证明在由 $\Gamma^*$ 构造的
 \iftag{FOL}{项模型~$\Struct{M(\Gamma^*)}$}{!!{valuation}~$\pAssign{v(\Gamma^*)}$}
 中，$\Gamma$ 的所有!!{sentence}均为真，故 $\Gamma$ 可满足。
 
@@ -68,8 +67,7 @@ $\Gamma_n \cup \{!D_n\}$ 也有限可满足。）
 \begin{prop}\ollabel{prop:fsat-instances}
 设 $\Gamma$ 完备、有限可满足且饱和。
 \begin{tagenumerate}{prvEx,prvAll}
-\tagitem{prvEx}{$\lexists[x][!A(x)] \in \Gamma$ 当且仅当至少存在一个闭项
-  ~$t$，使 $!A(t) \in \Gamma$。}{}
+\tagitem{prvEx}{$\lexists[x][!A(x)] \in \Gamma$ 当且仅当至少存在一个闭项~$t$，使 $!A(t) \in \Gamma$。}{}
 \tagitem{prvAll}{$\lforall[x][!A(x)] \in \Gamma$ 当且仅当对所有闭项~$t$，
   都有 $!A(t) \in \Gamma$。}{}
 \end{tagenumerate}

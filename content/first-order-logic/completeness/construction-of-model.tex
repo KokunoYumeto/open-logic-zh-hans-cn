@@ -19,8 +19,7 @@
   的定义很简单：取~$\Lang{L'}$ 的闭项集为论域。把每个!!{constant}解释为
   它自身，并且更一般地保证对每个闭项~$t$，都有
   $\Value{t}{M(\Gamma^*)} = t$。为!!{predicate}指定外延，使一个原子
-  !!{sentence}在 $\Struct{M(\Gamma^*)}$ 中为真，当且仅当它属于
-  ~$\Gamma^*$。这样显然会使~$\Gamma^*$ 中所有原子!!{sentence}在
+  !!{sentence}在 $\Struct{M(\Gamma^*)}$ 中为真，当且仅当它属于~$\Gamma^*$。这样显然会使~$\Gamma^*$ 中所有原子!!{sentence}在
   $\Struct{M(\Gamma^*)}$ 中为真。只要出发时的 $\Gamma^*$ 一致、完备且
   饱和，其余句子也都会为真。}{现在可以定义一个使所有
   $!A \in \Gamma$ 为真的!!{valuation}。先应用林登鲍姆引理（Lindenbaum's lemma），得到完备一致集
@@ -96,8 +95,7 @@
     !!{sentence}~$\lforall[x][!A(x)]$ 的所有实例~$!A(t)$ 为真，却不使
     $\lforall[x][!A(x)]$ 本身为真。}{} 原因是一般而言，$\Domain{M}$ 中
   未必每个!!{element}都是某个闭项的值（$\Struct{M}$ 未必被闭项覆盖）。
-  这正是满足关系要通过变元赋值来定义的原因。但对项模型
-  ~$\Struct{M(\Gamma^*)}$ 而言无此必要，因为它被闭项覆盖。下一命题给出
+  这正是满足关系要通过变元赋值来定义的原因。但对项模型~$\Struct{M(\Gamma^*)}$ 而言无此必要，因为它被闭项覆盖。下一命题给出
   这一事实。
 \end{explain}
 
@@ -116,8 +114,7 @@
 \begin{tagenumerate}{prvEx,prvAll}
 \tagitem{prvEx}{%
   \iftag{probEx}{留作习题。}{由 \olref[syn][ass]{prop:sat-quant}，
-    $\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ 当且仅当至少存在一个变元赋值
-    ~$s$，使 $\Sat{M(\Gamma^*)}{!A(x)}[s]$。由于
+    $\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ 当且仅当至少存在一个变元赋值~$s$，使 $\Sat{M(\Gamma^*)}{!A(x)}[s]$。由于
     $\Domain{M(\Gamma^*)}$ 由~$\Lang{L}$ 的闭项组成，此条件又当且仅当
     至少存在一个闭项~$t$，使 $s(x)=t$ 且
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$。由
@@ -132,8 +129,7 @@
     $\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ 当且仅当对每个变元赋值~$s$，
     都有 $\Sat{M(\Gamma^*)}{!A(x)}[s]$。回忆
     $\Domain{M(\Gamma^*)}$ 由~$\Lang{L}$ 的闭项组成；因此对每个闭项~$t$，
-    $s(x)=t$ 就是这样一个变元赋值，而对任一变元赋值，$s(x)$ 都是某个闭项
-    ~$t$。由 \olref[fol][syn][ext]{prop:ext-formulas}，当 $s(x)=t$ 时，
+    $s(x)=t$ 就是这样一个变元赋值，而对任一变元赋值，$s(x)$ 都是某个闭项~$t$。由 \olref[fol][syn][ext]{prop:ext-formulas}，当 $s(x)=t$ 时，
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$ 当且仅当
     $\Sat{M(\Gamma^*)}{!A(t)}[s]$。再由
     \olref[fol][syn][ass]{prop:sentence-sat-true}，因 $!A(t)$ 是句子，

@@ -20,12 +20,10 @@ $\Gamma \Proves !A \lif !B$。
 
 归纳基的证明与~\olref[ded]{thm:deduction-thm} 的证明相同。
 
-在归纳步骤中，再设从 $\Gamma \cup \{!A\}$ 出发的 $!B$ 的!!{derivation}以一步
-~$!B$ 结束，该步由某条推理规则得到论证。若这条规则是肯定前件式，就按
+在归纳步骤中，再设从 $\Gamma \cup \{!A\}$ 出发的 $!B$ 的!!{derivation}以一步~$!B$ 结束，该步由某条推理规则得到论证。若这条规则是肯定前件式，就按
 \olref[ded]{thm:deduction-thm} 的证明处理。若规则是 \QR，则
 $!B \ident !C \lif \lforall[x][!D(x)]$，并且形如 $!C \lif !D(a)$ 的
-!!a{formula}已在!!{derivation}的前面出现，其中 $a$ 不出现在~$!C$、$!A$ 或
-~$\Gamma$ 中。因此有
+!!a{formula}已在!!{derivation}的前面出现，其中 $a$ 不出现在~$!C$、$!A$ 或~$\Gamma$ 中。因此有
 \begin{align*}
   \Gamma \cup \{!A\} & \Proves !C \lif !D(a),\\
   \intertext{归纳假设适用，即有}

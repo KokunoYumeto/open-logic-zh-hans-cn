@@ -48,8 +48,7 @@ $\Theta \Sequent \Xi$，则 $\Theta \Sequent \Xi$ 有效。
 \end{thm}
 
 \begin{proof}
-令 $\pi$ 为 $\Theta \Sequent \Xi$ 的一项!!{derivation}。对~$\pi$ 中推理的次数
-~$n$ 作归纳。
+令 $\pi$ 为 $\Theta \Sequent \Xi$ 的一项!!{derivation}。对~$\pi$ 中推理的次数~$n$ 作归纳。
 
 若推理次数为~$0$，则 $\pi$ 只含一个初始相继式。每个初始相继式
 $!A \Sequent !A$ 显然有效，因为对每个\iftag{FOL}{$\Struct M$}
@@ -187,8 +186,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ 成立。
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}是任取的，
   $\Theta \Sequent \Xi$ 有效。
   \iftag{FOL}{%
-\item 最后一次推理是 \LeftR{\lforall}。此时存在!!{formula}~$!A(x)$ 和闭项
-  ~ $t$，使 $\pi$ 结束于
+\item 最后一次推理是 \LeftR{\lforall}。此时存在!!{formula}~$!A(x)$ 和闭项~ $t$，使 $\pi$ 结束于
   \begin{prooftree}
     \AxiomC{}
     \Deduce$!A(t), \Gamma \fCenter \Delta$

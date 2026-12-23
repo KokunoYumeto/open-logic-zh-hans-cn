@@ -29,8 +29,7 @@ $\pi$ 的\emph{切割秩}是 $\cutrank{\pi} = \depth{!A}$。
 \end{defn}
 
 \begin{lem}\ollabel{lem:cut-adm-G3c}
-\CutCS{} 规则在~\Log{G3c} 中是可容许的。换言之，如果 $\pi$ 是一个以唯一一次
-~\CutCS{} 结束、除此以外只使用~$\Log{G3c}$ 规则的!!a{proof}，那么同一终相继式
+\CutCS{} 规则在~\Log{G3c} 中是可容许的。换言之，如果 $\pi$ 是一个以唯一一次~\CutCS{} 结束、除此以外只使用~$\Log{G3c}$ 规则的!!a{proof}，那么同一终相继式
 在~\Log{G3c} 中有一个!!a{proof}~$\pi'$。
 \end{lem}
 
@@ -60,8 +59,7 @@ $\Gamma \Sequent \Delta$ 都必为公理（这里不需要归纳假设）。
 在归纳步骤中，假设 $\cheight{\pi} > 0$ 或
 $\cutrank{\pi} > 0$（或二者都成立）。可以使用如下归纳假设：对于任何
 以唯一一次~\CutCS{} 结束的!!a{proof}，只要其切割秩
-$= \cutrank{\pi}$ 而切割!!{height} $< \cheight{\pi}$，或者其切割秩
-~$< \cutrank{\pi}$，就可以消去最后一次~\CutCS{}。当
+$= \cutrank{\pi}$ 而切割!!{height} $< \cheight{\pi}$，或者其切割秩~$< \cutrank{\pi}$，就可以消去最后一次~\CutCS{}。当
 $\cheight{\pi} = 0$ 时，两个前提都是公理，由情形~A 和~B 覆盖；
 当 $\cheight{\pi} > 0$ 时，由情形 C--D 覆盖。
 
@@ -71,8 +69,7 @@ $\cheight{\pi} = 0$ 时，两个前提都是公理，由情形~A 和~B 覆盖；
 \olref[seq][ex]{prop:G3c-axioms} 可知，它在不使用 \CutCS{} 的
 \Log{G3c} 中有一个!!a{proof}~$\pi'$。这覆盖了归纳基础的情形~(a)：
 如果在公理 $\Gamma \Sequent \Delta, !A$ 或
-$!A, \Gamma \Sequent \Delta$ 中，$!A$ 不是主公式，那么必有另一个原子公式
-~$!B$ 同时出现在 $\Gamma$ 和~$\Delta$ 中。它也覆盖如下归纳步骤：某个前提
+$!A, \Gamma \Sequent \Delta$ 中，$!A$ 不是主公式，那么必有另一个原子公式~$!B$ 同时出现在 $\Gamma$ 和~$\Delta$ 中。它也覆盖如下归纳步骤：某个前提
 是公理，且其中的~$!A$ 不是主公式（即使另一个前提是某条规则的结论）。
 
 \paragraph{情形 B：} 两个前提都是公理，而且 $!A$ 是主公式，因而是原子公式。
@@ -89,8 +86,7 @@ $\Gamma \Sequent \Delta$ 是公理。这覆盖了归纳基础的情形~(b)。
 \paragraph{情形 A：} 切割的一个前提是形如
 $!C, \Gamma' \Sequent \Delta', !C$ 的公理，其中~$!C$ 为原子公式。
 若~$!C$ 不是切割!!{formula}~$!A$，那么 $!C$ 必同时出现在 $\Gamma$
-和~$\Delta$ 中。此时 $\Gamma \Sequent \Delta$ 是公理，可以把它取作
-~$\pi'$。若 $!C \ident !A$ 是切割!!{formula}，则要么左前提是公理，
+和~$\Delta$ 中。此时 $\Gamma \Sequent \Delta$ 是公理，可以把它取作~$\pi'$。若 $!C \ident !A$ 是切割!!{formula}，则要么左前提是公理，
 此时 $!A \in \Gamma$ 且 $\Gamma = \Gamma', !A$；要么右前提是公理，
 此时 $!A \in \Delta$ 且 $\Delta = \Delta', !A$。在第一种情形中，
 $\pi_2$ 是 $!A, !A, \Gamma' \Sequent \Delta$ 的!!a{proof}，由
@@ -101,16 +97,13 @@ $\Gamma \Sequent \Delta', !A, !A$ 的!!a{proof}，由
 \RightR{\Contraction} 的可容许性也可得到
 $\Gamma \Sequent \Delta$ 的!!a{proof}。
 
-\paragraph{情形 B：} 一个前提是形如
-~$\lfalse, \Gamma' \Sequent \Delta'$ 的公理。若左前提是这样的公理，则
+\paragraph{情形 B：} 一个前提是形如~$\lfalse, \Gamma' \Sequent \Delta'$ 的公理。若左前提是这样的公理，则
 $\lfalse \in \Gamma$，所以 $\Gamma \Sequent \Delta$ 也是公理。若右前提
 是这样的公理，则要么 $\lfalse \in \Gamma$（此时
 $\Gamma \Sequent \Delta$ 仍是公理），要么 $!A \ident \lfalse$。
 在后一种情形中，$\pi_1$ 是
 $\Gamma \Sequent \Delta, \lfalse$ 的!!a{proof}。从~$\pi_1$
-中每个相继式的后件删去一份~$\lfalse$，即可把它变成
-~$\Gamma \Sequent \Delta$ 的!!a{proof}。（习题：对
-~$\pheight{\pi_1}$ 作归纳，验证这一点。）
+中每个相继式的后件删去一份~$\lfalse$，即可把它变成~$\Gamma \Sequent \Delta$ 的!!a{proof}。（习题：对~$\pheight{\pi_1}$ 作归纳，验证这一点。）
 
 现在假设情形~A 和情形~B 均不适用。在其余情形中，
 $\cheight{\pi} > 0$，也就是说，至少一个前提是某次推理的结论。
@@ -170,9 +163,7 @@ $\pi_1$ 和 $\pi_2$ 中至少有一个以单前提规则~$R$ 结束，而且 $!A
 在该规则中不是主公式。共有 18 种情形，取决于~$!A$ 是在 \CutCS{}
 的左前提还是右前提中不是主公式，以及~$R$ 是九条单前提规则中的哪一条
 （\LeftR{\lnot}、\RightR{\lnot}、\RightR{\lor}、\LeftR{\land}、
-\RightR{\lif} 以及四条量词规则）。这里只考察两个例子：$!A$ 在
-~$\pi_2$ 的最后一次推理中不是主公式，而该推理分别以
-~$\RightR{\lif}$ 或 \LeftR{\lexists} 结束。其余情形类似，留作习题。
+\RightR{\lif} 以及四条量词规则）。这里只考察两个例子：$!A$ 在~$\pi_2$ 的最后一次推理中不是主公式，而该推理分别以~$\RightR{\lif}$ 或 \LeftR{\lexists} 结束。其余情形类似，留作习题。
 
 设 $\pi$ 的末尾为：
 \[
@@ -319,8 +310,7 @@ $!B \land !C$）。
 
 归纳假设给出 \Log{G3c} 中的!!{proof}~$\pi_5$ 和~$\pi_6$，其终相继式
 分别为 $\Gamma \fCenter \Delta', !B \land !C, !B$ 和
-$\Gamma \fCenter \Delta', !B \land !C, !C$。用规则
-~$\RightR{\land}$ 把它们组合成
+$\Gamma \fCenter \Delta', !B \land !C, !C$。用规则~$\RightR{\land}$ 把它们组合成
 $\Gamma \Sequent \Delta', !B \land !C, !B \land !C$ 的!!a{proof}：
 \[
 \AxiomC{}
@@ -519,15 +509,11 @@ $\Gamma \fCenter \Delta$ 的 \Log{G3c}-!!{proof}~$\pi'$。
 $!B(t), \Gamma \fCenter \Delta$ 的!!a{proof}~$\pi_2''$。
 
 !!{proof}~$\pi_1'$ 的终相继式是
-$\Gamma \Sequent \Delta, !B(c)$，其中~$c$ 是一次
-~$\RightR{\lforall}$ 推理的特征变元。因此，$c$ 不出现在
-~$!B(x)$、$\Gamma$ 或~$\Delta$ 中。假设!!{proof}~$\pi$ 是正则的，
+$\Gamma \Sequent \Delta, !B(c)$，其中~$c$ 是一次~$\RightR{\lforall}$ 推理的特征变元。因此，$c$ 不出现在~$!B(x)$、$\Gamma$ 或~$\Delta$ 中。假设!!{proof}~$\pi$ 是正则的，
 所以~$c$ 只作为紧随其后的那次~$\RightR{\lforall}$ 推理的特征变元，
-并且只出现在它上方；也就是说，它只出现在~$\pi_1'$ 中，而且不是
-~$\pi_1'$ 内某次推理的特征变元。由于 $c$ 不出现在~$\pi_2$ 中，
+并且只出现在它上方；也就是说，它只出现在~$\pi_1'$ 中，而且不是~$\pi_1'$ 内某次推理的特征变元。由于 $c$ 不出现在~$\pi_2$ 中，
 它不可能出现在~$t$ 中。由
-\olref[seq][qua]{lem:subst-regular}，!!{proof}
-~$\Subst{\pi_1'}{t}{c}$ 是
+\olref[seq][qua]{lem:subst-regular}，!!{proof}~$\Subst{\pi_1'}{t}{c}$ 是
 $\Gamma \Sequent \Delta, !B(t)$ 的!!a{proof}。现在对下列!!{proof}
 应用归纳假设：
 \[
@@ -549,15 +535,13 @@ $\Gamma \Sequent \Delta, !B(t)$ 的!!a{proof}。现在对下列!!{proof}
 
 \begin{prob}
 验证 \olref{lem:cut-adm-G3c} 证明中情形~D 的如下子情形：
-$!A$ 在~$\pi_1$ 的最后一次推理中不是主公式，而该推理以
-~$\LeftR{\lif}$ 结束。（注意：本习题的一部分是明确陈述需要证明什么，
+$!A$ 在~$\pi_1$ 的最后一次推理中不是主公式，而该推理以~$\LeftR{\lif}$ 结束。（注意：本习题的一部分是明确陈述需要证明什么，
 也就是在这种情形下~$\pi$ 具有什么形式。）
 \end{prob}
 
 \begin{prob}
 验证 \olref{lem:cut-adm-G3c} 证明中情形~D 的如下子情形：
-$!A$ 在~$\pi_1$ 的最后一次推理中不是主公式，而该推理以
-~$\LeftR{\lforall}$ 结束。
+$!A$ 在~$\pi_1$ 的最后一次推理中不是主公式，而该推理以~$\LeftR{\lforall}$ 结束。
 \end{prob}
 
 \begin{prob}

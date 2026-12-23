@@ -59,8 +59,7 @@
   \RightLabel{\RightR{\lexists}}
   \UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!A]$
 \end{prooftree}
-注意，$t$ 可能已经出现在~$!A$ 中；例如，$!A$ 可以是
-~$\Atom{\Obj P}{t,x}$。因此，从~$\Gamma \Sequent \Delta,
+注意，$t$ 可能已经出现在~$!A$ 中；例如，$!A$ 可以是~$\Atom{\Obj P}{t,x}$。因此，从~$\Gamma \Sequent \Delta,
 \Atom{\Obj P}{t,t}$ 推出 $\Gamma \Sequent \Delta,
 \lexists[x][\Atom{\Obj P}{t,x}]$，是对~\RightR{\lexists} 的正确应用：可以用
 受约束的!!{variable}~$x$ “替换”前提中~$t$ 的一个或多个出现，而不必替换全部
@@ -72,8 +71,7 @@ $\Gamma \Sequent \Delta, \lforall[x][\Atom{\Obj P}{a,x}]$。
 
 \begin{explain}
 在 \RightR{\lexists} 和 \LeftR{\lforall} 中，对项~$t$ 没有限制。另一方面，在
-\LeftR{\lexists} 和 \RightR{\lforall} 规则中，特征变元条件要求!!{constant}
-~$a$ 不得出现在上方相继式中~$!A(a)$ 之外的任何位置。这是保证系统可靠所必需
+\LeftR{\lexists} 和 \RightR{\lforall} 规则中，特征变元条件要求!!{constant}~$a$ 不得出现在上方相继式中~$!A(a)$ 之外的任何位置。这是保证系统可靠所必需
 的；也就是说，系统只能!!{derive}有效的相继式。若没有这个条件，就会允许：
 \begin{prooftree}
   \Axiom$!A(a) \fCenter !A(a)$

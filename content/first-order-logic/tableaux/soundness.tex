@@ -102,24 +102,20 @@ $\sFmla{S}{!A} \in \Gamma$ 为规则所应用的!!{signed formula}。若规则�
 
 \iftag{FOL}{%
 \item 对 $\sFmla{\True}{\lforall[x][!B(x)]} \in \Gamma$ 应用
-  $\TRule{\True}{\lforall}$ 扩展该分支。由此在分支上得到新的!!{signed formula}
-  ~$\sFmla{\True}{!A(t)}$。设 $\Sat{M}{\Gamma}$，特别有
+  $\TRule{\True}{\lforall}$ 扩展该分支。由此在分支上得到新的!!{signed formula}~$\sFmla{\True}{!A(t)}$。设 $\Sat{M}{\Gamma}$，特别有
   $\Sat{M}{\lforall[x][!A(x)]}$。由
   \olref[syn][sem]{prop:quant-terms}，$\Sat{M}{!A(t)}$。所以 $\Struct{M}$ 满足
   $\sFmla{\True}{!A(t)}$。
 
 \item 对 $\sFmla{\False}{\lforall[x][!B(x)]} \in \Gamma$ 应用
-  $\TRule{\False}{\lforall}$ 扩展该分支。由此得到新的!!{signed formula}
-  ~$\sFmla{\False}{!A(a)}$，其中 $a$ 是不出现在~$\Gamma$ 中的!!{constant}。
+  $\TRule{\False}{\lforall}$ 扩展该分支。由此得到新的!!{signed formula}~$\sFmla{\False}{!A(a)}$，其中 $a$ 是不出现在~$\Gamma$ 中的!!{constant}。
   由于 $\Gamma$ 可满足，存在 $\Struct{M}$，使 $\Sat{M}{\Gamma}$；特别有
   $\Sat/{M}{\lforall[x][!B(x)]}$。需要证明
-  $\Gamma \cup \{\sFmla{\False}{!A(a)}\}$ 可满足。为此如下定义合适的
-  ~ $\Struct{M'}$。
+  $\Gamma \cup \{\sFmla{\False}{!A(a)}\}$ 可满足。为此如下定义合适的~ $\Struct{M'}$。
 
   由 \olref[syn][ass]{prop:sat-quant}，$\Sat/{M}{\lforall[x][!B(x)]}$
   当且仅当对某个 $s$ 有 $\Sat/{M}{!B(x)}[s]$。令 $\Struct{M'}$ 除
-  $\Assign{a}{M'} = s(x)$ 外与 $\Struct{M}$ 完全相同。由于 $a$ 不出现在
-  ~ $\Gamma$ 中，由 \olref[syn][ext]{cor:extensionality-sent}，对任意
+  $\Assign{a}{M'} = s(x)$ 外与 $\Struct{M}$ 完全相同。由于 $a$ 不出现在~ $\Gamma$ 中，由 \olref[syn][ext]{cor:extensionality-sent}，对任意
   $\sFmla{\True}{!C} \in \Gamma$ 都有 $\Sat{M'}{!C}$，而对任意
   $\sFmla{\False}{!C} \in \Gamma$ 都有 $\Sat/{M'}{!C}$。
 

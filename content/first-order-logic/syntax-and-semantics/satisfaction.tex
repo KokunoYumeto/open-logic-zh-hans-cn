@@ -28,8 +28,7 @@
 \end{explain}
 
 \begin{defn}[变元赋值]
-!!{structure}~$\Struct{M}$ 的\emph{变元赋值}~$s$ 是把每个!!{variable}映到
-~$\Domain M$ 中一个!!{element}的函数，即 $s\colon \Var \to \Domain M$。
+!!{structure}~$\Struct{M}$ 的\emph{变元赋值}~$s$ 是把每个!!{variable}映到~$\Domain M$ 中一个!!{element}的函数，即 $s\colon \Var \to \Domain M$。
 \end{defn}
 
 \begin{explain}
@@ -57,8 +56,7 @@
 
 \begin{defn}[$x$-变体]
 设 $s$ 是!!{structure}~$\Struct M$ 的!!{variable}赋值。若~$\Struct M$ 的
-!!{variable}赋值~$s'$ 至多只在对~$x$ 的指派上与~$s$ 不同，则称它为
-~$s$ 的\emph{$x$-变体}。若 $s'$ 是~$s$ 的 $x$-变体，记作
+!!{variable}赋值~$s'$ 至多只在对~$x$ 的指派上与~$s$ 不同，则称它为~$s$ 的\emph{$x$-变体}。若 $s'$ 是~$s$ 的 $x$-变体，记作
 $\varAssign{s'}{s}{x}$。
 \end{defn}
 
@@ -82,8 +80,7 @@ $\varAssign{s'}{s}{x}$。
 
 \begin{defn}[满足]
 \ollabel{defn:satisfaction}
-!!{formula}~$!A$ 在!!{structure}~$\Struct M$ 中相对于!!{variable}赋值
-~$s$ 的\emph{满足}，记作 $\Sat{M}{!A}[s]$，递归定义如下。（我们用
+!!{formula}~$!A$ 在!!{structure}~$\Struct M$ 中相对于!!{variable}赋值~$s$ 的\emph{满足}，记作 $\Sat{M}{!A}[s]$，递归定义如下。（我们用
 $\Sat/{M}{!A}[s]$ 表示“$\Sat{M}{!A}[s]$ 不成立”。）
 \begin{enumerate}
 \tagitem{prvFalse}{%
@@ -162,8 +159,7 @@ $f$ 是二元!!{function}，$R$ 是二元!!{predicate}。考虑如下定义的
 \item $\Assign{f}{M}(x, y) = x+y$（若 $x+y \le 3$），否则 $= 3$。
 \item $\Assign{R}{M} = \{\tuple{1, 1}, \tuple{1, 2}, \tuple{2, 3}, \tuple{2, 4}\}$
 \end{enumerate}
-函数 $s(x) = 1$ 把 $1 \in \Domain{M}$ 指派给每个!!{variable}；它是
-~$\Struct{M}$ 的一个变元赋值。
+函数 $s(x) = 1$ 把 $1 \in \Domain{M}$ 指派给每个!!{variable}；它是~$\Struct{M}$ 的一个变元赋值。
 
 于是
 \begin{align*}
@@ -181,15 +177,13 @@ $f$ 是二元!!{function}，$R$ 是二元!!{predicate}。考虑如下定义的
 \end{align*}
 
 原子!!{formula}~$R(t_1, t_2)$ 得到满足，当且仅当其自变量值组成的序对，
-即 $\tuple{\Value{t_1}{M}[s], \Value{t_2}{M}[s]}$，是
-~$\Assign{R}{M}$ 的!!{element}。例如，$\Sat{M}{R(b,f(a,b))}[s]$ 成立，
+即 $\tuple{\Value{t_1}{M}[s], \Value{t_2}{M}[s]}$，是~$\Assign{R}{M}$ 的!!{element}。例如，$\Sat{M}{R(b,f(a,b))}[s]$ 成立，
 因为 $\tuple{\Value{b}{M}, \Value{f(a,b)}{M}} =
 \tuple{2, 3} \in \Assign{R}{M}$；但 $\Sat/{M}{R(x, f(a,b))}[s]$，
 因为 $\tuple{1, 3} \notin \Assign{R}{M}$。
 
 要判断一个非原子公式~$!A$ 是否得到满足，就应用归纳定义中对应于其
-主联结词的子句。例如，$R(a, a) \lif (R(b, x) \lor R(x, b))$ 的主联结词是
-~$\lif$，并且
+主联结词的子句。例如，$R(a, a) \lif (R(b, x) \lor R(x, b))$ 的主联结词是~$\lif$，并且
 \begin{align*}
   & \Sat{M}{R(a, a) \lif (R(b, x) \lor R(x, b))}[s] \text{ 当且仅当 }\\
   & \qquad
@@ -212,8 +206,7 @@ $f$ 是二元!!{function}，$R$ 是二元!!{predicate}。考虑如下定义的
   s_4 & = \Subst{s}{4}{x}.
 \end{align*}
 例如，$s_2(x) = 2$，并且对于~$x$ 以外的所有变元~$y$，都有
-$s_2(y) = s(y) = 1$。由于 $\Domain{M} = \{1, 2, 3, 4\}$，这些就是
-~$\Struct{M}$ 中~$s$ 的全部 $x$-变体。特别要注意 $s_1 = s$（$s$ 始终是
+$s_2(y) = s(y) = 1$。由于 $\Domain{M} = \{1, 2, 3, 4\}$，这些就是~$\Struct{M}$ 中~$s$ 的全部 $x$-变体。特别要注意 $s_1 = s$（$s$ 始终是
 自身的 $x$-变体）。
 
 \iftag{prvEx}{要判断存在量化!!{formula}~$\lexists[x][!A(x)]$ 是否得到满足，
@@ -353,8 +346,7 @@ $s'$，使 $\Sat{M}{!B(x)}[s']$。
 
 \iftag{defAll}{%
 \begin{prop}\ollabel{prop:sat-all}
-$\Sat{M}{\lforall[x][!B(x)]}[s]$ 当且仅当对~$s$ 的每个 $x$-变体
-~$s'$，都有 $\Sat{M}{!B(x)}[s']$。
+$\Sat{M}{\lforall[x][!B(x)]}[s]$ 当且仅当对~$s$ 的每个 $x$-变体~$s'$，都有 $\Sat{M}{!B(x)}[s']$。
 \end{prop}
 
 \begin{proof}

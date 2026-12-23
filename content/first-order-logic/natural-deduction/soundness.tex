@@ -105,8 +105,7 @@ $\Gamma \Entails !A$。
   因而 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$。（从~$!B$ 推出
   $!A \lor !B$ 的情形类似。）
   
-\item 最后一次推理是 \Intro{\lif}。$!A \lif !B$ 从一个假设为~$!A$、结论为
-  ~$!B$ 的子推导推出，即：
+\item 最后一次推理是 \Intro{\lif}。$!A \lif !B$ 从一个假设为~$!A$、结论为~$!B$ 的子推导推出，即：
   \begin{prooftree}
     \AxiomC{$\Gamma, \Discharge{!A}{n}$}
     \RightLabel{$\delta_1$}
@@ -167,8 +166,7 @@ $\Gamma \Entails !A$。
   !!{sentence}，依 \olref[syn][ass]{prop:sentence-sat-true} 有
   $\Sat{M'}{!A(a)}[s]$。依 \olref[syn][ext]{prop:ext-formulas}，
   $\Sat{M'}{!A(x)}[s]$ 当且仅当 $\Sat{M'}{!A(a)}$（回忆 $!A(a)$ 就是
-  $\Subst{!A(x)}{a}{x}$）。故 $\Sat{M'}{!A(x)}[s]$。由于 $a$ 不出现在
-  ~$!A(x)$ 中，依 \olref[syn][ext]{prop:extensionality} 有
+  $\Subst{!A(x)}{a}{x}$）。故 $\Sat{M'}{!A(x)}[s]$。由于 $a$ 不出现在~$!A(x)$ 中，依 \olref[syn][ext]{prop:extensionality} 有
   $\Sat{M}{!A(x)}[s]$。而 $s$ 是任取的，所以
   $\Sat{M}{\lforall[x][!A(x)]}$。
   
