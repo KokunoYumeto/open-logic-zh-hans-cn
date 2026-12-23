@@ -34,7 +34,9 @@
 \end{defish}
 
 在上述规则中，$t$、$t_1$ 和 $t_2$ 都是闭项。\Intro{\eq} 规则允许我们在没有
-任何假设的情况下直接!!{derive}任意形如 $\eq[t][t]$ 的等式陈述。
+任何假设的情况下直接!!{derive}任意形如 $\eq[t][t]$ 的等式陈述。因此，在含有~$\eq$ 的!!{derivation}中，最顶端的!!{sentence}也可以
+具有~$\eq[t][t]$ 的形式，由 \Intro{\eq} 得到论证。此时它不是假设，不必属于~$\Gamma$，
+也不必被!!{discharge}。
 
 \begin{ex}
 若 $s$ 和 $t$ 是闭项，则 $!A(s), \eq[s][t] \Proves !A(t)$：

@@ -34,7 +34,7 @@ $\lexists[x][\lnot !A(x)] \lif \lnot \lforall[x][!A(x)]$.
 ]
 \end{oltableau}
 下一步处理第~$2$ 行，使用 $\TRule{\True}{\lexists}$。这需要一个新的
-!!{constant}；由于目前还没有出现!!{constant}，可以任选一个，比如~$a$。
+!!{constant}；任何不出现在~$!A(x)$ 中的!!{constant}都可以，比如~$a$。
 \begin{oltableau}
 [\sFmla{\False}{\lexists[x][\lnot \formula{A}(x)]\lif \lnot
     \lforall[x][\formula{A}(x)]}, just=\TAss, checked
@@ -204,7 +204,7 @@ $\TRule{\True}{\lforall}$，就必须决定用哪个项~$t$ 代换~$x$。这些�
 \begin{ex}
 我们为下列集合构造一棵!!{tableau}：
 \[
-\sFmla{\True}{\lforall[x][!A(x)]}, \sFmla{\True}{\lforall[x][!A(x)] 
+\sFmla{\True}{\lforall[x][!A(x)]}, \sFmla{\True}{\lforall[x][!A(x)]
   \lif \lexists[y][!B(y)]}, \sFmla{\True}{\lnot\lexists[y][!B(y)]}.
 \]
 照例写出这些假设：
@@ -265,7 +265,7 @@ $\TRule{\True}{\lforall}$，就必须决定用哪个项~$t$ 代换~$x$。这些�
     ]
   ]
 \end{oltableau}
-为了闭合分支，必须使用第 $1$、$3$ 行的!!{signed formula}。相应规则
+为了闭合分支，必须使用第 $1$、$4$ 行的!!{signed formula}。相应规则
 （\TRule{\True}{\lforall} 和 \TRule{\False}{\lexists}）不受特征变元条件约束，
 所以可以自由选取合适的项。本例中分别选 $b$ 和~$c$。
 \begin{oltableau}

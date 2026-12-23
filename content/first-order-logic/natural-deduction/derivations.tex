@@ -25,10 +25,10 @@
 \begin{enumerate}
 \item 树最顶端的!!{sentence}或者属于 $\Gamma$，或者由树中的某次推理!!{discharged}。
 \item 树最底端的!!{sentence}是~$!A$。
-\item 树中除最底端的句子~$!A$ 之外的每个!!{sentence}，都是某条推理规则一次正确应用的
-  前提，且该规则的结论紧接在该!!{sentence}下方。
+\item 树中除最顶端的!!{sentence}之外的每个!!{sentence}，都是某条推理规则一次正确应用的
+  结论，且该规则的前提是树中紧接在它上方的那些!!{sentence}。
 \end{enumerate}
-于是称 $!A$ 为该!!{derivation}的\emph{结论}，称 $\Gamma$ 为其!!{undischarged}假设。
+于是称 $!A$ 为该!!{derivation}的\emph{结论}，并称其!!{undischarged}假设都属于 $\Gamma$。
 
 若存在从~$\Gamma$ 出发得到 $!A$ 的!!{derivation}，就称 $!A$ 可从~$\Gamma$
 \emph{!!{derivable}}；用符号写作 $\Gamma \Proves !A$。若存在一个得到~$!A$ 的

@@ -21,14 +21,15 @@
 
 \begin{proof}
 存在有限集 $\Gamma_0 = \{!B_1, \dots, !B_n\}$ 和 $\Gamma_1
-  =\{!C_1, \dots, !C_n\} \subseteq \Gamma$，使得
+  =\{!C_1, \dots, !C_m\} \subseteq \Gamma$，使得
   \begin{align*}
     \{\sFmla{\False}{!A}, &
     \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \\
     \{\sFmla{\True}{!A}, &
     \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_m}\}
   \end{align*}
-  都有闭合!!{tableau}。对 $!A$ 使用 \Cut{} 规则，可以把二者合并成一棵闭合
+  都有闭合!!{tableau}。\iftag{FOL}{与 \olref[ptn]{prop:transitivity} 的证明一样，我们可以假定：在其中任一棵里用作特征变元的
+  !!{constant}都不出现在另一棵的假设中。}{}对 $!A$ 使用 \Cut{} 规则，可以把二者合并成一棵闭合
   !!{tableau}，从而表明 $\Gamma_0 \cup \Gamma_1$ 不一致。由于
   $\Gamma_0 \subseteq \Gamma$ 且 $\Gamma_1 \subseteq \Gamma$，故
   $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$，所以 $\Gamma$ 不一致。
@@ -51,15 +52,11 @@ $\Gamma \Proves !A$，当且仅当 $\Gamma \cup \{\lnot !A\}$ 不一致。
 \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}.
 \]
 
-另一方面，若后一集合有一棵闭合!!{tableau}，我们可以把它变成前一集合的一棵闭合
-!!{tableau}：删去对第一个假设~$\sFmla{\True}{\lnot !A}$ 应用 \TRule{\True}{\lnot}
-所得到的每个公式以及该假设本身，并添加假设 $\sFmla{\False}{!A}$。因为如果某个分支
-原先之所以闭合，是因为它含有对 $\sFmla{\True}{\lnot !A}$ 应用 \TRule{\True}{\lnot}
-的结论（即 $\sFmla{\False}{!A}$），那么新!!{tableau}中的相应分支也闭合。如果旧语义树中的
-某个分支之所以闭合，是因为它既含有假设 $\sFmla{\True}{\lnot !A}$ 又含有
-$\sFmla{\False}{\lnot !A}$，我们可以对 $\sFmla{\False}{\lnot !A}$ 应用
-$\TRule{\False}{\lnot}$ 得到 $\sFmla{\True}{!A}$，从而把它变成闭合分支。
-由于我们添加了 $\sFmla{\False}{!A}$ 作为假设，这便使该分支闭合。
+另一方面，设后一集合有一棵闭合!!{tableau}。从前一集合的假设出发，对~$\lnot !A$
+应用 \Cut{} 规则。在含有 $\sFmla{\True}{\lnot !A}$ 的分支上，该闭合!!{tableau}的
+全部假设都可用，因此可以接上它位于其假设下方的部分，于是每个分支都闭合。在含有
+$\sFmla{\False}{\lnot !A}$ 的分支上，应用 $\TRule{\False}{\lnot}$ 得到
+$\sFmla{\True}{!A}$。这个分支是闭合的，因为 $\sFmla{\False}{!A}$ 是假设之一。
 \end{proof}
 
 \begin{prob}
@@ -78,8 +75,8 @@ $\TRule{\False}{\lnot}$ 得到 $\sFmla{\True}{!A}$，从而把它变成闭合分
   \]
   有一棵闭合语义树。把假设 \sFmla{\False}{!A} 替换为
   \sFmla{\True}{\lnot !A}，并在所有假设之后插入对
-  \sFmla{\False}{!A} 应用 \TRule{\True}{\lnot} 的结论。旧!!{tableau}中
-  任何以第~$1$ 行为理由的!!{sentence}，现在都可改以第~$n+1$ 行为理由。因此，若
+  \sFmla{\True}{\lnot !A} 应用 \TRule{\True}{\lnot} 的结论。旧!!{tableau}中
+  任何以第~$1$ 行为理由的!!{sentence}，现在都可改以第~$n+2$ 行为理由。因此，若
   旧!!{tableau}闭合，新树也闭合。由于全部假设都属于~$\Gamma$，这表明
   $\Gamma$ 不一致。
 \end{proof}
@@ -104,22 +101,17 @@ $\TRule{\False}{\lnot}$ 得到 $\sFmla{\True}{!A}$，从而把它变成闭合分
   \Cut{} 规则。这会产生两个分支：一个以 $\sFmla{\True}{!A}$ 开始，另一个以
   $\sFmla{\False}{!A}$ 开始。
   
+  \iftag{FOL}{与 \olref[ptn]{prop:transitivity} 的证明一样，我们可以假定：在给定的两棵!!{tableau}中，
+  任一棵里用作特征变元的!!{constant}都不出现在另一棵的假设中。}{}
   在左侧，接上第一棵!!{tableau}位于其假设下方的部分。由于第一棵!!{tableau}的
   每个假设（包括 $\sFmla{\True}{!A}$）仍然可用，所以这里每次规则应用依旧正确。
   因而 $\sFmla{\True}{!A}$ 下方的每个分支都闭合。
-  
-  在右侧，接上第二棵!!{tableau}位于其假设下方的部分，并删去对
-  $\sFmla{\True}{\lnot !A}$ 应用~$\TRule{\True}{\lnot}$ 的一切结果。
-  对 $\sFmla{\True}{\lnot !A}$ 应用 $\TRule{\True}{\lnot}$ 的结论是
-  $\sFmla{\False}{!A}$，但它仍然可用，因为它是合并!!{tableau}右侧 \Cut{} 规则的结论。
 
-  如果第二棵语义树中的某个分支之所以闭合，是因为它含有假设 $\sFmla{\True}{\lnot !A}$
-  （它在合并!!{tableau}中不再作为假设出现）以及 $\sFmla{\False}{\lnot !A}$，
-  我们可以对 $\sFmla{\False}{\lnot !A}$ 应用 $\TRule{\False}{\lnot}$ 得到
-  $\sFmla{\True}{!A}$。现在合并!!{tableau}中相应的分支也闭合，因为它含有 \Cut{} 规则的
-  右侧结论 $\sFmla{\False}{!A}$。如果第二棵!!{tableau}中的某个分支因任何其他理由而闭合，
-  合并!!{tableau}中相应的分支也闭合，因为在旧的第二棵!!{tableau}该分支上出现的任何
-  不同于 $\sFmla{\True}{\lnot !A}$ 的!!{signed formula}，也都出现在合并!!{tableau}的相应分支上。
+在右侧，再次应用 \Cut{} 规则，这次是对~$\lnot !A$ 应用。在含有
+  $\sFmla{\True}{\lnot !A}$ 的分支上，第二棵!!{tableau}的全部假设都可用，因此可以
+  接上它位于其假设下方的部分，于是每个分支都闭合。在含有
+  $\sFmla{\False}{\lnot !A}$ 的分支上，应用 $\TRule{\False}{\lnot}$ 得到
+  $\sFmla{\True}{!A}$。这个分支是闭合的，因为它也含有~$\sFmla{\False}{!A}$。
   \end{proof}
-
+  
 \end{document}

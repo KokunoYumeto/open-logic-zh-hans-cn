@@ -24,11 +24,13 @@
 \begin{enumerate}
 \item 树顶端的 $n$ 个!!{signed formula}依次为 $\sFmla{S_i}{!A_i}$，一个列在
   另一个下方。
-\item 树中不是假设的每个!!{signed formula}，都是对该分支上方某个!!{signed formula}
-  正确应用某条推理规则所得的结果。
+\item 树中不是假设的每个!!{signed formula}，都是对其上方的分支正确应用某条推理规则所得的结果；若该规则使分支裂成两个，
+  则树中同时含有由此得到的两个分支。
 \end{enumerate}
 !!{tableau}的一个分支是\emph{闭合的}，当且仅当它同时含有
-$\sFmla{\True}{!A}$ 和~$\sFmla{\False}{!A}$；否则称为\emph{开放的}。若一棵
+$\sFmla{\True}{!A}$ 和~$\sFmla{\False}{!A}$\iftag{prvTrue}{，或者含有
+$\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{，或者含有
+$\sFmla{\True}{\lfalse}$}{}；否则称为\emph{开放的}。若一棵
 !!{tableau}的每个分支都闭合，就称它（相对于其假设集）为\emph{闭合
 !!{tableau}}。若!!{tableau}不闭合，即至少含有一个开放分支，就称它为
 \emph{开放的}。
@@ -36,10 +38,12 @@ $\sFmla{\True}{!A}$ 和~$\sFmla{\False}{!A}$；否则称为\emph{开放的}。�
 
 \begin{ex}
   每个假设集本身都是一棵!!{tableau}，但通常并不闭合。（显然，只有当
-  假设中已经包含一对!!{signed formula} $\sFmla{\True}{!A}$ 和~$\sFmla{\False}{!A}$ 时，它才闭合。）
+  假设中已经包含一对!!{signed formula} $\sFmla{\True}{!A}$ 和~$\sFmla{\False}{!A}$\iftag{prvTrue}{，或者包含
+  $\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{，或者包含
+  $\sFmla{\True}{\lfalse}$}{} 时，它才闭合。）
 
   对一棵!!{tableau}（无论开放还是闭合）中的某个!!{signed formula}~$\sFmla{S}{!A}$ 应用一条
-  推理规则，就能得到一棵更大的新!!{tableau}。凡是含有我们对其应用规则的~$!A$ 出现项的分支，
+  推理规则，就能得到一棵更大的新!!{tableau}。凡是含有我们对其应用规则的~$\sFmla{S}{!A}$ 出现项的分支，
   该规则都会在其末端添加一个或多个!!{signed formula}。
 
   例如，考察假设 $\sFmla{\True}{!A \land \lnot !A}$。下面是仅由该假设构成的

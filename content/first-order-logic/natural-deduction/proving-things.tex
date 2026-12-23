@@ -53,7 +53,7 @@ $\land$，所以必须使用 $\land$ 消去规则。由此得到如下推导：
 \UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
 \end{prooftree}
 为了找出能够给出这个结论的逻辑规则，考察结论中的联结词：$\lnot$、$\lor$
-和 $\lif$。目前只须关注 $\lif$ 的第一次出现，因为它是终相继式中!!{sentence}的
+和 $\lif$。目前只须关注 $\lif$ 的第一次出现，因为它是结论的
 !!{main operator}；$\lnot$、$\lor$ 和 $\lif$ 的第二次出现都在另一联结词的辖域内，
 稍后再处理。因此从 \Intro{\lif} 规则开始。正确的应用必须具有如下形式：
 \begin{prooftree}
@@ -97,7 +97,7 @@ $\lnot !A \lor !B$ 的两个析取支之一推出。因此，!!{derivation}具�
 \end{prooftree}
 
 对于!!{derivation}中缺少的两个部分，中间需要从 $\lnot !A$ 和 $!A$ 推导
-$!B$，左侧需要从 $!A$ 和 $!B$ 推导。先处理前者。$\lnot !A$ 和 $!A$
+$!B$，右侧需要从 $!A$ 和 $!B$ 推导。先处理前者。$\lnot !A$ 和 $!A$
 是 \Elim{\lnot} 的两个前提：
 \begin{prooftree}
 \AxiomC{$\Discharge{\lnot !A}{2}$}

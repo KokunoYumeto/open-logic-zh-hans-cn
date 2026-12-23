@@ -15,7 +15,7 @@
 \begin{explain}
 自然演绎系统旨在紧密模拟数学证明中的非形式推理（所以它多少显得“自然”）。
 自然演绎证明从假设开始，随后应用推理规则。\Intro{\lnot}、
-\Intro{\lif}、\iftag{FOL}{\Elim{\lor} 和 \Elim{\lexists}}{\Elim{\lor}}
+\Intro{\lif}、\FalseCl\iftag{FOL}{、\Elim{\lor} 和 \Elim{\lexists}}{ 和 \Elim{\lor}}
 推理规则会“!!{discharge}”假设；为清楚起见，已解除假设（discharged assumption）的标号写在相应推理旁边。
 \end{explain}
 
@@ -24,7 +24,7 @@
 \end{defn}
 
 自然演绎中的!!^{derivation}是由!!{sentence}组成的特定树：每个最顶端的!!{sentence}
-都是假设；若一个!!{sentence}位于另外一个、两个或三个相继式下方，它就必须由一条
+都是假设；若一个!!{sentence}位于另外一个、两个或三个!!{sentence}下方，它就必须由一条
 推理规则正确推出。推理上方的!!{sentence}称为该推理的\emph{前提}，下方的
 !!{sentence}称为\emph{结论}。规则成对出现：每个!!{operator}各有一条引入规则和
 一条消去规则（elimination rule）。它们或在结论中引入一个!!{operator}，或从规则的某个前提中消去

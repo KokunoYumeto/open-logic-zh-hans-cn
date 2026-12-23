@@ -94,11 +94,14 @@ $\Delta_0 = \{!C_1, \dots, !C_n\} \subseteq \Delta$，使得
 \{\sFmla{\False}{!B}, & \sFmla{\True}{!A}, \sFmla{\True}{!C_1},
 \dots, \sFmla{\True}{!C_n}\}
 \intertext{有一棵闭合!!{tableau}。若 $\Gamma \Proves !A$，则存在
-  $!D_1$, \dots, $!D_m \subseteq \Gamma$，使得}
+  $!D_1$, \dots, $!D_m \in \Gamma$，使得}
 \{\sFmla{\False}{!A}, & \sFmla{\True}{!D_1},
 \dots, \sFmla{\True}{!D_m}\}
 \end{align*}
-有一棵闭合!!{tableau}。
+有一棵闭合!!{tableau}。\iftag{FOL}{我们可以假定：在这两棵!!{tableau}中，任一棵里用作特征变元的
+!!{constant}都不出现在另一棵的假设中。（若有这样的!!{constant}，就在它所在的!!{tableau}中把它处处
+替换为一个新的!!{constant}。该!!{tableau}的假设不会因此改变，因为由特征变元条件，这些假设
+不含该!!{constant}。）}{}
 
 现在考察以下列各式为假设的!!{tableau}：
 \[
