@@ -349,3 +349,7 @@
 
 % 术语表每个条目的末尾用中文句号：glossaries 宏包默认加英文句点（与孟加拉语本 open-logic-locale.sty 中的做法相同）
 \AtBeginDocument{\ifdefined\glspostdescription\renewcommand*{\glspostdescription}{。}\fi}
+
+% 逻辑运算符列表（open-logic-selective.sty 的 \ycomma，该文件在本文件之后载入）用中文顿号“、”代替英文逗号与空格；
+% 与普什图语本、旁遮普语本的做法相同（fork 3 建议，2026 年 12 月 23 日）
+\AtBeginDocument{\def\startycommalist{\def\ycomma{\def\ycomma{、}}}}
